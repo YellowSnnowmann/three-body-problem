@@ -4,11 +4,11 @@ Date: 2026-12-14. Extract step of the mechanical micro-ledger round for child
 `h24-lambda-assembly-and-saddle` under parent `H2` of [`LEAF_B.md`](../LEAF_B.md), row
 `H24 = Find the two expanding and two contracting directions`. Sources read: the child leaf
 [`h24-lambda-assembly-and-saddle.md`](h24-lambda-assembly-and-saddle.md), its program
-[`h24-lambda-assembly-and-saddle.chem.py`](h24-lambda-assembly-and-saddle.chem.py), its directly
+[`h24-lambda-assembly-and-saddle.totum.py`](h24-lambda-assembly-and-saddle.totum.py), its directly
 linked dependency [`h24-slow-row-correction-terms.md`](h24-slow-row-correction-terms.md) (J1), and
 the parent ledger [`m1-extract-h2.md`](m1-extract-h2.md) (rows H2-41 to H2-52). This file is
 read-only over every existing leaf and program: no existing file is edited and no proof program is
-written. It extracts only elementary obligations that current chemlean could check as exact
+written. It extracts only elementary obligations that current totum could check as exact
 algebra, order, substitution, or quotient/remainder steps. Nothing here closes `H24`, `H2` or `H`,
 and no row is a self-declared strict closure.
 
@@ -28,7 +28,7 @@ decomposes that whole statement, then drops every piece an elementary rule canno
 
 A piece is eligible only if it is one self-contained implication whose antecedents are explicit
 scalar, polynomial or geometric hypotheses and whose one step is finite algebra, order,
-substitution, or quotient/remainder, provable by current chemlean (`show`, `given`, `exact`). No
+substitution, or quotient/remainder, provable by current totum (`show`, `given`, `exact`). No
 row imports a continuous integral, an average, a trigonometric derivative, a cited source, a
 read-only join, external analysis, or numerical evidence. No row assumes its own conclusion as a
 hypothesis; every bound that appears as an antecedent is the leaf's own declared smallness or
@@ -146,7 +146,7 @@ DROPPED with its reason.
 | D4 | J4: note 184 section 3 chart `(lambda,t,z)`, map `(lambda+omega, t, Z)`, `abs(A)` a `C^1` function of `(t,z)` with bounded derivatives and `abs(A) >= 1/2` | read-only join; cited source (184); no re-derivation |
 | D5 | J6: Lipschitz smoothness of `T` and `abs(A)` giving the `O(eta)` rate on the eta-ball | read-only join; external regularity assumption, not checked |
 | D6 | §3 the block entries `M_p, B_p, C_p, D_p` and their limits `M + O(p)`, `[[b,0],[0,0]] + O(p)`, `[[0,0],[t1,t2]] + O(p)`, `[[0,1],[tphi,0]] + O(p)` | requires J2, J6, and the freezing of `abs(A)`; asymptotic analysis, not finite algebra |
-| D7 | existence of the slow and fast roots from the sign changes (intermediate value theorem) | external analysis; no chemlean continuity or IVT construct |
+| D7 | existence of the slow and fast roots from the sign changes (intermediate value theorem) | external analysis; no totum continuity or IVT construct |
 | D8 | "a real monic quartic has at most four roots", hence exactly four eigenvalues and no others | cited standard theorem (fundamental theorem of algebra); external analysis |
 | D9 | eigenvalue asymptotics `l = +-sqrt6 + O(p+eta)`, `l = +-p^2(r + O(p+eta))`, and the sharper `+-p^2 sqrt(Lambda)abs(A) + O(p^3)` | limits and `O`-notation; external analysis |
 | D10 | "for `p`, `eta` small" selection of `d = eps_s/(3r)`, `s = eps_f/2`, and `p^2 2r < sqrt3`, i.e. existence of the smallness range | order-limit/existence argument; only the algebraic consequence given an explicit bound is kept (H24-26) |
@@ -155,7 +155,7 @@ DROPPED with its reason.
 | D13 | §6 the neutral pair: block-triangular derivative of the `(lambda,t,z)` map with multipliers exactly `1` | J4 chart and map form; unproved read-only join |
 | D14 | `Delta = 2 pi a0 p^3` and the range `0 < Delta abs(l) < 2` that makes the split "two expanding, two contracting" | cited note 183/184 value plus an order limit; only the multiplier sign algebra is kept (H24-23, H24-24) |
 | D15 | the identification `S21 = Lambda abs(A)^2 = r^2` and the definition `r = sqrt(Lambda) abs(A)` as a consequence | rests on J1; only the pure sqrt algebra given `r`'s defining equation is kept (H24-25) |
-| D16 | cited and standard facts: notes 183 and 184 (sections 1-4), `h24-slow-row-correction-terms`, the intermediate value theorem, the degree-`n` root count, the Leibniz determinant formula, and "eigenvalues of `I + Delta J` are `1 + Delta l`" | cited sources plus external analysis; none re-derived inside chemlean. The finite telescoping and `24`-term bound are kept as H24-17..19 |
+| D16 | cited and standard facts: notes 183 and 184 (sections 1-4), `h24-slow-row-correction-terms`, the intermediate value theorem, the degree-`n` root count, the Leibniz determinant formula, and "eigenvalues of `I + Delta J` are `1 + Delta l`" | cited sources plus external analysis; none re-derived inside totum. The finite telescoping and `24`-term bound are kept as H24-17..19 |
 | D17 | numerical evidence | the leaf made no float run ("every number above is exact"); any float or `Decimal` evidence would be ineligible by the rule, so nothing numerical is admitted |
 | D18 | wave-integral composition and any integral or trig atom not already listed | explicitly ineligible by the round rule; H24 contains no wave-integral atom, so no route may import one |
 
@@ -165,5 +165,5 @@ This ledger is a mechanical decomposition, not a proof of H24. It does not deriv
 summands, does not prove `T = Lambda X Y1`, does not supply the differentiated remainder estimates,
 does not build the section chart, and does not establish that the four eigenvalues exist. Those are
 D1-D16. Every eligible row is a single exact implication checkable as finite algebra, order,
-substitution, or quotient/remainder by current chemlean. Nothing here is weakened, and no row is a
-self-declared strict closure. `--sorries` on `general_theorem.chem.py` is unchanged.
+substitution, or quotient/remainder by current totum. Nothing here is weakened, and no row is a
+self-declared strict closure. `--sorries` on `general_theorem.totum.py` is unchanged.

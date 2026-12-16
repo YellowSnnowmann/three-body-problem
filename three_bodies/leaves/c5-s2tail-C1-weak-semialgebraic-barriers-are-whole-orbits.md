@@ -1,7 +1,7 @@
 # c5-s2tail-C1: weak semialgebraic barriers with interior are whole orbits
 
 Serves core problem c5-s2tail, strategy C. Program:
-`c5-s2tail-C1-weak-semialgebraic-barriers-are-whole-orbits.chem.py` (21 theorems; 9 exact checks
+`c5-s2tail-C1-weak-semialgebraic-barriers-are-whole-orbits.totum.py` (21 theorems; 9 exact checks
 pass, 12 rest on 6 named `sorry`s, one of which is the open classification C3*).
 
 **Status: proved conditionally, and refuted in the general form.**
@@ -233,7 +233,7 @@ subvariety of M that contains a compact forward invariant set in {gmin >= d} con
   join, invariance of components, Lemmas P and P', Theorems 1, 2, 3.
 * **Open:** C3* (J5), equivalently for this leaf the weaker no-trap statement N. Not shown and not
   refuted. Q-C2 (leaf C2) decides whether A' exists at all.
-* **Program:** `uv run chemlean` runs clean (21 theorems, 12 resting on sorry). `--sorries` lists
+* **Program:** `uv run totum` runs clean (21 theorems, 12 resting on sorry). `--sorries` lists
   six: J1 `liouville_volume_on_the_level`, J2 `semialgebraic_dimension_facts`,
   J3 `no_compact_component_of_the_level`, J6 `solutions_are_analytic_in_time`,
   J7 `homographic_orbits_are_periodic_on_the_level`, and J5 `c3_star_classification` (open).

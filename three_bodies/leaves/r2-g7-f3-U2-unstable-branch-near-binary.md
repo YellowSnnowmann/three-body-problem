@@ -3,7 +3,7 @@
 Node F3, kind new-math. Status: **proved in the collinear slice by hand**. The
 planar L = 0 part is **reduced** to two named open statements (Section 8). The
 task statement is ill-posed as written (Section 1). A corrected statement is
-proved. No chemlean theorem proves the dynamics. The program checks only the
+proved. No totum theorem proves the dynamics. The program checks only the
 algebra (Section 9).
 
 ## Joins made by reading, and sources
@@ -420,7 +420,7 @@ h is negative and R is large, both signs of delta give the two branches. h and
 R scale as the theory predicts (h ~ 1/r_c, R ~ r_c). The smallest delta is a
 time-out, not a counterexample (the orbit stays near e* for a long time).
 
-Program `r2-g7-f3-U2-unstable-branch-near-binary.chem.py` checks:
+Program `r2-g7-f3-U2-unstable-branch-near-binary.totum.py` checks:
 `speed_is_monotone`, `jensen_two_terms`, `euler_point_is_a_saddle_in_the_shape_plane`,
 `equal_mass_end_value_below_euler_value`. Three named sorries:
 convexity (Section 3), planar extension (Section 8), pair-energy limit

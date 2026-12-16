@@ -1,6 +1,6 @@
 """Follow starts with the exact steps, and write down the near pair at each turn of the far body.
 
-`what_could_be_kept.chem.py` asks which statement J could be kept from one turn to the next. This
+`what_could_be_kept.totum.py` asks which statement J could be kept from one turn to the next. This
 script gives it the numbers. For each start it follows the motion with the steps of `settled_by`
 (the solver of `three_body_ellipsoid`, whose bounds hold the true motion), and writes a row for each
 turn of the far body that it can place. A row has bounds, as exact fractions, on
@@ -53,7 +53,7 @@ from math import isqrt
 from pathlib import Path
 
 import any_start_map
-from chemlean import exact, quantity
+from totum import exact, quantity
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "what_could_be_kept"

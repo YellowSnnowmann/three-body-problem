@@ -3,7 +3,7 @@
 Status: **proved-conditional** (algebra exact; order and coefficient rest on sorries A, B; spatial form and equal-mass lower bound weaker, see 3 and 6).
 
 Serves node R of `LEAF_B.md`. Kind: computation. Companion program:
-`r6-forced-eccentricity.chem.py` (`uv run chemlean FILE`; `--sorries` lists three).
+`r6-forced-eccentricity.totum.py` (`uv run totum FILE`; `--sorries` lists three).
 
 ## Reading and joins
 

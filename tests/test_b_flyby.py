@@ -16,9 +16,9 @@ import b_flyby as flyby  # noqa: E402
 def test_steering_and_clock():
     subprocess.run(
         [
-            str(Path(sys.executable).parent / "chemlean"),
-            "b_flight_time.chem.py",
-            "b_steering.chem.py",
+            str(Path(sys.executable).parent / "totum"),
+            "b_flight_time.totum.py",
+            "b_steering.totum.py",
         ],
         cwd=HERE,
         check=True,

@@ -2,8 +2,8 @@
 
 Serves node A (a-admission residuals **r28** bounded-certificate boundary, **r29** tail
 sufficient invariant, **r30** m0 tail spin). Kind: new math.
-Program: [b4-a-admission-tail-spin-boundary.chem.py](b4-a-admission-tail-spin-boundary.chem.py)
-(`uv run chemlean` passes: 11 theorems, resting 4 on `sorry`, 4 on `assumptions`).
+Program: [b4-a-admission-tail-spin-boundary.totum.py](b4-a-admission-tail-spin-boundary.totum.py)
+(`uv run totum` passes: 11 theorems, resting 4 on `sorry`, 4 on `assumptions`).
 
 ## Status
 
@@ -62,7 +62,7 @@ Sources and read status.
 | `s2-tail-sufficient-invariant.md` (whole) | read |
 | `m0-tail-spin-floor.md` (whole) | read |
 | `CORE-c5-s2tail.md` (whole) | read |
-| `m0-recurrence-excludes-nothing.chem.py` (Euler start), `m0-pair-floor-from-spin.md` | read |
+| `m0-recurrence-excludes-nothing.totum.py` (Euler start), `m0-pair-floor-from-spin.md` | read |
 | Note 41, note 107, note 89, note 180, note 182, `t2-finite-*` (head) | read in part, as above |
 | GMPS (2207.14351), Fejoz 2002/2004, Herman ICM 1998, Zhao CPAM, Arnold 1963 | **quoted by the sources, NOT read.** Nothing here rests on them |
 | Liouville, Painleve, Moulton, Bruns, real algebraic geometry (BCR, Hurewicz-Wallman) | textbook, **NOT read.** Named joins only |
@@ -276,7 +276,7 @@ floor at `t = 0` and a float run to `1e5`; a float run is **evidence only**, not
 
 ## 8. What the program shows, and the sorries
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-tail-spin-boundary.chem.py` runs 11 theorems.
+`uv run totum three_bodies/leaves/b4-a-admission-tail-spin-boundary.totum.py` runs 11 theorems.
 Seven are shown (four exact identities, three finite toys, per the evidence above): the periapse
 identity, the two bound-pair/spin-floor implications, the threshold identity, the floored-tail
 invariance toy, the three-way split toy, and the non-summability arithmetic. Four are named
@@ -295,7 +295,7 @@ program's own `--evidence` lists them.
 ## 9. What this leaf does not do
 
 * It does not prove `NB(d, S1)` for any rational non-homographic start and does not refute it.
-* It does not make the checker laxer and adds no rule to chemlean.
-* It does not run ruff, pytest, or `--sorries` on `general_theorem.chem.py` (the final judge's
+* It does not make the checker laxer and adds no rule to totum.
+* It does not run ruff, pytest, or `--sorries` on `general_theorem.totum.py` (the final judge's
   job).
 * It edits only its two owned files.

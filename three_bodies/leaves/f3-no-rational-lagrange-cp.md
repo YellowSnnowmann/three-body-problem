@@ -27,7 +27,7 @@ sketch is false and is corrected in section 4.
   memory, and they are tested against the search, not trusted.
   Nothing in sections 1 to 3 rests on them.
 - LEAF_B.md (F1, F3) and the sorry `what_is_left_is_open` were read as
-  context. `general_theorem.chem.py` was not opened.
+  context. `general_theorem.totum.py` was not opened.
 
 ## Statement
 
@@ -208,14 +208,14 @@ reduction is instead:
   (`a_is_a_central_configuration`), and it is needed here.
 - R3. (Open, if the rest of F3 needs it.) Rational E = 0 starts that are
   not central configurations: they are covered by the zero-energy
-  classification of `fact_what_is_left.chem.py`, not by this lemma.
+  classification of `fact_what_is_left.totum.py`, not by this lemma.
 - R4. (Conditional on A1.) Corollary B: E = 0 forces three rational
   distances. This can be used as a cheap exact filter: if any q_ij is a
   non-square, E != 0.
 
 ## Check list
 
-- `uv run chemlean three_bodies/leaves/f3-no-rational-lagrange-cp.chem.py`
+- `uv run totum three_bodies/leaves/f3-no-rational-lagrange-cp.totum.py`
   passes. 20 theorems.
 - `--sorries` lists two: `three_is_not_a_sum_of_two_squares` (the descent)
   and `sqrt_independence_from_a1` (A1, used only in Corollary B).

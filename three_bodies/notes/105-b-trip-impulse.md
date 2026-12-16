@@ -9,7 +9,7 @@ between the two trips of 554 also goes against the exterior trend.
 I read notes [18](18-b-kepler-mean.md), 37, [49](49-b-trip-clock.md),
 [50](50-b-inner-phase.md) and [51](51-b-reentry-box.md), the Jacobi
 and clock code and the saved sample. No external paper is used.
-[Chemlean](../b_trip_impulse.chem.py) checks five algebraic steps.
+[Totum](../b_trip_impulse.totum.py) checks five algebraic steps.
 The mechanics, norm bounds, integrals and joins to the
 [interval code](../b_trip_impulse.py) and earlier prefix checks
 are by hand. Floats choose the original fractions only.
@@ -157,5 +157,5 @@ prefix checks in note 37.
 ~~~sh
 uv run python three_bodies/b_trip_impulse.py
 uv run pytest tests/test_b_trip_impulse.py tests/test_b_reentry_box.py
-uv run chemlean --sorries three_bodies/b_trip_impulse.chem.py
+uv run totum --sorries three_bodies/b_trip_impulse.totum.py
 ~~~

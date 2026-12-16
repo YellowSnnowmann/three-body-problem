@@ -5,7 +5,7 @@ written and is split into a proved part and open parts (Section 6). One
 real obstruction is proved by hand: no finite union of boxes is invariant
 under the flow, so the "invariant set of finitely many validated boxes"
 certificate in the statement certifies nothing. Whether B is r.e. is not
-decided. Program: `t3-bounded-class-coverage-obstruction.chem.py`.
+decided. Program: `t3-bounded-class-coverage-obstruction.totum.py`.
 
 ## Joins made by reading, and sources
 
@@ -340,7 +340,7 @@ the textbook joins J1 to J3 and the case analysis J4 as named sorries.
 
 ## 8. Checks run
 
-* `uv run chemlean three_bodies/leaves/t3-bounded-class-coverage-obstruction.chem.py`:
+* `uv run totum three_bodies/leaves/t3-bounded-class-coverage-obstruction.totum.py`:
   10 theorems, 4 resting on a `sorry`, none false.
 * `--sorries` lists the four in the header: the divergence theorem, the
   polyhedral regular points, the connectedness and analyticity of D, and

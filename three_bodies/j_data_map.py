@@ -1,6 +1,6 @@
 """Search a library of numbers of the state for a quantity that a J could be made of.
 
-Leaf B of `the_end_state.chem.py` asks for a set J of states at the turns of the far body that the
+Leaf B of `the_end_state.totum.py` asks for a set J of states at the turns of the far body that the
 motion carries from turn to turn, for ever, and on which the pair that the far body left keeps
 energy at least E + e. `what_could_be_kept_map.py` tried a handful of candidates. This script
 does the search properly. It has four stages, each a command:
@@ -12,11 +12,11 @@ does the search properly. It has four stages, each a command:
     uv run python examples/three_bodies/j_data_map.py harness       # exact judging, where it can be
 
 Everything up to `harness` is **floats and a guess**: the stepper of `j_data_run.py` has no bound,
-and a statistic has no proof. Only `harness`, and `j_data.chem.py` that reads its rows, claim
+and a statistic has no proof. Only `harness`, and `j_data.totum.py` that reads its rows, claim
 anything, and only what exact bounds show. The classes of start are
 
 - `stay`: a mirror (two equal bodies turning about an axis, the third on it) with E below the floor
-  of its pair, which `tree_mirrors.chem.py` shows to stay (the third cannot get away). The only
+  of its pair, which `tree_mirrors.totum.py` shows to stay (the third cannot get away). The only
   starts that provably stay here, and symmetric: many numbers are constant on them *because* of it.
 - `hier`: a nested pair of Kepler orbits, far apart and plane, which the rule of Mardling and
   Aarseth calls stable. **Not proved** to stay: it is a control for what a start without symmetry
@@ -67,7 +67,7 @@ def _mirror(rng, far=False):
             vy = Fraction(rng.randint(40, 300), 100)
             z = Fraction(rng.randint(400, 1200), 100)
         # E = m |u'|^2 - m^2 / r - 2 m M / d, with m = 1, r = 2 x, d^2 = x^2 + z^2. Only a float
-        # chooses the start here. The stay is read off the exact start in `j_data.chem.py`.
+        # chooses the start here. The stay is read off the exact start in `j_data.totum.py`.
         dist = math.sqrt(float(x * x + z * z))
         energy = float(vy * vy) - 1 / (2 * float(x)) - 2 * float(m3) / dist
         spin = float(x * vy)
@@ -141,7 +141,7 @@ def _hier(rng, tilt=0.0):
         ]
 
 
-# The two closed motions of `leaf_b_without_symmetry.chem.py`: masses, the first gap's velocity
+# The two closed motions of `leaf_b_without_symmetry.totum.py`: masses, the first gap's velocity
 # (lean, swing), and (a, b, a', b') of body 3 seen from body 1, in units of 10^-18. They have no
 # symmetry, and the file shows with exact bounds that each stays between two sizes for all time.
 # A float run from 18 digits follows one for a while only: the motion is not steady for ever.

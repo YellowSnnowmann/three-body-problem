@@ -2,8 +2,8 @@
 
 Group `m2-transfers`. Residuals **m2-transfers-r11** ("section constant") and
 **m2-transfers-r37** ("K3"). Program:
-[b4-m2-transfers-section-and-kink-repair.chem.py](b4-m2-transfers-section-and-kink-repair.chem.py).
-`uv run chemlean FILE` reports `ok (15 theorems; resting 15 on assumptions)`; `--sorries` lists
+[b4-m2-transfers-section-and-kink-repair.totum.py](b4-m2-transfers-section-and-kink-repair.totum.py).
+`uv run totum FILE` reports `ok (15 theorems; resting 15 on assumptions)`; `--sorries` lists
 nothing (the 15 rest on `given` assumptions, not on `sorry`).
 
 This leaf does two things the M2 transfer needs.
@@ -38,7 +38,7 @@ second agent has checked it, and Part B's floor input is the open S2 obligation 
 | `b4-s1-excursions-k3-turn-margin.md` (all) | **read in full**. It closes the same kink for group s1-excursions with `S1 = 8P/e`; section 5 here is the `delta` form that M2 (B4) uses. |
 | `CORE-c5-s2tail.md`, sections 1, 2B, 6 | **read**. Names the kink, `NB`, and the S2 interface. |
 | `B-NONH-AUDIT.md`, group 7 (`m2-transfers`) | **read**. Fixes the residual IDs r11, r37. |
-| `the_end_state.chem.py` | **quoted only, not re-read** here; the return convention is taken as the B4/B5 leaves state it. |
+| `the_end_state.totum.py` | **quoted only, not re-read** here; the return convention is taken as the B4/B5 leaves state it. |
 | Note 107 | **not used**: the point of B4 and this leaf is that the gate is not needed. |
 | Outside literature | **none** read or used. |
 
@@ -293,16 +293,16 @@ all-time floor (`NB` / spin floor, open). It does not prove RETURN, H, or the pa
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-section-and-kink-repair.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-section-and-kink-repair.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-section-and-kink-repair.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-section-and-kink-repair.totum.py
 ```
 
 Both report:
 
-    three_bodies/leaves/b4-m2-transfers-section-and-kink-repair.chem.py: ok (15 theorems; resting 15 on assumptions)
+    three_bodies/leaves/b4-m2-transfers-section-and-kink-repair.totum.py: ok (15 theorems; resting 15 on assumptions)
 
 No `sorry`; no false claim; the 15 rest on their `given` assumptions (the hypotheses the theorems
 state), not on `sorry`. No float run is used: every number here is exact rational, or a symbolic
 bound (the `Y`, `s` roots are carried by their defining squares `Y^2 = rho0^2 c`, `s^2 beta =
 2 rho0^2`, so nothing rests on an inexact root). Full checks (ruff, pytest, `--sorries` on
-`general_theorem.chem.py`) were not run: no file there changed.
+`general_theorem.totum.py`) were not run: no file there changed.

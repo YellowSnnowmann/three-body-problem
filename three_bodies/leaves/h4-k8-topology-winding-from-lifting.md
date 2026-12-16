@@ -2,7 +2,7 @@
 
 Leaf of [LEAF_B.md](../../LEAF_B.md) (branch H4, closing into K8), kind
 textbook (tractability 3/5). Program:
-[h4-k8-topology-winding-from-lifting.chem.py](h4-k8-topology-winding-from-lifting.chem.py).
+[h4-k8-topology-winding-from-lifting.totum.py](h4-k8-topology-winding-from-lifting.totum.py).
 
 It proves, for a loop `gamma` in `C* = C \ {0}` and a point `w` not on it, the
 three facts that
@@ -48,7 +48,7 @@ this lemma, by a different agent from the two before it.
   every step below from P0 to P4**, found no gap, and
   added an independent second route to the one non-elementary step (L3',
   section "Independent check"). It also removed the program's six `sorry`
-  placeholders: chemlean cannot state the topology, and encoding it as `sorry`
+  placeholders: totum cannot state the topology, and encoding it as `sorry`
   made the strict rule count six gaps. Following the sibling leaves
   [h4-k8-topology-graph-separation-elementary](h4-k8-topology-graph-separation-elementary.md)
   and [h4-k8-topology-sphere-jordan-read](h4-k8-topology-sphere-jordan-read.md),
@@ -428,7 +428,7 @@ inequalities, checked by the program: `(1-s) r < W` from `0 <= s <= 1`,
   1.34 were read and agree with L1 and L2; 1.31, 1.33 and the square case of
   1.30 are not used except inside the route-2 cross-check of L3', which is not
   the proof of record.
-- **Program.** chemlean cannot state continuity, a lift, a branch, a covering
+- **Program.** totum cannot state continuity, a lift, a branch, a covering
   map, a degree or surjectivity, so the topological steps are words in this file
   and are **not** program claims. Following
   [h4-k8-topology-graph-separation-elementary](h4-k8-topology-graph-separation-elementary.md)
@@ -441,14 +441,14 @@ inequalities, checked by the program: `(1-s) r < W` from `0 <= s <= 1`,
   L3'.
 - **Checks run** (this leaf's program only; full-repo checks belong to the final
   judge).
-  `uv run chemlean three_bodies/leaves/h4-k8-topology-winding-from-lifting.chem.py`
+  `uv run totum three_bodies/leaves/h4-k8-topology-winding-from-lifting.totum.py`
   prints `winding facts: proved in the .md from the circle argument and
-  lifting`, then `three_bodies/leaves/h4-k8-topology-winding-from-lifting.chem.py:
+  lifting`, then `three_bodies/leaves/h4-k8-topology-winding-from-lifting.totum.py:
   ok (5 theorems; resting 4 on assumptions)`, exit 0.
-  `uv run chemlean --sorries` on the same file prints the same two lines and
+  `uv run totum --sorries` on the same file prints the same two lines and
   exits 0, listing no `sorry`. `uv run ruff check` prints `All checks passed!`
   and `uv run ruff format --check` prints `1 file already formatted`.
-  `general_theorem.chem.py` was not run: this leaf touches no file it uses.
+  `general_theorem.totum.py` was not run: this leaf touches no file it uses.
 - **Strict closure: not established**, on this basis. (i) Every step is shown
   from P0 to P4; there is no `sorry`, no join made only by reading, and no open
   reduction. (ii) The repo rule also asks for an independent reader of the

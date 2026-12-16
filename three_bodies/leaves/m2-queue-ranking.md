@@ -16,7 +16,7 @@ Closing these mechanical obligations can add strict micro-lemmas but cannot by i
 | Rank | Child | Mechanical | Dropped | Total |
 |---:|---|---:|---:|---:|
 | 1 | m2-frozen-reduces-to-M1 | 9 | 14 | 23 |
-| 2 | what_is_left_is_open (under parent D; three_bodies/general_theorem.chem.py:322-332, sorry at line 328) | 9 | 16 | 25 |
+| 2 | what_is_left_is_open (under parent D; three_bodies/general_theorem.totum.py:322-332, sorry at line 328) | 9 | 16 | 25 |
 | 3 | Q (child of parent D): for E<0, NOHIT(d), no positive-speed escape, exactly one of B=[limsup S<inf], O=[limsup S=inf and liminf S<inf], P=[liminf S=inf] holds; the partition is proved, the decision is open. | 9 | 19 | 28 |
 | 4 | s1-escape-and-return-endpoint-hypotheses (parent S1, LEAF_B row S1) | 12 | 16 | 28 |
 | 5 | H61 (note 185 section 2, "One exponentially accurate coordinate") under parent H6 (note 185 section 1) | 13 | 15 | 28 |

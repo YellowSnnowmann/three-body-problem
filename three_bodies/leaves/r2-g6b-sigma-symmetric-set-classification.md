@@ -23,8 +23,8 @@ note 181. I read that note and quote the lines. The first attempt said
 row two cancels. That came from dropping the factor sigma in the
 division factor -A/(sigma i) (section 6).
 
-Check file: `r2-g6b-sigma-symmetric-set-classification.chem.py`.
-It has 17 theorems and **no sorry**. `chemlean` prints "ok (17 theorems;
+Check file: `r2-g6b-sigma-symmetric-set-classification.totum.py`.
+It has 17 theorems and **no sorry**. `totum` prints "ok (17 theorems;
 resting 14 on assumptions)". `--sorries` lists nothing. Every claim is a
 real polynomial claim, and complex numbers are split into real and
 imaginary parts.
@@ -298,7 +298,7 @@ Sigma. I did not decide whether a higher order rescues it there.
 
 ## 8. What is proved and what is not
 
-Proved here (by hand, with chemlean for each polynomial step):
+Proved here (by hand, with totum for each polynomial step):
 
 * Theorem 1 (from J1 and J2), Theorem 2 with its correction, and Theorem
   3 (the branch n = 0, formerly S3).
@@ -323,6 +323,6 @@ Conditional on:
 Not treated here: launches with nl -> 0 but nl != 0 (U_a), and the
 antisymmetric phase of section 7.
 
-Sorries: none. `chemlean --sorries` on this file lists none. I did not
-run it on `general_theorem.chem.py`, the full test suite or ruff, as the
+Sorries: none. `totum --sorries` on this file lists none. I did not
+run it on `general_theorem.totum.py`, the full test suite or ruff, as the
 task instructed.

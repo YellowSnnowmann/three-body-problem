@@ -27,7 +27,7 @@ I read the exterior estimates of [notes 15](15-b-excursion.md),
 [18](18-b-kepler-mean.md) and the planar tensor identity of
 [19](19-b-phase.md). No external paper is used.
 [b_planar_threshold](../b_planar_threshold.py) computes bounds
-in fractions. [The chemlean file](../b_planar_threshold.chem.py)
+in fractions. [The totum file](../b_planar_threshold.totum.py)
 checks scalar algebra. The modular argument, estimates and
 joins to the orbital comparisons are by hand. The tests
 cross-check sample decisions against [the general exterior
@@ -168,7 +168,7 @@ rotated by the rational rotation with first column
 
 ~~~sh
 uv run pytest tests/test_b_planar_threshold.py
-uv run chemlean --evidence three_bodies/b_planar_threshold.chem.py
+uv run totum --evidence three_bodies/b_planar_threshold.totum.py
 ~~~
 
 This excludes a tie at one type of rational start. Later

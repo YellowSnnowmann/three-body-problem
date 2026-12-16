@@ -4,7 +4,7 @@ Scope. Child **P3** of parent **P** in [`LEAF_B.md`](../../../LEAF_B.md): "That 
 verify the floor on the whole tail including equality at the limiting periapse." Carried by
 [`b4-p-parabolic-a7-limit-binary-exists-corrected-rate.md`](b4-p-parabolic-a7-limit-binary-exists-corrected-rate.md)
 and its program
-[`b4-p-parabolic-a7-limit-binary-exists-corrected-rate.chem.py`](b4-p-parabolic-a7-limit-binary-exists-corrected-rate.chem.py).
+[`b4-p-parabolic-a7-limit-binary-exists-corrected-rate.totum.py`](b4-p-parabolic-a7-limit-binary-exists-corrected-rate.totum.py).
 Read for this extraction: those two files, the P table of [`LEAF_B.md`](../../../LEAF_B.md),
 and the dependency ledger [`m1-micro-inventory.md`](m1-micro-inventory.md), which lists P3 under
 P with the evidence line "future clearance of the remaining binary; tail open". No other leaf
@@ -35,7 +35,7 @@ Standing notation, as in leaf section 1. `G = 1`. `m = m1+m2`, `K = m+m3`, `M_in
 
 Status words. **CHECKED** = the leaf program already proves the row in this exact form.
 **CHECKABLE** = the row is not a separate theorem there but follows by the named current
-chemlean construct (`given`/`show`, exact rational computation) from the stated antecedents.
+totum construct (`given`/`show`, exact rational computation) from the stated antecedents.
 No row closes P3, and no strict closure is claimed.
 
 ## 1. Eligible obligations, dependency order

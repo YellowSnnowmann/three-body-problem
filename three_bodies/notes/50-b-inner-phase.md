@@ -18,7 +18,7 @@ I read note 37, the phase coordinates of
 [b_transit_sample](../b_transit_sample.py) and the Jacobi
 helpers in [b_departure](../b_departure.py). No external paper
 is used. [b_inner_phase](../b_inner_phase.py) checks rational
-bounds. [b_inner_phase.chem.py](../b_inner_phase.chem.py) checks
+bounds. [b_inner_phase.totum.py](../b_inner_phase.totum.py) checks
 scalar identities. The vector mechanics, inequalities, angular
 lift, integration, prefix enclosures and joins between these
 steps are by hand. This result assumes the motion reaches the

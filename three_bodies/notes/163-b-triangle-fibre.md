@@ -18,7 +18,7 @@ I read notes 83, 133, [158](158-b-triangle-refinement.md),
 [160](160-b-triangle-graph.md), [161](161-b-triangle-series.md)
 and [162](162-b-triangle-lifetime.md). No external source is
 used. The analytic estimates, geometry and joins to the
-calculations are by hand. [Chemlean](../b_triangle_fibre.chem.py)
+calculations are by hand. [Totum](../b_triangle_fibre.totum.py)
 checks two scalar reflection identities with denominators
 cleared. The Python checks are linked below.
 
@@ -212,7 +212,7 @@ r₁ = |R|². For L = D₁+tR the reflected velocity is
 
 The squared distance from the original is
 4t²r₁²/(d₁+t²r₁). The scalar identities are the two
-checks in the chemlean file. The Python test reconstructs
+checks in the totum file. The Python test reconstructs
 the three velocities keeping the centre velocity fixed.
 It checks the positions, kinetic energy, centre velocity
 and spin by exact comparison. The first violation times

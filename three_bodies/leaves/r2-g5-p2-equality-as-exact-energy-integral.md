@@ -6,7 +6,7 @@ shown by hand or by program, except the three named sorries. They are Theorem A 
 [p2-equality-is-stable-manifold](p2-equality-is-stable-manifold.md) (rests on H16, note 16, a hand
 proof that needs review), the tidal bounds of [r1](r1-parabolic-asymptotics.md), and the
 calculus of section 3.
-Exact algebra: [the program](r2-g5-p2-equality-as-exact-energy-integral.chem.py)
+Exact algebra: [the program](r2-g5-p2-equality-as-exact-energy-integral.totum.py)
 (13 theorems, 10 checked, 3 named sorries).
 
 ## Joins by reading, and sources
@@ -252,8 +252,8 @@ Named sorries (3): `the_sign_dichotomy_for_the_exterior_flow` (Theorem A, H16, J
 `the_tidal_remainder_bounds_on_the_exterior` ((1.1), (1.2), (2.2): r1, J2, J3);
 `the_limits_and_the_tail_integral_of_the_power_bound` (J4).
 
-`uv run chemlean --sorries three_bodies/leaves/r2-g5-p2-equality-as-exact-energy-integral.chem.py`
-lists exactly these three. The repo-wide `--sorries` on `general_theorem.chem.py` is not run
+`uv run totum --sorries three_bodies/leaves/r2-g5-p2-equality-as-exact-energy-integral.totum.py`
+lists exactly these three. The repo-wide `--sorries` on `general_theorem.totum.py` is not run
 here, and nothing in this file changes it.
 
 ## 8. Verdict

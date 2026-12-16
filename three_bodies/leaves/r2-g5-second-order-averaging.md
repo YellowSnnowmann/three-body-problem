@@ -1,7 +1,7 @@
 # R2-G5. Second order averaging in H21 and its share of D0 C
 
 Round 2 leaf, serves G5-p4-terms. Kind: computation.
-Program: [r2-g5-second-order-averaging.chem.py](r2-g5-second-order-averaging.chem.py).
+Program: [r2-g5-second-order-averaging.totum.py](r2-g5-second-order-averaging.totum.py).
 
 **Status: proved-conditional, with a corrected statement.** The order counts are shown
 and checked on a toy in exact arithmetic. The estimates with explicit constants are shown
@@ -312,7 +312,7 @@ generators** (hypotheses Q1 to Q7 stand in for J2, J3); J6 is still open and onl
 
 ## 8. What the program checks
 
-[The program](r2-g5-second-order-averaging.chem.py) is in two parts, in exact rationals.
+[The program](r2-g5-second-order-averaging.totum.py) is in two parts, in exact rationals.
 
 * **A (toy).** The H21 scheme on the toy (inner angle and action, `H0 = I`, outer pair, `B` of weight
   3, `u6` of weight 6), run to weight 18 with the interaction scaled by 1, 2, 3 and split by degree in
@@ -324,7 +324,7 @@ generators** (hypotheses Q1 to Q7 stand in for J2, J3); J6 is still open and onl
   parameter points; the exponent count `12 - 3 - 3 = 6 < 5 + 1`. The grid is a test of my
   algebra, not a proof for all parameters; the hand bound in section 4 is the proof.
 
-`chemlean --sorries` lists three items: Q1 to Q7 for the real system, the rate facts of
+`totum --sorries` lists three items: Q1 to Q7 for the real system, the rate facts of
 note 183, the section time shift. They are the joins J-Q, J-rate, J-shift above. The checks do not
 show that the toy has the shape of the real system, and do not show Cauchy estimates (section 4 is
 by hand).

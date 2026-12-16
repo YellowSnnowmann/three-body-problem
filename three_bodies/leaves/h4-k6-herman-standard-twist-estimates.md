@@ -7,7 +7,7 @@ standard exact-twist KAM". It is node **(B)** of the five-leaf family of
 [h4-k6-herman-moser-complete-proof](h4-k6-herman-moser-complete-proof.md) (C), exactness is
 [h4-k6-herman-geometric-exactness](h4-k6-herman-geometric-exactness.md), and the transport to the
 section is [h4-k6-herman-darboux-transport](h4-k6-herman-darboux-transport.md). Program:
-[h4-k6-herman-standard-twist-estimates.chem.py](h4-k6-herman-standard-twist-estimates.chem.py).
+[h4-k6-herman-standard-twist-estimates.totum.py](h4-k6-herman-standard-twist-estimates.totum.py).
 
 **Status: reduced.** The differential geometry of this leaf — the flattened chart, the twist and its
 exact `nu`-scaling, the zero-on-every-circle step — is shown and proved, with the scalar
@@ -232,8 +232,8 @@ for `Omega`" are false and corrected.
 ## 7. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k6-herman-standard-twist-estimates.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-standard-twist-estimates.chem.py
+uv run totum three_bodies/leaves/h4-k6-herman-standard-twist-estimates.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k6-herman-standard-twist-estimates.totum.py
 ```
 
 The program checks the density identity, the twist value (2.1) and its bounds (2.2), the `nu`-scaling

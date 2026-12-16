@@ -3,7 +3,7 @@
 **Status: proved-conditional.** The scaling is exact and shown. The removal of `e0` in
 `[1/10, 9/10]` and `|h0| <= 4` is shown by hand. It rests on two sets of quoted estimates (H1,
 N18 below). No float run was made. The scalar arithmetic is checked in
-`r2-g1-drift-scaling-general-range.chem.py` (20 theorems checked, 2 named `sorry`, one per quoted set).
+`r2-g1-drift-scaling-general-range.totum.py` (20 theorems checked, 2 named `sorry`, one per quoted set).
 
 ## Joins made by reading, and sources
 
@@ -13,7 +13,7 @@ N18 below). No float run was made. The scalar arithmetic is checked in
 - `notes/87-b-grazing.md` sections 1 to 3: **read in full** (the whole note was printed).
   H1 and H2 below are its section 2 estimates, **quoted as given**.
 - `notes/18-b-kepler-mean.md`: **read in full** (sections 1 to 6). N18 below is its sections 2
-  and 3, **quoted as given**. Its scalar identity is run in `three_bodies/b_kepler_mean.chem.py`
+  and 3, **quoted as given**. Its scalar identity is run in `three_bodies/b_kepler_mean.totum.py`
   (ok, 3 theorems). The product-rule bounds of its section 3 are not recomputed.
 - `notes/41-b-matched-limits.md` section 1: read. Used only for the form of the `U` bound.
 - Hand joins (no program checks them): Newton's equations are invariant under Kepler scaling;
@@ -292,4 +292,4 @@ section 4, which costs `y^7` and is negligible.
 
 ## Files
 
-`three_bodies/leaves/r2-g1-drift-scaling-general-range.chem.py` (runs; 2 named sorries).
+`three_bodies/leaves/r2-g1-drift-scaling-general-range.totum.py` (runs; 2 named sorries).

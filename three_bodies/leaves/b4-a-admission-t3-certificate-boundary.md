@@ -2,8 +2,8 @@
 
 Serves node A (admission) residual `a-admission-r28`, and node T3 of [LEAF_B.md](../../LEAF_B.md)
 (the B half). Kind: reduction. Program:
-[b4-a-admission-t3-certificate-boundary.chem.py](b4-a-admission-t3-certificate-boundary.chem.py)
-(`uv run chemlean` prints `not finished (21 theorems; resting 9 on sorry, 6 on assumptions)`;
+[b4-a-admission-t3-certificate-boundary.totum.py](b4-a-admission-t3-certificate-boundary.totum.py)
+(`uv run totum` prints `not finished (21 theorems; resting 9 on sorry, 6 on assumptions)`;
 `--sorries` lists the nine names at the end).
 
 This leaf **supersedes** [r2-g9-t3-bounded-certificate-boundary](r2-g9-t3-bounded-certificate-boundary.md)
@@ -64,7 +64,7 @@ Hand joins (no program checks them):
 
 * **J1.** The flow is continuous, jointly in `(start, time)`, on the open set of states with all
   gaps positive (standard ODE theory, **not read**); "hit" means a gap `<= d`, the hit distance
-  fixed at the top of `general_theorem.chem.py` (lines 3 to 5, read). The later-hit test there
+  fixed at the top of `general_theorem.totum.py` (lines 3 to 5, read). The later-hit test there
   (lines 202 to 229) is conservative and is not used here.
 * **J2.** Liouville: the flow preserves Lebesgue measure, and the induced surface measure on a
   shell. Textbook, **not read**. Used only in the edge and Euler sections.
@@ -101,12 +101,12 @@ Hand joins (no program checks them):
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md` (T3 row, B to encounter, P and O tables), `CONTINUE.md`, `leaves/README.md`, `ROUND2.md` section g9-t3 | read |
-| `r2-g9-t3-bounded-certificate-boundary.md` and `.chem.py` | read in full; superseded for the boundary question |
+| `r2-g9-t3-bounded-certificate-boundary.md` and `.totum.py` | read in full; superseded for the boundary question |
 | `c4-t3-s2-l6-generic-rational-start-is-zariski-dense.md` | read in full |
 | `CORE-c4-t3.md` | read in full |
 | `b4-a-admission-t3-coverage-or-hardness.md` | read in full |
 | `c4-t3-s3-l2-positive-measure-soft-barrier.md` (Model S: a spiral flow with Zariski-dense orbits off a fixed point) | read; used only to check that no earlier leaf already gives an `N`-model |
-| `general_theorem.chem.py` lines 3 to 5 (hit distance `d`) and 202 to 229 (later-hit test) | read |
+| `general_theorem.totum.py` lines 3 to 5 (hit distance `d`) and 202 to 229 (later-hit test) | read |
 | Baire category, Liouville, Poincare recurrence, real algebraic geometry | textbook, **not read**, used as stated |
 | Bruns, Poincare, Moulton, KAM (Arnold, Fejoz), Chazy, Alekseev, Herman, Julliard-Tosel | **named only, not read**; nothing rests on them |
 
@@ -383,7 +383,7 @@ three-body field the barrier needs the Darboux polynomial of Proposition 8.
 | K5 | every uniform-part point has a box-compatible or Darboux boundary | Theorem 5(iii); fails for graphs in M1 |
 | Zinc | Prop 7 (Zariski hull) | the edge reduction |
 | Darb | Prop 8 (barrier needs a Darboux polynomial) | the barrier format of K5 |
-| Baire | Thm 1 (r28) — **discharged by hand** | nothing; kept as a sorry only because chemlean has no Baire category |
+| Baire | Thm 1 (r28) — **discharged by hand** | nothing; kept as a sorry only because totum has no Baire category |
 | Margin | Thm 2 — the general "uniform `n, delta`" claim is **refuted** | the strengthening of r28 |
 
 `K1`, `K3`, `K4`, `K5` (for the three-body flow) are statements that are not shown and not refuted
@@ -398,13 +398,13 @@ certificate. None of that is proved, and none of it is refuted.
   (Theorem 2): `n` holds, `delta` can fail.
 * It does not prove the rotation model's behaviour is realised by the three-body field.
 * It does not prove A1 or Dens (J6); it uses them by reading.
-* It does not run ruff, pytest, or `--sorries` on `general_theorem.chem.py`. It writes only the two
+* It does not run ruff, pytest, or `--sorries` on `general_theorem.totum.py`. It writes only the two
   files named at the top.
 
 ## Sorries listed by the program
 
 1. `a_bounded_open_set_has_a_dense_open_part_with_a_uniform_bound` — Theorem 1, hand proof in
-   Section 2 (r28, discharged by hand; chemlean has no Baire category).
+   Section 2 (r28, discharged by hand; totum has no Baire category).
 2. `a_finite_certificate_accepts_only_the_uniform_part` — Theorem 4, hand proof in Section 5.
 3. `the_zariski_hull_of_an_orbit_is_the_smallest_invariant_variety` — Proposition 7, Section 8.
 4. `a_barrier_with_a_bounded_region_needs_a_darboux_polynomial` — Proposition 8, Section 8 (J4).
@@ -420,9 +420,9 @@ Sorries 6 to 9 stand for **every case** and are not replaced by finitely many ca
 
 ## Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-a-admission-t3-certificate-boundary.chem.py`:
+* `uv run totum three_bodies/leaves/b4-a-admission-t3-certificate-boundary.totum.py`:
   `not finished (21 theorems; resting 9 on sorry, 6 on assumptions)`; no theorem false; of the 21
   theorems, 9 rest on a `sorry`, 6 rest on a `given`, and the remaining 6 are checked outright.
-* `uv run chemlean --sorries ...`: the nine names above.
-* Not run here: ruff on the whole tree, pytest, `general_theorem.chem.py --sorries` (deferred to
+* `uv run totum --sorries ...`: the nine names above.
+* Not run here: ruff on the whole tree, pytest, `general_theorem.totum.py --sorries` (deferred to
   the final judge). `uv run ruff check` and `ruff format --check` on this one file: clean.

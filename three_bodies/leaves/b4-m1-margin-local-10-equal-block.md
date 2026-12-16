@@ -2,7 +2,7 @@
 
 Residual id `m1-margin-r13` (equal-mass splitting; T1/T3/T4 of `c2-m1-b5`). Group
 `m1-margin`, node M1 outside H. Program:
-`b4-m1-margin-local-10-equal-block.chem.py` (16 theorems; `--sorries` lists 5 named
+`b4-m1-margin-local-10-equal-block.totum.py` (16 theorems; `--sorries` lists 5 named
 steps, section 8). Markdown: this file. **Nothing else was edited.**
 
 **Status: reduced, and sharper than b4/b5.** I do not prove the lemma and I do not refute
@@ -186,12 +186,12 @@ I name this rather than a start. The equal-mass fixed-pair OS+ orbit is **not** 
 | D | Ring radius, island half-width `dr = 2 r* sqrt(eps)`, the shift `2 omega r*`, the channel-angle difference `2 b/r*`. |
 | E | `H6b`, `H6c`, `H6d`, `H7`, `T4` as named `sorry`s, and the assembly. |
 
-Run: `uv run chemlean three_bodies/leaves/b4-m1-margin-local-10-equal-block.chem.py` gives
+Run: `uv run totum three_bodies/leaves/b4-m1-margin-local-10-equal-block.totum.py` gives
 "not finished (16 theorems; resting 6 on sorry, 2 on assumptions)". The "assumptions" are the
 `given` blocks of the every-case proofs. `--sorries` lists 5 named steps: `H6b`, `H6c`,
 `H6d`, `T4`, `H7`.
 
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` was **not** run; this leaf
+`uv run totum --sorries three_bodies/general_theorem.totum.py` was **not** run; this leaf
 edits no shared file and does not touch `what_is_left_is_open`.
 
 ## 8. What this does and does not do

@@ -2,7 +2,7 @@
 
 Serves node R of [`LEAF_B.md`](../../LEAF_B.md) (residual `r-return-r28`, "a5 completeness for R").
 Kind: interface / reduction. Program:
-[b4-r-return-a5-completeness-for-r.chem.py](b4-r-return-a5-completeness-for-r.chem.py)
+[b4-r-return-a5-completeness-for-r.totum.py](b4-r-return-a5-completeness-for-r.totum.py)
 (34 theorems; `--sorries` lists three, named in section 6).
 
 **Status: proved-conditional.** The lemma's tasks are discharged: the state scalars R reads are
@@ -45,12 +45,12 @@ Diophantine route that decides the start-side comparison does not run.
 | [`notes/180-b-moving-masses.md`](../notes/180-b-moving-masses.md) (the node-R outward-leg route) | **read in full** |
 | [r2-hypotheses-at-later-crossings.md](r2-hypotheses-at-later-crossings.md) | **read in full** |
 | [CORE-c3-p2.md](CORE-c3-p2.md) (the P2 verdict; section 1 the `Sigma^0_2` level, s2-l1 the equivalence) | **read in full** |
-| [b4-a-admission-kepler-critical-speed.md](b4-a-admission-kepler-critical-speed.md) and its `.chem.py` (Theorem O, the Diophantine Theorem D, the separation theorems) | **read in full** |
+| [b4-a-admission-kepler-critical-speed.md](b4-a-admission-kepler-critical-speed.md) and its `.totum.py` (Theorem O, the Diophantine Theorem D, the separation theorems) | **read in full** |
 | [c3-p2-s2-l1-decidable-iff-computable-separation.md](c3-p2-s2-l1-decidable-iff-computable-separation.md) (Theorem L1: the equivalence, both directions) | **read** (statement and the two directions) |
 | [p2-rational-start-diophantine.md](p2-rational-start-diophantine.md) (Prop. W, Theorem D, section 5 LATER) | **read** |
 | [b4-a-admission-global-p2-separation.md](b4-a-admission-global-p2-separation.md) | read in full |
-| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.chem.py` | **read in full** |
-| [b4-r-return-complete-kepler-interface.md](b4-r-return-complete-kepler-interface.md) and its `.chem.py` | **read in full** |
+| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.totum.py` | **read in full** |
+| [b4-r-return-complete-kepler-interface.md](b4-r-return-complete-kepler-interface.md) and its `.totum.py` | **read in full** |
 | [b4-a-admission-kepler-total-table.md](b4-a-admission-kepler-total-table.md) | read in full |
 | [a3-multiquad-reduction.md](a3-multiquad-reduction.md), [a4-sign-tower.md](a4-sign-tower.md), [a2-radical-sign-sound.md](a2-radical-sign-sound.md), `b_radical_sign.py` | read as files; not re-proved |
 | `what_could_be_kept_map.py` (`energy`, `_state`, `_row`) | read for those functions |
@@ -343,14 +343,14 @@ read (section 2). Neither can be discharged inside node R.
 ## 7. Program, sorries, checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-a5-completeness-for-r.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-a5-completeness-for-r.chem.py
-uv run ruff check three_bodies/leaves/b4-r-return-a5-completeness-for-r.chem.py
+uv run totum three_bodies/leaves/b4-r-return-a5-completeness-for-r.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-a5-completeness-for-r.totum.py
+uv run ruff check three_bodies/leaves/b4-r-return-a5-completeness-for-r.totum.py
 ```
 
 Results.
 
-* `chemlean ...chem.py` -> exit 0, `not finished (34 theorems; resting 3 on sorry, 24 on
+* `totum ...totum.py` -> exit 0, `not finished (34 theorems; resting 3 on sorry, 24 on
   assumptions)`. No theorem is false. The 24 "on assumptions" are the `given` domain hypotheses of
   the symbolic checks (including the separation hypothesis of 5.3), not extra axioms.
 * `--sorries` lists exactly three, all named: `the_critical_comparison_is_the_p2_separation_core`
@@ -358,8 +358,8 @@ Results.
   `the_reader_set_is_the_complete_reading_of_the_node_prose` (J4). No other step is open.
 * `ruff check` -> All checks passed; `ruff format --check` -> clean.
 
-No float run is used for any claim. No new proof rule is added; chemlean was not modified. The full
-test suite, `ruff check .` and `--sorries` on `general_theorem.chem.py` were not run (no file there
+No float run is used for any claim. No new proof rule is added; totum was not modified. The full
+test suite, `ruff check .` and `--sorries` on `general_theorem.totum.py` were not run (no file there
 changed); they belong to the final judge.
 
 ## 8. Residual coverage

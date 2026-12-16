@@ -1,4 +1,4 @@
-# Vector and exponential retry at chemlean ba63d6b4
+# Vector and exponential retry at totum ba63d6b4
 
 Run `wf_2a9c27a1-f22`. Fourteen author/independent-reviewer chains completed with
 28 agents and no agent errors. This was an already-running wind-down workflow.
@@ -6,7 +6,7 @@ No new attack workflow followed it.
 
 **No child or tree parent closed.** Nine targets produced independently reviewed,
 scoped candidate micro-packages. Five remained blocked. All candidate packages
-require fresh checks at the repaired chemlean revision `50ac9f02`; the separate
+require fresh checks at the repaired totum revision `50ac9f02`; the separate
 `*.50ac9f02-recheck.md` records and final wind-down log give those results.
 
 | Target | Independent verdict at ba63d6b4 |

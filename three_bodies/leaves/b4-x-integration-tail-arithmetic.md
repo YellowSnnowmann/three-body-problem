@@ -4,7 +4,7 @@ Group x-integration. Covers the inventory residuals **x-integration-r35** (S2 ta
 **x-integration-r36** (Q_II) and **x-integration-r57** (T_d). Serves Statement P of
 CORE-c5 / [c5-s2tail-C5](c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.md) and
 the tangency class of [c1-a4](c1-a4-tangency-class-has-no-open-certificate.md).
-Program: `b4-x-integration-tail-arithmetic.chem.py`.
+Program: `b4-x-integration-tail-arithmetic.totum.py`.
 
 ## Status
 
@@ -244,7 +244,7 @@ Read in this worktree: `CORE-c5-s2tail.md` (sections 1-6), `CORE-c1-drift.md` (s
 `LEAF_B.md`, `ROUND2.md`, `leaves/README.md`, `B-NONH-AUDIT.md` (sections 4, 11),
 `c5-s2tail-C5-...md` (full), `c5-s2tail-C4-...md` (full), `c1-a4-tangency-class-...md` (full),
 `c1-b3-isosceles-u-margin-iff-z-bounded.md` (full), `b4-x-integration-zero-energy.md` (full),
-`chemlean/docs/specs/language.md`. The chemlean programs of none of these were re-run here except
+`totum/docs/specs/language.md`. The totum programs of none of these were re-run here except
 this leaf's own.
 
 Quoted, not read: Meyer's theorem / Hasse-Minkowski (C5-a, section 3), Herman's ICM 1998 conjecture
@@ -272,14 +272,14 @@ A float run is a guess. This leaf uses none; every program number is an exact fr
 ## 10. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-tail-arithmetic.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-tail-arithmetic.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-x-integration-tail-arithmetic.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-tail-arithmetic.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-tail-arithmetic.totum.py
+uv run totum --evidence three_bodies/leaves/b4-x-integration-tail-arithmetic.totum.py
 ```
 
 The first reports `ok (18 theorems; resting 7 on assumptions)`. The 7 "assumptions" are the
 `given(...)` lines that let a law divide (for example `lam > 0`); no theorem rests on `sorry`.
 `--evidence` confirms that the 16 numerical theorems (both explicit starts, the barrier arithmetic,
 the assembled `P_spatial_is_false` and `T_d_has_a_rational_homographic_point`) rest on nothing but
-their own numbers. Not run: pytest, ruff, `--sorries` on `general_theorem.chem.py` (the final
+their own numbers. Not run: pytest, ruff, `--sorries` on `general_theorem.totum.py` (the final
 judge's job). No other file was edited; nothing was committed.

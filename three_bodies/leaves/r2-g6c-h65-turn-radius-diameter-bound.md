@@ -1,6 +1,6 @@
 # r2-g6c-h65-turn-radius-diameter-bound
 
-Leaf for H65 (round 2). Program: [chem.py](r2-g6c-h65-turn-radius-diameter-bound.chem.py).
+Leaf for H65 (round 2). Program: [chem.py](r2-g6c-h65-turn-radius-diameter-bound.totum.py).
 
 **Status: proved-conditional.** Every step is shown, given two inputs that are
 not proved here: equation (2) of H61 and the crossing exclusion of H64. Both
@@ -23,7 +23,7 @@ are hand proposals in note 185. Nothing here is stronger than they are.
 - J6. Every point of the prefix has 40 units of safe time in at least one
   direction (note 185 section 1 convention). A prefix of length 80 gives
   this; length 40 does not (see section 1, item 1).
-- J7. Chemlean checks only the scalar steps in section 3. The link from each
+- J7. Totum checks only the scalar steps in section 3. The link from each
   scalar step to the orbit is by reading.
 
 No float is used. Nothing here is a numerical run.
@@ -73,7 +73,7 @@ and below near `I = I_inf = 1`, this gives `t <= C1 xi_ph` at every point.
 For `M >= M0` we have `e <= 1/3`. At the turn
 `B_ph = H^2/(2 M^2) - K/M`. So with `Q = H^2/(2M)`, `-B_ph M = K - Q`, and
 `2Q = K(1+e)`. Then `K - Q = K(1-e)/2 >= K/3`.
-Chemlean: `binding_energy_at_a_radial_maximum`.
+Totum: `binding_energy_at_a_radial_maximum`.
 So `-B_ph >= K/(3M)` at the turn. Note that `H` here is the instantaneous
 outer angular momentum `|R x V|`. The radial equation holds at each time for
 it. Nothing is assumed conserved.
@@ -85,16 +85,16 @@ it. Nothing is assumed conserved.
 `error_term_is_small_relative_to_xi`. The turn value then satisfies
 `t_turn >= c1 y` with `c1 = rho K/6` after absorbing the factor
 `(I+I_inf)/(2 I^2 I_inf^2)` (bounded away from zero) into `c1`.
-Chemlean: `turn_value_of_t_is_at_least_a_fixed_multiple`.
+Totum: `turn_value_of_t_is_at_least_a_fixed_multiple`.
 
 **Step D. Choice of d.** Put `d = min(d0, t_turn/5)`. Then:
 
 - `d <= d0` and, if `d = t_turn/5`, then `5d = t_turn`.
 - `d >= h*`. If `d = d0` use `h* <= d0` for small `p`. If `d = t_turn/5`, then
   `d >= c1 y/5 >= c1 C h*/5 >= h*` when `C c1 >= 5`.
-  Chemlean: `d_is_at_least_the_cutoff`.
+  Totum: `d_is_at_least_the_cutoff`.
 - `d >= k y` with `k = min(d0 c, c1/5)`, where `c y <= 1` is J5 (`R >= c/p^2`
-  at the turn gives `M >= c/p^2`, so `y <= 1/c`). Chemlean:
+  at the turn gives `M >= c/p^2`, so `y <= 1/c`). Totum:
   `d_is_at_least_a_multiple_of_y`, `second_case_of_d`.
 
 So `h* <= d <= d0`, which is the range of H64.
@@ -127,7 +127,7 @@ The constants do not depend on the prefix. Take the union.
 
 ## 3. What was checked by program
 
-`uv run chemlean` on the chem file: 9 theorems, no failed proof. The scalar
+`uv run totum` on the chem file: 9 theorems, no failed proof. The scalar
 steps are `binding_energy_at_a_radial_maximum`,
 `turn_value_of_t_is_at_least_a_fixed_multiple`,
 `error_term_is_small_relative_to_xi`, `d_is_at_least_the_cutoff`,

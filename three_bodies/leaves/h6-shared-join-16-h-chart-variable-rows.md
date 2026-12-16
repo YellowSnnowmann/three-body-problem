@@ -17,10 +17,10 @@ of the band width `d`**. The task's three estimates are (SS1), (SS2) and (SS3); 
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step is
 shown below. There is no `sorry`, no join made only by reading, no open reduction and no missing
 case. The proof rests on the standard analysis base A of section A.2 (holomorphic derivative bound,
-and existence/displacement of a holomorphic ODE flow), which chemlean cannot check. By
+and existence/displacement of a holomorphic ODE flow), which totum cannot check. By
 [H-CLOSURE](H-CLOSURE.md) that is the same bar the consumer already records and the same analysis
 base [h4-k4-cnew-xi-weighted-lie-series](h4-k4-cnew-xi-weighted-lie-series.md) (J-xi) names. No
-chemlean rule is missing for this statement: it is a differential/analytic estimate, not a new rule
+totum rule is missing for this statement: it is a differential/analytic estimate, not a new rule
 of proof. Hence `strict_closed = false`; the residual is A-Cauchy and A-flow.
 
 ## The shared statement
@@ -89,7 +89,7 @@ not claim to close those occurrences; it closes the listed consumer's.
   [h6-shared-join-13-h-symplectic-pullback-field](h6-shared-join-13-h-symplectic-pullback-field.md):
   **read** as the analysis-base and status precedents; not premises.
 * [H-CLOSURE](H-CLOSURE.md): **read**, for the strict-closure rule.
-* The language spec [language.md](../../../chemlean/docs/specs/language.md): **read**, before
+* The language spec [language.md](../../../totum/docs/specs/language.md): **read**, before
   writing the companion program.
 * Note 183 was **not** read this pass; it is not used: nothing below needs the normal form's mean or
   rotation invariance, only the chart and the size of the generators. No external paper; no float
@@ -151,7 +151,7 @@ the tube, with `sup |X_G| <= delta_0/2`. Then its flow `Phi_v = exp(X_G)` exists
 and canonical for `|v| <= 1`, preserves `{xi = 0}` when `G` is `xi^3`-divisible, obeys the group law,
 and on that interval displaces every point by at most `sup |X_G| <= delta_0/2`. This is
 Picard–Lindelöf plus the variational equation and a Gronwall displacement bound; it is the kind of
-statement chemlean's `gronwall`/`reaches` bonds describe, recorded here rather than encoded.
+statement totum's `gronwall`/`reaches` bonds describe, recorded here rather than encoded.
 
 Both A1 and A2 are standard analysis, stated precisely; neither is a claim of this tree. The
 constants in A1, A2 are fixed chart numbers, free of `d`, because `d` is a width in the inner action
@@ -336,16 +336,16 @@ Take the setting of [h4-k4-cnew-traverse-end-energy-tests](h4-k4-cnew-traverse-e
   note assertion is used as a black box.
 * **No open reduction.** The proof is not reduced to another obligation.
 * **The exact blocker to `strict_closed`:** A1 (Cauchy's derivative estimate) and A2 (the
-  holomorphic flow: existence, canonicity, displacement) are analytic facts chemlean cannot check.
+  holomorphic flow: existence, canonicity, displacement) are analytic facts totum cannot check.
   This is the same bar [H-CLOSURE](H-CLOSURE.md) applies to J-xi and to the shared-join 5, 13, 14
-  files. No chemlean rule is needed for *this* statement — it is a differential estimate, not a new
-  rule of proof — so no chemlean PR is proposed. The right status is `proved` with
+  files. No totum rule is needed for *this* statement — it is a differential estimate, not a new
+  rule of proof — so no totum PR is proposed. The right status is `proved` with
   `strict_closed = false`, and the residual is A1-A2.
 
 ## G. Checks
 
 The companion program
-[h6-shared-join-16-h-chart-variable-rows.chem.py](h6-shared-join-16-h-chart-variable-rows.chem.py)
+[h6-shared-join-16-h-chart-variable-rows.totum.py](h6-shared-join-16-h-chart-variable-rows.totum.py)
 checks only finite exact algebra:
 
 * the quadrupole weight `1/R^3 = p^6 xi^3` from `xi p^2 R = 1`;
@@ -361,11 +361,11 @@ It does not check the analytic inequalities of A1/A2 or the recursion (4); those
 
 Exact commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-16-h-chart-variable-rows.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-16-h-chart-variable-rows.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-16-h-chart-variable-rows.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-16-h-chart-variable-rows.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-16-h-chart-variable-rows.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-16-h-chart-variable-rows.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-16-h-chart-variable-rows.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-16-h-chart-variable-rows.totum.py
 
-No float run is made. `--sorries` on `general_theorem.chem.py` was not run: this leaf edits no file
+No float run is made. `--sorries` on `general_theorem.totum.py` was not run: this leaf edits no file
 that program imports. Only the two files named in the task were written; no other file was edited
 and nothing was committed.

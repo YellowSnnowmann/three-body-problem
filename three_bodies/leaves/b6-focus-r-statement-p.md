@@ -4,7 +4,7 @@ Parent R of [LEAF_B.md](../../LEAF_B.md) (row R), child **Statement P**: *the su
 circular first-leg separator.* Exact residual: **prove the exact circular first-leg separator with
 a computable decision, not only an enclosure.**
 
-Program: [b6-focus-r-statement-p.chem.py](b6-focus-r-statement-p.chem.py). `uv run chemlean`
+Program: [b6-focus-r-statement-p.totum.py](b6-focus-r-statement-p.totum.py). `uv run totum`
 prints `ok (27 theorems; resting 8 on assumptions)`; `--sorries` lists **no sorry**. The eight
 assumptions are the `given(...)` hypotheses of the conditional steps (sign stability, the
 uniform-margin implications, the vanishing-margin step, the ring-average no-common-zero, the
@@ -215,7 +215,7 @@ finite cascade but still needs the uniform margin beyond order nine. None is don
 | [r2-g6-r-circular-below-threshold-obstruction](r2-g6-r-circular-below-threshold-obstruction.md) (Statement P as posed, Prop D/D'), [b4-r-return-p2-boundary-interface](b4-r-return-p2-boundary-interface.md) | **read** (P as posed; `Sigma = {B_inf = 0}`) |
 | the three attempts [a1](b6-focus-r-statement-p-a1.md), [a2](b6-focus-r-statement-p-a2.md), [a3](b6-focus-r-statement-p-a3.md) and their programs | **read in full** |
 | `LEAF_B.md` rows R, P1-P3; `three_bodies/leaves/README.md` | read |
-| `chemlean/docs/specs/language.md` and the `@theorem`/`given`/`show` rules | read |
+| `totum/docs/specs/language.md` and the `@theorem`/`given`/`show` rules | read |
 | notes 125, 129, 130, 131, 132, 178, 180, 181, 182, 41 | **not read directly.** Used only as quoted in the leaves above; nothing here rests on their content beyond what those leaves state. |
 | any paper outside the repo | none read, none used |
 
@@ -244,23 +244,23 @@ No float run is used; every number in the program is an exact `Fraction`. No gri
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b6-focus-r-statement-p.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-statement-p.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-r-statement-p.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-statement-p.chem.py
+uv run totum three_bodies/leaves/b6-focus-r-statement-p.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-statement-p.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-r-statement-p.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-statement-p.totum.py
 ```
 
 Recorded exactly (run 2026-12-13 in this worktree):
 
 ```text
-b6-focus-r-statement-p.chem.py: ok (27 theorems; resting 8 on assumptions)
-b6-focus-r-statement-p.chem.py: ok (27 theorems; resting 8 on assumptions)
+b6-focus-r-statement-p.totum.py: ok (27 theorems; resting 8 on assumptions)
+b6-focus-r-statement-p.totum.py: ok (27 theorems; resting 8 on assumptions)
 All checks passed!
 1 file already formatted
 ```
 
 `--sorries` lists **no sorry**. The eight assumptions are the `given(...)` hypotheses of the
-conditional steps, not open steps. `general_theorem.chem.py --sorries` was not run: no file it
+conditional steps, not open steps. `general_theorem.totum.py --sorries` was not run: no file it
 depends on changed. This canonical verdict edits no sibling leaf and makes no commit.
 
 ## 11. What is shown, and what is not

@@ -7,13 +7,13 @@ Scope. Child **O1** of parent **O** in [`LEAF_B.md`](../../../LEAF_B.md): "An ex
 proposed infinite itinerary. Prove every chosen excursion returns safely and the intervening
 times tend to infinity." The carrying leaf is
 [`b4-o-oscillatory-a1-rational-start.md`](b4-o-oscillatory-a1-rational-start.md) and its program
-[`b4-o-oscillatory-a1-rational-start.chem.py`](b4-o-oscillatory-a1-rational-start.chem.py). Read
+[`b4-o-oscillatory-a1-rational-start.totum.py`](b4-o-oscillatory-a1-rational-start.totum.py). Read
 also, and only for the blockers and the level arithmetic, the directly linked dependency
 [`b4-o-oscillatory-cycle-rational-entry.md`](b4-o-oscillatory-cycle-rational-entry.md) and its
 program: its Lemma L items 3-4 (the rational/multiquadratic level) and J-entry (the entry test).
 No other leaf was opened. No paper was read.
 
-Program facts used, confirmed by running it: `uv run chemlean` prints
+Program facts used, confirmed by running it: `uv run totum` prints
 `not finished (12 theorems; resting 5 on sorry, 9 on assumptions)`. `--sorries` names exactly
 `nonzero_integer_is_at_least_one`, `no_integers_solve_P2_plus_R2_eq_3W2`,
 `the_gauss_map_lowers_the_denominator`. None is discharged here. The linked program prints
@@ -175,14 +175,14 @@ these identities are dropped (O1-D11 to O1-D13).
   analysis. Only the pointwise inequalities O1-07 and O1-08 are eligible.
 - **O1-D08 — eventual satisfaction of the no-Zeno side condition.** The existence of `k` with
   `s(k-1) >= 2(c+1)` from `s > 0`, `c >= 0`, and the actual `S1, lam` of the rule set. Needs an
-  Archimedean/ceiling selection (no current chemlean construct) and depends on O1-D02. Only the
+  Archimedean/ceiling selection (no current totum construct) and depends on O1-D02. Only the
   positivity of `s, c` (O1-05, O1-06) and the conditional inequality (O1-07) are eligible.
 - **O1-D09 — peak divergence as a limit statement.** "For every bound some return peak exceeds
   it" requires selecting the trip index `j`, identifying the peak with the rule-set lower bound,
   and the assembly. External analysis; also O2's claim, not O1's. The pointwise window, ratio,
   and target rows O1-09 to O1-11 are eligible.
 - **O1-D10 — integrality `nonzero_integer_is_at_least_one`:** a nonzero whole number has square
-  at least `1`, used to turn `a q != b p` into `(a q - b p)^2 >= 1`. chemlean has no
+  at least `1`, used to turn `a q != b p` into `(a q - b p)^2 >= 1`. totum has no
   integer/discreteness term former; the leaf itself carries it as a named `sorry` (program line
   117). Not a rational-algebra identity.
 - **O1-D11 — `no_integers_solve_P2_plus_R2_eq_3W2`:** no nonzero integers with

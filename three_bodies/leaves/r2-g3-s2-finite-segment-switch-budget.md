@@ -1,9 +1,9 @@
 # R2 / G3 / S2: a finite switch budget on a finite segment
 
-Serves `g3-s2`. Kind: reduction. Program: `r2-g3-s2-finite-segment-switch-budget.chem.py`
+Serves `g3-s2`. Kind: reduction. Program: `r2-g3-s2-finite-segment-switch-budget.totum.py`
 (6 theorems, 1 named sorry, 5 resting on assumptions; `--sorries` lists the one).
 
-**Status: proved-conditional.** The inequalities are shown (algebra in chemlean, the rest by
+**Status: proved-conditional.** The inequalities are shown (algebra in totum, the rest by
 hand). They rest on the dwell-time leaf, and on one hypothesis that this leaf does not prove: a
 uniform loss c per switch. The statement as given needs one correction (section 3, point 1).
 It closes only the **finite-segment half**. For an infinite tail nothing follows (section 5).
@@ -135,11 +135,11 @@ changes is finite, is still needed there.
 
 - H1 to H3 are hypotheses, with no derivation of c or of the no-loss-in-flow step. Named sorry
   `per_switch_loss_c` in the program.
-- The dwell-time lemma is used from its own leaf, not re-run. Its chemlean file is separate.
+- The dwell-time lemma is used from its own leaf, not re-run. Its totum file is separate.
 - No test suite and no ruff were run, by instruction. Only this program was run:
 
-      uv run chemlean three_bodies/leaves/r2-g3-s2-finite-segment-switch-budget.chem.py
-      uv run chemlean --sorries three_bodies/leaves/r2-g3-s2-finite-segment-switch-budget.chem.py
+      uv run totum three_bodies/leaves/r2-g3-s2-finite-segment-switch-budget.totum.py
+      uv run totum --sorries three_bodies/leaves/r2-g3-s2-finite-segment-switch-budget.totum.py
 
   The first reports 6 theorems, 1 resting on a sorry, 5 on assumptions. The second lists
   `the_per_switch_loss_is_a_hypothesis`.

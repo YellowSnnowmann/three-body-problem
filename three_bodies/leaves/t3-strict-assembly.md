@@ -1,17 +1,17 @@
 # t3-strict-assembly: strict-assembly attempt for child T3 of parent T
 
 Date: 2026-12-14. Assembly author's report. **No consumer program is written**: the child cannot
-be made strict by composing existing strict results, so a `.chem.py` here would be a fake consumer.
+be made strict by composing existing strict results, so a `.totum.py` here would be a fake consumer.
 This file classifies T3 exactly and lists what remains. No existing proof, program, ledger or
-chemlean file was edited; no new chemlean rule is used; nothing is committed.
+totum file was edited; no new totum rule is used; nothing is committed.
 
 ## Classification: `math-open`
 
-T3 is **not** `strict` and not closable by a missing chemlean feature alone. It is `math-open`.
+T3 is **not** `strict` and not closable by a missing totum feature alone. It is `math-open`.
 The `CHEMLEAN-GAP-MAP.md` tag for T3 is `OD PF SJ MO` (ode-flow, program-formula, source-join,
-math-open). The chemlean features `ode-flow` and `program-formula` are genuinely needed, but
+math-open). The totum features `ode-flow` and `program-formula` are genuinely needed, but
 filling them would still leave open dynamical and arithmetic statements and unread sources, so
-the exact classification is `math-open`, not `missing-chemlean-feature`. `strict_closed = false`.
+the exact classification is `math-open`, not `missing-totum-feature`. `strict_closed = false`.
 
 ## The exact child statement
 
@@ -44,7 +44,7 @@ T3-14. So the strict set supplies 4 of 15 eligible obligations and none of the d
 
 ## Why the four strict leaves cannot be composed into T3
 
-Chemlean composes theorem by theorem: a consumer `using`/`where` these programs would conclude
+Totum composes theorem by theorem: a consumer `using`/`where` these programs would conclude
 only the conjunction of `A_K ∩ X = K`, `Acc ⊆ A_K`, the Collatz shadow, and the `Dense/H0`
 dichotomy. That conjunction does **not** entail "there exist decidable `V_B, V_P, V_O` complete
 and sound on all of `X`". The gap between the conjunction and the child statement is exactly the
@@ -87,12 +87,12 @@ Dropped content, each still an open clause of the exact statement (with reason):
 
 ## Needed features (insufficient alone)
 
-- **chemlean `ode-flow`** — for `D5`, `D6`, `D19`; the validated integration and escape tests.
-- **chemlean `program-formula`** — for the model-to-code joins around `V_K` and `D4`.
+- **totum `ode-flow`** — for `D5`, `D6`, `D19`; the validated integration and escape tests.
+- **totum `program-formula`** — for the model-to-code joins around `V_K` and `D4`.
 - **Source reads** — Chazy (1922), Herman (ICM 1998) and Julliard-Tosel, Pila-Wilkie and Bruns,
   notes 5 and 27, GMPS (2022). Each is currently quoted, not read, and nothing rests on it.
 - **Open mathematics** — `D4`, `D13`, `D15`, `D16` must be decided by a proof, not by a rule;
-  these are why the classification is `math-open` rather than `missing-chemlean-feature`.
+  these are why the classification is `math-open` rather than `missing-totum-feature`.
 
 ## Joins made by reading, and sources
 
@@ -103,7 +103,7 @@ open content already rests on the named joins `J3`, `J5`, `J1`, `J2`, `J-S3`, `J
 `J-N27`, `J-P3`, `J6`, `J7`, all unchanged and all still open.
 
 Sources opened and read this session: `LEAF_B.md` rows T and T3, `b4-t-termination-coverage.md`
-and its `.chem.py`, `M2-PARENT-INVENTORY.md`, `M2-STRICT-REGISTRY.md`, `CHEMLEAN-GAP-MAP.md`,
+and its `.totum.py`, `M2-PARENT-INVENTORY.md`, `M2-STRICT-REGISTRY.md`, `CHEMLEAN-GAP-MAP.md`,
 `m1-extract-t3.md`, and the four micro-leaf `.md` files `m2-g1207`, `m2-g1337`, `m2-g0949`,
 `m2-g0366` with their programs. Sources quoted, not read: Chazy, Herman, Julliard-Tosel, Bruns,
 Pila-Wilkie, GMPS, notes 5 and 27; nothing here rests on them.
@@ -113,13 +113,13 @@ Pila-Wilkie, GMPS, notes 5 and 27; nothing here rests on them.
 No new program was written, so there is no new program to check. The consumed programs were run
 fresh:
 
-- `uv run chemlean` on `m2-g0366.chem.py`, `m2-g0949.chem.py`, `m2-g1207.chem.py`,
-  `m2-g1337.chem.py`: all exit 0 (`ok (8 / 7 / 3 / 10 theorems)`); `g1207` rests 2 of 3 on its
+- `uv run totum` on `m2-g0366.totum.py`, `m2-g0949.totum.py`, `m2-g1207.totum.py`,
+  `m2-g1337.totum.py`: all exit 0 (`ok (8 / 7 / 3 / 10 theorems)`); `g1207` rests 2 of 3 on its
   stated antecedents.
-- `uv run chemlean three_bodies/leaves/b4-t-termination-coverage.chem.py`: exit 0,
+- `uv run totum three_bodies/leaves/b4-t-termination-coverage.totum.py`: exit 0,
   `3 theorems proved by finite search / exact check`, `not finished (14 theorems; resting 11 on
   sorry)`.
-- `uv run chemlean --sorries three_bodies/leaves/b4-t-termination-coverage.chem.py`: exit 0,
+- `uv run totum --sorries three_bodies/leaves/b4-t-termination-coverage.totum.py`: exit 0,
   lists the same 11 named gaps: `chazy_trichotomy_on_X`, `witness_search_is_semidecision`,
   `flow_computable_on_X`, `escape_two_quantifiers`, `reduced_herman_on_M_full`, `h0_Mc`,
   `vx_is_computable_from_the_start`, `no_certificate_outside_kepler_homographic_sitnikov`,

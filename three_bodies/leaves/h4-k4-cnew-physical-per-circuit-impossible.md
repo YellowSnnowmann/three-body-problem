@@ -2,8 +2,8 @@
 
 Round 4 leaf, serves k4-cnew (the H3/H4 barrier reading) and the class-C consumers of H5.
 Kind: impossibility (a refutation carried through to its consequences). Escalation attempt 2; repair round 2 applies the independent verdict's cosmetic fixes.
-Program: [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py).
-`uv run chemlean` on it says "not finished (24 theorems; resting 3 on sorry, 19 on assumptions)".
+Program: [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py).
+`uv run totum` on it says "not finished (24 theorems; resting 3 on sorry, 19 on assumptions)".
 `--sorries` lists exactly S-SHIFT, S-ROWS and the collecting theorem, and nothing else.
 `uv run ruff check` and `uv run ruff format --check` on the program: both clean.
 
@@ -205,7 +205,7 @@ Both are read at the SAME advance `A`, hence at the SAME slow data, with `lam_0`
 
 The program checks the sign statement (`nondegenerate_advance_gives_both_signs_of_the_bracket`),
 taking `cA` as an unknown. The values (3.1), (3.2) themselves are not proved: they rest on the
-hand join J-TRIG, not machine-checked because chemlean's `cos` carries a bound at `pi`, so
+hand join J-TRIG, not machine-checked because totum's `cos` carries a bound at `pi`, so
 `cos(pi) == -1` is an error, not a check. The first attempt's two vacuous placeholders
 (`show(cA - 1 == cA - 1)` and `show(-cA + 1 == 1 - cA)`) were listed among proved statements; they
 are removed, and the program now claims only the sign consequence.
@@ -478,9 +478,9 @@ The non-constancy of the advance is now proved (section 4), modulo the outer-Kep
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-physical-per-circuit-impossible.chem.py`:
+`uv run totum three_bodies/leaves/h4-k4-cnew-physical-per-circuit-impossible.totum.py`:
 exit 0, "not finished (24 theorems; resting 3 on sorry, 19 on assumptions)"; the `@main` function
-prints the eight-line summary. `uv run chemlean --sorries ...`: exit 0, lists exactly
+prints the eight-line summary. `uv run totum --sorries ...`: exit 0, lists exactly
 `S_SHIFT_the_section_shift_is_the_ripple_of_the_physical_C`,
 `S_ROWS_the_new_variable_has_the_refined_row`, and the collecting theorem
 `the_physical_per_circuit_impossibility_collects_the_steps`, and nothing else. `uv run ruff check`
@@ -494,7 +494,7 @@ the combined error `|d + eps| <= M p^3`,
 the Kepler-spread arithmetic `c0/p^3 >= PI`, the static both-signs and the oscillation size
 `2 A_delta p^5 - 2 M p^6`, the average sign, the telescoping sum, the `O(p^5)` total shift,
 `p^5 > p^13`, and the between-sections exponent count. The full pytest suite and
-`general_theorem.chem.py --sorries` were NOT run (full-repo checks belong to the final judge; this
+`general_theorem.totum.py --sorries` were NOT run (full-repo checks belong to the final judge; this
 leaf imports nothing it edits). Only the two owned files were written; no round-1/2/3 leaf and no
 file outside them was edited; nothing was committed; the main checkout, other worktrees,
-`/home/ubuntu/work/three-body-polar` and chemlean were untouched.
+`/home/ubuntu/work/three-body-polar` and totum were untouched.

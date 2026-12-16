@@ -1,7 +1,7 @@
 # r3-k8-topology-audit-global-extension: which topology H still needs
 
 Round 3 leaf of K8 (topology), kind reduction. Program:
-[r3-k8-topology-audit-global-extension.chem.py](r3-k8-topology-audit-global-extension.chem.py)
+[r3-k8-topology-audit-global-extension.totum.py](r3-k8-topology-audit-global-extension.totum.py)
 (15 theorems; 5 rest on a named `sorry`, 8 on stated assumptions).
 
 **Verdict: reduced, and sharper than the first pass.** This is a reading audit,
@@ -329,7 +329,7 @@ Topological statements on the path: Q4 and the IVT. Nothing else.
 
 ## 8. Sorries and checks
 
-`uv run chemlean three_bodies/leaves/r3-k8-topology-audit-global-extension.chem.py`
+`uv run totum three_bodies/leaves/r3-k8-topology-audit-global-extension.totum.py`
 prints the two summary lines and reports "not finished (15 theorems; resting 5 on
 sorry, 8 on assumptions)". `--sorries` lists five:
 
@@ -341,8 +341,8 @@ sorry, 8 on assumptions)". `--sorries` lists five:
    rule (proved by hand in section 4, item 1).
 5. `herman_translated_graph_theorem`: Q6.
 
-I did not run `--sorries` on `general_theorem.chem.py`, the test suite, or ruff.
-No file that `general_theorem.chem.py` uses is touched. No float run is used.
+I did not run `--sorries` on `general_theorem.totum.py`, the test suite, or ruff.
+No file that `general_theorem.totum.py` uses is touched. No float run is used.
 
 ## 9. Edits that follow, to be made elsewhere (not made here)
 

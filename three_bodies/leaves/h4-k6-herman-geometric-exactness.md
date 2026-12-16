@@ -1,7 +1,7 @@
 # h4-k6-herman-geometric-exactness: the return is exact on the band from the orbit-segment geometry
 
 Leaf of k6-herman in [H-ROUND3.md](H-ROUND3.md), kind new-math. Program:
-[h4-k6-herman-geometric-exactness.chem.py](h4-k6-herman-geometric-exactness.chem.py).
+[h4-k6-herman-geometric-exactness.totum.py](h4-k6-herman-geometric-exactness.totum.py).
 
 **Verdict: proved-conditional.** The logical chain is shown in full: the
 band and the required orbit segments lie in the chart domain `U`; the slice
@@ -168,7 +168,7 @@ has a nonzero component perpendicular to `L`, and
 `|s x L|^2 = rho^2 |s|^2 |h|^2 (1 - c^2) >= (3/4) rho^2 |s|^2 |h|^2 > 0`.
 
 *Proof.* Exact identity `|s x L|^2 = rho^2 (|s|^2 |h|^2 - (s.h)^2)` when
-`L = s + rho h` (checked in h42-exact-reduced-return; chemlean
+`L = s + rho h` (checked in h42-exact-reduced-return; totum
 `the_perpendicular_part_squares_to_the_sine_squared`). Factor
 `|s|^2 |h|^2 - (s.h)^2 = |s|^2 |h|^2 (1 - c^2) >= (3/4) |s|^2 |h|^2` for
 `|c| <= 1/2`. By Claim 2.1 `|s| >= 0.93 > 0` and `H > 0`, so `|h| = H > 0`.
@@ -190,7 +190,7 @@ Three inputs, all read:
   the averaged chart `(q', u', Y', V')` the rotation generator is
   `J' = L' o Psi^{-1} = J`, the slice and the section have the same form, and
   `alpha' = u'.dq' + rho V'.dY'` is rotation-invariant with `alpha'(X_J) = J`.
-  Quoted from note 183; not rechecked. Checked in chemlean here only the
+  Quoted from note 183; not rechecked. Checked in totum here only the
   component identity `alpha(X_J) = J` (section 5).
 - **`|L|` fixed (J4).** `L = l` on the section, `|l| = rho sqrt(K)/p > 0`.
   Rotation about `n` acts freely on `{L = l}` (a point fixed by a nontrivial
@@ -277,7 +277,7 @@ exactness is a pointwise identity, not a quantised one.
 `integral_{Phi ∘ gamma_i} theta = integral_{gamma_i} Phi^*theta`; subtracting,
 the difference is `sum_i integral_{gamma_i} dW = sum_i [W(gamma(t_{i+1})) - W(gamma(t_i))]`
 by the fundamental theorem of calculus, which telescopes to
-`W(gamma(1)) - W(gamma(0)) = 0`. QED (chemlean
+`W(gamma(1)) - W(gamma(0)) = 0`. QED (totum
 `a_closed_loop_of_three_pieces_has_zero_period_of_an_exact_form`).
 
 **Claim 6.2 (flux is loop-independent).** `d(theta) = omega|_M` (naturality of
@@ -362,7 +362,7 @@ Not shown (named joins, none checked by a program):
   comparing its period against the positive density) is not proved here; it is
   the k8/Herman assembly, and it uses Claim 6.2 plus the density.
 
-**Named `sorry` in the program (textbook facts chemlean cannot state):**
+**Named `sorry` in the program (textbook facts totum cannot state):**
 `cartan_step` (Cartan's formula) and `lifted_angle_lands_on_the_slice` (the
 path lift in the circle). Two further theorems rest on them by use:
 `exactness_gives_zero_flux_with_no_quantum` and
@@ -374,8 +374,8 @@ are all checked exactly by `show`, not `sorry`.
 
 ## 9. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-geometric-exactness.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-geometric-exactness.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-geometric-exactness.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-geometric-exactness.totum.py
 
 Result: no false claim; "not finished (14 theorems; resting 4 on sorry, 11 on
 assumptions)". `--sorries` lists two named steps: `cartan_step` (Cartan's
@@ -387,5 +387,5 @@ algebra or exact arithmetic. The `@main` prints
 
 Ruff on this one file passes (`uv run ruff check` and `uv run ruff format --check`,
 both clean). Not run: the full test suite and `--sorries` on
-`three_bodies/general_theorem.chem.py` (this leaf is not linked from it); these
+`three_bodies/general_theorem.totum.py` (this leaf is not linked from it); these
 belong to the final judge. No file outside the two owned by this leaf was edited.

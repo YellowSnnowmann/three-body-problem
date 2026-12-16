@@ -25,9 +25,9 @@ is stated, and it is a theorem here.
 | `m2-frozen-reduces-to-M1.md`, sections 1 to 7 | read (section 5 in full in round 2, for the tide and far-force bounds) |
 | `r2-g3-s2-caseII-trip-energy-exchange.md` | read; cited in section 8.5 only, nothing rests on it |
 | `LEAF_B.md`, section "B to the encounter problems" | read |
-| `the_end_state.chem.py`, the reduction and S1 | read |
-| `what_staying_rests_on.chem.py`, `at_a_turn_the_pair_keeps_back` | docstring read; not re-proved; nothing here rests on it |
-| `general_theorem.chem.py` classification (three kinds) | read through `LEAF_B.md`; not used in the proofs below |
+| `the_end_state.totum.py`, the reduction and S1 | read |
+| `what_staying_rests_on.totum.py`, `at_a_turn_the_pair_keeps_back` | docstring read; not re-proved; nothing here rests on it |
+| `general_theorem.totum.py` classification (three kinds) | read through `LEAF_B.md`; not used in the proofs below |
 | Note 107, sections 1, 2, 4 | read through the m2 leaf only. Not reopened. |
 
 No outside paper. The O literature (Sitnikov, Chazy, Alekseev, Llibre and Simo) is
@@ -36,7 +36,7 @@ named only for the open question and **not read**. Nothing rests on it.
 Round 2 uses no further outside source. It takes the tide and far-force bounds from section 5 of the
 m2 leaf (read), and cites `r2-g3-s2-caseII-trip-energy-exchange.md` (read) in its last remark only.
 
-Joins that no program checks (all seven are `sorry` in the `.chem.py`; J5 to J7 are round 2):
+Joins that no program checks (all seven are `sorry` in the `.totum.py`; J5 to J7 are round 2):
 
 1. **J1.** Note 107: on a safe prefix, the gate gives r_ij <= b. (Same as the m2 leaf.)
 2. **J2.** The Jacobi equations, and R R'' = |Q'|^2 - R'^2 + Q.Q''. Hand calculus, below.
@@ -395,8 +395,8 @@ Neither is shown here.
 ## 9. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.chem.py
+uv run totum three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.totum.py
 ~~~
 
 The first runs with no false claim: 33 theorems, 14 resting on a sorry, 24 on assumptions.

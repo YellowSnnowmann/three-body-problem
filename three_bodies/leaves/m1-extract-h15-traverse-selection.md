@@ -3,14 +3,14 @@
 **Scope.** Child **h15-traverse-selection** of the H1 subnode in
 [`LEAF_B.md`](../../LEAF_B.md). The child is carried by
 [`h15-traverse-selection.md`](h15-traverse-selection.md) and its program
-[`h15-traverse-selection.chem.py`](h15-traverse-selection.chem.py). This is a
-ledger, not a proof. It writes no chemlean program, edits no existing file, and
+[`h15-traverse-selection.totum.py`](h15-traverse-selection.totum.py). This is a
+ledger, not a proof. It writes no totum program, edits no existing file, and
 closes no node. h15 stays **OPEN**. Nothing here declares a strict closure.
 
 **Sources, and read status.**
 
 - Read in full: `h15-traverse-selection.md` (307 lines) and
-  `h15-traverse-selection.chem.py` (218 lines).
+  `h15-traverse-selection.totum.py` (218 lines).
 - Read as the directly linked dependency ledgers needed for the blockers J3 and
   J6: the statement and join sections of
   [`h11-diameter-from-spin.md`](h11-diameter-from-spin.md) (its J1 to J3, which
@@ -286,7 +286,7 @@ h313; h16 rests on the H21 black box of note 183. E19 and E20 take
 
 **D07 — The traverse lemma of section 3.** The least and greatest elements of
 closed bounded sets of reals, and the intermediate-value selection of `t1`,
-`t2`. External analysis: completeness of the reals, which chemlean has no sets
+`t2`. External analysis: completeness of the reals, which totum has no sets
 for. The h15 program marks it `sorry` (`traverse_exists_from_intermediate_values`).
 
 **D08 — The existence of the traverse times `t1, t2, s1, s2` and the strict

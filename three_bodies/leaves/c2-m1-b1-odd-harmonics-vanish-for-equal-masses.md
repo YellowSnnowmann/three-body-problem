@@ -1,7 +1,7 @@
 # c2-m1-b1: odd harmonics vanish for equal inner masses
 
 **Status: proved-conditional, and the statement is corrected in two places.** Program:
-`c2-m1-b1-odd-harmonics-vanish-for-equal-masses.chem.py` (14 theorems pass; `--sorries` lists 3,
+`c2-m1-b1-odd-harmonics-vanish-for-equal-masses.totum.py` (14 theorems pass; `--sorries` lists 3,
 named in section 7). Every number below is exact. No float run was used.
 
 ## 0. Joins by reading, and sources
@@ -185,7 +185,7 @@ the `l`-modes mixed; a chart in `lambda` near the circle has odd `lambda`-modes 
 
 ## 7. What the program shows, and the `sorry`s
 
-Run `uv run chemlean <file>` and `uv run chemlean --sorries <file>`. 14 theorems pass, 3 rest on `sorry`:
+Run `uv run totum <file>` and `uv run totum --sorries <file>`. 14 theorems pass, 3 rest on `sorry`:
 
 | theorem | content |
 | --- | --- |

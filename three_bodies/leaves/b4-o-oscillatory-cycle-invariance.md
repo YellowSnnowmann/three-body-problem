@@ -4,7 +4,7 @@
 Serves the O group of `LEAF_B.md` (rows O1, O2, O3); kind: new-math (tractability
 1 of 5). Covers the inventory residuals **o-oscillatory-r3**, **o-oscillatory-r4**,
 **o-oscillatory-r18**, **o-oscillatory-r32**. Program:
-`b4-o-oscillatory-cycle-invariance.chem.py`.
+`b4-o-oscillatory-cycle-invariance.totum.py`.
 
 Status: **reduced.** The lemma is the existence half of the O route: build a
 semialgebraic first-return rule set `N` through a prescribed rational `x0`, prove the
@@ -322,20 +322,20 @@ No dependency of this lemma on `H` is claimed.
    a semialgebraic `N`; the gap (K2) is not bridged.
 4. **J-trans, J-cont** as joins; **J-semi** quoted.
 
-`uv run chemlean` on the program prints `not finished (11 theorems; resting 3 on
+`uv run totum` on the program prints `not finished (11 theorems; resting 3 on
 sorry, 7 on assumptions)` and its `@main` prints the growth line first. `--sorries`
 lists exactly the two named `sorry`s
 `the_semialgebraic_markov_partition_exists` (the saturated box cover (COV), Theorem C)
 and `the_escape_boundary_is_reached` (a rational point on the invariant set, Theorem A),
-each "waiting for" the assembly `the_oscillatory_cycle_invariance`. `general_theorem.chem.py`
+each "waiting for" the assembly `the_oscillatory_cycle_invariance`. `general_theorem.totum.py`
 was not touched, so its `--sorries` list is unchanged and was not run here.
 
 ## 9. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-cycle-invariance.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-cycle-invariance.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-cycle-invariance.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-cycle-invariance.totum.py
 ```
 
 Results are the ones printed in the program header. Full checks (ruff, pytest,
-`--sorries` on `general_theorem.chem.py`) are deferred to the final judge.
+`--sorries` on `general_theorem.totum.py`) are deferred to the final judge.

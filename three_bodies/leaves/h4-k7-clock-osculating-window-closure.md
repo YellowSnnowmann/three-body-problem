@@ -16,8 +16,8 @@ reversal of a solution and the transport of hypothesis (1) are shown by hand bel
 Under the strict closure rule (a second agent, no `sorry`, no read-only join, no open reduction)
 the leaf is **not closed**, because `N` is not proved here.
 
-Program: [h4-k7-clock-osculating-window-closure.chem.py](h4-k7-clock-osculating-window-closure.chem.py).
-`uv run chemlean` says `not finished (6 assertions, 23 theorems; resting 3 on sorry, 21 on
+Program: [h4-k7-clock-osculating-window-closure.totum.py](h4-k7-clock-osculating-window-closure.totum.py).
+`uv run totum` says `not finished (6 assertions, 23 theorems; resting 3 on sorry, 21 on
 assumptions)`. `--sorries` lists exactly one gap, `osculating_forward_hit_test_at_an_anchor`.
 Every number in the program is an exact rational; no float is used.
 
@@ -46,8 +46,8 @@ Every number in the program is an exact rational; no float is used.
   from the two clock lemmas C1, C2 (status "proved-conditional"; C1 and C2 are its `sorries`).
   The two clock-lemma files (`h4-k7-clock-lifted-periapsis`, `h4-k7-clock-binet-periapsis`) do
   not exist yet. None of these is imported as a premise here; `N` is a `sorry`.
-* Programs of the direct strategy (`h4-k7-clock-direct-sundman-oscillator.chem.py`,
-  `h4-k7-clock-direct-anchor-conversion.chem.py`, `h4-k7-clock-direct-input-packet.chem.py`):
+* Programs of the direct strategy (`h4-k7-clock-direct-sundman-oscillator.totum.py`,
+  `h4-k7-clock-direct-anchor-conversion.totum.py`, `h4-k7-clock-direct-input-packet.totum.py`):
   **read for their theorem names and headers**; their accompanying markdown was not present at
   the time of writing, so nothing rests on them. The scalar content used here is re-proved.
 * [r2-g6a-inner-floor-from-periapsis](r2-g6a-inner-floor-from-periapsis.md),
@@ -294,7 +294,7 @@ Open, named:
   its clock lemmas C1, C2. This is the one `sorry` here.
 * **Named hand steps, each shown above and therefore not gaps:** `reversed_curves_solve_the_same_equations`
   (section 3), `the_size_of_w_form_gives_both_directions` (section 4). They are named in the r3
-  leaf as `sorries` only because chemlean has no ODE; here the reversal is written out in full.
+  leaf as `sorries` only because totum has no ODE; here the reversal is written out in full.
 * **O1.** The reversed form of `N` is *derived* here by time reversal; if `N` is instead taken
   with both directions as a single hypothesis, section 3 is unnecessary but section 4 is not.
 * **O2.** The units of h14's "20 physical time units" against `W` in note-95 units, and the
@@ -303,10 +303,10 @@ Open, named:
 
 ## 9. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-osculating-window-closure.chem.py`:
+`uv run totum three_bodies/leaves/h4-k7-clock-osculating-window-closure.totum.py`:
 `not finished (6 assertions, 23 theorems; resting 3 on sorry, 21 on assumptions)`. The three
 "resting on sorry" are `N` and the two theorems that wait on it.
-`uv run chemlean --sorries` on the same file lists exactly one gap,
+`uv run totum --sorries` on the same file lists exactly one gap,
 `osculating_forward_hit_test_at_an_anchor`, and the two waiting theorems. The "assumptions" are
 the `given` hypotheses of the scalar implications, discharged in the prose proof. The full test
-suite, ruff, and `--sorries` on `general_theorem.chem.py` were not run, by instruction.
+suite, ruff, and `--sorries` on `general_theorem.totum.py` were not run, by instruction.

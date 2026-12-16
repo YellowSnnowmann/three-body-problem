@@ -7,7 +7,7 @@ margin), **x-integration-r52** (c1 drift), **x-integration-r53** (c2 M1), **x-in
 (no summable shortcut), **x-integration-r57** (`T_d`) and **x-integration-r82** (the t1
 real-state induction).
 
-Program: [b4-x-integration-uniform-margin.chem.py](b4-x-integration-uniform-margin.chem.py)
+Program: [b4-x-integration-uniform-margin.totum.py](b4-x-integration-uniform-margin.totum.py)
 (13 theorems; resting 7 on named `sorry`, 3 on `given` hypotheses; `--sorries` lists the 7).
 
 **Status: reduced. `strict_closed = false`.** The obligation is cut into named pieces. Four
@@ -101,7 +101,7 @@ here and in the source leaf: the sandwich `S1`, the turn hypotheses `S2`, Painle
 continuation `S3`, "the trip maximum is at its turn" `S4`, the upper side `S5`
 (`u <= B_k/(R-r)`), and the pair bound `S6` (`r <= P/e`). Two real-analysis facts underneath
 `S1` (a Taylor remainder and a mean-value inequality) are hand-proved in the source leaf and
-kept as `sorry` because chemlean has no rule for either; a new rule would be a chemlean pull
+kept as `sorry` because totum has no rule for either; a new rule would be a totum pull
 request, not made here.
 
 ## 4. Theorem 3 — one margin across pair changes, without summing (r13)
@@ -194,7 +194,7 @@ complete. Read against this lemma, the omissions that block the non-H proof of D
 
 | Gap | Group(s) | Status |
 | --- | --- | --- |
-| No assembly program joins any leaf into `general_theorem.chem.py` (the parent is still the sole direct `sorry`) | x-integration | **open**; this leaf and its siblings (`b4-x-integration-excursion-estimates`, `-zero-energy`, `b4-s1-excursions-parent-assembly`) are the first assemblies, none wired into the parent |
+| No assembly program joins any leaf into `general_theorem.totum.py` (the parent is still the sole direct `sorry`) | x-integration | **open**; this leaf and its siblings (`b4-x-integration-excursion-estimates`, `-zero-energy`, `b4-s1-excursions-parent-assembly`) are the first assemblies, none wired into the parent |
 | GMPS `U`, `LS` (unequal pair) | m1-margin, o-oscillatory, s2-tail, t-termination | **open**, unread source (r53, r88) |
 | Second-order splitting `H6b`/`H6c` (equal pair) | m1-margin | **open**, new mathematics (r53) |
 | `T_d^exc` meets M1; rational points of the GMPS set `X` | m1-margin, r-return | **open** (r57) |
@@ -244,8 +244,8 @@ kept open, so a GMPS reading alone cannot be mistaken for closure.
 ## 11. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-uniform-margin.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-uniform-margin.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-uniform-margin.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-uniform-margin.totum.py
 ```
 
 Exact result: the first prints the `@main` line and
@@ -254,5 +254,5 @@ exactly seven: `a_divergent_margin_member_is_realised_by_the_true_trip_map`,
 `whether_the_excursion_part_of_T_d_meets_M1`, `gmps_uniform_control_U`, `gmps_large_symbol_ls`,
 `equal_mass_second_order_splitting_H6b`, `equal_mass_ring_modulation_H6c`,
 `the_H_interface_is_left_to_the_H_fleet`. No float appears in any claim. Nothing here
-modifies `general_theorem.chem.py` or chemlean. `ruff`, `pytest` and
-`--sorries` on `general_theorem.chem.py` belong to the final judge.
+modifies `general_theorem.totum.py` or totum. `ruff`, `pytest` and
+`--sorries` on `general_theorem.totum.py` belong to the final judge.

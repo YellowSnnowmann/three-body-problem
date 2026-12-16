@@ -39,7 +39,7 @@ I read notes [19](19-b-phase.md), [59](59-b-planar-threshold.md),
 [126](126-b-four-derivatives.md) and [128](128-b-transverse-launches.md).
 No new external source is used. The series, frequency counts,
 algebraic arcs and joins to the dynamics and height argument
-are by hand. [Chemlean](../b_circular_derivatives.chem.py)
+are by hand. [Totum](../b_circular_derivatives.totum.py)
 checks scalar differentiations. [Finite order checks](../../tests/test_b_circular_orders.py)
 enumerate possible counts for selected primes on the circle.
 

@@ -8,7 +8,7 @@ is the c1-b1 Proposition 6.1 floor in other units (rho = r/2). What is new here 
 
 ## Joins made by reading, and sources
 
-Joins no program checks (also listed at the top of the `.chem.py`):
+Joins no program checks (also listed at the top of the `.totum.py`):
 
 1. **Invariance of the symmetric set** (section 2). Hand proof here. The chem file has it as a named sorry.
 2. **Global existence** once gaps are floored (section 5). Hand proof here. Named sorry.
@@ -241,8 +241,8 @@ Not done, and I do not claim it:
 
 ## 11. How to check
 
-    uv run chemlean three_bodies/leaves/c1-b2-isosceles-exact-gap-floor-from-integrals.chem.py
-    uv run chemlean --sorries three_bodies/leaves/c1-b2-isosceles-exact-gap-floor-from-integrals.chem.py
+    uv run totum three_bodies/leaves/c1-b2-isosceles-exact-gap-floor-from-integrals.totum.py
+    uv run totum --sorries three_bodies/leaves/c1-b2-isosceles-exact-gap-floor-from-integrals.totum.py
 
 The first runs 13 theorems and prints the table above. The second lists three sorries: the invariance of
 the symmetric set, the continuation, and the definition of j_*.

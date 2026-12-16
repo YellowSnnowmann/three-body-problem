@@ -1,7 +1,7 @@
 # h6-shared-join-17-h-physical-energy-lower-bound: the physical outer energy is at least -K/R_phys
 
 Shared join **h-physical-energy-lower-bound** (an exact algebraic fact about the exterior chart,
-not a chemlean rule). It closes, once, the read step that
+not a totum rule). It closes, once, the read step that
 [h4-k4-cnew-traverse-end-energy-tests](h4-k4-cnew-traverse-end-energy-tests.md) uses at section 3,
 test (L), and that its program takes as a hypothesis: `B_phys >= -K/R_phys` gives
 `-rho B_phys/p^2 <= rho K xi_ph`. The same sentence appears verbatim in
@@ -134,7 +134,7 @@ The proof uses exactly three inputs and no claim of any other leaf or note:
    of that leaf already records `B = p^2(|zeta|^2/2 - K xi)` as an exact program check. This file
    re-derives that identity from the two definitions, so it does not depend on that leaf.
 3. **`|zeta_ph|^2 >= 0`.** The squared length of a real vector. This is the only inequality in
-   the proof; `chemlean` searches over squares and proves it as `p^2 zeta^2/2 >= 0` (the theorem
+   the proof; `totum` searches over squares and proves it as `p^2 zeta^2/2 >= 0` (the theorem
    passes with only the definitional `xi p^2 R = 1` given).
 
 Nothing analytic, topological or asymptotic is used. There is no `d` and no limit `p -> 0`; the
@@ -153,7 +153,7 @@ identity holds at every `p > 0`. There is no float: the sample theorem uses exac
 * [h4-k4-cnew-traverse-end-energy-tests](h4-k4-cnew-traverse-end-energy-tests.md): **read in
   full**, all sections 1 to 8, including section 3 test (L) and its "Joins made by reading"
   entry "`-rho B_phys/p^2 <= rho K xi_ph` from `B_phys >= -K/R_phys`: note 185 sections 2 and 6.
-  Read." Its program `h4-k4-cnew-traverse-end-energy-tests.chem.py`: **read** the header and the
+  Read." Its program `h4-k4-cnew-traverse-end-energy-tests.totum.py`: **read** the header and the
   theorem `low_end_test_at_a_remote_point`, where `D <= rho K xp + A x^3` is a hypothesis.
 * [h4-k4-cnew-exterior-chart-identification](h4-k4-cnew-exterior-chart-identification.md):
   **read in full**, for section 6's `B = p^2(|zeta|^2/2 - K xi)` and section 7.1's statement
@@ -162,7 +162,7 @@ identity holds at every `p > 0`. There is no float: the sample theorem uses exac
   (L) (the related use above); not used as a premise.
 * [H-CLOSURE](H-CLOSURE.md): **read**, sections 1 and 5, for the strict-closure rule (a second
   agent must check).
-* chemlean's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout):
+* totum's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout):
   **read**, before writing the program.
 
 No outside paper or textbook. No float run.
@@ -184,25 +184,25 @@ No outside paper or textbook. No float run.
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-17-h-physical-energy-lower-bound.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-17-h-physical-energy-lower-bound.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-17-h-physical-energy-lower-bound.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-17-h-physical-energy-lower-bound.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-17-h-physical-energy-lower-bound.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-17-h-physical-energy-lower-bound.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-17-h-physical-energy-lower-bound.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-17-h-physical-energy-lower-bound.totum.py
 
 Exact outputs:
 
-    h6-shared-join-17-h-physical-energy-lower-bound.chem.py: ok (8 theorems; resting 7 on assumptions)
-    h6-shared-join-17-h-physical-energy-lower-bound.chem.py: ok (8 theorems; resting 7 on assumptions)
+    h6-shared-join-17-h-physical-energy-lower-bound.totum.py: ok (8 theorems; resting 7 on assumptions)
+    h6-shared-join-17-h-physical-energy-lower-bound.totum.py: ok (8 theorems; resting 7 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists
+The first two lines are `totum` and `totum --sorries`; both exit `0`, and `--sorries` lists
 no sorry. The "resting on assumptions" are the `with given(...)` hypotheses: the definitional
 `xi p^2 R = 1` in six theorems, and the sign step's hypothesis `B >= -K xi p^2` in
 `the_weighted_lower_bound`, which is SJ(2). The main theorem `the_shared_lower_bound` rests only
 on the definition. The one theorem resting on nothing, `the_bound_is_sharp_at_zero_velocity`, is
 a sample in exact rationals; no theorem is vacuous, and none checks an `0 == 0`-type identity.
 
-`--sorries` on `general_theorem.chem.py` was **not** run: this leaf edits no file that program
+`--sorries` on `general_theorem.totum.py` was **not** run: this leaf edits no file that program
 imports, and full-repo checks belong to the final judge. No commit was made, no other file was
-edited, and chemlean was not touched.
+edited, and totum was not touched.

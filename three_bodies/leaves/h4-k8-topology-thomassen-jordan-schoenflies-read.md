@@ -7,7 +7,7 @@ which quoted Thomassen's Theorems 2.12 and 3.1 but read only their statements. A
 write-up of the same reading is
 [h4-k8-topology-read-thomassen-schoenflies](h4-k8-topology-read-thomassen-schoenflies.md);
 this file is the assigned delivery and stands on its own. Program:
-[h4-k8-topology-thomassen-jordan-schoenflies-read.chem.py](h4-k8-topology-thomassen-jordan-schoenflies-read.chem.py).
+[h4-k8-topology-thomassen-jordan-schoenflies-read.totum.py](h4-k8-topology-thomassen-jordan-schoenflies-read.totum.py).
 
 **What this escalation pass adds, over the previous attempt and the two sibling write-ups.**
 
@@ -380,17 +380,17 @@ independent elementary proof. Nothing weaker closes it, by point 1.
 Run from the worktree root `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k8-topology-thomassen-jordan-schoenflies-read.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-thomassen-jordan-schoenflies-read.chem.py
-uv run ruff check three_bodies/leaves/h4-k8-topology-thomassen-jordan-schoenflies-read.chem.py
-uv run ruff format --check three_bodies/leaves/h4-k8-topology-thomassen-jordan-schoenflies-read.chem.py
+uv run totum three_bodies/leaves/h4-k8-topology-thomassen-jordan-schoenflies-read.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k8-topology-thomassen-jordan-schoenflies-read.totum.py
+uv run ruff check three_bodies/leaves/h4-k8-topology-thomassen-jordan-schoenflies-read.totum.py
+uv run ruff format --check three_bodies/leaves/h4-k8-topology-thomassen-jordan-schoenflies-read.totum.py
 ```
 
 Observed (all exit 0):
 
 ```text
-chemlean          : not finished (13 theorems; resting 5 on sorry, 6 on assumptions)
-chemlean --sorries: the same line, then the five named theorems:
+totum          : not finished (13 theorems; resting 5 on sorry, 6 on assumptions)
+totum --sorries: the same line, then the five named theorems:
                     plane_schoenflies (line 131), claim_s (146), coning_lemma (157),
                     relative_transitivity (168), plane_schoenflies_from_claim_s (180)
 ruff check        : All checks passed!
@@ -406,6 +406,6 @@ The "6 on assumptions" are the six `@theorem`s carrying a `given(...)` hypothesi
 the words above, recorded as named `sorry`s:
 `plane_schoenflies` (the read theorem) and the hand-proved steps `claim_s`, `coning_lemma`,
 `relative_transitivity`, `plane_schoenflies_from_claim_s`; `--sorries` names them. Full-repo
-`ruff`/`pytest` and the `--sorries` check on `general_theorem.chem.py` belong to the final judge
+`ruff`/`pytest` and the `--sorries` check on `general_theorem.totum.py` belong to the final judge
 and were not run here. No other file was edited; `git status` shows both owned files edited or
 new. The markdown is under 500 lines.

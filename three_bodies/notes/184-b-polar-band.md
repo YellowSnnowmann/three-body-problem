@@ -30,7 +30,7 @@ curve theorem in [Lazzarini, Marco and Sauzin, section 3.6](https://arxiv.org/pd
 I did not check its proof or read the original Herman
 reference. The estimates and joins to that theorem and
 to the averaged physical motion are by hand.
-[Scalar checks](../b_polar_shadow.chem.py) cover
+[Scalar checks](../b_polar_shadow.totum.py) cover
 the row inequality and the error induction in section 5.
 No finite computation here checks the all-time claim.
 

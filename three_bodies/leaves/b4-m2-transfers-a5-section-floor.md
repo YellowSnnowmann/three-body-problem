@@ -4,7 +4,7 @@ Group `m2-transfers` (M2 changes of the nearest pair), in the `mechanical-sandwi
 strategy. Residual ids **m2-transfers-r11** (the section constant `delta`) and
 **m2-transfers-r21** (the hysteresis dwell time and switch count). Serves nodes M2 and S2
 of [LEAF_B.md](../../LEAF_B.md). Program:
-[b4-m2-transfers-a5-section-floor.chem.py](b4-m2-transfers-a5-section-floor.chem.py).
+[b4-m2-transfers-a5-section-floor.totum.py](b4-m2-transfers-a5-section-floor.totum.py).
 
 This file supplies the two finite constants the later compact-segment and transfer
 arguments consume: the explicit `delta` that makes the section
@@ -36,9 +36,9 @@ as a finite constant the section alone does not supply.
 * **Half B, the dwell.** Proved up to the chain rule (J-chain) and the exact `t > 0`
   restriction. The speed constant, the pair-speed comparison, **the gap-rate band
   `-V <= g' <= V`** (Cauchy–Schwarz + square-to-band + division), the rate invariant
-  `f(t) <= 2V t` (by chemlean's `lasts`), the dwell inequality and the count are all
+  `f(t) <= 2V t` (by totum's `lasts`), the dwell inequality and the count are all
   machine-checked. The one calculus join left is the chain rule `g g' = q.u`, which
-  chemlean has no rule for; the first-change existence (J-ivt) is not used by the bound.
+  totum has no rule for; the first-change existence (J-ivt) is not used by the bound.
 * **The B3 reduction.** A distinct obligation, named as the one `sorry`,
   `b3_admission_reduces_to_the_window_floor`. B3 proves it conditional on its four-phase
   sign walk J7, a hand step there. The finite section does not supply it: B3 needs its own
@@ -52,7 +52,7 @@ polar band.
 **Why strict closure is impossible here (the precise obstruction).** Three independent
 reasons, none removable inside this leaf. (1) The statement as worded — a positive *distance*
 gap floor — is false (Lemma A.4); only the dimensionless mass ratio exists. (2) The dwell's
-enabling analytic fact `|g'| <= V` is a differentiability statement; chemlean has no
+enabling analytic fact `|g'| <= V` is a differentiability statement; totum has no
 derivative rule, so the chain rule stays a hand join however much of the surrounding algebra
 is checked. (3) B3's reduction rests on the four-phase sign walk of `J = r r'`, a
 real-analysis argument about the outer radial equation, wholly separate from the section and
@@ -76,7 +76,7 @@ Joins no program checks. Each is a hand proof, not a quoted claim.
 
 1. **J-chain.** Where `q != 0`, `g = |q|` is differentiable and `g g' = q.u`, and
    `d/dt (q.q) = 2 q.u`. This is the chain rule applied to `|q|^2 = q.q`. Standard calculus;
-   chemlean has no derivative rule. Everything after the chain rule is machine-checked.
+   totum has no derivative rule. Everything after the chain rule is machine-checked.
 2. **J-triangle.** The two triangle inequalities of B4 section 3:
    `R_{k'} >= r_{k'i} - (m_j/mu) r_ij` and `R_i <= r_ij + (m_{k'}/(m_j+m_{k'})) r_{jk'}`.
    Standard geometry; the algebra they feed is checked.
@@ -249,7 +249,7 @@ By Lemma B.2, `|w_Q| <= V` and `|w_X| <= V`, so `f' = w_Q - w_X <= 2V`. Hence th
 `2 V t - f` never falls; with `f(t_1) <= 0` at the start (`Q` minimal there), it stays
 `>= 0`, i.e. `f(t) <= 2 V (t - t_1)` for all `t >= t_1`. Program:
 `the_gap_difference_never_rises_faster_than_twice_the_speed`; the sign `2V - (w_Q - w_X)
->= 0` is shown, and the maintenance of `2 V t - f >= 0` is proved by chemlean's `lasts`
+>= 0` is shown, and the maintenance of `2 V t - f >= 0` is proved by totum's `lasts`
 rate rule with the start `f(t_1) <= 0` as the given J-start. QED
 
 ### B.5 Lemma B.4: the dwell `tau_h`, and the count
@@ -319,15 +319,15 @@ both `S*` and that floor are outside this leaf.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a5-section-floor.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a5-section-floor.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-a5-section-floor.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a5-section-floor.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a5-section-floor.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a5-section-floor.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-a5-section-floor.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a5-section-floor.totum.py
 ```
 
 Reported:
 
-    b4-m2-transfers-a5-section-floor.chem.py: not finished (19 theorems; resting 1 on sorry, 18 on assumptions)
+    b4-m2-transfers-a5-section-floor.totum.py: not finished (19 theorems; resting 1 on sorry, 18 on assumptions)
 
 `--sorries` lists exactly one:
 
@@ -340,5 +340,5 @@ The 18 "resting on assumptions" are the theorems taking their hypotheses as `giv
 not `sorry`s. `ruff check` and `ruff format --check` pass. No float is used: every number is
 exact rational, and the speed and dwell constants are carried by their defining identities
 (`V^2 d mu_min = 2 Sigma`, `tau_h 2V = (h-1) d`), so no root is taken. Full checks (ruff on
-the repo, pytest, `--sorries` on `general_theorem.chem.py`) belong to the final judge; no
+the repo, pytest, `--sorries` on `general_theorem.totum.py`) belong to the final judge; no
 file there changed.

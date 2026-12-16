@@ -5,8 +5,8 @@ inventory residuals **x-integration-r29 .. r41** of [B-NONH-AUDIT.md](B-NONH-AUD
 (S1 DR; spin/energy drift; endpoint; compact launch; tidal; averaging; S2 tail; Q_II; the 183
 ungated levels; the validated segment; the exit section and exit margin; infinite switches).
 
-Program: [`b4-x-integration-fix-s1-s2-drift.chem.py`](b4-x-integration-fix-s1-s2-drift.chem.py).
-`uv run chemlean` prints `not finished (55 theorems; resting 14 on sorry, 16 on assumptions)`;
+Program: [`b4-x-integration-fix-s1-s2-drift.totum.py`](b4-x-integration-fix-s1-s2-drift.totum.py).
+`uv run totum` prints `not finished (55 theorems; resting 14 on sorry, 16 on assumptions)`;
 `--sorries` lists exactly the 13 named steps of §6 plus the assembly that calls them; `ruff check`
 and `ruff format --check` pass.
 
@@ -157,7 +157,7 @@ an owner, and none is claimed closed.
 
 Joins made by reading, listed at the top of the program (each a named `sorry` where load-bearing):
 **J-num** (Newton in Jacobi variables), **J-kepler** (`eps = -kappa/(2a)`, `|s|^2 = kappa a(1-e^2)`,
-`r >= qp`), **J-instantiate** (chemlean does not link unknowns across theorems; the assembly calls
+`r >= qp`), **J-instantiate** (totum does not link unknowns across theorems; the assembly calls
 each part at the physical quantities by reading), **J-TOL** (`R` and `D` differ by at most the
 smallest gap), **J-AN** (real analyticity off collisions), **J-LIO** (Liouville on the regular
 level), **J-INT** (the S1 feed is internal to S1).
@@ -182,18 +182,18 @@ to M1 (a diameter bound giving the turn margin), nothing to the floor, T2 or T3.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-x-integration-fix-s1-s2-drift.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-s1-s2-drift.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-fix-s1-s2-drift.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-s1-s2-drift.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-fix-s1-s2-drift.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-s1-s2-drift.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-fix-s1-s2-drift.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-s1-s2-drift.totum.py
 ```
 
-* `uv run chemlean`: prints `S1/S2 drift node corrected: one-way spin floor, H-jump obstruction,
+* `uv run totum`: prints `S1/S2 drift node corrected: one-way spin floor, H-jump obstruction,
   Q_II not P, no carry`, then `not finished (55 theorems; resting 14 on sorry, 16 on assumptions)`.
 * `--sorries`: lists exactly the 13 named steps of §6, each waiting for `s1_s2_drift_fix_assembly`.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
 
 No float literal appears in the program; every number is an exact fraction or exact integer, and no
-float run is used as proof. Full `pytest` and `--sorries` on `general_theorem.chem.py` were **not**
+float run is used as proof. Full `pytest` and `--sorries` on `general_theorem.totum.py` were **not**
 run: no file there was changed, and the full suite belongs to the final judge. This leaf writes only
-its own two files, edits no other leaf, does not touch chemlean, and adds no proof rule.
+its own two files, edits no other leaf, does not touch totum, and adds no proof rule.

@@ -2,7 +2,7 @@
 
 Node **T** of [`LEAF_B.md`](../../LEAF_B.md), residual **`t-termination-r19`** ("invariant-set
 induction"; [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md) section 10, "r17-r19"). Program:
-[b4-t-termination-invariant-induction.chem.py](b4-t-termination-invariant-induction.chem.py).
+[b4-t-termination-invariant-induction.totum.py](b4-t-termination-invariant-induction.totum.py).
 Kind: the induction itself, and the two steps that were still joins.
 
 ## Status
@@ -22,7 +22,7 @@ Kind: the induction itself, and the two steps that were still joins.
   [`b4-x-integration-t1-induction`](b4-x-integration-t1-induction.md) section 8 and by the earlier
   version of this leaf is not required. The residual input is only that the Newtonian field is a
   single function of the state (autonomous) and continuous away from collisions -- definitional
-  properties of the field. The program records Lemma 6.1 as a `sorry` only because chemlean has no
+  properties of the field. The program records Lemma 6.1 as a `sorry` only because totum has no
   type for a C^1 curve or a flow; the step itself is shown, not asserted.
 * **The cover of all time is exactly a hypothesis, not hidden in the gluing (section 2).** Without
   a least trip time the launch times can converge (`tau_n = 2^-n`, sum `< 2`): Zeno. The condition
@@ -42,7 +42,7 @@ b4-t-termination-invariant-induction: induction carries T >= k tau0 and u >= u0 
 segments glue into one motion with one rate (no group law, no uniqueness); uniform diameter
 diam <= D(u0); Zeno excluded with (b2), and possible without it
 ... not finished (9 theorems; resting 2 on sorry, 4 on assumptions)
-uv run chemlean --sorries ...  -> the two sorries below
+uv run totum --sorries ...  -> the two sorries below
 ```
 
 The four "on assumptions" are exactly the `each`/`given` inputs of the interface: two for the
@@ -56,14 +56,14 @@ No program checks the following. Each is a hand argument and is named in the tex
 1. **J-GLUE** (section 6). The per-trip solution curves of the true Newtonian field join into one
    C^1 all-time solution. This is **shown by hand (Lemma 6.1)**, from two facts: the field is a
    single function of the state (autonomy), and C^1 pieces that agree in value join into a C^1
-   piece. The program cannot check it and records it as a `sorry`: chemlean has no C^1 curves, no
+   piece. The program cannot check it and records it as a `sorry`: totum has no C^1 curves, no
    flow on a state space and no event times. It is a hand step whose content is now elementary, but
    it is not a program result, so `strict_closed` stays false. The join J-AUT (the field is
    autonomous and continuous) is the only external input, and it is definitional.
 2. **J-IFACE** (section 7). That the leaves S, R, M (and A) deliver hypotheses (a)-(d) as worded is
    a join by reading of `LEAF_B.md` and the leaf statements.
 3. **J-NOHIT** (section 1). `NOHIT(d)` means every pair distance is at least `d` at every
-   `t >= 0`. Repo convention (`the_end_state.chem.py` line 11, `r12, r13, r23 >= d`), quoted via
+   `t >= 0`. Repo convention (`the_end_state.totum.py` line 11, `r12, r13, r23 >= d`), quoted via
    the leaves, not re-read here.
 4. **J-ZENO** (section 4). An abstract system `(K, chi_K, Phi, d, u, D)` meeting (a), (b), (c), (d)
    but not `(b2)`, with trip times `tau_n = 2^-n`, exists. Built by hand.
@@ -72,7 +72,7 @@ No program checks the following. Each is a hand argument and is named in the tex
 6. **J-AUT** (section 6). The Newtonian field is a single function of the state, `F = F(x)`
    (autonomous) and smooth away from collisions. Definitional. It is what lets hypothesis (b)
    say "the flow of `y`" with no launch time, and it gives the one number `F(y_k)` at a launch.
-7. **J-MODEL** (section 4). The modelled bouncer is a flow chemlean can run; it is **not** the
+7. **J-MODEL** (section 4). The modelled bouncer is a flow totum can run; it is **not** the
    three-body flow, so it demonstrates the gluing rule, not the join for the true field.
 
 | Source | Read status |
@@ -80,11 +80,11 @@ No program checks the following. Each is a hand argument and is named in the tex
 | `LEAF_B.md` (whole), `CONTINUE.md` (whole) | read |
 | `three_bodies/leaves/README.md`, `ROUND2.md`, `B-NONH-AUDIT.md` (section 10) | read |
 | `CORE-c4-t3.md` (whole); the 16 `c4-t3-*` leaves (headers and status) | read |
-| `t1-invariant-set-induction.md` and `.chem.py` (whole) | read |
-| `b4-x-integration-t1-induction.md` and `.chem.py` (whole) | read |
-| chemlean `docs/specs/language.md`, `every-case.md`, `each-n.md`, `orbits.md` | read |
-| chemlean `examples/bouncing_ball.chem.py` (the `lasts`+`events` pattern) | read |
-| `the_end_state.chem.py` (the NOHIT convention, line 11) | quoted via the leaves; not re-read |
+| `t1-invariant-set-induction.md` and `.totum.py` (whole) | read |
+| `b4-x-integration-t1-induction.md` and `.totum.py` (whole) | read |
+| totum `docs/specs/language.md`, `every-case.md`, `each-n.md`, `orbits.md` | read |
+| totum `examples/bouncing_ball.totum.py` (the `lasts`+`events` pattern) | read |
+| `the_end_state.totum.py` (the NOHIT convention, line 11) | quoted via the leaves; not re-read |
 | Picard-Lindeloef / Hartman, existence-uniqueness of the flow | **quoted**, not read; **not used** here (section 6 needs neither) |
 | Lindemann-Weierstrass (section 3, D1 illustration) | **quoted**, not read; nothing rests on it |
 | notes 87, 89, 108, 132, 178, 182; GMPS, Herman, McGehee, BFM, Chazy | **not read**; named only |
@@ -178,7 +178,7 @@ Checked (exact arithmetic, `repeats`, finite models; no float):
 * the launch-sequence model (D3) `an_infinite_final_trip_ends_the_launch_sequence`;
 * a **modelled row of flights**, `a_modelled_row_of_flights_is_glued_by_chemleans_own_rule`: a
   concrete 1-D flow with a `lasts`+`events` rule keeps an energy invariant in every flight, after
-  any number of events. This shows chemlean **has** the mechanism of gluing flight segments at
+  any number of events. This shows totum **has** the mechanism of gluing flight segments at
   events (its semantics: "the motion is a row of flights, and the next flight starts from what the
   event makes of the last state"). It is a **model** (join J-MODEL): the event is assumed to
   happen when its `when` holds, and `lasts` "says nothing after events pile up". So the rule glues
@@ -327,7 +327,7 @@ This is the **T-node** statement of the same induction as
 **`t-termination-r19`**. It edits neither old leaf. It differs from both in one substantive way:
 the flow gluing is **proved** (Lemma 6.1) and reduced to autonomy, with **no** group law and **no**
 uniqueness, where r82 and the earlier version kept the group-law/maximal-flow form as the join. It
-also states the cover in its exact form `(b2')`, and records that chemlean's `lasts`+events rule
+also states the cover in its exact form `(b2')`, and records that totum's `lasts`+events rule
 represents a glued row of flights but assumes the gluings and stops at pile-up. The t1 program held
 the induction as the plain `sorry` `the_induction_over_real_states`; here the induction, the
 concatenation algebra, the diameter step and both halves of the Zeno exclusion are machine-checked.

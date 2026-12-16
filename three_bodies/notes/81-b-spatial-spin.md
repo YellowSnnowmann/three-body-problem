@@ -20,7 +20,7 @@ instantaneous triangle plane to tilt.
 I read [note 79](79-b-high-binding.md) and note 80.
 No external paper is used. The mechanics, differential
 inequalities, spectral argument and joins to the inputs
-are by hand. [The scalar checks](../b_spin_defect.chem.py)
+are by hand. [The scalar checks](../b_spin_defect.totum.py)
 include the spin identity. [The classifier](../b_high_binding.py)
 uses rational square classes. [The example](../../tests/test_b_spatial_defect.py)
 checks its initial data exactly.

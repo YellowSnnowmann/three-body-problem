@@ -1,8 +1,8 @@
 # b4-s2-tail-b4-algebraic-c3rot: C3-rot, no shifting algebraic integral on a fibre
 
 Serves group s2-tail, node S2, core c5, residual `s2-tail-r51`. Program:
-[b4-s2-tail-b4-algebraic-c3rot.chem.py](b4-s2-tail-b4-algebraic-c3rot.chem.py)
-(`uv run chemlean`: 13 theorems, runs; `--sorries` lists 5 named joins and the one open input).
+[b4-s2-tail-b4-algebraic-c3rot.totum.py](b4-s2-tail-b4-algebraic-c3rot.totum.py)
+(`uv run totum`: 13 theorems, runs; `--sorries` lists 5 named joins and the one open input).
 
 ## Status
 
@@ -196,7 +196,7 @@ integrability of the three-body fibre. Nothing here constructs one, so the branc
 
 ## 8. The program and the checks
 
-`uv run chemlean ...b4-algebraic-c3rot.chem.py` runs and prints
+`uv run totum ...b4-algebraic-c3rot.totum.py` runs and prints
 
 ```
 C3-rot equivalence: rotation acts (R1,R2); toy C3-rot fails (T1,T2) and holds (T3).

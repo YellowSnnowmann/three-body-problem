@@ -1,6 +1,6 @@
 # 14. Leaf B where Hill keeps one pair: one number at each turn
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) asks for a set J
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) asks for a set J
 that the motion carries from turn to turn. For 7 of the 195 starts the sub-claim is *one energy*
 (`data/what_staying_needs.csv`): Hill's test keeps one pair for ever, so only one body k can
 leave, and it is the same body on every trip. Then B should be about one number. What is it, how
@@ -35,7 +35,7 @@ much of it can be proved, and how far do the real starts go?
 
 ## The tree
 
-Status: **proved** (by the prover, in [`b_oneenergy.chem.py`](../b_oneenergy.chem.py)), **assumed**
+Status: **proved** (by the prover, in [`b_oneenergy.totum.py`](../b_oneenergy.totum.py)), **assumed**
 (textbook), **run** (exact bounds, no claim past the last turn), **open**.
 
 ```text
@@ -114,7 +114,7 @@ tide), so a bound that is of the order of the ratio r / R and not of 1. That is 
 average is the part nobody has without a torus.
 
 B3b was first written as "all three are never within a size that depends on c, G and the masses".
-That was false ([`fact_sundman`](../fact_sundman.chem.py) has the counterexample). The floor on the
+That was false ([`fact_sundman`](../fact_sundman.totum.py) has the counterexample). The floor on the
 size depends on the start. It is worked out for each of the 6 open starts, and is enough for hits
 within 1/2500 m, and not for every distance.
 
@@ -141,5 +141,5 @@ That B2b's arrows are those of B2a (joined by reading), that the table is what t
 `what_could_be_kept_map._rates` (the same function is called). Run:
 
 ```sh
-uv run chemlean examples/three_bodies/b_oneenergy.chem.py     # about 5 minutes on a loaded machine
+uv run totum examples/three_bodies/b_oneenergy.totum.py     # about 5 minutes on a loaded machine
 ```

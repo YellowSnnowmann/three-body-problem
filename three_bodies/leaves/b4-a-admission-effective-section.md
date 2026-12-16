@@ -4,8 +4,8 @@ Node A (admission), residual **a-admission-r31**: the explicit effective P1 sect
 of notes 15 and 16, and the seven analytic steps that
 [p1-effective-section](p1-effective-section.md) left as `sorry`. Kind: computation
 (tractability 3/5). Program:
-[b4-a-admission-effective-section.chem.py](b4-a-admission-effective-section.chem.py)
-(`uv run chemlean`: `not finished (30 theorems; resting 7 on sorry, 19 on assumptions)`;
+[b4-a-admission-effective-section.totum.py](b4-a-admission-effective-section.totum.py)
+(`uv run totum`: `not finished (30 theorems; resting 7 on sorry, 19 on assumptions)`;
 `--sorries` lists exactly the seven named steps below).
 
 **Status: proved-conditional. `strict_closed=false`.** The effective section is fully
@@ -14,7 +14,7 @@ algebraic core is machine-checked (30 theorems). The seven analytic steps are **
 steps of the program: they are named `sorry`s, and each is given a complete hand proof
 in section 3, resting only on H16 (notes 15 and 16, hand proofs under review) and on
 standard theorems (Gronwall, the mean value theorem, the comparison theorem for ODEs,
-connectedness). chemlean cannot state them (section 6). Two things are new against the
+connectedness). totum cannot state them (section 6). Two things are new against the
 predecessor:
 
 1. **The predecessor's `B` is corrected, and this matters.** One entry was not a valid
@@ -40,7 +40,7 @@ the corrected `B`, and does **not** edit them. It closes nothing.
 
 ## Joins made by reading, and sources
 
-No program checks the following. The `.chem.py` checks exact rational and polynomial
+No program checks the following. The `.totum.py` checks exact rational and polynomial
 arithmetic and finite lists; the seven analytic steps are its named `sorry`s.
 
 - **J1 (H16).** Notes 15 and 16 are hand proofs, read in full in this worktree. Their
@@ -66,12 +66,12 @@ Sources, with read status. "read" means read in this worktree, by me.
 | --- | --- |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md` | read |
 | `B-NONH-AUDIT.md` section 2 (a-admission, r1-r37) | read |
-| [p1-effective-section](p1-effective-section.md) and its `.chem.py` | read in full |
+| [p1-effective-section](p1-effective-section.md) and its `.totum.py` | read in full |
 | [b4-a-admission-later-section-constants](b4-a-admission-later-section-constants.md) (the r31 predecessor) | read in full |
 | [a4](b4-p-parabolic-a4-effective-section-constants.md), [a5](b4-p-parabolic-a5-section-admissibility-and-critical-shot.md), [a6](b4-p-parabolic-a6-section-size-lower-bound.md) | read in full |
 | [b4-a-admission-cross-interface-closure](b4-a-admission-cross-interface-closure.md) | read in full |
 | note 15 (`15-b-excursion.md`), note 16 (`16-b-radial-graph.md`) | read in full |
-| chemlean `docs/specs/language.md`, `growth.md`, `every-case.md` | read |
+| totum `docs/specs/language.md`, `growth.md`, `every-case.md` | read |
 | GMPS, Chazy, McGehee, Herman, Banach | quoted, **not read**; Banach is J2, the rest carry nothing here |
 
 No float run is used as proof. Every number in the program is exact.
@@ -325,27 +325,27 @@ larger crossing, where `S > S0` and some rational `S0r <= S` certifies it.
 ## 6. The precise obstruction to strict closure
 
 `strict_closed=true` would need the seven steps shown with no `sorry`, no read-only join
-and no open reduction. They cannot be discharged **inside chemlean**, and this is a
+and no open reduction. They cannot be discharged **inside totum**, and this is a
 property of the language, not a missing lemma:
 
 - Step R2 is a **matrix** Gronwall inequality with a **time-dependent** coefficient
-  `1 + 2 kappa/r^3`. chemlean's `gronwall` "refuses a `K` that changes with time"
+  `1 + 2 kappa/r^3`. totum's `gronwall` "refuses a `K` that changes with time"
   (`docs/specs/growth.md`: "That is the next step") and its rates are scalar, so a
   matrix-valued linear ODE over a flow cannot be stated at all. The regularised route (5a)
   removes the exponential but not the calculus.
 - Steps R3, R5 are the mean value theorem and a Taylor remainder estimate on a whole
-  segment or ball; step R6 is connectedness of a speed interval. chemlean has **no rule**
+  segment or ball; step R6 is connectedness of a speed interval. totum has **no rule**
   for any of these (`docs/specs/language.md` lists its rules: `change`, `lasts`, `event`,
   `gronwall`, `joined`, `repeats`, `for_each_n`, and no MVT, Taylor-remainder or
   IVT/connectedness rule).
 - Steps R4, R7 are comparison arguments for a scalar pair `(eps, h)` whose rates are
-  coupled to the third body. chemlean's comparison rule `lasts` takes a **closed** scalar
+  coupled to the third body. totum's comparison rule `lasts` takes a **closed** scalar
   system with explicit rates, which `(eps, h)` is not (the forcing is the third body,
   i.e. H16); so `lasts` does not apply as written.
 
 So the honest residual is: **H16 (notes 15 and 16), which is a hand proof under review,
-plus six standard real-analysis theorems that chemlean cannot express.** Adding a rule for
-any of them is a separate chemlean pull request, which this task forbids. Hence
+plus six standard real-analysis theorems that totum cannot express.** Adding a rule for
+any of them is a separate totum pull request, which this task forbids. Hence
 `proved-conditional`, `strict_closed=false`. The seven hand proofs in section 3 are
 complete *as mathematics under H16*; they are not machine-checked.
 
@@ -369,15 +369,15 @@ two strengthenings. It does not close node A and does not decide any rational st
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-effective-section.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-effective-section.chem.py
-uv run ruff check three_bodies/leaves/b4-a-admission-effective-section.chem.py
-uv run ruff format --check three_bodies/leaves/b4-a-admission-effective-section.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-effective-section.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-effective-section.totum.py
+uv run ruff check three_bodies/leaves/b4-a-admission-effective-section.totum.py
+uv run ruff format --check three_bodies/leaves/b4-a-admission-effective-section.totum.py
 ```
 
 Recorded exactly:
 
-- `uv run chemlean`: `not finished (30 theorems; resting 7 on sorry, 19 on assumptions)`.
+- `uv run totum`: `not finished (30 theorems; resting 7 on sorry, 19 on assumptions)`.
 - `--sorries`: lists exactly the seven named steps: `kepler_flow_variation_bounds`,
   `neighbourhood_segment_in_D_prime`, `transport_estimate_with_B`,
   `spin_and_energy_persist_on_ascent`, `cone_improvement`, `critical_shot_exists`,
@@ -385,7 +385,7 @@ Recorded exactly:
   `given` hypotheses of the exact cores.
 - `ruff check` and `ruff format --check` on the program: pass. (The first repair round
   deferred these; they were applied here. The 13 `SIM300` Yoda-condition rewrites and the
-  format are logic-preserving: the chemlean header is unchanged, `30 theorems; 7 sorry;
+  format are logic-preserving: the totum header is unchanged, `30 theorems; 7 sorry;
   19 assumptions`.)
 
 `pytest` was not run: no test touches this leaf. The general-theorem `--sorries` check was

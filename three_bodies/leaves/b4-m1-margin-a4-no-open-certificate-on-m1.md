@@ -5,8 +5,8 @@ limit of int(B)", [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 6). Supersedes the 
 [b4-m1-margin-negative-04](b4-m1-margin-negative-04-herman-neighbourhood.md) and joins
 [c1-c5](c1-c5-local-herman-implies-no-open-B-certificate-on-M1.md) (the stable set) and
 [c1-a4](c1-a4-tangency-class-has-no-open-certificate.md) (the scaling law). It edits no old
-leaf. Program: [the checks](b4-m1-margin-a4-no-open-certificate-on-m1.chem.py)
-(`uv run chemlean` then `--sorries`: 44 theorems; 13 rest on `sorry`, 8 named; 31 exact finite
+leaf. Program: [the checks](b4-m1-margin-a4-no-open-certificate-on-m1.totum.py)
+(`uv run totum` then `--sorries`: 44 theorems; 13 rest on `sorry`, 8 named; 31 exact finite
 checks pass). The polar band H is excluded; the H interface is section 7.
 
 **Status: proved-conditional, `strict_closed = false`.** Three parts.
@@ -15,7 +15,7 @@ checks pass). The polar band H is excluded; the H interface is section 7.
   `W^s(X)` and therefore `cl(W^s(X))` (Theorem A). Every step is shown; the joins are named.
   **New in this round:** J-WIN and J-LS+ are now **read** from GMPS, not merely quoted
   (section 1, sources table), so Theorem A no longer rests on an unread source. J-SEC stays
-  textbook (a5 shows it cannot be stated in chemlean).
+  textbook (a5 shows it cannot be stated in totum).
 * **B. Tangency class `T_d`.** The Newton flow scales: `mu(s_lam x) = lam mu(x)`. At any point
   of `T_d`, `lam < 1` hits and `lam > 1` is `B_strict` with floor `lam d`, so no open test is
   sound for HIT, NOHIT, `B_strict` or `T_d` there, and `int(T_d)` is empty (Theorem B). This is
@@ -53,7 +53,7 @@ reachable from the read structure.
 | [c1-a2](c1-a2-uniform-margin-iff-bounded-with-strict-floor.md) | **read in full.** Section 6 states `c1-a2-T` ("`T_d` has empty interior"), open there; Theorem B answers it for open tests. |
 | [c2-m1-a4](c2-m1-a4-no-open-certificate-near-the-horseshoe.md) | **read in full.** Setting of X, joins J-top/J-sym/J-G/J-S, Corollary 5. |
 | [b4-m1-margin-negative-04](b4-m1-margin-negative-04-herman-neighbourhood.md) | **read in full.** Its Theorems 1 to 5, `J-PAR-inf`, and the recognition that `X cap cl(int B)` is stronger than Theorem A. |
-| [b4-m1-margin-a5](b4-m1-margin-a5-jhw-jsec-textbook.md) | **read in full.** J-SEC and J-HW: textbook, and not statable in chemlean (its section 3.1). |
+| [b4-m1-margin-a5](b4-m1-margin-a5-jhw-jsec-textbook.md) | **read in full.** J-SEC and J-HW: textbook, and not statable in totum (its section 3.1). |
 | [CORE-c1-drift](CORE-c1-drift.md), [CORE-c2-m1](CORE-c2-m1.md) | **read.** Their verdicts on c1-a4, c1-c5, c2-m1-a4. |
 | [LEAF_B.md](../../LEAF_B.md), [CONTINUE.md](../../CONTINUE.md), [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 6 | **read.** Node M1, the r9 row, "no node closed". |
 | Herman, *Some open problems in dynamical systems*, ICM 1998, section 7 | **quoted, not read by me.** c1-c5 reports reading sections 6 to 7.3. Used only in section 4, as the earlier name for the positive branch. |
@@ -143,7 +143,7 @@ Theorem A. (Program: `no_open_certificate_accepts_a_point_of_a_set_that_misses_t
 * **J-SEC (textbook).** The return map of a transverse section of a smooth flow is a local
   diffeomorphism, hence open and injective. b4-m1-margin-a5 writes the standard proof (quotient
   manifold, regular value, flow box, implicit function, Liouville / Marsden-Weinstein) and shows
-  in its section 3.1 that no chemlean program can state it. So it stays a named `sorry`, and
+  in its section 3.1 that no totum program can state it. So it stays a named `sorry`, and
   `strict_closed` is false whatever effort is spent.
 
 ## 2. The scaling law and Theorem B
@@ -316,7 +316,7 @@ From the program (`--sorries` lists these 8):
    its algebraic core).
 3. `margin_and_stay_is_membership_of_B` — J-margin (K6 Cor E, K3), quoted.
 4. `the_return_map_is_open` — J-SEC, textbook; a5 section 3.1 shows it is not statable in
-   chemlean.
+   totum.
 5. `forward_itinerary_is_open_onto_the_full_shift` — J-WIN, **read** (GMPS Thm 6.1, Prop 6.4).
 6. `a_large_symbol_means_a_far_excursion` — J-LS+, **read** (GMPS, end of section 6).
 7. `interior_of_B_is_nonwandering` — J-Liouville, textbook; used only for the Herman reading of
@@ -334,8 +334,8 @@ Theorems waiting on these: `interior_of_B_misses_the_stable_set_of_X` (2,3,4,5,6
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-a4-no-open-certificate-on-m1.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-a4-no-open-certificate-on-m1.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-a4-no-open-certificate-on-m1.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-a4-no-open-certificate-on-m1.totum.py
 ```
 
 Both report: `not finished (44 theorems; resting 13 on sorry)`. `--sorries` lists the eight
@@ -343,4 +343,4 @@ sorries of section 8. The 31 non-resting theorems are exact finite checks (scali
 homogeneity, the mu-scaling dichotomy, the interval model of the `T_d` obstruction, the 355
 topologies of point-set logic, the strip and three-cell obstruction models of section 3, the
 cylinder unbounded-sequence step, and the diameter geometry). No float literal appears. Nothing
-here modifies `general_theorem.chem.py` or chemlean.
+here modifies `general_theorem.totum.py` or totum.

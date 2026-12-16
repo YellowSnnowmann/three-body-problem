@@ -5,7 +5,7 @@ new-math (the negative side of `m0-recurrence-excludes-nothing`, an audit of Par
 [b4-r-return-case-two-dichotomy](b4-r-return-case-two-dichotomy.md), and the bounded reading of
 the recurrence question).
 
-Files: this note and [`b4-r-return-negative-side.chem.py`](b4-r-return-negative-side.chem.py).
+Files: this note and [`b4-r-return-negative-side.totum.py`](b4-r-return-negative-side.totum.py).
 
 **Status: reduced.** Part (a) has one genuinely open step, stated exactly; two cheap escapes (the
 homothetic Euler family, and the collinear `E = 0` slice) are **excluded**; the collinear `E < 0`
@@ -143,7 +143,7 @@ the remaining bound pair while the total `E` stays negative (`m2-frozen-reduces-
 an exact such start, in the frozen Case II). So there is no conservation-law obstruction; the
 question is genuinely dynamical.
 
-Why a finite `reaches` certificate is not available. Chemlean's validator follows every motion of a
+Why a finite `reaches` certificate is not available. Totum's validator follows every motion of a
 box with a bounded error, but the required time scale is out of range. Its own benchmark follows the
 three bodies of the figure of eight for all `6.3259` units of time in about two minutes. The Euler
 excursion needs an order-`10^3` time (section 4 evidence), over which a strongly hyperbolic orbit
@@ -205,7 +205,7 @@ Part (b) does not settle part (a): none of the witnesses is near an Euler rigid 
 Joins that no program checks (the `sorry`s of the program):
 
 * **J1.** The Euler characteristic polynomial `lam^2 (4 lam^2 + 5)^3 (16 lam^4 - 8 lam^2 - 203)/1024`.
-  A computer-algebra (sympy) computation, not re-derived in chemlean.
+  A computer-algebra (sympy) computation, not re-derived in totum.
 * **J2.** The intermediate value theorem.
 * **J3.** The first Lyapunov method: a positive-real-part eigenvalue gives a neighbourhood `U` and
   an open, dense set of starts that leave `U`. Textbook; same fact as the case-two-dichotomy leaf's
@@ -223,17 +223,17 @@ Sources, with read status:
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md` | read |
-| [m0-recurrence-excludes-nothing](m0-recurrence-excludes-nothing.md) and its `.chem.py` | read |
-| [b4-r-return-case-two-dichotomy](b4-r-return-case-two-dichotomy.md) and its `.chem.py` | read |
+| [m0-recurrence-excludes-nothing](m0-recurrence-excludes-nothing.md) and its `.totum.py` | read |
+| [b4-r-return-case-two-dichotomy](b4-r-return-case-two-dichotomy.md) and its `.totum.py` | read |
 | [m2-frozen-reduces-to-M1](m2-frozen-reduces-to-M1.md) section 5 | read |
 | [b4-f-foundations-e0-gate-and-u2](b4-f-foundations-e0-gate-and-u2.md), C.1 to C.5 | read in full |
 | [f3-exact-homothetic-clearance](f3-exact-homothetic-clearance.md) | read in full |
 | [b4-f-foundations-euler-clearance-and-u1](b4-f-foundations-euler-clearance-and-u1.md) | read in full |
 | [r2-g7-f3-U1-stable-set-nowhere-dense](r2-g7-f3-U1-stable-set-nowhere-dense.md) | read |
-| `three_bodies/fact_what_is_left.chem.py` (S1, rho, C, K, jm^2) | read |
-| `three_bodies/the_end_state.chem.py` (S1, STAY, NOHIT) | read |
-| `three_bodies/general_theorem.chem.py` (d = 1/1000) | read in part |
-| `chemlean/examples/follow_an_orbit.chem.py` and `docs/specs/orbits.md` (the `reaches` limits) | read |
+| `three_bodies/fact_what_is_left.totum.py` (S1, rho, C, K, jm^2) | read |
+| `three_bodies/the_end_state.totum.py` (S1, STAY, NOHIT) | read |
+| `three_bodies/general_theorem.totum.py` (d = 1/1000) | read in part |
+| `totum/examples/follow_an_orbit.totum.py` and `docs/specs/orbits.md` (the `reaches` limits) | read |
 | Lyapunov instability; Fenichel; Hirsch-Pugh-Shub | **quoted, not read** (J3) |
 | Routh / Wintner on homothetic motion | **quoted, not read** (J4) |
 | Instability of the Euler orbit (any paper) | **not read**; the exponent is re-derived here |
@@ -245,8 +245,8 @@ No outside paper is used. Nothing rests on a source only quoted except the named
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-r-return-negative-side.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-negative-side.chem.py
+uv run totum three_bodies/leaves/b4-r-return-negative-side.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-negative-side.totum.py
 ```
 
 Both report exactly:
@@ -261,7 +261,7 @@ Both report exactly:
 `the_bounded_hit_free_recurrence_alternative_is_open`, `the_negative_instance_needs_a_planar_escape`.
 **Soundness spot-check:** a deliberately false variant (`910092/12500` replaced by the wrong
 `911967/12500`, and `363/5 < 72`) was refused, so the passing theorems are not vacuous. The
-`--sorries` check on `three_bodies/general_theorem.chem.py` was **not** run: no file there was
+`--sorries` check on `three_bodies/general_theorem.totum.py` was **not** run: no file there was
 changed and this leaf is not joined into it. Full-tree ruff/pytest belong to the final judge.
 
 ## 8. Status

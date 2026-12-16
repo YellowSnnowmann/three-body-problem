@@ -27,8 +27,8 @@ two new exact sharpenings and one precise obstruction:
   `||DF|| P = 1609`, giving `10^700`. The correct periodic integral of the linearised field is
   `2 kappa int_0^P dt/r^3 = 4 pi kappa^2/ell^3`, giving exponent `< 205` and `kappa_0 < 10^90`.
 * **(N3) the obstruction.** Even `10^90` is not usable. `kappa_0` is a sup of a smooth function on a
-  compact set; its true value is bounded by an explicit rational, but chemlean has no numerics to
-  take the sup, and every chemlean-expressible route is exponential. A usable `C` is exactly one
+  compact set; its true value is bounded by an explicit rational, but totum has no numerics to
+  take the sup, and every totum-expressible route is exponential. A usable `C` is exactly one
   validated-numerics computation (the `b1` substrate), outside the pure-scalar framework. This is
   named.
 
@@ -37,17 +37,17 @@ Nothing here weakens a hypothesis, widens a bound, or drops a case. The chart is
 
 ## Joins made by reading, and sources
 
-- **Read in full:** `leaves/r2-g8-o-n39-explicit-const.md` and `.chem.py`; `notes/39-b-reentry.md`
+- **Read in full:** `leaves/r2-g8-o-n39-explicit-const.md` and `.totum.py`; `notes/39-b-reentry.md`
   (sections 1–6); `leaves/b4-o-oscillatory-b3-n39-steps.md`; `leaves/b4-o-oscillatory-cycle-n39.md`;
   `leaves/r2-g8-o-lam-boxes.md` (sections 0–2, the consumer of `C`); `leaves/o4-derivative-or-sign-test-checkable.md`
-  (sections 1–3); `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`; chemlean `docs/specs/language.md`.
+  (sections 1–3); `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`; totum `docs/specs/language.md`.
 - **Read in part:** `notes/38-b-critical-time.md` (sections 1–4) — the `C^1`-at-`beta=0` step (S4);
   `s1-tidal-force-and-potential-bounds-general.md` (sections 1, 2, 5).
 - **Not read:** `notes/142`, `notes/143` — cited only. No external paper was used. The classical
   Kepler period integral of `J-Kepler-integral` is **quoted from memory, not read** (a standard table
   entry); nothing else rests on any book.
 - **Hand joins, no program checks them.** `J1` the scalar reduction of the outer linearised system
-  (sibling n39 section 5, read); `J2` the two-by-two comparison (now a chemlean theorem, see `b3`);
+  (sibling n39 section 5, read); `J2` the two-by-two comparison (now a totum theorem, see `b3`);
   `J3` the Kepler profile `p^2/2 = int_r^M g/s^2 ds` and the duration bound (leg a priori bounds);
   `J4` the inner confinement (S3); `J-Kepler-integral`, `J-linearised-field`, `J-element-identity`,
   `J-obs` below.
@@ -64,12 +64,12 @@ Nothing here weakens a hypothesis, widens a bound, or drops a case. The chart is
 * **The region-II comparison.** The constant-coefficient exponent `omega s = 110.4` (`2^171`) is
   replaced by the variable-coefficient `int sqrt(a) ds < 4.42`, giving `K_xi <= 2^26`,
   `K_zeta <= 2^21` (`cycle-n39` section 3); `b4-o-oscillatory-b3-n39-steps` proves the same
-  comparison by chemlean's own `gronwall` rule on the actual system. Carried:
+  comparison by totum's own `gronwall` rule on the actual system. Carried:
   `K_xi <= 2^26`, `K_zeta <= 2^21`. (The draft's `2^11` is not reproducible from this route: the
   assembly gives `512 * (18562/25) * e^{4.42} < 2^26`, and no smaller factor is available.)
 * **The eight note-39 steps.** (S5) is closed by `b3`; (S1)'s `h`-circle is broken by
   angular-momentum conservation; (S2) is closed modulo the definitional join `J-E`, crudely, at
-  `kappa_0 = 10^700`; (S6)–(S8) are named obstructions (no integration / flow rule in chemlean);
+  `kappa_0 = 10^700`; (S6)–(S8) are named obstructions (no integration / flow rule in totum);
   (S3) and (S4) are genuine analysis gaps. This leaf **supersedes `b3`'s and `cycle-n39`'s crude
   `kappa_0` and region-II constants**; it keeps their step analysis.
 
@@ -173,7 +173,7 @@ against the sibling's `~10^707 rho_q` — a drop of `~10^600`. The other terms a
 
 **Honest reading.** `C^* ~ 10^100 rho_q` is smaller than `10^707 rho_q` by `~10^600`, and it is now
 dominated by the single number `kappa_0`, not by an accidental `2^171` nor by the region-II integrals.
-It is **still not usable in interval arithmetic** — and section 6 shows why no chemlean-expressible
+It is **still not usable in interval arithmetic** — and section 6 shows why no totum-expressible
 route can make it so.
 
 ## 5. The explicit transverse chart
@@ -220,11 +220,11 @@ tried and both stop at the same object.
   exponential in the field integral. `b3` used `exp(1609) = 10^700`; the sharp periodic integral of
   section 3 improves the exponent to `< 205` (`10^90`) but cannot remove it: the true `int ||M|| dt`
   is genuinely `O(1)` on `K`, but `exp(O(1))` is still the wrong shape.
-* **The true constant is polynomial, but chemlean cannot take it.** In Delaunay/action-angle
+* **The true constant is polynomial, but totum cannot take it.** In Delaunay/action-angle
   variables the Kepler flow is a rigid translation, so `D_y Phi = J_{elem->y}(M + 2 pi theta)
   J_{y->elem}(M)` is a product of two bounded outer Jacobians — polynomially bounded in the data and
   finite on `K` (`Phi` is a diffeomorphism of the shrunk disk times circle, note 39 section 1). But
-  `kappa_0` is a **sup of an explicit smooth function on a compact set**: chemlean has no numerics to
+  `kappa_0` is a **sup of an explicit smooth function on a compact set**: totum has no numerics to
   evaluate it, and no non-exponential algebraic identity replaces it. The element route also
   degenerates at `e = 0` (the periapsis angle is undefined), so it is not a uniform scalar bound.
 
@@ -249,7 +249,7 @@ argument. The region-II integrals of section 2 and the exponent of section 3 rem
   evaluated. No `sorry` is an `O()` statement and none is replaced by cases.
 * **Carried hand joins:** `J1` (scalar reduction), `J3` (Kepler profile / duration), `J-E`
   (`D_y Phi` is the variational fundamental matrix), and the `b3` step analysis.
-* **`--sorries` (exact).** `uv run chemlean <file>` reports
+* **`--sorries` (exact).** `uv run totum <file>` reports
   `not finished (24 theorems; resting 4 on sorry)`; `--sorries` lists the four above. No false
   theorem, no float literal.
 * **Status.** **proved-conditional**, `strict_closed = false`. The residuals `o-oscillatory-r27`

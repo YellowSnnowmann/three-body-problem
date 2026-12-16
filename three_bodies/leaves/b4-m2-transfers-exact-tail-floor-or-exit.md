@@ -3,8 +3,8 @@
 Group m2-transfers, residual ids **m2-transfers-r27** (tail invariant) and **m2-transfers-r33**
 (spin floor). Serves node S2/M2 of [LEAF_B.md](../../LEAF_B.md): the change of the nearest pair,
 and the infinite compact tail that M2 hands to S2. Kind: reduction, with exact checks.
-Program: [b4-m2-transfers-exact-tail-floor-or-exit.chem.py](b4-m2-transfers-exact-tail-floor-or-exit.chem.py)
-(run `uv run chemlean FILE`, then `--sorries`).
+Program: [b4-m2-transfers-exact-tail-floor-or-exit.totum.py](b4-m2-transfers-exact-tail-floor-or-exit.totum.py)
+(run `uv run totum FILE`, then `--sorries`).
 
 **Status: reduced.** The task's stated content is a decision procedure for the tail. Two of its
 parts are shown here exactly and reduce the tail to one question; the rest is cut into three named
@@ -36,16 +36,16 @@ for a rational non-homographic start.
 
 | Source | Status |
 | --- | --- |
-| [r2-g3-s2-tail-floor-invariant](r2-g3-s2-tail-floor-invariant.md) / `.chem.py` | **read in full.** Its Lemma 2 (gap floor from spin), Corollary 3, N1, N2 and the open spin floor are the starting point; re-derived here. |
-| [s2-tail-sufficient-invariant](s2-tail-sufficient-invariant.md) / `.chem.py` | **read in full.** Theorem 2 (no strict barrier) and its joins J1 to J5; §4 completes them. |
+| [r2-g3-s2-tail-floor-invariant](r2-g3-s2-tail-floor-invariant.md) / `.totum.py` | **read in full.** Its Lemma 2 (gap floor from spin), Corollary 3, N1, N2 and the open spin floor are the starting point; re-derived here. |
+| [s2-tail-sufficient-invariant](s2-tail-sufficient-invariant.md) / `.totum.py` | **read in full.** Theorem 2 (no strict barrier) and its joins J1 to J5; §4 completes them. |
 | [c5-s2tail-C4-class-K-certificates-force-a-classical-family](c5-s2tail-C4-class-K-certificates-force-a-classical-family.md) | **read in full.** The class-K limitation: under C3\*, class K certifies exactly the homographic starts (§5.4). |
 | [CORE-c5-s2tail](CORE-c5-s2tail.md) | **read in full.** The three open pieces (T, Q_II, Sw) and Statement P. |
-| [b4-m2-transfers-orbit-level-carry](b4-m2-transfers-orbit-level-carry.md) / `.chem.py` | **read in full.** The orbit-level carry and the level-uniform equivalence; the transfer half of this node. |
+| [b4-m2-transfers-orbit-level-carry](b4-m2-transfers-orbit-level-carry.md) / `.totum.py` | **read in full.** The orbit-level carry and the level-uniform equivalence; the transfer half of this node. |
 | [b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md) | **read in full.** The turn sandwich E1/E2 (`c = 275/686`, `C = 345/343`); quoted as S2. |
 | [b4-m2-transfers-exact-compact-switch-carry](b4-m2-transfers-exact-compact-switch-carry.md) | **read in full.** The launch/hit/tail trichotomy (§3) and the switch routing. |
 | [m2-frozen-reduces-to-M1](m2-frozen-reduces-to-M1.md), [m2-turn-margin-formula](m2-turn-margin-formula.md), [m2-band-transfer](m2-band-transfer.md) | **read in full.** Case I/II, the exact turn formula (F), the state identity (X). |
 | [LEAF_B.md](../../LEAF_B.md), [CONTINUE.md](../../CONTINUE.md), [README](README.md), [ROUND2](ROUND2.md), [B-NONH-AUDIT](B-NONH-AUDIT.md) | **read.** Node S2/M2 rows, the residual index. |
-| chemlean `docs/specs/language.md` | **read in full.** |
+| totum `docs/specs/language.md` | **read in full.** |
 | notes 107, 108, 92, 180, 183, 184 | **not read.** Quoted only through the leaves above; nothing here rests on them except through a named `sorry`. |
 | GMPS (arXiv:2207.14351), Zhao (CPAM), Fejoz 2002, Herman (ICM 1998) | **quoted, not read.** Lead sources for §6; nothing rests on them. |
 | Painleve, Lojasiewicz, Moulton, Liouville, Tarski-Seidenberg | textbook, **not read.** Named `sorry`s where load-bearing. |
@@ -69,7 +69,7 @@ are evidence for the underlying identities, which are proved by expanding.
 ## 1. The statement, and what it asks
 
 `G = 1`, planar, exact rational masses `m_1, m_2, m_3 > 0`, exact rational start `x_0`, total energy
-`E = -W < 0`, angular momentum `L`, the fixed hit distance `d` of `general_theorem.chem.py`, and a
+`E = -W < 0`, angular momentum `L`, the fixed hit distance `d` of `general_theorem.totum.py`, and a
 section `S1`. The **kept pair** `P` is chosen by the hysteresis rule of
 `s2-hysteresis-dwell-time`; `gmin(t)` is the least of the three gaps. Write
 `Y = x_k - (m_i x_i + m_j x_j)/M_p` for the far-body coordinate of pair `P = {i, j}` (third body
@@ -326,7 +326,7 @@ proved here. This is exactly claim N2, now stated as a property of the spin.
 
 ## 8. Sub-lemmas, status and checks
 
-**Proved (checked by chemlean, no `sorry`):**
+**Proved (checked by totum, no `sorry`):**
 
 1. `A1_lagrange_identity_planar` — the Lagrange identity on a rational grid.
 2. `A2_spin_cap_gives_the_exact_floor_formula` — cap + Lagrange give `ell^2 <= 2 mu K r`.
@@ -363,11 +363,11 @@ self-contained theorem and reaches no rational start. **Status: reduced. No node
 **Checks run.**
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-exact-tail-floor-or-exit.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-exact-tail-floor-or-exit.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-exact-tail-floor-or-exit.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-exact-tail-floor-or-exit.totum.py
 ```
 
 The first reports `ok` with **17 theorems; resting 8 on sorry, 5 on assumptions**; `--sorries`
 lists exactly `S1` to `S8` above. No float is used in any claim; there is no float run in this leaf.
-The full test suite and `--sorries` on `general_theorem.chem.py` are the final judge's job and were
+The full test suite and `--sorries` on `general_theorem.totum.py` are the final judge's job and were
 not run here.

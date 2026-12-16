@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-complex-arc-no-witt` (serves the k5 tie sign and the parity route; kind
 new-math). Program:
-[h4-k5-tie-complex-arc-no-witt.chem.py](h4-k5-tie-complex-arc-no-witt.chem.py).
+[h4-k5-tie-complex-arc-no-witt.totum.py](h4-k5-tie-complex-arc-no-witt.totum.py).
 
 **Status: proved-conditional.** The tie `J_{N,-p}(x(t)) = J_{N,p}(x(t))` on an algebraic arc is
 proved for arcs whose span is nondegenerate over the function field, and the hypothesis "the
@@ -403,18 +403,18 @@ proved in place.
 Not joins here: `(S) <=> G_a = G_b`; the rank criterion (Theorem 1); the kernel criterion (Corollary
 3); the null-cone theorem (Theorem 4); the isometry criterion (Corollary 5); the anisotropy lemma
 (Lemma 6); the tie assembly (Theorem 5); the corner-type, parametric, null-cone and `T`-fixed
-computations. Each is proved in this leaf, with its polynomial steps in chemlean. Theorem 1 is a
-hand proof over an arbitrary field (linear algebra of the form); chemlean checks the polynomial
+computations. Each is proved in this leaf, with its polynomial steps in totum. Theorem 1 is a
+hand proof over an arbitrary field (linear algebra of the form); totum checks the polynomial
 identities it uses, not the general rank statement.
 
 ## 11. Sorries
 
-There is no `sorry`. `uv run chemlean --sorries` on the program lists none. The gaps are the cited
+There is no `sorry`. `uv run totum --sorries` on the program lists none. The gaps are the cited
 proved sibling leaves, the imported object, and the open reduction R — not hidden steps.
 
 ## 12. What is proved, and what is not
 
-Proved in this leaf, by hand with the polynomial steps in chemlean:
+Proved in this leaf, by hand with the polynomial steps in totum:
 
 * Theorem 1: the rank criterion, `ker G_a = ker phi_a` iff the form is nondegenerate on the span.
   This replaces the Gram half of Witt and corrects "spans `R^3`" to "nondegenerate span".
@@ -452,10 +452,10 @@ Not proved, and not claimed:
 
 ## 13. Program results
 
-    uv run chemlean three_bodies/leaves/h4-k5-tie-complex-arc-no-witt.chem.py
+    uv run totum three_bodies/leaves/h4-k5-tie-complex-arc-no-witt.totum.py
     -> ok (9 theorems; resting 6 on assumptions)
 
-    uv run chemlean --sorries <same file>
+    uv run totum --sorries <same file>
     -> ok (9 theorems; resting 6 on assumptions)   [ --sorries lists nothing ]
 
     uv run ruff check / ruff format --check <same file>   ->   pass / already formatted

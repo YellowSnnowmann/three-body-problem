@@ -7,9 +7,9 @@ the band). It attacks the lemma as given, not an easier nearby statement.
 **Status: part B (the regress, r13) is proved; part A (the next-order coefficient, r12) is
 reduced.** Part A exhibits `B5` as five explicit terms and reduces the remainder `|R5| <= C
 S^-3` to two named inputs, but the exact octupole Kepler mean and the general-mass remainder
-constant are named sorries. No claim here is joined into `general_theorem.chem.py`. Hand joins
+constant are named sorries. No claim here is joined into `general_theorem.totum.py`. Hand joins
 are listed in section 0; the three named sorries are in section 9. Program:
-`b4-s1-excursions-next-order-and-regress.chem.py`. `uv run chemlean` on it says: **ok, 14
+`b4-s1-excursions-next-order-and-regress.totum.py`. `uv run totum` on it says: **ok, 14
 theorems, resting 3 on sorry and 3 on assumptions**; `--sorries` lists the three, named in
 section 9. No float run was made; every number below is exact.
 

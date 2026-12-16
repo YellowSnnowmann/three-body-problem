@@ -9,12 +9,12 @@ every window size eta below a positive eta_pl. The separating hypothesis is the
 the polar band and not the outer eccentricity. Since H claims only that *some* eta
 works, no GMPS orbit can refute H as stated. A1 and H are consistent, given note 100.
 
-Program: [c5-s2tail-A5-consistency-check-against-subtree-H.chem.py](c5-s2tail-A5-consistency-check-against-subtree-H.chem.py).
-`uv run chemlean` on it prints the `@main` line and "not finished (14 theorems; resting 3
+Program: [c5-s2tail-A5-consistency-check-against-subtree-H.totum.py](c5-s2tail-A5-consistency-check-against-subtree-H.totum.py).
+`uv run totum` on it prints the `@main` line and "not finished (14 theorems; resting 3
 on sorry, 8 on assumptions)". `--sorries` lists three: `note_100_statement_holds`,
 `gmps_orbits_keep_a_positive_floor`, and `planar_passage_map_has_forced_point_of_size_w_p2`.
 The last is a heuristic for the size of eta_pl. The main claim does not use it.
-`general_theorem.chem.py` was not run. It is not touched.
+`general_theorem.totum.py` was not run. It is not touched.
 
 ## Sources, and what was read
 
@@ -243,6 +243,6 @@ I expect O(p^6) from the next multipole and the averaging change of note 183. Th
 No number here comes from a float run. The program checks only exact algebra and one exact instance.
 
 ~~~sh
-uv run chemlean three_bodies/leaves/c5-s2tail-A5-consistency-check-against-subtree-H.chem.py
-uv run chemlean --sorries three_bodies/leaves/c5-s2tail-A5-consistency-check-against-subtree-H.chem.py
+uv run totum three_bodies/leaves/c5-s2tail-A5-consistency-check-against-subtree-H.totum.py
+uv run totum --sorries three_bodies/leaves/c5-s2tail-A5-consistency-check-against-subtree-H.totum.py
 ~~~

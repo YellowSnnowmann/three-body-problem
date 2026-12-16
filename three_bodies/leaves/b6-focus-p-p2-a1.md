@@ -15,7 +15,7 @@ no finite exact ladder (Theorem B2), the `Pi^0_1` / separation barrier (Theorem 
 missing input plus the strict H16 margins (Theorem B4). No statement below is weakened. No
 rational start is shown to be of kind P, and none is excluded. `strict_closed = false`.
 
-Program: [the checks](b6-focus-p-p2-a1.chem.py). It proves 13 exact scalar facts with **zero
+Program: [the checks](b6-focus-p-p2-a1.totum.py). It proves 13 exact scalar facts with **zero
 `sorry`**; it proves no dynamical statement. The dynamical inputs are named, not hidden.
 
 ## 0. The child, and the two readings of it
@@ -245,11 +245,11 @@ of non-equality, and equality is a `Pi^0_1` condition whose decision is equivale
 
 ## 9. What the program checks
 
-`uv run chemlean three_bodies/leaves/b6-focus-p-p2-a1.chem.py` prints
+`uv run totum three_bodies/leaves/b6-focus-p-p2-a1.totum.py` prints
 
 ```text
 b6-focus-p-p2-a1: exact arithmetic of the P2 blocker checked; no equality certificate.
-three_bodies/leaves/b6-focus-p-p2-a1.chem.py: ok (13 theorems; resting 6 on assumptions)
+three_bodies/leaves/b6-focus-p-p2-a1.totum.py: ok (13 theorems; resting 6 on assumptions)
 ```
 
 `--sorries` lists **no** sorry: the file has zero. The six "on assumptions" are the `given`
@@ -284,5 +284,5 @@ hypothesis A of P1(b')), J-W (the work bound with `C_F`), J-NF (the first-rung n
 `NF_1`), J-H16-K (the family margins), and the reading that the actual crossing is a flow
 image and not a rational section state. Lemma 1 and Lemma 2 are hand arguments using H16
 Theorem A/B; they are not program-checked. No sibling leaf and no existing proof was edited.
-`general_theorem.chem.py --sorries` was not run: it was not changed, and its sole sorry
+`general_theorem.totum.py --sorries` was not run: it was not changed, and its sole sorry
 `what_is_left_is_open` is untouched.

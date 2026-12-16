@@ -1,8 +1,8 @@
 # h4-k9-uc-circular-kick-extension: the kick at inner eccentricity e = 0
 
 Leaf `h4-k9-uc-circular-kick-extension` (serves k9-uc, kind new-math, tractability 2/5).
-Program: [h4-k9-uc-circular-kick-extension.chem.py](h4-k9-uc-circular-kick-extension.chem.py)
-(13 theorems, 3 `sorry`; `uv run chemlean` says "not finished", `--sorries` lists the three, sec 7).
+Program: [h4-k9-uc-circular-kick-extension.totum.py](h4-k9-uc-circular-kick-extension.totum.py)
+(13 theorems, 3 `sorry`; `uv run totum` says "not finished", `--sorries` lists the three, sec 7).
 
 **Status: reduced.** The noncircular kick formula of
 [r3-k9-uc-uc-kick-formula-and-sign](r3-k9-uc-uc-kick-formula-and-sign.md) has leading
@@ -51,7 +51,7 @@ Sources and read status:
   (sections 1 W5, 5, 8 as the brief asked);
   [r2-g6b-low-spin-plunge-Uc](r2-g6b-low-spin-plunge-Uc.md) sec 0 to 3, 5, 6;
   [r3-k9-uc-uc-near-exact-test-and-statement](r3-k9-uc-uc-near-exact-test-and-statement.md)
-  the header and sec 4, 5; chemlean `docs/specs/language.md`.
+  the header and sec 4, 5; totum `docs/specs/language.md`.
 * Quoted only, **not read; nothing rests on them**: Heggie 1975 (slow-flyby energy exchange),
   Roy and Haddow 2003, Petrosky and Broucke (Kepler map). Their result is re-derived at first
   order from the multipole tide in r3-k9-uc-uc-kick-formula-and-sign sec 3, so no first-order
@@ -287,7 +287,7 @@ is what this leaf adds.
 
 ## 7. The three sorries (`--sorries`)
 
-`uv run chemlean --sorries` lists three (13 theorems; the run ends "not finished"):
+`uv run totum --sorries` lists three (13 theorems; the run ends "not finished"):
 
 1. `real_orbit_follows_the_induced_kick_to_o_one`: (Rem-circ), sec 6. **Open.**
 2. `forced_eccentricity_leading_constant`: the leading constant of the octupole-driven DC
@@ -296,7 +296,7 @@ is what this leaf adds.
 3. `outer_kernel_asymptotics_with_remainder`: the `O(1/x)` remainder of `J_+` (join 3). Small,
    steepest descent; inherited from r3-k9-uc-uc-kick-formula-and-sign.
 
-None is hidden under another step. No chemlean or Lean change was made; `general_theorem.chem.py`
+None is hidden under another step. No totum or Lean change was made; `general_theorem.totum.py`
 was not run, since no file but this pair was changed.
 
 ## 8. Float evidence (a guess, not a proof)

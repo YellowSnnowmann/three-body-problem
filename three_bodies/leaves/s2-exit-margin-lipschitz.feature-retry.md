@@ -1,27 +1,27 @@
 # s2-exit-margin-lipschitz: taylor-mvt feature retry
 
-Date: 2026-12-14. Target: `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py` and its
+Date: 2026-12-14. Target: `three_bodies/leaves/s2-exit-margin-lipschitz.totum.py` and its
 `.md`. Feature under test: the merged `increases` / `mean_value` / `taylor_bound` rules
-([ADR 38](../../../chemlean/docs/adr/0038-intervals-and-taylor-bounds.md),
-[docs/specs/intervals.md](../../../chemlean/docs/specs/intervals.md)). Scope: only the scalar
+([ADR 38](../../../totum/docs/adr/0038-intervals-and-taylor-bounds.md),
+[docs/specs/intervals.md](../../../totum/docs/specs/intervals.md)). Scope: only the scalar
 Taylor/MVT/Lipschitz obligations of this leaf. Vector parts were not attempted, and no strict
 closure of the child is claimed. The retry was run inside `worktrees/h-polar-leaves`, with the
-editable chemlean checkout at `../chemlean`.
+editable totum checkout at `../totum`.
 
 ## Result
 
 **Blocked.** The feature cannot remove the one sorry in this leaf. There is no separate scalar
 Taylor/MVT sorry to remove: the single sorry is a mixed statement whose every part is either
-non-polynomial, multivariable, or vector. The `.chem.py` is unchanged: 9 theorems, the same 1
+non-polynomial, multivariable, or vector. The `.totum.py` is unchanged: 9 theorems, the same 1
 sorry, the same 6 resting on assumptions. Nothing is promoted, not even as a candidate. The child
 stays proved-conditional and non-strict.
 
-## Chemlean version and exact outputs
+## Totum version and exact outputs
 
-Editable checkout `../chemlean` (the dependency `pyproject.toml` names):
+Editable checkout `../totum` (the dependency `pyproject.toml` names):
 
 ```
-$ git -C ../chemlean rev-parse HEAD
+$ git -C ../totum rev-parse HEAD
 6f04e153299ade20f6e562c101820d66d7e436f7
 ```
 
@@ -30,18 +30,18 @@ its only working-tree entry is the untracked `.claude/worktrees/`, not code. Com
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, exact output:
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
+$ uv run totum three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
-  three_bodies/leaves/s2-exit-margin-lipschitz.chem.py:90: theorem 'the_gradient_bound_and_the_mean_value_inequality'
+$ uv run totum --sorries three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
+  three_bodies/leaves/s2-exit-margin-lipschitz.totum.py:90: theorem 'the_gradient_bound_and_the_mean_value_inequality'
     to show: calculus by hand in the md: gradient of E_pair and of |r x v|^2 on the box, then |F(x) - F(c)| <= sup |grad F| |x - c| along the segment, which lies in the convex box
 exit=0
 
-$ uv run chemlean --proofs /tmp/s2-exit-margin-lipschitz-feature-proofs.json three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
+$ uv run totum --proofs /tmp/s2-exit-margin-lipschitz-feature-proofs.json three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
 /tmp/s2-exit-margin-lipschitz-feature-proofs.json: ok (8 theorems about every case, checked again)
 exit=0
 ```
@@ -51,9 +51,9 @@ the retry; nothing was added or removed.
 
 ## What the read material says the feature can do
 
-Read in the chemlean checkout: `docs/adr/0038-intervals-and-taylor-bounds.md`,
+Read in the totum checkout: `docs/adr/0038-intervals-and-taylor-bounds.md`,
 `docs/specs/intervals.md`, the rules table and intervals line of `docs/specs/language.md`,
-`src/chemlean/intervals.py`, and `_is_plain` in `src/chemlean/prover.py`. The new words are:
+`src/totum/intervals.py`, and `_is_plain` in `src/totum/prover.py`. The new words are:
 
 - `increases(F, by=u, start=a, end=b)` — `F(b) - F(a) >= 0`, for `F` a polynomial.
 - `mean_value(f, by=u, start=a, end=b, lower=m, upper=M)` — the MVT as an inequality, for a
@@ -80,7 +80,7 @@ for a runner between the ends. The hard limits, from `_is_plain`, `_bound` and t
 
 ## The exact sorry, and why the feature cannot reach it
 
-The only sorry is at `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py:90`,
+The only sorry is at `three_bodies/leaves/s2-exit-margin-lipschitz.totum.py:90`,
 `the_gradient_bound_and_the_mean_value_inequality`. Its text stands for two things, joined:
 
 1. the gradient formulas for `E_pair` and for `|r x v|^2` on the box;
@@ -123,7 +123,7 @@ Neither part is reachable:
 - The scalar Lipschitz inequalities that the margin needs (reverse triangle for squares, the
   speed square `|v1^2-v2^2| <= 2V|v1-v2|`, `|1/r1-1/r2| <= |r1-r2|/d^2`, the radial halves of
   `E_pair`, and the `R` slot) are **not** in this file. They are proved in the sibling
-  `b4-m1-margin-c8-l1-l2-l3-launch-chain.chem.py` by direct elementary inequalities, not by
+  `b4-m1-margin-c8-l1-l2-l3-launch-chain.totum.py` by direct elementary inequalities, not by
   taylor-mvt, and that is a different leaf. Adding them here would change the theorem count, which
   this task forbids, and would still not discharge the sorry's general gradient formula and
   multivariable mean value inequality.
@@ -150,7 +150,7 @@ Neither part is reachable:
 ## Missing feature or mathematics for the exact step
 
 - **A multivariable mean value inequality on a segment in a convex subset of R^N**, with a
-  gradient, a supremum over the set, and a vector state. chemlean has one runner, no vector, no
+  gradient, a supremum over the set, and a vector state. totum has one runner, no vector, no
   gradient and no supremum.
 - **Taylor/MVT for a rational scalar function**, here `E_pair` in `|r|` (a root and an inverse),
   with a proof that the denominator is not zero on the interval. ADR 38 lists the rational
@@ -168,14 +168,14 @@ Neither part is reachable:
 ## Status
 
 Blocked for the taylor-mvt feature. The sorry `the_gradient_bound_and_the_mean_value_inequality`
-at `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py:90` is left exactly as it was. No sorry
-was removed, so no CANDIDATE STRICT is claimed, even pending a chemlean follow-up PR, and nothing
+at `three_bodies/leaves/s2-exit-margin-lipschitz.totum.py:90` is left exactly as it was. No sorry
+was removed, so no CANDIDATE STRICT is claimed, even pending a totum follow-up PR, and nothing
 is promoted. The child remains proved-conditional and non-strict. Only this retry file was
-written; the leaf's `.chem.py` and `.md`, the theorem counts, parents, other leaves, chemlean and
+written; the leaf's `.totum.py` and `.md`, the theorem counts, parents, other leaves, totum and
 config are unchanged.
 
-Sources read: chemlean ADR 38, `docs/specs/intervals.md`, `docs/specs/language.md` (rules table
-and intervals line), `src/chemlean/intervals.py`, `_is_plain` in `src/chemlean/prover.py`; this
-leaf's `.chem.py` and `.md`; `m1-extract-s2-exit-margin-lipschitz.md`; the sibling
-`b4-m1-margin-c8-l1-l2-l3-launch-chain.chem.py` for the direct scalar Lipschitz route, which is
+Sources read: totum ADR 38, `docs/specs/intervals.md`, `docs/specs/language.md` (rules table
+and intervals line), `src/totum/intervals.py`, `_is_plain` in `src/totum/prover.py`; this
+leaf's `.totum.py` and `.md`; `m1-extract-s2-exit-margin-lipschitz.md`; the sibling
+`b4-m1-margin-c8-l1-l2-l3-launch-chain.totum.py` for the direct scalar Lipschitz route, which is
 not used here. No paper was read; section 8's float run remains a guess and decides nothing.

@@ -1,7 +1,7 @@
 # r3-k4-cnew-rows
 
 Round 3 leaf, serves k4-cnew. Kind: reduction. Third attempt.
-Program: [r3-k4-cnew-rows.chem.py](r3-k4-cnew-rows.chem.py). `uv run chemlean` on it says
+Program: [r3-k4-cnew-rows.totum.py](r3-k4-cnew-rows.totum.py). `uv run totum` on it says
 "not finished (22 theorems; resting 3 on sorry, 7 on assumptions)". `--sorries` lists three items:
 S-rows (S1, S2, S3, S7a together), J-rows (rows 1 and 2 quoted, the rest of row 3) and R1.
 
@@ -233,7 +233,7 @@ on exactly these items, and must carry the domain `B(d, V)`.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r3-k4-cnew-rows.chem.py`: 22 theorems, 3 resting on `sorry`.
+`uv run totum three_bodies/leaves/r3-k4-cnew-rows.totum.py`: 22 theorems, 3 resting on `sorry`.
 `--sorries` lists S-rows, J-rows (rows 1 and 2, J-row3) and R1. Ruff, the full tests and `--sorries`
-on `general_theorem.chem.py` were **not run**, as instructed; this leaf edits no file that program
+on `general_theorem.totum.py` were **not run**, as instructed; this leaf edits no file that program
 imports.

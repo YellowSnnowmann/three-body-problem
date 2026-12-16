@@ -5,7 +5,7 @@ full 4D section, with the compact-phase jump) and **m1-margin-r34** (the exact-s
 question `A6` and the classification of the surviving exact trapping structures). Serves node M1 of
 [LEAF_B.md](../../LEAF_B.md) outside H, planar and equal-inner-mass cases, and the assembly
 [r2-g2-m1-assembly-with-s2-interface](r2-g2-m1-assembly-with-s2-interface.md) section 4. Program:
-[b4-m1-margin-positive-06-planar-a6.chem.py](b4-m1-margin-positive-06-planar-a6.chem.py).
+[b4-m1-margin-positive-06-planar-a6.totum.py](b4-m1-margin-positive-06-planar-a6.totum.py).
 
 **Status: reduced. `strict_closed = false`.** Nothing here closes M1, S2 or the polar band. What is
 shown: (1) the corrected excursion map on the 4D section, with the error `S^-3(N+1)/2` re-derived
@@ -298,16 +298,16 @@ and the Moser counterexample's J1 (quoted, J-Mos). `status = reduced`, `strict_c
 ## 10. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-06-planar-a6.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-06-planar-a6.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-06-planar-a6.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-06-planar-a6.totum.py
 ```
 
 Results (exact):
 
 ```
-uv run chemlean ...chem.py
+uv run totum ...totum.py
   -> ... not finished (26 theorems; resting 13 on sorry, 7 on assumptions), exit 0
-uv run chemlean --sorries ...chem.py
+uv run totum --sorries ...totum.py
   -> 13 named sorries: J-OC, J-Mey, J-Poi, J-SEC, J-REV, J-E, J-TOP1, J-TOP2, A4, A6, A5'(i),
      Org-C3, J-Mos
 ```
@@ -317,6 +317,6 @@ T-M3 (generator sizes), T-K1 (no `S`-decay), T-N1 (**A6 necessity**), T-N2 (cobo
 T-C2 (the turn sandwich both ways), T-Mos1, T-Mos2 (the Moser counterexample), T-NS (resonance
 arithmetic) and T-comm (the order-`tau^2` condition); 7 of them rest on the `given` hypotheses. No
 float is used in any claim; every number in the program is an exact `Fraction`. `ruff check` still
-reports `E501` on long prose lines inside docstrings, the same as every sibling `*.chem.py` leaf;
-`ruff format` has been applied. `pytest` and `--sorries` on `general_theorem.chem.py` are deferred
+reports `E501` on long prose lines inside docstrings, the same as every sibling `*.totum.py` leaf;
+`ruff format` has been applied. `pytest` and `--sorries` on `general_theorem.totum.py` are deferred
 to the final judge. No other file was edited; nothing is committed.

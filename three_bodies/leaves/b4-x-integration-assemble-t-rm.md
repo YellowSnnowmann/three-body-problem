@@ -5,7 +5,7 @@ This is the integration node proper: it adds no dynamics. It states the two top-
 that turn the separate non-H leaves into a decision procedure, and it states the
 `R & M <-> bounded diameter` equivalence of [LEAF_B.md](../../LEAF_B.md) with ONE margin, in a
 corrected form. Program:
-[b4-x-integration-assemble-t-rm.chem.py](b4-x-integration-assemble-t-rm.chem.py)
+[b4-x-integration-assemble-t-rm.totum.py](b4-x-integration-assemble-t-rm.totum.py)
 (33 theorems; `--sorries` lists 7 direct sites, 10 resting on sorry, 10 on assumptions).
 
 **Status: proved-conditional. `strict_closed = false`.** This file does not repeat the previous
@@ -58,18 +58,18 @@ Hand joins (no program checks them):
 | `t3-necessary-semidecidability.md` (whole; Theorem 1, the classes, the corrections) | **read** |
 | `r2-g9-t3-coverage-reduction.md` (sections 1-2; Theorem A); `r2-g9-t3-chazy-partition.md` (head, s.1) | **read** |
 | `r2-g4-ledger-K3-margin-from-diameter-bound.md` (whole; (F1)-(F5), (K), joins) | **read** |
-| `c2-m1-a1-margin-iff-bounded-apocentres.md` (whole) and its `.chem.py` | **read** |
+| `c2-m1-a1-margin-iff-bounded-apocentres.md` (whole) and its `.totum.py` | **read** |
 | `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` (whole) | **read** |
-| `the_end_state.chem.py` (lines 1-100, 130-260; `staying_is_the_margin_at_every_turn`) | **read** |
-| `what_staying_rests_on.chem.py` (sections 7-8); `fact_what_is_left.chem.py` (560-660) | **read** |
-| `general_theorem.chem.py` (300-347); `CORE-c2-m1.md` head; `CORE-c4-t3.md` head | **read** |
+| `the_end_state.totum.py` (lines 1-100, 130-260; `staying_is_the_margin_at_every_turn`) | **read** |
+| `what_staying_rests_on.totum.py` (sections 7-8); `fact_what_is_left.totum.py` (560-660) | **read** |
+| `general_theorem.totum.py` (300-347); `CORE-c2-m1.md` head; `CORE-c4-t3.md` head | **read** |
 | Chazy 1922, Marchal-Saari 1976, McGehee, Herman, GMPS, Rogers, Sipser | **named, not read.** Nothing here rests on them. |
 
 No float run is used as proof. Every number in the program is an exact fraction.
 
 ## 1. Setting
 
-As in `general_theorem.chem.py`: any three masses above 0, any exact rational places and velocities,
+As in `general_theorem.totum.py`: any three masses above 0, any exact rational places and velocities,
 any `G`, any hit distance `d > 0`. `S(t)` is the largest of the three gaps. The promise set is
 
     X = { x : E(x) < 0, NOHIT(x, d), no escape with positive limit speed },
@@ -192,8 +192,8 @@ repo theorem:
 With `STAY = BD`, "each trip beyond `S1` ends in a turn" `= R`, and `e = u = E_pair(n) - E` `= M`,
 this is verbatim `R & M <=> BD`, with the SAME margin in both directions (J-cite). It rests on the
 chain `at_a_turn_the_pair_keeps_back` (margin `B/(4S)`), `a_pair_that_keeps_back_holds_the_third`
-(size `B/e`), and `a_far_body_goes_out_or_turns_back` — all of `what_staying_rests_on.chem.py` and
-`fact_what_is_left.chem.py`, which have **no `sorry`** (checked: `--sorries` empty). Its ONE residual
+(size `B/e`), and `a_far_body_goes_out_or_turns_back` — all of `what_staying_rests_on.totum.py` and
+`fact_what_is_left.totum.py`, which have **no `sorry`** (checked: `--sorries` empty). Its ONE residual
 is the textbook step `what_staying_needs.staying_is_to_be_in_a_bounded_set_that_is_never_left`
 (Weierstrass: a bounded never-left closed set has a positive gap floor), plus its docstring's reading
 join "R is largest at a turn". So this file keeps the repo's one residual instead of the previous
@@ -229,7 +229,7 @@ theorem needs H, only this interface is stated; nothing imports an H theorem sil
 
 **Not shown.** `T1`, `T2`, `T3`; the cover; the textbook floor step; the reading join. **No node
 closes; `D` is still open** (the parent `what_is_left_is_open` remains the sole direct sorry of
-`general_theorem.chem.py`). `status = proved-conditional`, `strict_closed = false`. Nothing here
+`general_theorem.totum.py`). `status = proved-conditional`, `strict_closed = false`. Nothing here
 weakens a theorem, widens a bound, drops a case, or treats a refutation as closure of a refuted
 parent.
 
@@ -237,15 +237,15 @@ parent.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves" && \
-uv run chemlean three_bodies/leaves/b4-x-integration-assemble-t-rm.chem.py && \
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-assemble-t-rm.chem.py && \
-uv run ruff check three_bodies/leaves/b4-x-integration-assemble-t-rm.chem.py && \
-uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-t-rm.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-assemble-t-rm.totum.py && \
+uv run totum --sorries three_bodies/leaves/b4-x-integration-assemble-t-rm.totum.py && \
+uv run ruff check three_bodies/leaves/b4-x-integration-assemble-t-rm.totum.py && \
+uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-t-rm.totum.py
 ```
 
 Exact results:
 
-* `chemlean`: `not finished (33 theorems; resting 10 on sorry, 10 on assumptions)`, no error.
+* `totum`: `not finished (33 theorems; resting 10 on sorry, 10 on assumptions)`, no error.
 * `--sorries` lists seven direct sites: `T1_soundness_S_plus`, `T2_finite_check`, `T3_coverage`,
   `the_F_Q_cover`, `the_textbook_floor_step`, `the_turn_is_the_maximum_of_the_radius`,
   `what_is_left_for_the_T_assembly_and_the_margin_equivalence`. The three assembly theorems
@@ -261,8 +261,8 @@ Exact results:
   turn-iff directions, and the theorems that call them); 10 rest on `sorry`.
 * `ruff check`: all checks passed. `ruff format --check`: already formatted.
 
-Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.chem.py` (no file there was
-changed). The repo files cited (`the_end_state.chem.py`, `what_staying_rests_on.chem.py`,
-`fact_what_is_left.chem.py`, `c2-m1-a1-...chem.py`) were read and run for checking, not edited. Only
-the two files of this stem were written; no chemlean file and no old leaf was edited; nothing is
+Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.totum.py` (no file there was
+changed). The repo files cited (`the_end_state.totum.py`, `what_staying_rests_on.totum.py`,
+`fact_what_is_left.totum.py`, `c2-m1-a1-...totum.py`) were read and run for checking, not edited. Only
+the two files of this stem were written; no totum file and no old leaf was edited; nothing is
 committed.

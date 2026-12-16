@@ -3,7 +3,7 @@
 Leaf of H42 in [LEAF_B.md](../../LEAF_B.md), kind reduction. It makes precise
 [note 184](../notes/184-b-polar-band.md), section 4, second and third
 paragraphs. Program:
-[h42-area-density-and-crossing.chem.py](h42-area-density-and-crossing.chem.py).
+[h42-area-density-and-crossing.totum.py](h42-area-density-and-crossing.totum.py).
 It builds on [h42-exact-reduced-return](h42-exact-reduced-return.md), which
 shows the return is exact on loops when one integer (J3) is zero.
 
@@ -126,7 +126,7 @@ coordinate vectors, in the (I, l, w) splitting, are
 
     e_t = (p^2, 0, d_t W),   e_l = (0, 2 pi, d_lambda W),   e_z = (0, 0, d_z W).
 
-Then dI ^ dl (e_t, e_l) = p^2 * 2 pi - 0 * 0 = 2 pi p^2 (chemlean, first
+Then dI ^ dl (e_t, e_l) = p^2 * 2 pi - 0 * 0 = 2 pi p^2 (totum, first
 theorem). Also dI ^ dl (e_z, e_l) = 0 and dI ^ dl (e_t, e_z) = 0 since e_z has
 no I or l component. So
 
@@ -156,7 +156,7 @@ the angle-free graph all the correction sits in the remainder.
 
 **Pairing on the graph.** M is z = h(t, lambda). Its tangent vectors are
 E_t = e_t + (d_t h) e_z and E_l = e_l + (d_lambda h) e_z. Bilinear expansion
-with an antisymmetric form (chemlean, second theorem) gives
+with an antisymmetric form (totum, second theorem) gives
 
     omega(E_t, E_l) = omega(e_t, e_l) + (d_lambda h).omega(e_t, e_z)
                      + (d_t h).omega(e_z, e_l)
@@ -182,7 +182,7 @@ is the only property used in section 5.
 lambda direction, with dt/dr of one fixed sign and never 0. So in (lambda, r) the
 density is nonzero and has one sign.
 
-**Scalar check (chemlean).** An error of size at most a tenth of the main term
+**Scalar check (totum).** An error of size at most a tenth of the main term
 keeps main + err positive and below 11/10 of the main term (third theorem).
 An error K p^4 or smaller, K at most 10, is at most p^2/10 of the main
 term when p^2 <= 1/100 (fourth theorem; with m larger it is smaller still).
@@ -204,10 +204,10 @@ the circle-and-line metric (J6 gives C^1 norm at most 1/4).
 
 **Injective.** Let f(x) = f(y). Take the representative Dl in [-1/2, 1/2] of
 lambda - lambda', and Dr = r - r'. Write m = |Dl|, n = |Dr|. The second
-coordinates give n <= e (m + n). Chemlean, fifth theorem: 3n <= m and
+coordinates give n <= e (m + n). Totum, fifth theorem: 3n <= m and
 m + n < 1. The first coordinates give Dl + Dr in Z. As |Dl + Dr| <= m + n < 1,
 it is 0 (integer of size below one, a named sorry). So n = m, and the second
-inequality gives n <= e * 2n <= n/2. So n = 0 (chemlean, sixth theorem), and
+inequality gives n <= e * 2n <= n/2. So n = 0 (totum, sixth theorem), and
 m = 0. Hence f is injective. Its derivative is [[1, 1], [phi_l, 1 + phi_r]],
 determinant 1 + phi_r - phi_l >= 1/2, so f is a smooth embedding on the
 strip.
@@ -241,7 +241,7 @@ sphere into discs E_N and E_S. The set D_S misses delta and contains S, so D_S
 lies in E_S, and so does gamma. Let A be the closure of D_N intersected with
 E_S. It is a compact surface with boundary gamma union delta and with no
 puncture (N is in E_N and S is in D_S, not in D_N), so A lies in Sigma_2.
-By Schoenflies it is an annulus. (Chemlean has no curves; this step is the
+By Schoenflies it is an annulus. (Totum has no curves; this step is the
 named sorry `essential_curves_that_do_not_meet_cobound_an_annulus`.)
 
 *Step 2. Signs.* The boundary chain of A, with the orientation from the surface, is
@@ -347,7 +347,7 @@ Not shown (named, not hidden):
   that theorem's hypothesis is not checked here; it belongs to H43 together
   with the twist condition and the Diophantine property of gamma_0.
 - Textbook topology used from memory: Jordan-Schoenflies, general
-  position, Stokes. Named `sorry` in the chemlean file.
+  position, Stokes. Named `sorry` in the totum file.
 
 **What this changes in note 184.** The sentence "Thus every simple essential
 curve of a smaller band must meet its image" should read: every essential
@@ -361,11 +361,11 @@ Diophantine conditions hold (H43).
 
 ## 8. Checks run
 
-    uv run chemlean three_bodies/leaves/h42-area-density-and-crossing.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h42-area-density-and-crossing.chem.py
+    uv run totum three_bodies/leaves/h42-area-density-and-crossing.totum.py
+    uv run totum --sorries three_bodies/leaves/h42-area-density-and-crossing.totum.py
 
 The first reports no false claim. The second lists four gaps: an integer of
 size below one is zero, the annulus between two disjoint essential curves,
 Stokes with exactness, and the polygon reduction. All four are shown by hand
-above; they are `sorry` because chemlean has no integers as a type, no curves
+above; they are `sorry` because totum has no integers as a type, no curves
 and no differential forms.

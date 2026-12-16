@@ -15,7 +15,7 @@ on both matched ends. No assumption on small masses is needed.
 I read [note 41](41-b-matched-limits.md), [note 87](87-b-grazing.md)
 and [note 90](90-b-turn-phase.md). No outside paper is used.
 The mechanics, orbit averages, asymptotics, limiting signs
-and joins to [the algebra](../b_grazing_end.chem.py) are by hand.
+and joins to [the algebra](../b_grazing_end.totum.py) are by hand.
 The test requires limiting data. It does not find them from
 the initial fractions.
 

@@ -2,7 +2,7 @@
 
 Serves the k6-herman core (node H4, parent leaf [h43](../h43-herman-hypotheses-and-separation.md)),
 kind textbook / new-math. Program:
-[h4-k6-herman-uniqueness-of-mu-psi.chem.py](h4-k6-herman-uniqueness-of-mu-psi.chem.py).
+[h4-k6-herman-uniqueness-of-mu-psi.totum.py](h4-k6-herman-uniqueness-of-mu-psi.totum.py).
 This leaf writes only its own two files.
 
 **Verdict: proved-conditional; `strict_closed = false`.** The uniqueness clause of Herman's
@@ -292,7 +292,7 @@ wandering-interval question is genuinely the remaining input, and Denjoy settles
   statement for the map of 11.2/h43. It is not the 11.3 claim and is not used to prove it.
 - The existence half of 11.3 (Schauder-Tychonoff), the constants `(5, 0.154)`/`5/16`, `lambda = 1`,
   flux zero, and the transport to the exact return map are untouched.
-- No earlier leaf, chemlean, or other worktree was touched; nothing was committed.
+- No earlier leaf, totum, or other worktree was touched; nothing was committed.
 
 ## 8. Joins made by reading (no program checks these)
 
@@ -320,11 +320,11 @@ wandering-interval question is genuinely the remaining input, and Denjoy settles
 
 ## 9. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-uniqueness-of-mu-psi.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-uniqueness-of-mu-psi.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-uniqueness-of-mu-psi.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-uniqueness-of-mu-psi.totum.py
 
-The program's report (exact) and the single `sorry` are quoted at the foot of the `.chem.py`; the
+The program's report (exact) and the single `sorry` are quoted at the foot of the `.totum.py`; the
 `--sorries` entry is join **D** only. No `sorry` was replaced by finitely many cases; each names the
 step it stands for. No float run is used as proof. Full-repo `ruff` / `pytest` /
-`general_theorem.chem.py --sorries` belong to the final judge; the two owned files are checked
+`general_theorem.totum.py --sorries` belong to the final judge; the two owned files are checked
 below.

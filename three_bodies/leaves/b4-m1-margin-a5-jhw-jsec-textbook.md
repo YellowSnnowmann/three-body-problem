@@ -1,20 +1,20 @@
 # Lemma b4-m1-margin-a5-jhw-jsec-textbook
 
 Node M1 outside subtree H. Residual id **m1-margin-r44** (J-HW, J-SEC). Kind: textbook. Program:
-[b4-m1-margin-a5-jhw-jsec-textbook.chem.py](b4-m1-margin-a5-jhw-jsec-textbook.chem.py)
+[b4-m1-margin-a5-jhw-jsec-textbook.totum.py](b4-m1-margin-a5-jhw-jsec-textbook.totum.py)
 (18 theorems, 6 resting on a named `sorry`).
 
 **Status: stuck, with a precise obstruction. `strict_closed = false`.** This leaf does not prove
 J-HW or J-SEC, and it now shows that neither can be proved in this project as it stands. Two
 things are established.
 
-1. **Framework obstruction.** The exact statements cannot be *stated* in chemlean. The language
+1. **Framework obstruction.** The exact statements cannot be *stated* in totum. The language
    checks that a Python function returns `True`, over exact numbers, and its quantifiers run over
    the integers, the rationals, finite structures, and `for_each_n` families. It has no type for a
    compactum, a covering dimension, a manifold, an open cover, a cochain or a homology group. So
    no program can express J-HW or J-SEC, and `--sorries` can never be empty for them. Closing them
-   needs a new chemlean proof rule (its `certificates.py` part, tests and an ADR, delivered as a
-   chemlean pull request), which this task forbids. So strict closure is impossible here, whatever
+   needs a new totum proof rule (its `certificates.py` part, tests and an ADR, delivered as a
+   totum pull request), which this task forbids. So strict closure is impossible here, whatever
    effort is spent.
 2. **Mathematical obstruction.** The reduction to standard theorems is final, not lazy. The `R^n`
    form of J-HW is Borsuk's separation theorem, and the natural elementary route (perturb a
@@ -53,7 +53,7 @@ Sources:
 | [b4-m1-margin-a4-no-open-certificate-on-m1.md](b4-m1-margin-a4-no-open-certificate-on-m1.md) (header, section 3 list) | **read.** One of the two consumers the task names. Uses `the_return_map_is_open`. |
 | [CORE-c1-drift.md](CORE-c1-drift.md) (sections 1, 2, 4, 5), [CORE-c2-m1.md](CORE-c2-m1.md) (sections 1, 2) | **read.** The verdicts that list J-HW/J-SEC as open joins. |
 | [LEAF_B.md](../../LEAF_B.md), [CONTINUE.md](../../CONTINUE.md), [leaves/README.md](README.md), [ROUND2.md](ROUND2.md) (g1, g2-m1) | **read.** The tree, the status words, and the section count `12, 8, 6, 5, 4`. |
-| chemlean [language.md](../../../chemlean/docs/specs/language.md) | **read in full.** The basis of the framework obstruction (section 3.1). |
+| totum [language.md](../../../totum/docs/specs/language.md) | **read in full.** The basis of the framework obstruction (section 3.1). |
 | Hurewicz and Wallman, *Dimension Theory* (1941); Engelking, *Dimension Theory* (1978) | **quoted only**, by name in `c1-c3` and `local-03`; not read here. |
 | Borsuk's separation theorem; Alexander duality; cohomological dimension (Spanier, Hatcher); Marsden-Weinstein; Arnold ch. 8 (Poincare section); Liouville | textbook, **not read**, used by name as the named `sorry` above. |
 
@@ -142,9 +142,9 @@ section (J-HW with `n = 4`, `dim T <= 2 = n-2`). Mechanized
 
 ### 3.1 The framework cannot state the lemmas
 
-chemlean's `@theorem` checks that a Python function returns exactly `True`. Its comparisons are
+totum's `@theorem` checks that a Python function returns exactly `True`. Its comparisons are
 over exact numbers; a float literal is rejected; an inexact comparison is an error. Its
-quantifiers, from [language.md](../../../chemlean/docs/specs/language.md) (read), are `for_each_n`
+quantifiers, from [language.md](../../../totum/docs/specs/language.md) (read), are `for_each_n`
 over a parametrized numeric claim, `unknown`/`gives`/`shows` over real rates, `reaches`/`arrival`
 over ODE boxes, and `world` over a simulated clock. The only escape for a step that is not shown is
 `sorry(why)`.
@@ -152,15 +152,15 @@ over ODE boxes, and `world` over a simulated clock. The only escape for a step t
 There is no type for a topological space, a compactum, an open cover, a covering dimension, a
 continuous map, a manifold, a cochain, a cohomology group, or a diffeomorphism. J-HW quantifies
 over *every* closed subset `T` of *every* connected open `n`-manifold; J-SEC quantifies over
-smooth structures and the flow. Neither can be written as a chemlean claim. A finite model (a
+smooth structures and the flow. Neither can be written as a totum claim. A finite model (a
 program that checks one grid, one dimension count, one combinatorial case) proves only the model,
 never the theorem, because the theorem's content is the arbitrary compactum. So:
 
 * every step of J-HW and J-SEC must be either a hand proof in this `.md` (which no machine checks)
   or a `sorry`;
 * `strict_closed = true` is unattainable for this lemma in the present project;
-* the only way to change this is a new proof rule in chemlean, with its `certificates.py` part,
-  tests and an ADR, as a chemlean pull request. The task forbids that here.
+* the only way to change this is a new proof rule in totum, with its `certificates.py` part,
+  tests and an ADR, as a totum pull request. The task forbids that here.
 
 This is why the status is stuck-with-obstruction, not conditional: the gap is not a missing
 argument, it is a missing proof system.
@@ -234,7 +234,7 @@ fact is not, because it is the theorem.
 J-SEC's three nontrivial steps are the quotient manifold theorem, the regular-value theorem, the
 flow box theorem, the implicit function theorem, and Liouville plus Marsden-Weinstein. Each is a
 theorem of smooth topology or symplectic geometry, stated and used in section 4. None is
-expressible in chemlean (section 3.1). The exact parts of J-SEC that a program *can* check are
+expressible in totum (section 3.1). The exact parts of J-SEC that a program *can* check are
 mechanized and pass: the dimension chain `12 -> 8 -> 6 -> 5 -> 4`
 (`jsec_the_planar_reduction_chain_ends_at_dimension_four`,
 `jsec_the_section_dimension_is_two_k_minus_two`); the injectivity of the first-return map, whose
@@ -301,19 +301,19 @@ family, which is left to K5. This leaf neither uses nor claims it.
 
 ## 5. What would close the leaf
 
-Either (a) a chemlean proof rule that can state and check the separation theorem (Alexander
+Either (a) a totum proof rule that can state and check the separation theorem (Alexander
 duality, or the codimension non-separation theorem) as a primitive, with its `certificates.py`
-part, tests and an ADR, delivered as a chemlean pull request; or (b) the acceptance of J-HW and
+part, tests and an ADR, delivered as a totum pull request; or (b) the acceptance of J-HW and
 J-SEC as named joins in the tree, with `strict_closed = false`. Option (a) is out of scope here
-(the task forbids touching chemlean). Option (b) is what the tree already does. There is no third
+(the task forbids touching totum). Option (b) is what the tree already does. There is no third
 route: section 3.2 shows the elementary route is not easier than the theorem, and section 3.1 shows
 no program can state it.
 
 ## 6. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-m1-margin-a5-jhw-jsec-textbook.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-a5-jhw-jsec-textbook.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-a5-jhw-jsec-textbook.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-a5-jhw-jsec-textbook.totum.py
 ```
 
 Reported: `not finished (18 theorems; resting 6 on sorry)`. The `--sorries` run lists exactly the

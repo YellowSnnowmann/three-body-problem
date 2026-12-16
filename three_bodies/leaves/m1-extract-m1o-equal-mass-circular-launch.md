@@ -3,7 +3,7 @@
 Date: 2026-12-14. Extract step for the child `m1o-equal-mass-circular-launch` under parent `M1`.
 Read-only: this file is new, no leaf, program or ledger is edited, and no proof program is
 written. It splits the child's exact remaining claim into one-step obligations that current
-chemlean can check as finite algebra, order, substitution or quotient/remainder, and lists
+totum can check as finite algebra, order, substitution or quotient/remainder, and lists
 everything else as DROPPED. Nothing here closes the child, `M1`, `M`, `B`, `H` or `D`, and no
 row is a self-declared strict closure.
 
@@ -26,7 +26,7 @@ circular). Sections 4 and 5 of the leaf treat (ii) and (iii); L1 of section 6 is
 ## Read basis
 
 - [`m1o-equal-mass-circular-launch.md`](m1o-equal-mass-circular-launch.md) and
-  `m1o-equal-mass-circular-launch.chem.py`: the child, read in full.
+  `m1o-equal-mass-circular-launch.totum.py`: the child, read in full.
 - [`m1-extract-m1.md`](m1-extract-m1.md): the directly linked parent extraction. It already
   DROPs the whole `m1o` family at D-M1-13; the rows below are the child-specific mechanical
   pieces, and its `M1E-*` IDs are not reused.
@@ -206,7 +206,7 @@ exists) and a DROPPED entry for the part that carries the dynamics.
   the `p = 3, 5, 7` tide checks, the 16-prime `a_(2p)` checks, the `3 x 3` grid, the order model
   at 22 primes and `j <= 6`, and any float or `Fraction` run. Finite instances decide nothing
   general. Ineligible: numerical evidence.
-- **D-M1O-18. The `--sorries` list and the chemlean status.** Six named `sorry`s and 24 exact
+- **D-M1O-18. The `--sorries` list and the totum status.** Six named `sorry`s and 24 exact
   theorems. A status report, not a proof. Ineligible: no proof content.
 - **D-M1O-19. Cited notes and sibling leaves.** Notes 124, 74, 125, 126, 127, 128, 129, 130, 131,
   177, 179, 180, 181, 183-187, and `m1o-equal-mass-octupole-vanishing.md`. Cited sources, some

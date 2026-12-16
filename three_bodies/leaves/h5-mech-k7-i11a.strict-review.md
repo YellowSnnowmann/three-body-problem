@@ -2,13 +2,13 @@
 
 Date: 2026-12-14. Independent adversarial review of
 [`h5-mech-k7-i11a.md`](h5-mech-k7-i11a.md) and
-[`h5-mech-k7-i11a.chem.py`](h5-mech-k7-i11a.chem.py) in the `h-polar-leaves` worktree,
-against merged chemlean `0269143d` (the editable checkout that `pyproject.toml` names resolves
-to `/home/ubuntu/work/chemlean`, also at `0269143d`, `Merge pull request #122`; `#119` A06,
+[`h5-mech-k7-i11a.totum.py`](h5-mech-k7-i11a.totum.py) in the `h-polar-leaves` worktree,
+against merged totum `0269143d` (the editable checkout that `pyproject.toml` names resolves
+to `/home/ubuntu/work/totum`, also at `0269143d`, `Merge pull request #122`; `#119` A06,
 `#120` A15, and `#121` wave composition are in its history). I read the obligation in
 [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md) row K7-I11, the parent sorry at
-`h4-k7-clock-lifted-hit.chem.py` line 280, the leaf source and doc, the design note
-[`CHEMLEAN-WAVE-INTEGRAL-DESIGN.md`](CHEMLEAN-WAVE-INTEGRAL-DESIGN.md), and the chemlean
+`h4-k7-clock-lifted-hit.totum.py` line 280, the leaf source and doc, the design note
+[`CHEMLEAN-WAVE-INTEGRAL-DESIGN.md`](CHEMLEAN-WAVE-INTEGRAL-DESIGN.md), and the totum
 integral and wave rules (`certificates.py::_read_integral`, `_change`, `_vanishes`,
 `_put_wave_end`, `_exact_angle_wave`, `prover.py::integral`, `integer`, `whole_turn`,
 `pi_angle`; ADRs 0033--0035). I re-ran every check fresh and ran negative probes on scratch
@@ -20,7 +20,7 @@ no integrand or wave atom is mismatched, endpoints are rebuilt semantically and 
 forged, every whole turn is covered (including `k = 0` and negative `k`), and there is no
 `sorry`, no open reduction, and no float. The one soft spot is a disclosed representation
 limit: the parent's literal `sin(2 theta0)/4` is stated and proved in the equivalent product
-form `sin(theta0) cos(theta0)/2`, because chemlean keeps `sin(2*u)` an opaque atom (ADR 0034,
+form `sin(theta0) cos(theta0)/2`, because totum keeps `sin(2*u)` an opaque atom (ADR 0034,
 "What is not here"). The ledger obligation is the bound `<= pi + 1/4`, which does not need that
 identity; the identity is the standard double-angle theorem for the trusted sine/cosine
 readings. It is disclosed in the source docstring and in the doc's "The claim", but not listed
@@ -36,7 +36,7 @@ int_W cos^2 t dt <= pi + 1/4 for a window of length L < 2 pi.
 ```
 
 The parent is the named sorry `sorry_integral_of_cos_squared_over_a_period` at
-`h4-k7-clock-lifted-hit.chem.py` line 280, read this session:
+`h4-k7-clock-lifted-hit.totum.py` line 280, read this session:
 
 ```text
 int_W cos^2 t = L/2 - sin(2 theta0)/4 <= pi + 1/4 for a window of length L < 2 pi,
@@ -44,7 +44,7 @@ W = [theta0, 2 pi k].
 ```
 
 The ledger names A05, A06 and A15. The leaf uses A06 (FTC part 2) and A15 (exact symbolic
-waves and whole turns), both now rules of chemlean. It does not use A05: the checked object is a
+waves and whole turns), both now rules of totum. It does not use A05: the checked object is a
 definite integral of an exhibited antiderivative, so no integral-as-a-function construction is
 needed. That is a sound choice of how to discharge A06, not a narrowed claim.
 
@@ -72,20 +72,20 @@ The bound: `L < 2 pi` gives `L/2 < pi`; `(s0 + c0)^2 = 1 + 2 s0 c0 >= 0` gives
 ## 3. Checks, re-run fresh this session
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k7-i11a.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i11a.totum.py
   -> ok (6 theorems; resting 6 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i11a.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i11a.totum.py
   -> ok (6 theorems; resting 6 on assumptions)   # no sorry listed
-uv run chemlean --no-sorry three_bodies/leaves/h5-mech-k7-i11a.chem.py
+uv run totum --no-sorry three_bodies/leaves/h5-mech-k7-i11a.totum.py
   -> ok (6 theorems; resting 6 on assumptions)
-uv run chemlean --proofs /tmp/i11a-final-check-proofs.txt three_bodies/leaves/h5-mech-k7-i11a.chem.py
+uv run totum --proofs /tmp/i11a-final-check-proofs.txt three_bodies/leaves/h5-mech-k7-i11a.totum.py
   -> ok (6 theorems); the proofs file re-checks: ok (6 theorems about every case, checked again)
-uv run chemlean --evidence three_bodies/leaves/h5-mech-k7-i11a.chem.py
+uv run totum --evidence three_bodies/leaves/h5-mech-k7-i11a.totum.py
   -> both integral theorems rest on the trig circle plus their explicit givens
-uv run chemlean --reductions three_bodies/leaves/h5-mech-k7-i11a.chem.py
+uv run totum --reductions three_bodies/leaves/h5-mech-k7-i11a.totum.py
   -> ok, no reduction drawn
-uv run ruff check three_bodies/leaves/h5-mech-k7-i11a.chem.py      -> All checks passed!
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-i11a.chem.py -> 1 file already formatted
+uv run ruff check three_bodies/leaves/h5-mech-k7-i11a.totum.py      -> All checks passed!
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-i11a.totum.py -> 1 file already formatted
 ```
 
 The written proofs file contains two `integral` steps and zero `sorry` steps; its only
@@ -160,7 +160,7 @@ I read `prover.py::integral` and `certificates.py::_read_integral`, `_change`, `
 
 ## 7. Negative probes (scratch copies only; canonical files untouched)
 
-Each was built in `/tmp/i11a-probes/` from the canonical source and run with `uv run chemlean`.
+Each was built in `/tmp/i11a-probes/` from the canonical source and run with `uv run totum`.
 Every tamper is refused:
 
 | Probe | Change | Result |
@@ -187,10 +187,10 @@ parent's windows.
 
 ## 9. The one disclosed representation limit
 
-The parent writes the value as `L/2 - sin(2 theta0)/4`. Chemlean keeps `sin(2*u)` an opaque
+The parent writes the value as `L/2 - sin(2 theta0)/4`. Totum keeps `sin(2*u)` an opaque
 atom (ADR 0034, "A double angle or a multiple": it is not expanded to `2 sin u cos u`), so the
 leaf states and proves the product form `L/2 - sin(theta0) cos(theta0)/2`. I confirmed the
-double-angle identity itself is not provable in chemlean (a scratch `show(sin(2*x) ==
+double-angle identity itself is not provable in totum (a scratch `show(sin(2*x) ==
 2*sin(x)*cos(x))` is refused), and that `sin(x + x)` is normalized to the same opaque atom.
 
 This means the bridge from the leaf's product form to the parent's literal `sin(2 theta0)`
@@ -208,13 +208,13 @@ spelling bridge, so a reader of "None" is not surprised. I do not treat this as 
   here: the bound uses the exact `pi_angle` throughout, and the integral over the whole turn is
   entered as `whole_turn(k)`; no rule equates `whole_turn` with an unrelated pi atom.
 - A05 is named by the ledger but not used, and the leaf says so. A06 is implemented as a
-  checked FTC2 certificate, so the leaf's dependency is on an implemented chemlean rule, not an
+  checked FTC2 certificate, so the leaf's dependency is on an implemented totum rule, not an
   assumption.
 - The ledger row K7-I11 still reads BLOCKER, describing the parent-file sorry this leaf
   discharges; updating the ledger is outside this review.
 - This shared worktree also shows edits and commits to unrelated sibling leaves (`i01a`,
   `i06a`, `i07a`, `i08a`, the parent files) from parallel work. They are unrelated: the leaf
-  imports only `chemlean`, not sibling leaves, and its file hash is unchanged across my run
+  imports only `totum`, not sibling leaves, and its file hash is unchanged across my run
   (`b60ed1fa...`).
 - The author's reported outputs match fresh runs. The structured summary's statement that no
   read join remains should be read together with paragraph 9: no machine step is a join, and

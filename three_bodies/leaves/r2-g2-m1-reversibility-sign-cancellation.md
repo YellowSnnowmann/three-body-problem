@@ -35,7 +35,7 @@ angular momentum, not reversibility.**
 - **Read:** `LEAF_B.md` (top part), `leaves/README.md` (index), `m1o-reentry-same-pair-gap-floor.md`
   (all; called REENTRY), `m1o-quadrupole-secular-classification.md` sections 1, 2, 5.5 (called
   CLASS), `r2-g2-m1-leg-is-secular-flow.md` sections 0 to 2 (called LEG),
-  `r2-g2-m1-secular-level-set-floor.md` (top part), and chemlean `language.md` and `sorry.md`.
+  `r2-g2-m1-secular-level-set-floor.md` (top part), and totum `language.md` and `sorry.md`.
 - **Quoted, not read, nothing rests on them:** Devaney, and Lamb and Roberts (reversible systems);
   Poincare-Bendixson on the cylinder (any ODE text); Heisler and Tremaine 1986 (planar tides drive
   e to 1), recalled only. The facts used are re-derived here or named as sorries.

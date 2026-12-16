@@ -1,7 +1,7 @@
 # r2-g1: assembly of H21 (displacement, inverse, C^m)
 
 Lemma of round 2, serves G1-H21. Kind: textbook.
-Program: [r2-g1-h21-assembly-displacement-inverse-cm.chem.py](r2-g1-h21-assembly-displacement-inverse-cm.chem.py).
+Program: [r2-g1-h21-assembly-displacement-inverse-cm.totum.py](r2-g1-h21-assembly-displacement-inverse-cm.totum.py).
 
 **Status: proved-conditional.** Every step of the assembly is shown, but
 it rests on five inputs I1 to I5. They are the earlier r2-g1 lemmas. When

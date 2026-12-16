@@ -7,7 +7,7 @@ conjunct of the `V_B` soundness join in
 [b4-t-termination-soundness-ledger](b4-t-termination-soundness-ledger.md) section 3.
 Inventory residual **t-termination-r5** (class Rt); it meets **r-return-r4** (the circular
 limit). Kind: new-math plus a refutation of the unconditional reading. Program:
-[b4-t-termination-ledger-rt.chem.py](b4-t-termination-ledger-rt.chem.py) (`uv run chemlean` and
+[b4-t-termination-ledger-rt.totum.py](b4-t-termination-ledger-rt.totum.py) (`uv run totum` and
 `--sorries` both print `ok (13 theorems; resting 9 on assumptions)`, **no `sorry`**).
 
 This leaf **supersedes** the previous draft of this file where they differ. The previous draft
@@ -297,20 +297,20 @@ input, and the circular sub-case is open.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-t-termination-ledger-rt.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-ledger-rt.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-ledger-rt.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-rt.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-ledger-rt.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-ledger-rt.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-ledger-rt.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-rt.totum.py
 ```
 
-Recorded exactly: both `chemlean` calls print
+Recorded exactly: both `totum` calls print
 
     b4-t-termination-ledger-rt: the T1 class Rt is conditional on e_inf > 0
     (the unconditional reading fails at the circular limit, which stays open)
-    three_bodies/leaves/b4-t-termination-ledger-rt.chem.py: ok (13 theorems; resting 9 on assumptions)
+    three_bodies/leaves/b4-t-termination-ledger-rt.totum.py: ok (13 theorems; resting 9 on assumptions)
 
 **No `sorry`.** The 9 "assumptions" are the `given(...)` hypotheses of Theorems 1–4, 6, 7, 10, 11
 and the ledger-join model. `ruff check` reports `All checks passed!`; `ruff format --check`
 reports `1 file already formatted`. No float run. Not run here (belongs to the final judge):
-`pytest`, ruff over the repo, and `--sorries` on `general_theorem.chem.py`; no file outside this
+`pytest`, ruff over the repo, and `--sorries` on `general_theorem.totum.py`; no file outside this
 leaf changed.

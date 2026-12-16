@@ -1,22 +1,22 @@
-# h4-k7-clock-lifted-periapsis: independent recheck at chemlean 6f04e153
+# h4-k7-clock-lifted-periapsis: independent recheck at totum 6f04e153
 
-The proof file was not edited. The editable chemlean checkout was
-`/home/ubuntu/work/chemlean`, at commit
+The proof file was not edited. The editable totum checkout was
+`/home/ubuntu/work/totum`, at commit
 `6f04e153299ade20f6e562c101820d66d7e436f7`.
 
 ## Observed checks
 
 All three commands completed successfully on
-`three_bodies/leaves/h4-k7-clock-lifted-periapsis.chem.py`.
+`three_bodies/leaves/h4-k7-clock-lifted-periapsis.totum.py`.
 
-- `uv run chemlean three_bodies/leaves/h4-k7-clock-lifted-periapsis.chem.py`
+- `uv run totum three_bodies/leaves/h4-k7-clock-lifted-periapsis.totum.py`
   reported the scalar-check success message, then: **23 theorems; 1 resting on
   sorry; 7 resting on assumptions; not finished**.
-- `uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-lifted-periapsis.chem.py`
+- `uv run totum --sorries three_bodies/leaves/h4-k7-clock-lifted-periapsis.totum.py`
   reported the same counts and listed exactly one sorry:
   `sorry_lifted_angle_is_globally_defined`, for “continuous lift of the angle of
   a continuous nonvanishing vector”.
-- `uv run chemlean --proofs /tmp/h4-k7-clock-lifted-periapsis-6f04e153-proofs.json three_bodies/leaves/h4-k7-clock-lifted-periapsis.chem.py`
+- `uv run totum --proofs /tmp/h4-k7-clock-lifted-periapsis-6f04e153-proofs.json three_bodies/leaves/h4-k7-clock-lifted-periapsis.totum.py`
   reported the same counts and wrote the certificate file successfully:
   **7 theorems about every case, checked again**.
 

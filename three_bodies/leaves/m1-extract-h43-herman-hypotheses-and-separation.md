@@ -12,7 +12,7 @@ eligible and why. It claims no strict closure. Nothing here closes `H43`, `H4`, 
 - [`h43-herman-hypotheses-and-separation.md`](h43-herman-hypotheses-and-separation.md), the whole
   child (status: **proved, conditional on named joins**; rests on S, N1 to N4, A, E and the
   textbook topology T).
-- [`h43-herman-hypotheses-and-separation.chem.py`](h43-herman-hypotheses-and-separation.chem.py),
+- [`h43-herman-hypotheses-and-separation.totum.py`](h43-herman-hypotheses-and-separation.totum.py),
   the whole program. It checks scalar steps only; every CHECKED row below names its theorem.
 - [`r2-g2-p0-ledger-h41-h43.md`](r2-g2-p0-ledger-h41-h43.md), the directly linked dependency
   ledger. I read the answer table (section 1: `p0(d) = c d^(1/4)`, entries i to vii, S-cart,
@@ -171,7 +171,7 @@ eligible scalar part or a named DROPPED reason.
   intersection property, the invariant circle or the separation; each row is a single scalar or
   geometric implication conditional on the dropped joins and the dropped theorem.
 - **No strict closure.** The child's `proved, conditional` verdict stands, resting on S, N1 to N4,
-  A, E and T. `strict_closed` is not asserted. `--sorries` on `general_theorem.chem.py` is
+  A, E and T. `strict_closed` is not asserted. `--sorries` on `general_theorem.totum.py` is
   unchanged.
 
 ## DROPPED (ineligible, with reason)
@@ -205,7 +205,7 @@ eligible scalar part or a named DROPPED reason.
 - **D-05. The integrality lower bound `u*v*q^2 >= 1`.** That `a^2 + a q - q^2` is a nonzero integer
   so `u v q^2 = |p^2 + p q - q^2| >= 1`; equivalently `(2a+q)^2 = 5 q^2` has no integer solution
   (infinite descent, `5 | n^2 = 5 | n`). Ineligible: it is not one finite algebra or order step,
-  and chemlean has no integer-divisibility or minimality machinery. The Vieta identity H43H-01 is
+  and totum has no integer-divisibility or minimality machinery. The Vieta identity H43H-01 is
   eligible algebra; the lower bound itself enters only as the explicit antecedent of H43H-03.
 - **D-06. Regularity, the change of variables (section 3b).** `phi` in `C^4`, `dT/dr` of order
   `p^3` and bounded above, the Faa di Bruno `C^4` bound, and the conclusion that the `C^4` norm of
@@ -263,5 +263,5 @@ This ledger is a mechanical decomposition, not a proof of `h43-herman-hypotheses
 It proves no dynamical or topological fact: no normal form, no exactness, no density sign, no
 intersection property, no invariant circle, no separation. It closes no node and decides no orbit.
 Every eligible row is a single exact scalar or geometric implication conditional on the dropped
-joins, the dropped theorem and the dropped topology. `--sorries` on `general_theorem.chem.py` is
+joins, the dropped theorem and the dropped topology. `--sorries` on `general_theorem.totum.py` is
 unchanged; the sole parent `sorry` remains `what_is_left_is_open`. No strict closure is claimed.

@@ -5,7 +5,7 @@ Lemma b4-o-oscillatory-c2-matched-limits. Serves group **o-oscillatory** (nodes 
 Kind: source discharge of [note 41](../../notes/41-b-matched-limits.md) sections 2 to 3, with the
 phase join of [note 142](../../notes/142-b-safe-matches.md) section 2 and
 [note 39](../../notes/39-b-reentry.md) section 4, and the cross-node interface to O3/H3.
-Program: [b4-o-oscillatory-c2-matched-limits.chem.py](b4-o-oscillatory-c2-matched-limits.chem.py)
+Program: [b4-o-oscillatory-c2-matched-limits.totum.py](b4-o-oscillatory-c2-matched-limits.totum.py)
 (28 theorems; 11 resting on a named `sorry`, 16 on stated assumptions, 1 on nothing).
 
 Status: **proved-conditional.** The matched limits are proved by hand (note 41 sections 2 to 3), and
@@ -15,7 +15,7 @@ attempt is **resolved**: it was the sufficiency reading "equal `Z` forces a conn
 that statement is **refuted** here (section 4), not left open. The reading the parent actually needs
 (an edge is realized as a limit of genuine returns, phase included) is note 142 section 4, which
 stands as the named read J10. No open reduction remains; what remains are the named reads J1 to J11.
-No step is a new rule of proof, so no chemlean change is needed. `strict_closed = false`.
+No step is a new rule of proof, so no totum change is needed. `strict_closed = false`.
 
 Joins made by reading, checked by no program (each a named `sorry` in the program):
 
@@ -261,10 +261,10 @@ infinite-gap P-type pair are other nodes' items, named in Section 5 and not clai
 ## 7. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-c2-matched-limits.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-c2-matched-limits.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-c2-matched-limits.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c2-matched-limits.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-c2-matched-limits.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-c2-matched-limits.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-c2-matched-limits.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c2-matched-limits.totum.py
 ```
 
 First command: ok, no error; `not finished (28 theorems; resting 11 on sorry, 16 on assumptions)`.
@@ -272,7 +272,7 @@ Second lists exactly the eleven joins J1 to J11 above (`force_bounds`, `radial_a
 `uniform_bounds`, `leg_limit`, `z_match`, `same_E_L`, `weak_clearance`, `compactness`, `note39_phase`,
 `note142_edge`, `laplace_magnitude`); the four rate joins of note 41 are derived, so they are not
 `sorry`. Ruff check: `All checks passed!`. Format: `1 file already formatted`. The full suite,
-`general_theorem.chem.py` and the other worktrees were not touched; the final judge owns those. No
+`general_theorem.totum.py` and the other worktrees were not touched; the final judge owns those. No
 float run is used. Every source is named with its read/quoted status in Section 1.
 
 **Status: proved-conditional.** `strict_closed = false`. No open reduction remains; the only unshown

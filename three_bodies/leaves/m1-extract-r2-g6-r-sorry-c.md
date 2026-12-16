@@ -7,7 +7,7 @@ no self-declared strict closure.
 ## Sources and read status
 
 - Read in full: `b4-r-return-circular-limit-sorries.md` and its program
-  `b4-r-return-circular-limit-sorries.chem.py` (the child's leaf and its 15 theorems).
+  `b4-r-return-circular-limit-sorries.totum.py` (the child's leaf and its 15 theorems).
 - Read only the sections needed to pin the blockers and their exact hypotheses:
   `b4-r-return-statement-p-radial-circular.md` sections 7-10 (the `Phi`/`b6`/`Psi` order table
   and the transfer statement, its two named sorries R1, R2);
@@ -44,7 +44,7 @@ complete.
 
 An obligation is eligible only if it is a single self-contained implication with explicit scalar
 or algebraic antecedents and one exact conclusion, proved by one step of finite algebra, order,
-substitution, or quotient/remainder that current chemlean can check (`show`/`exact`, or a finite
+substitution, or quotient/remainder that current totum can check (`show`/`exact`, or a finite
 rational enumeration as the program itself uses). No desired conclusion is put in the
 hypotheses. Excluded: `A06` (FTC2), `A15` (symbolic trigonometry), wave-integral composition, a
 cited mathematical source, an unproved read-only join, external analysis, numerical evidence, and

@@ -13,7 +13,7 @@ Node M0's confinement is proved-conditional (every step shown, read-only joins n
 below). Its certification half — deciding which orbit is in which case — is open and
 is *exactly* S2's compact tail (c5). Node M2 reduces to M1 for a fixed pair plus S2,
 both open. **No node is closed; `strict_closed` is false.** The program
-`b4-x-integration-m0-m2.chem.py` shows the arithmetic of every step: no `sorry`,
+`b4-x-integration-m0-m2.totum.py` shows the arithmetic of every step: no `sorry`,
 but 16 steps rest on named givens that come from other leaves.
 
 ## What changed in this revision
@@ -42,13 +42,13 @@ but 16 steps rest on named givens that come from other leaves.
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/fact_what_is_left.chem.py` | read: S1 formula, spin bound, trip facts (statements and docstrings) |
-| `three_bodies/the_end_state.chem.py` | read: `staying_is_the_margin_at_every_turn`, the turn count |
-| `three_bodies/what_staying_rests_on.chem.py` | read: `at_a_turn_the_pair_keeps_back`, `a_pair_that_keeps_back_holds_the_third` |
+| `three_bodies/fact_what_is_left.totum.py` | read: S1 formula, spin bound, trip facts (statements and docstrings) |
+| `three_bodies/the_end_state.totum.py` | read: `staying_is_the_margin_at_every_turn`, the turn count |
+| `three_bodies/what_staying_rests_on.totum.py` | read: `at_a_turn_the_pair_keeps_back`, `a_pair_that_keeps_back_holds_the_third` |
 | `three_bodies/notes/41-b-matched-limits.md` sections 1 and 2 | read |
 | `three_bodies/notes/107-b-handover-gate.md` | read in full (through the leaves that quote it) |
 | `leaves/m0-confinement-bound.md`, `m0-pair-floor-from-spin.md`, `m0-dichotomy-last-trip.md`, `m0-recurrence-excludes-nothing.md` | read in full |
-| `leaves/m2-frozen-reduces-to-M1.md` (+ `.chem.py` numbers), `m2-turn-margin-formula.md`, `m2-gate-exact-decision.md`, `s2-switch-gate-all-levels.md` | read in full |
+| `leaves/m2-frozen-reduces-to-M1.md` (+ `.totum.py` numbers), `m2-turn-margin-formula.md`, `m2-gate-exact-decision.md`, `s2-switch-gate-all-levels.md` | read in full |
 | `leaves/CORE-c1-drift.md`, `CORE-c2-m1.md`, `CORE-c5-s2tail.md`, `B-NONH-AUDIT.md`, `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `ROUND2.md` | read |
 | notes 183, 184, 187 and all `h-*`/`r3-*`/`h4-*`/`CORE-H-*` files | **not read, not touched** (subtree H) |
 | any outside paper | **none used** |
@@ -332,17 +332,17 @@ not closed and neither is D.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-m0-m2.chem.py
-#   b4-x-integration-m0-m2.chem.py: ok (21 theorems; resting 16 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-m0-m2.chem.py
-#   b4-x-integration-m0-m2.chem.py: ok (21 theorems; resting 16 on assumptions)
-uv run ruff check three_bodies/leaves/b4-x-integration-m0-m2.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-m0-m2.totum.py
+#   b4-x-integration-m0-m2.totum.py: ok (21 theorems; resting 16 on assumptions)
+uv run totum --sorries three_bodies/leaves/b4-x-integration-m0-m2.totum.py
+#   b4-x-integration-m0-m2.totum.py: ok (21 theorems; resting 16 on assumptions)
+uv run ruff check three_bodies/leaves/b4-x-integration-m0-m2.totum.py
 #   All checks passed!
-uv run ruff format --check three_bodies/leaves/b4-x-integration-m0-m2.chem.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-m0-m2.totum.py
 #   1 file already formatted
 ```
 
 No `sorry`, no float, inside the program. The 16 assumptions are the named givens that
 carry the other leaves' steps (the sandwich, the tide bound, the turn identity, the gate
 identity); each is attributed above. Full checks (ruff on the tree, pytest, `--sorries`
-on `general_theorem.chem.py`) are the final judge's, not this leaf's.
+on `general_theorem.totum.py`) are the final judge's, not this leaf's.

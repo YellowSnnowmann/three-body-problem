@@ -2,7 +2,7 @@
 
 Residual id `m1-margin-r13`. Group `m1-margin`, node M1 outside H (the margin for every trip;
 same inner pair on consecutive trips). Program:
-[b4-m1-margin-b8-equal-mass-t1-t3-t4.chem.py](b4-m1-margin-b8-equal-mass-t1-t3-t4.chem.py)
+[b4-m1-margin-b8-equal-mass-t1-t3-t4.totum.py](b4-m1-margin-b8-equal-mass-t1-t3-t4.totum.py)
 (17 theorems; `--sorries` lists 5 named steps, section 7). Markdown: this file. **Nothing else
 was edited.**
 
@@ -244,16 +244,16 @@ on a source only quoted.
 ## 8. Program run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-b8-equal-mass-t1-t3-t4.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b8-equal-mass-t1-t3-t4.chem.py
-uv run ruff check three_bodies/leaves/b4-m1-margin-b8-equal-mass-t1-t3-t4.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-b8-equal-mass-t1-t3-t4.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-b8-equal-mass-t1-t3-t4.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-b8-equal-mass-t1-t3-t4.totum.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-b8-equal-mass-t1-t3-t4.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-b8-equal-mass-t1-t3-t4.totum.py
 ```
 
 Results: `not finished (17 theorems; resting 6 on sorry, 2 on assumptions)`; `--sorries` lists the
 5 named steps above, each waiting for `b8_equal_mass_t1_t3_t4_assembly` (the count of 6 includes
 that assembly theorem, which rests on all five); ruff check and format pass. No float is used.
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` was **not** run; this leaf edits
+`uv run totum --sorries three_bodies/general_theorem.totum.py` was **not** run; this leaf edits
 no shared file and does not touch `what_is_left_is_open`.
 
 ## 9. What this does and does not do

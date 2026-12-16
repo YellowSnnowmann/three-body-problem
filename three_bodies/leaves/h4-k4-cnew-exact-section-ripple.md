@@ -4,8 +4,8 @@ Leaf of subtree H, core k4-cnew. Kind: computation. Serves the section part of t
 k4 transport obligation: the instantaneous Noether identity, the exact section ripple
 `delta* = C(|L|, H o Phi) - C(|L|, H)`, its constant, the between-section size, the section
 motion, the crossing cost, and the weak direction bounds.
-Program: [h4-k4-cnew-exact-section-ripple.chem.py](h4-k4-cnew-exact-section-ripple.chem.py).
-`uv run chemlean` on it says "not finished (22 theorems; resting 4 on sorry, 5 on assumptions)".
+Program: [h4-k4-cnew-exact-section-ripple.totum.py](h4-k4-cnew-exact-section-ripple.totum.py).
+`uv run totum` on it says "not finished (22 theorems; resting 4 on sorry, 5 on assumptions)".
 `--sorries` lists S-NF, S-H, S-band and S-align, and nothing else.
 
 This leaf takes the reduction of [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md)
@@ -371,7 +371,7 @@ invariant graph, the Herman circle, or the rest of H3/H4.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-exact-section-ripple.chem.py`: 22 theorems, resting 4
+`uv run totum three_bodies/leaves/h4-k4-cnew-exact-section-ripple.totum.py`: 22 theorems, resting 4
 on `sorry` and 5 on assumptions. `--sorries` lists exactly S-NF, S-H, S-band and S-align. Ruff and
-the full test suite were not run, and `--sorries` on `general_theorem.chem.py` was not run: this leaf
+the full test suite were not run, and `--sorries` on `general_theorem.totum.py` was not run: this leaf
 edits no file that program imports. No float run was used. `ruff format` was applied to the program.

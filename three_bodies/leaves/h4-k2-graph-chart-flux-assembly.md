@@ -2,7 +2,7 @@
 
 Leaf of core k2-graph of [LEAF_B.md](../../LEAF_B.md) section H and the H6 range
 `d = exp(-a/p^3)`. Kind: reduction, with one obstruction. Program:
-[h4-k2-graph-chart-flux-assembly.chem.py](h4-k2-graph-chart-flux-assembly.chem.py)
+[h4-k2-graph-chart-flux-assembly.totum.py](h4-k2-graph-chart-flux-assembly.totum.py)
 (38 theorems, 5 `sorry`).
 
 **Verdict: reduced. Strict closure: no.** This pass repairs and sharpens the previous
@@ -483,8 +483,8 @@ obstruction, and a repair — not a proof of k2 and not a proof of H6.
 
 ## 10. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-chart-flux-assembly.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-chart-flux-assembly.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-chart-flux-assembly.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-chart-flux-assembly.totum.py
 
 The program prints
 
@@ -493,7 +493,7 @@ The program prints
     sharpened obstruction: kappa=1, zero flux, N<=1/420, ||phi||_C4 > 1/4, ratio unbounded
     strict closure not reached
 
-and `chemlean` reports `not finished (38 theorems; resting 5 on sorry, 31 on
+and `totum` reports `not finished (38 theorems; resting 5 on sorry, 31 on
 assumptions)`.
 `--sorries` lists exactly the five inputs above and nothing else. `ruff check` and `ruff
 format --check` pass. No float run is used as proof. Full-repo tests and `general_theorem

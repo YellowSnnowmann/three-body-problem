@@ -3,9 +3,9 @@
 Serves group m1-margin (B-NONH-AUDIT.md section 6): M1 outside H and the c1/c2 cores, the local
 mechanics only. Residuals covered: **m1-margin-r29** (turn sandwich), **m1-margin-r41**
 (turn-margin Jacobi), **m1-margin-r53** (c1 textbook facts).
-Program: [the checks](b4-m1-margin-local-01-turn-calculus.chem.py) (37 theorems; `--sorries` lists 7).
+Program: [the checks](b4-m1-margin-local-01-turn-calculus.totum.py) (37 theorems; `--sorries` lists 7).
 
-**Status: proved-conditional.** Every algebraic and arithmetic step is checked by chemlean for every
+**Status: proved-conditional.** Every algebraic and arithmetic step is checked by totum for every
 case (unknowns, not samples). Seven elementary-analysis steps stay named; each has a complete hand
 proof below, and every one is standard calculus or ODE theory, not a dynamical claim. The positive
 conclusion the parent needs (a margin `u >= (275/686) B/R > 0` at every far apocentre, and the upper
@@ -22,13 +22,13 @@ does **not** prove a uniform margin over all trips (that is nodes R and O), and 
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `B-NONH-AUDIT.md` (section 6) | read |
-| `r2-g4-ledger-K6-...md` (Theorems S, N, E, sections 2, 3, 9), its `.chem.py` part 1 | read |
-| `c2-m1-a1-margin-iff-bounded-apocentres.md` and `.chem.py` (sections 1, 3) | read in full |
-| `m2-turn-margin-formula.md` and `.chem.py` (sections 1 to 3) | read in full |
-| `c1-a1-launch-J-from-strict-gap-floor.md` and `.chem.py` (sections 1 to 5) | read in full |
+| `r2-g4-ledger-K6-...md` (Theorems S, N, E, sections 2, 3, 9), its `.totum.py` part 1 | read |
+| `c2-m1-a1-margin-iff-bounded-apocentres.md` and `.totum.py` (sections 1, 3) | read in full |
+| `m2-turn-margin-formula.md` and `.totum.py` (sections 1 to 3) | read in full |
+| `c1-a1-launch-J-from-strict-gap-floor.md` and `.totum.py` (sections 1 to 5) | read in full |
 | `c1-a4-tangency-class-has-no-open-certificate.md` (sections 2, 4, 5) | read |
 | `c1-a3-failure-set-is-O-P-or-tangency.md` (sections 0 to 2) | read |
-| chemlean `docs/specs/language.md`, `sorry.md`, `every-case.md`, `growth.md` | read |
+| totum `docs/specs/language.md`, `sorry.md`, `every-case.md`, `growth.md` | read |
 | GMPS, KAM (Arnold, Jefferys–Moser, Fejoz), Sitnikov, Chazy, Legendre series/Banach | **quoted, not read.** Nothing here rests on any of them. Section 5 re-derives the second-derivative bound from the explicit formula, so Legendre and Banach are not used at all. |
 
 Joins that no program checks (each is one of the named steps or a definition):
@@ -233,7 +233,7 @@ step is J-seq there.)
     |T| <= m_k * 1 * 16 r / R^3 = 16 m_k r / R^3.
 
 Complete. The single non-algebra step is "the integral of a bounded vector field is bounded by length
-times the bound" (named `tide_bound_from_s1`; chemlean cannot integrate).
+times the bound" (named `tide_bound_from_s1`; totum cannot integrate).
 
 **Volterra comparison.** Claim: if `|e''| <= L |e| + tau` on `[t_0, t]` and `e(t_0) = e'(t_0) = 0`, then
 `|e(t)| <= tau (cosh(sqrt(L)(t - t_0)) - 1)/L`. Proof. Let `W(t) = tau (cosh(sqrt(L)(t-t_0)) - 1)/L`;
@@ -248,7 +248,7 @@ The right side tends to `0`, so `D_+ = 0` and `w <= W`. Complete.
 **The c1-a1 algebra** is checked: `J_factorisation` (`J = (kappa/a)(q_p - d)(Q - d)`), `margin_from_pericentre_gap`
 (`q_p - d >= eta` gives `J >= kappa (1 - d/a_lo) eta`), `converse_gap_from_margin`, `tide_error_gives_the_CT_constant`.
 These are K11 in the program. This discharges c1-a1's two `sorry`s (`volterra_comparison`, `tide_bound_from_s1`)
-by the proofs above; in the program they remain named only because chemlean cannot integrate. c1-a1's
+by the proofs above; in the program they remain named only because totum cannot integrate. c1-a1's
 other steps were already shown there; nothing here weakens it.
 
 ## 10. The c1-a4 steps (discharged)
@@ -268,7 +268,7 @@ phase. Proof (standard): the angular momentum `u x u'` is a nonzero constant, so
 plane and in polar form `r'' = -mu/r^2 + L^2/r^3`, `L = |u x u'|`; the effective potential gives bounded
 motion with `r` between the two roots of `mu/r - L^2/(2 r^2) = -E`, `r'' = 0` there, so the solution is
 periodic; `theta' = L/r^2` has a fixed sign so every phase is passed. Named `kepler_existence_periodicity`
-(chemlean has no ODE solver). Used by c1-a4 (Example 1, the Lagrange triangle) and c1-a1 (the osculating
+(totum has no ODE solver). Used by c1-a4 (Example 1, the Lagrange triangle) and c1-a1 (the osculating
 ellipse over one period).
 
 **Finite-time C^1 dependence (c1-a4 J3).** For a smooth ODE `x' = X(x)` on a compact time interval
@@ -280,7 +280,7 @@ the fact c1-a4 uses in its section 4 to differentiate `eps -> gap(Phi_{t*}(x + e
 
 ## 11. Status, sorries, joins
 
-**Status: proved-conditional.** All algebra and arithmetic is checked by chemlean for every case (K1 to
+**Status: proved-conditional.** All algebra and arithmetic is checked by totum for every case (K1 to
 K12). Seven named steps remain, each with the complete hand proof above:
 
 | Named step | Where | Proof |
@@ -302,9 +302,9 @@ proved by hand (the seven rows above). The stronger constant `2325/4802` is prov
 **What this does not do.** It is one excursion / one turn: it does not prove a *uniform* margin over all
 trips, a bound on `sup_n R_n`, the identity of the pair across trips, or anything about H. Margin loss
 by `R_n -> infinity` (node R/O) is untouched. Strict closure of the parent M1 node is not claimed.
-`strict_closed = false`: the seven steps above are analysis (integrals, ODE theory) that chemlean cannot
+`strict_closed = false`: the seven steps above are analysis (integrals, ODE theory) that totum cannot
 check, not dynamic gaps — but they are unshown in the program, so the node is not closed by this file.
 
-**Program results.** `uv run chemlean three_bodies/leaves/b4-m1-margin-local-01-turn-calculus.chem.py`
+**Program results.** `uv run totum three_bodies/leaves/b4-m1-margin-local-01-turn-calculus.totum.py`
 reports `not finished (37 theorems; resting 14 on sorry, 25 on assumptions)`. `--sorries` lists exactly
 the seven steps in the table above.

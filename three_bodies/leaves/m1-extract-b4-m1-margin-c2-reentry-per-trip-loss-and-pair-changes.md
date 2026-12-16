@@ -9,7 +9,7 @@ strict closure.
 
 Sources read for this extraction: the target leaf
 [`b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.md`](b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.md)
-and its program `b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.chem.py` (both in full);
+and its program `b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.totum.py` (both in full);
 the directly linked dependency [`m1o-reentry-same-pair-gap-floor.md`](m1o-reentry-same-pair-gap-floor.md)
 sections 1 to 7 (setting, Theorem A, Lemma L, Lemma AV, Theorem B; read for the exact constants
 and joins). Sources quoted inside those files (K1, K4, L4, local-05/06, positive-08, s1-far-gaps,
@@ -51,7 +51,7 @@ flow, an integral, a cited theorem, or a read join is dropped with its reason.
 
 A row is eligible only if it is one self-contained implication whose antecedents are explicit
 scalar, vector-component or finite-count hypotheses and whose single step is finite algebra, order,
-substitution, or quotient/remainder that current chemlean can check. No row uses `A06` (FTC2),
+substitution, or quotient/remainder that current totum can check. No row uses `A06` (FTC2),
 `A15` (symbolic trigonometry), wave-integral composition, a cited mathematical source, an unproved
 read-only join, external analysis, or numerical evidence. No desired conclusion is placed among a
 row's hypotheses: the analytic inputs of the leaf appear only as *scalar bounds* (for example the
@@ -70,7 +70,7 @@ polynomial identity `(1-x/2)^2-(1-x) = x^2/4`.
   `De = (4096 sqrt2/3) mu a0^{3/2} (kappa M0)^{-1/2} S^{-3/2}`.
 - Status: **CHECKED-P** = a theorem of the child's program already checks the row in this exact
   form; **CHECKABLE** = no separate theorem, but the row follows by the stated one step from its
-  antecedents with current chemlean constructs.
+  antecedents with current totum constructs.
 
 ## Eligible obligations, dependency order
 
@@ -248,7 +248,7 @@ of each case, and every other part is named in DROPPED with its reason.
   six-changes-per-period count, and any grid, seed or CSV computation. Decides nothing; the exact
   rational evaluations M1C-01 to M1C-39 are arithmetic, not numerical evidence.
 - **D31 -- cited sources.** m1o, K1, K4, L4, local-05/06, positive-08, s1-far-gaps,
-  Chenciner-Montgomery, Simo, GMPS 2207.14351, Herman, KAM, and the chemlean specs. Quoted or read,
+  Chenciner-Montgomery, Simo, GMPS 2207.14351, Herman, KAM, and the totum specs. Quoted or read,
   not derived here; nothing eligible rests on them.
 - **D32 -- unproved read-only joins.** J-eq, J-osc, J-force, J-A, J-even, J-AV, J-NP, J-pinch, and
   the "C3 standard ODE joins" (smooth flow, IFT, variational recursion). Each is a hand join or a

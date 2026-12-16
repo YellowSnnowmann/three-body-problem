@@ -36,8 +36,8 @@ S^-9/2 residuals.
 - Read: `LEAF_B.md`, `leaves/README.md`, `m1o-reentry-same-pair-gap-floor.md`
   (all sections; the identity of section 2, Theorem A, Lemma L, Lemma AV),
   `m1o-no-summable-shortcut.md`, the order count of
-  `r2-g2-m1-planar-slow-reduction.chem.py` (section 6, read, not rechecked),
-  `chemlean/docs/specs/sorry.md`.
+  `r2-g2-m1-planar-slow-reduction.totum.py` (section 6, read, not rechecked),
+  `totum/docs/specs/sorry.md`.
 - Not read: notes 105 to 109, 183, 184. Nothing here rests on them.
 - No outside source. Legendre series and averaging are textbook, re-derived.
 - HAND JOIN J-AV: Lemma AV for q^(k), k = 2, 3 (constants by compactness, not computed).

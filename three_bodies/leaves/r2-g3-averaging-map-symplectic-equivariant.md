@@ -2,7 +2,7 @@
 
 Round 2 leaf. It serves J2 and J7 of
 [h42-exact-reduced-return](h42-exact-reduced-return.md), kind textbook.
-Program: [r2-g3-averaging-map-symplectic-equivariant.chem.py](r2-g3-averaging-map-symplectic-equivariant.chem.py).
+Program: [r2-g3-averaging-map-symplectic-equivariant.totum.py](r2-g3-averaging-map-symplectic-equivariant.totum.py).
 
 **Verdict: proved-conditional, with two corrections to the statement.**
 (Round 2 audit: the Cartan and Noether chain was re-derived and is sound.
@@ -100,7 +100,7 @@ Write X = X_k, chi = chi_k, phi^t = phi_k^t, from a point whose orbit on
 **Symplectic.** Cartan: L_X = d i_X + i_X d. Since i_X omega = -d chi and
 d omega = 0, L_X omega = d(-d chi) = 0. So d/dt (phi^t)^* omega =
 (phi^t)^* L_X omega = 0 and (phi^t)^* omega = omega. (The component
-identity i_X omega = -eta, for any eta, is the chemlean theorem
+identity i_X omega = -eta, for any eta, is the totum theorem
 `cartan_for_a_flow_of_a_closed_generator_form`. Cartan's formula itself is
 the named sorry.) This used only d(d chi) = 0. A closed form eta in place
 of d chi would give the same.
@@ -111,7 +111,7 @@ commutes with R. So R phi^t = phi^t R, and Dom is R-invariant.
 
 **Rotation field.** Let xi be the field of the rotation about n. Since R
 preserves alpha, L_xi alpha = 0, so i_xi d alpha = -d(alpha(xi)). The
-pairing alpha(xi) = u.(n x q) + rho V.(n x Y) = L_n (chemlean
+pairing alpha(xi) = u.(n x q) + rho V.(n x Y) = L_n (totum
 `rotation_generator_pairs_to_angular_momentum`). So xi is the Hamiltonian
 field of L_n. Then, using i_X omega = -d chi and i_xi omega = -d L_n,
 
@@ -131,7 +131,7 @@ Integrating on [0, 1]:
 G is a smooth function. It is SO(3) invariant: alpha(X)(R x) = alpha(X)(x)
 (R preserves alpha and X), chi is invariant, phi^t commutes with R.
 
-**Composition.** Psi^* = phi_1^* ... phi_N^*. The sum telescopes (chemlean
+**Composition.** Psi^* = phi_1^* ... phi_N^*. The sum telescopes (totum
 `composition_pulls_back_by_a_telescoping_sum`):
 
     Psi^* alpha' - alpha = sum_k (phi_1 ... phi_{k-1})^* (phi_k^* alpha' - alpha')
@@ -186,7 +186,7 @@ the 2e-neighbourhood of Band. Then m >= 2e - e = e. So (M) holds if (sufficient,
     D < e,
 
 that is, if the total displacement of Psi is below the circuit
-excursion. This is chemlean `two_excursions_of_margin_cover_the_displacement`.
+excursion. This is totum `two_excursions_of_margin_cover_the_displacement`.
 The "factor 2" in the task is thus not what matters. What matters is that
 the margin after removing the excursion, which is e, exceeds D. The notes
 give D = O(p^6) in the inner variables and O(p^7) in scaled outer ones, and
@@ -275,8 +275,8 @@ homotopy and J7 shrinks to the lemma of section 3).
 
 ## 7. Checks run
 
-    uv run chemlean three_bodies/leaves/r2-g3-averaging-map-symplectic-equivariant.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r2-g3-averaging-map-symplectic-equivariant.chem.py
+    uv run totum three_bodies/leaves/r2-g3-averaging-map-symplectic-equivariant.totum.py
+    uv run totum --sorries three_bodies/leaves/r2-g3-averaging-map-symplectic-equivariant.totum.py
 
 Result: no false claim; "not finished (10 theorems; resting 4 on sorry, 8
 on assumptions)". Three named sorries: `cartan_for_a_flow_of_a_closed_generator_form`
@@ -286,4 +286,4 @@ on assumptions)". Three named sorries: `cartan_for_a_flow_of_a_closed_generator_
 derivative is constant" in
 `an_invariant_generator_conserves_angular_momentum` (calculus; the
 algebra of the derivative is checked). Not run: ruff, the full test suite,
-`--sorries` on `general_theorem.chem.py`.
+`--sorries` on `general_theorem.totum.py`.

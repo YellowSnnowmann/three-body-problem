@@ -5,7 +5,7 @@ Serves node **M2** of [LEAF_B.md](../../LEAF_B.md), the frozen case (residual id
 Q_exch / margin-as-state-function). Kind: new-math, reduced to one open question.
 
 Files: this note and
-[b4-m2-transfers-case-two-exchange-decision.chem.py](b4-m2-transfers-case-two-exchange-decision.chem.py)
+[b4-m2-transfers-case-two-exchange-decision.totum.py](b4-m2-transfers-case-two-exchange-decision.totum.py)
 (39 theorems; `--sorries` lists the 12 named sorry steps of section 9; 13 theorems rest on a sorry).
 
 **Status: reduced.** The five component theorems the task names are proved here (the conservation
@@ -284,8 +284,8 @@ No float run is used as proof. Every number in the program is exact.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-m2-transfers-case-two-exchange-decision.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-case-two-exchange-decision.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-case-two-exchange-decision.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-case-two-exchange-decision.totum.py
 ```
 
 Both report exactly:
@@ -300,7 +300,7 @@ Both report exactly:
 `the_pair_equation_and_its_two_identities`, `the_window_after_a_far_turn`,
 `the_reversing_symmetry_of_the_turn_map`, `the_chord_bound_for_a_general_p`,
 `the_compact_passage_exchange_is_a_state_coboundary`, and `is_kind_O_empty_in_case_II` (the last
-two are the open ones). The `--sorries` check on `three_bodies/general_theorem.chem.py` was **not**
+two are the open ones). The `--sorries` check on `three_bodies/general_theorem.totum.py` was **not**
 run: no file there was changed, and this leaf is not joined into it.
 
 ## 11. Status

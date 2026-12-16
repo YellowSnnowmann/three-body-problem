@@ -2,8 +2,8 @@
 
 Node R of `LEAF_B.md` (residual `r-return-r4`, the circular-limit branch, `e_inf = 0`). Kind:
 reduction. Files: this note and
-[`b4-r-return-circular-limit-sorries.chem.py`](b4-r-return-circular-limit-sorries.chem.py)
-(`uv run chemlean FILE` prints `not finished (15 theorems; resting 1 on sorry)`; `--sorries`
+[`b4-r-return-circular-limit-sorries.totum.py`](b4-r-return-circular-limit-sorries.totum.py)
+(`uv run totum FILE` prints `not finished (15 theorems; resting 1 on sorry)`; `--sorries`
 lists exactly one, the named residual of section 5).
 
 **Status: reduced.** The lemma asks to close r5's four named sorries `L, Q, A/B, O` and to
@@ -309,19 +309,19 @@ notes 129/132/178/182 are true; that node R or M0 closes. The circular endpoint 
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-r-return-circular-limit-sorries.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-circular-limit-sorries.chem.py
-uv run ruff check three_bodies/leaves/b4-r-return-circular-limit-sorries.chem.py
-uv run ruff format --check three_bodies/leaves/b4-r-return-circular-limit-sorries.chem.py
+uv run totum three_bodies/leaves/b4-r-return-circular-limit-sorries.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-circular-limit-sorries.totum.py
+uv run ruff check three_bodies/leaves/b4-r-return-circular-limit-sorries.totum.py
+uv run ruff format --check three_bodies/leaves/b4-r-return-circular-limit-sorries.totum.py
 ```
 
-Recorded exactly: `not finished (15 theorems; resting 1 on sorry)` for both `chemlean` calls;
+Recorded exactly: `not finished (15 theorems; resting 1 on sorry)` for both `totum` calls;
 `--sorries` lists exactly one:
 
     the_circular_first_leg_residual_after_the_forcing_and_the_leading_order
 
 the `@main` prints the four lines quoted above its definition. `ruff check` reports
 `All checks passed!`; `ruff format --check` reports `1 file already formatted`. No float run. The
-general-theorem check `--sorries three_bodies/general_theorem.chem.py` was also run after this
+general-theorem check `--sorries three_bodies/general_theorem.totum.py` was also run after this
 edit: `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`, listing its one open
 item `what_is_left_is_open`. No node closes.

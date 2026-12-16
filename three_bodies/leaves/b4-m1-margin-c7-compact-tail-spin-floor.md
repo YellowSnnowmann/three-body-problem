@@ -4,7 +4,7 @@ Group `m1-margin`, residual **m1-margin-r40** ("compact-tail spin floor") of
 `B-NONH-AUDIT.md` section 6, rows r40-r49. Serves node M1 outside H and the S2/M0
 compact-tail reading of `LEAF_B.md`; parent `what_is_left_is_open` through node D. Kind:
 new math. Program
-[b4-m1-margin-c7-compact-tail-spin-floor.chem.py](b4-m1-margin-c7-compact-tail-spin-floor.chem.py)
+[b4-m1-margin-c7-compact-tail-spin-floor.totum.py](b4-m1-margin-c7-compact-tail-spin-floor.totum.py)
 (8 theorems; `--sorries` lists one step, the residual).
 
 **Status: reduced, with one new proved theorem and a sharp threshold.** The true-flow
@@ -275,8 +275,8 @@ Named `sorry` (one; `--sorries` lists exactly this):
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-c7-compact-tail-spin-floor.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-c7-compact-tail-spin-floor.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-c7-compact-tail-spin-floor.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-c7-compact-tail-spin-floor.totum.py
 ```
 
 Exact result of the first: prints
@@ -286,5 +286,5 @@ then
 the same and lists exactly the one named step above. No float literal appears; every numeric
 check is exact rational arithmetic. `ruff check` and `ruff format --check` pass on the
 program. Full repo checks (`ruff` over the tree, `pytest`, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge and were not run: no file there changed.
+`general_theorem.totum.py`) belong to the final judge and were not run: no file there changed.
 Only the two assigned files were written; no old leaf was edited; nothing was committed.

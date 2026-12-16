@@ -346,16 +346,16 @@ Checks run (from the worktree root):
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b6-focus-r-statement-p-a3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-statement-p-a3.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-r-statement-p-a3.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-statement-p-a3.chem.py
+uv run totum three_bodies/leaves/b6-focus-r-statement-p-a3.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-statement-p-a3.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-r-statement-p-a3.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-statement-p-a3.totum.py
 ```
 
-Recorded exactly. `chemlean` prints four `@main` lines then
+Recorded exactly. `totum` prints four `@main` lines then
 `ok (18 theorems; resting 2 on assumptions)`; `--sorries` prints the same and lists nothing (no
 `sorry` in the file); `ruff check` prints `All checks passed!`; `ruff format --check` prints
 `1 file already formatted`. The two "assumptions" are the `given` hypotheses of
 `the_two_averaged_multipoles_never_vanish_together_on_the_sphere` and
 `the_exponent_gap_k_plus_one_minus_k0_is_positive`. No float run. `--sorries
-three_bodies/general_theorem.chem.py` was not run: no file there changed.
+three_bodies/general_theorem.totum.py` was not run: no file there changed.

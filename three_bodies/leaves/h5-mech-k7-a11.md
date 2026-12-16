@@ -6,7 +6,7 @@ Serves **k7-clock**, the calculus gap recorded in
 7 and 8. It is the "mean-value / mean-value-inequality certificate (scalar and vector)" of
 [MECHANICAL-PROGRESS](MECHANICAL-PROGRESS.md) section 6, item 2.
 
-**Status: open. Not expressible in chemlean; the precise missing certificate is named below.**
+**Status: open. Not expressible in totum; the precise missing certificate is named below.**
 This leaf is not a proof of the obligation in the prover. It shows exactly where the prover
 stops, states the one rule that would carry the obligation, and machine-checks every step that
 is algebra once that rule is granted. The obligation is **not** replaced by a recovered case, a
@@ -20,7 +20,7 @@ float run, or a weakened claim. `strict_closed = false`.
 * **M2. The prover has no function, continuity, derivative or supremum.** That `change`
   differentiates only formulas in unknowns, and `lasts`/`gronwall` propagate a *declared* rate,
   is read off `docs/specs/language.md`, `every-case.md`, `growth.md`, and
-  `src/chemlean/prover.py` (`change`, `lasts`, `gronwall`). A claim about the tool.
+  `src/totum/prover.py` (`change`, `lasts`, `gronwall`). A claim about the tool.
 * **M3. The `given` lines are the certificate, not an extra axiom.** That each theorem's
   hypotheses are exactly the conclusion the MVT certificate would hand it (an equality of a
   difference with a slope times a length, and a bound on that slope) is a reading of the
@@ -57,9 +57,9 @@ analytic input is A11.
 
 ## 2. Why the prover cannot state it
 
-The language of [docs/specs/language.md](../../../chemlean/docs/specs/language.md) is exact
+The language of [docs/specs/language.md](../../../totum/docs/specs/language.md) is exact
 numbers, quantities, amplitudes, and formulas in unknowns. Its "for every case" layer
-([every-case.md](../../../chemlean/docs/specs/every-case.md)) proves comparisons between such
+([every-case.md](../../../totum/docs/specs/every-case.md)) proves comparisons between such
 formulas. The pieces MVT needs are all absent:
 
 * **No function of a real variable.** There is no term former for `F : R -> R` (or `R -> R^n`)
@@ -110,14 +110,14 @@ program, under the equality as an explicit `given`. So no second certificate is 
 or A13: they are consequences of the one MVT rule.
 
 The certificate is a true theorem. The classical derivation below shows what it rests on. It is
-a hand proof, not a chemlean proof, and nothing in the program depends on the sketch; it is here
+a hand proof, not a totum proof, and nothing in the program depends on the sketch; it is here
 so that the rule is known sound and so that its hypotheses are the minimal ones.
 
 ## 4. The classical proof of the certificate (hand, not machine-checked)
 
 This is the standard soundness argument for the rule of section 3. It is written out so the
 reader can see that the missing certificate is not assumed on faith. It is **not** part of what
-chemlean checks.
+totum checks.
 
 **Fermat.** If `g` has a local maximum or minimum at an interior point `c` of its domain and
 `g'(c)` exists, then `g'(c) = 0`. For a maximum, `(g(c+h) - g(c))/h <= 0` for `h > 0` and
@@ -158,7 +158,7 @@ more reason the two forms are one rule.
 
 ## 5. What the companion program checks
 
-[h5-mech-k7-a11.chem.py](h5-mech-k7-a11.chem.py) has ten theorems, all exact, and `--sorries`
+[h5-mech-k7-a11.totum.py](h5-mech-k7-a11.totum.py) has ten theorems, all exact, and `--sorries`
 lists exactly one of them. The open obligation is carried by:
 
 * `mean_value_theorem_is_the_open_obligation` -- the named `sorry` for A11 to A13. This is the
@@ -206,7 +206,7 @@ follow with no further analysis. The obligation of section 1 therefore remains *
 * [h4-k7-clock-calculus-base](h4-k7-clock-calculus-base.md): **read**; it shows the propagated
   inequality is a `gronwall`/`lasts` step while the equality and constancy stay in its base.
 * `docs/specs/language.md`, `every-case.md`, `growth.md`, and the source of `change`, `lasts`,
-  `gronwall` in `src/chemlean/prover.py`: **read**, to confirm the absence of a function type,
+  `gronwall` in `src/totum/prover.py`: **read**, to confirm the absence of a function type,
   continuity, derivative of an arbitrary function, and supremum.
 * No paper was read, and nothing rests on one. No float run is used.
 
@@ -217,21 +217,21 @@ follow with no further analysis. The obligation of section 1 therefore remains *
   used by the clock. The norm step itself is dimension-free; its instantiation is R^3, and the
   step to another `n` is join M4. These seven theorems carry no `sorry`; the program's one
   `sorry` is the obligation itself.
-* **Open (the obligation).** The mean value theorem itself. It is not expressible in chemlean,
+* **Open (the obligation).** The mean value theorem itself. It is not expressible in totum,
   so it is not proved, refuted, or reduced in the prover. The precise missing rule is the single
   scalar-and-vector MVT certificate of section 3, which needs the function/derivative/continuity
-  syntax first. Adding it belongs to chemlean, with tests and an ADR, not to this leaf.
+  syntax first. Adding it belongs to totum, with tests and an ADR, not to this leaf.
 
 ## 8. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k7-a11.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-a11.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k7-a11.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-a11.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-a11.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-a11.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k7-a11.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-a11.totum.py
 ```
 
-`chemlean`: `not finished (10 theorems; resting 1 on sorry, 7 on assumptions)`. `--sorries`
+`totum`: `not finished (10 theorems; resting 1 on sorry, 7 on assumptions)`. `--sorries`
 lists one theorem, `mean_value_theorem_is_the_open_obligation`, with the text of the obligation.
 `ruff check` and `ruff format --check`: pass. The "assumptions" are the MVT equality supplied as
 `given`; they are not extra axioms of the prover, and they are the open obligation. The one

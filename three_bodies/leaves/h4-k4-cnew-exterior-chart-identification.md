@@ -3,8 +3,8 @@
 Round-3 escalation leaf, serves core **k4-cnew**. Kind: new-math (identification, weight
 bookkeeping, and the previous pass's J-NF). **Fifth** attack; **second repair round**.
 
-Program: [h4-k4-cnew-exterior-chart-identification.chem.py](h4-k4-cnew-exterior-chart-identification.chem.py).
-`uv run chemlean` on it prints
+Program: [h4-k4-cnew-exterior-chart-identification.totum.py](h4-k4-cnew-exterior-chart-identification.totum.py).
+`uv run totum` on it prints
 
     C* is the alignment cosine; the exterior chart is the polar form of chart (1); the
     note-52 step is coordinate-free; the construction-coincidence is open.
@@ -421,18 +421,18 @@ algebra of sections 1, 2, 3, 6, 7.1 and the transport of section 8.
 ## Checks
 
 ```
-uv run chemlean three_bodies/leaves/h4-k4-cnew-exterior-chart-identification.chem.py
+uv run totum three_bodies/leaves/h4-k4-cnew-exterior-chart-identification.totum.py
   -> C* is the alignment cosine; the exterior chart is the polar form of chart (1); the
      note-52 step is coordinate-free; the construction-coincidence is open.
      ok (21 theorems; resting 21 on assumptions)   [exit 0]
 
-uv run chemlean --sorries <same file>
+uv run totum --sorries <same file>
   -> the same, listing nothing: the program has no sorry.
 
 uv run ruff check <same file>          -> All checks passed!
 uv run ruff format --check <same file> -> 1 file already formatted
 ```
 
-`--sorries` on `general_theorem.chem.py` was **not run**: this leaf edits no file that program
+`--sorries` on `general_theorem.totum.py` was **not run**: this leaf edits no file that program
 imports, and full-repo checks belong to the final judge. The test suite was not run, as instructed.
 No commit was made.

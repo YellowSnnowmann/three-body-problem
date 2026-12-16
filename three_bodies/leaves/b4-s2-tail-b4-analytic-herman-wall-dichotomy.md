@@ -2,7 +2,7 @@
 
 Leaf `b4-s2-tail-b4-analytic-herman-wall-dichotomy`. Serves node S2 of `LEAF_B.md` (the infinite
 compact tail) and the class-K question of strategy C. Program:
-`b4-s2-tail-b4-analytic-herman-wall-dichotomy.chem.py` (`uv run chemlean FILE`, then `--sorries`).
+`b4-s2-tail-b4-analytic-herman-wall-dichotomy.totum.py` (`uv run totum FILE`, then `--sorries`).
 
 Covers residuals **s2-tail-r42** (Q-wall / Herman), **s2-tail-r52** (CK-fat), **s2-tail-r56** (T1').
 
@@ -246,7 +246,7 @@ C4, Step B) and leaves the master statement H_M, its negation, and the thin case
 
 ## 7. Sub-lemmas (program names; exact or logic)
 
-Checked exactly by `chemlean`:
+Checked exactly by `totum`:
 
 1. `the_lagrange_level_of_these_masses_is_rational` — `ω² a³ = M`, `L = σ`, `E = −σ/(2M)`.
 2. `the_lagrange_masses_are_routh_stable_and_off_the_resonances` — `β = 3670/340707 < 1/27`, off
@@ -272,11 +272,11 @@ The model-level lemmas 2.1–2.6, Corollary 2.3, Theorems 3.1, 4.1, 6.1 are prov
 ## 8. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-analytic-herman-wall-dichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-herman-wall-dichotomy.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-analytic-herman-wall-dichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-herman-wall-dichotomy.totum.py
 ```
 
 The first prints the witness line and reports "not finished (10 theorems; resting 4 on sorry)". The
 second lists the three `sorry`s of §7 (items 7, 8, 9). The full test suite, ruff, and `--sorries` on
-`general_theorem.chem.py` were not run (as instructed). No other file was edited; nothing committed.
+`general_theorem.totum.py` were not run (as instructed). No other file was edited; nothing committed.
 Subtree H was not touched.

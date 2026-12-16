@@ -5,7 +5,7 @@ Leaf of k3-twist (kind: new-math), under H4/H41 through the H6 chain. It answers
 form of the differentiated twist/return-time error: `O(p^4 + p^2 d)` against the physical-Kepler
 normalisation `Omega_0(t)`, `O(p^4)` against the exact centred prefactor `Omega_0(D(t))`, and
 `O(p^4/d)` only in the physical `t_B` chart. Checks:
-[h4-k3-twist-regularized-differentiation.chem.py](h4-k3-twist-regularized-differentiation.chem.py).
+[h4-k3-twist-regularized-differentiation.totum.py](h4-k3-twist-regularized-differentiation.totum.py).
 
 **Status: proved-conditional.** The regularized differentiation is proved by hand and checked
 scalarly (24 theorems, none false; 5 named sorries, the rest on stated hypotheses). This pass
@@ -393,7 +393,7 @@ evidence, not relied on.)
   If any fails, (RD1) or (RD3) fails with it. They are the same four inputs as before, but now I
   read `EPS_C8` and `U_KAPPA` at the source. `EPS_C8`'s size is derived here from `F1..F4`; its
   `C^8`-at-fixed-`psi` and periodicity remain the note's statement.
-* `LEIBNIZ` is hand-proved in section 9 but not machine-checked: chemlean has no derivatives or
+* `LEIBNIZ` is hand-proved in section 9 but not machine-checked: totum has no derivatives or
   integrals.
 * The **section re-basing** the task asks for (H41 (B), contract C0, the p0 ledger, h64) is
   *described* (the centred forms are sections 4 to 6) but the parent leaves are **not edited**:
@@ -407,7 +407,7 @@ evidence, not relied on.)
 **Proved-conditional.** The regularized differentiation (RD0), the counting with the proved
 auxiliaries (RD2), the differentiation under the integral (RD1), the second normalisation (RD-N)
 and the frame term (RD3) are complete as hand mathematics given `EPS_C8`, `U_KAPPA`, `PSI_DEF`,
-`FRAME` and textbook `LEIBNIZ`, and their scalar steps pass chemlean with no false statement. The
+`FRAME` and textbook `LEIBNIZ`, and their scalar steps pass totum with no false statement. The
 exact differentiated twist/return-time error is settled: `O(p^4 + p^2 d)` against `Omega_0(t)`,
 `O(p^4)` against the exact prefactor `Omega_0(D)`, both with **no** `1/d` for every `(j,z)`-
 derivative through order eight and every `d in (0,d0]`; the `p^2 d` term is the exact derivative of
@@ -418,8 +418,8 @@ only `d^{-1/2}` is the section-frame term, below `p^4/d`. Under the strict closu
 ## 13. Checks run
 
 ```
-uv run chemlean      three_bodies/leaves/h4-k3-twist-regularized-differentiation.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-regularized-differentiation.chem.py
+uv run totum      three_bodies/leaves/h4-k3-twist-regularized-differentiation.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-regularized-differentiation.totum.py
 ```
 
 Both print: `not finished (24 theorems; resting 5 on sorry, 19 on assumptions)`. No theorem is
@@ -430,7 +430,7 @@ false; the 19 rest on their stated hypotheses and the 5 sorries are exactly `EPS
 were re-checked: line 34 carries the corrected `Omega_0(D(t)) = Omega_0(t) (t/D)^(3/2)`, and
 sections 4(a), 4(b) and 9 carry the bounded `|d^alpha E_0| <= C` with the boundary chains
 `C p^4 d^{-1/2} <= C p^4 d^{-3/2}`. A re-audit of RD0, RD1, RD-N, RD3 and the `F1..F4` reduction
-found no further defect. Re-ran `chemlean` and `--sorries`: output unchanged. `uv run ruff check`
+found no further defect. Re-ran `totum` and `--sorries`: output unchanged. `uv run ruff check`
 on this program reports 25 style-only findings (`E501`, `SIM300`, `I001`) and
 `uv run ruff format --check` would reformat it; the sibling `r3-k3` leaves carry the same class of
 findings and the repo-wide `ruff` check is not clean, so no formatting was applied to the proof

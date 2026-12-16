@@ -2,7 +2,7 @@
 
 I read notes 65, 67, 68 and 113. The force projection, complex-time disc,
 tail and propagation of endpoint errors are hand joins in note 138. The
-scalar product rules are in b_euler_refine.chem.py. No external sources.
+scalar product rules are in b_euler_refine.totum.py. No external sources.
 """
 
 from fractions import Fraction as F

@@ -30,7 +30,7 @@ I read [notes 68](68-b-stay-graph.md), 113,
 Schmidt's Subspace Theorem in [Evertse, Theorem 7.1, p. 138](https://pub.math.leidenuniv.nl/~evertsejh/dio19-7.pdf#page=2).
 I did not check that theorem's proof. The dynamical, complex and
 arithmetic arguments and joins to those notes are by hand.
-[Chemlean](../b_euler_coordinates.chem.py) checks cleared coordinate
+[Totum](../b_euler_coordinates.totum.py) checks cleared coordinate
 identities. [Python](../b_euler_coordinates.py) constructs the rows and
 runs the finite test. [The tests](../../tests/test_b_euler_coordinates.py)
 give exact examples. They do not establish the asymptotic assertion.

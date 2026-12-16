@@ -1,7 +1,7 @@
 # h4-k7-clock-calculus-base-one-place: the clock layer's analytic base, stated once and proved sufficient
 
 Serves core **k7-clock**, Strategy 3. The core's hand argument is complete, but every analytic
-step of the clock layer is a `sorry` in chemlean, because the prover has no derivative and no
+step of the clock layer is a `sorry` in totum, because the prover has no derivative and no
 integral. This leaf states **one finite list** of ambient facts, proves each **once** in prose,
 and **proves** (not merely asserts) that every analytic step of the clock layer is one of those
 facts applied to a function the layer exhibits as \(C^1\) or \(C^2\). It then locates the
@@ -15,7 +15,7 @@ previous audit. Section 1 sharpens the list: all nine items are theorems of **on
 \(P\)** (completeness of \(\mathbb R\) together with the definitions of the elementary functions
 and the Riemann integral), so the "list of ambient facts" is one axiom plus definitions plus
 derived theorems, not nine independent loans. Section 4 quotes the sibling's **proved**
-impossibility rather than re-deriving it, and splits the base exactly into the part chemlean can
+impossibility rather than re-deriving it, and splits the base exactly into the part totum can
 state (numerics, algebra) and the part it cannot (statements about functions, differential
 identities). What keeps the leaf conditional is: (a) the base is not a formula (proved
 impossible, section 4), (b) the *enumeration* of the clock layer's named gaps is machine output
@@ -213,7 +213,7 @@ With five terms at \(1/5\) (an upper bound) and two at \(1/239\) (a lower bound)
 
 ## 3. Sufficiency: proved, not read
 
-**3.1 The enumeration is machine output.** I ran `uv run chemlean --sorries` on every program of
+**3.1 The enumeration is machine output.** I ran `uv run totum --sorries` on every program of
 the clock layer (§7 gives the exact lines). Each run prints the program's named gaps. The r3
 family carries its analytics as program `sorry`s, so the enumeration for them is machine text.
 The direct family is **sorry-free**, so its analytics live in **prose** (its "foundational base"
@@ -287,7 +287,7 @@ naming the \(14.112<15\) that supplies it.
 
 The sibling [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) **proves**, at commit
 `4146822`, with machine witnesses and a self-verification barrier, that the clock layer's analytic
-steps are outside chemlean for three independent reasons: **B-I** an atom is an `unknown`, a
+steps are outside totum for three independent reasons: **B-I** an atom is an `unknown`, a
 `root` or an `inverse` and nothing else (`certificates.py:134` `_read_atoms`, line 146 refuses any
 other kind), there is no term former for \(\int_a^b f\) and no rule derives \(d/dt\) of an
 arbitrary function (the only derivative is `_change`, the polynomial chain rule); **B-T** a wave
@@ -297,14 +297,14 @@ comparison with them is an error; **B-U** there is no function, set, solution or
 no quantifier over them, so the layer's *hypotheses* ("a classical solution", "every safe
 prefix") are not formulas either. I verified the cited lines (`atoms` kind check at
 `certificates.py:146`; `_STEPS` at 514; the `_check` dispatch at 703; `_plain` in
-`functions.py`; no `def integral`/`def derivative` in `src/chemlean/`; `calculus.chem.py` acts on
+`functions.py`; no `def integral`/`def derivative` in `src/totum/`; `calculus.totum.py` acts on
 an explicit `Series`). The sibling's §7 proves that **strict closure is unattainable for any leaf
 whose claim is a property of the running tool**, and refutes the reflection escape. This leaf
 does not re-derive that; it quotes it.
 
 **The exact statable/unstatable split (new).** The base splits cleanly:
 
-* **Statable** (chemlean can express it, as a `given` hypothesis or a checked comparison): the
+* **Statable** (totum can express it, as a `given` hypothesis or a checked comparison): the
   **numerics** — the polynomial identity behind \(B_9\), the value \(22/7\), the positivity of the
   integrand; the clock constants \(14.112<15\), \(39.089664<39.2\), \(156.8\le157\), the anchor
   constants \(2512=157\cdot16\), \(321536=8\cdot2512\cdot16\); the turn time
@@ -348,11 +348,11 @@ parent obligation. Carrying it into those files is an edit this leaf may not mak
 
 ## 6. Sources, read or quoted
 
-**Read in full:** chemlean `docs/specs/language.md` (the vocabulary, error-bound, exact-amplitude,
+**Read in full:** totum `docs/specs/language.md` (the vocabulary, error-bound, exact-amplitude,
 "what a result rests on" and limits sections — confirming `sin,cos,pi` are inexact waves of a
 variable, `turn` the only exact circular value and refusing a share it cannot hold, and
 `phase(angle)` inexact because `pi` is); `certificates.py` (`_read_atoms` and the kind refusal at
-146, `_STEPS` at 514, `_check` at 703, `_change`), `functions.py` (`_plain`), `calculus.chem.py`
+146, `_STEPS` at 514, `_check` at 703, `_change`), `functions.py` (`_plain`), `calculus.totum.py`
 (header), `atoms.py` (the atom-kind check); note
 [89](../notes/89-b-binary-clock.md) sections 1–5; [LEAF_B.md](../../LEAF_B.md) H/H6/H7;
 [H-README.md](H-README.md); [H-ROUND3.md](H-ROUND3.md);
@@ -387,10 +387,10 @@ paper or sibling leaf is a premise of any \(B\)-item: \(B_1\)–\(B_9\) are prov
 ## 7. Checks run, exact results
 
 ```
-uv run chemlean three_bodies/leaves/h4-k7-clock-calculus-base-one-place.chem.py
+uv run totum three_bodies/leaves/h4-k7-clock-calculus-base-one-place.totum.py
  -> B1 to B9 are named sorries; the algebra, the numbers and the propagation are checked
  -> ...: not finished (34 theorems; resting 9 on sorry, 8 on assumptions)   [exit 0]
-uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-calculus-base-one-place.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k7-clock-calculus-base-one-place.totum.py
  -> the same line and exactly the nine named sorries B1..B9 (lines 74,82,90,98,105,113,121,
     129,137) and nothing else   [exit 0]
 uv run ruff check ...            -> All checks passed!
@@ -412,7 +412,7 @@ group (`calculus_joins`); `tide-field-bound` 3 in one group (`hand_joins`); `ene
 `first-exit-gapfree`, `direct-first-exit`, `direct-input-packet`, `direct-global-floor` ok
 (sorry-free). `r3-k7-clock-anchor-hit-test` and `h4-k7-clock-direct-anchor-conversion` did not
 finish in a 120 s timeout here and are **read, not re-run**, consistent with their leaves'
-reports. Full `pytest`, repo-wide `ruff`, and `--sorries` on `general_theorem.chem.py` belong to
+reports. Full `pytest`, repo-wide `ruff`, and `--sorries` on `general_theorem.totum.py` belong to
 the final judge.
 
 ## 8. What a second agent must check, and the honest status

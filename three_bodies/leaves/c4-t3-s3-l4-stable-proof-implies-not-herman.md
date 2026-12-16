@@ -1,8 +1,8 @@
 # c4-t3-s3-l4: a perturbation-stable proof, and what Herman's question leaves for a proof of membership
 
 Serves core problem c4-t3, strategy S3 (coincidence route), lemma 4.
-Program: [the checks](c4-t3-s3-l4-stable-proof-implies-not-herman.chem.py)
-(`uv run chemlean FILE` passes with no error. `--sorries`: 12 theorems, 7 exact checks, 5 named sorries,
+Program: [the checks](c4-t3-s3-l4-stable-proof-implies-not-herman.totum.py)
+(`uv run totum FILE` passes with no error. `--sorries`: 12 theorems, 7 exact checks, 5 named sorries,
 5 theorems resting on them. No float is used.)
 
 ## Status

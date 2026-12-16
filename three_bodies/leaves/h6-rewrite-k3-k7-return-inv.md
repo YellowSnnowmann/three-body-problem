@@ -12,7 +12,7 @@ pointwise majorant that the change-of-variables row [h5-mech-k3-k7-i13](h5-mech-
 its integral bound. The integral/substitution/periodicity half is a separate open obligation and
 is **not** claimed here.
 
-**Status: independently strict.** Every step is one `show` in chemlean's own prover, for arbitrary reals, with
+**Status: independently strict.** Every step is one `show` in totum's own prover, for arbitrary reals, with
 exact rational numbers. There is no `sorry`, no float used as proof, no integral, no FTC, no
 trigonometry, no square-root monotonicity rule, and no new prover rule. The program reports
 `resting 17 on assumptions` because each theorem takes its hypotheses as `given`; those are the
@@ -169,14 +169,14 @@ this pointwise majorant and states that it is sufficient, not necessary, for the
 
 **Not claimed.** K7-I13's change of variables, its substitution into the integral, its
 periodicity comparison, and every other integral/FTC step (K7-I06..I11) remain open. They are
-different rows and require analytic rules chemlean does not have; this leaf does not state them,
+different rows and require analytic rules totum does not have; this leaf does not state them,
 does not assume them, and does not use an integral. The separate integral half is not weakened or
 quietly dropped: it is outside this row's exact statement.
 
 ## 6. Sources, and whether they were read
 
 * [h5-mech-k3-k7-return-inv](h5-mech-k3-k7-return-inv.md) and
-  [h5-mech-k3-k7-return-inv.chem.py](h5-mech-k3-k7-return-inv.chem.py): **read in full**. This
+  [h5-mech-k3-k7-return-inv.totum.py](h5-mech-k3-k7-return-inv.totum.py): **read in full**. This
   rewrite keeps its honest counterexample and exact arithmetic, and makes the exact quantitative
   floor and the combined consumer statement explicit.
 * [h4-k7-clock-lifted-hit](h4-k7-clock-lifted-hit.md): **read** in sections 2, 5, 6.1, 6.2 and
@@ -205,10 +205,10 @@ integral/FTC row. The proof is exact rational order algebra; no float is used as
 In `worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h6-rewrite-k3-k7-return-inv.chem.py
-uv run chemlean --sorries three_bodies/leaves/h6-rewrite-k3-k7-return-inv.chem.py
-uv run ruff check three_bodies/leaves/h6-rewrite-k3-k7-return-inv.chem.py
-uv run ruff format --check three_bodies/leaves/h6-rewrite-k3-k7-return-inv.chem.py
+uv run totum three_bodies/leaves/h6-rewrite-k3-k7-return-inv.totum.py
+uv run totum --sorries three_bodies/leaves/h6-rewrite-k3-k7-return-inv.totum.py
+uv run ruff check three_bodies/leaves/h6-rewrite-k3-k7-return-inv.totum.py
+uv run ruff format --check three_bodies/leaves/h6-rewrite-k3-k7-return-inv.totum.py
 ```
 
 Results:
@@ -216,7 +216,7 @@ Results:
 ```text
 h6-rewrite-k3-k7-return-inv: 1/theta' <= r/(l - 8 lam r) = u/(rho^{3/2} - 8 lam u), with
 l - 8 lam r >= 97368/100000; false without r <= 2.04
-three_bodies/leaves/h6-rewrite-k3-k7-return-inv.chem.py: ok (6 assertions, 18 theorems;
+three_bodies/leaves/h6-rewrite-k3-k7-return-inv.totum.py: ok (6 assertions, 18 theorems;
 resting 17 on assumptions)
 ```
 

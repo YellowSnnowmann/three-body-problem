@@ -2,10 +2,10 @@
 
 **The question.** Hill stability (Marchal and Saari 1975; Marchal and Bozis 1982) is the one wall
 that energy and spin give: it keeps one pair of the three bodies from the third for ever. Leaf B of
-[`the_end_state.chem.py`](../the_end_state.chem.py) wants a set J that the motion carries from turn to
+[`the_end_state.totum.py`](../the_end_state.totum.py) wants a set J that the motion carries from turn to
 turn. How much of J can Hill be, for the 195 starts, and where does it stop?
 
-Program: [`j_hill.chem.py`](../j_hill.chem.py). Table: [`data/j_hill/table.csv`](../data/j_hill/table.csv)
+Program: [`j_hill.totum.py`](../j_hill.totum.py). Table: [`data/j_hill/table.csv`](../data/j_hill/table.csv)
 (made by [`j_hill_map.py`](../j_hill_map.py)). Tags as in notes 7 to 12: **proved** (by the program),
 **by hand** (my step in words), **textbook**, **float** (printing only), **not read**.
 

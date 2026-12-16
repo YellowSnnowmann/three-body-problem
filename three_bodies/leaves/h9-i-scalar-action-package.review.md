@@ -10,7 +10,7 @@ positivity and `p <= p0`, and all six conclusions for each of Iphys, I, and Iinf
 four exhaustive ordering paths with consistent non-vacuous witnesses. No action conclusion occurs
 among the givens. The mathematical estimates were also derived independently.
 
-Fresh checks passed: chemlean and `--sorries` (5 theorems), `--proofs` certificate rechecking, ruff,
+Fresh checks passed: totum and `--sorries` (5 theorems), `--proofs` certificate rechecking, ruff,
 and format. The general-theorem check timed out under load; this standalone leaf does not import it.
 
 The common theorem's facts are path-scoped rather than one joined path-free theorem. The exhaustive

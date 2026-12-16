@@ -5,8 +5,8 @@ the "proved by hand, with T1 to T3 as read joins" verdict of
 [r3-k8-topology-graph-separation](r3-k8-topology-graph-separation.md) by a
 self-contained proof: T1, T2 and T3 are proved here from the definitions of
 continuity and connectedness, with no outside source. Program:
-[h4-k8-topology-elementary-graph-separation.chem.py](h4-k8-topology-elementary-graph-separation.chem.py)
-(scalar algebra only; the topology is not expressible in chemlean, so it is the
+[h4-k8-topology-elementary-graph-separation.totum.py](h4-k8-topology-elementary-graph-separation.totum.py)
+(scalar algebra only; the topology is not expressible in totum, so it is the
 words below and not a program `sorry`).
 
 It serves, through
@@ -335,13 +335,13 @@ never reaches `U+`. This is the barrier that
 - **The proof in this file has no `sorry`.** Every step is shown. The foundation
   F (F0 to F2) is the only thing used and not proved; it is the definition of the
   real line and of `S^1 = R/Z`, not a quoted theorem.
-- **The program has no `sorry`.** chemlean cannot state topological
+- **The program has no `sorry`.** totum cannot state topological
   connectedness, so the program checks only the real-number algebra the proof
   uses: the two inverse identities of `Psi`, the trichotomy that puts the sides
   in the two halflines, the two end inequalities, and the one-threshold
   inequality of part (c). See
-  [the program](h4-k8-topology-elementary-graph-separation.chem.py).
-  `uv run chemlean three_bodies/leaves/h4-k8-topology-elementary-graph-separation.chem.py`
+  [the program](h4-k8-topology-elementary-graph-separation.totum.py).
+  `uv run totum three_bodies/leaves/h4-k8-topology-elementary-graph-separation.totum.py`
   and `--sorries` on it are reported in the handoff; both list no `sorry`.
 - **Strict closure.** Every step is shown and there is no read-only join and no
   open reduction in this file. Under the repo's rule a node is closed only after

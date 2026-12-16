@@ -9,14 +9,14 @@ hypotheses. One part of the task statement is corrected (Section 5).
 - J1. Hand join. The size of the orbit at a rational time is a computable real,
   uniformly in the start, for starts in X. Standard for an analytic field on
   its interval of existence; X promises that interval is all of t >= 0. Not
-  proved here. In the `.chem.py` it is the sorry `flow_computable_on_X`.
+  proved here. In the `.totum.py` it is the sorry `flow_computable_on_X`.
 - J2. Hand join. Note 5, section 4, claim in the proof of Theorem 6: for E < 0,
   one body escapes iff there are a pair and a T with r <= a and R >= b for all
   t >= T. Used only for "P is Sigma_2". Sorry `escape_two_quantifiers`. I read
   the argument. I did not re-derive its constants.
 - J3. Hypothesis. The Chazy trichotomy: X is the disjoint union of B, P, O.
   Sorry `chazy_trichotomy_on_X`. Taken from the task. Not proved here.
-- J4. That the prefix strings in the `.chem.py` match the definitions in
+- J4. That the prefix strings in the `.totum.py` match the definitions in
   Section 3 is read, not machine-checked.
 - Sources. notes/5-is-there-a-method-for-every-start.md: section 4 read (table
   of Theorem 6 and its upper-bound proof). Its lower bounds were skimmed, not
@@ -90,7 +90,7 @@ the rest.
 
 **Remark 4 (no uniformity needed).** The theorem asks only that the three
 programs exist. It does not ask that anyone can find them. Nothing here
-says T3 can be done effectively. The `.chem.py` checks a finite model of the
+says T3 can be done effectively. The `.totum.py` checks a finite model of the
 dovetail and of the converse (assertions `dovetail` and `decision_iff_three_semideciders`).
 
 ## 3. Classes from the definitions

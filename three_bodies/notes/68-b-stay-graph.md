@@ -35,7 +35,7 @@ finite test for that equality.
 
 I read notes 65, [66](66-b-euler-space.md), 67 and the
 threshold discussion of note 16. No external paper is used.
-[b_euler_graph](../b_euler_graph.chem.py) checks the component
+[b_euler_graph](../b_euler_graph.totum.py) checks the component
 equations and spin elimination. The rest is by hand, including
 the dynamics, graph construction, differentiability, count
 and joins to the interval certificates of note 66.

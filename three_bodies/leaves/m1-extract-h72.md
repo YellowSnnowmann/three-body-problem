@@ -27,7 +27,7 @@ step each, and it names every piece that is not eligible and why. It claims no s
 - [`m1-micro-inventory.md`](m1-micro-inventory.md) row `H72`: "no dedicated leaf; note 186 only".
 - `LEAF_B.md` H6/H7 block, lines 164-210: H7 is HAND; H72 is "Transport both finite energy
   expansions back to launch".
-- chemlean `docs/specs/language.md`, only to decide what the current prover can express
+- totum `docs/specs/language.md`, only to decide what the current prover can express
   (exact rational arithmetic, order, powers, substitution, quotient and remainder).
 
 I opened no other leaf for this ledger. H71, notes 74, 122, 130 and 185 are hand arguments or
@@ -65,10 +65,10 @@ truncation order, not a weakened conclusion.
 Every row is a self-contained implication over the reals. Hypotheses are exact scalar antecedents;
 no row assumes (a), (b), (c), (d), equation (4), the existence of either series, or its own
 conclusion. In the route column, `rule` means the row is the kind of exact power, order, division,
-substitution or quotient/remainder step chemlean already checks in its scalar programs; no H72
+substitution or quotient/remainder step totum already checks in its scalar programs; no H72
 program exists, so no row is marked `shown` and none was separately run.
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | H72-01 | `S > 0`, `x = S^(-1/2)` | `x > 0` and `S = x^(-2)` and `1/S = x^2` | substitute `x^2 = 1/S`; a positive square root is positive | (c), change of variable | rule · substitution, negative power |
 | H72-02 | `R > 0`, `l = 5` | `R^(-(l+1)/2) = R^(-3) = R^(-2) * R^(-1)` | exponents: `-2 + (-1) = -3` | (b), split off the `R^(-2)` budget | rule · exponent addition |
@@ -162,7 +162,7 @@ program. H72-10 and H72-11 keep only the power arithmetic `S^(-n) = x^(2n)`.
 the constant per-orbit scaling by the initial binary radius and the rotation to the binary frame,
 with scale factors tending to one (note 130 section 5). Reason: read-only join, and it needs
 vector algebra, cross products and a rotation (hence A15's trigonometry or an equivalent
-orthogonal-map fact) outside chemlean's scalar fragment. The frame is built by finitely many
+orthogonal-map fact) outside totum's scalar fragment. The frame is built by finitely many
 algebraic operations and square roots, as note 130 says, but its invariance argument is not
 elementary scalar algebra. H72-19 keeps only the scalar fact that a factor near one preserves a
 positive lower bound.
@@ -175,7 +175,7 @@ identification is not derived here. H72-20 and H72-21 keep only positivity.
 **D-EXP-SCHEMA.** The general symbolic exponent arithmetic for arbitrary integer `l`: the identity
 `R^(-(l+1)/2) = R^(-2) * R^((3-l)/2)`, the bound `R^((3-l)/2) <= (c*S)^((3-l)/2)` for `l >= 5`,
 the substitution `(c*S)^((3-l)/2) = c^((3-l)/2) * x^(l-3)`, the product `x^(l-3) * x = x^(l-2)`,
-and the comparison `2n` against `l - 2`. Reason: chemlean has no symbolic integer exponent
+and the comparison `2n` against `l - 2`. Reason: totum has no symbolic integer exponent
 variables in this form; only the concrete instances H72-02 to H72-14 are expressible. The schema is
 outside the prover's fragment, not a mathematical gap.
 
@@ -212,4 +212,4 @@ series construction, the differentiation of the series, the time integration (A0
 bounds and stop, the series' order-two structure, the scaling and rotation invariance (A15), the
 clock normalization, the general exponent schema, the general equation (4) and the sequence
 uniformity all remain in DROPPED, unweakened and unproved. The common-endpoint argument is H73's.
-No existing file was edited and no chemlean program was written. This is not a strict closure.
+No existing file was edited and no totum program was written. This is not a strict closure.

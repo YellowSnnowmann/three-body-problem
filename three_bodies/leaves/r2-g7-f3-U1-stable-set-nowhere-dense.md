@@ -4,8 +4,8 @@ Node F3, kind new-math. Serves `g7-f3`. Status: **proved-conditional.** Every al
 checked by program. The analysis rests on four named `sorry`s: two textbook facts (H1, H3), one
 repo join (Part B of `f3-cp-structure`) and one by-hand check (the slices). No float is used as proof.
 
-Program: [r2-g7-f3-U1-stable-set-nowhere-dense.chem.py](r2-g7-f3-U1-stable-set-nowhere-dense.chem.py).
-`uv run chemlean` passes (19 theorems, 5 resting on `sorry`, 3 on assumptions). `--sorries` lists four.
+Program: [r2-g7-f3-U1-stable-set-nowhere-dense.totum.py](r2-g7-f3-U1-stable-set-nowhere-dense.totum.py).
+`uv run totum` passes (19 theorems, 5 resting on `sorry`, 3 on assumptions). `--sorries` lists four.
 
 ## Joins made by reading, and sources
 

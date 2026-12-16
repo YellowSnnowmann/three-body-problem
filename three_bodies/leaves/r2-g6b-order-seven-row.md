@@ -1,7 +1,7 @@
 # R2 G6b: the order-seven row of the apsidal arc family (second pass)
 
 Leaf `r2-g6b-order-seven-row` (serves G6b-apsidal / U_b, kind computation).
-Program: [r2-g6b-order-seven-row.chem.py](r2-g6b-order-seven-row.chem.py)
+Program: [r2-g6b-order-seven-row.totum.py](r2-g6b-order-seven-row.totum.py)
 (17 theorems, 7 asserts; 4 named `sorry`; 3 theorems rest on their `given`).
 
 **Status: reduced.** This pass replaces the first one. The first pass got the row list
@@ -278,10 +278,10 @@ why I do not propose R7c as a route to a contradiction.
 * The first pass's validation against the a > 0 table of 129 sec 7 (cost 3) is not
   redone here, as 187 uses the counting of 130 (cost 2 + lambda).
 
-`uv run chemlean` reports "not finished (7 assertions, 17 theorems; resting 4 on sorry,
+`uv run totum` reports "not finished (7 assertions, 17 theorems; resting 4 on sorry,
 3 on assumptions)". `--sorries` lists S1 to S4. The three "assumptions" are the
 `given` blocks (u-chart relation R = 1+u^2, the collision condition, the budget
-definitions). I did not run ruff, pytest or `general_theorem.chem.py`.
+definitions). I did not run ruff, pytest or `general_theorem.totum.py`.
 
 ## 8. Not claimed
 

@@ -11,7 +11,7 @@ dichotomy are proved, conditional on H16 and the named joins. The determination 
 into three mandatory open pieces, N2, LATER and the pull-backs `P^-k({Delta = 0})`. No rational
 start is shown to escape parabolically, and none is excluded off the first section.
 
-Program: [b4-a-admission-global-p2-separation.chem.py](b4-a-admission-global-p2-separation.chem.py)
+Program: [b4-a-admission-global-p2-separation.totum.py](b4-a-admission-global-p2-separation.totum.py)
 (16 theorems; 4 fully checked, 7 on assumptions, 5 named sorries).
 
 ## Joins by reading, and sources
@@ -76,7 +76,7 @@ Two corrections, both found before.
 
 ## 1. Setting
 
-Positive rational masses, `G = 1`, `E < 0`, NOHIT, any far body, as in `general_theorem.chem.py`.
+Positive rational masses, `G = 1`, `E < 0`, NOHIT, any far body, as in `general_theorem.totum.py`.
 Fix `S >= S0` and the compact family `K` of note 16 (H16(a)). On the section `R = S` write
 `Delta(d, v) = v - v*(d; S)` (p2-equality, section 1); `Sigma = {Delta = 0}` is the graph of
 `v*`, a `C^1` hypersurface (H16, Theorem C1). Let `P` be the **return map**: an outward crossing
@@ -287,7 +287,7 @@ exactly the emptiness/decidability of `Z_Q`, which is open.
 
 ## 11. Checks run
 
-    uv run chemlean three_bodies/leaves/b4-a-admission-global-p2-separation.chem.py
+    uv run totum three_bodies/leaves/b4-a-admission-global-p2-separation.totum.py
     -> not finished (16 theorems; resting 5 on sorry, 7 on assumptions)
 
 `--sorries` lists exactly the five named sorries and no error:
@@ -301,7 +301,7 @@ exactly the emptiness/decidability of `Z_Q`, which is open.
 The seven on assumptions are the `given` hypotheses of the deciding test, the floor, the `F = 0`
 case and the Lipschitz modulus. Four theorems are fully checked (scaling invariance, `eps`
 homogeneity, the floor identity, the `F = 0` leading cancellation). The program was run; the
-output above is exact. Not run: ruff, pytest, `general_theorem.chem.py --sorries` (deferred to
+output above is exact. Not run: ruff, pytest, `general_theorem.totum.py --sorries` (deferred to
 the final judge).
 
 ## 12. What is left

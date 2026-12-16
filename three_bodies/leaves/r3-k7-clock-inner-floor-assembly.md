@@ -2,7 +2,7 @@
 
 Status: **proved-conditional**, kind reduction. The conditions are exactly the two leaf statements
 below (A1, A2) and the h12 data at t = 0 (A4). Program:
-[r3-k7-clock-inner-floor-assembly.chem.py](r3-k7-clock-inner-floor-assembly.chem.py). It runs:
+[r3-k7-clock-inner-floor-assembly.totum.py](r3-k7-clock-inner-floor-assembly.totum.py). It runs:
 "ok (10 theorems; resting 10 on assumptions)". `--sorries` lists **nothing**: the program has no
 `sorry`. The "assumptions" are the `given` lines, which carry the two leaf statements.
 
@@ -115,7 +115,7 @@ which is what it proves).
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k7-clock-inner-floor-assembly.chem.py`:
+`uv run totum three_bodies/leaves/r3-k7-clock-inner-floor-assembly.totum.py`:
 "ok (10 theorems; resting 10 on assumptions)". `--sorries`: no gaps. Negative control on a copy
 (since deleted): 19 in place of 199/10 in C' is rejected. Four theorems needed `example=` to show
 their givens can hold. The full suite and ruff were not run, by instruction.

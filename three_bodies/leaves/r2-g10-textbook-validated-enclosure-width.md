@@ -1,7 +1,7 @@
 # r2-g10-textbook-validated-enclosure-width
 
 Serves g10-textbook. Program:
-[`r2-g10-textbook-validated-enclosure-width.chem.py`](r2-g10-textbook-validated-enclosure-width.chem.py).
+[`r2-g10-textbook-validated-enclosure-width.totum.py`](r2-g10-textbook-validated-enclosure-width.totum.py).
 
 **Status: refuted as stated; the corrected statement is reduced.** This is the second pass.
 
@@ -9,15 +9,15 @@ Serves g10-textbook. Program:
   standard mean value form, with `L` the Lipschitz constant of f. Section 2 gives a counterexample
   in the plane, with one step, any order p, any valid interval Jacobian, and exact numbers. It
   fails at every box width `delta > 0` once h is small.
-- The limit "width -> 0" is false unless `N eps -> 0` (pass 1, kept, checked by chemlean).
+- The limit "width -> 0" is false unless `N eps -> 0` (pass 1, kept, checked by totum).
 - The corrected theorem (section 4) has an explicit factor that tends to `exp(L T)`:
   `w_N <= exp(T (L + D h^p + K rho)) (delta + N eps + C h^p T)`. The `K rho` term is needed:
   the counterexample is exactly that term at work. The induction over all N steps, and the
-  arithmetic that turns its invariant into the a priori guard, are now checked by chemlean (pass 1
+  arithmetic that turns its invariant into the a priori guard, are now checked by totum (pass 1
   checked one step and joined the induction by reading).
 
 Nothing here is a float run. The numbers in section 2 are exact or carry rigorous bounds
-(chemlean's `sqrt` and `exp`, compared only where their bounds settle the question).
+(totum's `sqrt` and `exp`, compared only where their bounds settle the question).
 
 ## Sources and joins
 
@@ -98,7 +98,7 @@ exp(sqrt2 / 100)(1/2 + 1/10000 + 10/10^4) <= 0.50829
 ```
 
 So the claimed inequality is false. The program checks this twice:
-`one_step_beats_the_claimed_bound` with chemlean's bounded `sqrt` and `exp`, and
+`one_step_beats_the_claimed_bound` with totum's bounded `sqrt` and `exp`, and
 `one_step_beats_the_claimed_bound_symbolically` from `c >= 1.71`, `s <= 1.415` and
 `exp(x) <= 1 + x + x^2` (J4), with no evaluation of exp. The two bounds come from `c^2 >= 50/17`
 and `s^2 <= 2` (`the_corner_slope_is_above_171_hundredths`, `root_two_is_below_283_two_hundredths`). `the_corner_slopes_beat_the_lipschitz_constant`
@@ -233,7 +233,7 @@ and the middle factor tends to 1. So `w(X_N) -> 0` as `delta -> 0`, `h -> 0` and
 `N eps = T eps / h -> 0`, with T fixed. This is the statement the three sorries need.
 
 Compared with pass 1: the rate is `L + D h^p + K rho` instead of `L + eta`, with each excess term
-explicit, and the induction with its guard is checked by chemlean rather than by reading.
+explicit, and the induction with its guard is checked by totum rather than by reading.
 
 ## 5. Which terms are necessary
 
@@ -244,7 +244,7 @@ explicit, and the induction with its guard is checked by chemlean rather than by
 - Whether `D h^p` is necessary I do not know. For small boxes it is of the size of the
   `C h^p T` term already present. I make no claim.
 
-## 6. What the chemlean program checks
+## 6. What the totum program checks
 
 Part A (section 2): `the_corner_slopes_beat_the_lipschitz_constant`,
 `one_step_beats_the_claimed_bound`, `the_corner_slope_is_above_171_hundredths`,
@@ -255,7 +255,7 @@ The algebra from the flow to `delta (1 + h c)` (J1, J2) is by reading.
 Part B (section 4): `guarded_gronwall_up_to_n`, `the_invariant_keeps_the_box_in_the_guard`,
 `the_guard_gives_the_growth_factor`, `rounding_alone_forces_n_eps`.
 
-`uv run chemlean` on the program: `not finished (14 theorems; resting 3 on sorry, 9 on
+`uv run totum` on the program: `not finished (14 theorems; resting 3 on sorry, 9 on
 assumptions)`. The assumptions are the `given` and `each` hypotheses, which is how a theorem
 with hypotheses is reported. `--sorries` lists exactly the three named below.
 

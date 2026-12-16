@@ -88,7 +88,7 @@ This is the whole proof. No Bernstein inequality and no bound `|P_l| <= 1` is ne
 
 ## 4. What this replaces
 
-At `m1o-equal-mass-octupole-vanishing.chem.py` line 602 the sorry reads "Bernstein:
+At `m1o-equal-mass-octupole-vanishing.totum.py` line 602 the sorry reads "Bernstein:
 |d/dg P_l(cos g)| <= l, so |q x grad(|q|^l P_l)| <= l |q|^l; term-by-term gradient of the
 Legendre series". This note settles the first half (sections 1 and 3). The second half,
 "term-by-term gradient of the Legendre series", is **not** shown here. It is a separate
@@ -96,7 +96,7 @@ claim about interchanging the gradient and the sum over `l`, and it stays a sorr
 
 ## 5. What the program does
 
-`uv run chemlean three_bodies/leaves/r2-g10-textbook-legendre-bernstein-gradient.chem.py`
+`uv run totum three_bodies/leaves/r2-g10-textbook-legendre-bernstein-gradient.totum.py`
 passes. `--sorries` lists three, all named:
 
 - `d/dg cos = -sin` and `d/dg sin = cos` (elementary, not encoded);

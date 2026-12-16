@@ -1,7 +1,7 @@
 # r2-g4 The C^4 composition bound with an explicit C^k count
 
 Status: **proved by hand, with two inductions that no program checks; round 2 adversarial check: sound, with fixes to constants, the norm convention and a p-small condition in sec 4**
-(named `sorry` in the `.chem.py`). The statement is true, with three
+(named `sorry` in the `.totum.py`). The statement is true, with three
 small corrections of form (sec 0). It serves the two `sorry` of
 `h43-herman-normal-form` and fixes the regularity count of its sec 4.
 
@@ -196,7 +196,7 @@ fixed K.
 
 ## 6. What this changes in h43
 
-* The two `sorry` of `h43-herman-normal-form.chem.py`
+* The two `sorry` of `h43-herman-normal-form.totum.py`
   (`inverse_function_bounds_from_bounds_on_the_function` and the chain
   rule bound) are Lemma B and Lemma A. Both are shown here by hand,
   not by program.
@@ -212,6 +212,6 @@ fixed K.
 2. Lemma A and Lemma B, by hand (J4). Their program form is a `sorry`.
 3. The convention for the C^k norm (J3).
 
-Run: `uv run chemlean three_bodies/leaves/r2-g4-c4-composition-bound.chem.py`
+Run: `uv run totum three_bodies/leaves/r2-g4-c4-composition-bound.totum.py`
 checks the scalar steps (12 theorems, 2 resting on `sorry`, the others
 on their stated assumptions). `--sorries` lists the two inductions.

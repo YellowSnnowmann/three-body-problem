@@ -1,43 +1,43 @@
-# Independent review: S1 vector retry at chemlean ba63d6b4
+# Independent review: S1 vector retry at totum ba63d6b4
 
 - **candidate: true**
 - **Verdict:** CANDIDATE STRICT only for the seven new vector obligations: the two Jacobi
   pair-distance identities, Lagrange's identity, the scaled square, the Cauchy lower bound,
-  the gap-square expansion, and the reverse triangle. This remains pending the chemlean
+  the gap-square expansion, and the reverse triangle. This remains pending the totum
   follow-up PR; it is **not strict now**.
 - **Leaf-wide status:** unchanged, proved-conditional and non-strict. The Kepler facts,
   `max(m1,m2)/M` mass-ratio bound, notes 87/89 source reading, `r_max` input, and the parent's
   instantiation from the vector facts to a physical body's far-gap bound remain outside this
   scoped candidate.
-- **Reviewed chemlean:** `ba63d6b472512d7cc275e7849c7aa8d76eb9db83`.
+- **Reviewed totum:** `ba63d6b472512d7cc275e7849c7aa8d76eb9db83`.
 - **Scoped blockers:** none found.
 
 ## Fresh checks
 
-The editable chemlean checkout had advanced beyond the requested commit. I therefore archived
+The editable totum checkout had advanced beyond the requested commit. I therefore archived
 exactly `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` into an isolated `/tmp` source directory,
-confirmed that `chemlean.__file__` resolved there, and prefixed the commands with that source
+confirmed that `totum.__file__` resolved there, and prefixed the commands with that source
 on `PYTHONPATH`. The target itself was not changed.
 
 From `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```text
-$ PYTHONPATH=/tmp/chemlean-ba63d6b4-review/src uv run --no-sync chemlean three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py
-three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py: ok (26 theorems; resting 20 on assumptions)
+$ PYTHONPATH=/tmp/totum-ba63d6b4-review/src uv run --no-sync totum three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py
+three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py: ok (26 theorems; resting 20 on assumptions)
 EXIT:0
 
-$ PYTHONPATH=/tmp/chemlean-ba63d6b4-review/src uv run --no-sync chemlean --sorries three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py
-three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py: ok (26 theorems; resting 20 on assumptions)
+$ PYTHONPATH=/tmp/totum-ba63d6b4-review/src uv run --no-sync totum --sorries three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py
+three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py: ok (26 theorems; resting 20 on assumptions)
 EXIT:0
 
-$ PYTHONPATH=/tmp/chemlean-ba63d6b4-review/src uv run --no-sync chemlean --proofs /tmp/s1-far-gaps-and-pair-identity-ba63-review-proofs.json three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py
-three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py: ok (26 theorems; resting 20 on assumptions)
+$ PYTHONPATH=/tmp/totum-ba63d6b4-review/src uv run --no-sync totum --proofs /tmp/s1-far-gaps-and-pair-identity-ba63-review-proofs.json three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py
+three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py: ok (26 theorems; resting 20 on assumptions)
 /tmp/s1-far-gaps-and-pair-identity-ba63-review-proofs.json: ok (24 theorems about every case, checked again)
 EXIT:0
 ```
 
 The `--sorries` run listed no `sorry`. There was none in either the pristine or revised target.
-The pristine target, independently exported and run with the same exact chemlean source, gave
+The pristine target, independently exported and run with the same exact totum source, gave
 `19 theorems; resting 15 on assumptions` and `17 theorems about every case, checked again`.
 Thus the author's count changes are reproduced. A fresh ruff run also found the same seven
 SIM117/SIM300 findings and no new category; lint was not a passing gate before or after.
@@ -71,7 +71,7 @@ and do not smuggle claim text into an atom.
 ## Certificate and join inspection
 
 The fresh export contains all seven new vector theorems among its 24 every-case certificates.
-The export was checked again successfully by chemlean. I inspected their statement records,
+The export was checked again successfully by totum. I inspected their statement records,
 proof steps, assumptions, and atoms, not only the CLI totals.
 
 - `cauchy_schwarz_lower_vector` has one certificate with exactly its four explicit hypotheses.
@@ -90,7 +90,7 @@ proof steps, assumptions, and atoms, not only the CLI totals.
 
 There is no remaining leaf-level hand substitution from components into these seven vector
 claims. ADR 42 and `docs/specs/vectors.md` still explicitly identify correctness of the
-vector-to-scalar compilation itself as a chemlean implementation join checked by tests, not by
+vector-to-scalar compilation itself as a totum implementation join checked by tests, not by
 the scalar certificate reader. The retry report names that limitation. It does not introduce a
 new hidden substitution in this leaf.
 
@@ -99,5 +99,5 @@ The far-gap conclusion is deliberately not certified here. `far_gap_bound` and
 body-distance identification to the parent. The report's scoped-only wording is therefore
 accurate; it does not support promoting the whole S1 leaf or its parent to strict.
 
-No proof, count, status ledger, chemlean source, or other repository file was edited. This is the
+No proof, count, status ledger, totum source, or other repository file was edited. This is the
 only review file written.

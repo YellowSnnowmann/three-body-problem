@@ -6,7 +6,7 @@ inventory residuals the task labels **x-integration-r7** (the T assembly `T1 & T
 composed with the F/Q split into a total decider on X), **-r10** (the outside-H M1 / H
 interface) and **-r11** (clearance C) of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11.
 Companion program:
-[b4-x-integration-fix-t-interface-clearance.chem.py](b4-x-integration-fix-t-interface-clearance.chem.py).
+[b4-x-integration-fix-t-interface-clearance.totum.py](b4-x-integration-fix-t-interface-clearance.totum.py).
 
 **Status: proved-conditional. `strict_closed = false`.** This is the second pass. The first
 pass reduced the lemma to a truth table and a list of five open rows; this pass **corrects and
@@ -44,7 +44,7 @@ Hand joins (no program checks them):
   the CORE notes. The program checks only the shape (the ids, the 15/5 split, the seven
   classes, the clearance split over the three verifiers). Inherited from `t1-hypothesis-ledger`.
 * **J-nohit.** `NOHIT(x, d)` means `r12, r13, r23 >= d` for every `t >= 0`; read in
-  `the_end_state.chem.py` line 11 and `negative_energy_tree.chem.py` line 9. It is itself a
+  `the_end_state.totum.py` line 11 and `negative_energy_tree.totum.py` line 9. It is itself a
   floor, so the floor rows are clearance, not a hypothesis.
 * **J-def.** `B` is `limsup_t S(t) < inf`; `O` is `limsup = inf, liminf < inf`; `P` is
   `liminf = inf`. Under these definitions the three are disjoint and cover by logic alone
@@ -88,7 +88,7 @@ Hand joins (no program checks them):
 | `c2-m1-c4-rescope-node-m1.md`; `c2-m1-a2-gmps-dictionary.md`; `c2-m1-b4-audit-where-gmps-use-n3.md` | read |
 | `b4-x-integration-verifier-ledger.md`; `b4-x-integration-uniform-margin.md`; `b4-x-integration-spine.md`; `b4-x-integration-fix-t1-ledger-rows.md` | read |
 | `CORE-c1-drift.md`, `CORE-c2-m1.md`, `CORE-c3-p2.md`, `CORE-c4-t3.md`, `CORE-c5-s2tail.md` | read |
-| `general_theorem.chem.py` (`what_is_left_is_open`, the classification); `the_end_state.chem.py` line 11; `negative_energy_tree.chem.py` line 9 | read |
+| `general_theorem.totum.py` (`what_is_left_is_open`, the classification); `the_end_state.totum.py` line 11; `negative_energy_tree.totum.py` line 9 | read |
 | GMPS arXiv:2207.14351: abstract, sections 1 to 4, 6.1, 9.1, 9.2, Appendix C | read |
 | GMPS sections 5, 7, 10 to 12, Appendices A, B (the proofs of `U` and `LS`) | **not read.** Named `sorry`. |
 | McGehee, Robinson, Baldoma-Fontich-Martin; Chazy 1922; Herman 1998 | **quoted, not read.** Nothing rests on their wording. |
@@ -97,7 +97,7 @@ No float run is used as proof. Every number in the program is an exact fraction.
 
 ## 1. Setting and the two readings
 
-Same data as `general_theorem.chem.py`: any three masses above 0, any exact rational places and
+Same data as `general_theorem.totum.py`: any three masses above 0, any exact rational places and
 velocities, any `G`, any hit distance `d > 0`. Let `S(t)` be the largest of the three gaps.
 
 * `X = { x : E(x) < 0, NOHIT(x, d), no escape with positive limit speed }` (the promise set).
@@ -347,16 +347,16 @@ of a refuted parent.
 ## 8. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.totum.py
+uv run totum --evidence three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-t-interface-clearance.totum.py
 ```
 
 Exact results:
 
-* `chemlean`: `not finished (29 theorems; resting 7 on sorry, 1 on assumptions)`, no error. The
+* `totum`: `not finished (29 theorems; resting 7 on sorry, 1 on assumptions)`, no error. The
   `@main` prints the four lines recorded above it.
 * `--sorries` lists exactly seven: `T3_covers_every_rational_start`,
   `the_named_P_and_O_formats_are_incomplete_unless_the_open_inputs_hold`, `the_t2_interval_sorries`,
@@ -368,6 +368,6 @@ Exact results:
   (`a_floor_on_every_block_is_a_floor_for_all_time`, `given d > 0`). Seven rest on `sorry`.
 * `ruff check`: all checks passed. `ruff format --check`: already formatted.
 
-Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.chem.py` (no file there
-was changed). No chemlean file and no old leaf was edited; only the two files of this stem were
+Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.totum.py` (no file there
+was changed). No totum file and no old leaf was edited; only the two files of this stem were
 written. Nothing is committed.

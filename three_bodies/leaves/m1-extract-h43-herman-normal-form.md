@@ -8,7 +8,7 @@ no strict closure.
 ## Sources read
 
 - [`h43-herman-normal-form.md`](h43-herman-normal-form.md), the whole child.
-- [`h43-herman-normal-form.chem.py`](h43-herman-normal-form.chem.py), the whole program.
+- [`h43-herman-normal-form.totum.py`](h43-herman-normal-form.totum.py), the whole program.
 - [`h43-herman-hypotheses-and-separation.md`](h43-herman-hypotheses-and-separation.md), the sibling
   that consumes this child's parts 1 to 4 (sections 2 and 3), read to confirm what the parent H4
   needs from this leaf and which of its inputs are joins.
@@ -99,7 +99,7 @@ Each row is one self-contained implication over the reals, or over the integers 
 hypotheses are the exact antecedents of that one implication. Definitions (such as `r = omega - n -
 g` or `u = |gamma - a/q|`) are part of the statement, not assumptions of its conclusion. No row
 assumes a floor, a compactness, a smoothness, an estimate from a note, or its own conclusion. The
-route column names the child's own chemlean theorem where one exists; a "new" row is a scalar step
+route column names the child's own totum theorem where one exists; a "new" row is a scalar step
 of the same size that the child does by hand and does not encode.
 
 | id | exact hypotheses | exact conclusion | one proof step | supplies | route |
@@ -157,7 +157,7 @@ of the same size that the child does by hand and does not encode.
 - **D-CALC the `Omega0'` power law (C03).** `Omega0'(t) = -(3/2) K (rho/2)^(3/2) t^(-5/2)`, its one
   sign on the band, and the range `m_d <= |Omega0'| <= M_d` with `m_d = (3/2) K (rho/2)^(3/2)
   (5d)^(-5/2)`. Reason: real-variable calculus on a rational power (the power rule and monotonicity
-  of `t -> t^(-5/2)`); this is analysis of a real function and is not in the current chemlean
+  of `t -> t^(-5/2)`); this is analysis of a real function and is not in the current totum
   finite-algebra fragment. The eligible rows H43NF-03 to H43NF-05 take `m_d, M_d` and the error
   bound as explicit antecedents; they do not derive them.
 - **D-SPLIT the splitting `W = a + b` and its bounds (C06, C23).** `a(t) = p^3 omega_m(t, z_*(t))`,

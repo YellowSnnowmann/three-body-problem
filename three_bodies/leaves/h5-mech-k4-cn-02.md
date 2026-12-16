@@ -4,8 +4,8 @@ Status: **proved**. Strictly closed. No `sorry`, no read join in the proof, no f
 obligation is a set of polynomial identities over Q in `alpha`, with `beta = 1 - alpha`, checked
 coefficient by coefficient.
 
-Program: [h5-mech-k4-cn-02.chem.py](h5-mech-k4-cn-02.chem.py).
-`uv run chemlean` says "ok (8 theorems)". `uv run chemlean --sorries` says the same and lists no
+Program: [h5-mech-k4-cn-02.totum.py](h5-mech-k4-cn-02.totum.py).
+`uv run totum` says "ok (8 theorems)". `uv run totum --sorries` says the same and lists no
 `sorry`. `uv run ruff check` and `uv run ruff format --check` on it both pass.
 
 ## 1. The obligation
@@ -56,7 +56,7 @@ separation `q` reversed),
 - [Note 183](../notes/183-b-polar-torque.md). **Not read in this leaf.** Its literal
   `w = 5 delta/4` is the documented sign clash with the displayed potential; nothing here uses
   `w`, only `c_3` and the sign of its ratio to `c_2`.
-- chemlean `docs/specs/language.md`. **Read.**
+- totum `docs/specs/language.md`. **Read.**
 - No outside paper. The Legendre expansion is textbook and is quoted only as the source of the
   given formula for `c_n`; no checked claim rests on more of it than that formula.
 
@@ -169,12 +169,12 @@ lists nothing on this file.
 ## Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k4-cn-02.chem.py
+uv run totum three_bodies/leaves/h5-mech-k4-cn-02.totum.py
 # ok (8 theorems)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k4-cn-02.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k4-cn-02.totum.py
 # ok (8 theorems), no sorry
-uv run ruff check three_bodies/leaves/h5-mech-k4-cn-02.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k4-cn-02.chem.py
+uv run ruff check three_bodies/leaves/h5-mech-k4-cn-02.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k4-cn-02.totum.py
 ```
 
 The full-repo `ruff` and `pytest` runs belong to the final judge; this leaf edits no shared file.

@@ -4,7 +4,7 @@ Node **S1** of [`LEAF_B.md`](../../../LEAF_B.md), group `s1-excursions`, residua
 **`s1-excursions-r10`** (the P2/P3 interface at `J_infinity = 0`) and **`s1-excursions-r14`**
 (exact `J = 0` equality). Kind: new-math (exact strata and equality manifolds).
 
-Program: `b4-s1-excursions-analytic-equality-manifolds.chem.py`.
+Program: `b4-s1-excursions-analytic-equality-manifolds.totum.py`.
 
 **Status: reduced.** The **excursion-tangency** half is *proved*, in exact arithmetic, for all
 data: the tangency set is a codimension-one **affine rational stratum** in the pair-invariant
@@ -17,7 +17,7 @@ closed condition `J = 0`, and the computable separation off it is exactly the op
 [`CORE-c3-p2`](CORE-c3-p2.md). No rational point of the parabolic stable set is exhibited, and
 none is excluded; that is the open residual.
 
-`uv run chemlean` reports **12 theorems, resting 5 on assumptions** (the `given` hypotheses);
+`uv run totum` reports **12 theorems, resting 5 on assumptions** (the `given` hypotheses);
 `--sorries` lists **none**. Strict closure is not claimed.
 
 ## 0. Joins made by reading, and sources
@@ -275,10 +275,10 @@ polynomials in the start.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-analytic-equality-manifolds.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-analytic-equality-manifolds.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-analytic-equality-manifolds.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-analytic-equality-manifolds.totum.py
 ```
 
 Results (this machine, 2026-12-13): the first prints `ok (12 theorems; resting 5 on assumptions)`;
 the second prints the same with **no `sorry`**. `ruff check` and `ruff format --check` both pass.
-`general_theorem.chem.py` was not touched, so its `--sorries` list is unchanged.
+`general_theorem.totum.py` was not touched, so its `--sorries` list is unchanged.

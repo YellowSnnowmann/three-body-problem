@@ -1,6 +1,6 @@
 # 10. Leaf B another way: how wide could J be?
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) is open for the 94
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) is open for the 94
 starts that two hours did not settle. It asks for a set J of states, with the start x0 in it, that
 the motion never leaves, and in which the three stay within a size and no two come within d =
 1/1000 m. That file says what J can be: *a region round x0* on which some number is kept, or *a
@@ -53,7 +53,7 @@ docstring). It refutes a family of J for a named start, as note 8 did, but the f
 its *shape*, a box round the start, and not by a formula.
 
 What `any_start` proves of y is `leaves` with `first`: the body that is named leaves for good,
-unless two of the three hit later (`leaves_sooner`, and what `general_theorem.chem.py` lists). In
+unless two of the three hit later (`leaves_sooner`, and what `general_theorem.totum.py` lists). In
 both cases y does not stay with no hit. Or it proves `hit`: two came within d, give or take 1%.
 A `hit` depends on d = 1/1000 m, and a `leaves` does not, so the tables count them apart.
 
@@ -88,7 +88,7 @@ leave, or the other way), and they count as what was proved.
 All of it ran on 2026-12-11, on a machine with 95 cores at a load of 40 to 110, with up to 44
 processes.
 
-[`who_leaves_nearby.chem.py`](../who_leaves_nearby.chem.py) reads the two tables. It checks with
+[`who_leaves_nearby.totum.py`](../who_leaves_nearby.totum.py) reads the two tables. It checks with
 fractions that each neighbour has the masses of its start and is within its delta
 (`each_neighbour_is_within_its_delta`), and follows the three quickest again itself
 (`the_quickest_are_proved_again_here`). The rest are read from the table, as their runs took

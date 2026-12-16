@@ -1,7 +1,7 @@
 # b4-x-integration-spine: the cross-node assembly layer for every non-H obligation
 
 Serves the x-integration group of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11.
-Program: [b4-x-integration-spine.chem.py](b4-x-integration-spine.chem.py)
+Program: [b4-x-integration-spine.totum.py](b4-x-integration-spine.totum.py)
 (28 theorems; `--sorries` lists 9 resting on sorry, 7 on givens). Kind: integration.
 **Status: proved-conditional.** The assembly layer is proved. Its premises — the leaf
 obligations F1..T3, the covers, and three imported leaves — are open and named.
@@ -44,11 +44,11 @@ Sources, and whether read by this agent:
 | Source | Status |
 | --- | --- |
 | LEAF_B.md; CONTINUE.md; leaves/README.md, ROUND2.md, B-NONH-AUDIT.md | **read** (whole) |
-| general_theorem.chem.py lines 1-100, 250-347 | **read** |
-| fact_what_is_left.chem.py | **read** (whole) |
+| general_theorem.totum.py lines 1-100, 250-347 | **read** |
+| fact_what_is_left.totum.py | **read** (whole) |
 | t1-hypothesis-ledger.md; r2-g9-t3-coverage-reduction.md; t2-dovetail-semidecision.md | **read** (whole) |
 | t3-necessary-semidecidability.md; r2-g9-t3-chazy-partition.md | **read** (whole) |
-| r2-g9-t3-escape-two-quantifier.chem.py; r2-g4-ledger-K3-...md s.0-4 | **read** |
+| r2-g9-t3-escape-two-quantifier.totum.py; r2-g4-ledger-K3-...md s.0-4 | **read** |
 | CORE-c1..c5 | headers and section 1 read |
 | Chazy 1922, Marchal-Saari 1976, McGehee, Herman, GMPS, Rogers, Sipser | **named, not read.** Nothing rests on them. |
 | notes 16, 41, 89, 107, 108, 132, 178, 182, 183, 184 | not read here; as quoted in the leaves |
@@ -59,7 +59,7 @@ Theorem 1, and the zero-sorry searches of `fact_what_is_left` and `general_theor
 
 ## 1. The domain and the two readings
 
-Same data as [general_theorem.chem.py](../../general_theorem.chem.py) lines 1-30: any three
+Same data as [general_theorem.totum.py](../../general_theorem.totum.py) lines 1-30: any three
 masses above 0, any places apart, any velocities, exact fractions; any `G`; any hit
 distance `d > 0`. The node predicates use these exact numbers, once.
 
@@ -138,7 +138,7 @@ hypothesis). These are the joins R.NO_LAST_LEG and M0.RADIUS_ALL_TIME in the t1 
 
 The close-pair bound is one constant across the leaves:
 `a = G P0 / |E|` with `P0 = m1m2 + m1m3 + m2m3`. This is `rho0 = S/|E|` of
-[fact_what_is_left](../../fact_what_is_left.chem.py) `the_nearest_pair_is_at_most_this_far`
+[fact_what_is_left](../../fact_what_is_left.totum.py) `the_nearest_pair_is_at_most_this_far`
 (S = G P0) and step 1 of [r2-g9-t3-chazy-partition](r2-g9-t3-chazy-partition.md). The
 program checks the identity (`the_close_pair_bound_is_one_constant_across_the_leaves`) and
 the cover step (`three_distances_above_a_force_a_gap_below_a`: if every gap exceeds a then
@@ -150,7 +150,7 @@ Each is a named sorry whose docstring names its source, so the assembly theorem'
 are visible:
 
 * `f2_zero_sorry_search_and_fact_what_is_left_partition`: the zero-sorry F2 search
-  (`general_theorem.chem.py` parts 1 and 3: a hit or a positive-speed escape from a bound
+  (`general_theorem.totum.py` parts 1 and 3: a hit or a positive-speed escape from a bound
   pair is found) and the `fact_what_is_left` partition
   (`what_goes_on_for_ever_is_one_of_three_kinds`, no sorry). Read, not re-audited.
 * `computable_flow_on_X`: J1 of the t3 necessity, from r2-g9-t3-flow-computable.
@@ -234,8 +234,8 @@ The spine is not a substitute for them.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-spine.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-spine.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-spine.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-spine.totum.py
 ```
 
 Result: `not finished (28 theorems; resting 9 on sorry, 7 on assumptions)`. The nine on

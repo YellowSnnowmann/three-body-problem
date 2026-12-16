@@ -4,7 +4,7 @@ Serves g1-drift (node S1). Kind: new-math. Status: **proved-conditional.** The s
 true for one excursion with any launch speed, any outer energy and any duration. Under H1
 (which has `|h| <= 5`) every outer path with `R >= S` on `[0,t]` IS one excursion, so the
 statement as worded is covered (section 6, corrected in the adversarial check). The proof is by
-hand. Scalar steps are checked in `r2-g1-drift-averaging-remainder-h3.chem.py` (11 theorems, 2 named `sorry`).
+hand. Scalar steps are checked in `r2-g1-drift-averaging-remainder-h3.totum.py` (11 theorems, 2 named `sorry`).
 
 ## Joins made by reading, and sources
 

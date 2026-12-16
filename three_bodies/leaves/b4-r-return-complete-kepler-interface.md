@@ -2,7 +2,7 @@
 
 Serves node R of `LEAF_B.md` (residual `r-return-r28`, "a5 completeness for R"). Kind: interface /
 reduction. Program:
-[b4-r-return-complete-kepler-interface.chem.py](b4-r-return-complete-kepler-interface.chem.py)
+[b4-r-return-complete-kepler-interface.totum.py](b4-r-return-complete-kepler-interface.totum.py)
 (24 theorems; `--sorries` lists two, the H16 import and the reader-set prose join).
 
 **Status: proved-conditional.** Every algebraic and branch step is shown, by hand and by program.
@@ -24,11 +24,11 @@ the two share the table and differ in which node's reads they certify.
 | Source | Read status |
 | --- | --- |
 | `LEAF_B.md` rows R, M0, M1, M2, S1, S2, P1-P3; the B table; D to Q | read |
-| `general_theorem.chem.py` (the D tree, `what_is_left_is_open`) | read |
-| `what_staying_rests_on.chem.py` (`at_a_turn_the_pair_keeps_back`, `a_pair_that_keeps_back_holds_the_third`) | read for those theorems |
+| `general_theorem.totum.py` (the D tree, `what_is_left_is_open`) | read |
+| `what_staying_rests_on.totum.py` (`at_a_turn_the_pair_keeps_back`, `a_pair_that_keeps_back_holds_the_third`) | read for those theorems |
 | `what_could_be_kept_map.py` (`energy`, `_state`, `_row`; fields `u`, `v`, `R`, `r`, `lean`) | read for those functions |
-| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.chem.py` | read in full |
-| [b4-a-admission-kepler-total-table.md](b4-a-admission-kepler-total-table.md) and its `.chem.py` | read in full |
+| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.totum.py` | read in full |
+| [b4-a-admission-kepler-total-table.md](b4-a-admission-kepler-total-table.md) and its `.totum.py` | read in full |
 | [r1-parabolic-asymptotics.md](r1-parabolic-asymptotics.md), [r2-g6-r-spin-slack-one-sided-leg.md](r2-g6-r-spin-slack-one-sided-leg.md) | read in full |
 | [r2-hypotheses-at-later-crossings.md](r2-hypotheses-at-later-crossings.md), [m0-confinement-bound.md](m0-confinement-bound.md), [m0-dichotomy-last-trip.md](m0-dichotomy-last-trip.md) | read in full |
 | [CORE-c3-p2.md](CORE-c3-p2.md), [b4-a-admission-global-p2-separation.md](b4-a-admission-global-p2-separation.md) | read in full |
@@ -301,14 +301,14 @@ and margin (the S/R/M dynamics); the H invariant bound (left to the H fleet).
 ## 9. Program, sorries, checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-complete-kepler-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-complete-kepler-interface.chem.py
-uv run ruff check three_bodies/leaves/b4-r-return-complete-kepler-interface.chem.py
+uv run totum three_bodies/leaves/b4-r-return-complete-kepler-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-complete-kepler-interface.totum.py
+uv run ruff check three_bodies/leaves/b4-r-return-complete-kepler-interface.totum.py
 ```
 
 Results.
 
-* `chemlean ...chem.py` -> exit 0, `not finished (24 theorems; resting 2 on sorry, 18 on assumptions)`.
+* `totum ...totum.py` -> exit 0, `not finished (24 theorems; resting 2 on sorry, 18 on assumptions)`.
   No theorem is false.
 * `--sorries` lists exactly two, both named in sections 3 and 6:
   `the_reader_set_is_the_complete_reading_of_the_node_prose` (J4) and
@@ -317,8 +317,8 @@ Results.
 * `ruff check` -> All checks passed; `ruff format --check` -> clean.
 
 No float run is used for any claim. No outside source was read. No new proof rule is added;
-chemlean was not modified. The full test suite, `ruff check .` and `--sorries` on
-`general_theorem.chem.py` were not run (no file there changed); they belong to the final judge.
+totum was not modified. The full test suite, `ruff check .` and `--sorries` on
+`general_theorem.totum.py` were not run (no file there changed); they belong to the final judge.
 
 ## 10. Residual coverage
 

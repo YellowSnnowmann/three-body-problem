@@ -2,8 +2,8 @@
 
 Node **T3** of [LEAF_B.md](../../LEAF_B.md) (coverage of every remaining rational input),
 specialised to the **B half** and the "bounded class". Kind: new-math. Program:
-[b4-t-termination-bounded-cert.chem.py](b4-t-termination-bounded-cert.chem.py)
-(`uv run chemlean` passes: 33 theorems; resting 18 on `sorry`; `--sorries` lists the 18).
+[b4-t-termination-bounded-cert.totum.py](b4-t-termination-bounded-cert.totum.py)
+(`uv run totum` passes: 33 theorems; resting 18 on `sorry`; `--sorries` lists the 18).
 
 Inventory residual IDs covered: **r25** (S3, S4, S5, S6) and **r37** (K1-K5). This pass attacks
 the lemma itself and **closes the gap the previous pass left open**: the previous program ruled
@@ -73,9 +73,9 @@ Sources and read status.
 | --- | --- |
 | `LEAF_B.md` (nodes T, T1-T3; the T3 row), `CONTINUE.md`, `ROUND2.md` g9-t3 | read |
 | `CORE-c4-t3.md` | read in full |
-| `t3-bounded-class-coverage-obstruction.md` (+ `.chem.py`) | read in full |
-| `r2-g9-t3-bounded-certificate-boundary.md` (+ `.chem.py`) | read in full |
-| `b4-f-foundations-t3-coverage-obstructions.md` (+ `.chem.py`) | read in full |
+| `t3-bounded-class-coverage-obstruction.md` (+ `.totum.py`) | read in full |
+| `r2-g9-t3-bounded-certificate-boundary.md` (+ `.totum.py`) | read in full |
+| `b4-f-foundations-t3-coverage-obstructions.md` (+ `.totum.py`) | read in full |
 | `b4-t-termination-b4-exact-complete-bounded-certificates.md` | read in full |
 | `r2-g9-t3-rational-points-on-thin-sets.md`, `t2-finite-checkability-of-witnesses.md` (Thm 5) | read (quoted points) |
 | `r2-g9-t3-coverage-reduction.md` | read (referenced points) |
@@ -397,19 +397,19 @@ Each open `sorry` stands for **every case** and is not replaced by a case. `stat
 ## 10. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/b4-t-termination-bounded-cert.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-bounded-cert.totum.py
 # b4-t-termination-bounded-cert: polytope non-invariance and the minimal-period reduction
 # ...: not finished (33 theorems; resting 18 on sorry)
 
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-bounded-cert.chem.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-bounded-cert.totum.py
 # lists the 18 sorries above, in order, none false
 
-uv run ruff check three_bodies/leaves/b4-t-termination-bounded-cert.chem.py
+uv run ruff check three_bodies/leaves/b4-t-termination-bounded-cert.totum.py
 # All checks passed!
 ```
 
 No theorem is false. The 15 non-sorry theorems are the exact three-body algebra (Cases
 `alpha = 0`, `beta = 0`, and the tilted cases), the exact rational linear-algebra checks of the
 fibre-normal and angular-momentum-plane arguments, and seven finite models. Not run here (deferred
-to the final judge): `pytest` and `chemlean --sorries` on `general_theorem.chem.py`. No file
+to the final judge): `pytest` and `totum --sorries` on `general_theorem.totum.py`. No file
 outside this leaf changed.

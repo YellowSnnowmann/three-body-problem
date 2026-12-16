@@ -4,7 +4,7 @@ Node A of [`LEAF_B.md`](../../LEAF_B.md). Carries inventory residuals
 **a-admission-r1, r2, r3, r4** of [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md) section 2:
 a1 sqrt-independence, a2 sign test, a3 multiquadratic span/basis, a4 tower
 induction. Program:
-[`b4-a-admission-radical-tower-complete.chem.py`](b4-a-admission-radical-tower-complete.chem.py).
+[`b4-a-admission-radical-tower-complete.totum.py`](b4-a-admission-radical-tower-complete.totum.py).
 
 **Status: proved-conditional, `strict_closed = false`. Zero `sorry`.** The
 *decision* — an exact, terminating zero-and-sign test for an element of
@@ -29,7 +29,7 @@ itself the resolution of r1 and r3:
 - The decision reads the *sign of the real value* by exact tower arithmetic. It
   never extracts coefficients from a value, so it never needs the statement
   "distinct squarefree radicals are `Q`-independent" (INDEP).
-- INDEP is moreover **not statable in its natural form** in chemlean (Section 8,
+- INDEP is moreover **not statable in its natural form** in totum (Section 8,
   "Obstruction", with the reproduced errors). The probes show the natural
   formulation is rejected; they do not show that no reformulation exists (a
   specific instance can be restated algebraically). Either way the decision never
@@ -60,7 +60,7 @@ one-step true-sign claim now stated and `show`n at **every** level `1..4`
   value rules are machine-checked at **every** level `1..4` on the real bodies of
   a4's `Tower` (`the_one_step_sign_rule_holds_at_every_level_up_to_four`,
   `the_arithmetic_value_rules_hold_at_every_level_up_to_four`), and level `0` is
-  exact (Section 5, `the_level_zero_sign_is_a_spot_check`). chemlean has no rule
+  exact (Section 5, `the_level_zero_sign_is_a_spot_check`). totum has no rule
   to iterate over the tower's level structure, so the finite chain
   `P(0) => P(1) => P(2) => P(3) => P(4)` is a hand application of the checked,
   level-uniform step. This is the one real open step of the decision.
@@ -74,7 +74,7 @@ one-step true-sign claim now stated and `show`n at **every** level `1..4`
 | `a1-sqrt-independence.md` | read in full (Sections 3-5 = INDEP) |
 | `a2-radical-sign-sound.md` | read in full |
 | `a3-multiquad-reduction.md` | read in full |
-| `a4-sign-tower.md` and its `.chem.py` | read in full |
+| `a4-sign-tower.md` and its `.totum.py` | read in full |
 | `r2-g10-textbook-sqrt-independence-induction.md` | read (its induction of a1) |
 | `r2-g10-textbook-sign-tower-induction.md` | read (the per-level dispatch) |
 | `LEAF_B.md`, `B-NONH-AUDIT.md` section 2, `CONTINUE.md` | read |
@@ -157,7 +157,7 @@ classification on independent and dependent lists
 evaluates a d-form in the tower. Evaluating `sum c_d sqrt(d)` needs only the
 **spanning** fact (Section 1.1), not the uniqueness that INDEP gives. So the
 *procedure* is checked, and the *field theorem* is not used. It is not merely
-unused, however: in its natural form it is not statable as a chemlean proposition
+unused, however: in its natural form it is not statable as a totum proposition
 (Section 8). Thus r1 is answered twice over — the decision is a terminating
 procedure that decides every membership/sign question node A asks, and the field
 theorem it replaces has no machine-checkable statement in this language.
@@ -288,17 +288,17 @@ is needed.
 ## 8. Obstruction: INDEP is not statable in its natural form (r1, r3 negative half)
 
 The field theorem "distinct squarefree radicals are `Q`-linearly independent" is
-not statable in its **natural** form in chemlean as a proposition with a
+not statable in its **natural** form in totum as a proposition with a
 machine-checkable statement, so it can be neither proved nor stated as a theorem
 in that form. Two reproduced errors establish this for the natural formulation.
 
-(A `sorry` can still carry the general claim as prose: `a1-sqrt-independence.chem.py`
+(A `sorry` can still carry the general claim as prose: `a1-sqrt-independence.totum.py`
 does exactly that with `sqrt_independence`. But a `sorry` is a named gap, not a
 proof, and this leaf does not depend on it.)
 
 1. An `unknown` cannot be given irrational constraints. This program is rejected:
 
-       from chemlean import *
+       from totum import *
        a, b, r = unknown("a"), unknown("b"), unknown("r")
        @theorem
        def probe():
@@ -309,7 +309,7 @@ proof, and this leaf does not depend on it.)
    'a r + b == 0'. If there is one, name it with example=..., with a number for
    each unknown`. The prover demands a rational witness; `r^2 = 2` has none.
 
-2. A symbolic `Q`-linear combination cannot be formed. chemlean has the exact
+2. A symbolic `Q`-linear combination cannot be formed. totum has the exact
    `sqrt 2` as an `Algebraic` (`turn(1/8)+turn(-1/8)` squares to `2`, `show`n), but
    `a * root_2` is rejected: `error: cannot multiply an unknown by
    Algebraic(8, (0, 1, 0, -1), 1): it is not an exact number`.
@@ -318,7 +318,7 @@ What the probes show is scope-limited: they reject the natural formulations abov
 They do **not** show that no reformulation exists. A *specific* instance can be
 restated algebraically — for example "`sqrt 3` is not in `Q(sqrt 2)`" becomes
 "`2pq = 0` and `p^2 + 2q^2 = 3` have no rational solution" — a statement about
-rationals `p, q`. What has no chemlean form as a proposition is the
+rationals `p, q`. What has no totum form as a proposition is the
 single general statement over all fields of the kind the old `sorry` named. Since
 the decision uses only the finite class table and its exact value test, the
 missing general statement does not affect it.
@@ -350,7 +350,7 @@ totality is the hand proof of Section 6); the tower/enclosure agreement over
 agreement with the tower decision over 300 random d-forms
 (`the_lifted_a2_bracket_agrees_with_the_tower_decision`).
 
-**`sorry`s: none.** `uv run chemlean --sorries` reports no sorry item.
+**`sorry`s: none.** `uv run totum --sorries` reports no sorry item.
 
 **Joins made by reading:** J1 (general spanning), J2 (the four-step composition),
 J3 (host semantics). Listed at the top of the program and in the table above.
@@ -361,7 +361,7 @@ at each level (`s > 0`, `s^2 = z`, the true signs of `x, y, N`), which is the
 structure of an induction, not an extra premise.
 
 **Not shown / open:** J1's general-input form, J2's composition, and J3's host
-semantics. J1 and J2 are language limitations (chemlean has no quantifier over the
+semantics. J1 and J2 are language limitations (totum has no quantifier over the
 data of a start, and no induction over a data structure like a tower), not missing
 mathematics; the per-case content is machine-checked. J3 is trust in exact
 `Fraction` comparison and in `isqrt` only through the verified `m*m*d == prod`.
@@ -372,7 +372,7 @@ this leaf uses it only at depth `<= 4`, with the one-step content checked.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-a-admission-radical-tower-complete.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-radical-tower-complete.totum.py
 # prints:
 #     certificate [2,3,5]: True ; [2,3,6]: False
 #     |D| for [2,3,5]: 8
@@ -382,15 +382,15 @@ uv run chemlean three_bodies/leaves/b4-a-admission-radical-tower-complete.chem.p
 #     depth-2 Kepler decided: True ; depth-4 decided: True
 #     not finished reported: false (no sorry)
 # -> ok (15 theorems; resting 2 on assumptions); exit 0
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-radical-tower-complete.chem.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-radical-tower-complete.totum.py
 # -> ok (15 theorems; resting 2 on assumptions); NO sorry listed
-uv run ruff check  ...chem.py       -> All checks passed!
-uv run ruff format --check ...chem.py -> 1 file already formatted
+uv run ruff check  ...totum.py       -> All checks passed!
+uv run ruff format --check ...totum.py -> 1 file already formatted
 ```
 
-Only the two owned files were written; no old leaf, chemlean, main checkout or
+Only the two owned files were written; no old leaf, totum, main checkout or
 other worktree was modified; no commit was made. The full-theorem check
-`--sorries three_bodies/general_theorem.chem.py` was not run: nothing there changed.
+`--sorries three_bodies/general_theorem.totum.py` was not run: nothing there changed.
 
 **Residuals, final.** r1: the decision is a terminating exact procedure and the
 general field statement is not statable in its natural form (Section 8) and is not

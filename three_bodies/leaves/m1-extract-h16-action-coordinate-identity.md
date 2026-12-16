@@ -8,7 +8,7 @@ eligible and why. It claims no strict closure.
 ## Sources read
 
 - [`h16-action-coordinate-identity.md`](h16-action-coordinate-identity.md) and
-  [`h16-action-coordinate-identity.chem.py`](h16-action-coordinate-identity.chem.py), the
+  [`h16-action-coordinate-identity.totum.py`](h16-action-coordinate-identity.totum.py), the
   whole child.
 - [`H-README.md`](H-README.md), the H1 leaf table, which records the status
   `proved-conditional`, the joins J1 to J6, and the corrections to the band
@@ -20,8 +20,8 @@ eligible and why. It claims no strict closure.
   section 1 opening. These are the source of join J1 and of the `sorry` the child holds.
 
 I opened no other leaf for this ledger. The child names note 184 section 1, note 95, and
-H21; all three are read or quoted joins, and none is a program-checked dependency. chemlean's
-`docs/specs/language.md` and `src/chemlean/prover.py` were inspected only to decide which
+H21; all three are read or quoted joins, and none is a program-checked dependency. totum's
+`docs/specs/language.md` and `src/totum/prover.py` were inspected only to decide which
 steps the current prover can show.
 
 ## The exact remaining claim of h16
@@ -46,12 +46,12 @@ all consume read-only joins and are DROPPED in the last section.
 Every row is a self-contained implication over the reals. Hypotheses are exact scalar
 antecedents; no row assumes (A), (B), (C), the normal form (1), or its own conclusion. The
 `supplies` column says which part of the claim the row feeds. In the route column, `shown`
-means the exact theorem is already checked by `h16-action-coordinate-identity.chem.py` (which
+means the exact theorem is already checked by `h16-action-coordinate-identity.totum.py` (which
 reports 13 theorems, 12 shown and one `sorry`), and `rule` means the row composes the same
 order, division and substitution rules those theorems use; `rule` rows were not separately
 run, since this extraction writes no program.
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | H16-01 | `x >= 0` | `(1+x)^2 * (1-2x) <= 1` | expand `(1+x)^2(1-2x) = 1 - 3x^2 - 2x^3`; `x^2 >= 0` and `x^3 >= 0` make the excess at most zero | (A), upper error on `x >= 0` | shown · `action_expansion_lower_side` |
 | H16-02 | `x >= 0` | `(1+x)^2 * (1-2x+3x^2) >= 1` | expand `(1+x)^2(1-2x+3x^2) = 1 + 4x^3 + 3x^4`; both added terms are nonnegative | (A), lower error on `x >= 0` | shown · `action_expansion_upper_side` |
@@ -160,7 +160,7 @@ contradiction sequence `E + 1/2 = o(p^2)` gives `Z -> 0` and hence `|Z| <= d/4` 
 takes `|Z| <= d/4` as a hypothesis and does not derive it.
 
 **D-EXP-SCHEMA.** The general symbolic exponent identity `p^n / p^3 / p^2 = p^{n-5}` and
-choosing `n = N + 5` for arbitrary fixed `N`. Reason: chemlean has no symbolic integer
+choosing `n = N + 5` for arbitrary fixed `N`. Reason: totum has no symbolic integer
 exponent variables; only the concrete instances H16-15 and H16-16 are expressible. The schema
 itself is outside the prover's fragment, not a mathematical gap.
 
@@ -187,5 +187,5 @@ and were not separately run. It does not prove (A), (B) or (C). The H21 normal f
 size, the Hamilton equation, the period, the domain and continuity, the Lipschitz comparison,
 the solve-for-`B` rearrangement, the error assembly, the physical-action transfer, the
 dynamics and the general exponent schema remain in DROPPED, unweakened and unproved. No
-existing file was edited and no chemlean program was written for this extraction. This is not
+existing file was edited and no totum program was written for this extraction. This is not
 a strict closure.

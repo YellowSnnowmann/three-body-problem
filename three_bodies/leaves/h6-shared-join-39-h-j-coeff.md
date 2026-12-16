@@ -11,7 +11,7 @@ The first half is the linear restatement of the definition of `sigma`. The secon
 unfolding of the definitions of `v` and of `D0` (whose `Delta` cancels). Neither uses any
 dynamics, any estimate, or any value of `pi`.
 
-Program: [h6-shared-join-39-h-j-coeff.chem.py](h6-shared-join-39-h-j-coeff.chem.py). It checks
+Program: [h6-shared-join-39-h-j-coeff.totum.py](h6-shared-join-39-h-j-coeff.totum.py). It checks
 five exact identities for every case, on unknowns and with no floats.
 
 **Status: independently strict.** A second Sonnet agent returned `sound`, `strict_closed=true`,
@@ -60,7 +60,7 @@ a function of the masses, `p` a parameter of the chart). These are not facts abo
 they are the chart's notation. The value `Delta = 2 pi a0 p^3` is used only as *some* positive
 spacing: the program proves (SS4) for every `Delta > 0`, so substituting the consumer's `Delta`
 is an instantiation of a universal statement, and needs no property of `pi`. In particular the
-inexactness of chemlean's `pi` never enters the proof.
+inexactness of totum's `pi` never enters the proof.
 
 ## Proof
 
@@ -136,7 +136,7 @@ The task lists one consumer.
 
 * **h4-k4-cnew-physical-per-circuit-impossible**
   ([file](h4-k4-cnew-physical-per-circuit-impossible.md)) and its
-  ([program](h4-k4-cnew-physical-per-circuit-impossible.chem.py)), **read in full** (the file is
+  ([program](h4-k4-cnew-physical-per-circuit-impossible.totum.py)), **read in full** (the file is
   500 lines; all sections and the joins list were read) and the program **read** at the
   coefficient block, the `v`/`D0` block and the collecting theorem, with every occurrence of
   `sigma` checked. The task's "Section 1 definitions; sections 2 and 6" is the consumer's own
@@ -180,7 +180,7 @@ each of its instances, as listed.
 * [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md):
   **read in full**, all sections, the joins list and the checks. Sections 1, 2 and 6 are the
   definition and the three use sites above.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read**, the header (lines 1 to 120) and the block from section 5 to the collecting theorem
   (lines 300 to 445), plus a search for every `sigma`, `D0 v` and `/p^2` occurrence in the file.
 * [r3-k4-cnew-definition](r3-k4-cnew-definition.md), sections 1, 2 and 8 (lines 82 to 155 and
@@ -196,7 +196,7 @@ each of its instances, as listed.
 * [h6-shared-join-29-h-g-series-legendre](h6-shared-join-29-h-g-series-legendre.md) and
   [h6-shared-join-30-h-j-trig](h6-shared-join-30-h-j-trig.md): **read** the heads and status
   paragraphs, for the shared-join file convention.
-* chemlean's `docs/specs/every-case.md` and `docs/specs/language.md` (the editable checkout that
+* totum's `docs/specs/every-case.md` and `docs/specs/language.md` (the editable checkout that
   `pyproject.toml` names): **read**, for `unknown`, `given`, `show`, `sqrt`, and the rule that
   `pi` is inexact.
 * Note 183 itself was **not** reopened for this leaf. Its definitions are quoted from the
@@ -205,19 +205,19 @@ each of its instances, as listed.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h6-shared-join-39-h-j-coeff.chem.py`: exit 0,
+`uv run totum three_bodies/leaves/h6-shared-join-39-h-j-coeff.totum.py`: exit 0,
 `ok (5 theorems; resting 5 on assumptions)`. The `@main` function prints the five identities.
 
-`uv run chemlean --sorries three_bodies/leaves/h6-shared-join-39-h-j-coeff.chem.py`: exit 0,
+`uv run totum --sorries three_bodies/leaves/h6-shared-join-39-h-j-coeff.totum.py`: exit 0,
 the same `ok` line, and it lists **no** sorry.
 
-`uv run ruff check three_bodies/leaves/h6-shared-join-39-h-j-coeff.chem.py`: All checks passed
+`uv run ruff check three_bodies/leaves/h6-shared-join-39-h-j-coeff.totum.py`: All checks passed
 (exit 0). `uv run ruff format --check` on the same file: 1 file already formatted (exit 0).
 
 What the program checks, on exact arithmetic with no floats: `2 gamma sigma = nu sqrt K` and
 `gamma sigma = nu sqrt K/2`; the coefficient `(3/4) gamma sigma W^3 = (3/8) nu sqrt K W^3`;
 `v_old - v* = (C_old - C*)/p^2`; `D0 v = D0 C/p^2` for arbitrary positive `Delta`; and
 `D0 C_old - D0 C* = D0(C_old - C*)`. The full pytest suite and the general theorem's
-`--sorries` were not run: the checks asked for a new program are the program's own chemlean
+`--sorries` were not run: the checks asked for a new program are the program's own totum
 run, its `--sorries`, and ruff. Only the two owned files were written; no other file was
 edited; nothing was committed.

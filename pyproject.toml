@@ -1,17 +1,17 @@
 [project]
 name = "three-body-problem"
 version = "0.1.0"
-description = "What becomes of three bodies from an exact start: proofs and runs, written in chemlean"
+description = "What becomes of three bodies from an exact start: proofs and runs, written in totum"
 readme = "README.md"
-requires-python = ">=3.11"
-dependencies = ["chemlean"]
+requires-python = ">=3.14"
+dependencies = ["totum"]
 
 [tool.uv]
 package = false
 
 [tool.uv.sources]
-# A local, editable chemlean: the main checkout of the chemlean repository, beside this one.
-chemlean = { path = "../chemlean", editable = true }
+# A local, editable totum: the main checkout of the totum repository, beside this one.
+totum = { path = "../totum", editable = true }
 
 [dependency-groups]
 dev = [
@@ -22,6 +22,8 @@ dev = [
 
 [tool.ruff]
 line-length = 100
+# Lint as before the move to Python 3.14 (totum needs it), so the move adds no new rules.
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["B", "D1", "E", "F", "I", "RUF", "SIM", "UP"]
@@ -30,8 +32,8 @@ ignore = ["D105"]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D1"]
 "three_bodies/test_*.py" = ["D1"]
-# Programs are written with `from chemlean import *`.
-"*.chem.py" = ["D1", "F403", "F405"]
+# Programs are written with `from totum import *`.
+"*.totum.py" = ["D1", "F403", "F405"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "three_bodies"]

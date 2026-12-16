@@ -20,9 +20,9 @@ and 6, the Jacobi and Kepler arguments in
 [notes 37](37-b-transit.md) and
 [50](50-b-inner-phase.md), the averaging budget in
 [b_averaging](../b_averaging.py) and the definitions of S1
-and Φ in [fact_what_is_left](../fact_what_is_left.chem.py)
-and [b_anypair](../b_anypair.chem.py). No external paper is used.
-[b_nested_time](../b_nested_time.chem.py) checks scalar
+and Φ in [fact_what_is_left](../fact_what_is_left.totum.py)
+and [b_anypair](../b_anypair.totum.py). No external paper is used.
+[b_nested_time](../b_nested_time.totum.py) checks scalar
 identities and the final absorption inequality with its
 hypotheses. The Hamiltonian reduction, analytic domains, joins
 to the two averaging steps, orbital integrals, uniform bounds
@@ -381,6 +381,6 @@ crossings for sufficiently large N. On the second Φ exceeds
 computation nor an infinite-time invariant set at any fixed N.
 
 ~~~sh
-uv run chemlean --evidence three_bodies/b_nested_time.chem.py
+uv run totum --evidence three_bodies/b_nested_time.totum.py
 uv run pytest tests/test_b_nested_time.py
 ~~~

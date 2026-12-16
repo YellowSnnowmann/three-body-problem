@@ -204,8 +204,8 @@ Two remarks.
 
 ## 7. Checks
 
-    uv run chemlean three_bodies/leaves/h16-action-coordinate-identity.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h16-action-coordinate-identity.chem.py
+    uv run totum three_bodies/leaves/h16-action-coordinate-identity.totum.py
+    uv run totum --sorries three_bodies/leaves/h16-action-coordinate-identity.totum.py
 
 The first reports 13 theorems, 12 resting on assumptions and one on a
 `sorry`. The `sorry` is `estimates_of_one_h21_remainder`. It stands for all of

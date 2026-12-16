@@ -57,7 +57,7 @@ Only one consumer is listed in the task.
   full this pass** (303 lines). Section 3, test **(H)**, writes: "with
   `-rho B_phys/p^2 >= rho b0` and `A xi_max^3 <= rho b0/2` ..., `D >= rho b0/2`; with
   `g <= 5/4`, `t >= 2 rho b0/5`". Its companion program
-  (`h4-k4-cnew-traverse-end-energy-tests.chem.py`), `high_end_test_at_the_start` at line 315,
+  (`h4-k4-cnew-traverse-end-energy-tests.totum.py`), `high_end_test_at_the_start` at line 315,
   states in its docstring: "(H) At the start `-rho B_phys/P >= rho b0` (note 184 hypothesis
   `-rho B_phys >= rho b0 p^2`, read)", and takes `D >= rho b0 - A xm^3` as a `given`. The
   program's `P` is `p^2`, its `xm` is `xi_max`, and its `D` is `-rho B_phys/p^2` up to the (E)
@@ -92,8 +92,8 @@ weakened.**
   full**, and its program **read** at the header (lines 1 to 60) and `high_end_test_at_the_start`
   (lines 315 to 347). The instance is checked in section F.
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule and the second-agent requirement.
-* Chemlean's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout at
-  `/home/ubuntu/work/chemlean`): **read**, before writing the companion program.
+* Totum's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout at
+  `/home/ubuntu/work/totum`): **read**, before writing the companion program.
 * No outside paper or textbook. No float run.
 
 ## Proof
@@ -218,24 +218,24 @@ checks below.
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-24-h-start-energy-band.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-24-h-start-energy-band.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-24-h-start-energy-band.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-24-h-start-energy-band.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-24-h-start-energy-band.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-24-h-start-energy-band.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-24-h-start-energy-band.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-24-h-start-energy-band.totum.py
 
 Exact outputs:
 
-    h6-shared-join-24-h-start-energy-band.chem.py: ok (8 theorems; resting 5 on assumptions)
-    h6-shared-join-24-h-start-energy-band.chem.py: ok (8 theorems; resting 5 on assumptions)
+    h6-shared-join-24-h-start-energy-band.totum.py: ok (8 theorems; resting 5 on assumptions)
+    h6-shared-join-24-h-start-energy-band.totum.py: ok (8 theorems; resting 5 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists
+The first two lines are `totum` and `totum --sorries`; both exit `0`, and `--sorries` lists
 no sorry. The five "resting on assumptions" are the `with given(...)` hypotheses: the note 184
 normalization, the lower and upper band ends, the division by `rho`, and the consumer's
 composition. The three theorems resting on nothing are the exact rewriting
 `rho * (-B/p^2) = -rho B/p^2`, the positivity of `rho b0`, and the exact rational sample.
 
-`--sorries` on `general_theorem.chem.py` was **not** run: this leaf edits no file that program
+`--sorries` on `general_theorem.totum.py` was **not** run: this leaf edits no file that program
 imports, and full-repo checks belong to the final judge. No commit was made, no other file was
-edited, and chemlean was not touched.
+edited, and totum was not touched.

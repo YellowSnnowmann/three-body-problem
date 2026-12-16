@@ -3,7 +3,7 @@
 Group `m2-transfers`, residual **m2-transfers-r18** ("summable loss"). Serves node M2 of
 [LEAF_B.md](../../LEAF_B.md). Kind: new math, exact arithmetic plus a **conditional** reduction
 to a real-orbit route.
-Program: [b4-m2-transfers-c3-summable-loss.chem.py](b4-m2-transfers-c3-summable-loss.chem.py)
+Program: [b4-m2-transfers-c3-summable-loss.totum.py](b4-m2-transfers-c3-summable-loss.totum.py)
 (13 theorems; `--sorries` lists 3, named in section 9). This file supersedes the earlier
 `reduced` attempt of the same name; that reduction is kept.
 
@@ -285,13 +285,13 @@ Checks:
 
 ~~~sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-c3-summable-loss.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-c3-summable-loss.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-c3-summable-loss.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-c3-summable-loss.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-c3-summable-loss.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-c3-summable-loss.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-c3-summable-loss.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-c3-summable-loss.totum.py
 ~~~
 
-Result: chemlean reports `not finished (13 theorems; resting 3 on sorry, 4 on assumptions)`;
+Result: totum reports `not finished (13 theorems; resting 3 on sorry, 4 on assumptions)`;
 `--sorries` lists exactly the three named `sorry`s above (lines 225, 237, 249 of the program). The
 four "on assumptions" are the `given`-based linear theorems; their steps are the exact linear
 arithmetic of sections 2 to 7. ruff: "All checks passed"; format already formatted. Full tests and

@@ -1,7 +1,7 @@
 # R2 G2. What remains of S5: the normal-form domain contains the arc
 
 Lemma `r2-g2-normal-form-domain-contains-arc`. Serves G2-H41chart (H41, H2).
-Program: [r2-g2-normal-form-domain-contains-arc.chem.py](r2-g2-normal-form-domain-contains-arc.chem.py).
+Program: [r2-g2-normal-form-domain-contains-arc.totum.py](r2-g2-normal-form-domain-contains-arc.totum.py).
 It checks the scalar steps only. `--sorries` lists five named sorries (N0, N1/N2, N3, Ch, H1).
 
 **Status: proved-conditional.** Every step of the containment is shown by hand, given the
@@ -325,5 +325,5 @@ So p0(d, n) = min of finitely many expressions, each a positive power of d times
   other named inputs.
 * **Float runs.** None. The programme checks scalar arithmetic only and proves no dynamics.
 
-Run `uv run chemlean three_bodies/leaves/r2-g2-normal-form-domain-contains-arc.chem.py` (prints "not
+Run `uv run totum three_bodies/leaves/r2-g2-normal-form-domain-contains-arc.totum.py` (prints "not
 finished (9 theorems; resting 1 on sorry)"). With `--sorries` it lists N0, N1/N2, N3, Ch and H1.

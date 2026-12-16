@@ -2,7 +2,7 @@
 
 Serves node **M2** (a change of the nearest pair) of [LEAF_B.md](../../LEAF_B.md). Residual id
 **m2-transfers-r14** ("reachability"; `B-NONH-AUDIT.md` section 7, r8-r15). Program:
-[b4-m2-transfers-witness-reachability.chem.py](b4-m2-transfers-witness-reachability.chem.py)
+[b4-m2-transfers-witness-reachability.totum.py](b4-m2-transfers-witness-reachability.totum.py)
 (11 theorems, 8 checked exactly, 3 named `sorry`; `--sorries` lists the three).
 
 **Status: reduced.** This leaf decides the *state-level* status of both witness families exactly and
@@ -44,8 +44,8 @@ Sources, with read status:
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/leaves/m2-band-transfer.md` + `.chem.py` | read in full; the witness data is its section 3 |
-| `three_bodies/leaves/r2-g3-s2-switch-state-margin-decision.md` + `.chem.py` | read in full; the 183 witnesses are its `WITNESS` dict |
+| `three_bodies/leaves/m2-band-transfer.md` + `.totum.py` | read in full; the witness data is its section 3 |
+| `three_bodies/leaves/r2-g3-s2-switch-state-margin-decision.md` + `.totum.py` | read in full; the 183 witnesses are its `WITNESS` dict |
 | `three_bodies/leaves/b4-m2-transfers-jacobi-chart-and-energy.md` | read in full (J-jacobi, and its section 10 which names this leaf's question) |
 | `three_bodies/leaves/m2-turn-margin-formula.md` | read, sections 1-4 (J-sand) |
 | `three_bodies/leaves/s2-switch-certificate-carry.md` | read in full (the rule, Theorem A, Corollary B) |
@@ -219,15 +219,15 @@ certified enclosure is claimed for it (the engine of (O1) was not run).
   executed.
 * No backward invariant excluding an admitted launch is proved (section 5, last paragraph).
 * The admissibility test for a witness's `S1` in-crossing (O2) is not carried out.
-* Full `ruff`, `pytest` and `--sorries` on `general_theorem.chem.py` are the final judge's job. Here:
-  `uv run chemlean <program>` reports 11 theorems, 8 checked exactly, 3 on `sorry`; `uv run chemlean
+* Full `ruff`, `pytest` and `--sorries` on `general_theorem.totum.py` are the final judge's job. Here:
+  `uv run totum <program>` reports 11 theorems, 8 checked exactly, 3 on `sorry`; `uv run totum
   --sorries <program>` lists exactly the three named in section 8. `ruff format --check` passes;
-  `ruff check` reports only `E501` (line length), as the sibling `m2-band-transfer.chem.py` also does.
+  `ruff check` reports only `E501` (line length), as the sibling `m2-band-transfer.totum.py` also does.
 * No other file was edited. Nothing was committed.
 
 ## 8. The three named sorries
 
-`chemlean --sorries` lists exactly:
+`totum --sorries` lists exactly:
 
 1. `the_band_witness_lies_on_a_hit_free_orbit_with_an_earlier_admitted_turn` (J-orbit).
 2. `the_switch_witnesses_are_reachable_from_an_admitted_launch` (R2-a; the open point).

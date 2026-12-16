@@ -3,7 +3,7 @@
 Leaf `h4-k5-tie-return-map-decision` (core k5-tie; parent H7/H77 through
 [note 187](../notes/187-b-apsidal-reflection.md), residue `U_c` of
 [h77](h77-degenerate-apsidal-cases.md) sec 4). Kind: **new-math**.
-Program: [h4-k5-tie-return-map-decision.chem.py](h4-k5-tie-return-map-decision.chem.py).
+Program: [h4-k5-tie-return-map-decision.totum.py](h4-k5-tie-return-map-decision.totum.py).
 
 **Status: reduced.** The lemma asks for a rigorous decision procedure for `U_c` built
 entirely from the first-return map on the apocentre section. This leaf **formulates** that
@@ -73,7 +73,7 @@ Nothing here is checked by a program except the scalar algebra of section 9.
 ## 0. The object, stated exactly
 
 Fix rational masses with the first two unequal (H1 of note 187) and sum one, the floor and
-hit distance of `general_theorem.chem.py` (distance one). A state is
+hit distance of `general_theorem.totum.py` (distance one). A state is
 `(q, u, Y, V)`: `q` the inner relative position, `u = q'`, `Y` the third body relative to the
 pair centre, `V = Y'`, `R = |Y|`.
 
@@ -341,8 +341,8 @@ The tie sign is **not** an input here, and no step of this leaf depends on it.
 ## 9. Program and checks
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k5-tie-return-map-decision.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-return-map-decision.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-return-map-decision.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-return-map-decision.totum.py
 ```
 
 Both commands print:

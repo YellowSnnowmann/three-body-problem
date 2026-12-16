@@ -3,7 +3,7 @@
 Round 6 leaf, core **k6-herman**, kind new-math. It serves obligation (3) of the k6
 section of [H-ROUND3](H-ROUND3.md) ("prove flux zero: FZQ and RD5, or hypothesis (C)")
 and J3 of [h42-area-density-and-crossing](h42-area-density-and-crossing.md). Program:
-[h4-k6-herman-flux-zero-d-uniform.chem.py](h4-k6-herman-flux-zero-d-uniform.chem.py).
+[h4-k6-herman-flux-zero-d-uniform.totum.py](h4-k6-herman-flux-zero-d-uniform.totum.py).
 
 **Verdict: proved-conditional. Strict closure: no.** Flux zero on the band holds for
 `p <= p0` with `p0` free of `d` along **two independent routes**, and this pass shows the
@@ -95,7 +95,7 @@ another file; nothing here checks it.
   error (6) `C eps^{-B} exp(-b0/p^3)`, `eps = p d`; section 5 the cutoff `a(B+J+10) < b0`.
 * [LEAF_B.md](../../LEAF_B.md) (H, H6, H7), [H-README.md](H-README.md), [H-ROUND2.md](H-ROUND2.md),
   [H-ROUND3.md](H-ROUND3.md) (k6), [CORE-H-k6-herman](CORE-H-k6-herman.md). **Read.**
-* [r3-k6-herman-flux-zero-slice.chem.py](r3-k6-herman-flux-zero-slice.chem.py) and the
+* [r3-k6-herman-flux-zero-slice.totum.py](r3-k6-herman-flux-zero-slice.totum.py) and the
   previous version of this file. **Read**, to avoid repeating their reduction.
 * Notes 89 (3), 95, 100, 52, 101, 104, 105 and the earlier `h4-k6-herman-*` siblings.
   **Quoted** through the leaves above, not all re-read.
@@ -354,34 +354,34 @@ the density is not an obstruction; closure is not claimed.
 
 ## 9. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.totum.py
 
-    three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.chem.py: not finished
+    three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.totum.py: not finished
       (16 theorems; resting 3 on sorry, 13 on assumptions)
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.totum.py
 
-    three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.chem.py: not finished
+    three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.totum.py: not finished
       (16 theorems; resting 3 on sorry, 13 on assumptions)
-      three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.chem.py:40: theorem 'the_quantisation_joins_the_flux_to_the_winding'
+      three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.totum.py:40: theorem 'the_quantisation_joins_the_flux_to_the_winding'
         to show: the quantisation c = -2 pi |l| w with w an integer and |l| = s/p, and c independent of the essential loop (read from r2-g4-exactness-period-join, not re-derived)
-      three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.chem.py:53: theorem 'the_real_lift_kills_the_winding'
+      three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.totum.py:53: theorem 'the_real_lift_kills_the_winding'
         to show: the real lift psi^ of the re-rotation angle exists under J6, so the winding is zero (h42-exact-reduced-return Claim C, read)
-      three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.chem.py:295: theorem 'the_band_slice_bound_is_uniform_in_d'
+      three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.totum.py:295: theorem 'the_band_slice_bound_is_uniform_in_d'
         to show: the slice bound (C) |c| < 1 on the band uniformly in d (Route A's input; read from note 183 section 2 as c = sigma p + O(p^2), but r2-g3's written proof is the power law d >= 6.3 C1 p)
 
 No false theorem, no error. The 13 non-sorry theorems are exact scalar algebra on `given`
-hypotheses (each reports "rests on assumptions" because it is an implication, and chemlean
+hypotheses (each reports "rests on assumptions" because it is an implication, and totum
 checks the implication holds in every case, as the probe below shows). The 3 sorries are the
 named open inputs. No float run is used; all numbers are exact fractions.
 
-Probe (in `/tmp`, not committed) that chemlean checks the implication and not merely the
+Probe (in `/tmp`, not committed) that totum checks the implication and not merely the
 `given`: `with given(x > 5): return show(x > 10)` fails with
 `'- 10 + x > 0' does not hold in every case: it fails for x = 10`, while `show(x > 3)`
 passes. So a passing theorem here is proved, not assumed.
 
-`uv run ruff check three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.chem.py` gives
+`uv run ruff check three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.totum.py` gives
 "All checks passed!" and `uv run ruff format --check` the same file gives "1 file already
 formatted". The full-repository checks, `pytest`, and `--sorries` on
-`general_theorem.chem.py` belong to the final judge and the assignment respectively, and
+`general_theorem.totum.py` belong to the final judge and the assignment respectively, and
 were not run here. Only this file and its program were written.

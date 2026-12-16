@@ -6,7 +6,7 @@ method; soundness S+; ledger classes L, K, Rt, Z, E, W, C"). Class C is the clea
 the total reading adds: inside each accepting verifier `V`, `NOHIT(x, d)` for all `t >= 0`. The
 five rows are `S1.TRUE_ORBIT`, `S2.FLOOR_TAIL`, `R.FLOOR_UNIFORM`, `M0.FLOOR_TAIL`, `P3.FLOOR_TAIL`
 of [t1-hypothesis-ledger](t1-hypothesis-ledger.md) section 6. Program:
-[b4-t-termination-ledger-c.chem.py](b4-t-termination-ledger-c.chem.py).
+[b4-t-termination-ledger-c.totum.py](b4-t-termination-ledger-c.totum.py).
 
 **Status: reduced. `strict_closed = false`.** This **v2 supersedes v1** of these two files and does
 **not** repeat its reduction. v1 cut the five rows into "three analytic inputs" and called the tail
@@ -43,7 +43,7 @@ Joins no program checks (each used once, where stated):
   are my reading of `t1-hypothesis-ledger.md` sections 5-6 and of
   [b4-x-integration-verifier-ledger](b4-x-integration-verifier-ledger.md) sections 2-4. The program
   re-checks the shape only.
-* **J-C-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.chem.py`
+* **J-C-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.totum.py`
   line 11, read through `t1-hypothesis-ledger` J3). Equality at `d` is allowed; only a strict dip
   below `d` is a hit.
 * **J-C-APSE.** At a passage (a minimum of the inner gap) the true distance equals the osculating
@@ -73,7 +73,7 @@ Sources, with read status:
 | `LEAF_B.md`; `CONTINUE.md`; `B-NONH-AUDIT.md` section 10 | read in full |
 | `t1-hypothesis-ledger.md` (section 6 class C); `b4-x-integration-verifier-ledger.md` | read in full |
 | `CORE-c4-t3.md`; `CORE-c5-s2tail.md` | read in full |
-| `b4-t-termination-ledger-z.md`; `b4-t-termination-ledger-z.chem.py` | read in full |
+| `b4-t-termination-ledger-z.md`; `b4-t-termination-ledger-z.totum.py` | read in full |
 | `b4-s2-tail-b4-algebraic-statement-p-pivot.md` (Theorems 2.1, 3.1-4.1, Cor 7.1) | read in full |
 | `b4-a-admission-p3-limit-clearance-total.md`; `p3-limit-periapse-equality.md` | read in full |
 | `m0-tail-spin-floor.md`; `s1-far-gaps-and-pair-identity.md`; `m0-pair-floor-from-spin` (via the above) | read |
@@ -292,24 +292,24 @@ than coincide: C's soundness is finite, its existence is T3.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-t-termination-ledger-c.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-ledger-c.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-ledger-c.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-c.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-ledger-c.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-ledger-c.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-ledger-c.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-c.totum.py
 ```
 
 Results, recorded exactly:
 
-* `uv run chemlean`: exit 0, prints the `@main` lines, and
+* `uv run totum`: exit 0, prints the `@main` lines, and
   `not finished (19 theorems; resting 3 on sorry, 4 on assumptions)`; no false theorem, no error.
-* `uv run chemlean --sorries`: lists exactly three,
+* `uv run totum --sorries`: lists exactly three,
   `the_class_c_tail_is_the_repo_open_core_NB_d_S1_with_the_class_K_obstruction`,
   `the_p3_equality_face_separation_is_the_other_open_input`, and
   `class_C_is_reframed_and_pinned_this_leaf_is_not_a_closure`.
-* `uv run chemlean --evidence`: 11 theorems rest on nothing but their own numbers.
+* `uv run totum --evidence`: 11 theorems rest on nothing but their own numbers.
 * `uv run ruff check`: `All checks passed!`; `uv run ruff format --check`: already formatted.
 
-`--sorries` on `general_theorem.chem.py` was **not** run: no chemlean file and no old leaf was
+`--sorries` on `general_theorem.totum.py` was **not** run: no totum file and no old leaf was
 edited, and the full suite belongs to the final judge. No file outside this stem was written;
 nothing was committed.
 

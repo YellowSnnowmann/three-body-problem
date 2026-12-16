@@ -1,7 +1,7 @@
 # h4: boundary cases and the a > 0 rows for the U_b monodromy
 
 Leaf `h4-k9-uc-ub-boundary-and-a-positive` (serves k9-uc, part of U_b).
-Program: [h4-k9-uc-ub-boundary-and-a-positive.chem.py](h4-k9-uc-ub-boundary-and-a-positive.chem.py)
+Program: [h4-k9-uc-ub-boundary-and-a-positive.totum.py](h4-k9-uc-ub-boundary-and-a-positive.totum.py)
 (56 theorems, exact real and complex polynomial algebra; the two analytic inputs are named
 `sorry`s S1 and S2).
 
@@ -471,15 +471,15 @@ Residuals (open, not `sorry`s):
 ## 8. Checks
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-ub-boundary-and-a-positive.chem.py
+$ uv run totum three_bodies/leaves/h4-k9-uc-ub-boundary-and-a-positive.totum.py
 nl=0 boundary: ... exceptional set = {Dbar = 0} u {n = l = 0} u T, T = {nl = 0,
 kappa_+ + kappa_- = 0, alpha = 0}; T is NONEMPTY ...; on T the merged log is identically
 zero and the monodromy route is silent.  The exact nl = 0 dichotomy rests on S1/S2, which
 are read from r3's open K4/K5; the limit nl -> 0 (U_a) is not covered here.  T misses U_b.
-three_bodies/leaves/h4-k9-uc-ub-boundary-and-a-positive.chem.py: not finished
+three_bodies/leaves/h4-k9-uc-ub-boundary-and-a-positive.totum.py: not finished
 (56 theorems; resting 1 on sorry, 40 on assumptions)   [exit 0]
 
-$ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-ub-boundary-and-a-positive.chem.py
+$ uv run totum --sorries three_bodies/leaves/h4-k9-uc-ub-boundary-and-a-positive.totum.py
   ...:1056: theorem 'boundary_and_a_positive_extension'
     to show: S1 (row calculus K4): ... (note 129 sec 4, 5, 7; note 130 sec 2;
     r3-k9-uc-ub-order-eight-nine-rows K4 sec 6.3; read, whose status is gap;
@@ -496,5 +496,5 @@ $ uv run ruff check ...         -> 48 errors: 28 x E741 (the mathematical variab
 The `40 on assumptions` are the `given` blocks (the exact chart relations, the `nl != 0` /
 `nl = 0` hypotheses, the exponent hypothesis `a >= 1`, the explicit launch point of
 Proposition 20, and the endpoint algebra of Section 3). They are hypotheses, not hidden steps.
-No file outside this leaf's `.md` and `.chem.py` was written; no note was edited; nothing was
+No file outside this leaf's `.md` and `.totum.py` was written; no note was edited; nothing was
 committed.

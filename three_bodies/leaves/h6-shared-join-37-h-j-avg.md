@@ -1,7 +1,7 @@
 # h6-shared-join-37-h-j-avg: the per-circuit bracket `J` has zero mean
 
 Shared join **37** (an analytic rule: evaluation of two elementary cosine integrals, and
-monotonicity of the integral, not a chemlean rule). It closes, once, the step that
+monotonicity of the integral, not a totum rule). It closes, once, the step that
 [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md)
 section 7 reads in `the_average_increment_is_p2_Lambda_s_plus_error` and
 `a_negative_average_forces_a_negative_increment`:
@@ -23,8 +23,8 @@ Under the tree's own strict rule ([H-CLOSURE](H-CLOSURE.md)) this is **not stric
 analysis base is stated, not machine-checked, and no independent second agent has checked this
 file; that recheck is owed, as for every leaf. The join is no longer a read join.
 
-Program [h6-shared-join-37-h-j-avg.chem.py](h6-shared-join-37-h-j-avg.chem.py):
-`uv run chemlean` says `ok (8 theorems; resting 4 on assumptions)`; `uv run chemlean --sorries`
+Program [h6-shared-join-37-h-j-avg.totum.py](h6-shared-join-37-h-j-avg.totum.py):
+`uv run totum` says `ok (8 theorems; resting 4 on assumptions)`; `uv run totum --sorries`
 lists nothing; `uv run ruff check` and `uv run ruff format --check` both pass.
 
 ## The shared statement
@@ -66,7 +66,7 @@ statement, not a finite sample.
 
 The task lists one consumer,
 [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md)
-(program `h4-k4-cnew-physical-per-circuit-impossible.chem.py`).
+(program `h4-k4-cnew-physical-per-circuit-impossible.totum.py`).
 
 * **Section 7, equation (7.1), and section 2, equation (2.3).** The consumer writes, at a section
   of the true flow and at fixed slow data,
@@ -118,7 +118,7 @@ average.
   **read**, sections 2 and 3 (equations (2.2), (2.3), (3.1) to (3.3)), section 7 (equation (7.1)
   and the two sentences after it), and the joins list (the J-NFLAM and J-TRIG entries, lines 107
   to 122). This is the task source ("section 7") and the consumer.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read in full**, in particular `the_average_increment_is_p2_Lambda_s_plus_error`,
   `a_negative_average_forces_a_negative_increment`, and the docstrings of
   `the_per_circuit_increment_of_v_old_takes_both_signs` and
@@ -127,7 +127,7 @@ average.
   the same `J`) and section 7 (what remains). It records the same bracket and the same
   telescope; it does not prove the average, and nothing here rests on it.
 * [H-CLOSURE.md](H-CLOSURE.md): **read**, the strict closure rule, to state the status honestly.
-* chemlean's `docs/specs/language.md` and `docs/specs/every-case.md`: **read**, before writing
+* totum's `docs/specs/language.md` and `docs/specs/every-case.md`: **read**, before writing
   the program, for `unknown`, `given`, `show`, `theorem`, `turn`, `@main`.
 
 No paper or textbook is quoted. No float run is used as evidence. Note 183 and the other H notes
@@ -280,14 +280,14 @@ not read from any leaf, note or paper.
   interval over a full period of the integrand (the change of variables used in A.6).
 
 There is no other input. The derivative and antiderivative computations are exact and are
-re-checked in the program as far as chemlean can (the endpoint values at exact turns). The
+re-checked in the program as far as totum can (the endpoint values at exact turns). The
 existence, linearity, monotonicity and fundamental theorem of the Riemann integral are classical
 analysis, stated here and not machine-checked; that is the one reason the file is not strictly
 closed under H-CLOSURE.
 
 ## C. What the program checks
 
-[h6-shared-join-37-h-j-avg.chem.py](h6-shared-join-37-h-j-avg.chem.py) is exact throughout, no
+[h6-shared-join-37-h-j-avg.totum.py](h6-shared-join-37-h-j-avg.totum.py) is exact throughout, no
 float, no `sorry`, no new read join. It checks:
 
 * `the_full_turn_endpoint_values`: `sin 0 = sin 2 pi = sin 4 pi = 0` and
@@ -307,7 +307,7 @@ float, no `sorry`, no new read join. It checks:
 * `the_average_sign_forcing_collects_the_steps`: the combination at the consumer's level.
 
 It does not check the integral `int_0^{2 pi} cos 2 lam dlam = 0` itself, the passage from a
-finite sum to the integral, or the monotonicity of the integral: chemlean has no integral. Those
+finite sum to the integral, or the monotonicity of the integral: totum has no integral. Those
 are Appendix A on base B4. The program says so in its header, and its header comment matches its
-printed output. No new chemlean proof rule is needed or used: every machine-checked step is `show`
-on exact algebra or on exact `turn` values, and chemlean is not edited.
+printed output. No new totum proof rule is needed or used: every machine-checked step is `show`
+on exact algebra or on exact `turn` values, and totum is not edited.

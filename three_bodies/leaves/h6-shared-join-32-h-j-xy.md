@@ -4,20 +4,20 @@ Shared exact read-join. Type: J-coordinates. It closes, once, the apsidal-chart 
 that [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md)
 reads in its section 4 (the outer Kepler chart of `J-KEPLER`) and that
 [r3-k4-cnew-per-circuit-monotone](r3-k4-cnew-per-circuit-monotone.md) states as correction 1.
-Program: [h6-shared-join-32-h-j-xy.chem.py](h6-shared-join-32-h-j-xy.chem.py).
+Program: [h6-shared-join-32-h-j-xy.totum.py](h6-shared-join-32-h-j-xy.totum.py).
 
-`uv run chemlean` on the program: `ok (7 theorems; resting 6 on assumptions)`.
-`uv run chemlean --sorries` lists nothing. `uv run ruff check` and
+`uv run totum` on the program: `ok (7 theorems; resting 6 on assumptions)`.
+`uv run totum --sorries` lists nothing. `uv run ruff check` and
 `uv run ruff format --check` both pass.
 
 **Status: proved; not strictly closed for the tree's own analysis-base reason.** The coordinate
-identification and the product identity are proved below. The algebra that chemlean can express
+identification and the product identity are proved below. The algebra that totum can express
 is machine-checked: the norm identity `|A_ecc|^2 = X^2 + Y1^2` from the orthonormal frame, the
 unit-phase relations, the product `X Y1 = e^2 cos(phi) sin(phi)`, the factor `(e^2/2)(2 cos sin)`,
 the sign, and the consumer's outer-potential form. The two exact trigonometric identities used
 (`sin 2p = 2 sin p cos p` and `cos(a - b) = cos a cos b + sin a sin b`) are proved in section 5
 from the power series of `cos` and `sin`, self-contained. They are standard exact analysis, not
-read from any note or leaf; they are not machine-checked because chemlean's `sin`/`cos` are
+read from any note or leaf; they are not machine-checked because totum's `sin`/`cos` are
 inexact waves and refuse a symbolic angle (section 9). There is no `sorry`, no open reduction and
 no new read join. A second independent reader has not checked the leaf, so it is not strict
 closure.
@@ -96,7 +96,7 @@ Both are read below. The statement above is the same in every symbol those sourc
 * [h6-shared-join-30-h-j-trig.md](h6-shared-join-30-h-j-trig.md), the shared statement, its
   Appendix A, and section A.4. **Read.** It proves `(T4)`, `sin 2 phi = 2 sin phi cos phi`, from
   the power series. It is an independent cross-check of section 5, not a premise of this leaf.
-* chemlean `docs/specs/language.md`, the sections on quantities, waves, and exact amplitudes.
+* totum `docs/specs/language.md`, the sections on quantities, waves, and exact amplitudes.
   **Read**, before writing the program, for `unknown`, `given`, `show`, `sin`, `cos`, `pi`,
   `turn`.
 
@@ -268,7 +268,7 @@ SS5, SS6: `e^2 = X^2 + Y1^2`, the unit phase, `X Y1 = e^2 c s = (e^2/2)(2 c s)`,
 in section 5, and the angle-subtraction formula in section 7. They are derived from the
 exponential functional equation, not read from a note or leaf.
 
-**The blocker to a machine check of the trigonometric step.** Chemlean's `sin` and `cos` are
+**The blocker to a machine check of the trigonometric step.** Totum's `sin` and `cos` are
 inexact waves carrying an error bound; they do not accept a symbolic angle. Asking directly
 gives an error, not a check:
 
@@ -277,9 +277,9 @@ gives an error, not a check:
 
 So no exact symbolic identity in `c, s` can be proved by the program. This is why the leaf is
 not strict on the prover's terms, even though every line of the identification is shown. If the
-tree wants the double-angle step machine-checked, it needs a new chemlean proof rule for exact
+tree wants the double-angle step machine-checked, it needs a new totum proof rule for exact
 symbolic trigonometry (a symbolic `sin`/`cos` with the addition and double-angle rules), which
-belongs in chemlean with its part in `certificates.py`, its tests, and an ADR, as a pull
+belongs in totum with its part in `certificates.py`, its tests, and an ADR, as a pull
 request. That rule is **not** made here, and the checker was not made laxer. It is not a
 mathematical blocker: the identity is standard exact analysis, proved above.
 
@@ -289,19 +289,19 @@ checked this leaf.
 ## 10. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h6-shared-join-32-h-j-xy.chem.py
-uv run chemlean --sorries three_bodies/leaves/h6-shared-join-32-h-j-xy.chem.py
-uv run ruff check three_bodies/leaves/h6-shared-join-32-h-j-xy.chem.py
-uv run ruff format --check three_bodies/leaves/h6-shared-join-32-h-j-xy.chem.py
+uv run totum three_bodies/leaves/h6-shared-join-32-h-j-xy.totum.py
+uv run totum --sorries three_bodies/leaves/h6-shared-join-32-h-j-xy.totum.py
+uv run ruff check three_bodies/leaves/h6-shared-join-32-h-j-xy.totum.py
+uv run ruff format --check three_bodies/leaves/h6-shared-join-32-h-j-xy.totum.py
 ```
 
 Results:
 
-    h6-shared-join-32-h-j-xy.chem.py: ok (7 theorems; resting 6 on assumptions)
-    h6-shared-join-32-h-j-xy.chem.py: ok (7 theorems; resting 6 on assumptions)
+    h6-shared-join-32-h-j-xy.totum.py: ok (7 theorems; resting 6 on assumptions)
+    h6-shared-join-32-h-j-xy.totum.py: ok (7 theorems; resting 6 on assumptions)
     All checks passed!
     1 file already formatted
 
-Both chemlean runs exit `0`; `--sorries` lists no `sorry`. Only this markdown and its program
+Both totum runs exit `0`; `--sorries` lists no `sorry`. Only this markdown and its program
 were written. No other file was edited, no commit was made, and the general theorem was not
 touched, so its `--sorries` output is unchanged.

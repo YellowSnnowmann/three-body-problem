@@ -6,7 +6,7 @@ Status: **proved-conditional, with a corrected statement.** The barrier is prove
 explicit class `C` of fields (axioms A1 to A4). It is not shown that the real Newtonian
 field lies in `C`, and the claim "any proof must use the Newtonian algebraic form" is
 **too strong as worded**; the corrected form is in section 5.
-Program: [the program](c3-p2-s2-l4-relativization-barrier.chem.py) (7 theorems, 4 sorries).
+Program: [the program](c3-p2-s2-l4-relativization-barrier.totum.py) (7 theorems, 4 sorries).
 
 ## Joins by reading, and sources
 
@@ -177,11 +177,11 @@ part (iii) statement, left to the sibling leaf, and it is not proved here.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/c3-p2-s2-l4-relativization-barrier.chem.py
-uv run chemlean --sorries three_bodies/leaves/c3-p2-s2-l4-relativization-barrier.chem.py
+uv run totum three_bodies/leaves/c3-p2-s2-l4-relativization-barrier.totum.py
+uv run totum --sorries three_bodies/leaves/c3-p2-s2-l4-relativization-barrier.totum.py
 ```
 
 The first checks 7 theorems with no failure. `--sorries` lists four:
 `class_c_axioms_and_eps0`, `membership_is_pi_one_hard_over_c`,
 `sound_theory_misses_a_nonhalting_machine`, `the_real_three_body_field_lies_in_c`.
-`general_theorem.chem.py --sorries` was not run. No other file was edited.
+`general_theorem.totum.py --sorries` was not run. No other file was edited.

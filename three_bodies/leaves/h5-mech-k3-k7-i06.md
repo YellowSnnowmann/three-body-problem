@@ -1,9 +1,9 @@
 # h5-mech-k3-k7-i06: the turn integral `int_0^{2 pi} (1 - e cos t) dt = 2 pi`
 
-Program: [h5-mech-k3-k7-i06.chem.py](h5-mech-k3-k7-i06.chem.py).
+Program: [h5-mech-k3-k7-i06.totum.py](h5-mech-k3-k7-i06.totum.py).
 
 Source obligation: row **K7-I06** of [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md), the named sorry
-`sorry_integral_of_u_over_a_turn` at [h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py)
+`sorry_integral_of_u_over_a_turn` at [h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py)
 line 236. It is also J3 of [h4-k7-clock-binet-timing.md](h4-k7-clock-binet-timing.md), where
 `int_0^{2 pi}(1 - cos) = 2 pi` is listed as a named sorry. The parent needs it as the return-time
 base of the boundary term `f(L) = L - e0 sin L` at `L = 2 pi`.
@@ -16,14 +16,14 @@ For every real `e`,
 
 with antiderivative `F(t) = t - e sin t` and the endpoint values `sin(0) = sin(2 pi) = 0`.
 
-## Status: the mathematics is complete; chemlean cannot state it
+## Status: the mathematics is complete; totum cannot state it
 
 The proof below is complete and elementary. There is no mathematical gap. But the equality
-cannot be written in chemlean's certificate language, so it cannot be proved there. The program
+cannot be written in totum's certificate language, so it cannot be proved there. The program
 checks the two exact pieces of the proof that the language can carry, then machine-witnesses the
 three independent reasons the integral itself cannot be formed. The obligation stays **open** at
 this tool boundary, and the parent's named sorry stays in place. This is not a reduction: nothing
-here says the claim is true in chemlean, and nothing replaces the obligation with a weaker one.
+here says the claim is true in totum, and nothing replaces the obligation with a weaker one.
 
 ## The complete elementary proof
 
@@ -73,9 +73,9 @@ Three `@theorem`s carry the parts of this proof that are formulas in the languag
    under joins below. It is what supplies the two endpoint zeros exactly, without a float.
 
 The other six theorems witness the tool boundary. They are Python-level facts about the running
-prover, the same kind of check as [h4-k7-clock-no-integral-rule.chem.py](h4-k7-clock-no-integral-rule.chem.py);
-they are not theorems of chemlean's rule set, and none of them is evidence for a three-body
-claim. They check: no attribute of the chemlean module, exported or internal, is an integral or
+prover, the same kind of check as [h4-k7-clock-no-integral-rule.totum.py](h4-k7-clock-no-integral-rule.totum.py);
+they are not theorems of totum's rule set, and none of them is evidence for a three-body
+claim. They check: no attribute of the totum module, exported or internal, is an integral or
 antiderivative; the source of the certificate atom reader has a single `kind in (...)` dispatch
 admitting exactly `root` and `inverse` beside `name` atoms, and it refuses `integral`; the
 certificate steps are exactly the twelve documented ones and none is an integral rule; `sin` and
@@ -85,7 +85,7 @@ error; and the equality fails at three independent boundaries at once.
 Output:
 
     h5-mech-k3-k7-i06: derivative half and FTC2 boundary arithmetic checked; integral stays open
-    three_bodies/leaves/h5-mech-k3-k7-i06.chem.py: ok (9 theorems; resting 2 on assumptions)
+    three_bodies/leaves/h5-mech-k3-k7-i06.totum.py: ok (9 theorems; resting 2 on assumptions)
 
 `--sorries` on this program lists nothing: the program makes no unproved claim. The obligation
 itself remains open in the parent file's `sorry_integral_of_u_over_a_turn`.
@@ -93,7 +93,7 @@ itself remains open in the parent file's `sorry_integral_of_u_over_a_turn`.
 ## The three independent tool boundaries
 
 **(1) No integral term former, step, or rule.** A certificate formula is a polynomial in atoms.
-The atom reader `_read_atoms` in `chemlean/src/chemlean/certificates.py` has a single `kind in
+The atom reader `_read_atoms` in `totum/src/totum/certificates.py` has a single `kind in
 (...)` dispatch, accepting exactly `root` and `inverse` beside `name` atoms, and refuses any other
 with `nothing is known of atoms of the kind integral`. The program checks this from the reader's
 source and by running it, so the exclusivity does not rest on a sample atom list. The twelve steps
@@ -121,7 +121,7 @@ the integral former, a trig-derivative certificate would be needed to discharge 
 
 ## The precise missing certificate
 
-One new certificate, in chemlean, with its part in `certificates.py`, its tests, and an ADR, and
+One new certificate, in totum, with its part in `certificates.py`, its tests, and an ADR, and
 going there as a pull request:
 
 * **Atom.** A new atom kind `integral`: `{"integral": ...}` denoting `int_a^b f(t) dt`, with the
@@ -149,7 +149,7 @@ K7-A05, K7-A06 and K7-A15 of the ledger.
 
 * **J-A15.** `st' = ct` and `ct' = -st`, the circle identity `st^2 + ct^2 = 1`, and the reading
   of `st`, `ct` as `sin t`, `cos t`. The rates are declared in `change`; the theorem is
-  conditional on them. This is the trig-circle certificate, which does not exist in chemlean.
+  conditional on them. This is the trig-circle certificate, which does not exist in totum.
 * **J-A06.** FTC part 2, `int_a^b F' = F(b) - F(a)` for `C^1 F`. Applied between the two
   theorems by hand, because no integral term former exists.
 * **J-turn.** The imaginary part of the exact amplitude `turn(share)` at a rational share equals
@@ -169,24 +169,24 @@ numeric check stands in for any of these.
 
 * [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md), rows K7-A05, K7-A06, K7-A15, K7-I06: **read**.
 * [MECHANICAL-PROGRESS.md](MECHANICAL-PROGRESS.md), section 6 item 1 and section 7 item 5: **read**.
-* [h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) lines 229-236: **read**.
+* [h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) lines 229-236: **read**.
 * [h4-k7-clock-binet-timing.md](h4-k7-clock-binet-timing.md): **read in full**; its J3 names this
   integral as a sorry.
-* [h4-k7-clock-no-integral-rule.chem.py](h4-k7-clock-no-integral-rule.chem.py): **read in full**;
+* [h4-k7-clock-no-integral-rule.totum.py](h4-k7-clock-no-integral-rule.totum.py): **read in full**;
   the boundary checks here are the same kind, aimed at this one obligation.
-* `chemlean/docs/specs/language.md` and `docs/specs/certificates.md`: **read** (Vocabulary,
+* `totum/docs/specs/language.md` and `docs/specs/certificates.md`: **read** (Vocabulary,
   Quantities, Error bounds, atoms, steps, rules).
-* `chemlean/src/chemlean/certificates.py` `_read_atoms`, and `prover.py` `change`: **read**.
+* `totum/src/totum/certificates.py` `_read_atoms`, and `prover.py` `change`: **read**.
 * No outside paper was read, and nothing rests on one. There are no numeric probes.
 
 ## Checks run
 
-    uv run chemlean three_bodies/leaves/h5-mech-k3-k7-i06.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-k7-i06.chem.py
-    uv run ruff check three_bodies/leaves/h5-mech-k3-k7-i06.chem.py
-    uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-i06.chem.py
+    uv run totum three_bodies/leaves/h5-mech-k3-k7-i06.totum.py
+    uv run totum --sorries three_bodies/leaves/h5-mech-k3-k7-i06.totum.py
+    uv run ruff check three_bodies/leaves/h5-mech-k3-k7-i06.totum.py
+    uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-i06.totum.py
 
 All pass. The program exits 0 with no sorry. Also attempted here, and still running past a
 multi-minute cap in this worktree: full `pytest` (reached 92 percent with no failure before the
-cap) and `--sorries` on `general_theorem.chem.py` (no output before the cap). Repo-wide ruff was
+cap) and `--sorries` on `general_theorem.totum.py` (no output before the cap). Repo-wide ruff was
 not run on unrelated files.

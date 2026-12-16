@@ -1,7 +1,7 @@
 # c1-a2: a margin common to all trips is the same as a bounded orbit with a strict floor
 
 Serves core problem c1-drift, strategy A. Program:
-`c1-a2-uniform-margin-iff-bounded-with-strict-floor.chem.py` (`uv run chemlean FILE` says
+`c1-a2-uniform-margin-iff-bounded-with-strict-floor.totum.py` (`uv run totum FILE` says
 "not finished": 15 theorems, 4 rest on `sorry`, 13 on assumptions; `--sorries` lists two).
 
 **Status: proved-conditional, with a corrected statement (a fourth fault, the start `R(0) > S`, was found on review and is START(S) below).** The equivalence is true in the
@@ -223,4 +223,4 @@ A finite-horizon open test cannot separate T_d from late hitters in any case: it
 * Reduced: the compact-phase clause is the S2 tail. T_d no open certificate is the sublemma `c1-a2-T`.
 * Not shown: DR; J-peri constants; the sandwich inputs (Jacobi split, tide, acceleration bound are
   textbook `sorry`s in K6 and c2-m1-a1); any orbit realising section 5's non-implication.
-* `--sorries` on `general_theorem.chem.py` was not run (the task forbids the full checks).
+* `--sorries` on `general_theorem.totum.py` was not run (the task forbids the full checks).

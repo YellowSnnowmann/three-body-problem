@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-reversible-sign-radial`, under node k5 (tie sign, note 187) of
 [H-ROUND3.md](H-ROUND3.md). Kind: new-math. Program:
-[h4-k5-tie-reversible-sign-radial.chem.py](h4-k5-tie-reversible-sign-radial.chem.py).
+[h4-k5-tie-reversible-sign-radial.totum.py](h4-k5-tie-reversible-sign-radial.totum.py).
 
 This leaf finishes the reversible-normal-form and Laurent-pole programme the r3 leaves began, and
 adds the missing prime-quantifier and degenerate-launch arguments. It is one coherent argument that
@@ -320,22 +320,22 @@ determination is the pole comparison, not the sign.
 
 ## 11. Program and checks
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-reversible-sign-radial.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k5-tie-reversible-sign-radial.totum.py` prints
 
-    h4-k5-tie-reversible-sign-radial.chem.py: not finished (33 theorems; resting 15 on sorry,
+    h4-k5-tie-reversible-sign-radial.totum.py: not finished (33 theorems; resting 15 on sorry,
     6 on assumptions)
 
-`uv run chemlean --sorries` on the same file lists exactly eleven: T
+`uv run totum --sorries` on the same file lists exactly eleven: T
 (`reversibility_is_textbook_and_read`), K (`kepler_frequency_decomposition`), Id
 (`sigma_term_is_the_frequency_sigma_p_part`), W (`witt_and_zariski_density_for_complex_arcs`), K2
 (`descent_imposes_the_gram_symmetry_as_an_identity`), I (`per_row_split_needs_row_independence`),
 NF, OR, ID, AR, W0. The "6 on assumptions" are the two-path `given(s*s = 1)` and symmetric-point
 blocks of the doubling checks, as in the r3 reality-parity leaf. I ran the program and `--sorries`
-on this file only; I did not run the test suite, ruff, or `--sorries` on `general_theorem.chem.py`,
+on this file only; I did not run the test suite, ruff, or `--sorries` on `general_theorem.totum.py`,
 as the task instructs. A float run is evidence only and is not used.
 
 ## 12. Files
 
 Wrote only `three_bodies/leaves/h4-k5-tie-reversible-sign-radial.md` and
-`three_bodies/leaves/h4-k5-tie-reversible-sign-radial.chem.py`. No round-1/2/3 leaf, note, the
-main checkout, or chemlean was touched.
+`three_bodies/leaves/h4-k5-tie-reversible-sign-radial.totum.py`. No round-1/2/3 leaf, note, the
+main checkout, or totum was touched.

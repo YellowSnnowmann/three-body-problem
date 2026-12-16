@@ -4,7 +4,7 @@ Strict judgement of the hard core `k5-tie` (= core `G6b-apsidal`, parent node H7
 [LEAF_B.md](../../LEAF_B.md), note 187). I read all thirty-five `h4-k5-tie-*.md` leaves, the
 `H-ROUND2.md` G6b section, the `H-ROUND3.md` k5 section (obligations (1) to (8)),
 `LEAF_B.md` H/H6/H7, `H-README.md`, and note 187 in full; I read the cited r3/r2 leaves and
-notes 129, 130, 181, 126, 127 through the leaves; and I ran `uv run chemlean` on twenty-five of
+notes 129, 130, 181, 126, 127 through the leaves; and I ran `uv run totum` on twenty-five of
 the programs and `--sorries` on the load-bearing ones. The program counts below are what I
 reproduced, not what the leaves report.
 
@@ -223,7 +223,7 @@ in `F_p` (join J12), or on any degenerate launch. **`closed = false`.**
 ## 6. One precise highest-value next step
 
 **Discharge join Id (with its row-table companion `H1`).** Write the note-126/129 normal-form
-recursion as a chemlean computation over the launch's number field that proves, without reading the
+recursion as a totum computation over the launch's number field that proves, without reading the
 notes' row tables: (i) the order-`N_j` residue `Res_j` is exactly the frequency `±p` part of
 `p^j J`, with the one sigma-structure of `symmetry-verdict` section 1; and (ii) rows one and two
 carry one division by `sigma i p` per real-time derivative (`n = k`), matching the count already

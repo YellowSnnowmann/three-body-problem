@@ -17,7 +17,7 @@ undecidable and has no separation, so the equivalence is *tight* and cannot deci
 `strict_closed` is **false**: the base is a hand proof and the joins are read-only. No rational
 start is shown to escape parabolically, and none is excluded.
 
-Program: [the exact checks](b4-p-parabolic-b2-computable-separation-equivalence.chem.py)
+Program: [the exact checks](b4-p-parabolic-b2-computable-separation-equivalence.totum.py)
 (29 theorems, exactly 3 named `sorry`s; `--sorries` lists those three and no error).
 
 This leaf supersedes the *assembly* and the *sorry bookkeeping* of the previous version of this
@@ -38,7 +38,7 @@ Read in full: [r2-g5-p2-open-searches-halt-off-sigma](r2-g5-p2-open-searches-hal
 (leaf and program); [c3-p2-s2-l1](c3-p2-s2-l1-decidable-iff-computable-separation.md) (the
 previous sibling); [CORE-c3-p2.md](CORE-c3-p2.md); [B-NONH-AUDIT.md](B-NONH-AUDIT.md)
 section 8; [LEAF_B.md](../../LEAF_B.md) rows P1 to P3; `ROUND2.md` section g5-p2;
-[the language spec](../../../chemlean/docs/specs/language.md).
+[the language spec](../../../totum/docs/specs/language.md).
 
 Read in part: [b4-p-parabolic-b3](b4-p-parabolic-b3-robustness-barrier.md) (sections 0 to 2, 6);
 [b4-p-parabolic-b4](b4-p-parabolic-b4-honest-d-prime-and-dichotomy.md) (sections 0, 2, 3, 7);
@@ -412,10 +412,10 @@ real. So the global version needs **S2 and S3**, the same pair the sibling
 
 ## 9. Sorries, joins, and the exact program output
 
-    uv run chemlean three_bodies/leaves/b4-p-parabolic-b2-computable-separation-equivalence.chem.py
+    uv run totum three_bodies/leaves/b4-p-parabolic-b2-computable-separation-equivalence.totum.py
     -> not finished (29 theorems; resting 5 on sorry, 22 on assumptions)          exit 0
 
-    uv run chemlean --sorries ...  -> lists exactly three, and no error (exit 0):
+    uv run totum --sorries ...  -> lists exactly three, and no error (exit 0):
 
 - `the_open_searches_halt_exactly_off_sigma` (S1: H16(a+), H16(c), J1, J3, J5; r57, r20);
 - `the_crossing_states_are_uniformly_computable` (S2: a7/J3; r59);

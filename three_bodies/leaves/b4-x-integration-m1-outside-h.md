@@ -3,8 +3,8 @@
 Group `x-integration` of the non-H fleet. This is the M1-outside-H sibling of
 [b4-x-integration-uniform-margin](b4-x-integration-uniform-margin.md); it covers the margin,
 the circular launch and the same-pair re-entry, and the positive-route obstruction. Program:
-[b4-x-integration-m1-outside-h.chem.py](b4-x-integration-m1-outside-h.chem.py)
-(`uv run chemlean FILE`: 26 theorems; `--sorries` lists 10 resting on `sorry` plus the assembly).
+[b4-x-integration-m1-outside-h.totum.py](b4-x-integration-m1-outside-h.totum.py)
+(`uv run totum FILE`: 26 theorems; `--sorries` lists 10 resting on `sorry` plus the assembly).
 
 Inventory residuals covered: **x-integration-r52** (c1 drift), **r53** (c2 M1), **r54** (circular
 launch: corrected J4, J5', J6'), **r55** (same-pair re-entry loss `S^-3/2` and the next-launch pair
@@ -17,7 +17,7 @@ both against the previous version of this leaf:
 
 * **r56 is now proved outright, for every exponent, with no `sorry`** (§3.1). The limit step the
   previous version left to the reader as `the_monotone_decay_reaches_zero` is discharged by
-  chemlean's `for_each_n`. So `no_per_trip_exponent_bound_forces_a_uniform_margin` is a theorem.
+  totum's `for_each_n`. So `no_per_trip_exponent_bound_forces_a_uniform_margin` is a theorem.
 * **The r54 reduction in the previous version is stale and is corrected** (§4.3). The `J7m` knot it
   named is dissolved in the current `b4-m1-margin-c9-circular-launch-j4-repair`; range (iii) now
   closes on the interfaces `J4'-mode` + `J5'` + `R1` + `J-e`. The named `sorry`
@@ -105,7 +105,7 @@ one-step identity below, so `1/u_n^2` (resp. `1/u_n^{q-1}`) grows linearly.
 
 > **The new step (the limit).** The previous version left "a monotone positive `u_n` with
 > `1/u_n^2 >= 1/u_0^2 + 2n` has `lim u_n = 0`" as the `sorry` `the_monotone_decay_reaches_zero`,
-> with `chemlean has no limits`. It can be shown without limits: the statement **"no `m > 0` has
+> with `totum has no limits`. It can be shown without limits: the statement **"no `m > 0` has
 > `u_n >= m` for every `n`"** is finite. With `count = 1/u_n^2` (or `1/u_n^{q-1}`) and the growth
 > `count >= step`, `step` as large as one likes, the margin assumption gives `count m^2 <= 1` for
 > each `n`; then `for_each_n` takes the `n` that makes `count m^2 >= 2` (Archimedes) and shows
@@ -302,7 +302,7 @@ proof of `D`:
 
 | Gap | Group(s) | Status |
 | --- | --- | --- |
-| No assembly program is wired into `general_theorem.chem.py` (the parent is the sole direct `sorry`) | x-integration | **open**; the spine proves the composition only |
+| No assembly program is wired into `general_theorem.totum.py` (the parent is the sole direct `sorry`) | x-integration | **open**; the spine proves the composition only |
 | GMPS `U`, `LS` (unequal pair) | m1-margin, o-oscillatory, s2-tail, t-termination | **open**, source essentially unread (r53, r88) |
 | `H6b`/`H6c` (equal pair) | m1-margin | **open**, new math (r53) |
 | circular-launch `J4'-mode`, `J-e` (the corrected r54 knot) | m1-margin | **open** (r54) |
@@ -363,10 +363,10 @@ as a premise.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-x-integration-m1-outside-h.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-m1-outside-h.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-m1-outside-h.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-m1-outside-h.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-m1-outside-h.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-m1-outside-h.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-m1-outside-h.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-m1-outside-h.totum.py
 ```
 
 Exact results. The first prints the `@main` line and
@@ -374,5 +374,5 @@ Exact results. The first prints the `@main` line and
 10 named gaps above, each with what it must show. `ruff check` prints `All checks passed!` and
 `ruff format --check` prints `1 file already formatted`. No float literal appears; the one float
 figure (the collar `Z_T`) is quoted from `c1-a5`/`a10` as evidence only and nothing rests on it.
-`general_theorem.chem.py` and chemlean were not touched, so the general theorem's sorry list is
-unchanged; `ruff`/`pytest` and `--sorries` on `general_theorem.chem.py` belong to the final judge.
+`general_theorem.totum.py` and totum were not touched, so the general theorem's sorry list is
+unchanged; `ruff`/`pytest` and `--sorries` on `general_theorem.totum.py` belong to the final judge.

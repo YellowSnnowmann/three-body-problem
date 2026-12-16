@@ -5,7 +5,7 @@ Lemma `h4-k1-data-cart-bidirectional-d4`. Supplies D4 and the repaired S1/S2 int
 
 **Status: proved by the complete hand proof below. Strict closure is not claimed:** the required
 independent second-agent check has not been made. There are no named `sorry` steps and no joins
-made only by reading. The `.chem.py` checks exact arithmetic; it does not claim to formalise the
+made only by reading. The `.totum.py` checks exact arithmetic; it does not claim to formalise the
 analysis. No float computation is used.
 
 The new argument goes beyond the previous draft in three ways. It derives the forward estimate,
@@ -351,7 +351,7 @@ complete argument. That is a review obligation, not a hidden mathematical premis
 
 ## 10. Program and sources
 
-Program: [h4-k1-data-cart-bidirectional-d4.chem.py](h4-k1-data-cart-bidirectional-d4.chem.py).
+Program: [h4-k1-data-cart-bidirectional-d4.totum.py](h4-k1-data-cart-bidirectional-d4.totum.py).
 It checks the real-set ranges, the rational bounds in section 2, the `Lambda<=900` estimate, the
 exponent budget, the norm conversion, the nested-margin identities on exact rational cases, and
 (O). It contains no `sorry`. The general inequalities and analytic arguments are proved above,
@@ -359,19 +359,19 @@ not represented as finite samples.
 
 Final checks in this worktree:
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-cart-bidirectional-d4.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-cart-bidirectional-d4.totum.py
     ...: ok (10 theorems)
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-cart-bidirectional-d4.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-cart-bidirectional-d4.totum.py
     ...: ok (10 theorems)       [no sorry entries]
 
-    uv run ruff check three_bodies/leaves/h4-k1-data-cart-bidirectional-d4.chem.py
+    uv run ruff check three_bodies/leaves/h4-k1-data-cart-bidirectional-d4.totum.py
     All checks passed!
 
-    uv run ruff format --check three_bodies/leaves/h4-k1-data-cart-bidirectional-d4.chem.py
+    uv run ruff format --check three_bodies/leaves/h4-k1-data-cart-bidirectional-d4.totum.py
     1 file already formatted
 
-Both chemlean commands print `Lambda <= 900; nested D4 budgets and 0.60 <= |omega| <= 2.16
+Both totum commands print `Lambda <= 900; nested D4 budgets and 0.60 <= |omega| <= 2.16
 checked exactly` before the status line. Full-repo checks and the general-theorem `--sorries`
 run are left to the final judge, as required for this task.
 

@@ -3,7 +3,7 @@
 Scope. Child **T1** ("Every accepted certificate implies its stated answer") of parent **T** in
 [`LEAF_B.md`](../../../LEAF_B.md), as carried by the leaf
 [`b4-t-termination-soundness-ledger.md`](b4-t-termination-soundness-ledger.md) and its program
-[`b4-t-termination-soundness-ledger.chem.py`](b4-t-termination-soundness-ledger.chem.py). The
+[`b4-t-termination-soundness-ledger.totum.py`](b4-t-termination-soundness-ledger.totum.py). The
 directly linked dependency read to locate the blocker is
 [`b4-x-integration-verifier-ledger.md`](b4-x-integration-verifier-ledger.md) section 1 and the
 T1/T2 rows of `LEAF_B.md`; the witness-format source
@@ -17,7 +17,7 @@ part of this claim is the set algebra of `sigma` (format soundness), `alpha` (th
 `S+`; the open part is `sigma(V_j)` for the repo's three composites.
 
 Method. Every eligible row is one self-contained finite-set or finite-order implication with an
-explicit antecedent and a single proof step that current chemlean checks by finite membership,
+explicit antecedent and a single proof step that current totum checks by finite membership,
 intersection, subset or enumeration. No cited paper, no A06, no A15, no wave-integral
 composition, no read-only join, no external analysis, and no numerical evidence enters an
 eligible row. A physical reading that only *identifies* a checked finite relation with the flow
@@ -33,7 +33,7 @@ composite's accepted set is `A = cap_i A_i`. Then
 
 Status words. **CHECKED** = the cited theorem in the leaf program already proves the row in this
 exact form. **CHECKABLE** = no separate theorem, but the row follows by the stated one-step
-argument from the listed antecedents with current chemlean constructs. No row closes T1, and no
+argument from the listed antecedents with current totum constructs. No row closes T1, and no
 strict closure is claimed.
 
 ## 1. Eligible obligations, dependency order
@@ -102,7 +102,7 @@ real `E<0` bounded start exists whose gaps dip below `d`, is external dynamics r
 row T1-13 is eligible.
 
 **D04 — `NOHIT(x,d)` is `r12,r13,r23 >= d` for all `t >= 0` (J-nohit).** Definitional read-only
-join from `the_end_state.chem.py` line 11 and `negative_energy_tree.chem.py` line 9. The all-time
+join from `the_end_state.totum.py` line 11 and `negative_energy_tree.totum.py` line 9. The all-time
 quantifier ("its whole relevant future") is not a finite statement. Ineligible.
 
 **D05 — `X = B |_| P |_| O` (Chazy partition, J-chazy).** Cited mathematical source

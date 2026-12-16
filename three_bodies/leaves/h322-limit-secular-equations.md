@@ -29,7 +29,7 @@ No program checks J1 to J3.
 Sources, all read in this repository: notes 89 (statement used through note
 184), 95, 100, 183 secs 1 and 2, 184 secs 1 and 2. No outside paper is used.
 Nothing here rests on a quoted source. No float run was made. The program
-`h322-limit-secular-equations.chem.py` checks the real algebra and the budgets
+`h322-limit-secular-equations.totum.py` checks the real algebra and the budgets
 of the hand proof (13 theorems). Its `--sorries` lists exactly J1 to J3 and
 the three hand steps H1 to H3 of sections 4 and 5.
 
@@ -304,5 +304,5 @@ other file; this is a list for the author.
 * J2 and J3: they are the output of H1 and H21. When those are closed they
   are consequences, not assumptions.
 * The three hand steps H1 to H3 are routine. They could be turned into
-  program proofs only if chemlean had compactness and Gronwall. It has
+  program proofs only if totum had compactness and Gronwall. It has
   neither; they are `sorry`s with the argument in this file.

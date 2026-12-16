@@ -2,12 +2,12 @@
 
 Node A, kind textbook. Status: proved-conditional. It rests on one named
 theorem, Tarski-Seidenberg quantifier elimination (the sorry
-`tarski_seidenberg` in the `.chem.py`). Everything else is shown below by
+`tarski_seidenberg` in the `.totum.py`). Everything else is shown below by
 hand. The statement as given is true, with one correction (section 2).
 
 ## Joins made by reading, and sources
 
-- J1. The whole argument is a hand proof. The `.chem.py` checks only a toy
+- J1. The whole argument is a hand proof. The `.totum.py` checks only a toy
   family on a rational grid (evidence, not proof) and holds the textbook
   theorem as a sorry.
 - J2. Tarski-Seidenberg is used as a black box (section 1, Theorem T).
@@ -165,7 +165,7 @@ Claim: Omega = { x_1 > 0 and x_2 > 0 }.
   c <= x_2, and c <= 1 and c <= x_1 give c*c <= 1 * c <= x_1.
 
 So psi(x) = x_1 > 0 and x_2 > 0. The hand proof above shows it for all
-x; the `.chem.py` checks it on a rational grid only (evidence). The point
+x; the `.totum.py` checks it on a rational grid only (evidence). The point
 x = (2, sqrt 3) is in the sqrt tower. psi holds by Step 4: sqrt 3 has
 merged coefficient 1, nonzero, and the bracket (1.73, 1.74) excludes 0.
 The program records only the exact fact 3 > 0.

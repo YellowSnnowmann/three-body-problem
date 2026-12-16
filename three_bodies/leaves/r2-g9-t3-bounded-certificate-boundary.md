@@ -1,8 +1,8 @@
 # r2-g9-t3-bounded-certificate-boundary: finite certificates for B, inside and at the edge
 
 Serves node T3 of [LEAF_B.md](../../LEAF_B.md) (the B half). Kind: new math.
-Program: [r2-g9-t3-bounded-certificate-boundary.chem.py](r2-g9-t3-bounded-certificate-boundary.chem.py)
-(`uv run chemlean` passes. `--sorries` lists 7 named sorries, and 2 theorems rest on `given`).
+Program: [r2-g9-t3-bounded-certificate-boundary.totum.py](r2-g9-t3-bounded-certificate-boundary.totum.py)
+(`uv run totum` passes. `--sorries` lists 7 named sorries, and 2 theorems rest on `given`).
 
 ## Status
 
@@ -39,7 +39,7 @@ Hand joins (no program checks them):
   open set of states with all gaps positive, and it preserves Lebesgue measure on phase space
   (Liouville). On an energy shell it preserves the induced surface measure. Textbook, **not read**.
 * J3. "Hit" means some gap is at most d. I read this from "come within d" in
-  `general_theorem.chem.py` (lines 203 to 212). Whether it is "at most" or "less than" is **not
+  `general_theorem.totum.py` (lines 203 to 212). Whether it is "at most" or "less than" is **not
   checked**. With "less than", the floor in Proposition 1 is "at least d" in place of "more than d".
   Nothing else changes.
 * J4. A bounded orbit of E < 0 with all gaps above d has bounded speeds, since T = E + U and
@@ -61,7 +61,7 @@ Sources and read status.
 | leaves/README.md (round 1 index) | read |
 | leaves/t2-finite-checkability-of-witnesses.md, sections 0 to 5 up to Theorem 8 (Theorems 1 to 5, D1 to D4', formats F_B, F_P, F_O) | read |
 | leaves/t2 program header, lines 359 to 460 (first integrals, Darboux identity, contracting rule) | read |
-| leaves/m0-recurrence-excludes-nothing.md header and .chem.py (the rational Euler start) | read |
+| leaves/m0-recurrence-excludes-nothing.md header and .totum.py (the rational Euler start) | read |
 | leaves/r7-soft-exclusion-impossible.md header and section 1 (countable sets and null sets) | read, not re-audited |
 | Baire category theorem, Poincare recurrence, Liouville theorem | textbook, **not read**. Used as stated. |
 | Moulton and later work on the instability of the Euler solutions | **named only, not read.** Used in one remark, nothing rests on it. |
@@ -287,7 +287,7 @@ whole of section 3 repeats on V_x: a compact invariant core of V_x, in the relat
 
 **An exact example with a proper hull: the Euler start.** Equal masses 1, G = 1. Body 2 at the origin at
 rest, body 3 at (5, 0) with velocity (0, 1/2), body 1 at (-5, 0) with velocity (0, -1/2). This is the
-scale 1 start of the [m0 leaf](m0-recurrence-excludes-nothing.chem.py). It is rational. The rigid rotation
+scale 1 start of the [m0 leaf](m0-recurrence-excludes-nothing.totum.py). It is rational. The rigid rotation
 at angular speed 1/10 solves the equations: the pull on body 3 is 1/25 + 1/100 = 1/20, and omega^2 times
 5 is 1/20. The program shows, by the prover, for the reduced field on W (body 3 at (a, b) with velocity (c, d),
 s = 1/|q3|):
@@ -362,7 +362,7 @@ form of the question in the task.
 * It does not prove that B has a finite certificate for every rational bounded start, and it does not
   refute it. It shows what the certificate must look like, and what its absence would need.
 * It does not prove the three-body flow has Proposition 5's behaviour. Proposition 5 is a model.
-* It does not run the full tests, ruff, or `--sorries` on `general_theorem.chem.py`.
+* It does not run the full tests, ruff, or `--sorries` on `general_theorem.totum.py`.
 * No file is edited except these two.
 
 ## Sorries listed by the program

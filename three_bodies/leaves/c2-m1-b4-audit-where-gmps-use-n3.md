@@ -3,7 +3,7 @@
 **Status: reduced.** The audit is done, and the equal-mass theorem is not proved. This second
 pass finds what has to break the ring of zero rotation, and how large it is. It also shows that
 every candidate lies below the error floors that GMPS print. Program:
-`c2-m1-b4-audit-where-gmps-use-n3.chem.py` (31 theorems; 19 pass outright, 12 `sorry`s, named
+`c2-m1-b4-audit-where-gmps-use-n3.totum.py` (31 theorems; 19 pass outright, 12 `sorry`s, named
 in section 10). No float runs. Every number is exact algebra on a printed formula or on the
 leading term of a frozen model.
 
@@ -348,8 +348,8 @@ second-harmonic formula; the annulus maps; H6a; H6b; H6c; H6d; the isolating blo
 eccentricity; and (through them) the audit theorem.
 
 ```sh
-uv run chemlean three_bodies/leaves/c2-m1-b4-audit-where-gmps-use-n3.chem.py
-uv run chemlean --sorries three_bodies/leaves/c2-m1-b4-audit-where-gmps-use-n3.chem.py
+uv run totum three_bodies/leaves/c2-m1-b4-audit-where-gmps-use-n3.totum.py
+uv run totum --sorries three_bodies/leaves/c2-m1-b4-audit-where-gmps-use-n3.totum.py
 ```
 
-`--sorries` on `general_theorem.chem.py` was not run. That file did not change.
+`--sorries` on `general_theorem.totum.py` was not run. That file did not change.

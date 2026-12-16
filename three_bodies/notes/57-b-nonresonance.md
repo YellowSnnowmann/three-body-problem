@@ -38,7 +38,7 @@ I read the averaging, coordinate and Fourier arguments of
 [notes 52](52-b-averaging.md), 53, 55 and 56. The analytic
 bounds, interval count, changes of variables and joins to the
 physical orbit are by hand. No external paper is used.
-[b_nonresonance](../b_nonresonance.chem.py) checks scalar
+[b_nonresonance](../b_nonresonance.totum.py) checks scalar
 identities and exponent budgets. These checks do not locate
 a physical launch on the infinite intersection.
 

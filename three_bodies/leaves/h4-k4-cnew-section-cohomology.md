@@ -1,8 +1,8 @@
 # h4-k4-cnew-section-cohomology
 
 Leaf of k4-cnew (subtree H, node H4), serving the **section-only Poincare normalisation** route.
-Program: [h4-k4-cnew-section-cohomology.chem.py](h4-k4-cnew-section-cohomology.chem.py). `uv run
-chemlean` on it says "not finished (17 theorems; resting 5 on sorry, 4 on assumptions)";
+Program: [h4-k4-cnew-section-cohomology.totum.py](h4-k4-cnew-section-cohomology.totum.py). `uv run
+totum` on it says "not finished (17 theorems; resting 5 on sorry, 4 on assumptions)";
 `--sorries` lists S-return, S-assemble, S-xi, J-flow, J-uniqueness, and nothing else. The program
 checks the exact operator and scalar algebra; the rest is by hand.
 
@@ -22,7 +22,7 @@ widened; no case is dropped.
 Relation to the neighbours. This leaf is the dedicated lemma for **S-sec** of
 [h4-k4-cnew-map-covariance-sign](h4-k4-cnew-map-covariance-sign.md) (which names S-sec as "the one
 genuinely new obligation" and uses it for label-naturality) and for the normalisation used by
-[h4-k4-cnew-exact-section-ripple](h4-k4-cnew-exact-section-ripple.chem.py) (which owns the section
+[h4-k4-cnew-exact-section-ripple](h4-k4-cnew-exact-section-ripple.totum.py) (which owns the section
 *ripple coefficient*, reproduced here only as the displacement consequence). It does not restate
 [r3-k4-cnew-definition](r3-k4-cnew-definition.md) beyond its exact `C` formula, and it does not
 touch any round-1/2/3 leaf. It writes only itself and its program.
@@ -266,7 +266,7 @@ displacement of `Chi_P` rather than as the zero-mean primitive of `dC/dt`. The s
 (`P0`, `c`, `a0 sigma`, the passage `p^6 * p = p^7`, and the exact `C(H+t)` identity) is checked in
 the program; the section evaluation (that the quadrupole is the leading generator and carries the
 factor `c`) is the join J-weights and the ripple coefficient of the
-[exact-section-ripple](h4-k4-cnew-exact-section-ripple.chem.py) leaf.
+[exact-section-ripple](h4-k4-cnew-exact-section-ripple.totum.py) leaf.
 
 **In `v = (C - sigma p)/p^2`.** `v_old - v_P = (C_old - C_P)/p^2 = O(p^5)` at sections and
 `O(p^4)` between, matching section-shift (6.1). The pullback to physical `v` is at section times
@@ -328,8 +328,8 @@ and no small divisor, and its zero-mean solution is unique.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-section-cohomology.chem.py`: "not finished (17
+`uv run totum three_bodies/leaves/h4-k4-cnew-section-cohomology.totum.py`: "not finished (17
 theorems; resting 5 on sorry, 4 on assumptions)". `--sorries` on it lists exactly **S-return,
 S-assemble, S-xi, J-flow, J-uniqueness**, and nothing else. `uv run ruff check` and `ruff format
---check` pass on the program. `--sorries` on `general_theorem.chem.py` was **not run**: this leaf
+--check` pass on the program. `--sorries` on `general_theorem.totum.py` was **not run**: this leaf
 edits no file that program imports. The full test suite was not run, as instructed.

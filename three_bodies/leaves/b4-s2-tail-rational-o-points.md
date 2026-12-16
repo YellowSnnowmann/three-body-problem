@@ -2,7 +2,7 @@
 
 Node `b4-s2-tail`, group `s2-tail` (S2 compact encounters and infinite tails); inventory residual
 `s2-tail-r8`. Program:
-[b4-s2-tail-rational-o-points.chem.py](b4-s2-tail-rational-o-points.chem.py).
+[b4-s2-tail-rational-o-points.totum.py](b4-s2-tail-rational-o-points.totum.py).
 
 **Status: reduced.** The lemma — *for every rational Case-II datum the kind-O set `O` contains no
 rational start, `O ∩ Q^8 = ∅` on the fibre* — is **not proved and not refuted** here. This run is a
@@ -275,13 +275,13 @@ Hand joins (each named `sorry` in the program, or prose in a cited leaf):
 ## 10. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-rational-o-points.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-rational-o-points.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-rational-o-points.chem.py
-uv run ruff check three_bodies/leaves/b4-s2-tail-rational-o-points.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-rational-o-points.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-rational-o-points.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-rational-o-points.totum.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-rational-o-points.totum.py
 ```
 
-`chemlean`: exit 0, `not finished (11 theorems; resting 2 on sorry, 2 on assumptions)`. `--sorries`
+`totum`: exit 0, `not finished (11 theorems; resting 2 on sorry, 2 on assumptions)`. `--sorries`
 lists exactly the two names above and nothing else. `ruff format --check`: already formatted.
 `ruff check`: all checks passed. All numbers are exact `Fraction`; no float is used. No other file was
 edited; nothing committed. This supersedes only the earlier version of this same leaf (and its

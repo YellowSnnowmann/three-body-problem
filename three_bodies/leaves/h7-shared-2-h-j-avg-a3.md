@@ -9,15 +9,15 @@ section 7 carries it:
     if every increment >= 0 then the average >= 0, so a negative average forces a negative
     increment.
 
-This is elementary calculus (an analytic rule), not a chemlean rule. The consumer's program
+This is elementary calculus (an analytic rule), not a totum rule. The consumer's program
 checks only the two-term finite case of the second sentence and records the zero mean of `J`
 in a docstring; it never derives either integral. This file proves both sentences once, for
 every real advance `A`, every real coefficient, and the actual `lam_0`-average, by a route
 that uses no derivative, no antiderivative, and no special value of `sin` or `cos`.
 
-Program: [h7-shared-2-h-j-avg-a3.chem.py](h7-shared-2-h-j-avg-a3.chem.py).
-`uv run chemlean` says `ok (15 theorems; resting 8 on assumptions)`;
-`uv run chemlean --sorries` lists nothing; `uv run ruff check` and
+Program: [h7-shared-2-h-j-avg-a3.totum.py](h7-shared-2-h-j-avg-a3.totum.py).
+`uv run totum` says `ok (15 theorems; resting 8 on assumptions)`;
+`uv run totum --sorries` lists nothing; `uv run ruff check` and
 `uv run ruff format --check` both pass.
 
 **Status: proved; not strict.** The whole argument is written out in Appendix A. The only
@@ -27,8 +27,8 @@ value 0 for an integrable nonnegative function). That base is stated, not machin
 not read from any leaf, note or paper. Under the tree's strict rule
 ([H-CLOSURE](H-CLOSURE.md)) an unproved analysis base bars strict closure; the tree's own
 summary ([CONTINUE.md](../../CONTINUE.md)) says the definite-integral certificate is the
-isolated blocker for its integral rows, and that certificate is only an unapproved chemlean
-draft. This leaf neither uses nor edits chemlean. There is no `sorry`, no join made only by
+isolated blocker for its integral rows, and that certificate is only an unapproved totum
+draft. This leaf neither uses nor edits totum. There is no `sorry`, no join made only by
 reading, no open reduction, and no missing case; a second-agent recheck is not run here.
 
 ## The shared statement
@@ -66,7 +66,7 @@ finite sample.
 
 The task lists one consumer,
 [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md)
-(program `h4-k4-cnew-physical-per-circuit-impossible.chem.py`).
+(program `h4-k4-cnew-physical-per-circuit-impossible.totum.py`).
 
 * **Section 7, equation (7.1), and section 2, equation (2.3).** At a section of the true flow
   and at fixed slow data the consumer writes
@@ -114,12 +114,12 @@ No other consumer is listed, and a search of the leaves found none.
   **read**, the head and verdict, section 1 (notation), section 2 (equations (2.1) to (2.3)),
   section 3, section 7 (equation (7.1) and the two sentences after it), and the joins list
   (J-NFLAM, J-TRIG). This is the task source and the consumer.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read in full**, in particular `the_average_increment_is_p2_Lambda_s_plus_error`,
   `a_negative_average_forces_a_negative_increment`, and the docstring of
   `the_per_circuit_increment_of_v_old_takes_both_signs`.
 * [h6-shared-join-37-h-j-avg.md](h6-shared-join-37-h-j-avg.md) and
-  [h6-shared-join-37-h-j-avg.chem.py](h6-shared-join-37-h-j-avg.chem.py): **read in full**,
+  [h6-shared-join-37-h-j-avg.totum.py](h6-shared-join-37-h-j-avg.totum.py): **read in full**,
   with the independent review verdict on them recorded in the shared-join workflow journal.
   That review found the mathematics sound and the sole bar to strict closure the unproved
   analysis base B1 to B4 (the fundamental theorem, chain rule, derivative of `sin` and `cos`,
@@ -133,7 +133,7 @@ No other consumer is listed, and a search of the leaves found none.
 * [CONTINUE.md](../../CONTINUE.md) and [H-CLOSURE.md](H-CLOSURE.md): **read**, for the strict
   closure rule and for the status of the definite-integral certificate `A06` and the symbolic
   trigonometry `A15` (unapproved drafts; no leaf dependency). Nothing here uses them.
-* chemlean's `docs/specs/language.md` and `docs/specs/every-case.md`: **read**, before writing
+* totum's `docs/specs/language.md` and `docs/specs/every-case.md`: **read**, before writing
   the program, for `unknown`, `given`, `show`, `theorem`, `turn`, `@main`.
 
 No paper or textbook is quoted. No float run is used as evidence. The notes 183 to 187 were
@@ -307,8 +307,8 @@ unproved analysis, and that is the sole reason this file is not strictly closed.
 
 ## D. What the program checks
 
-[h7-shared-2-h-j-avg-a3.chem.py](h7-shared-2-h-j-avg-a3.chem.py) is exact throughout: no
-float, no `sorry`, no new read join, no chemlean edit. Its fifteen theorems check:
+[h7-shared-2-h-j-avg-a3.totum.py](h7-shared-2-h-j-avg-a3.totum.py) is exact throughout: no
+float, no `sorry`, no new read join, no totum edit. Its fifteen theorems check:
 
 * `the_quarter_turn_shift_negates_the_cosine`: (A.1) at rational phases and advances, through
   `turn`;
@@ -331,6 +331,6 @@ float, no `sorry`, no new read join, no chemlean edit. Its fifteen theorems chec
   `an_advance_that_tracks_the_phase_breaks_the_zero_mean`: the two cautions C.5 and C.1.
 
 It does not check the integral `int_0^{2 pi} cos 2 lam dlam = 0` itself, the passage from a
-finite sum to the integral, or the monotonicity of the integral: chemlean has no integral.
-Those are Appendix A on base B. No new chemlean rule is needed or used; every machine-checked
+finite sum to the integral, or the monotonicity of the integral: totum has no integral.
+Those are Appendix A on base B. No new totum rule is needed or used; every machine-checked
 step is `show` on exact algebra or exact `turn` values.

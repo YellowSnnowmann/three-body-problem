@@ -32,7 +32,7 @@ degree at most D and height at most R^H.
 I read [notes 41](41-b-matched-limits.md),
 [125](125-b-exterior-descent.md), [131](131-b-clock-certificates.md),
 132 and [177](177-b-axis-log.md). No external source is used.
-[Chemlean](../b_space_record.chem.py) checks scalar identities.
+[Totum](../b_space_record.totum.py) checks scalar identities.
 The estimates, height argument and joins to the first-leg
 theorems are by hand.
 

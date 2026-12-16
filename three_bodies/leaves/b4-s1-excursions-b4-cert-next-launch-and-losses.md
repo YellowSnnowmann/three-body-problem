@@ -5,8 +5,8 @@ losses") and **s1-excursions-r33** ("K1 per-trip loss") of [`B-NONH-AUDIT.md`](B
 section 3. Node S1/S2 interface of [`LEAF_B.md`](../../LEAF_B.md), Strategy C (finite-order
 certificates and the excursion boundary handoff). Kind: **reduction, sharpened.**
 
-Program: [`b4-s1-excursions-b4-cert-next-launch-and-losses.chem.py`](b4-s1-excursions-b4-cert-next-launch-and-losses.chem.py).
-`uv run chemlean`: `not finished (18 theorems; resting 4 on sorry, 13 on assumptions)`, exit 0, no
+Program: [`b4-s1-excursions-b4-cert-next-launch-and-losses.totum.py`](b4-s1-excursions-b4-cert-next-launch-and-losses.totum.py).
+`uv run totum`: `not finished (18 theorems; resting 4 on sorry, 13 on assumptions)`, exit 0, no
 false theorem. `--sorries` lists exactly **two** named steps (§6). `ruff` clean.
 
 **Status: reduced. `strict_closed = false`.** This version supersedes the previous version of this
@@ -30,7 +30,7 @@ interfaces.
 
 ## 0. What changed, and the joins by reading
 
-Joins that no program checks (the `.chem.py` docstring lists the same ones):
+Joins that no program checks (the `.totum.py` docstring lists the same ones):
 
 * **J-two-instants.** A **launch** of the tree is an **outward** crossing of `R = S`, `R' >= 0`
   ([`b4-s1-excursions-fresh-common-margin`](b4-s1-excursions-fresh-common-margin.md) §0, join
@@ -58,7 +58,7 @@ Joins that no program checks (the `.chem.py` docstring lists the same ones):
   [`c1-a2`](c1-a2-uniform-margin-iff-bounded-with-strict-floor.md); the pair identity is
   `next_launch_pair_is_the_s2_conclusion`
   ([`b4-s1-excursions-b4-cert-pair-identity-l4`](b4-s1-excursions-b4-cert-pair-identity-l4.md) §6).
-* **J-order.** chemlean does not link the unknowns of different theorems; the assemblies join their
+* **J-order.** totum does not link the unknowns of different theorems; the assemblies join their
   parts with `and`, by reading.
 
 Sources, with what was actually read:
@@ -242,7 +242,7 @@ strictly below the launch margin. **None of this is proved here.**
 1. `k1_up_upper_bound_read_from_theorem_A` — the K1-up **upper** bound on `J_rho` (hand join on
    `m1o-reentry` Theorem A, hand joins 1 and 2). **Proved by hand** in
    [`b4-s1-excursions-k1-true-loss`](b4-s1-excursions-k1-true-loss.md) §2 (read); a `sorry` only
-   because chemlean cannot check the analysis.
+   because totum cannot check the analysis.
 2. `the_S2_compact_floor_and_the_next_launch` — the S2 compact obligation (§5). **Open**, node S2 /
    `CORE-c5-s2tail`.
 
@@ -285,21 +285,21 @@ part of S2 is now one question: is a `Pi_1` statement certifiable at all?").
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-cert-next-launch-and-losses.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-next-launch-and-losses.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-next-launch-and-losses.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-next-launch-and-losses.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-cert-next-launch-and-losses.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-next-launch-and-losses.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-next-launch-and-losses.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-next-launch-and-losses.totum.py
 ```
 
 Results:
 
-* `chemlean`: `b4-s1-excursions-b4-cert-next-launch-and-losses checked`, then
+* `totum`: `b4-s1-excursions-b4-cert-next-launch-and-losses checked`, then
   `not finished (18 theorems; resting 4 on sorry, 13 on assumptions)`, exit 0. No false theorem or
   assertion. The 4 "on sorry" are the two named steps of §6 plus the two assemblies that use them;
   the 13 "on assumptions" are the conditional scalar theorems that take their hypotheses as `given`.
 * `--sorries`: lists exactly the two named steps of §6; both wait for
   `the_next_launch_and_losses_reduction` and `whole_leaf`.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-* `--sorries` on `general_theorem.chem.py` was **not** run: no chemlean file and no old leaf was
+* `--sorries` on `general_theorem.totum.py` was **not** run: no totum file and no old leaf was
   edited, and the full suite belongs to the final judge. No float run is used. No other file was
   edited. Nothing was committed.

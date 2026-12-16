@@ -24,7 +24,7 @@ the cutoff graph in [note 68](68-b-stay-graph.md), the
 analytic bounds of [note 70](70-b-critical-series.md),
 the quadratic force of [note 72](72-b-growing-series.md)
 and note 113. No outside source is used.
-[Chemlean](../b_euler_phase_jet.chem.py) checks the scalar
+[Totum](../b_euler_phase_jet.totum.py) checks the scalar
 expansion. The projection, integral, error estimates and
 interpretation of the exits are hand joins.
 [The solver](../b_euler_resolvent.py), [test of the sign](../b_euler_phase_jet.py)

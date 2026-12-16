@@ -18,7 +18,7 @@ The theorem is not machine-certified, and it does not apply to exact fractions.
 We also record explicit computer-assisted examples and obstructions to simple
 proofs by conserved quantities or finite-order averaging.
 
-**Evidence labels.** *Machine-checked* means a chemlean certificate covers the
+**Evidence labels.** *Machine-checked* means a totum certificate covers the
 displayed claim. *Computer-assisted* means exact numerical enclosures support a
 handwritten mathematical argument. *Hand proof* means the argument is written in
 the notes but has no complete certificate. *Joined by reading* marks a physical
@@ -85,7 +85,7 @@ requires a complementary treatment of bounded, oscillatory, and zero-speed
 escape motions. No such universal complementary certificate is known here.
 
 **Verification status.** The scalar rules and many component theorems have
-chemlean certificates. The mapping from those formulas to Cartesian Newtonian
+totum certificates. The mapping from those formulas to Cartesian Newtonian
 motion, the numerical enclosure implementations, and several continuation
 arguments are joined by reading. The whole decision tool is therefore not one
 machine-certified theorem.
@@ -371,6 +371,6 @@ new arithmetic encoding that produces fractions directly.
 
 Read for this draft: notes 5, 8, 10, 13 (`j-data` and `j-trip`), 21, 22, 27, 28,
 37, 110, and 111; notes 23–26 through the two independent note-27 reviews;
-`general_theorem.chem.py`; and the review and literature files for note 27.
+`general_theorem.totum.py`; and the review and literature files for note 27.
 External papers were compared through the access levels recorded in the
 literature note. No result rests on an unread external source.

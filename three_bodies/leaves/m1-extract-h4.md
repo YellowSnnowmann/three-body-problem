@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child `H4`
 of parent `H` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: this file is new, no existing leaf,
 program or ledger is edited, and no proof program is written. It extracts only elementary
-obligations that current chemlean could check as exact algebra, order, substitution or
+obligations that current totum could check as exact algebra, order, substitution or
 quotient/remainder steps. Nothing here closes `H4`, `H41` to `H44`, `H`, `M1` or `D`, and no row
 is a self-declared strict closure.
 
@@ -314,5 +314,5 @@ This ledger is a mechanical decomposition, not a proof of `H4`. It proves no dyn
 invariant surface, no normal form, no area form, no intersection property, no invariant circle, no
 shadowing, no traverse exclusion. It closes no node and decides no orbit. Every eligible row is a
 single exact implication, conditional on the dropped joins and child conclusions named above.
-`--sorries` on `general_theorem.chem.py` is unchanged: the sole parent `sorry` remains
+`--sorries` on `general_theorem.totum.py` is unchanged: the sole parent `sorry` remains
 `what_is_left_is_open`. No strict closure is claimed.

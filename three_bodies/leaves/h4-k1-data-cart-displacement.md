@@ -1,7 +1,7 @@
 # h4-k1-data-cart-displacement: the Cartesian displacement, its `C^9`, and the resolved `d`-question
 
 Lemma `h4-k1-data-cart-displacement`, kind reduction. Program:
-[h4-k1-data-cart-displacement.chem.py](h4-k1-data-cart-displacement.chem.py).
+[h4-k1-data-cart-displacement.totum.py](h4-k1-data-cart-displacement.totum.py).
 
 **Status: proved-conditional; strict closure: no (H1 is a read join, itself conditional).**
 What is new here, beyond the sibling [cart-c9-cauchy](h4-k1-data-cart-c9-cauchy.md) and the
@@ -393,7 +393,7 @@ the S2 named above is the separate reverse-time Gronwall of the induction leaf.
 
 ## 11. What the program checks
 
-`uv run chemlean three_bodies/leaves/h4-k1-data-cart-displacement.chem.py` — 11 theorems, 10 pass
+`uv run totum three_bodies/leaves/h4-k1-data-cart-displacement.totum.py` — 11 theorems, 10 pass
 outright, 1 rests on the two named sorries ("not finished (11 theorems; resting 1 on sorry)").
 `--sorries` lists exactly the two items of Section 10. It prints
 

@@ -1,8 +1,8 @@
 # h4-k4-cnew-row4-v-completion
 
 Round 4 leaf, serves core k4-cnew. Kind: computation. Third pass (second escalation). Program:
-[h4-k4-cnew-row4-v-completion.chem.py](h4-k4-cnew-row4-v-completion.chem.py).
-`uv run chemlean` on it says "not finished (24 theorems; resting 4 on sorry, 11 on assumptions)".
+[h4-k4-cnew-row4-v-completion.totum.py](h4-k4-cnew-row4-v-completion.totum.py).
+`uv run totum` on it says "not finished (24 theorems; resting 4 on sorry, 11 on assumptions)".
 `--sorries` lists exactly `J_integrand`, `J_drift`, `J_rows`, `J_old`, and nothing else. Every
 algebra theorem the program states is `True`; the 11 "assumptions" are the `with given(...)` case
 proofs of the order-arithmetic and scale-factor theorems.
@@ -293,21 +293,21 @@ This is the decision the task asked for: the coefficient is `Theta`, so no cance
 
 ## 9. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-row4-v-completion.chem.py`: 24 theorems, no false
+`uv run totum three_bodies/leaves/h4-k4-cnew-row4-v-completion.totum.py`: 24 theorems, no false
 theorem; 4 rest on `sorry` (`J_integrand`, `J_drift`, `J_rows`, `J_old`), 11 rest on `given` (the
-order-arithmetic and scale-factor case proofs). `uv run chemlean --sorries` on the same file lists
+order-arithmetic and scale-factor case proofs). `uv run totum --sorries` on the same file lists
 exactly those four. `uv run ruff format --check` on the file passes; `uv run ruff check` on the file
 passes with no findings (the prose `sorry` strings were wrapped to the 100-column limit). The full
-test suite, `ruff` on the whole repo, and `--sorries` on `general_theorem.chem.py` were **not** run,
+test suite, `ruff` on the whole repo, and `--sorries` on `general_theorem.totum.py` were **not** run,
 as instructed, because this leaf edits no file that program imports. No float run was used. Only the
-two assigned files were written; no round-1/2/3 leaf, chemlean, or main checkout was touched.
+two assigned files were written; no round-1/2/3 leaf, totum, or main checkout was touched.
 
 The scalar content (`A`, `B`, `C`, `mean F`, `Q(1)`, `Q'(1)`) was recomputed once more by hand, off
-the chemlean program, using the closed-form circle moment
+the totum program, using the closed-form circle moment
 `mean(x^(2a) y^(2b)) = binom(2a,a) binom(2b,b) / (4^(a+b) binom(a+b,a))` of note 183 section 3 rather
 than the program's double-factorial formula. The two engines agree at several rational `(X, Y1, nu)`
 points. This recomputation is a consistency check, not part of the repository and not a proof; the
-proof of record is the chemlean program.
+proof of record is the totum program.
 
 **Strict closure: no.** The algebra is proved by the program, but J-integrand, J-drift, J-rows and
 J-old are joins made by reading, and no second agent has checked this leaf. So the lemma is

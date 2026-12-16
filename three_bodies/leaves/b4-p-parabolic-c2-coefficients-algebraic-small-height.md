@@ -7,7 +7,7 @@ logs from a resonance) and **`p-parabolic-r45`** (HEIGHT bounds), the three `sor
 [c3-p2-s1-l2](c3-p2-s1-l2-coefficients-are-small-height-algebraic.md).
 
 Files: this note and
-[`b4-p-parabolic-c2-coefficients-algebraic-small-height.chem.py`](b4-p-parabolic-c2-coefficients-algebraic-small-height.chem.py)
+[`b4-p-parabolic-c2-coefficients-algebraic-small-height.totum.py`](b4-p-parabolic-c2-coefficients-algebraic-small-height.totum.py)
 (21 theorems, **one** named sorry K-1, 12 resting only on `given` inequalities).
 
 **Status: reduced, with a precise obstruction.** The previous version of this leaf was
@@ -316,30 +316,30 @@ section 6.2, left open there); and K-1 at order `> 0`.
 
 | source | read status |
 | --- | --- |
-| `b4-p-parabolic-c1-critical-energy-expansion.md` and `.chem.py` | **read in full** this session |
-| `b4-p-parabolic-c3-first-rung-explicit-remainder.md` and `.chem.py` | **read in full** this session |
+| `b4-p-parabolic-c1-critical-energy-expansion.md` and `.totum.py` | **read in full** this session |
+| `b4-p-parabolic-c3-first-rung-explicit-remainder.md` and `.totum.py` | **read in full** this session |
 | `c3-p2-s1-l1-critical-energy-expansion.md`, `c3-p2-s1-l2-...md`, `c3-p2-s1-l3-...md` | **read in full** |
 | `CORE-c3-p2.md`, `LEAF_B.md`, `CONTINUE.md`, `ROUND2.md` | **read** |
 | this leaf's previous version (same stem) | **read in full**, superseded here |
-| chemlean `docs/specs/language.md` | **read** this session |
+| totum `docs/specs/language.md` | **read** this session |
 | Levi-Civita (1906), Kustaanheimo-Stiefel (1965), Stiefel-Scheifele (1971) | **quoted from memory, not read**; every identity used is checked by the program |
 | Neishtadt / Giorgilli / Arnold averaging (the home of K-1) | **not read**; K-1 is a named estimate, not a citation |
 | Weil heights (Bombieri-Gubler) | **quoted from memory, not read**; not needed by Theorem C |
 
-**Checks.** `uv run chemlean
-three_bodies/leaves/b4-p-parabolic-c2-coefficients-algebraic-small-height.chem.py` prints
+**Checks.** `uv run totum
+three_bodies/leaves/b4-p-parabolic-c2-coefficients-algebraic-small-height.totum.py` prints
 
     worked start: d_4 = (210573/76880 + 4113/19220 sqrt(2))
     worked start: d_6 = (-6213231/3813248 + -2486853/9533120 sqrt(2))
     rational start: octupole mean = 241300/49
 
 and reports `not finished (21 theorems; resting 1 on sorry, 12 on assumptions)`, exit 0, no false
-claim. `uv run chemlean --sorries ...` lists exactly one sorry, K-1
+claim. `uv run totum --sorries ...` lists exactly one sorry, K-1
 (`the_uniform_adiabatic_step_to_all_orders`). The 12 "resting on assumptions" are the `given`
 hypotheses of the scalar theorems (`nu > 0`, `T != 0`, `u^2+v^2=1`, `aa,kap > 0`, `q0 > 0,
 r0^2 = q0`, the positivity/nonnegativity bounds), not missing steps. `uv run ruff check` on the
 program prints `All checks passed!` and `uv run ruff format --check` reports it already formatted.
-Not run here: pytest and `general_theorem.chem.py --sorries` (the full suite belongs to the final
+Not run here: pytest and `general_theorem.totum.py --sorries` (the full suite belongs to the final
 judge).
 
 `status = reduced`, `strict_closed = false`. No theorem is weakened and no case is dropped.

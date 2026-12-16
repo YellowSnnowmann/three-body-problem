@@ -2,7 +2,7 @@
 
 Round 3 leaf, kind new-math. It serves the k2-graph core and
 [r3-k2-graph-exp-small-drift-in-nf-chart](r3-k2-graph-exp-small-drift-in-nf-chart.md).
-Program: [h4-k2-graph-symplectic-lie.chem.py](h4-k2-graph-symplectic-lie.chem.py).
+Program: [h4-k2-graph-symplectic-lie.totum.py](h4-k2-graph-symplectic-lie.totum.py).
 
 **Status: proved-conditional. Strict closure: no.**
 
@@ -375,8 +375,8 @@ Taylor coefficient, the module identities including (2) in a polynomial model, t
 and geometric-gain scalar conditions, exact zero drift, the apocentre exponent, the `j`-scaling,
 and the new thresholds `15/2`, `27/2` and `7/2`.
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-symplectic-lie.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-symplectic-lie.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-symplectic-lie.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-symplectic-lie.totum.py
 
 Exact outputs are recorded in the workflow result. No ruff, pytest or full-repo check was run, as
 instructed. No float run is used as proof.

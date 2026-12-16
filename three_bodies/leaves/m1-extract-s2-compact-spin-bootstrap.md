@@ -3,24 +3,24 @@
 Scope: child leaf **s2-compact-spin-bootstrap** under parent node **S2** ("An admitted inward
 crossing, or the initial compact state", `LEAF_B.md` line 108). Sources read here: the child
 [`s2-compact-spin-bootstrap.md`](s2-compact-spin-bootstrap.md) and its
-[`.chem.py`](s2-compact-spin-bootstrap.chem.py) in full; the parent assembly
+[`.totum.py`](s2-compact-spin-bootstrap.totum.py) in full; the parent assembly
 [`b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md`](b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md)
 (the S2 routing and its residual `NB(d,S1)`); and the directly linked completion ledger
 [`b4-m2-transfers-spin-bootstrap-completion.md`](b4-m2-transfers-spin-bootstrap-completion.md) with
-its `.chem.py`, which reduces the child's J1 spin-rate `sorry`. `notes/13-j-nohit.md` was **not**
+its `.totum.py`, which reduces the child's J1 spin-rate `sorry`. `notes/13-j-nohit.md` was **not**
 read here (the child read it); nothing below rests on it. `CORE-c5-s2tail.md` was not read.
 
 This is an extraction, not a proof and not a closure claim. It splits the child's finite-time
 claim into elementary obligations, one proof step each, covers its cases, and names every excluded
 piece with the reason it is ineligible. No proof program was written. No existing file was edited.
-No chemlean rule was added, weakened, or proposed. No self-declared strict closure.
+No totum rule was added, weakened, or proposed. No self-declared strict closure.
 
 ## Joins by reading (dropped, never assumed below)
 
 The child's own program lists J1-J4. The completion ledger adds J-eom, J-deriv, J-norm, J-ode.
 Each is a read join or external analysis and is **dropped**, listed in §4 under D1-D7. The
 eligible rows are conditional scalar implications only; composing them is not mechanised (D5).
-`unknown(..., above=0)` in chemlean means strictly positive, so `n,k,r,d,G,m_i,m_j,m_c > 0` in the
+`unknown(..., above=0)` in totum means strictly positive, so `n,k,r,d,G,m_i,m_j,m_c > 0` in the
 rows that cite it.
 
 ## 1. The exact remaining claim of the child, and its cases
@@ -147,10 +147,10 @@ pieces would do; none is asserted here.
 
 | id | piece | ineligibility |
 | --- | --- | --- |
-| D1 | **J1 calculus**: the product rule `d/dt(q x q') = q x q''` (as `q' x q' = 0`) and the reverse triangle `abs(d abs(v)/dt) <= abs(v')`; hence `abs(d s_ij/dt) <= G m_c abs(q) abs(g(a)-g(b))` and the rate `K_ij`. | external analysis: chemlean has no rule for a derivative or a norm inequality (named `sorry` V5 in the completion ledger, J1 in the child). Only the algebraic core is kept, as S2B-23 to S2B-26. |
+| D1 | **J1 calculus**: the product rule `d/dt(q x q') = q x q''` (as `q' x q' = 0`) and the reverse triangle `abs(d abs(v)/dt) <= abs(v')`; hence `abs(d s_ij/dt) <= G m_c abs(q) abs(g(a)-g(b))` and the rate `K_ij`. | external analysis: totum has no rule for a derivative or a norm inequality (named `sorry` V5 in the completion ledger, J1 in the child). Only the algebraic core is kept, as S2B-23 to S2B-26. |
 | D2 | **J2 vector reading**: that the scalar componentwise identities are about the physical 3-vectors `q, q'`, that the three axes add, that `abs(q x v)^2 <= abs(q)^2 abs(v)^2` in space, and that `s = n abs(q x q')`, `E_pair = (1/2)n abs(q')^2 - k/r` are the named quantities. | unproved read-only join and instantiation. Only the scalar identities S2B-11, S2B-13, S2B-14 are eligible. |
 | D3 | **Lemma T norm form**: `A = abs(x)`, `B = abs(y)`, `c = abs(x-y)`, `2 x.y = A^2+B^2-c^2`, `A^4 B^4 abs(g(x)-g(y))^2 = (the S2B-01 lhs)`, and the passage to `abs(g(x)-g(y)) <= c(A+B)/(A^2 B^2)` by a square root. | unproved read-only join (the identification) plus external analysis (square root). Only the squared algebra S2B-01, S2B-02 is eligible. |
-| D4 | **J3 continuation**: `A_t = {t : all gaps >= d on [t0,t] and the solution exists}` is nonempty, closed and open in `I`, so `A_t = I`; the solution extends while gaps stay `>= d`. | external analysis (continuity of the flow, local existence, blow-up criterion, limits). Named `sorry`, `the_set_of_good_times_is_open_and_closed`; no chemlean rule for it. |
+| D4 | **J3 continuation**: `A_t = {t : all gaps >= d on [t0,t] and the solution exists}` is nonempty, closed and open in `I`, so `A_t = I`; the solution extends while gaps stay `>= d`. | external analysis (continuity of the flow, local existence, blow-up criterion, limits). Named `sorry`, `the_set_of_good_times_is_open_and_closed`; no totum rule for it. |
 | D5 | **J4 assembly and instantiation**: "the unknowns of one theorem stand for the same quantity in the next", the planar-to-space step, the Lemma T-to-tide-bound step, that `the_whole_chain_for_all_three_pairs` is only a conjunction, and that the pieces compose into the section-2 theorem for all three pairs at once. | unproved read-only join. It is why the eligible rows form a conditional skeleton, not an assembled proof. |
 | D6 | **The orbit-level hypotheses H1, H2, H3 and "the solution exists on `I`"**: that a real Newtonian orbit has every gap `<= S1` on `I`, every gap `>= d` at `t0`, and that `s_ij(t0)` is that orbit's spin. | external analysis / physical realization, not a scalar implication. The scalar consequences are kept as explicit antecedents; establishing them is the parent node's job. |
 | D7 | **J-eom**: Newton's relative equation `q'' = -G(m_i+m_j) g(q) + G m_c (g(a)-g(b))`, with the pulls `g(x)=x/abs(x)^3`. | unproved read-only join (the equations of motion). S2B-26 takes it as an explicit antecedent. |
@@ -163,7 +163,7 @@ pieces would do; none is asserted here.
 ## 5. What the extraction establishes, and what it does not
 
 The eligible rows S2B-01 to S2B-26 are the complete mechanical skeleton of the child that current
-chemlean can check: Lemma T's squared algebra, the three tide bounds and their ordering, the
+totum can check: Lemma T's squared algebra, the three tide bounds and their ordering, the
 per-axis kinetic identity and the planar Lagrange identity, the energy cap, the size-from-spin and
 floor-from-spin inequalities, the chain and threshold arithmetic, and the algebraic core of the
 spin rate. They do **not** prove the child. Every row that would turn a mechanical antecedent into

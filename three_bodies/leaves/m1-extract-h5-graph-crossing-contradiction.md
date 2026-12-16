@@ -2,14 +2,14 @@
 
 **Scope.** Child **h5-graph-crossing-contradiction** of parent **H5**. The child is carried by
 [`h5-graph-crossing-contradiction.md`](h5-graph-crossing-contradiction.md) and its program
-[`h5-graph-crossing-contradiction.chem.py`](h5-graph-crossing-contradiction.chem.py). This is a
-ledger, not a proof. It writes no chemlean program, edits no existing file, and closes no node.
+[`h5-graph-crossing-contradiction.totum.py`](h5-graph-crossing-contradiction.totum.py). This is a
+ledger, not a proof. It writes no totum program, edits no existing file, and closes no node.
 The child stays **OPEN**. Nothing here is a self-declared strict closure.
 
 **Sources, and read status.**
 
 - Read in full: `h5-graph-crossing-contradiction.md` (380 lines) and
-  `h5-graph-crossing-contradiction.chem.py` (173 lines).
+  `h5-graph-crossing-contradiction.totum.py` (173 lines).
 - Read as the directly linked dependency needed for the blocker Z1 (the shadow bound the child
   inherits): the statement, join list J1 to J6, and Part A/B/C statements of
   [`h5-two-sided-zero-threshold-decay.md`](h5-two-sided-zero-threshold-decay.md), plus the theorem
@@ -142,7 +142,7 @@ Every case is assigned eligible rows or is entered in section 3. No case is omit
 | H5G-D21 | final `diam<=C M+C_b` and constant absorption into `C` | metric/constant absorption; not an exact scalar implication without fixing the metric |
 | H5G-D22 | all `O(.)` remainder bounds and the `p<p1` constant selections beyond H5G-13 | asymptotic analysis with ineffective constants; external |
 | H5G-D23 | `A06` (FTC2), `A15` (symbolic trigonometry), wave-integral composition, and every integral, trig or phase-averaging atom | explicitly ineligible by the round rule; the child's claim has no such atom |
-| H5G-D24 | cited sources: the invariant-curve/Herman-type theorem, notes 183-185, textbook topology and calculus, `b_shrinking_band.chem.py` | cited mathematical sources; not read or not derived here |
+| H5G-D24 | cited sources: the invariant-curve/Herman-type theorem, notes 183-185, textbook topology and calculus, `b_shrinking_band.totum.py` | cited mathematical sources; not read or not derived here |
 | H5G-D25 | every float, `Decimal`, grid or CSV computation | numerical evidence; decides nothing; none is used in the child |
 | H5G-D26 | existence of all forward and backward iterates of `G~` from the middle node ("no prior confinement") | dynamical argument resting on the whole-cylinder extension D04 |
 | H5G-D27 | radial-maximum existence and the identities `R'(s_M)=0`, `R''(s_M)<=0`, `|V|=H/M`, `H=|R x R'|` at the max | read joins on the flow and the maximum definition; H5G-10, H5G-11 start only from the scalar equation and the sign |
@@ -157,4 +157,4 @@ Every case is assigned eligible rows or is entered in section 3. No case is omit
 - It does not prove Z1 to Z6 or P1 to P5, does not supply Claim T or the circle barrier, does not
   take the `p -> 0` limit, and does not assemble `diam <= C M + C_b`.
 - It declares no strict closure. The child remains OPEN, blocked by the joins D01 to D08 and the
-  `sorry` steps D12, D13. `--sorries` on `general_theorem.chem.py` is unchanged.
+  `sorry` steps D12, D13. `--sorries` on `general_theorem.totum.py` is unchanged.

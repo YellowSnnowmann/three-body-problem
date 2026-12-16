@@ -8,7 +8,7 @@ A second sentence of the statement is also false as worded: hypothesis (1)
 with min(0, w0) does **not** cover the reversed window. There is an explicit
 state where (1) holds and the reversed (1) fails.
 
-Program: [r2-g6a-window-geometry.chem.py](r2-g6a-window-geometry.chem.py).
+Program: [r2-g6a-window-geometry.totum.py](r2-g6a-window-geometry.totum.py).
 It runs: "not finished (20 theorems; resting 4 on sorry, 16 on assumptions)".
 `--sorries` lists two named steps, both hand proofs written out here (Step 3
 and Step 5). The other two "resting on sorry" are the summary theorems that
@@ -231,7 +231,7 @@ Nothing in the corrected statement beyond the joins above.
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/r2-g6a-window-geometry.chem.py`:
+`uv run totum three_bodies/leaves/r2-g6a-window-geometry.totum.py`:
 "not finished (20 theorems; resting 4 on sorry, 16 on assumptions)".
 `--sorries` lists `reversed_curves_solve_the_same_equations` and
 `the_last_feasible_anchor_covers_every_time`; the two summary theorems wait

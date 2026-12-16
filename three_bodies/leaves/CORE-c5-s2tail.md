@@ -8,7 +8,7 @@ program. The program counts below are the ones the leaves and their reviewers re
 ## 1. The core statement
 
 Setting: `G = 1`, exact rational masses, an exact rational start, `E = -W < 0`, the fixed hit
-distance `d` of `general_theorem.chem.py`, and the section `S1` of `the_end_state`. Where a gate
+distance `d` of `general_theorem.totum.py`, and the section `S1` of `the_end_state`. Where a gate
 width `b` is used, the section is raised to `S = max(S1, 6b)`. A hit means a gap below `d`. It
 does not mean a collision.
 
@@ -38,7 +38,7 @@ open after round 2:
 Goal: show that "kind O is empty in Case II" and "a spin floor for all time" are false for real
 starts. Then any proof for rational starts has to use the arithmetic of the start.
 
-* **A1** (proved-conditional; review: gap). It shows exactly in chemlean that the GMPS regime
+* **A1** (proved-conditional; review: gap). It shows exactly in totum that the GMPS regime
   (Guardia, Martin, Paradela, Seara, arXiv 2207.14351) can be put inside the Case II gate. The
   window is the one L1 forces: `m_k < m_i/2` is necessary and sufficient. A threshold on `L^2`
   gives `d > G0` and both gate inequalities. An exact instance with masses `(2, 1, 1/2)` passes

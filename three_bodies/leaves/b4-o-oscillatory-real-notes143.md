@@ -3,7 +3,7 @@
 Lemma b4-o-oscillatory-real-notes143. Serves group **o-oscillatory** (nodes O1, O2, O3 of
 [LEAF_B.md](../../LEAF_B.md)). Inventory residuals covered: **o-oscillatory-r11** (note 143, used
 parts) and **o-oscillatory-r12** (matched Z). Kind: reconstruction of a real-start theorem plus its
-exact arithmetic. Program: [b4-o-oscillatory-real-notes143.chem.py](b4-o-oscillatory-real-notes143.chem.py)
+exact arithmetic. Program: [b4-o-oscillatory-real-notes143.totum.py](b4-o-oscillatory-real-notes143.totum.py)
 (20 theorems; resting 12 on sorry and 6 on stated assumptions; 2 fully checked).
 
 Status: **reduced.** The real oscillatory mechanism (one orbit with infinitely many safe returns and
@@ -264,13 +264,13 @@ take as input; it does not close the gap.
 H-N and the note hand proofs. Its exact arithmetic parts are proved. The lemma's stated conclusion for
 an *exact rational start* is not reached, because nothing in the sources places a rational point on the
 infinite orbit; the constructed orbit is not the given start. No node O1, O2 or O3 is closed. No step
-of the reconstruction is a new rule of proof, so no chemlean change is needed.
+of the reconstruction is a new rule of proof, so no totum change is needed.
 
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-real-notes143.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-real-notes143.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-real-notes143.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-real-notes143.totum.py
 ```
 
 First command: ok, 20 theorems (2 fully checked; 6 resting on stated assumptions; 12 resting on sorry).

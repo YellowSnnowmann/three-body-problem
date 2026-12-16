@@ -7,25 +7,25 @@ The two direction claims themselves and the hypothesis H are **not** in scope an
 claimed.
 
 Method. Each row is one rational inequality, one derivative identity, one mean-value inequality,
-or one induction. It names the chemlean construct that checks it (`exact`, `show`, `change`,
+or one induction. It names the totum construct that checks it (`exact`, `show`, `change`,
 `repeats`) or says which named join blocks it. No new or lax proof rule is proposed.
 
 Legend: **CHECKED** = a new program below checks it; **JOIN** = a one-variable theorem or a
 hypothesis the program takes as `given`; **OPEN** = not known; **STRUCTURAL** = an input.
 
-Status of the new programs (all `uv run chemlean` = ok, `--sorries` empty, ruff check and format
+Status of the new programs (all `uv run totum` = ok, `--sorries` empty, ruff check and format
 clean):
 
 | program | theorems | content |
 |---|---|---|
-| `h5-k3-turn-margin.chem.py` | 7 | F1 split, F2 upper squared, F5 potential, K kinetic, 104/441, turn R'', direction-B radius excess |
-| `h5-k4-dwell-and-count.chem.py` | 8 | dwell from mean value, tau, speed bound, count induction, summable-loss induction |
+| `h5-k3-turn-margin.totum.py` | 7 | F1 split, F2 upper squared, F5 potential, K kinetic, 104/441, turn R'', direction-B radius excess |
+| `h5-k4-dwell-and-count.totum.py` | 8 | dwell from mean value, tau, speed bound, count induction, summable-loss induction |
 
 ## K3 ledger (dependency order)
 
 Source sections are in `r2-g4-ledger-K3-margin-from-diameter-bound.md`.
 
-| id | exact statement | deps | source | old status | chemlean route | status |
+| id | exact statement | deps | source | old status | totum route | status |
 |---|---|---|---|---|---|---|
 | K3-01 | Jacobi split: `E = E_pair + (f/2)|Y'|^2 - W` and `u = E_pair - E` give `u = W - (f/2)|Y'|^2`, `W = m_k(m_i/d_i+m_j/d_j)`. | none | s.1 (F1), (U) | hand | `show` (f1_jacobi_margin_split) | **CHECKED** (algebra) |
 | K3-02 | Centre-frame kinetic energy splits as `(n/2)|q'|^2 + (f/2)|Y'|^2`. | none | s.1 (F1) | hand, quoted | none: Lagrange/Jacobi coordinate identity | JOIN (input) |
@@ -51,7 +51,7 @@ Source sections are in `r2-g4-ledger-K3-margin-from-diameter-bound.md`.
 
 Source sections are in `r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.md`.
 
-| id | exact statement | deps | source | old status | chemlean route | status |
+| id | exact statement | deps | source | old status | totum route | status |
 |---|---|---|---|---|---|---|
 | K4-01 | Kinetic split: `T >= mu_ab |v_a-v_b|^2/2` (Lagrange identity). | none | s.2 step 1 | hand, quoted from dwell leaf | none here: read from s2-hysteresis-dwell-time | JOIN (read) |
 | K4-02 | `T < U <= S/d`, so `mu v^2/2 <= T < S/d` gives `v^2 < V^2`, `V^2 = 2S/(mu d)`; each gap is V-Lipschitz. | K4-01 | s.2 step 1 | hand | `show` (gap_speed_is_below_V); the Lipschitz step is the mean value inequality | **PARTIAL** (algebra checked; MVT JOIN) |

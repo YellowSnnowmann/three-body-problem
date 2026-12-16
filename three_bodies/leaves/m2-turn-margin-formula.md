@@ -2,19 +2,20 @@
 
 Serves node M2 of `LEAF_B.md`. Kind: computation.
 
-**Status: proved-conditional.** The Jacobi vector energy split is now checked, in chemlean's vector
+**Status: proved-conditional.** The Jacobi vector energy split is now checked, in totum's vector
 language: the kinetic split, the position split, the exact squared-distance identities and the
-Lagrange identity at a turn are program-checked. One sorry remains, the inverse-distance Taylor
-remainder of `tide_is_small`; its scalar function is a reciprocal square root, not a polynomial, so
-the merged Taylor rules cannot state it. The task as worded has two faults, corrected in section 5.
+Lagrange identity at a turn are program-checked. The tide bound T1 of section 2 is now checked too:
+`taylor_bound` takes a reciprocal square root since totum's ADR 50, and the program has no sorry.
+What is left are the joins by reading below. The task as worded has two faults, corrected in
+section 5.
 
 ## Joins made by reading, and sources
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/the_end_state.chem.py`, `staying_is_the_margin_at_every_turn` | read |
-| `three_bodies/what_staying_rests_on.chem.py`, `at_a_turn_the_pair_keeps_back`, `a_pair_that_keeps_back_holds_the_third` | read |
-| `three_bodies/leaves_a_and_c.chem.py`, `a_far_body_has_little_motion_at_a_turn` | read |
+| `three_bodies/the_end_state.totum.py`, `staying_is_the_margin_at_every_turn` | read |
+| `three_bodies/what_staying_rests_on.totum.py`, `at_a_turn_the_pair_keeps_back`, `a_pair_that_keeps_back_holds_the_third` | read |
+| `three_bodies/leaves_a_and_c.totum.py`, `a_far_body_has_little_motion_at_a_turn` | read |
 | `three_bodies/notes/41-b-matched-limits.md` section 1 (notation, `a`, `r < a`, `C`) | read, first 80 lines |
 | `three_bodies/notes/37-b-transit.md` (tide expansion) | not read. Nothing here rests on it. The tide is derived afresh in section 2. |
 
@@ -24,8 +25,14 @@ Joins that no program checks:
    is checked (`the_kinetic_energy_splits_in_jacobi_variables`,
    `the_far_position_is_the_outer_position_plus_the_pair_offset`); naming the checked polynomial
    pieces as the physical `T`, `V`, `E_pair` is the join (hand, textbook).
-2. The Hessian of `1/|x|` has operator norm `2/|x|^3` (hand, textbook). This is the non-polynomial
-   analytic step that `tide_is_small` still leaves open; the vector identities do not supply it.
+2. The tide bound T1 is checked in scalar form: for `R`, `P`, `r` with `-R r <= P <= R r` and any
+   `rho` with `0 < rho <= R - alpha r`, `rho <= R - beta r`
+   (`one_over_the_distance_stays_near_its_tangent_on_the_segment`, then
+   `the_tide_is_the_sum_of_the_two_remainders`). The join is the reading `R = |Y|`, `P = Y.q`,
+   `r = |q|`, `1/d_i = 1/sqrt(R^2 + 2 alpha P + alpha^2 r^2)`,
+   `1/d_j = 1/sqrt(R^2 - 2 beta P + beta^2 r^2)` (the checked squared-distance identities), and
+   that the Taylor claims at `a = alpha` and at `a = beta` with `-P` are the four givens of the
+   sum. `-R r <= P <= R r` is checked by Lagrange's identity for two vectors read as `Y`, `q`.
 3. The hypotheses `R >= 8 r` and `R >= 2 h^2/(G M)` hold at every turn beyond S1. This is quoted from
    `fact_what_is_left` through the docstrings of `at_a_turn_the_pair_keeps_back` and
    `a_far_body_has_little_motion_at_a_turn`. It was not re-read there.
@@ -101,7 +108,9 @@ since the Hessian of `1/|x|` is `(3 x x^T - |x|^2 I)/|x|^5` with eigenvalues `2/
 
 (T1) uses `B_k alpha beta = G m_k n`. (T2) uses `alpha beta <= 1/4` and `rho <= 1`. This is the exact
 bound. It is not compared with a "2 G m_k a^2/(R-a)^3"-type bound: the constants differ in mass units
-(`G m_k n` against `G m_k`), so no ordering is claimed. We state T1 and T2 and do not use the factor 2. Chem: `tide_is_small` (sorry).
+(`G m_k n` against `G m_k`), so no ordering is claimed. We state T1 and T2 and do not use the factor 2. Chem: `tide_is_small` checks T1 (with `rho` for
+`R - max(alpha, beta) r`, and for every smaller `rho` above 0). The second rate is bounded as here:
+`g'' = (3 (P + t r^2)^2 - r^2 D) / D^(5/2)` with `(P + t r^2)^2 <= r^2 D` and `D >= rho^2`.
 Float check (evidence, not proof): 200000 random draws with `R/r` in [8, 200], masses in [0.05, 5]:
 the largest `|tau| / (T1 bound)` was 0.992, never above 1.
 
@@ -173,17 +182,15 @@ constants are `B = min_k B_k` (diameter to margin) and `Bmax = max_k B_k` (margi
 
 - `jacobi_split`: the exact energy split. Now checked through the vector lemmas of section 1; the
   naming of the physical pieces is the remaining join by reading.
-- `tide_is_small`: the second-order Taylor remainder with the Hessian bound, still a sorry. The
-  function is `(R^2 + 2 t (Y.q) + t^2 r^2)^(-1/2)`, a reciprocal square root, so it is neither a
-  polynomial nor a rational function. The merged `taylor_bound` refuses it before it is stated. A
-  chemlean rule for a non-polynomial scalar remainder (with its part in `certificates.py`, its
-  tests and an ADR) is needed; the vector identities do not supply this analytic step.
+- `tide_is_small`: checked. The function `(R^2 + 2 t (Y.q) + t^2 r^2)^(-1/2)` is a reciprocal
+  square root; totum's `taylor_bound` takes it since ADR 50, with the help claims of each runner
+  (`D >= rho^2`, `sqrt(D) >= rho`, `(P + t r^2)^2 <= r^2 D`, and two bounds on powers of
+  `1/sqrt(D)`) shown inside. What is read is join 2 above.
 - Join 3: that `R >= 8 r` and `R >= 2 h^2/(G M)` hold at each turn beyond S1. This is the content of
   `fact_what_is_left`, not re-proved here. M2 itself (carrying `D` across changes of pair) is not
   addressed: this lemma only turns margin into diameter and back.
 
-The child is therefore not closed. A checked vector split is not a proof of the tide remainder.
+The child has no sorry left. It is not closed until an independent reader checks the joins.
 
-Check: `uv run chemlean three_bodies/leaves/m2-turn-margin-formula.chem.py` reports 14 theorems,
-1 on sorry, 9 on assumptions (so 4 proved outright). `--sorries` lists exactly `tide_is_small`.
-The proofs run `--proofs` writes 13 certificates, checked again.
+Check: `uv run totum three_bodies/leaves/m2-turn-margin-formula.totum.py` reports 19 theorems,
+none on sorry, 13 on assumptions. It takes about 4.5 minutes, nearly all of it the Taylor bound.

@@ -3,7 +3,7 @@
 Shared join **25** of the H cluster. Type: arithmetic / J-coordinates. It closes, once, the unit
 conversion that the H4 pullback uses in `v = (C - sigma p)/p^2`, and the resulting refutation of the
 task's condition `d >= K'' p^4`. Program:
-[h6-shared-join-25-h-unit-conversion-refutes-p4.chem.py](h6-shared-join-25-h-unit-conversion-refutes-p4.chem.py).
+[h6-shared-join-25-h-unit-conversion-refutes-p4.totum.py](h6-shared-join-25-h-unit-conversion-refutes-p4.totum.py).
 
 **Status: proved. No `sorry`, no join made only by reading, no open reduction, no missing case.**
 Every algebraic step is exact and is checked by the companion program for every case. The one step
@@ -69,7 +69,7 @@ Only one consumer is listed in the task.
     exclusion cutoff is `d >= h_* = exp(-a/p^3)`.
   - **Sections 3 to 5** supply the route-B structure quoted in section E: the two end tests have
     `p`-only smallness conditions and `d`-only range conditions.
-  - **Its companion program** (`h4-k4-cnew-traverse-end-energy-tests.chem.py`), read from the
+  - **Its companion program** (`h4-k4-cnew-traverse-end-energy-tests.totum.py`), read from the
     header through the energy section and again at the unit theorem: line 458,
     `the_task_test_d_above_kpp_p4_has_the_wrong_units`, checks `p**5 <= p**3`,
     `p**4 <= p**3`, `5 - 2 == 3` and `7 - 2 == 5`. The present leaf proves the sharper exact
@@ -81,7 +81,7 @@ Only one consumer is listed in the task.
 
 * **h4-k4-cnew-traverse-end-energy-tests.md**: **read in full**, all 303 lines. Used for the
   consumer instance and the route-B structure.
-* **h4-k4-cnew-traverse-end-energy-tests.chem.py**: **read**: header (lines 1 to 60), the unit
+* **h4-k4-cnew-traverse-end-energy-tests.totum.py**: **read**: header (lines 1 to 60), the unit
   theorem (lines 458 to 467), the straddle theorem (lines 473 to 481), and the named-input
   section (lines 486 to 500). The unread parts are the scalar energy algebra, which is not a
   premise here.
@@ -89,7 +89,7 @@ Only one consumer is listed in the task.
   arithmetic is in the verdict item 1 (lines 13 to 16) and section 6 (lines 175 to 176); section 5
   (the table, lines 154 to 169) records the unweighted `O(p^6)` row whose ceiling is `s < 4`, which
   is where `p^4` belongs. Section 7 is the remaining-obligations list.
-* **r3-k4-cnew-h4-pullback.chem.py**: **read**: header (lines 1 to 22) and
+* **r3-k4-cnew-h4-pullback.totum.py**: **read**: header (lines 1 to 22) and
   `the_task_test_p5_inside_dp2_needs_d_above_p3_not_p4` (lines 28 to 32), which checks
   `5 - 2 == 3`, `4 + 2 > 5`, `7 - 2 == 5`.
 * **[Note 185](../notes/185-b-shrinking-band.md)**: sections 1, 2 and 5, and the end of section 4,
@@ -218,10 +218,10 @@ and the claim `d >= K'' p^4` is refuted rather than assumed.
 
 ## What is strict, and what remains
 
-* **Program.** `uv run chemlean` on the companion program: `ok (10 theorems; resting 9 on
+* **Program.** `uv run totum` on the companion program: `ok (10 theorems; resting 9 on
   assumptions)`. The 9 are the `with given` every-case hypotheses (`p > 0`, the defining equations,
   the antecedent inequality), not open obligations, exactly as in the consumer's program. There is
-  **no `sorry`**: `uv run chemlean --sorries` lists nothing. There is no open reduction.
+  **no `sorry`**: `uv run totum --sorries` lists nothing. There is no open reduction.
 * **No read join.** The arithmetic rests on no note or leaf. The consumer is read to identify the
   instance, and the route-B structural claim in E is a reading of the consumer's own derivation;
   the algebraic refutation F does not depend on it. Note 185 is read only for the exponential
@@ -235,13 +235,13 @@ and the claim `d >= K'' p^4` is refuted rather than assumed.
 ## Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h6-shared-join-25-h-unit-conversion-refutes-p4.chem.py
-uv run chemlean --sorries three_bodies/leaves/h6-shared-join-25-h-unit-conversion-refutes-p4.chem.py
-uv run ruff check three_bodies/leaves/h6-shared-join-25-h-unit-conversion-refutes-p4.chem.py
-uv run ruff format --check three_bodies/leaves/h6-shared-join-25-h-unit-conversion-refutes-p4.chem.py
+uv run totum three_bodies/leaves/h6-shared-join-25-h-unit-conversion-refutes-p4.totum.py
+uv run totum --sorries three_bodies/leaves/h6-shared-join-25-h-unit-conversion-refutes-p4.totum.py
+uv run ruff check three_bodies/leaves/h6-shared-join-25-h-unit-conversion-refutes-p4.totum.py
+uv run ruff format --check three_bodies/leaves/h6-shared-join-25-h-unit-conversion-refutes-p4.totum.py
 ```
 
-`chemlean` -> `ok (10 theorems; resting 9 on assumptions)`; `--sorries` lists nothing;
+`totum` -> `ok (10 theorems; resting 9 on assumptions)`; `--sorries` lists nothing;
 `ruff check` -> `All checks passed!`; `ruff format --check` -> `1 file already formatted`. Only the
 two files of this leaf were written; no other file was edited. `--sorries` on
-`general_theorem.chem.py` was not run: this leaf edits no file that program imports. No float run.
+`general_theorem.totum.py` was not run: this leaf edits no file that program imports. No float run.

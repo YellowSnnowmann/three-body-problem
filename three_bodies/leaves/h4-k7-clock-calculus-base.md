@@ -53,9 +53,9 @@ discharged, and they are not.
   the family is an audit of the six direct leaves, the eleven r3 clock leaves and the note-89
   setting, as they stand. A later edit means re-reading. A reading, not a missing step.
 * **R2. Reading of the prover's sources.** The obstruction (section 7), including the claim that a
-  `gronwall`/`lasts` propagation is a chemlean theorem while a differential identity is not, is read
+  `gronwall`/`lasts` propagation is a totum theorem while a differential identity is not, is read
   off `docs/specs/language.md`, `every-case.md`, `growth.md`, `certificates.md`,
-  `src/chemlean/certificates.py`, `claims.py`, `functions.py` and `src/lib/foundations/calculus.chem.py`
+  `src/totum/certificates.py`, `claims.py`, `functions.py` and `src/lib/foundations/calculus.totum.py`
   at commit `4146822e2549f0246450a944471415f184ac6971` (none modified). A claim about the tool.
 * **R3. Reading of the boundary.** That the chain's analytic uses split exactly into "declared-rate
   propagation" (checkable) and "differential identity / existence" (not) is a reading of the
@@ -69,10 +69,10 @@ discharged, and they are not.
 > `C^1` function with zero derivative on an interval is constant"; the inverse function theorem;
 > continuity of `rho`, `R` and the gaps; the intermediate value theorem; and `cos^2 + sin^2 = 1` with
 > every unit vector equal to `(cos u, sin u)`. Each is applied only to functions shown `C^1` or `C^2`.
-> chemlean has no integral or derivative, so these cannot be machine-checked.
+> totum has no integral or derivative, so these cannot be machine-checked.
 
 Call `L` the first-sentence list. **(i) Completeness:** "the complete list of non-derived inputs
-*is* `L`." **(ii) The tool boundary:** "chemlean has no integral or derivative, so these cannot be
+*is* `L`." **(ii) The tool boundary:** "totum has no integral or derivative, so these cannot be
 machine-checked." The lemma is the conjunction. The previous pass refuted (i) and treated (ii) as
 true. This file agrees on (i), sharpens (ii) into an exact boundary (sections 3 to 5), and refuses
 the previous reduction's minimality claim (section 6).
@@ -112,7 +112,7 @@ and whose *propagation* — rate bound in, integral bound out — is the prover'
 `a_rate_below_a_bound_gives_a_gronwall_band` (a `gronwall` with `K = 0`: from `g' = r <= M` and
 `g < a` at the start, `g < a + M t`) and `a_rate_bounded_below_keeps_the_quantity_above_a_line` (a
 `lasts`: from `g' = r >= -M`, `M >= 0`, `g + M t` never falls). Both are `ok`. **The negative
-controls fail**, so neither is vacuous: remove `r >= -M` and chemlean answers
+controls fail**, so neither is vacuous: remove `r >= -M` and totum answers
 `cannot show that 'g + t M >= 0' does not fall: its change is r + M`; remove `r <= M` and it answers
 `where '- g + E a + W' is 0, its change can be below zero, as for r = 100, ...`. So the rate
 hypothesis is genuinely consumed, and the propagation is genuinely proved.
@@ -120,7 +120,7 @@ hypothesis is genuinely consumed, and the propagation is genuinely proved.
 **What this refutes.** The previous pass, accepting clause (ii), named `C2` (the "derivative and
 integral rules") as part of the uncheckable residue. In fact the *only* uncheckable content of `C2`
 is that `rho' = -2 u.T` — the differential *identity*; once the rate is declared, the FTC/mean-value
-*propagation* is a chemlean theorem. So clause (ii), read as "the clock's use of the FTC and the mean
+*propagation* is a totum theorem. So clause (ii), read as "the clock's use of the FTC and the mean
 value inequality cannot be machine-checked", is **false**; and the named `sorry` shrinks from all of
 `C` to the identities plus existence plus the general theorems.
 
@@ -152,7 +152,7 @@ that the previous list never separated: **`L0` is not calculus, is not in `L`, a
 Putting sections 3 and 4 together, every analytic input the clock layer uses falls on exactly one
 side.
 
-**Machine-checkable (chemlean carries it, no `sorry`):**
+**Machine-checkable (totum carries it, no `sorry`):**
 
 * `L0` — the ordered-field and Euclidean algebra: Cauchy-Schwarz, the Lagrange identity, the
   triangle inequality, the segment parametrisation, and every exactly-rational consequence.
@@ -237,7 +237,7 @@ Neither list is widened or weakened by the other.
 
 Read at commit `4146822e2549f0246450a944471415f184ac6971` (none modified):
 `docs/specs/language.md`, `every-case.md`, `growth.md`, `certificates.md`,
-`src/chemlean/certificates.py`, `claims.py`, `functions.py`, `src/lib/foundations/calculus.chem.py`.
+`src/totum/certificates.py`, `claims.py`, `functions.py`, `src/lib/foundations/calculus.totum.py`.
 
 * **A theorem is a Boolean combination of comparisons.** A comparison is between sums of products of
   *atoms* with exact rational coefficients; `certificates.py` `_read_atoms` accepts exactly `name`
@@ -273,9 +273,9 @@ Read at commit `4146822e2549f0246450a944471415f184ac6971` (none modified):
    global-floor J1 (note-95 Jacobi setting), J2 (h12 (i)/(ii), t = 0 data), J3 (first-exit
    bootstrap S3), and the windowed-eccentricity join A. The direct leaves **carry** them as their
    own read joins, not discharged; this calculus leaf neither checks nor discharges them.
-5. **Still not machine-closeable.** No edit to the `.chem.py` can check `A`; a repair would be a
-   chemlean rule for derivatives and integrals, with certificate, tests and an ADR, as a separate
-   pull request (chemlean may not be modified here).
+5. **Still not machine-closeable.** No edit to the `.totum.py` can check `A`; a repair would be a
+   totum rule for derivatives and integrals, with certificate, tests and an ADR, as a separate
+   pull request (totum may not be modified here).
 
 ## 9. Sources, and whether they were read
 
@@ -298,9 +298,9 @@ Read at commit `4146822e2549f0246450a944471415f184ac6971` (none modified):
   (A1, A4, A5) are hypotheses and Kepler algebra, not calculus.
 * [h4-k7-clock-calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md): **read**. It proves a
   sufficient list `B1..B9`; this file asks the sharper question and separates the checkable pieces.
-* chemlean checkout, **all read and none modified**, at commit `4146822`: `docs/specs/language.md`,
-  `every-case.md`, `growth.md`, `certificates.md`; `src/chemlean/certificates.py`, `claims.py`,
-  `functions.py`; `src/lib/foundations/calculus.chem.py`. The `gronwall`/`lasts` claims are checked by
+* totum checkout, **all read and none modified**, at commit `4146822`: `docs/specs/language.md`,
+  `every-case.md`, `growth.md`, `certificates.md`; `src/totum/certificates.py`, `claims.py`,
+  `functions.py`; `src/lib/foundations/calculus.totum.py`. The `gronwall`/`lasts` claims are checked by
   running the prover, not by this reading.
 * [note 89](../notes/89-b-binary-clock.md): **read** only as the setting quoted by the leaves; no step
   rests on it. Hartman, Stiefel-Scheifele, Rudin, Archimedes, Niven: quoted by siblings; **not read**,
@@ -329,9 +329,9 @@ Read at commit `4146822e2549f0246450a944471415f184ac6971` (none modified):
 All in this worktree (`worktrees/h-polar-leaves`, branch `h-polar-leaves`).
 
 ```
-uv run chemlean three_bodies/leaves/h4-k7-clock-calculus-base.chem.py
+uv run totum three_bodies/leaves/h4-k7-clock-calculus-base.totum.py
  -> not finished (10 theorems; resting 1 on sorry, 5 on assumptions)   EXIT=0
-uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-calculus-base.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k7-clock-calculus-base.totum.py
  -> same line, then exactly one gap: line 202 theorem
     'the_identities_and_the_existence_are_the_gap'                       EXIT=0
 uv run ruff check ... -> All checks passed!
@@ -349,5 +349,5 @@ discharged in the prose. **Negative controls** (separate probe programs, not in 
 `r >= -M` gives `cannot show that 'g + t M >= 0' does not fall: its change is r + M`; dropping
 `r <= M` from the `gronwall` gives `where '- g + E a + W' is 0, its change can be below zero, as for
 r = 100, ...`. So the propagation theorems are used, and non-vacuous. The full test suite,
-repo-wide `ruff`, and `--sorries` on `general_theorem.chem.py` were not run; they belong to the
+repo-wide `ruff`, and `--sorries` on `general_theorem.totum.py` were not run; they belong to the
 final judge.

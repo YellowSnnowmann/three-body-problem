@@ -2,8 +2,8 @@
 
 Lemma `r3-k1-data-outer-relative-chart`, kind new-math. Serves
 `r2-g2-normal-form-domain-contains-arc` (the join N0).
-Program: [r3-k1-data-outer-relative-chart.chem.py](r3-k1-data-outer-relative-chart.chem.py).
-`uv run chemlean` on it passes. `--sorries` says "not finished (8 theorems; resting 1 on sorry)"
+Program: [r3-k1-data-outer-relative-chart.totum.py](r3-k1-data-outer-relative-chart.totum.py).
+`uv run totum` on it passes. `--sorries` says "not finished (8 theorems; resting 1 on sorry)"
 and lists five named gaps (section 8).
 
 **Status: refuted.** The claim as written is false, in three separate ways. Each has an exact

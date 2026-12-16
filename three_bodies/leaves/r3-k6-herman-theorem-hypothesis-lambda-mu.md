@@ -1,7 +1,7 @@
 # r3-k6-herman-theorem-hypothesis-lambda-mu: what "lambda = 1, mu = 0" in Herman's table A.2 really is
 
 Serves k6-herman, kind textbook. Program:
-[r3-k6-herman-theorem-hypothesis-lambda-mu.chem.py](r3-k6-herman-theorem-hypothesis-lambda-mu.chem.py)
+[r3-k6-herman-theorem-hypothesis-lambda-mu.totum.py](r3-k6-herman-theorem-hypothesis-lambda-mu.totum.py)
 (13 theorems, none false; 3 rest on `sorry`, 1 on a `given`).
 
 **Verdict: reduced. The question as posed is ill-posed, and A.2 splits into two halves.**
@@ -279,7 +279,7 @@ needs lambda(psi) = 1 already. Circular as it stands.
 
 ## 9. What the program checks
 
-    uv run chemlean three_bodies/leaves/r3-k6-herman-theorem-hypothesis-lambda-mu.chem.py
+    uv run totum three_bodies/leaves/r3-k6-herman-theorem-hypothesis-lambda-mu.totum.py
     -> not finished (13 theorems; resting 3 on sorry, 1 on assumptions)
 
 - `two_minus_t_times_t_is_at_most_one` (rests on its `given` t < 2), `..._below_one_off_one`.
@@ -298,14 +298,14 @@ needs lambda(psi) = 1 already. Circular as it stands.
 
 The second-source chain itself rests on that leaf's joins, which are not sorries in its program.
 
-**A chemlean observation, not acted on.** Written with `given(big + 4 * c > 0, ...)`, the inequality
+**A totum observation, not acted on.** Written with `given(big + 4 * c > 0, ...)`, the inequality
 lemmas of Lemma O failed with counterexamples that break the `given`. The failures moved between
 theorems from run to run: the first such theorem in a file failed, and identical later copies passed.
 This is a refusal, not a false pass. I checked that a false variant is still rejected. So I wrote the
 lemmas without `given`, as identities in free parameters (x2 = g2 + d^2, cross term
-(big/4)(1 - q)/(1 + q) with q > 0). The chemlean checkout was not touched. Someone should look at it there.
+(big/4)(1 - q)/(1 + q) with q > 0). The totum checkout was not touched. Someone should look at it there.
 
-I did not run `--sorries` on `general_theorem.chem.py`, changed no other file, and ran no ruff or
+I did not run `--sorries` on `general_theorem.totum.py`, changed no other file, and ran no ruff or
 full test suite (as instructed).
 
 ## 10. Corrected statements

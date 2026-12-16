@@ -1,4 +1,4 @@
-"""Ask `any_start.chem.py` about starts drawn at random, with nothing special about them.
+"""Ask `any_start.totum.py` about starts drawn at random, with nothing special about them.
 
 The families of `map_tree.py` are tidy: masses that are mostly alike, and places in rows. Here each
 number is drawn. A start has

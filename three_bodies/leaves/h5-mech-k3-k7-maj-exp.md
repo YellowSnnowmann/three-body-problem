@@ -3,7 +3,7 @@
 Serves `k7-clock` through the sharp majorant of
 [h4-k7-clock-lifted-hit](h4-k7-clock-lifted-hit.md) section 6.3, equation (16). The
 obligation is a single exact polynomial identity in the symbols `u, A, lam`. It is
-checked in [h5-mech-k3-k7-maj-exp.chem.py](h5-mech-k3-k7-maj-exp.chem.py).
+checked in [h5-mech-k3-k7-maj-exp.totum.py](h5-mech-k3-k7-maj-exp.totum.py).
 
 **Status: proved.** The program checks every step exactly (`show`, rational
 coefficients, no `given`, no `sorry`, no float). There is no case split to leave
@@ -24,7 +24,7 @@ that reading; it is true for arbitrary `u, A, lam`.
 
 The parent applies the inequality `1/(1-y) <= 1 + y + 2 y^2` (for `y <= 1/2`) at
 `y = A + 8 lam u`. That inequality is checked separately, in
-[h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) as
+[h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) as
 `one_over_one_minus_y_below_quadratic`. It is **not** a premise of (K3): (K3) is the
 purely multiplicative step that follows it, and holds unconditionally.
 
@@ -77,7 +77,7 @@ which is (K3). Program: `maj_expansion`, stated in exactly the form (K3).
 
 That is a complete proof. The three program theorems are the three displayed
 equalities, and each is an exact polynomial identity in `u, A, lam` that the
-chemlean prover checks by expanding both sides over the rationals. No step is a
+totum prover checks by expanding both sides over the rationals. No step is a
 reduction, none is conditional, and no case is dropped: a polynomial identity that
 holds symbolically holds for all values, with no domain restriction needed.
 
@@ -95,9 +95,9 @@ values, so no coefficient is read off by hand and no cross term is lost.
 
 ## 4. Checks
 
-`uv run chemlean three_bodies/leaves/h5-mech-k3-k7-maj-exp.chem.py` prints
-`three_bodies/leaves/h5-mech-k3-k7-maj-exp.chem.py: ok (3 theorems)`.
-`uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-k7-maj-exp.chem.py`
+`uv run totum three_bodies/leaves/h5-mech-k3-k7-maj-exp.totum.py` prints
+`three_bodies/leaves/h5-mech-k3-k7-maj-exp.totum.py: ok (3 theorems)`.
+`uv run totum --sorries three_bodies/leaves/h5-mech-k3-k7-maj-exp.totum.py`
 prints `ok (3 theorems)` and lists no `sorry`. `uv run ruff check` and
 `uv run ruff format --check` pass on the chem file.
 

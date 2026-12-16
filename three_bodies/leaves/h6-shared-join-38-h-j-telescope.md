@@ -7,13 +7,13 @@ sections because `end_j = start_{j+1}`. The consumer's program checks one three-
 instance, four section values, and its theorem says "the general case is the same sum" without a
 general proof. This file proves it once, for every `N`, by the finite induction of the task.
 
-Program: [h6-shared-join-38-h-j-telescope.chem.py](h6-shared-join-38-h-j-telescope.chem.py).
-`uv run chemlean` on it says "ok (6 theorems; resting 2 on assumptions)".
+Program: [h6-shared-join-38-h-j-telescope.totum.py](h6-shared-join-38-h-j-telescope.totum.py).
+`uv run totum` on it says "ok (6 theorems; resting 2 on assumptions)".
 `--sorries` lists no `sorry`. `uv run ruff check` and `uv run ruff format --check` pass.
 
 **Verdict: independently strict.** A second Sonnet agent returned `sound`, `strict_closed=true`,
 and fresh coordinator checks passed. Every step of the induction is shown below, and the general induction is
-checked by chemlean's `repeats` rule (proof by induction over any number of steps). There is no
+checked by totum's `repeats` rule (proof by induction over any number of steps). There is no
 `sorry`, no new join made by reading, and no open reduction. The statement is an **implication**:
 its one hypothesis is H-SECT, `delta(end_j) = delta(start_{j+1})`, the consecutive-section
 identity the consumer already states. H-SECT is not proved or re-derived here; it is the
@@ -161,8 +161,8 @@ consumer's (8.2), not a new claim about `v`.
 
 ## How the program carries the induction
 
-Chemlean has a rule `repeats` that proves a claim by induction over any number of steps
-(chemlean's `docs/specs/every-case.md`, "Any number of steps"). The program uses it with three
+Totum has a rule `repeats` that proves a claim by induction over any number of steps
+(totum's `docs/specs/every-case.md`, "Any number of steps"). The program uses it with three
 changing numbers and two numbers that are new at each step:
 
     state after j circuits:  acc  = sum_{i<j} (delta(end_i) - delta(start_i))
@@ -223,7 +223,7 @@ theorems rest on nothing but their own numbers.
   **read in full**, all 12 sections, the sources list, the joins list and the checks. The
   relevant places are section 2 (the definition of `delta` and `D0`), section 8 (displays (8.1)
   and (8.2)), section 10 (the consequences), and section 12 (what still blocks strict closure).
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read**, in particular `the_ripple_increments_telescope_over_any_number_of_circuits`, the
   section 6 comment and theorem `the_total_shift_in_v_is_bounded_by_the_two_end_values`.
 * [h6-shared-join-21-h-xi4-le-xi3-correction](h6-shared-join-21-h-xi4-le-xi3-correction.md):
@@ -231,7 +231,7 @@ theorems rest on nothing but their own numbers.
   that a finite-algebra join may report strict closure while the tree's independent second-agent
   recheck is still owed.
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule.
-* chemlean `docs/specs/language.md` (the words `unknown`, `given`, `show`, `repeats`) and
+* totum `docs/specs/language.md` (the words `unknown`, `given`, `show`, `repeats`) and
   `docs/specs/every-case.md` ("Any number of steps"): **read** before writing the program.
 * **No note of this tree and no paper was read for this leaf.** Nothing rests on note 183. The
   consumer supplies the statement and the H-SECT hypothesis, and h6-21 supplies the format;
@@ -267,16 +267,16 @@ consumer strict.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-38-h-j-telescope.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-38-h-j-telescope.totum.py
     # ok (6 theorems; resting 2 on assumptions), exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-38-h-j-telescope.chem.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-38-h-j-telescope.totum.py
     # ok (6 theorems; resting 2 on assumptions), exit 0; no sorry listed
 
-    uv run ruff check three_bodies/leaves/h6-shared-join-38-h-j-telescope.chem.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-38-h-j-telescope.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-38-h-j-telescope.chem.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-38-h-j-telescope.totum.py
     # 1 file already formatted, exit 0
 
 The negative control used to confirm that the induction checks its step: a copy with the step
@@ -284,9 +284,9 @@ The negative control used to confirm that the induction checks its step: a copy 
 failing state `acc = -10, d0 = 0, end = -1000, nxt = -1000, at = -10, last = -10` (exit 1). The
 copy was made and removed outside the worktree; no other file was edited.
 
-The full pytest suite and `general_theorem.chem.py --sorries` were not run: this leaf imports
+The full pytest suite and `general_theorem.totum.py --sorries` were not run: this leaf imports
 nothing it edits and changes no shared program. Only the two owned files, this `.md` and its
-`.chem.py`, were written; no chemlean source, no consumer and no other leaf was edited; nothing
+`.totum.py`, were written; no totum source, no consumer and no other leaf was edited; nothing
 was committed.
 
 ## What is not claimed
@@ -297,4 +297,4 @@ was committed.
 * Not the consumer's `D0 v` normalisation, its `p^2` division, its class-C consequences, or its
   part (v) beyond the telescoping.
 * Not any statement about `N = 0`, about infinitely many circuits, or about a limit.
-* No new chemlean rule is needed or proposed; `repeats` is an existing rule.
+* No new totum rule is needed or proposed; `repeats` is an existing rule.

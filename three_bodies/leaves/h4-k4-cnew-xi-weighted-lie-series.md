@@ -1,7 +1,7 @@
 # h4-k4-cnew-xi-weighted-lie-series
 
 Round-3 escalation leaf, serves core k4-cnew. Kind: new-math. **Fourth** attack on J-xi.
-Program: [h4-k4-cnew-xi-weighted-lie-series.chem.py](h4-k4-cnew-xi-weighted-lie-series.chem.py).
+Program: [h4-k4-cnew-xi-weighted-lie-series.totum.py](h4-k4-cnew-xi-weighted-lie-series.totum.py).
 
 J-xi is the load-bearing hypothesis of [r3-k4-cnew-h4-pullback](r3-k4-cnew-h4-pullback.md)
 (its section 7 item 1) and the `S-xi` of [h4-k4-cnew-d-uniform-a1](h4-k4-cnew-d-uniform-a1.md):
@@ -18,24 +18,24 @@ from "two textbook inputs" to **one irreducible analytic step, analyticity**.
 **proved-conditional; strict closure no.** Every row of J-xi — inner `O(p^6 xi^3)`, `N` and `zeta`
 `O(p^7 xi^4)`, `xi` `O(p^7 xi^5)`, `U = -<Psi> + O(p^12 xi^3)`, `F = O(exp(-b0/p^3) xi^3)`,
 constants free of `d` — is proved from the chart's explicit structure. Conditionality is analysis
-only, and of the two named inputs **exactly one is beyond chemlean**:
+only, and of the two named inputs **exactly one is beyond totum**:
 
 * **A-Cauchy (irreducible).** Cauchy's estimate: a holomorphic function on a fixed tube has its
   first two derivatives bounded by its `C^1` norm at cost one inverse of the fixed domain margin
-  `delta_0`. chemlean has no rule for a holomorphic function or for a derivative bound, so it
-  cannot state or check this. It is the only step of J-xi that no chemlean rule reaches.
+  `delta_0`. totum has no rule for a holomorphic function or for a derivative bound, so it
+  cannot state or check this. It is the only step of J-xi that no totum rule reaches.
 * **A-flow (standard, in principle expressible).** The flow of the chart's analytic Hamiltonian
   field `X_G` exists for `|v| <= 1`, stays in the fixed tube, is holomorphic and canonical,
   preserves `{xi = 0}`, and displaces every point by at most `sup|X_G|` over unit time. This is
-  Picard–Lindelöf plus a Gronwall displacement bound; chemlean's `gronwall` rule and its
+  Picard–Lindelöf plus a Gronwall displacement bound; totum's `gronwall` rule and its
   `reaches`/`arrival` bonds formalize exactly this kind of statement
-  ([growth.md](../../../chemlean/docs/specs/growth.md), [orbits.md](../../../chemlean/docs/specs/orbits.md)).
+  ([growth.md](../../../totum/docs/specs/growth.md), [orbits.md](../../../totum/docs/specs/orbits.md)).
   It is recorded as a named input rather than encoded, because the displacement bound still needs
   the Lipschitz constant of `X_G`, which is A-Cauchy.
 
 So the honest reading is: **the analyticity A-Cauchy is the obstruction to strict closure;
-A-flow is standard ODE theory of the kind chemlean already handles.** The previous attack called
-both "textbook analysis that chemlean cannot express"; that is too strong for A-flow.
+A-flow is standard ODE theory of the kind totum already handles.** The previous attack called
+both "textbook analysis that totum cannot express"; that is too strong for A-flow.
 
 **What is new here (the fourth attack, beyond the third).**
 
@@ -47,7 +47,7 @@ both "textbook analysis that chemlean cannot express"; that is too strong for A-
    **explicit** `d`-free constant, and the tail after `m` steps is `O(p^{6+3m})`. The halving of
    note 52 section 3 is kept only as a cross-check (section 6).
 2. **The obstruction is sharpened** to one irreducible analytic step (A-Cauchy), with the reason
-   stated in chemlean's own terms (section 9).
+   stated in totum's own terms (section 9).
 3. Two descriptive slips of the third attack are corrected: the order gain per step is
    `+3` in `p` (weights `6, 9, 12, ...`), which the third attack's halving did not exhibit; and
    the conjugate momentum of `Yt` is `(rho/p) zeta`, a fixed multiple of `zeta`, not "`rho zeta`
@@ -417,23 +417,23 @@ apply verbatim; the inverse displaces inner entries by `O(p^6 xi^3)`, `N`, `zeta
 
 ## 9. The named steps, and the obstruction, stated precisely
 
-The program has exactly two `sorry`. **Exactly one is beyond chemlean.**
+The program has exactly two `sorry`. **Exactly one is beyond totum.**
 
 * **A-Cauchy (irreducible).** For `f` holomorphic on a polydisc of polyradius `r`,
   `|partial_i f(z_0)| <= sup_{P} |f| / r_i` (Cauchy integral formula). Used in Lemma G items 2 to 4:
   on the fixed tube a first derivative costs `C/delta_0`. Its consequence
   `sup|h| <= sup|xi^3 h| / r_xi^3` is **not** used; that division is replaced by the space `V`.
-  **This is the obstruction to strict closure.** chemlean's rules are exact arithmetic, radicals,
+  **This is the obstruction to strict closure.** totum's rules are exact arithmetic, radicals,
   quantities with bounds, symbolic unknowns with `given`/`show`, worlds with rules, and the
   `gronwall`/`lasts`/`reaches` estimates; **none** can state "a holomorphic function's derivative is
-  bounded by its sup over a fixed tube." So no chemlean program closes J-xi without a new proof
+  bounded by its sup over a fixed tube." So no totum program closes J-xi without a new proof
   rule for analyticity — a change outside this leaf ([CLAUDE.md](../../CLAUDE.md)).
 * **A-flow (standard).** For the chart's analytic Hamiltonian field `X_G` with `||G|| <= delta_0`,
   the flow `(s, z) -> Phi_s(z)` exists for `|s| <= 1`, is holomorphic in `z`, stays in the tube, is
   canonical, and preserves `{xi = 0}`; the displacement over one unit of time is at most `sup|X_G|`
   (Gronwall). Picard–Lindelöf, canonicality, and a Gronwall bound. Its **estimate** content is the
-  kind of statement chemlean's `gronwall` rule and `reaches`/`arrival` bonds formalize
-  ([growth.md](../../../chemlean/docs/specs/growth.md), [orbits.md](../../../chemlean/docs/specs/orbits.md));
+  kind of statement totum's `gronwall` rule and `reaches`/`arrival` bonds formalize
+  ([growth.md](../../../totum/docs/specs/growth.md), [orbits.md](../../../totum/docs/specs/orbits.md));
   its Lipschitz constant is the A-Cauchy input. It is recorded rather than encoded because doing so
   is a separate (large) piece of formalization and does not change the bottom line.
 
@@ -460,22 +460,22 @@ its one unexplained step is analyticity, which is standard. The binding statemen
 
 ## 11. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-xi-weighted-lie-series.chem.py`: "not finished (32
-theorems; resting 2 on sorry, 10 on assumptions)". `uv run chemlean --sorries` on it lists exactly
+`uv run totum three_bodies/leaves/h4-k4-cnew-xi-weighted-lie-series.totum.py`: "not finished (32
+theorems; resting 2 on sorry, 10 on assumptions)". `uv run totum --sorries` on it lists exactly
 `T_Cauchy`, `T_flow`, and nothing else. The 10 "on assumptions" are the `given` hypotheses of the
 scalar identities. `uv run ruff check` and `uv run ruff format --check` on the program pass.
-`--sorries` on `general_theorem.chem.py` was **not run**: this leaf edits no file that program
+`--sorries` on `general_theorem.totum.py` was **not run**: this leaf edits no file that program
 imports. The full test suite belongs to the final judge. No float run is used; no claim rests on a
 paper that was only quoted.
 
 ## 12. Escalation round: re-verification of the two named inputs
 
-An escalation pass re-ran the program and re-examined the two `sorry` against chemlean's own rule
-list. Results are unchanged: `uv run chemlean` reports "not finished (32 theorems; resting 2 on
+An escalation pass re-ran the program and re-examined the two `sorry` against totum's own rule
+list. Results are unchanged: `uv run totum` reports "not finished (32 theorems; resting 2 on
 sorry, 10 on assumptions)", `--sorries` lists exactly `T_Cauchy` and `T_flow`, and ruff `check` and
 `format --check` pass.
 
-The pass read [language.md](../../../chemlean/docs/specs/language.md) in full to settle whether the
+The pass read [language.md](../../../totum/docs/specs/language.md) in full to settle whether the
 two inputs are expressible. Its rule list is: exact arithmetic over fractions and roots thereof,
 exact amplitudes and turns, quantities with error bounds, molecules/reactions/mechanisms, `@law` and
 `@reduction`, symbolic `unknown` with `given`/`show`/`change`/`lasts`/`event`/`happens`/`settles`,
@@ -483,10 +483,10 @@ the `gronwall`/`joined`/`repeats`/`for_each_n` estimate rules, `world` with `@ru
 `arrival` orbit bounds, `measured`, and searches. **None** of them states a bound on the derivative of
 a holomorphic function, or the existence and analytic dependence of a flow. So:
 
-* **A-Cauchy is irreducible in chemlean.** No rule reaches it. Encoding it would be a new proof rule
+* **A-Cauchy is irreducible in totum.** No rule reaches it. Encoding it would be a new proof rule
   in the library, with its part in `certificates.py`, its tests and an ADR, and a pull request — a
-  change outside this leaf ([CLAUDE.md](../../CLAUDE.md): "A new rule of proof belongs in chemlean").
-  This is the single step of J-xi that no chemlean rule covers.
+  change outside this leaf ([CLAUDE.md](../../CLAUDE.md): "A new rule of proof belongs in totum").
+  This is the single step of J-xi that no totum rule covers.
 * **A-flow is standard ODE theory**, not separately encodable here: its displacement bound needs the
   Lipschitz constant of `X_G`, i.e. A-Cauchy, as section 9 records. It is the kind of statement the
   `gronwall` rule and the `reaches`/`arrival` bonds formalize, but the leaf does not encode it.

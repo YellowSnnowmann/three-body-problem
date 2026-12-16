@@ -4,8 +4,8 @@
 Group `m2-transfers`. Residual ids **m2-transfers-r38** (the pair-change sandwich with turn indices
 and `B_min`/`B_max`) and **m2-transfers-r37** (K3 margin-iff-diameter, including the switch
 end-state). Kind: integration. Program:
-[b4-m2-transfers-a2-pairchange-sandwich.chem.py](b4-m2-transfers-a2-pairchange-sandwich.chem.py)
-(run `uv run chemlean FILE` and `--sorries`).
+[b4-m2-transfers-a2-pairchange-sandwich.totum.py](b4-m2-transfers-a2-pairchange-sandwich.totum.py)
+(run `uv run totum FILE` and `--sorries`).
 
 **Status: proved-conditional.** The program is **sorry-free**: 36 theorems, 29 resting on the stated
 `given`s, 7 closed identities; `--sorries` lists nothing. This is the change from the first version
@@ -22,24 +22,24 @@ pointwise sandwich is derived on the spot, in two independent forms.
 * **Sharp, the stated constants.** The sharper `(275/686) B_k <= u R <= (345/343) B_k` needs two
   textbook facts of real analysis, hand-proved in section 3: the integral remainder of Taylor's
   formula (the tide bound) and the mean-value inequality for a vector field (the outer-acceleration
-  push bound). Chemlean, an exact real-algebraic prover, has no rule for either, so they enter the
+  push bound). Totum, an exact real-algebraic prover, has no rule for either, so they enter the
   program as the explicit `given`s of `A4` and `A5`, never as a `sorry`; every algebraic step around
   them is checked (`A1` to `A6`, `D3`, `D4`, `S1` to `S5`).
 
 The indexing (three-valued `B_n`, `c B_min <= u_n R_n <= C B_max` for any `c, C > 0`) and K3's two
 directions with the switch exclusion are elementary and self-contained. An independent soundness
 check has run and found no mathematical error. What remains conditional is: the Newtonian model (an
-assumption, section 2), the two hand-proved calculus facts `C1`/`C2` (section 3, which chemlean cannot
+assumption, section 2), the two hand-proved calculus facts `C1`/`C2` (section 3, which totum cannot
 machine-check), and the node hypotheses RETURN and H (section 6). `strict_closed` is **false**.
 
 ## 1. Sources, and whether they were read
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/leaves/c2-m1-a1-margin-iff-bounded-apocentres.md` / `.chem.py` | **read in full.** Its pointwise sandwich and its pair-change extension remark (`B_n` takes at most three values) are re-derived here, and its dependence on the sibling is removed. Its three sorries are textbook; the spectral-theorem one is replaced by a polynomial identity (`A1` to `A3`). |
+| `three_bodies/leaves/c2-m1-a1-margin-iff-bounded-apocentres.md` / `.totum.py` | **read in full.** Its pointwise sandwich and its pair-change extension remark (`B_n` takes at most three values) are re-derived here, and its dependence on the sibling is removed. Its three sorries are textbook; the spectral-theorem one is replaced by a polynomial identity (`A1` to `A3`). |
 | `three_bodies/leaves/r2-g4-ledger-K3-margin-from-diameter-bound.md` | **read in full.** Directions A and B, join 3 (the kink, left to M2), join 4, and the section `S1 = 8P/e`. Its claim A gives `104/441`; its claim B gives `R <= P/e + B_max/u*`. |
-| `three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.md` / `.chem.py` | **read in full.** Its two calculus `sorry`s and its apocentre/spin routes; its Hessian algebra is re-derived as `A1` to `A3`, its far constants as `D3`, `D4`. Its pointwise sandwich is **not** taken as input (unlike the first version of this leaf). |
-| `three_bodies/leaves/b4-m2-transfers-section-and-kink-repair.md` / `.chem.py` | **read in full.** It closes the same kink at the larger section `max(S1, 6b0, 2b0/delta)` with a `delta`-section and the Jacobi-radius strictness `R_{k'} > R_i, R_j`. Section 5.2 below shows `delta` is unnecessary for K3's literal `R`; the `delta` is needed only to identify `R` with `max_k R_k`. |
+| `three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.md` / `.totum.py` | **read in full.** Its two calculus `sorry`s and its apocentre/spin routes; its Hessian algebra is re-derived as `A1` to `A3`, its far constants as `D3`, `D4`. Its pointwise sandwich is **not** taken as input (unlike the first version of this leaf). |
+| `three_bodies/leaves/b4-m2-transfers-section-and-kink-repair.md` / `.totum.py` | **read in full.** It closes the same kink at the larger section `max(S1, 6b0, 2b0/delta)` with a `delta`-section and the Jacobi-radius strictness `R_{k'} > R_i, R_j`. Section 5.2 below shows `delta` is unnecessary for K3's literal `R`; the `delta` is needed only to identify `R` with `max_k R_k`. |
 | `three_bodies/leaves/m2-turn-margin-formula.md` | **read in full.** Formula F, the tide bound T1, and the size/margin conversion. |
 | `three_bodies/leaves/B-NONH-AUDIT.md`, group 7 (`m2-transfers`) | **read.** Fixes the ids r37, r38 and records that `c2-m1-a1`'s pair-change extension is "an unclaimed remark". |
 | `three_bodies/leaves/CORE-c2-m1.md`, section 2 | **read.** Confirms the sandwich form and that nothing reaches a rational start. |
@@ -306,7 +306,7 @@ is **sorry-free**.
 
 **Conditional on named inputs.** The sharp face (S) rests on the two textbook calculus facts `C1`
 (Taylor integral remainder) and `C2` (vector mean-value inequality), hand-proved in section 3 and
-entering the program as the `given`s of `A4` and `A5`; chemlean has no rule for either. The
+entering the program as the `given`s of `A4` and `A5`; totum has no rule for either. The
 elementary face (E) rests on **none** of this: it uses only the radial equation, the triangle
 inequality and Cauchy-Schwarz on the exact force, with no Taylor and no mean value. It is
 self-contained in the sense that it uses no external leaf, but it still rests on the hand joins
@@ -333,13 +333,13 @@ J-hyp, J-gap, J-CS, J-Hess, J-smooth, J-cont, J-seq, J-ret, J-H. Each is written
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.totum.py
 ```
 
 Both report:
 
-    three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.chem.py: ok (36 theorems; resting 29 on assumptions)
+    three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.totum.py: ok (36 theorems; resting 29 on assumptions)
 
 `--sorries` lists nothing: there is **no** `sorry` in this file; the 29 assumptions are the `given`
 hypotheses of the theorems (the Newtonian model, the `C1`/`C2` outputs, the distance and energy

@@ -7,9 +7,9 @@ binding and the inner spin for exponentially many complete passages.
 It is finite. It does not prove STAY.
 
 This is a hand argument for review. The scalar checks are
-[b_delaunay](../b_delaunay.chem.py), [b_polar_clock](../b_polar_clock.chem.py),
-[b_apsidal_mean](../b_apsidal_mean.chem.py) and
-[b_periapse](../b_periapse.chem.py). The canonical coordinates, analytic
+[b_delaunay](../b_delaunay.totum.py), [b_polar_clock](../b_polar_clock.totum.py),
+[b_apsidal_mean](../b_apsidal_mean.totum.py) and
+[b_periapse](../b_periapse.totum.py). The canonical coordinates, analytic
 estimates, interpolation, bootstrap, and joins to the physical motion
 are by reading. I read the relevant parts of notes 13 on
 [spin](13-j-nohit.md) and [averaging](13-j-secular.md),

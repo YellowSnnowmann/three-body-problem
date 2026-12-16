@@ -1,11 +1,11 @@
 # b4-s2-tail-cross-node-assembly: the assembly is not a reduction
 
 Node b4-s2-tail, group s2-tail (S2 compact encounters and infinite tails). Integration,
-tractability 3/5. Program: `b4-s2-tail-cross-node-assembly.chem.py`
-(`uv run chemlean FILE`, then `--sorries`).
+tractability 3/5. Program: `b4-s2-tail-cross-node-assembly.totum.py`
+(`uv run totum FILE`, then `--sorries`).
 
 **Status: refuted.** The lemma asks to "join the S2 certificates, the M1/M2 margins, R, O and P into
-`general_theorem.chem.py` to discharge D". The first attempt answered with an implication
+`general_theorem.totum.py` to discharge D". The first attempt answered with an implication
 `D <= F and (B-verifier) and (P-verifier) and (O-verifier)` and called it a reduction. This leaf shows
 that claim is false in three ways, and gives the corrected conditional:
 
@@ -30,7 +30,7 @@ Residual IDs covered: **s2-tail-r1** (parent D), **s2-tail-r2** (S2 node output 
 **s2-tail-r58** (r2-g2 assembly), **s2-tail-r59** (ledger S2 rows), **s2-tail-r60** (D cross-node
 assembly), **s2-tail-r61** (S1 turn-margin feed).
 
-This leaf does not edit `general_theorem.chem.py`, and it does not touch H or the r3/h4/CORE-H files.
+This leaf does not edit `general_theorem.totum.py`, and it does not touch H or the r3/h4/CORE-H files.
 
 ## What is shown, and what is not
 
@@ -58,7 +58,7 @@ This leaf does not edit `general_theorem.chem.py`, and it does not touch H or th
 | `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md` (the sibling assembly) | **read in full** |
 | `b4-s2-tail-b4-finite-turn-margin-no-carry.md` (the J-S1 proviso, the state-function margin) | **read in full** |
 | `r2-g2-m1-assembly-with-s2-interface.md` (A5', the corrected assembly) | **read in full** |
-| `general_theorem.chem.py` (parts 1-4, the `sorry`) and `the_end_state.chem.py` (lines 1-80) | **read** |
+| `general_theorem.totum.py` (parts 1-4, the `sorry`) and `the_end_state.totum.py` (lines 1-80) | **read** |
 | GMPS, Fejoz, Zhao, Herman, Moeckel, Chazy, Moser, Rogers/Sipser | **quoted only**, through the leaves named. Nothing here rests on them |
 
 Joins that no program checks (each a named `sorry` in the program unless it is textbook):
@@ -331,10 +331,10 @@ the assembly is not a reduction.
 ## 11. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-cross-node-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-cross-node-assembly.chem.py
-uv run ruff check three_bodies/leaves/b4-s2-tail-cross-node-assembly.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-cross-node-assembly.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-cross-node-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-cross-node-assembly.totum.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-cross-node-assembly.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-cross-node-assembly.totum.py
 ```
 
 First command: `not finished (40 assertions, 23 theorems; resting 14 on sorry, 2 on assumptions)`, no
@@ -354,4 +354,4 @@ domains are disjoint; Part 2: the promise dovetail answers `B` on the hit start,
 rejects it; Part 3: the induced verifiers are sound and complete and the dovetail returns a decision
 method), and the ledger/interface data. No float enters any check; no float run is used. `ruff check`
 and `ruff format --check` both pass. Not run (as instructed): `pytest`, `--sorries` on
-`general_theorem.chem.py`, and the full tests. Nothing was committed; no other file was edited.
+`general_theorem.totum.py`, and the full tests. Nothing was committed; no other file was edited.

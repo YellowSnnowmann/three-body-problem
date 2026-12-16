@@ -2,7 +2,7 @@
 
 Lemma `h4-k1-data-majorant-s4a`, kind reduction. It serves S4a of
 [r2-g2-corrected-interface-contract](r2-g2-corrected-interface-contract.md), sections 4, 7 and 8.
-Program: [h4-k1-data-majorant-s4a.chem.py](h4-k1-data-majorant-s4a.chem.py).
+Program: [h4-k1-data-majorant-s4a.totum.py](h4-k1-data-majorant-s4a.totum.py).
 
 **Status: proved-conditional. Strictly closed: no.** The conclusion is unchanged:
 `beta0 = beta0' = 9`, `beta1 = 0`, `b0 = 36`, and `p0` is free of `d`.
@@ -343,8 +343,8 @@ argument, so strict closure is false. Sharpness of the exponent nine is not clai
 
 ## 8. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-majorant-s4a.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-majorant-s4a.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-majorant-s4a.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-majorant-s4a.totum.py
 
 The first reports `not finished (14 theorems; resting 1 on sorry)`. Thirteen exact-arithmetic
 theorems pass. The Fourier jet toy checks the recursion and its sign through order 13, with a

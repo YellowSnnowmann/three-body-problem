@@ -1,7 +1,7 @@
 # r2-g2. The joint regime d = p^s: for which s does the corrected H41 survive?
 
 Lemma `r2-g2-joint-regime-d-equals-p-to-s` (serves G2-H41chart, kind impossibility). Second attempt.
-Checks: [r2-g2-joint-regime-d-equals-p-to-s.chem.py](r2-g2-joint-regime-d-equals-p-to-s.chem.py).
+Checks: [r2-g2-joint-regime-d-equals-p-to-s.totum.py](r2-g2-joint-regime-d-equals-p-to-s.totum.py).
 
 **Status: reduced, and much sharper than the first attempt.** The first attempt left s_max = 1/beta1
 with beta1 open. This attempt computes the slope from the two leaves that now exist
@@ -303,6 +303,6 @@ form it covers no power regime. Section 6 replaces it. It is no longer the bindi
   exponential remainder.
 * **Status: reduced.** Not proved, since CH, AVG, MOD-est, CMP-k, CHART-centering and NF-ham are open.
 
-Run `uv run chemlean three_bodies/leaves/r2-g2-joint-regime-d-equals-p-to-s.chem.py`. It prints
+Run `uv run totum three_bodies/leaves/r2-g2-joint-regime-d-equals-p-to-s.totum.py`. It prints
 "not finished (29 theorems; resting 1 on sorry, 23 on assumptions)". `--sorries` lists CH, AVG, MOD-est,
 CMP-k, CHART-centering and NF-ham. No test suite and no ruff were run, as instructed.

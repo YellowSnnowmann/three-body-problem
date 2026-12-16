@@ -2,9 +2,9 @@
 
 Lemma `h4-k1-data-angle-regularized-atlas`, kind **new-math** (tractability 2/5). Serves
 `r2-g1-h21-induction-and-p-analyticity` (data D1 to D4, tube N0) and, through it, G1, G2 and H6.
-Program: [h4-k1-data-angle-regularized-atlas.chem.py](h4-k1-data-angle-regularized-atlas.chem.py).
+Program: [h4-k1-data-angle-regularized-atlas.totum.py](h4-k1-data-angle-regularized-atlas.totum.py).
 
-`uv run chemlean` on the program passes. `--sorries` says "not finished (N theorems; resting 1 on
+`uv run totum` on the program passes. `--sorries` says "not finished (N theorems; resting 1 on
 sorry)" and lists the named gaps (section 8).
 
 **Status: proved-conditional.** The construction is carried out here, in the inner Kepler problem,
@@ -277,7 +277,7 @@ compatibility (section 5), and finiteness `J = 3` (section 4).
 ## 8. What the program checks
 
 ```
-uv run chemlean three_bodies/leaves/h4-k1-data-angle-regularized-atlas.chem.py
+uv run totum three_bodies/leaves/h4-k1-data-angle-regularized-atlas.totum.py
 ```
 
 prints its `@main` line. Checked in exact rationals, no floats:

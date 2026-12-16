@@ -3,7 +3,7 @@
 **Verdict: sound as a reduction, with two local wording corrections.** The exact density formula,
 the full-strip domain, the regularity argument, and the proposed sufficient estimate are correct.
 The document does not prove the physical density claim and does not warrant strict closure. It is a
-hand/read reduction only, not a chemlean proof.
+hand/read reduction only, not a totum proof.
 
 `strict_closed: false`
 
@@ -85,7 +85,7 @@ as the document correctly notes.
 No physical one-signed density has been established: (Dpair) remains an unproved analytic hypothesis
 for the actual averaged section and graph. Exactness E-one cannot replace it, and R1--R3 cannot supply
 it. Consequently neither H43 nor the physical H4 claim is closed here, and no `d`-uniform or
-finite-traverse conclusion follows. Under the chemlean-only rule this document is at best a hand proof
+finite-traverse conclusion follows. Under the totum-only rule this document is at best a hand proof
 of the conditional reduction; it is never a strict closure.
 
 ## Sources read

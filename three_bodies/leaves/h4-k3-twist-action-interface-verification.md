@@ -2,7 +2,7 @@
 
 Lemma `h4-k3-twist-action-interface-verification`. Serves the k3-twist core and the
 Hamilton–Jacobi (return-action) route to it, kind **reduction**. Checks:
-[h4-k3-twist-action-interface-verification.chem.py](h4-k3-twist-action-interface-verification.chem.py).
+[h4-k3-twist-action-interface-verification.totum.py](h4-k3-twist-action-interface-verification.totum.py).
 
 **Status: reduced.** This leaf does two things and no more.
 
@@ -338,12 +338,12 @@ F-drift, H41-rest** (section 2). In addition, this leaf leaves open:
 
 ## 11. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k3-twist-action-interface-verification.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-action-interface-verification.chem.py
+    uv run totum three_bodies/leaves/h4-k3-twist-action-interface-verification.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k3-twist-action-interface-verification.totum.py
 
 The first prints "not finished (13 theorems; resting 1 on sorry, 10 on assumptions)". No theorem
 failed. The second lists exactly the eight joins of section 2. The program checks scalar algebra
 and interface identities only; it proves no dynamics. No float run was made. No test suite,
-`ruff`, or `--sorries` on `general_theorem.chem.py` was run, as the task says the full-repo
+`ruff`, or `--sorries` on `general_theorem.totum.py` was run, as the task says the full-repo
 checks belong to the final judge. Only this file and its program were written; no round-1,
 round-2 or round-3 leaf was edited, and no other worktree or checkout was touched.

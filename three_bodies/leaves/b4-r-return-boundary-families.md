@@ -2,7 +2,7 @@
 
 Serves node R of `LEAF_B.md` (residual ids `r-return-r25`, the isosceles strategy, and
 `r-return-r26`, the tangency class `T_d`). Files: this note and
-[`b4-r-return-boundary-families.chem.py`](b4-r-return-boundary-families.chem.py).
+[`b4-r-return-boundary-families.totum.py`](b4-r-return-boundary-families.totum.py).
 No old leaf is edited. This note supersedes nothing; it classifies two sets that the
 existing leaves left open.
 
@@ -334,12 +334,12 @@ For node R and M0:
 
 ## 10. Checks, sorries, joins
 
-`uv run chemlean three_bodies/leaves/b4-r-return-boundary-families.chem.py` prints
+`uv run totum three_bodies/leaves/b4-r-return-boundary-families.totum.py` prints
 
     the boundary family algebra checks ok (two named sorries: flow scaling, Kepler orbits)
     ... : not finished (12 theorems; resting 2 on sorry)
 
-`uv run chemlean --sorries ...` lists exactly two:
+`uv run totum --sorries ...` lists exactly two:
 
 1. `the_flow_scales_with_the_start` — the flow scaling law (J-scale, hand, proved in section 2
    modulo uniqueness).

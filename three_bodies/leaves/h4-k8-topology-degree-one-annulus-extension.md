@@ -7,7 +7,7 @@ and by [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md)
 steps 1 to 7, and the barrier that
 [r2-g3-barrier-from-extension](r2-g3-barrier-from-extension.md) takes as
 given. Program:
-[h4-k8-topology-degree-one-annulus-extension.chem.py](h4-k8-topology-degree-one-annulus-extension.chem.py).
+[h4-k8-topology-degree-one-annulus-extension.totum.py](h4-k8-topology-degree-one-annulus-extension.totum.py).
 
 **Verdict: proved-conditional.** The genuinely new part, the **degree-one
 lift proved directly from the return lift**, is proved in full by hand below
@@ -346,9 +346,9 @@ degree-one edge loops it needs (its hypothesis S).
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k8-topology-degree-one-annulus-extension.chem.py`
+`uv run totum three_bodies/leaves/h4-k8-topology-degree-one-annulus-extension.totum.py`
 runs the arithmetic theorems and ends "not finished" with six `sorry`, listed
 in the program header. `--sorries` on the program lists the six named
-sorries. `--sorries` on `general_theorem.chem.py` was not run; the full test
+sorries. `--sorries` on `general_theorem.totum.py` was not run; the full test
 suite and ruff belong to the final judge. No other file was edited. A float
 run is not used; every number above is exact arithmetic or a theorem name.

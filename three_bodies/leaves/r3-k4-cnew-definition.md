@@ -1,7 +1,7 @@
 # r3-k4-cnew-definition
 
 Round 3 leaf, serves k4-cnew. Kind: new-math (a definition and its checks). Second attempt.
-Program: [r3-k4-cnew-definition.chem.py](r3-k4-cnew-definition.chem.py). `uv run chemlean` on it says
+Program: [r3-k4-cnew-definition.totum.py](r3-k4-cnew-definition.totum.py). `uv run totum` on it says
 "not finished (22 theorems; resting 6 on sorry, 5 on assumptions)". The assumptions are the
 `given(rho > 0)`, `given(H > 0)` style hypotheses of the symbolic identities. `--sorries` lists
 S-lie, S-K, S-H, S-ecc, S-p and S-D0, and nothing else.
@@ -333,7 +333,7 @@ on (i) to (iv). The hand joins J-weights, J-conv, J-domain, J-MC, J-split, J-lei
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r3-k4-cnew-definition.chem.py`: 22 theorems, 6 `sorry`, 5 resting on
+`uv run totum three_bodies/leaves/r3-k4-cnew-definition.totum.py`: 22 theorems, 6 `sorry`, 5 resting on
 `given` hypotheses. `--sorries` on this file lists exactly S-lie, S-K, S-H, S-ecc, S-p, S-D0.
-`--sorries` on `general_theorem.chem.py` was **not run**: this leaf edits no file that program imports.
+`--sorries` on `general_theorem.totum.py` was **not run**: this leaf edits no file that program imports.
 Ruff and the test suite were not run, as instructed.

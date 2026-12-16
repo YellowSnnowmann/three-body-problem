@@ -9,7 +9,7 @@ from the first pass: the direct multiplicative split
 
 not the first pass's sandwich `p^M <= p^12 < p^5`.
 
-Program: [h7-shared-4-h-j-exponent-a2.chem.py](h7-shared-4-h-j-exponent-a2.chem.py). It checks,
+Program: [h7-shared-4-h-j-exponent-a2.totum.py](h7-shared-4-h-j-exponent-a2.totum.py). It checks,
 in exact arithmetic with whole-number exponents, the direct split at `M = 13` (`p^13 = p^5 p^8`),
 at `M = 12` and `M = 6`, the ratio form, and the shifted-exponent arithmetic. It does not and
 cannot check the real-exponent step; that is the analysis base in Appendix A.
@@ -17,7 +17,7 @@ cannot check the real-exponent step; that is the analysis base in Appendix A.
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step of
 the argument is shown. There is no `sorry`, no join made only by reading, and no open reduction.
 The one non-algebraic input is the standard real exponential, stated and proved from its power
-series in Appendix A; chemlean cannot check real analysis, so by [H-CLOSURE](H-CLOSURE.md) that
+series in Appendix A; totum cannot check real analysis, so by [H-CLOSURE](H-CLOSURE.md) that
 base bars strict closure, as it does for
 [h6-shared-join-30-h-j-trig](h6-shared-join-30-h-j-trig.md) and
 [h6-shared-join-41-h-j-exponent](h6-shared-join-41-h-j-exponent.md). This pass is a second
@@ -67,14 +67,14 @@ The task lists one consumer.
 
 * [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md):
   **read in full** (500 lines), sections 1 to 12, the sources list, the joins list and the checks.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read** the docstring, the theorem `the_p5_shift_exceeds_the_pM_tube_for_M_above_twelve`, and
   the `@main` report; **ran** the program (exit 0, "not finished (24 theorems; resting 3 on
   sorry, 19 on assumptions)").
 * [h6-shared-join-41-h-j-exponent](h6-shared-join-41-h-j-exponent.md): **read in full**, the
   first pass on this obligation, for its route `p^M <= p^12 < p^5`, its Appendix A, its status
   convention, and any error not to repeat.
-* [h6-shared-join-41-h-j-exponent.chem.py](h6-shared-join-41-h-j-exponent.chem.py): **read in
+* [h6-shared-join-41-h-j-exponent.totum.py](h6-shared-join-41-h-j-exponent.totum.py): **read in
   full**, for the checked instances it chose.
 * [h6-shared-join-30-h-j-trig](h6-shared-join-30-h-j-trig.md): **read** the status and
   strict-closure sections, for the sibling convention that an analysis base reports `proved` and
@@ -88,7 +88,7 @@ The task lists one consumer.
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule and the analysis-base convention.
 * [SHARED-JOIN-AUDIT](SHARED-JOIN-AUDIT.md): **read**, which joins are counted independently
   strict and the statement that the analytic arguments remain non-strict.
-* chemlean's error behaviour for real powers: **probed** directly (see section D). No paper, no
+* totum's error behaviour for real powers: **probed** directly (see section D). No paper, no
   textbook, no float run rests in the proof. The float search below is evidence only.
 
 ## Joins made by reading
@@ -180,7 +180,7 @@ Appendix A.
 ## Appendix A. The analysis base: the real exponential
 
 This appendix records exactly what the proof assumes. It is a written proof, not a read join,
-but chemlean cannot check real analysis, which is the strict-closure barrier in section D.
+but totum cannot check real analysis, which is the strict-closure barrier in section D.
 
 ### A.1 Definition
 
@@ -231,7 +231,7 @@ The `M = 13` check is one instance, not a reduction of the general statement.
 
 ## C. The program, and what it checks
 
-[h7-shared-4-h-j-exponent-a2.chem.py](h7-shared-4-h-j-exponent-a2.chem.py) has six theorems,
+[h7-shared-4-h-j-exponent-a2.totum.py](h7-shared-4-h-j-exponent-a2.totum.py) has six theorems,
 all resting on `given(...)` antecedents, none on a `sorry`:
 
 * `the_direct_split_at_thirteen`: `p^13 = p^5 * p^8`, `0 < p^8 < 1`, `p^13 < p^5`. This is the
@@ -254,7 +254,7 @@ step is Appendix A. No float appears in the program.
 Two things, both owned by the tree, not by the statement.
 
 1. **The analysis base.** Lemmas 1 and 2 use the real exponential and its inverse, proved in
-   Appendix A from the power series. Chemlean cannot check real analysis. Its language has no
+   Appendix A from the power series. Totum cannot check real analysis. Its language has no
    real power of an unknown and no symbolic logarithm; probed directly in this worktree:
 
    ```
@@ -265,7 +265,7 @@ Two things, both owned by the tree, not by the statement.
    So the step `0 < p^(M-5) < 1` for the real unknown `M - 5` is not machine-checked. By the
    strict-closure convention recorded in [H-CLOSURE](H-CLOSURE.md) and applied by
    [SHARED-JOIN-AUDIT](SHARED-JOIN-AUDIT.md) to the analytic arguments, this standard analysis
-   base reports `proved` and not strictly closed. No new chemlean rule is proposed here; adding
+   base reports `proved` and not strictly closed. No new totum rule is proposed here; adding
    one would be a separate pull request with its certificate, tests and ADR, and is outside this
    task.
 2. **The second-agent recheck.** The strict rule asks for an independent second agent on the
@@ -281,13 +281,13 @@ machine-checked), matching the sibling analytic joins 30 and 41.
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-uv run chemlean three_bodies/leaves/h7-shared-4-h-j-exponent-a2.chem.py
+uv run totum three_bodies/leaves/h7-shared-4-h-j-exponent-a2.totum.py
 # ok (6 theorems; resting 6 on assumptions), exit 0
-uv run chemlean --sorries three_bodies/leaves/h7-shared-4-h-j-exponent-a2.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-4-h-j-exponent-a2.totum.py
 # ok (6 theorems; resting 6 on assumptions), exit 0; no sorry listed
-uv run ruff check three_bodies/leaves/h7-shared-4-h-j-exponent-a2.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-4-h-j-exponent-a2.totum.py
 # All checks passed!, exit 0
-uv run ruff format --check three_bodies/leaves/h7-shared-4-h-j-exponent-a2.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-4-h-j-exponent-a2.totum.py
 # 1 file already formatted, exit 0
 ```
 
@@ -297,12 +297,12 @@ none is a `sorry`, and no theorem rests on a sorry.
 For the consumer, I also ran:
 
 ```
-uv run chemlean three_bodies/leaves/h4-k4-cnew-physical-per-circuit-impossible.chem.py
+uv run totum three_bodies/leaves/h4-k4-cnew-physical-per-circuit-impossible.totum.py
 # exit 0; "not finished (24 theorems; resting 3 on sorry, 19 on assumptions)"
 ```
 
 The consumer's own `p^5 > p^13` theorem passes inside that run. The consumer has three `sorry`
 steps, none of them this comparison.
 
-`general_theorem.chem.py --sorries` was not run: this leaf edits no file that program imports.
+`general_theorem.totum.py --sorries` was not run: this leaf edits no file that program imports.
 Only the two owned files were written; no other file was edited and nothing was committed.

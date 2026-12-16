@@ -6,7 +6,7 @@ Taylor remainder — the single named analytical `sorry` `taylor_remainder_and_s
 
 Kind: computation with a hand proof. **Status: proved** (hand, with explicit constants; the scalar
 algebra is machine-checked). Strict closure is **not** reached, and §7 gives the precise obstruction:
-the four bounds are calculus estimates, and chemlean has no integration, differentiation or limit
+the four bounds are calculus estimates, and totum has no integration, differentiation or limit
 rule to certify them. No `sorry`. No float run is used as proof.
 
 **This supersedes the first version of this leaf, and corrects it.** The first version bounded the
@@ -196,7 +196,7 @@ These, and the four `rho -> R` bounds at `rho >= R/2`, are machine-checked
 
 ## 5. What the program checks, and how
 
-`three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.chem.py` checks only scalar algebra,
+`three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.totum.py` checks only scalar algebra,
 with no `sorry`:
 
 - the two norm polynomials of `D^2F`, `D^3F` and their factorisations (§1);
@@ -234,10 +234,10 @@ constants, not a proof, and nothing here rests on it.
 
 ## 7. Obstruction to strict closure
 
-Strict closure needs every step certified **inside** chemlean, with no read-only join. That is not
+Strict closure needs every step certified **inside** totum, with no read-only join. That is not
 attainable for this lemma, and the reason is structural, not a matter of effort:
 
-- A chemlean certificate is a list of products of given sign facts and of squares that adds up to
+- A totum certificate is a list of products of given sign facts and of squares that adds up to
   the claim, checked by multiplying out (`every-case.md`, "What the search finds"; `certificates.md`).
   It certifies polynomial inequalities over the reals and finitely many interval cases. `every-case.md`
   ("Limits") states the language "knows sums, products, quotients, whole powers, roots, and sizes";
@@ -258,8 +258,8 @@ attainable for this lemma, and the reason is structural, not a matter of effort:
   the integral form `T = -m3 int_{-l2}^{l1} DF(Y+tq) q dt` of step 1. So claim 1's constant needs a
   mean-value step, and this algebraic route alone does not reach it.
 
-Adding such a rule to chemlean is out of scope here and forbidden by this project: a new rule of
-proof goes to chemlean as a pull request with its part in `certificates.py`, its tests and an ADR,
+Adding such a rule to totum is out of scope here and forbidden by this project: a new rule of
+proof goes to totum as a pull request with its part in `certificates.py`, its tests and an ADR,
 and the checker is never made laxer to fit a proof (`CLAUDE.md`). The honest maximum for this leaf
 is therefore **proved with the named analytic reads J1-J4**. A second agent can check the hand proof
 above, the program, and that no step is hidden, but cannot turn (O1)-(O3) into machine certificates
@@ -289,14 +289,14 @@ and no open reduction. Strict closure is not attainable (§7), so the status is 
 
 ## Files
 
-`three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.chem.py`. Run inside the worktree:
+`three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.totum.py`. Run inside the worktree:
 
-    uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.chem.py
+    uv run totum three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.totum.py
     -> scalar algebra of b4-s1-excursions-b4-drift-taylor-remainder checked
-    -> three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.chem.py: ok (19 theorems;
+    -> three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.totum.py: ok (19 theorems;
        resting 16 on assumptions); exit 0.
 
-    uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.chem.py
+    uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-taylor-remainder.totum.py
     -> the same line, `ok (19 theorems; resting 16 on assumptions)`; no `sorry` listed; exit 0.
 
 The 16 "on assumptions" are the `given` blocks of the proofs-for-every-case, not a `sorry`; the

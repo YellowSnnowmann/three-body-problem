@@ -6,15 +6,15 @@ child **F2**. Reviewed against the exact child sources
 [b6-focus-f-f2.md](b6-focus-f-f2.md), the claimed dependencies, and
 [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md) / [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md).
 
-**Verdict: `strict_closed = false`, classification `missing-chemlean-feature`.** The author's
+**Verdict: `strict_closed = false`, classification `missing-totum-feature`.** The author's
 classification and result are correct. No consumer program is written because none can be: the
 obstruction is a missing rule of proof (model-to-code adequacy), not open mathematics.
 
 ## 1. Fresh checks (run this review, exact)
 
 ```sh
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f2.chem.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f2.totum.py
 uv run ruff check  <b4> <b6>
 uv run ruff format --check <b4> <b6>
 ```
@@ -22,7 +22,7 @@ uv run ruff format --check <b4> <b6>
 - b4: `ok (22 theorems; resting 19 on assumptions)`, no `to show:` — matches the report.
 - b6: `ok (36 theorems; resting 18 on assumptions)`, no `to show:` — matches the report.
 - ruff check: All checks passed. format: 2 files already formatted.
-- `three_bodies/leaves/f2-strict-assembly.chem.py` does **not** exist, as the report states. Grep
+- `three_bodies/leaves/f2-strict-assembly.totum.py` does **not** exist, as the report states. Grep
   finds no `sorry` and no `to show:` in either program.
 
 ## 2. Registry scan (verified independently)
@@ -63,7 +63,7 @@ statement, only reduced to algebra plus reads. This is exactly the author's posi
   a registry leaf and does not close E1. This is a *dependency caveat*, not a math gap, and it does
   not change the classification.
 - **Model-to-code (twelve joins).** b6 section 7 lists exactly S1-S4, C1-C2, N1-N3, V1, E1-E2.
-  Each is "which Python object is passed / what a body computes", which chemlean has no sentence
+  Each is "which Python object is passed / what a body computes", which totum has no sentence
   for. V1's identity, radial rate and four rational samples are checked; the naming `Y''.N = -g`
   is a read and the physics is a modelling `given`. Consistent.
 - **Inherited read joins.** The report names them (each in `fact_the_motion_goes_on`, the loner
@@ -78,7 +78,7 @@ statement, only reduced to algebra plus reads. This is exactly the author's posi
 
 ## 5. Findings
 
-1. **Classification correct.** The blocker is a missing chemlean rule of proof
+1. **Classification correct.** The blocker is a missing totum rule of proof
    (`program-formula`, plus `events-happen` and `integers`), exactly as CHEMLEAN-GAP-MAP tags F2.
    Not `strict`, not `math-open`.
 2. **No false step found.** Every numeric claim I re-derived is exact: `257/255 ≈ 1.00784 < 1.01`
@@ -89,8 +89,8 @@ statement, only reduced to algebra plus reads. This is exactly the author's posi
    the b6 name. No correction needed to the verdict, but a consumer should cite b7, not b6, for the
    floor step.
 4. **Honest result.** `strict_closed = false`; no node closed; no statement weakened (Theorem W is
-   the unchanged target). The absence of `f2-strict-assembly.chem.py` is the right call, not an
+   the unchanged target). The absence of `f2-strict-assembly.totum.py` is the right call, not an
    omission.
 
 **Conclusion: confirm the author's result.** Parent F, child F2:
-`strict_closed = false`, `classification = missing-chemlean-feature`.
+`strict_closed = false`, `classification = missing-totum-feature`.

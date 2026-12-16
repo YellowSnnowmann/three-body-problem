@@ -18,8 +18,8 @@ from this leaf. The one genuinely open residual of the whole Euler-clearance que
 r35 = U2, which belongs to that sibling leaf and is only reachable through the (unnecessary)
 planar route.
 
-Program: [b4-f-foundations-euler-clearance-and-u1.chem.py](b4-f-foundations-euler-clearance-and-u1.chem.py).
-`uv run chemlean` passes: 51 theorems, 11 resting on `sorry`, 13 on assumptions, "not finished".
+Program: [b4-f-foundations-euler-clearance-and-u1.totum.py](b4-f-foundations-euler-clearance-and-u1.totum.py).
+`uv run totum` passes: 51 theorems, 11 resting on `sorry`, 13 on assumptions, "not finished".
 `--sorries` lists the 8 steps named in section 8 (one of them, `departure_with_small_spin`, is
 used only by the recorded alternate route).
 
@@ -27,7 +27,7 @@ used only by the recorded alternate route).
 
 | Source | Status |
 | --- | --- |
-| `b4-f-foundations-e0-gate-and-u2` (this repo) | **Read in full** (`.md` and `.chem.py`). Supplies the collinear `E=0` dichotomy, its collision end, and Corollary D used by part (a); also the planar U2 residual (r35). |
+| `b4-f-foundations-e0-gate-and-u2` (this repo) | **Read in full** (`.md` and `.totum.py`). Supplies the collinear `E=0` dichotomy, its collision end, and Corollary D used by part (a); also the planar U2 residual (r35). |
 | `f3-cp-structure` (this repo) | **Read in full.** Supplies D3 (Parts B, C); not re-run. |
 | `f3-no-open-clearance-near-euler-cp` (this repo) | **Read in full.** Supplies the part (a) statement and the Kepler bracket. |
 | `r2-g7-f3-rational-euler-homothetic-starts` (this repo) | **Read in full.** Supplies part (b) and its two ODE steps. |
@@ -354,7 +354,7 @@ convexity J9 re-derived. No step weakens a claim.
 
 ## Program results (exact)
 
-`uv run chemlean three_bodies/leaves/b4-f-foundations-euler-clearance-and-u1.chem.py`:
+`uv run totum three_bodies/leaves/b4-f-foundations-euler-clearance-and-u1.totum.py`:
 
     Euler clearance + U1: algebra checked; analytic steps named as sorries.
     part (a): collinear saddle (one unstable direction) -> no open clearance, no U1, no U2.

@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 **h44-tube-entry-growth** under parent **H4** of [`LEAF_B.md`](../LEAF_B.md). It is read-only: this
 file is new, no existing leaf, program, ledger or note is edited, and no proof program is written.
-It extracts only elementary obligations that current chemlean could check as exact algebra, order,
+It extracts only elementary obligations that current totum could check as exact algebra, order,
 substitution, quotient/remainder or finite induction. Nothing here closes `h44`, `H44`, `H4`, `H`
 or `M1`, and no row is a self-declared strict closure.
 
@@ -12,7 +12,7 @@ or `M1`, and no row is a self-declared strict closure.
 Child **h44-tube-entry-growth** carries H44 of the H tree. Read in full:
 
 * [`h44-tube-entry-growth.md`](h44-tube-entry-growth.md) (220 lines) and its program
-  [`h44-tube-entry-growth.chem.py`](h44-tube-entry-growth.chem.py) (92 lines, 7 `theorem`s and one
+  [`h44-tube-entry-growth.totum.py`](h44-tube-entry-growth.totum.py) (92 lines, 7 `theorem`s and one
   `sorry` listing the joins J1 to J3).
 * The directly linked dependency framing only: the `H4`/`H44` rows of
   [`LEAF_B.md`](../LEAF_B.md), the H44 status line of
@@ -204,4 +204,4 @@ This ledger is a mechanical decomposition, not a proof of `h44`. It proves no dy
 neighbourhood, no diagonal form, no gap, no error bound, no orbit, no tube entry. It closes no node
 and decides no orbit. Every eligible row is a single exact implication, conditional on the dropped
 interface A1 to A5 and joins J1 to J3 named above. The child stays **proved-conditional**.
-`--sorries` on `general_theorem.chem.py` is unchanged; no strict closure is claimed.
+`--sorries` on `general_theorem.totum.py` is unchanged; no strict closure is claimed.

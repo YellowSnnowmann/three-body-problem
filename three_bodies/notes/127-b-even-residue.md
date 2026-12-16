@@ -12,7 +12,7 @@ I read [notes 122](122-b-eccentric-clock.md),
 [124](124-b-prime-clock.md) and 126. No external source is used.
 The order count, bracket computation, polynomial identities for
 all primes and joins to the clock series are by hand.
-[Chemlean](../b_even_sums.chem.py) checks scalar identities.
+[Totum](../b_even_sums.totum.py) checks scalar identities.
 [Finite checks](../../tests/test_b_even_sums.py) use direct
 Legendre products. A [radial check](../../tests/test_b_clock_residue.py)
 uses the original energy series. Neither test proves the formula

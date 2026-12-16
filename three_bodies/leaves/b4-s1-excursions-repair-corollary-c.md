@@ -7,16 +7,16 @@ Node S1 (inner passages during an excursion). Kind: computation. Covers the inve
 This leaf proves Corollary C with an explicit constant `C = 2*10^4` for **every** admitted launch
 speed `v0 >= 0` (so including `v0 > 2/sqrt(S)`), and thereby **discharges the named `sorry`
 `quartic_equals_true_integral`** of
-[`s1-spin-and-energy-drift-whole-excursion.chem.py`](s1-spin-and-energy-drift-whole-excursion.chem.py)
+[`s1-spin-and-energy-drift-whole-excursion.totum.py`](s1-spin-and-energy-drift-whole-excursion.totum.py)
 (line 124). It edits no old leaf; it supersedes that `sorry` explicitly. It attacks the lemma as
 stated, not a nearby weaker form.
 
 **Status: proved-conditional; `strict_closed = false`.** Every step of the proof is shown here, and
 its scalar content is machine-checked in
-`b4-s1-excursions-repair-corollary-c.chem.py` (**17 theorems, no `sorry`**, `--sorries` empty,
+`b4-s1-excursions-repair-corollary-c.totum.py` (**17 theorems, no `sorry`**, `--sorries` empty,
 ruff-clean). The leaf is *not* `proved` and *not* strictly closed for exactly one reason, isolated
 in section 7: the statement quantifies over the far body's trajectory, i.e. over solutions of the
-outer radial ODE (OD), and chemlean has no term for the flow of an ODE (no vectors, no integrals,
+outer radial ODE (OD), and totum has no term for the flow of an ODE (no vectors, no integrals,
 no limits, `exp`/`log` of an unknown not in the language). So (OD) enters as a hypothesis and the
 one change of variable that consumes it is a read-only join. Section 7 states the obstruction
 exactly. This is the same residue that keeps the sibling
@@ -46,7 +46,7 @@ and **no error was found**. Four things change, all checkable against the two ow
    no `rho`) is wrong for all three lines. The exponent and the statement are untouched.
 3. **The exact note-87 section-4 recomputation is tabulated** (section 6): each of note 87's four
    lines is recomputed at the larger `v0`, so the reader can check the discharge line by line.
-4. **The obstruction is stated precisely** (section 7), not left as "chemlean has no ODEs".
+4. **The obstruction is stated precisely** (section 7), not left as "totum has no ODEs".
 
 ## 1. Setting, the one input, and the statement
 
@@ -195,7 +195,7 @@ first-failure bootstrap that keeps the element box —
 `s1-spin-and-energy-drift-whole-excursion` section 3; and the change of variable `w = v0 - v(t)`
 (one line of calculus, `dw/dt = Lambda/R^2`, `dt/R^3 = dw/(R Lambda)`, `d(1/R)/dw = -(v0-w)/Lambda`,
 `dN/dw = (h x N)/Lambda`). The last is the only step that consumes (OD). These are standard
-analytic facts that no chemlean program can check; section 7 says why, and why that is irreducible.
+analytic facts that no totum program can check; section 7 says why, and why that is irreducible.
 
 **Sources, with read/quoted status.**
 
@@ -272,22 +272,22 @@ reduction. Here the single read-only join is the change of variable `w = v0 - v(
 and it is irreducible under the current language, for a local reason:
 
 - The statement (C) quantifies over the far body's trajectory, i.e. over the solution of the outer
-  ODE (OD). chemlean's language contains no term for the flow of an ODE, no vectors or matrices, no
+  ODE (OD). totum's language contains no term for the flow of an ODE, no vectors or matrices, no
   integrals and no limits; per its spec `exp` and `log` of an unknown are not in the language, and
   `sqrt` of an unknown is inexact. So neither `R(t)`, `v(t)`, `N(t)` nor the integral `G(t)` can be
   written as a term, and (C) cannot be stated, let alone proved, in a program.
-- chemlean's only rule for motion proves forward invariants; `w` is monotone increasing along the
+- totum's only rule for motion proves forward invariants; `w` is monotone increasing along the
   flow, so `w <= C y` (the drop bound) is not a forward invariant and `lasts` cannot reach it. The
   a-priori estimate is reached by integrating the energy first integral, which is an integral.
 
 So the join cannot be removed by any argument inside these two files: a new rule of proof belongs
-in chemlean, with its part in `certificates.py`, its tests and an ADR, and goes there as a separate
+in totum, with its part in `certificates.py`, its tests and an ADR, and goes there as a separate
 pull request. This is a limitation of the prover, not a gap in the argument and not a missing case.
 It is the same obstruction the sibling source-inputs leaf records (its section 2).
 
 ## 8. Program and exact results
 
-`three_bodies/leaves/b4-s1-excursions-repair-corollary-c.chem.py` checks, as exact rational
+`three_bodies/leaves/b4-s1-excursions-repair-corollary-c.totum.py` checks, as exact rational
 arithmetic: the outer clock for every `v0` (`escape_leg_speed_drop`, `speed_drop_uniform`,
 `clock_moments`); the elementary integral `7.62` and the radial constant `210`
 (`radial_hand_integral`, `radial_remainder`); the Gronwall constant `84` (`n_drift_gronwall`); the
@@ -298,15 +298,15 @@ pieces `1200, 350, 50` and the assembly `(243/20)(1600) <= 2*10^4` (`piece_a`, `
 results:
 
 ```
-uv run chemlean three_bodies/leaves/b4-s1-excursions-repair-corollary-c.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-repair-corollary-c.totum.py
   scalar content of b4-s1-excursions-repair-corollary-c checked; sorry discharged
-  three_bodies/leaves/b4-s1-excursions-repair-corollary-c.chem.py: ok (17 theorems; resting 17 on assumptions)
+  three_bodies/leaves/b4-s1-excursions-repair-corollary-c.totum.py: ok (17 theorems; resting 17 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-repair-corollary-c.chem.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-repair-corollary-c.totum.py
   ... ok (17 theorems; resting 17 on assumptions)     # the --sorries list is EMPTY
 
-uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-corollary-c.chem.py  -> All checks passed!
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-corollary-c.chem.py  -> 1 file already formatted
+uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-corollary-c.totum.py  -> All checks passed!
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-corollary-c.totum.py  -> 1 file already formatted
 ```
 
 17 theorems, **no `sorry`**. The 17 rest only on their `given` hypotheses (the clock data, the
@@ -320,4 +320,4 @@ above.
 ## Files
 
 `three_bodies/leaves/b4-s1-excursions-repair-corollary-c.md` (this file) and
-`three_bodies/leaves/b4-s1-excursions-repair-corollary-c.chem.py`.
+`three_bodies/leaves/b4-s1-excursions-repair-corollary-c.totum.py`.

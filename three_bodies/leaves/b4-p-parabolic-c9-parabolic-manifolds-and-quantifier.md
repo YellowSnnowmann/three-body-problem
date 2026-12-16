@@ -5,7 +5,7 @@ correction of a heuristic, and a refutation. Residuals covered: `p-parabolic-r94
 manifolds: BFM_FIT, PI_C1, CK, GL), `p-parabolic-r95` (escape is Sigma_2, P is Sigma_2 given J6,
 no Sigma_1 refinement), `p-parabolic-r96` (the Sigma_1 route via the limit binary, refuted at the
 invariance step). Files: this note and
-[`b4-p-parabolic-c9-parabolic-manifolds-and-quantifier.chem.py`](b4-p-parabolic-c9-parabolic-manifolds-and-quantifier.chem.py).
+[`b4-p-parabolic-c9-parabolic-manifolds-and-quantifier.totum.py`](b4-p-parabolic-c9-parabolic-manifolds-and-quantifier.totum.py).
 
 **Status: reduced.** The three residuals are pinned to exact statements, and the frozen-manifold
 regularity (the `GT` boundary piece of BFM_FIT and the analyticity piece of CK) is now settled at
@@ -373,8 +373,8 @@ without the coupled-manifold question.
 ## 6. Program and exact run results
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-c9-parabolic-manifolds-and-quantifier.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-c9-parabolic-manifolds-and-quantifier.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-c9-parabolic-manifolds-and-quantifier.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-c9-parabolic-manifolds-and-quantifier.totum.py
 ```
 
 The first prints the `@main` line and `not finished (23 theorems; resting 10 on sorry, 9 on

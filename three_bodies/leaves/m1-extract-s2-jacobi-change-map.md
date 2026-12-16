@@ -11,18 +11,18 @@ ineligible. Nothing here closes `S2`. `strict_closed = false`.
 
 | Source | Status |
 | --- | --- |
-| [`s2-jacobi-change-map.md`](s2-jacobi-change-map.md) and [`s2-jacobi-change-map.chem.py`](s2-jacobi-change-map.chem.py) | **read in full**; the child under extraction |
+| [`s2-jacobi-change-map.md`](s2-jacobi-change-map.md) and [`s2-jacobi-change-map.totum.py`](s2-jacobi-change-map.totum.py) | **read in full**; the child under extraction |
 | [`LEAF_B.md`](../../LEAF_B.md), row `S2` (line 108) and the `S2` subtree row (line 38) | **read**; the parent claim |
 | [`m1-extract-s2.md`](m1-extract-s2.md), rows `S2-15` to `S2-19` and dropped piece `D15` | **read in full**; the directly linked dependency ledger, whose five coarse rows this file refines |
 | [`m1-micro-inventory.md`](m1-micro-inventory.md), `S2` section (11 non-strict children) | **read**; records the child as non-strict |
 | `K3-K4-MICRO-LEDGER.md`, `m1-extract-s1-far-gaps-and-pair-identity.md` | **read** for the ledger format and the meanings of `A06`/`A15` |
 
 Whittaker, Szebehely, and notes 107 and 92 are **not read**; the child says nothing rests
-on them. The child's `three_bodies/b_anypair.chem.py` "Jacobi" search is a repository
+on them. The child's `three_bodies/b_anypair.totum.py` "Jacobi" search is a repository
 search, not a mathematical source. No float run is used below. Every number here is exact.
 
-The existing program was run read-only: `uv run chemlean
-three_bodies/leaves/s2-jacobi-change-map.chem.py` reports `ok (11 theorems; resting 6 on
+The existing program was run read-only: `uv run totum
+three_bodies/leaves/s2-jacobi-change-map.totum.py` reports `ok (11 theorems; resting 6 on
 assumptions)`. The identities below are the ones it checks; their single-step descriptions
 were also re-expanded exactly to state the cancellations. That expansion is bookkeeping for
 the table, not a proof program and not evidence for any non-algebraic claim.
@@ -65,7 +65,7 @@ where the child reads one, only the pure scalar statement it would justify is ke
 reading is in DROPPED. No row assumes its own conclusion.
 
 Legend: **CHECKED** = an existing theorem of the child program checks exactly this row.
-**ROUTE** = the row is elementary and chemlean's `show`/`exact` can carry it, but the
+**ROUTE** = the row is elementary and totum's `show`/`exact` can carry it, but the
 program has no separate theorem for it (it is a division, a specialization, a matrix
 product, or a linear solve behind a checked cleared form).
 
@@ -166,7 +166,7 @@ DROPPED, so the ledger does not deliver the parent's transfer constant by itself
 | DJ-09 | `sigma_1(A^{-1})=sigma_1(A)` via the adjugate of a 2x2 matrix (`det=-1`) (section 5) | external analysis: a singular-value statement about the inverse. The rational inverse itself is eligible (S2J-09, S2J-10) |
 | DJ-10 | Sharpness: the float scan reaching `1.61803379` and `1.99999992`, "the bound is the supremum, not attained" (section 5) | numerical evidence; the child itself says "a guess, not proved" |
 | DJ-11 | Enclosure use: ball radius `sigma_1 w<=phi w`; coordinate-box conversion with `sqrt(2d)`; comparing `W` and `W'` widths with `sqrt(max(n,f)/min(n,f))` factors (section 5) | external/structural statements about enclosures and coordinate boxes, not algebra rows; they also rest on DJ-05 to DJ-08 |
-| DJ-12 | Sources: Whittaker, Szebehely, repo notes 107 and 92; the `b_anypair.chem.py` "Jacobi" search (joins list) | cited sources not read; the child says "nothing here rests on them". The repository search is not a mathematical step |
+| DJ-12 | Sources: Whittaker, Szebehely, repo notes 107 and 92; the `b_anypair.totum.py` "Jacobi" search (joins list) | cited sources not read; the child says "nothing here rests on them". The repository search is not a mathematical step |
 | DJ-13 | "There is no other loss: the map is exact and linear ... the only loss is the norm change" (section 5) | interpretive claim about enclosure transfer and norm comparison; external to the algebra |
 | DJ-14 | "The centre of mass is used only for the moment of inertia"; the physical COM-at-rest reading and "solving is by hand and short" for the position formulas (section 1, section 3, section 6) | structural/geometric input. S2J-17 to S2J-21 take the COM equation `m_i x_i+m_j x_j+m_k x_k=0` as an explicit scalar antecedent and prove only the linear solve and the identity; the physical premise is not proved |
 | DJ-15 | "`A^{-1}` ... is the same change with `j` and `k` swapped" (section 2) | definitional relabelling of the reverse chart, not an algebra obligation. The matrix inverse is kept as S2J-09/S2J-10 |
@@ -189,4 +189,4 @@ coarse versions of S2J-03 to S2J-16 and S2J-21; its `D15` agrees with DJ-01, DJ-
 DJ-10. Every row above is a single exact implication; every piece that needs a cited source,
 an unproved read-only join, external analysis, numerical evidence, or `A06`/`A15`/wave-integral
 composition is named in DROPPED. No row is a self-declared strict closure. `--sorries` on
-`general_theorem.chem.py` is unchanged by this file.
+`general_theorem.totum.py` is unchanged by this file.

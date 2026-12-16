@@ -5,7 +5,7 @@ Status: **proved-conditional, with a corrected statement** (adversarially checke
 "finite exception list" clause and the planar-only scope of Proposition 5 were tightened). The lemma as worded is wrong in
 two places (sections 1 and 5). The corrected lemma is proved by hand and its algebra is
 checked. It rests on named sorries that are hand joins (section 7), so it is not "proved".
-Program: [the program](c3-p2-s2-l2-rational-symmetry-closure.chem.py)
+Program: [the program](c3-p2-s2-l2-rational-symmetry-closure.totum.py)
 (17 theorems, 11 checked under assumptions, 4 named sorries).
 
 ## Joins by reading, and sources
@@ -241,7 +241,7 @@ claim is by hand and I have not written it out beyond this.)
 
 ## 7. Named sorries and hand joins
 
-Program `c3-p2-s2-l2-rational-symmetry-closure.chem.py`; `uv run chemlean --sorries`
+Program `c3-p2-s2-l2-rational-symmetry-closure.totum.py`; `uv run totum --sorries`
 lists 4 named sorries:
 
 1. `the_flow_commutes_with_G_Q_up_to_a_time_reparametrisation`: section 2 (J-a).

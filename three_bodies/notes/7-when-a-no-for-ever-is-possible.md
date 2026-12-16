@@ -120,7 +120,7 @@ The tori cover a region around one orbit; the regions between and around them ar
 Collision starts are dense in an open set there (1.1), and oscillatory motions exist (Guardia,
 Martin, Seara, [arXiv:1207.6531](https://arxiv.org/abs/1207.6531), abstract read).
 
-**2.2 Isosceles with spin: the mirror branch of `tree_mirrors.chem.py`.** With the spin about the
+**2.2 Isosceles with spin: the mirror branch of `tree_mirrors.totum.py`.** With the spin about the
 axis fixed, the spatial isosceles problem has two degrees of freedom (r and h, with their speeds).
 Hu, Liu, Ou, Qiao and Salomao: "collisions do not occur" for positive spin; for a range of spin and
 energy the level is a compact sphere-like surface with an annulus-like global surface of section
@@ -135,7 +135,7 @@ periodic and parabolic orbits there, not a trap.
 What would have to be calculated, for fixed exact masses m and M, an exact spin L, and an exact
 energy E with e < E < 0 (everything is **mine**, a plan and not a result):
 
-1. The laws are in `tree_mirrors.chem.py`: h'' = -G (2m + M) h / d^3, r'' = 16 L^2 / r^3 -
+1. The laws are in `tree_mirrors.totum.py`: h'' = -G (2m + M) h / d^3, r'' = 16 L^2 / r^3 -
    2 G m / r^2 - G M r / d^3. The motion has the state (r, r', h, h'), the energy fixes one of
    them, so the level has three dimensions. The theorem `the_pair_stays_between_these` already
    bounds r between f and R for ever. Then d >= f/2, so the laws have no singularity on the
@@ -209,11 +209,11 @@ Leaf C keeps the tree honest about that.
    the inner body is never expelled; the outer one may still leave. It is stated, with the
    caveat "if the inequality fails, Hill stability is unknown", by Barnes and Greenberg
    ([arXiv:astro-ph/0607210](https://arxiv.org/abs/astro-ph/0607210), read). Marchal-Bozis and
-   Marchal-Saari: **not read**. This is `tree_who_can_leave.chem.py`, which proves its own version
+   Marchal-Saari: **not read**. This is `tree_who_can_leave.totum.py`, which proves its own version
    from Sundman's inequality. The set is open (strict inequality). It keeps two bodies, not the
    third. Numerical: the Lagrange stability boundary lies close to the Hill one (Barnes and
    Greenberg, 1000 runs).
-2. **Too little energy to part** (`for_ever_after.chem.py`, note 4, Theorem A). If a pair is forced
+2. **Too little energy to part** (`for_ever_after.totum.py`, note 4, Theorem A). If a pair is forced
    to keep a spin and E is below its floor, then no body leaves. **Proved here**, for the
    mirror family and for a whole open set in four directions of space. Not a result about the
    full three-dimensional problem with free spin of the pair.

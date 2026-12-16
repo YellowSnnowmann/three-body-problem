@@ -19,7 +19,7 @@ I read parts of [note 13](13-j-secular.md),
 [note 89](89-b-binary-clock.md), [note 91](91-b-grazing-end.md)
 and [note 95](95-b-forced-pair.md). No outside paper is
 used. The mechanics, error bounds, limits and joins to
-[the scalar algebra](../b_angular_growth.chem.py) and
+[the scalar algebra](../b_angular_growth.totum.py) and
 [the initial data checks](../../tests/test_b_angular_growth.py)
 are by hand.
 

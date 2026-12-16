@@ -5,7 +5,7 @@ group `t-termination`. Inventory residual IDs covered: **r24** (the halting redu
 **r35** (UM versus no-UM). This is the second pass on this file; it keeps the frame the first pass
 established (now recorded in the sibling leaf [b4-t-termination-hardness-reductions](b4-t-termination-hardness-reductions.md),
 which supersedes the first pass's re-derivation) and adds two results that pass did not have, plus a
-correction. Program: [b4-t-termination-hardness-reduction.chem.py](b4-t-termination-hardness-reduction.chem.py)
+correction. Program: [b4-t-termination-hardness-reduction.totum.py](b4-t-termination-hardness-reduction.totum.py)
 (16 theorems; 7 checked outright, 8 named `sorry`s, and the assembly resting on them).
 
 The lemma asks for **UM** (a total computable map from machine codes to *rational* starts `x_M in X`
@@ -254,7 +254,7 @@ is IN: RED forces the two images to be inseparable, which no shift embedding sup
 
 ## 6. What the program checks, and the sorries
 
-`uv run chemlean three_bodies/leaves/b4-t-termination-hardness-reduction.chem.py` prints `not
+`uv run totum three_bodies/leaves/b4-t-termination-hardness-reduction.totum.py` prints `not
 finished (16 theorems; resting 9 on sorry)`. The 7 finite-model theorems with no `sorry`:
 
 * `the_reduction_is_exactly_a_two_sided_separation` — R1.
@@ -264,7 +264,7 @@ finished (16 theorems; resting 9 on sorry)`. The 7 finite-model theorems with no
 * `a_dominating_horizon_turns_the_read_into_a_decider`, `a_short_horizon_misses_a_late_halt` — MOD.
 * `the_reduction_is_not_implied_by_its_shadows` — IN's sharpening of the necessity list.
 
-`uv run chemlean --sorries ...` lists exactly eight, each standing for **every** case and naming its
+`uv run totum --sorries ...` lists exactly eight, each standing for **every** case and naming its
 source or open step:
 
 1. `chazy_trichotomy_on_x` — J-TRI.

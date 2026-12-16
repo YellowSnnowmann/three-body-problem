@@ -1,7 +1,7 @@
 # H4 K1: the angle-arc interface, with explicit constants and the corrected target tube
 
 Lemma `h4-k1-data-angle-arc-interface`, kind computation (tractability 3/5).
-Program: [h4-k1-data-angle-arc-interface.chem.py](h4-k1-data-angle-arc-interface.chem.py).
+Program: [h4-k1-data-angle-arc-interface.totum.py](h4-k1-data-angle-arc-interface.totum.py).
 
 **Status: proved as an interface theorem; not strictly closed pending an independent whole-chain
 check.** The previous version had two real errors. First, its section 6 reversed an inclusion:
@@ -436,10 +436,10 @@ this leaf is not marked strictly closed.
 
 Run:
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-angle-arc-interface.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-angle-arc-interface.totum.py
       -> ok (7 theorems)
       prints the explicit rational forward/inverse constants and the data-tube margins
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-angle-arc-interface.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-angle-arc-interface.totum.py
       -> ok (7 theorems), with no sorry listed
 
 The seven theorems check the band, every smallness condition, both constant recipes, the actual

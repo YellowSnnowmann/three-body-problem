@@ -1,7 +1,7 @@
 # r3: the circle is a barrier for orbits that stay in B (no extension)
 
 Round 3 leaf, serves `k8-topology`. Kind: new-math. Program:
-[r3-k8-topology-local-barrier.chem.py](r3-k8-topology-local-barrier.chem.py).
+[r3-k8-topology-local-barrier.totum.py](r3-k8-topology-local-barrier.totum.py).
 It replaces step 4 of [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md)
 (Z4) and [r2-g3-barrier-from-extension](r2-g3-barrier-from-extension.md)
 whenever every node of the orbit is known to lie in `B`.
@@ -25,7 +25,7 @@ listed next, not gaps in the proof.
   orbit can leave `B` (step 5 shows why it is needed).
 - **J5. The shape of `C`.** `c : S^1 -> (3.3, 3.7)` continuous and `C` its
   graph, as in the graph-separation leaf. That leaf has only its program in
-  this tree (`r3-k8-topology-graph-separation.chem.py`; no `.md`). I read the
+  this tree (`r3-k8-topology-graph-separation.totum.py`; no `.md`). I read the
   program. I do not rely on it: the three facts used here are proved below from
   T1 to T3.
 - **Sources.** Own derivation, the shape of steps 2 and 3 of
@@ -153,7 +153,7 @@ the corrected statement is: add the hypothesis `C subset G(C)`, or prove
 
 ## Check (a program)
 
-`uv run chemlean three_bodies/leaves/r3-k8-topology-local-barrier.chem.py`:
+`uv run totum three_bodies/leaves/r3-k8-topology-local-barrier.totum.py`:
 9 theorems, 6 rest on assumptions (the inequalities, as given hypotheses),
 3 rest on `sorry`: the two topology facts of steps 2 to 3 and the induction of
 step 5. Each is proved in words above from T1 to T3. `--sorries` lists these

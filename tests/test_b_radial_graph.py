@@ -16,11 +16,11 @@ import b_shot_orbit as orbit  # noqa: E402
 
 def test_scalar_proofs():
     programs = [
-        f"b_{name}.chem.py"
+        f"b_{name}.totum.py"
         for name in ("parabolic_clock", "cone", "low_spin", "radial_graph", "shot_bounds")
     ]
     check = subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "--sorries", *programs],
+        [str(Path(sys.executable).parent / "totum"), "--sorries", *programs],
         cwd=HERE,
         capture_output=True,
         text=True,

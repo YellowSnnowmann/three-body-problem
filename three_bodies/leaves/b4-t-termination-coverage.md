@@ -3,7 +3,7 @@
 Serves node **T3** of [LEAF_B.md](../../LEAF_B.md) ("coverage of every remaining rational input"),
 in the t-termination group. Inventory residual IDs covered: **r13** (t-termination coverage) and
 **r27** (coverage reduction). Program:
-[b4-t-termination-coverage.chem.py](b4-t-termination-coverage.chem.py).
+[b4-t-termination-coverage.totum.py](b4-t-termination-coverage.totum.py).
 
 This version **supersedes** the first pass of this leaf. The first pass proved the equivalence chain
 `complete+sound on X <=> B, P, O each Sigma_1 rel X <=> one total decision program on X <=> each
@@ -72,7 +72,7 @@ Sources **opened and read** this session: `LEAF_B.md`, `CONTINUE.md`, `leaves/RE
 `t3-bounded-class-coverage-obstruction.md`, `b4-t-termination-bounded-thin-arithmetic.md`,
 `b4-t-termination-coverage-parent-assembly.md`, `b4-o-oscillatory-arithmetic-t3.md`,
 `b4-x-integration-t3-alternative.md`, `c4-t3-s1-l1-bounded-interior-is-nonwandering.md`,
-`c4-t3-s1-l3-herman-forces-proper-varieties.md`, chemlean `docs/specs/language.md`.
+`c4-t3-s1-l3-herman-forces-proper-varieties.md`, totum `docs/specs/language.md`.
 
 Sources reached only **through citing leaves** (not opened): `c4-t3-s3-l1`, `c4-t3-s1-l4`,
 `c4-t3-s2-l3`, `c4-t3-s2-l6` (head), `r2-g9-t3-parabolic-witness-L5prime`, `c4-t3-s3-l2`,
@@ -269,12 +269,12 @@ No `sorry` of any program in the tree is discharged. No old leaf and no `h-*`, `
 
 ## 8. Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-t-termination-coverage.chem.py`: exit 0; prints
+* `uv run totum three_bodies/leaves/b4-t-termination-coverage.totum.py`: exit 0; prints
   `3 theorems proved by finite search / exact check`, then the three names, then
   `11 named gaps ...`; ends `not finished (14 theorems; resting 11 on sorry)`. No theorem is false.
   The three proved theorems are exact finite checks: the two-horn identity over all truth
   assignments; injectivity of the finite-string encoding to length 7; and the Collatz-step shadow.
-* `uv run chemlean --sorries three_bodies/leaves/b4-t-termination-coverage.chem.py` lists exactly
+* `uv run totum --sorries three_bodies/leaves/b4-t-termination-coverage.totum.py` lists exactly
   eleven named gaps: `chazy_trichotomy_on_X` (J3), `witness_search_is_semidecision` (J5),
   `flow_computable_on_X` (J1), `escape_two_quantifiers` (J2), `reduced_herman_on_M_full`,
   `h0_Mc`, `vx_is_computable_from_the_start`, `no_certificate_outside_kepler_homographic_sitnikov`,
@@ -283,5 +283,5 @@ No `sorry` of any program in the tree is discharged. No old leaf and no `h-*`, `
   The first pass's separate `zariski_dense_rational_start_exists` is dropped: it is `¬h0_Mc` (P1).
 * `uv run ruff check` and `uv run ruff format --check` on the program: both pass.
 * Not run here (deferred to the final judge): `ruff`/`pytest` over the tree and `--sorries` on
-  `general_theorem.chem.py`. This leaf edits no other program, so the general theorem's `sorry` list
+  `general_theorem.totum.py`. This leaf edits no other program, so the general theorem's `sorry` list
   is unchanged.

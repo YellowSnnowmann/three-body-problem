@@ -21,8 +21,8 @@ are readings or standard facts, and none is a program check. A reading is not a 
 so under the strict rule of [H-README](H-README.md) the leaf is **not closed**. Section 9
 records exactly what a second agent must confirm.
 
-Program: [h4-k7-clock-counterexample-propagation.chem.py](h4-k7-clock-counterexample-propagation.chem.py).
-`uv run chemlean` says `not finished (35 theorems; resting 6 on sorry, 26 on assumptions)`;
+Program: [h4-k7-clock-counterexample-propagation.totum.py](h4-k7-clock-counterexample-propagation.totum.py).
+`uv run totum` says `not finished (35 theorems; resting 6 on sorry, 26 on assumptions)`;
 `--sorries` lists exactly the six named steps. Every number in a proof is exact; the few
 decimals below are shown for orientation only.
 
@@ -345,7 +345,7 @@ Two distinct walls, recorded rather than argued away.
    traverse and the windowed eccentricity lemma are other leaves' work, not this one's.
 2. **Readings.** `H14`, `H311`, `CONSUMERS` are statements about *other files*. No program can
    check them, and this is a propagation leaf, so it cannot supply them. `E` and `SAFE` are
-   standard facts (density, local existence) that are not written as chemlean rules here. The
+   standard facts (density, local existence) that are not written as totum rules here. The
    honest status is `proved-conditional`.
 
 ## 10. Named `sorry` steps and what stays open
@@ -382,10 +382,10 @@ strictly closed.
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-counterexample-propagation.chem.py`:
+`uv run totum three_bodies/leaves/h4-k7-clock-counterexample-propagation.totum.py`:
 `not finished (35 theorems; resting 6 on sorry, 26 on assumptions)`.
-`uv run chemlean --sorries` on the same file lists exactly `DEF`, `SAFE`, `H14`, `H311`,
+`uv run totum --sorries` on the same file lists exactly `DEF`, `SAFE`, `H14`, `H311`,
 `CONSUMERS`, `E`. `uv run ruff check` and `uv run ruff format --check` pass. Full-repo checks
-(pytest, `--sorries` on `general_theorem.chem.py`) belong to the final judge and were not run
-here. No other file was edited; no round-1, round-2 or round-3 leaf, no chemlean, and no other
+(pytest, `--sorries` on `general_theorem.totum.py`) belong to the final judge and were not run
+here. No other file was edited; no round-1, round-2 or round-3 leaf, no totum, and no other
 worktree was touched.

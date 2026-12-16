@@ -1,13 +1,13 @@
 # Independent review: H7 node search
 
 Verdict: **`strict_closed = false`. B2-G is mathematically sound as a conditional hand proof,
-but it is not strict, not chemlean-checked, and does not close B2, NS, or H7.** I found no false
+but it is not strict, not totum-checked, and does not close B2, NS, or H7.** I found no false
 algebraic implication in the local-to-global argument. The needed correction is its status and a
 few statements of scope, not a counterexample to the proof.
 
 ## Strictness
 
-The file has no chemlean proof of the exact implication and explicitly lists several joins made by
+The file has no totum proof of the exact implication and explicitly lists several joins made by
 reading. In particular, the structural properties of `R_p` and its completion, exact commutative
 algebra algorithms, and dimension formulas are not program-checked. A hand proof cannot have
 `strict_closed = true` under the current rule. The defensible status is **reviewed-not-strict**.
@@ -51,7 +51,7 @@ B2-L also remains open, so this review gives no basis for closing H7.
    `dim R/q >= d-1`, strict inclusion `p subsetneq q` is impossible by the finite-type dimension
    formula, so `p=q`; but `h in q` and `h notin p` contradict this. Hence every component of
    `R/(s,h)` has dimension at most `d-2`. This uses the standard dimension formula named in the
-   reading joins, not a chemlean theorem.
+   reading joins, not a totum theorem.
 
 4. **Empty `Min_R(s)`: correct.** In a nonzero domain, `Min_R(s)` is empty exactly when `(s)=R`.
    Then `(b,d_1,h)=(0,0,0)` satisfies (N1), and `R/(s,h)` is the zero ring. The separate `s=0`
@@ -74,7 +74,7 @@ B2-L also remains open, so this review gives no basis for closing H7.
 - Replace `strict_closed = true` with `strict_closed = false` (or `reviewed-not-strict`). Do not
   count B2-G as a strict closure in any index or blocker table.
 - Describe the result as a **reviewed conditional hand proof of B2-G under the note-125 local
-  structural facts**, not as a chemlean-checked closure.
+  structural facts**, not as a totum-checked closure.
 - Keep the fixed-`b` wording of Lemma 1 and the prime-avoidance qualification in the converse.
 - Leave B2-L, B2 as a whole, NS, and H7 open. This review does not verify the no-arc argument,
   Noether normalization, the finite-module construction, or any real-family estimate.

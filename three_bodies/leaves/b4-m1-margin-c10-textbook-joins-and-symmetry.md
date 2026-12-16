@@ -7,11 +7,11 @@ recalled-not-read facts. Residual ids covered: **m1-margin-r46** (symmetry class
 J2 count, J4 identification, collinear hit), **m1-margin-r48** (quadrupole/octupole secular
 joins), **m1-margin-r53** (c1 textbook facts: Volterra, tide-from-S1, Kepler, C^1 flow).
 
-Program: `b4-m1-margin-c10-textbook-joins-and-symmetry.chem.py` — **35 theorems; `--sorries`
+Program: `b4-m1-margin-c10-textbook-joins-and-symmetry.totum.py` — **35 theorems; `--sorries`
 lists 12**, all named and hand-proved below; **6 theorems rest on a stated hypothesis**.
 
 **Status: proved-conditional.** Every finite algebraic, arithmetic, combinatorial and
-exact-rational step is mechanized in chemlean **for every value, not samples**. The twelve
+exact-rational step is mechanized in totum **for every value, not samples**. The twelve
 named steps are standard analysis, topology or symplectic geometry with a complete hand proof
 below, or an explicit interface to the H fleet. **Nothing here closes the m1-margin group,
 node M1, or any parent.** `strict_closed = false`.
@@ -40,15 +40,15 @@ tail recurrence for a **symbolic** index `N` are new mechanizations too.
 
 | Source | Status |
 | --- | --- |
-| `m1o-quadrupole-secular-classification.md` (sections 2, 4, 5, 8) and `.chem.py` | **read** |
+| `m1o-quadrupole-secular-classification.md` (sections 2, 4, 5, 8) and `.totum.py` | **read** |
 | `m1o-equal-mass-octupole-vanishing.md` (sections 1 to 5, 8) | **read** |
 | `c1-a1-launch-J-from-strict-gap-floor.md` (sections 3 to 5) | **read** |
 | `c1-a4-tangency-class-has-no-open-certificate.md` (sections 2, 3, 7) | **read** |
-| `c2-m1-c2-two-dimensional-invariant-subsystems.md` (sections 1 to 8) and `.chem.py` | **read** |
+| `c2-m1-c2-two-dimensional-invariant-subsystems.md` (sections 1 to 8) and `.totum.py` | **read** |
 | `b4-m1-margin-local-01-turn-calculus.md` (sections 9, 10) | **read** |
 | `b4-m1-margin-local-03-geometry-symmetry.md` (sections 2, 3, 4) | **read** |
 | `CORE-c1-drift.md`, `CORE-c2-m1.md`, `B-NONH-AUDIT.md` (section 6), `LEAF_B.md` | **read** |
-| chemlean `docs/specs/language.md`, `every-case.md`, `cases.md`, `growth.md`, `discovery.md`, `each-n.md` | **read** |
+| totum `docs/specs/language.md`, `every-case.md`, `cases.md`, `growth.md`, `discovery.md`, `each-n.md` | **read** |
 | Legendre series / Wallis / Bernstein 1912 / Marsden-Weinstein | textbook, **quoted, NOT read here**; each is mechanized or a named `sorry` with a hand proof |
 | Kozai 1962, Lidov 1962, Naoz 2016 | **not read**; the formulas are derived here |
 | Notes 183, 184 (polar band) | **not read**; the band equality is the interface to H, not proved here |
@@ -108,7 +108,7 @@ program proves as polynomials
 
 (`legendre_coefficients_match_the_closed_forms`) and the gradients `dc_l/du = 3u,
 (15u^2-3w)/2, (5/2)u(7u^2-3w)` (`legendre_gradients_match_the_degree_four_torque`, which restates
-these closed forms — the differentiation is hand, chemlean having no derivative rule — and whose
+these closed forms — the differentiation is hand, totum having no derivative rule — and whose
 `l=4` entry is `T4 = u(7u^2-3w) q×N`, giving `(5/24)T4/R^5` at equal masses). The multipole
 weights `kappa_l = beta^{l-1} - (-alpha)^{l-1}` at `alpha=beta=1/2` are `0` for odd `l` and
 `2^{2-l}` for even `l` to `l=13` (`multipole_weights_vanish_odd_and_survive_even`): `kappa_3=0`
@@ -303,8 +303,8 @@ continuous (integral equation / Gronwall). Hence the flow is `C^1` in the start.
 
 ## 7. The precise obstruction to strict closure
 
-Strict closure of this lemma inside chemlean is **impossible**, and the reason is a language
-limit, not a missing argument. chemlean is a first-order prover over exact rationals and their
+Strict closure of this lemma inside totum is **impossible**, and the reason is a language
+limit, not a missing argument. totum is a first-order prover over exact rationals and their
 finite algebraic combinations; `docs/specs/language.md` states that "`exp` and `log` of an
 unknown are not in the language", and there is no rule for integration, limits, real quantifier
 elimination, or the spectral theorem. The twelve named steps fall into exactly these classes:
@@ -329,7 +329,7 @@ the prior attempt were replaced by symbolic ones.
 ## 8. Program results
 
 ```
-uv run chemlean three_bodies/leaves/b4-m1-margin-c10-textbook-joins-and-symmetry.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-c10-textbook-joins-and-symmetry.totum.py
 ```
 
 reports `not finished (35 theorems; resting 12 on sorry, 6 on assumptions)`. `--sorries` lists
@@ -357,9 +357,9 @@ float is used in any claim. `ruff check` and `ruff format --check` pass.
 
 ## 9. What this file does and does not close
 
-**Discharged to mechanized chemlean theorems (for all values, not samples).** The general
+**Discharged to mechanized totum theorems (for all values, not samples).** The general
 torque identity J2; the Legendre coefficients and the `l=4` gradient form (the differentiation
-itself is hand; chemlean has no derivative rule); the multipole
+itself is hand; totum has no derivative rule); the multipole
 weights; the Wallis averages as constant terms and their double-factorial closed form; the
 Kepler moment table; the `M2` trace; the Bernstein tail arithmetic and its symbolic recurrence;
 the `eps` structure-constant Jacobi table (the mixed `s`-`A` Jacobi and the Kepler identification
@@ -369,7 +369,7 @@ isosceles pair accelerations as symbolic identities; the collinear tide factor's
 monotonicity and peak `3/4`; the heavy-third-body counterexample; the tide operator-norm core;
 the cone-inequality containment in `Z_delta`.
 
-**Discharged to complete hand proofs (named `sorry` only because chemlean cannot do analysis,
+**Discharged to complete hand proofs (named `sorry` only because totum cannot do analysis,
 topology or symplectic geometry).** The twelve named steps of section 8.
 
 **Not closed here.** The polar-band identification J-BAND is an interface to the H fleet. The

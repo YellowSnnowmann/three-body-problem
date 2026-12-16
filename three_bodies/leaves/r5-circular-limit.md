@@ -4,8 +4,8 @@ Status: **reduced.** Not proved, not refuted. Part (i) is r6 (conditional there)
 is not settled: the "algebraic relation" is a restatement and carries no test by itself. What
 remains is four named statements, L, Q, A/B and O (section 6). The last, O, is new maths.
 
-Serves node R of `LEAF_B.md`. Kind: new-math. Program: `r5-circular-limit.chem.py`
-(`uv run chemlean FILE`; `--sorries` lists four, shown in section 6). The program has twelve
+Serves node R of `LEAF_B.md`. Kind: new-math. Program: `r5-circular-limit.totum.py`
+(`uv run totum FILE`; `--sorries` lists four, shown in section 6). The program has twelve
 theorems; eight are exact (Fractions) and four rest on sorry.
 
 ## Reading, sources, joins
@@ -145,7 +145,7 @@ Why the present notes do not give it (read: r6 section 6, r2, note 182 end of se
   that the circular case is a different problem, not a harder instance. This I could not decide, since
   J4 is unread.
 
-This is a precise question, not an answer. Chemlean cannot check it, since it is about notes not read in full.
+This is a precise question, not an answer. Totum cannot check it, since it is about notes not read in full.
 
 ## 6. The reduction
 

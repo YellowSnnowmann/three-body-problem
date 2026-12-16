@@ -34,7 +34,7 @@ flight, passage, steering and near-threshold estimates of
 and the comparison in [notes 49](49-b-trip-clock.md)
 and [50](50-b-inner-phase.md). No external paper is used.
 [b_integer_launch](../b_integer_launch.py) makes exact inputs.
-[b_integer_phase](../b_integer_phase.chem.py) checks scalar
+[b_integer_phase](../b_integer_phase.totum.py) checks scalar
 steps. The finite normal form, return maps, integration,
 distribution and joins to the earlier hand proofs are by
 reading. In particular we use the passage integrals and
@@ -398,5 +398,5 @@ launch staying bounded forever.
 
 ~~~sh
 uv run pytest tests/test_b_integer_launch.py
-uv run chemlean --evidence three_bodies/b_integer_phase.chem.py
+uv run totum --evidence three_bodies/b_integer_phase.totum.py
 ~~~

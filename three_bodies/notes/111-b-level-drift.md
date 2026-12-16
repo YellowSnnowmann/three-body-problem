@@ -27,7 +27,7 @@ the elimination procedure of [note 109](109-b-work-power.md)
 and note 110. No external paper is used. The argument is by
 hand, including analytic continuation, the restriction of rational
 functions to the level, estimates and joins to the sample.
-[Chemlean](../b_level_drift.chem.py) checks scalar energy and
+[Totum](../b_level_drift.totum.py) checks scalar energy and
 root identities. It does not check the complex argument.
 
 ## 1. Passing to positive energy
@@ -449,5 +449,5 @@ rational zero-speed equality test.
 ~~~sh
 uv run python three_bodies/b_level_shot.py
 uv run pytest tests/test_b_level_shot.py
-uv run chemlean --sorries three_bodies/b_level_drift.chem.py
+uv run totum --sorries three_bodies/b_level_drift.totum.py
 ~~~

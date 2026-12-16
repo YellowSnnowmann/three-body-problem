@@ -1,7 +1,7 @@
 # r3-k4-cnew-audit-uses
 
 Round 3 leaf, serves k4-cnew. Kind: computation (a classification). Second attempt.
-Program: [r3-k4-cnew-audit-uses.chem.py](r3-k4-cnew-audit-uses.chem.py). `uv run chemlean` on it says
+Program: [r3-k4-cnew-audit-uses.totum.py](r3-k4-cnew-audit-uses.totum.py). `uv run totum` on it says
 "not finished (17 theorems; resting 3 on sorry)". `--sorries` lists NF_SIZES, R1 and CLASSIFICATION, and nothing else.
 
 ## Verdict
@@ -292,6 +292,6 @@ leaves are B by their `kappa` hypothesis.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r3-k4-cnew-audit-uses.chem.py`: 17 theorems, 3 `sorry`; `--sorries` lists
-NF_SIZES, R1, CLASSIFICATION. Ruff, the test suite and `general_theorem.chem.py --sorries` were not run, as instructed.
+`uv run totum three_bodies/leaves/r3-k4-cnew-audit-uses.totum.py`: 17 theorems, 3 `sorry`; `--sorries` lists
+NF_SIZES, R1, CLASSIFICATION. Ruff, the test suite and `general_theorem.totum.py --sorries` were not run, as instructed.
 This leaf edits no file that program imports.

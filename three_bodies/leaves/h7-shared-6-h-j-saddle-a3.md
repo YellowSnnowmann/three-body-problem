@@ -7,7 +7,7 @@ Shared join **H-J-SADDLE**. Exact statement, as the task gives it and as the con
 
 This is the third (a3) independent attempt. It is self-contained: no mathematical step is taken
 from another leaf, and the two programs beside the earlier leaves are not imported. Program:
-[h7-shared-6-h-j-saddle-a3.chem.py](h7-shared-6-h-j-saddle-a3.chem.py). `uv run chemlean` on it:
+[h7-shared-6-h-j-saddle-a3.totum.py](h7-shared-6-h-j-saddle-a3.totum.py). `uv run totum` on it:
 `ok (11 theorems; resting 10 on assumptions)`. `--sorries` lists nothing. `uv run ruff check` and
 `uv run ruff format --check`: both clean.
 
@@ -102,7 +102,7 @@ Only one consumer is listed.
   `S-ROWS` and saddle theorem (program lines 220 to 290 and 380 to 415). This is the consumer and
   the form of `(R)` used here.
 * [h6-shared-join-36-h-j-saddle](h6-shared-join-36-h-j-saddle.md) and its
-  [program](h6-shared-join-36-h-j-saddle.chem.py): **read in full**. This is the previous attempt.
+  [program](h6-shared-join-36-h-j-saddle.totum.py): **read in full**. This is the previous attempt.
   Its implication is correct and its status line concedes it is not strict. a3 re-derives the same
   implication and adds Section A.5, which makes explicit that `(S-EXACT)` alone is not enough.
 * [h7-shared-6-h-j-saddle-a1](h7-shared-6-h-j-saddle-a1.md) and
@@ -269,7 +269,7 @@ So the cluster cannot be closed by this file, and Section A.5 shows that no pure
 can close it: the `O(p)` modulus is a quantitative statement about the true flow's per-circuit
 map, not a coincidence of the leading field. Proving `S_avg` (the first-order averaging bridge,
 `D0 H = -p^4 [T/rho + O(p)]`) would make this file strictly closed without any change to its
-proof. That estimate belongs to the normal-form leaf, not here. No new chemlean rule is needed for
+proof. That estimate belongs to the normal-form leaf, not here. No new totum rule is needed for
 the algebra proved here; only the analytic bridge is open.
 
 ## D. Relation to the sibling attempts a1 and a2
@@ -304,13 +304,13 @@ actually assumes.
 ## Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h7-shared-6-h-j-saddle-a3.chem.py
+uv run totum three_bodies/leaves/h7-shared-6-h-j-saddle-a3.totum.py
 #   ok (11 theorems; resting 10 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h7-shared-6-h-j-saddle-a3.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-6-h-j-saddle-a3.totum.py
 #   ok (11 theorems; resting 10 on assumptions); no sorry listed
-uv run ruff check three_bodies/leaves/h7-shared-6-h-j-saddle-a3.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-6-h-j-saddle-a3.totum.py
 #   All checks passed!
-uv run ruff format --check three_bodies/leaves/h7-shared-6-h-j-saddle-a3.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-6-h-j-saddle-a3.totum.py
 #   1 file already formatted
 ```
 

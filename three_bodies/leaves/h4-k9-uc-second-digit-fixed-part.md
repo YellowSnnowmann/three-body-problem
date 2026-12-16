@@ -2,11 +2,11 @@
 
 Lemma `h4-k9-uc-second-digit-fixed-part` (serves k9-uc). Kind: computation.
 
-Program: [h4-k9-uc-second-digit-fixed-part.chem.py](h4-k9-uc-second-digit-fixed-part.chem.py).
-`uv run chemlean` gives 25 theorems, 4 assertions, resting 7 on `sorry` and 2 on
+Program: [h4-k9-uc-second-digit-fixed-part.totum.py](h4-k9-uc-second-digit-fixed-part.totum.py).
+`uv run totum` gives 25 theorems, 4 assertions, resting 7 on `sorry` and 2 on
 assumptions (the `given` examples). `--sorries` lists four named steps; see section 9.
 I ran both on this file only. I did not run ruff, pytest, or `--sorries` on
-`general_theorem.chem.py`.
+`general_theorem.totum.py`.
 
 **Status: proved-conditional.** The Bell identity is proved for every `m >= 1`, the fixed
 valuation `-j` part is extracted over every `n`, and its generating function is `L_sigma`.
@@ -410,7 +410,7 @@ themselves are read from notes 129 and 187, not re-derived.
 3. `second_digit_system_lifts_over_all_n`: the descending-chain lift, Proposition 8.
 4. `positive_taylor_degree_is_open`: the `a > 0` case, section 8.
 
-**Program results.** `uv run chemlean ...` prints
+**Program results.** `uv run totum ...` prints
 
 ```
 Delta = 9 rows: 10, fixed: 3, zero: 2
@@ -418,7 +418,7 @@ M_p/p at p=5: nonzero; at p=1093,3511: zero
 ...: not finished (4 assertions, 25 theorems; resting 7 on sorry, 2 on assumptions)
 ```
 
-`uv run chemlean --sorries ...` lists the four steps above and names
+`uv run totum --sorries ...` lists the four steps above and names
 `order_nine_obstruction_at_a_zero` as waiting on steps 1, 2 and 3. The 4 assertions are the
 `Delta = 9` fixed-row list (two), the `M_p/p` prime table (one) and the `p = 5` counterexample
 (one).

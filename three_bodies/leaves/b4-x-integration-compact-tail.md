@@ -3,8 +3,8 @@
 Group **x-integration**. This is the integration leaf for the compact tail: it decides, for a
 rational admitted tail state, among a validated hit, a validated later launch, and the all-time
 statement `NB(d, S1)`; and it assembles the non-H obligations that feed it. Program:
-[b4-x-integration-compact-tail.chem.py](b4-x-integration-compact-tail.chem.py)
-(`uv run chemlean FILE`: "not finished (21 theorems; resting 9 on sorry, 2 on assumptions)", no
+[b4-x-integration-compact-tail.totum.py](b4-x-integration-compact-tail.totum.py)
+(`uv run totum FILE`: "not finished (21 theorems; resting 9 on sorry, 2 on assumptions)", no
 error; `--sorries`: the nine named steps below). No float enters any claim.
 
 Residual ids covered: **x-integration-r15** (a ledger row), **-r35** (S2 tail), **-r36** (Q_II),
@@ -36,7 +36,7 @@ which is the c5 hard core; it is left named and is not weakened. No node is clos
 | `m2-frozen-reduces-to-M1.md` | **read in full.** | Case I/II; the escaping Case-II start; `m1_fixed_pair_diameter`. |
 | `b4-m2-transfers-m2-bounded-or-oscillatory-verdict.md` | **read in full.** | The M2 trichotomy (F)/(B)/(O) and the common margin. |
 | `b4-r-return-case-two-dichotomy.md`, `b4-r-return-finite-tail-certificate.md` | **read in full.** | Q_II = Q_drift; the M0-side pivot; the Euler non-confined start. |
-| `fact_what_is_left.chem.py`, `the_end_state.chem.py` | **read**: statements and docstrings. | J-FP (the far pull), S1, the turn/margin wording. |
+| `fact_what_is_left.totum.py`, `the_end_state.totum.py` | **read**: statements and docstrings. | J-FP (the far pull), S1, the turn/margin wording. |
 | `c5-s2tail` A1-A5, B1-B5, C1-C5 | **read at status/summary** (B3, B5, C4, C5 in fuller detail). | The classification, the gate, the class-K barrier. |
 | GMPS (arXiv 2207.14351), Zhao, Fejoz, Herman, Moeckel, Pila-Wilkie, Meyer, Chazy, McGehee | **quoted only, not read.** | Named where they bound the open question. Nothing here rests on them. |
 | notes 107, 183, 184 | **not read** (107 read only through the m2 leaf). | Subtree H and the gate; nothing here rests on them. |
@@ -295,7 +295,7 @@ This is the integration mandate of group x-integration. The nine cross-node impl
 4. **The S1 drift / turn-margin feed.** B5 §7 flags as unchecked whether the S1 drift leaves can
    use the turn margin `u*` instead of a carried launch margin. Not discharged here.
 5. **Leaves without programs / review.** The audit lists four x-integration leaves with no
-   `.chem.py` and six c4 leaves without independent review; each is a coverage caveat, not a
+   `.totum.py` and six c4 leaves without independent review; each is a coverage caveat, not a
    counterexample.
 
 ## 9. What is shown, and what is not
@@ -324,8 +324,8 @@ weakens a theorem, widens a bound, drops a case, or treats a refutation as closu
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-compact-tail.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-compact-tail.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-compact-tail.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-compact-tail.totum.py
 ```
 
 Both report: "not finished (21 theorems; resting 9 on sorry, 2 on assumptions)", no error. The
@@ -339,5 +339,5 @@ root ordering, the trichotomy cell counts, the finite-prefix model, the section 
 confinement sample, the pivot set-algebra, and the frozen-routing cells. Two theorems rest on
 `given` assumptions (the symbolic identities). No float literal appears.
 
-Not run (as instructed): `ruff`, `pytest`, `--sorries` on `general_theorem.chem.py`. Nothing was
+Not run (as instructed): `ruff`, `pytest`, `--sorries` on `general_theorem.totum.py`. Nothing was
 committed; no other file edited.

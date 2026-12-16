@@ -4,7 +4,7 @@ Lemma id `h4-k5-tie-full-formal-tie-space`. Kind: **reduction**. Parent: the cor
 k5-tie of the repair of note 187, under nodes H/H6/H7 of
 [LEAF_B.md](../../LEAF_B.md) (see [H-README](H-README.md) section H7,
 [H-ROUND2](H-ROUND2.md) section G6b-apsidal, [H-ROUND3](H-ROUND3.md) section k5).
-Program: [h4-k5-tie-full-formal-tie-space.chem.py](h4-k5-tie-full-formal-tie-space.chem.py).
+Program: [h4-k5-tie-full-formal-tie-space.totum.py](h4-k5-tie-full-formal-tie-space.totum.py).
 
 **Status: proved-conditional.** The formal tie space is defined, and the exactness
 theorem (Theorem E) is proved given the read joins J1 to J12 below. Every join is a
@@ -385,10 +385,10 @@ made here.
 
 ## 8. Checks
 
-Program [h4-k5-tie-full-formal-tie-space.chem.py](h4-k5-tie-full-formal-tie-space.chem.py).
-`uv run chemlean three_bodies/leaves/h4-k5-tie-full-formal-tie-space.chem.py` and
+Program [h4-k5-tie-full-formal-tie-space.totum.py](h4-k5-tie-full-formal-tie-space.totum.py).
+`uv run totum three_bodies/leaves/h4-k5-tie-full-formal-tie-space.totum.py` and
 `--sorries` were run; the exact output is recorded at the top of the program's docstring
-and in the returned report. `--sorries` on `general_theorem.chem.py`, the test suite and
+and in the returned report. `--sorries` on `general_theorem.totum.py`, the test suite and
 ruff were not run in this pass; they belong to the final judge.
 
 ## 9. Joins made only by reading

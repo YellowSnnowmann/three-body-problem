@@ -4,7 +4,7 @@ Serves nodes **R** and **M0** of [LEAF_B.md](../../LEAF_B.md) (residual `r-retur
 **Q_II** of [r2-g3-s2-caseII-restated-trichotomy](r2-g3-s2-caseII-restated-trichotomy.md): the named
 `sorry` `is_kind_O_empty_in_case_II` / `m1_fixed_pair_diameter` of
 [m2-frozen-reduces-to-M1](m2-frozen-reduces-to-M1.md). Files: this note and
-[`b4-r-return-q-ii-case-two.chem.py`](b4-r-return-q-ii-case-two.chem.py).
+[`b4-r-return-q-ii-case-two.totum.py`](b4-r-return-q-ii-case-two.totum.py).
 
 **Status: reduced.** Q_II is **not proved** and **not refuted**. This note **supersedes** the earlier
 `b4-r-return-q-ii-case-two` (which reduced Q_II to the open `Q_exch` and carried six named steps). It
@@ -203,7 +203,7 @@ with the obstructions that rule out the asymptotic approaches.
 
 ## 7. Joins, sources, and what no program checks
 
-**Joins that no program checks** (each a named `sorry` in the `.chem.py`):
+**Joins that no program checks** (each a named `sorry` in the `.totum.py`):
 
 | Join | What it is | Source, read status |
 | --- | --- | --- |
@@ -231,8 +231,8 @@ back. This is not re-derived here.
 | --- | --- |
 | `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md`, `three_bodies/leaves/ROUND2.md` | read |
 | [CORE-c5-s2tail.md](CORE-c5-s2tail.md) | read in full |
-| [r2-g3-s2-caseII-restated-trichotomy](r2-g3-s2-caseII-restated-trichotomy.md) and `.chem.py` | read in full |
-| [r2-g3-s2-caseII-trip-energy-exchange](r2-g3-s2-caseII-trip-energy-exchange.md) and `.chem.py` | read in full |
+| [r2-g3-s2-caseII-restated-trichotomy](r2-g3-s2-caseII-restated-trichotomy.md) and `.totum.py` | read in full |
+| [r2-g3-s2-caseII-trip-energy-exchange](r2-g3-s2-caseII-trip-energy-exchange.md) and `.totum.py` | read in full |
 | [m2-frozen-reduces-to-M1](m2-frozen-reduces-to-M1.md) | read in full |
 | [m0-dichotomy-last-trip](m0-dichotomy-last-trip.md) | read in full |
 | [r2-g3-s2-tail-floor-invariant](r2-g3-s2-tail-floor-invariant.md) | read in full |
@@ -249,17 +249,17 @@ No float run is used as proof. Every number in the program is exact (`Fraction`/
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run ruff check three_bodies/leaves/b4-r-return-q-ii-case-two.chem.py
-uv run ruff format --check three_bodies/leaves/b4-r-return-q-ii-case-two.chem.py
-uv run chemlean three_bodies/leaves/b4-r-return-q-ii-case-two.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-q-ii-case-two.chem.py
+uv run ruff check three_bodies/leaves/b4-r-return-q-ii-case-two.totum.py
+uv run ruff format --check three_bodies/leaves/b4-r-return-q-ii-case-two.totum.py
+uv run totum three_bodies/leaves/b4-r-return-q-ii-case-two.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-q-ii-case-two.totum.py
 ```
 
-`ruff check` and `ruff format --check`: **clean**. The chemlean run prints
+`ruff check` and `ruff format --check`: **clean**. The totum run prints
 
 ```text
 b4-r-return-q-ii-case-two: the finite-order obstruction for kind O in the frozen Case II
-three_bodies/leaves/b4-r-return-q-ii-case-two.chem.py: not finished (19 theorems; resting 8 on sorry, 15 on assumptions)
+three_bodies/leaves/b4-r-return-q-ii-case-two.totum.py: not finished (19 theorems; resting 8 on sorry, 15 on assumptions)
 ```
 
 `--sorries` lists **four** named steps, each `waiting for` the theorems that rest on it:
@@ -271,10 +271,10 @@ three_bodies/leaves/b4-r-return-q-ii-case-two.chem.py: not finished (19 theorems
 336: q_exch_the_full_step_is_a_state_coboundary             (waited on by q_ii_is_open_and_needs_more_than_asymptotics)
 ```
 
-The `--sorries` check on `three_bodies/general_theorem.chem.py` was **not** run: no file there was
+The `--sorries` check on `three_bodies/general_theorem.totum.py` was **not** run: no file there was
 changed and this leaf is not joined into it. Full checks (ruff, pytest) belong to the final judge; this
-file was left consistent with the existing leaves. Nothing in `chemlean` was modified, no Lean is used,
-and all proofs stay in the chemlean program.
+file was left consistent with the existing leaves. Nothing in `totum` was modified, no Lean is used,
+and all proofs stay in the totum program.
 
 ## 9. Status
 

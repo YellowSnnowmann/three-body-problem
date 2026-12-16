@@ -1,6 +1,6 @@
 # 1. Are the answers right?
 
-This note tries to break [`three_body_fates.chem.py`](../three_body_fates.chem.py). The question is
+This note tries to break [`three_body_fates.totum.py`](../three_body_fates.totum.py). The question is
 whether it can give a wrong "thrown out" or "flies apart", or bounds that do not hold the true motion.
 Line numbers are those of commit `69ba73b`.
 
@@ -18,7 +18,7 @@ in the program. What is said to fail "today" failed then.
   code (defect 4).
 
 The paper part is a proof by hand, checked by one reader. No proof assistant was used
-for this note. [`for_ever.chem.py`](../for_ever.chem.py) says what is shown since.
+for this note. [`for_ever.totum.py`](../for_ever.totum.py) says what is shown since.
 
 ## Defects
 

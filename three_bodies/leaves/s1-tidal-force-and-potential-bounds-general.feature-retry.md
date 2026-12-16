@@ -1,21 +1,21 @@
 # s1-tidal-force-and-potential-bounds-general: taylor-mvt feature retry
 
 Date: 2026-12-14. Feature: **taylor-mvt**. Scope: only the scalar Taylor/MVT obligations of
-`three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py` and its `.md`.
+`three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py` and its `.md`.
 Vector parts were not attempted. No strict closure of the child is claimed.
 
 ## Result
 
 **Blocked.** The feature cannot remove the one sorry in this leaf, and no scalar Taylor/MVT
-sorry exists here to remove. The `.chem.py` is unchanged: same 7 theorems, same 1 sorry, same
+sorry exists here to remove. The `.totum.py` is unchanged: same 7 theorems, same 1 sorry, same
 assumptions. Nothing is promoted strict, not even as a candidate.
 
-## Chemlean version and exact outputs
+## Totum version and exact outputs
 
-Read-only chemlean checkout at `../chemlean` (editable dependency in `pyproject.toml`):
+Read-only totum checkout at `../totum` (editable dependency in `pyproject.toml`):
 
 ```
-git -C ../chemlean rev-parse HEAD
+git -C ../totum rev-parse HEAD
 6f04e153299ade20f6e562c101820d66d7e436f7
 ```
 
@@ -23,18 +23,18 @@ The task names `6f04e153`; that is the checkout used. Commands run from
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, exact output:
 
 ```
-$ uv run chemlean three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+$ uv run totum three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
-  three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py:89: theorem 'taylor_remainder_and_segment_steps'
+$ uv run totum --sorries three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+  three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py:89: theorem 'taylor_remainder_and_segment_steps'
     to show: Taylor with integral remainder for F(z)=z/|z|^3 along the segment, with the norms 2, 6, 24
 exit=0
 
-$ uv run chemlean --proofs /tmp/s1-tidal-force-and-potential-bounds-general-feature-proofs.json three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+$ uv run totum --proofs /tmp/s1-tidal-force-and-potential-bounds-general-feature-proofs.json three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
 /tmp/s1-tidal-force-and-potential-bounds-general-feature-proofs.json: ok (5 theorems about every case, checked again)
 exit=0
 ```
@@ -45,8 +45,8 @@ is the same state as before the retry.
 
 ## What the read material says the feature can do
 
-Read in the chemlean checkout: `docs/specs/intervals.md`, `docs/adr/0038-intervals-and-taylor-bounds.md`,
-`docs/specs/language.md` (start), `src/chemlean/intervals.py`, and `src/chemlean/prover.py`
+Read in the totum checkout: `docs/specs/intervals.md`, `docs/adr/0038-intervals-and-taylor-bounds.md`,
+`docs/specs/language.md` (start), `src/totum/intervals.py`, and `src/totum/prover.py`
 (`_is_plain`). The new words are:
 
 - `increases(F, by=u, start=a, end=b)` — `F(b) - F(a) >= 0`, for `F` a polynomial.
@@ -89,7 +89,7 @@ The hand proof in the `.md` (sections 3 to 6) breaks into these parts:
 3. **Derivative norms `2, 6, 24`.** The only scalar ingredient. `6` and `24` are already checked
    in this file as `second_derivative_norm_squared_is_at_most_36` and
    `third_derivative_norm_squared_is_at_most_16`; the `2` is the sibling
-   `r2-g10-textbook-taylor-remainder-force.chem.py` first-derivative bound. These are polynomial
+   `r2-g10-textbook-taylor-remainder-force.totum.py` first-derivative bound. These are polynomial
    inequalities in `c = z.h`, proved by `show`'s nonnegative sums under `c*c <= 1`. They are not
    Taylor/MVT claims and `taylor_bound` does not express or improve them.
 
@@ -118,7 +118,7 @@ This matches the gap map: `CHEMLEAN-GAP-MAP.md` lists this child as **TM VE**, a
 ## Missing feature or mathematics for the exact step
 
 - **Vectors** (the `VE` gap): vector-valued maps, vector integrals, a norm, and the reverse
-  triangle inequality. This is not in chemlean at `6f04e153`.
+  triangle inequality. This is not in totum at `6f04e153`.
 - **A Taylor remainder rule for vector-valued `C^3` maps on a segment.** ADR 38's Taylor bound is
   for polynomials in one unknown. Even a scalar smooth non-polynomial is out of reach; the vector
   case needs a separate analytic rule plus `|int v| <= int |v|`.
@@ -128,6 +128,6 @@ This matches the gap map: `CHEMLEAN-GAP-MAP.md` lists this child as **TM VE**, a
 ## Status
 
 Blocked for the taylor-mvt feature. The sorry `taylor_remainder_and_segment_steps` at
-`three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py:89` stands unchanged.
-No `sorry` was removed, so no CANDIDATE STRICT is claimed, even pending a chemlean follow-up PR.
+`three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py:89` stands unchanged.
+No `sorry` was removed, so no CANDIDATE STRICT is claimed, even pending a totum follow-up PR.
 The child remains non-strict.

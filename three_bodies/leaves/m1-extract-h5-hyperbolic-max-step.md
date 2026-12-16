@@ -4,7 +4,7 @@ Date: 2026-12-14. Read-only extraction for child `h5-hyperbolic-max-step` under 
 (see [`m1-extract-h5.md`](m1-extract-h5.md), rows H5-24 to H5-34 and drops H5-D17 to H5-D20).
 
 This splits the exact remaining claim of the child into single-step implications that current
-chemlean can check as algebra, order, substitution or quotient/remainder. It writes no proof
+totum can check as algebra, order, substitution or quotient/remainder. It writes no proof
 program and edits no existing file. Every eligible row is a conditional implication whose
 antecedents are the explicit scalar or discrete form of `(F)` and `(N)`; it does not disguise a
 conclusion as a hypothesis. Nothing here closes the child, H5 or H, and no row is a self-declared
@@ -13,7 +13,7 @@ strict closure.
 ## Sources read
 
 - [`h5-hyperbolic-max-step.md`](h5-hyperbolic-max-step.md) and its program
-  [`h5-hyperbolic-max-step.chem.py`](h5-hyperbolic-max-step.chem.py): statement (section 1),
+  [`h5-hyperbolic-max-step.totum.py`](h5-hyperbolic-max-step.totum.py): statement (section 1),
   proof (section 2), the join J1/J2 and the program's four named `sorry`.
 - [`m1-extract-h5.md`](m1-extract-h5.md): the direct parent ledger, H5-24 to H5-34 and
   H5-D17 to H5-D20. Only this linked ledger is used to place the drops.
@@ -108,7 +108,7 @@ piece of the discrete Lemma not in an eligible row is the type propagation along
 | HMS-D10 | "`r0` must shrink like `p^5`", the constant in `r0/mu=p^-K`, `ln r0` dependence | external analysis over `p`; not a scalar implication |
 | HMS-D11 | prose readings: that the backward assertion concerns the vector maximum and not one row; that "grows on the previous step" means `M_{j-1}>=c*M_j` | reading of the note's wording; nothing to check algebraically |
 | HMS-D12 | the claim that `(F)` holds at every node including nodes far from `z_*` up to `M=r0` | unproved read-only join; part of J1 |
-| HMS-D13 | cited sources: notes 184 and 185, Katok-Hasselblatt / Palis-Takens shadowing (not read), `b_polar_shadow.chem.py` (listed, not run), neighbouring leaf `h44-tube-entry-growth` | cited mathematical sources, not read or derived here; nothing rests on them |
+| HMS-D13 | cited sources: notes 184 and 185, Katok-Hasselblatt / Palis-Takens shadowing (not read), `b_polar_shadow.totum.py` (listed, not run), neighbouring leaf `h44-tube-entry-growth` | cited mathematical sources, not read or derived here; nothing rests on them |
 | HMS-D14 | any float, `Decimal`, grid or CSV computation | numerical evidence; decides nothing |
 | HMS-D15 | `A06` (FTC2), `A15` (symbolic trigonometry), wave-integral composition, and every integral, trigonometric or phase-averaging atom | explicitly ineligible; this child's claim contains no such atom, and none is used |
 | HMS-D16 | the four program `sorry`s (chain induction, `ln` bound, J1, J2) treated as closure | they name unshown steps, not proofs; no self-declared strict closure is made here |
@@ -121,4 +121,4 @@ not supply J1 or J2, does not prove the type propagation or the `ln` bounds, and
 the child, H5 or H. Every eligible row is one exact implication with the explicit scalar form of
 `(F)` and `(N)` as antecedents; every piece needing `A06`, `A15`, wave-integral composition, a
 cited source, an unproved read-only join, external analysis or numerical evidence is named in
-DROPPED. `--sorries` on `general_theorem.chem.py` is unchanged.
+DROPPED. `--sorries` on `general_theorem.totum.py` is unchanged.

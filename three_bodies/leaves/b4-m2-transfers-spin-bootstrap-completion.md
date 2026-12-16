@@ -2,7 +2,7 @@
 
 Group **m2-transfers** (M2, changes of the nearest pair), residual id **m2-transfers-r25**. Serves
 node M2 and the compact half of node S2 of [LEAF_B.md](../../LEAF_B.md). Program:
-[b4-m2-transfers-spin-bootstrap-completion.chem.py](b4-m2-transfers-spin-bootstrap-completion.chem.py).
+[b4-m2-transfers-spin-bootstrap-completion.totum.py](b4-m2-transfers-spin-bootstrap-completion.totum.py).
 
 **Status: proved-conditional.** Three things are shown, and one is proved impossible.
 
@@ -19,7 +19,7 @@ node M2 and the compact half of node S2 of [LEAF_B.md](../../LEAF_B.md). Program
   "the torque must cancel from trip to trip".
 * **(C) The continuation.** `the_set_of_good_times_is_open_and_closed` stays a named `sorry`. It is
   a textbook ODE fact (continuity of the flow, local existence, the blow-up criterion), which
-  chemlean has no rule for. The hand proof is section 4.
+  totum has no rule for. The hand proof is section 4.
 * **(R) The three branches.** Restart from a validated state (R1), the invariant tail giving a spin
   floor (R2), or an exhibited hit (R3, corrected: the spin only *permits* a hit, never forces one).
 
@@ -42,7 +42,7 @@ Read this pass:
 | [s2-hysteresis-dwell-time.md](s2-hysteresis-dwell-time.md) | **read.** The switch-to-smallest-gap rule, the dwell time, local finiteness of changes. |
 | [CORE-c5-s2tail.md](CORE-c5-s2tail.md) | **read.** The open core: `spin_floor_for_all_time` (T), kind O (Q_II), the 183 ungated levels. |
 | [ROUND2.md](ROUND2.md) | **read.** Round-2 status, the hard cores. |
-| [b4-m2-transfers-dwell-and-reentry-interface.chem.py](b4-m2-transfers-dwell-and-reentry-interface.chem.py) | **read (header and parts).** The dwell/re-entry interface; not re-proved here. |
+| [b4-m2-transfers-dwell-and-reentry-interface.totum.py](b4-m2-transfers-dwell-and-reentry-interface.totum.py) | **read (header and parts).** The dwell/re-entry interface; not re-proved here. |
 
 Textbooks (Jacobi coordinates, the product rule, ODE continuation): **not read here.** Used as
 standard facts. Marked where used.
@@ -99,7 +99,7 @@ to `q` (it is `lam_q q`), so by V3 its torque `q x g(q) = 0` (V1, V2). The remai
                     <= n G m_c r | g(a) - g(b) | <= n G m_c r^2 (a+b) / (a^2 b^2) =: K_ij,
 
 using J-deriv, J-norm, and Lemma T of [s2-compact-spin-bootstrap](s2-compact-spin-bootstrap.md)
-(the last step is its item 1). The program does not check J-deriv or J-norm: chemlean is an exact
+(the last step is its item 1). The program does not check J-deriv or J-norm: totum is an exact
 real-algebraic prover with no rule for a derivative or a norm inequality. They are the named
 `sorry` V5.
 
@@ -142,7 +142,7 @@ because the corollary above reads off it; I do not re-check it (it is checked in
 `t0 + Theta` is covered by closedness (U1). []
 
 **Why it is a `sorry`.** U1-U3 use continuity of the flow, local existence, and the blow-up
-criterion. These are elementary ODE facts, but chemlean has no rule for them (no derivative, no
+criterion. These are elementary ODE facts, but totum has no rule for them (no derivative, no
 limit). The whole content is therefore a named `sorry` C. It is not new mathematics; it is a
 tooling gap. It does not weaken the theorem: the theorem is stated for the maximal interval, which
 is what U1-U3 deliver.
@@ -282,8 +282,8 @@ global quantity is the net accumulated exchange (N3, N4). The rest is the hard c
 
 Check:
 
-    uv run chemlean three_bodies/leaves/b4-m2-transfers-spin-bootstrap-completion.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-spin-bootstrap-completion.chem.py
+    uv run totum three_bodies/leaves/b4-m2-transfers-spin-bootstrap-completion.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-m2-transfers-spin-bootstrap-completion.totum.py
 
 The first prints `... not finished (7 assertions, 13 theorems; resting 2 on sorry, ...)`. The
 second lists exactly V5 and C.

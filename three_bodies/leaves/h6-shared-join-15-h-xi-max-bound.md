@@ -1,6 +1,6 @@
 # h6-shared-join-15-h-xi-max-bound: the pocket bound R >= c p^-2 and xi_max = O(1)
 
-Shared join **h-xi-max-bound** (a geometric lower bound, not a chemlean rule). It closes, once, the
+Shared join **h-xi-max-bound** (a geometric lower bound, not a totum rule). It closes, once, the
 statement that the consumer [h4-k4-cnew-traverse-end-energy-tests] reads from note 185 section 2:
 
 > on the pocket, `R >= const p^-2` and `r = O(1)`, hence `xi = 1/(p^2 R) <= X = O(1)`, with `X`
@@ -16,8 +16,8 @@ counterexample, in the exterior chart of note 185 section 2); they are stated ex
 as an unproved assertion. The conditional is the pocket itself. Strict closure is barred by the
 tree's own analysis-base rule of [H-CLOSURE](H-CLOSURE.md): the proof uses the convexity of
 `x -> 1/|x|`, a second-order Taylor remainder, the textbook Kepler relations, and elementary
-limits and inequalities, none of which chemlean checks. The independent second-agent check is also
-absent. No chemlean rule is missing and no PR to chemlean is proposed.
+limits and inequalities, none of which totum checks. The independent second-agent check is also
+absent. No totum rule is missing and no PR to totum is proposed.
 
 **This file does not claim note 185 section 2's blanket form.** For an arbitrary safe prefix, with
 no band on `B`, the bound is derived in note 185 section 2 from note 89 (3), the low-spin hit
@@ -70,7 +70,7 @@ Only one consumer is listed in the task.
 
 * **h4-k4-cnew-traverse-end-energy-tests** (h4-k4-cnew-traverse-end-energy-tests.md), section 5
   ("`d`-uniformity follows from `xi_max` bounded") and its companion program
-  (h4-k4-cnew-traverse-end-energy-tests.chem.py, `d_uniformity_holds_when_xi_max_is_bounded`). Its
+  (h4-k4-cnew-traverse-end-energy-tests.totum.py, `d_uniformity_holds_when_xi_max_is_bounded`). Its
   instance is the traverse of note 184, in the exterior chart. The pocket hypotheses are the
   consumer's own setting, checked as follows:
   1. **(P1).** The counterexample has `E + 1/2 = o(p^2)` (consumer sources, note 184 section 1), so
@@ -111,7 +111,7 @@ No consumer statement is weakened, and no consumer is dropped.
   bounded `xi_max`.
 * [H-CLOSURE](H-CLOSURE.md): sections 1, 2, 5 and 6, **read**, for the strict-closure rule and the
   analysis-base bar.
-* chemlean's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout):
+* totum's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout):
   **read**, before writing the companion program.
 
 No outside paper or textbook is quoted. The standard analysis of section A is recalled and stated,
@@ -285,15 +285,15 @@ data, `b_1`, `eta` and the floor; none contains `d`. This proves the shared stat
 * **No open reduction.** Nothing is reduced to another open obligation.
 * **The exact residual to `strict_closed`:** the analysis base A1-A4. Convexity, the Taylor
   remainder A2, the Kepler relations A3 and the elementary limits A4 are analytic and algebraic
-  facts chemlean cannot check. This is the same bar [H-CLOSURE](H-CLOSURE.md) applies to the other
+  facts totum cannot check. This is the same bar [H-CLOSURE](H-CLOSURE.md) applies to the other
   shared-join files and to the consumer's own hand proof. The absence of an independent second-agent
-  check is a second, tree-wide reason. No chemlean rule is needed.
+  check is a second, tree-wide reason. No totum rule is needed.
 * **What is not claimed:** note 185 section 2's blanket statement for a safe prefix with no band on
   `B`. That statement uses note 89 (3) and is not reproved here. The consumer does not use it.
 
 ## G. The companion program, and the checks run
 
-The program [h6-shared-join-15-h-xi-max-bound.chem.py](h6-shared-join-15-h-xi-max-bound.chem.py)
+The program [h6-shared-join-15-h-xi-max-bound.totum.py](h6-shared-join-15-h-xi-max-bound.totum.py)
 checks only finite exact algebra:
 
 * the conic identity (2) and the radial identity (1) in a planar symbolic model, and `B < 0` with
@@ -310,20 +310,20 @@ the hand proof above. It uses no float, and it names no `sorry`.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.totum.py
 
 Results:
 
-    three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.chem.py: ok (14 theorems; resting 14 on assumptions)
-    three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.chem.py: ok (14 theorems; resting 14 on assumptions)
+    three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.totum.py: ok (14 theorems; resting 14 on assumptions)
+    three_bodies/leaves/h6-shared-join-15-h-xi-max-bound.totum.py: ok (14 theorems; resting 14 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists no
+The first two lines are `totum` and `totum --sorries`; both exit `0`, and `--sorries` lists no
 `sorry`. The 14 theorems "rest on assumptions" because each states its hypotheses (the givens of the
 scalar claim), not because of an unproven step. `ruff check` and `ruff format --check` both pass on
-the program. No other file was edited; no commit is made; `general_theorem.chem.py` imports no file
+the program. No other file was edited; no commit is made; `general_theorem.totum.py` imports no file
 here, so its `--sorries` check is unaffected.

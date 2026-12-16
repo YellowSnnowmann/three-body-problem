@@ -3,7 +3,7 @@
 Serves node F1 of `LEAF_B.md` (residual **f-foundations-r5**: the a5 Kepler table was never
 shown complete, `eps >= 0` was hand only, and the critical-speed equality stayed a named
 `sorry`). Kind: computation. Program:
-[b4-f-foundations-kepler-table-complete.chem.py](b4-f-foundations-kepler-table-complete.chem.py)
+[b4-f-foundations-kepler-table-complete.totum.py](b4-f-foundations-kepler-table-complete.totum.py)
 (19 theorems; `--sorries` lists exactly one, the critical-speed equality). This leaf supersedes
 the earlier F1 reading (the a5 leaf and the previous copy of this file); it edits neither.
 
@@ -44,7 +44,7 @@ an F1 computation, and no table decision of it exists unless the open P2 core is
 | Source | Read status |
 | --- | --- |
 | `three_bodies/what_could_be_kept_map.py`, function `energy` (and the head of `_state`) | **read** |
-| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.chem.py` | **read in full** |
+| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.totum.py` | **read in full** |
 | [b4-a-admission-kepler-total-table.md](b4-a-admission-kepler-total-table.md) | **read in full** |
 | [b4-a-admission-kepler-critical-speed.md](b4-a-admission-kepler-critical-speed.md) | **read in full** |
 | [CORE-c3-p2.md](CORE-c3-p2.md) (sections 1 to 5) | **read** |
@@ -305,8 +305,8 @@ computation and not a proven impossibility.
 
 ## 9. Run
 
-    uv run chemlean three_bodies/leaves/b4-f-foundations-kepler-table-complete.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-kepler-table-complete.chem.py
+    uv run totum three_bodies/leaves/b4-f-foundations-kepler-table-complete.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-f-foundations-kepler-table-complete.totum.py
 
 The first reports `not finished (19 theorems; resting 1 on sorry, 9 on assumptions)` and exits 0.
 The second lists exactly one `sorry`,

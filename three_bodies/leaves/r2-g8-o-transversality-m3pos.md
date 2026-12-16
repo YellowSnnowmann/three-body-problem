@@ -18,7 +18,7 @@ Read by me, as text:
 | `notes/41-b-matched-limits.md` (all) | read, hand proofs not rechecked |
 | `notes/39-b-reentry.md` lines 1 to 110 (sections 1, 2 start) | read |
 | `leaves/r2-g8-o-lam-boxes.md` lines 1 to 110, `r2-g8-o-validated-flow.md` lines 1 to 90 | read |
-| `LEAF_B.md`, `leaves/README.md`, chemlean `docs/specs/language.md`, `sorry.md` | read |
+| `LEAF_B.md`, `leaves/README.md`, totum `docs/specs/language.md`, `sorry.md` | read |
 
 NOT read, quoted from the leaves above, nothing rests on them: Llibre-Simo (1980), Moser (1973),
 McGehee (1973), Alekseev (1968-69), Sitnikov (1960). Notes 38, 92, 142 were only cited by others.
@@ -27,7 +27,7 @@ McGehee (1973), Alekseev (1968-69), Sitnikov (1960). Notes 38, 92, 142 were only
 I define the objects myself (section 2) from notes 39, 41, 143. If that leaf defines them differently, only
 section 2 changes.
 
-Hand joins that no program checks (each is a named `sorry` in the `.chem.py`):
+Hand joins that no program checks (each is a named `sorry` in the `.totum.py`):
 
 - **J-rev.** The reversing symmetry `R = (q,p) -> (Sq,-Sp)`, `S` a reflection, keeps E and L, and
   `R o P o R = P^-1` along a passage.
@@ -218,6 +218,6 @@ arbitrarily near a zero. At a symmetric passage `g` is the same function as `M` 
 `Omega(a+, a-) != 0` gives it with a sign change. So E-sym with N is enough for H3 of the Sitnikov analogue.
 Without E-sym there is no homoclinic point to test.
 
-Tests: `uv run chemlean three_bodies/leaves/r2-g8-o-transversality-m3pos.chem.py` passes (17 theorems).
+Tests: `uv run totum three_bodies/leaves/r2-g8-o-transversality-m3pos.totum.py` passes (17 theorems).
 `--sorries` lists 6 named sorries: J-rev, J-betaR, J-kernel, J-sect, E-sym, N. The full test suite, ruff,
-and `--sorries` on `general_theorem.chem.py` were not run.
+and `--sorries` on `general_theorem.totum.py` were not run.

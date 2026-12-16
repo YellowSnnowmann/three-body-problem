@@ -7,7 +7,7 @@ sections 2, 4 and 5, [r3-k8-topology-audit-global-extension](r3-k8-topology-audi
 section 3 and its table rows 1, 3 and 4, and
 [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md) step 4
 (its join Z4 and its worry F3). Program:
-[h4-k8-topology-displacement-side-preservation.chem.py](h4-k8-topology-displacement-side-preservation.chem.py)
+[h4-k8-topology-displacement-side-preservation.totum.py](h4-k8-topology-displacement-side-preservation.totum.py)
 (7 theorems; 4 rest on a named `sorry`, 3 on stated assumptions).
 
 **Verdict: proved.** The lemma is proved completely below, twice, from its
@@ -20,7 +20,7 @@ is open.
 **Strict closure: no.** Two reasons, both honest. First, the strict rule of
 [H-README.md](H-README.md) needs a second agent to check the whole argument, and
 this leaf has not had one in this pass; that alone withholds closure. Second,
-the proof of record is the hand proof below, not the program: chemlean cannot
+the proof of record is the hand proof below, not the program: totum cannot
 state a continuous function on an interval, a topological space, or a set `U+`,
 so IVT and every set-theoretic step are named `sorry` in the program and can
 never be discharged there (section 6 gives the exact obstruction). Every one of
@@ -269,7 +269,7 @@ images; the connectedness facts are proved there from the same property and
 the definitions. The definitions of `S^1 = R/Z`, of the product topology, and
 of continuity, and the order of `R` are the ambient setting, not results.
 
-**The obstruction.** chemlean's language (see `docs/specs/language.md`) is exact
+**The obstruction.** totum's language (see `docs/specs/language.md`) is exact
 real arithmetic, order, case analysis over unknowns, and a reachability
 calculus for ODEs. It has no notion of a *continuous function between
 topological spaces*, no sets beyond chemistry, and no connectedness. Therefore
@@ -279,7 +279,7 @@ topological spaces*, no sets beyond chemistry, and no connectedness. Therefore
   `U-` cannot be written; and
 - Claim A ("`f(U+)` misses `C`") and the two side inclusions cannot be written;
 - route 2's step ("`f(U+)` is connected and misses `C`, so it lies in one
-  side") cannot be written, since chemlean has no connectedness.
+  side") cannot be written, since totum has no connectedness.
 
 So **no proof of this lemma can be carried by the program alone**: at least the
 completeness of `R` (which yields IVT for route 1 and the connectedness facts
@@ -290,8 +290,8 @@ named `sorry` in the program for this reason. This is why the verdict is
 not claimed.
 
 The only way to shrink the join further would be to prove the lemma in a system
-that can already express continuity and connectedness; chemlean is not such a
-system, and this leaf does not modify chemlean.
+that can already express continuity and connectedness; totum is not such a
+system, and this leaf does not modify totum.
 
 ## 7. Corollary: every orbit keeps its side
 
@@ -363,7 +363,7 @@ No paper was read for this leaf, and nothing here rests on a paper.
 | [h4-k6-herman-barrier-endpoint-on-surface](h4-k6-herman-barrier-endpoint-on-surface.md), [CORE-H-k8-topology](CORE-H-k8-topology.md) (consumers) | read in part (their use of this lemma) |
 | notes 183 to 187 | not reread; only as quoted by the leaves above |
 | Herman, Asterisque 144, VII 11.3 | not read; not needed here |
-| chemlean `docs/specs/language.md` | read before writing the program |
+| totum `docs/specs/language.md` | read before writing the program |
 
 No float run is used. Every number in this file is exact or symbolic.
 
@@ -390,14 +390,14 @@ must supply.
 
 ## 11. Program, sorries and exact results
 
-`uv run chemlean three_bodies/leaves/h4-k8-topology-displacement-side-preservation.chem.py`
+`uv run totum three_bodies/leaves/h4-k8-topology-displacement-side-preservation.totum.py`
 prints:
 
     side preservation: vertical rays + IVT (no graph-separation theorem needed)
     result: f(U+) = U+, f(U-) = U-, and the same for f^-1
     ...: not finished (7 theorems; resting 4 on sorry, 3 on assumptions)
 
-`uv run chemlean --sorries ...` lists exactly four, all non-scalar:
+`uv run totum --sorries ...` lists exactly four, all non-scalar:
 
 1. `a_continuous_interval_function_that_changes_sign_has_a_zero`: IVT (section 1,
    Appendix A). The only external theorem.
@@ -407,10 +407,10 @@ prints:
 4. `both_sides_are_fixed_by_the_homeomorphism`: Claims D and E (section 3).
 
 The three theorems that rest on assumptions are the scalar ones: the two far-end
-order steps and the inverse bound. chemlean checks those exactly.
+order steps and the inverse bound. totum checks those exactly.
 `uv run ruff check` and `uv run ruff format --check` pass on the program. Nothing
 else is missing from the program; the four sorries are exactly the steps
-chemlean cannot state, each proved in the markdown (section 6).
+totum cannot state, each proved in the markdown (section 6).
 
 ## Appendix A. The facts used
 

@@ -5,7 +5,7 @@ Scope: node **S** of [LEAF_B.md](../../LEAF_B.md), "Keep the distance floor at e
 This file is an extraction, not a proof and not a closure claim. It splits S into
 elementary obligations, one proof step each, and lists every excluded piece with the
 reason it is ineligible. No proof program was written. No existing file was edited. No
-chemlean rule was added, weakened, or proposed. No self-declared strict closure.
+totum rule was added, weakened, or proposed. No self-declared strict closure.
 
 Sources read for this extraction: `LEAF_B.md` (whole); `b4-x-integration-assemble-s.md`
 (the directly linked assembly ledger for S, including its named sorries and J1-J6);
@@ -13,15 +13,15 @@ Sources read for this extraction: `LEAF_B.md` (whole); `b4-x-integration-assembl
 `s1-far-gaps-and-pair-identity.md`; `s2-jacobi-change-map.md`;
 `s2-hysteresis-dwell-time.md`; `s2-validated-segment-floor.md`; the S rows of
 `t1-hypothesis-ledger.md`; and the `STAY` / `NOHIT` definitions in
-`the_end_state.chem.py`. Subtree H was not read and is not used. Sources quoted inside
+`the_end_state.totum.py`. Subtree H was not read and is not used. Sources quoted inside
 those files (GMPS, Herman, notes 87/89/107/183/184, Chazy, McGehee, Fejoz, Pila-Wilkie)
 were not read here and nothing below rests on them.
 
 ## 1. The exact remaining claim of S
 
 `NOHIT(x, d)` is defined as: for all `t >= 0`, `r12(t), r13(t), r23(t) >= d`. Node S is
-this predicate, with one `d` (`the_end_state.chem.py` lines 10-13;
-`negative_energy_tree.chem.py` lines 10-14). Under the official total reading of
+this predicate, with one `d` (`the_end_state.totum.py` lines 10-13;
+`negative_energy_tree.totum.py` lines 10-14). Under the official total reading of
 `what_is_left_is_open` the floor is a **conclusion**, not a hypothesis
 (`b4-x-integration-assemble-s.md` sections 1 and 3).
 
@@ -255,7 +255,7 @@ as proved here.
 
 ## 5. What the extraction establishes, and what it does not
 
-The eligible rows are the complete mechanical skeleton that current chemlean can check:
+The eligible rows are the complete mechanical skeleton that current totum can check:
 the phase/pointwise assembly (S-01 to S-06), the far-gap triangle algebra (S-10 to S-15),
 the launch-margin/pericentre algebra (S-16 to S-21), the spin-to-gap and Jacobi transfer
 algebra (S-30 to S-35), the dwell/count arithmetic (S-36, S-37), and the polynomial

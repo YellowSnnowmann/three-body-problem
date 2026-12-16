@@ -1,12 +1,12 @@
-# r3-grid-approximation retry at chemlean ba63d6b4
+# r3-grid-approximation retry at totum ba63d6b4
 
-Status: **CANDIDATE STRICT pending the chemlean follow-up PR. Not promoted strict.**
+Status: **CANDIDATE STRICT pending the totum follow-up PR. Not promoted strict.**
 One named sorry is now proved. Four named sorries remain, all blocked on language features or on
 analytic facts that the language cannot state.
 
 - Worktree: `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`
-- chemlean main: `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`)
-- Target: `three_bodies/leaves/r3-grid-approximation.chem.py` and `.md`
+- totum main: `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`)
+- Target: `three_bodies/leaves/r3-grid-approximation.totum.py` and `.md`
 - Features used: the `exp`/`log` atoms and `integer(name)` at this commit.
 
 ## What was attempted
@@ -43,24 +43,24 @@ The whole file was read against the feature set, then each sorry was tried as a 
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
 
 ```
-$ uv run chemlean three_bodies/leaves/r3-grid-approximation.chem.py
-three_bodies/leaves/r3-grid-approximation.chem.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
+$ uv run totum three_bodies/leaves/r3-grid-approximation.totum.py
+three_bodies/leaves/r3-grid-approximation.totum.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/r3-grid-approximation.chem.py
-three_bodies/leaves/r3-grid-approximation.chem.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
-  three_bodies/leaves/r3-grid-approximation.chem.py:30: theorem 'nearest_integer_exists'
+$ uv run totum --sorries three_bodies/leaves/r3-grid-approximation.totum.py
+three_bodies/leaves/r3-grid-approximation.totum.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
+  three_bodies/leaves/r3-grid-approximation.totum.py:30: theorem 'nearest_integer_exists'
     to show: floor(y + 1/2) is an integer p with y - 1/2 < p <= y + 1/2
-  three_bodies/leaves/r3-grid-approximation.chem.py:127: theorem 'weil_sum_product_inverse_root'
+  three_bodies/leaves/r3-grid-approximation.totum.py:127: theorem 'weil_sum_product_inverse_root'
     to show: h(a+b) <= h(a)+h(b)+log 2; h(ab) <= h(a)+h(b); h(1/a) = h(a); h(a^(1/2)) = h(a)/2; h(a) = (1/deg a) log M(a)
     waiting for it: theorem 'r3_reconstruction_height'
-  three_bodies/leaves/r3-grid-approximation.chem.py:135: theorem 'naive_height_from_weil'
+  three_bodies/leaves/r3-grid-approximation.totum.py:135: theorem 'naive_height_from_weil'
     to show: H(a) <= 2^deg(a) M(a) = (2 e^h)^deg for deg(a) <= d*, since |coeff_k| <= C(d,k) M
     waiting for it: theorem 'r3_reconstruction_height'
-  three_bodies/leaves/r3-grid-approximation.chem.py:141: theorem 'r3_reconstruction_height'
+  three_bodies/leaves/r3-grid-approximation.totum.py:141: theorem 'r3_reconstruction_height'
     to show: h(V2) <= l0 + 2 mu + 4T + rho + 2 log 2; h(V1) <= 1.5 l0 + 9T + 2 rho + 8.5 mu + 6.25 log 2 (term by term, see the .md section 4)
 
-$ uv run chemlean --proofs /tmp/r3-grid-approximation-ba63-proofs.json three_bodies/leaves/r3-grid-approximation.chem.py
-three_bodies/leaves/r3-grid-approximation.chem.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
+$ uv run totum --proofs /tmp/r3-grid-approximation-ba63-proofs.json three_bodies/leaves/r3-grid-approximation.totum.py
+three_bodies/leaves/r3-grid-approximation.totum.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
 /tmp/r3-grid-approximation-ba63-proofs.json: ok (6 theorems about every case, checked again)
 ```
 
@@ -70,21 +70,21 @@ The sorry count fell from 5 to 4.
 ## Remaining blockers, named
 
 - **`nearest_integer_exists`.** Language blocker, not mathematics: no `floor` constructor and no
-  `whole` step in the prover (ADR 39, checker-only). Would need a chemlean PR exposing floor and
+  `whole` step in the prover (ADR 39, checker-only). Would need a totum PR exposing floor and
   the nearest-integer rule.
 - **`weil_sum_product_inverse_root`, `naive_height_from_weil`, `r3_reconstruction_height`.**
   Source join plus non-polynomial analytic blocker: the source is Bombieri-Gubler, *Heights in
   Diophantine Geometry*, section 1.5, and Waldschmidt, *Diophantine Approximation on Linear
   Algebraic Groups*, section 3, quoted from memory and not read. The language has no height or
   Mahler-measure atom, so none of the three can be stated, let alone checked.
-- The hand joins already listed at the top of the `.chem.py` (J1 to J3) are unchanged.
+- The hand joins already listed at the top of the `.totum.py` (J1 to J3) are unchanged.
 - The open external join **(CH) `C(H) < H`** of the `.md` remains, as before; it is not a sorry
   in the program.
 
 ## Files touched
 
-- `three_bodies/leaves/r3-grid-approximation.chem.py`
+- `three_bodies/leaves/r3-grid-approximation.totum.py`
 - `three_bodies/leaves/r3-grid-approximation.md`
 - `three_bodies/leaves/r3-grid-approximation.ba63d6b4-retry.md` (this file)
 
-Nothing else was changed: no counts, parents, chemlean source, or config.
+Nothing else was changed: no counts, parents, totum source, or config.

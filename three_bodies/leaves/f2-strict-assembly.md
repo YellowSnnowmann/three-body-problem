@@ -6,15 +6,15 @@ escape"). Source leaves: [b4-f-foundations-three-kinds-and-search-joins](b4-f-fo
 twelve-join statement). Reviewed against [M2-PARENT-INVENTORY.md](M2-PARENT-INVENTORY.md),
 [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md) and [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md).
 
-**Classification: `missing-chemlean-feature`. No consumer program is written.**
+**Classification: `missing-totum-feature`. No consumer program is written.**
 
-`f2-strict-assembly.chem.py` is deliberately absent. The whole child cannot be turned into a
+`f2-strict-assembly.totum.py` is deliberately absent. The whole child cannot be turned into a
 strict consumer by composing existing strict results. What stops it is not open mathematics and
-not a missing leaf: it is a rule of proof that chemlean does not have, the **model-to-code
+not a missing leaf: it is a rule of proof that totum does not have, the **model-to-code
 adequacy (refinement) rule**. The two source leaves say so in their own words
 ([b4 section 6](b4-f-foundations-three-kinds-and-search-joins.md), [b6 section 8](b6-focus-f-f2.md)),
 and `CHEMLEAN-GAP-MAP.md` tags F2 with `program-formula` (plus `integers` and `events-happen`).
-Writing a `.chem.py` here would either restate the arithmetic already checked, which is another
+Writing a `.totum.py` here would either restate the arithmetic already checked, which is another
 micro-leaf and not the child, or carry the twelve code/read joins as `given`s, which would
 disguise a model-to-code read as composition. Both are refused by the task and by `CLAUDE.md`.
 
@@ -41,7 +41,7 @@ the repository's hit reporting convention.* The branch reading, which is the can
 The universal reading ("every exact start returns such a witness") is false and is not F2; the
 mirror start refutes it. The exact-HIT reading ("a reported `hit` certifies a gap at most `d`") is
 also false; the code's 1% report convention is the right one. Both refutations are checked in
-[b6-focus-f-f2.chem.py](b6-focus-f-f2.chem.py).
+[b6-focus-f-f2.totum.py](b6-focus-f-f2.totum.py).
 
 ## 2. Remaining clauses, and why each is not a strict composition
 
@@ -53,7 +53,7 @@ tests read `run.now()`; the whole-step lower bound plus halving/bit retry misses
 asked every fourth step), N2 (`hit` means within `1.01 d`), E1 (the executed `settled_by` is the
 algorithm proved in `settled_by_proof`) and B2 (the two executed `sorry`s are discharged by
 `fact_what_settled_by_rests_on`, whose own lower bound is "checked by reading, line by line").
-The reachability step (endpoint reaches the first time `t*`) is real analysis: chemlean has no
+The reachability step (endpoint reaches the first time `t*`) is real analysis: totum has no
 general continuity theorem for the gap, so it is shown in words, not checked (b6 B3). That is the
 `events-happen`/`ode-flow` feature, not a false step.
 
@@ -84,13 +84,13 @@ not F. So no strict registry leaf feeds F2, and none can be composed into it.
 
 The closest checked pieces are the source leaves' own theorems, not registry rows:
 
-- [b4-f-foundations-three-kinds-and-search-joins.chem.py](b4-f-foundations-three-kinds-and-search-joins.chem.py):
+- [b4-f-foundations-three-kinds-and-search-joins.totum.py](b4-f-foundations-three-kinds-and-search-joins.totum.py):
   22 theorems, no `sorry` (A1-A5, B1-B4, C1-C5). These check the arithmetic and the partition and
   call the parent theorems again. They are strict as individual theorems, but the leaf is
   `proved-conditional` because of the read joins above; the theorems do not state the child.
-- [b6-focus-f-f2.chem.py](b6-focus-f-f2.chem.py): 36 theorems, no `sorry`. The algebra of all twelve
+- [b6-focus-f-f2.totum.py](b6-focus-f-f2.totum.py): 36 theorems, no `sorry`. The algebra of all twelve
   joins is checked. The joins themselves are reads.
-- [b7-f2-model-code-step.chem.py](b7-f2-model-code-step.chem.py): the floor-restart arithmetic is
+- [b7-f2-model-code-step.totum.py](b7-f2-model-code-step.totum.py): the floor-restart arithmetic is
   strict; one model-to-code naming remains. It is not in the registry and does not close a join.
 - [b4-f-foundations-leaver-pair-return-joins](b4-f-foundations-leaver-pair-return-joins.md): the r15
   and r16 siblings; same status, same model-to-code boundary.
@@ -104,7 +104,7 @@ read join. The theorem rule and the tasks forbid that.
 
 1. **Model-to-code adequacy (refinement) rule** (`program-formula`). A certificate that relates an
    executable function's returned record, on given bounds, to the formula of a stated theorem, with
-   its checker in `chemlean/src/chemlean/certificates.py`, its tests and an ADR, as a pull request.
+   its checker in `totum/src/totum/certificates.py`, its tests and an ADR, as a pull request.
    This is the one feature that turns the twelve joins (S1-S4, C1-C2, N1-N3, V1, E1-E2) into
    checkable steps. Without it no amount of extra algebra removes them.
 2. **Continuity / first-event rule** (`events-happen`, `ode-flow`). A checked statement that a
@@ -126,7 +126,7 @@ the core blocker. None of them is open mathematics.
 semantic-repair entry); `M2-PARENT-INVENTORY.md`; `M2-STRICT-REGISTRY.md` (437 rows, branch scan);
 `CHEMLEAN-GAP-MAP.md` (F2 row and feature names); `m1-micro-inventory.md` (F2 row,
 `b4-f-foundations-three-kinds-and-search-joins`); `b4-f-foundations-three-kinds-and-search-joins.md`
-and `.chem.py` (whole); `b6-focus-f-f2.md` and `.chem.py` (whole, plus `--sorries` run);
+and `.totum.py` (whole); `b6-focus-f-f2.md` and `.totum.py` (whole, plus `--sorries` run);
 `b7-f2-model-code-step.md` (whole); `b4-f-foundations-parent-d-assembly.md` (frame and style).
 
 **Quoted, not read.** Newton (1687), the law of gravitation carried as a `given`; Chazy (1922),
@@ -137,15 +137,15 @@ rests on a paper's text here; each enters only as a `given` or through a named r
 
 ## 6. Checks run
 
-No new program was written, so there is no new chemlean target. The existing leaves were re-run
+No new program was written, so there is no new totum target. The existing leaves were re-run
 fresh to confirm the obstruction is a read, not a `sorry`:
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves"
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f2.chem.py
-uv run ruff check         three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.chem.py
-uv run ruff format --check three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.chem.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f2.totum.py
+uv run ruff check         three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.totum.py
+uv run ruff format --check three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.totum.py
 ```
 
 Recorded:
@@ -161,6 +161,6 @@ blocked by the model-to-code rule of section 4.
 
 - No node is closed. `strict_closed = false` for F2.
 - No statement is weakened: the canonical branch statement (Theorem W) is the target, unchanged.
-- No existing proof, leaf, registry or chemlean file is edited by this note.
-- No consumer is faked. The honest result for this child is `missing-chemlean-feature` until the
-  model-to-code adequacy rule lands in chemlean.
+- No existing proof, leaf, registry or totum file is edited by this note.
+- No consumer is faked. The honest result for this child is `missing-totum-feature` until the
+  model-to-code adequacy rule lands in totum.

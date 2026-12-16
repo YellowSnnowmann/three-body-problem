@@ -6,7 +6,7 @@ and perform certified finite tracking for each exact start*. Independent attempt
 **Status: proved on the stated narrow scope; `strict_closed = true` for the proof as
 written.** There is no `sorry`, no gap left unproved, and no open reduction. The
 analytic lemmas are proved by hand below; the algebra is machine-checked in
-[b6-focus-f-f1-a3.chem.py](b6-focus-f-f1-a3.chem.py) (17 theorems, no `sorry`, exact
+[b6-focus-f-f1-a3.totum.py](b6-focus-f-f1-a3.totum.py) (17 theorems, no `sorry`, exact
 arithmetic only).
 
 The task excludes four things, and none is used: general quantifier elimination (a6); the
@@ -29,8 +29,8 @@ program, [b4-x-integration-validated-flow](b4-x-integration-validated-flow.md),
 [b4-f-foundations-kepler-table-complete](b4-f-foundations-kepler-table-complete.md),
 [b4-f-foundations-sign-versus-critical-speed](b4-f-foundations-sign-versus-critical-speed.md);
 [a4-sign-tower](a4-sign-tower.md) and its program; `LEAF_B.md`, `CONTINUE.md`,
-`general_theorem.chem.py`, `fact_a_motion_exists.chem.py` (head), the library example
-`every_case.chem.py`, and the chemlean language and every-case specs.
+`general_theorem.totum.py`, `fact_a_motion_exists.totum.py` (head), the library example
+`every_case.totum.py`, and the totum language and every-case specs.
 
 **Not read:** no textbook or paper was read. Every classical analysis fact used below
 (Banach fixed point, Picard-Lindelöf, Taylor with integral remainder, the geometric sum — the
@@ -366,17 +366,17 @@ for any clearance verdict (those are F2, F3 and P2).
 ## 7. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b6-focus-f-f1-a3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f1-a3.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-f-f1-a3.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f1-a3.chem.py
+uv run totum three_bodies/leaves/b6-focus-f-f1-a3.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f1-a3.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-f-f1-a3.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f1-a3.totum.py
 ```
 
 Results:
 
 ```
 energy tower vs oracle: -1 -1
-three_bodies/leaves/b6-focus-f-f1-a3.chem.py: ok (17 theorems; resting 9 on assumptions)
+three_bodies/leaves/b6-focus-f-f1-a3.totum.py: ok (17 theorems; resting 9 on assumptions)
 ```
 
 `--sorries` lists **no** `to show:` entry; the program has no `sorry`. The 9 "resting on

@@ -1,6 +1,6 @@
 """Follow starts with the exact steps, and keep what each pair never drops below: spin, size, bend.
 
-`j_nohit.chem.py` asks which part of a J could carry NOHIT (no two bodies ever within d). Three
+`j_nohit.totum.py` asks which part of a J could carry NOHIT (no two bodies ever within d). Three
 ingredients are tried: a floor on each pair's spin s, a floor on its distance r, and a bound
 e <= 1 - delta on its eccentricity. This script gives it the numbers, from the same steps as
 `what_could_be_kept_map.py` (the solver of `settled_by`, whose bounds hold the true motion).
@@ -12,7 +12,7 @@ For each of the three pairs, after each step, it takes bounds on
 - `e`: its eccentricity, e^2 = 1 + 2 E s^2 / (n (G m m')^2), meant for a pair that has E < 0.
 
 and how far each can move within the step, with the tidal torque of the third body (Lemma T and
-`the_spin_changes_by_the_tide` of `j_nohit.chem.py`): with a = |x3 - x1|, b = |x3 - x2| and
+`the_spin_changes_by_the_tide` of `j_nohit.totum.py`): with a = |x3 - x1|, b = |x3 - x2| and
 r = |x1 - x2|, then |ds/dt| <= n G m3 r^2 (a + b) / (a^2 b^2), and |dE/dt| <= n |v| G m3 r
 (a + b) / (a^2 b^2). a and b are never below what `_no_nearer_than` gives for the step, r is at
 most r at the end plus |v| times the step, and n |v|^2 / 2 <= T = E_total + U with U at most what
@@ -38,7 +38,7 @@ from pathlib import Path
 
 import any_start_map
 import what_could_be_kept_map as wm
-from chemlean import exact, quantity
+from totum import exact, quantity
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "j_nohit" / "runs"

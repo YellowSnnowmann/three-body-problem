@@ -5,16 +5,16 @@ residuals: **s1-excursions-r17** ("pointwise inputs") and **s1-excursions-r18** 
 Lemma I inputs") of `B-NONH-AUDIT.md` section 3.
 
 **Status: proved-conditional. `strict_closed = false`.** The pointwise drift DR and the sharp
-spin exponent `3/2` are proved here from exactly **two** inputs, both outside chemlean's
+spin exponent `3/2` are proved here from exactly **two** inputs, both outside totum's
 language. This replaces the earlier version of this leaf, which cited **five** sibling leaves
 and left their proofs unread. The five inputs (H1/H2, Lemma I, Theorem A, Theorem B/H3) are now
 re-derived in sections 3 to 6 from Input C and Input O below; the join set drops from five to
-two. Section 7 gives the precise obstruction; the one piece of it chemlean can host, the
+two. Section 7 gives the precise obstruction; the one piece of it totum can host, the
 exact-Kepler conservation, is mechanised in the program (`lasts`), so it is *shown*, not read.
 
 Claim: the pointwise spin-drift exponent is exactly `3/2`, **attained** (`| |s|(T) - |s|(0) | >=
 3 m S^(-3/2)`), and `5/2` is **false**. Every scalar step is checked in
-`b4-s1-excursions-repair-pointwise-inputs-and-exponent.chem.py`, with no `sorry`.
+`b4-s1-excursions-repair-pointwise-inputs-and-exponent.totum.py`, with no `sorry`.
 
 ## 1. Setting and the exact hypotheses
 
@@ -154,7 +154,7 @@ arithmetic: `two_sided_input` (`10^5 y^5/(2 s0) + 484 y^6/(2 s0) <= 3*10^5 y^5` 
 ## 7. The precise obstruction (why not strictly closed)
 
 The reduction terminates at Inputs C and O, and neither can be discharged in these two files.
-chemlean's language (`docs/specs/language.md`) proves polynomial identities in named unknowns and
+totum's language (`docs/specs/language.md`) proves polynomial identities in named unknowns and
 rational inequalities, with `change` for a polynomial directional derivative. Per its own Limits
 section it has **no real numbers beyond the rationals, no vectors, no matrices, no integrals, no
 limits**, and "`exp` and `log` of an unknown are not in the language". So:
@@ -168,10 +168,10 @@ limits**, and "`exp` and `log` of an unknown are not in the language". So:
   `(state, time)`, and its period `P = 2 pi sqrt(a^3/kappa)` contains `sqrt` of an unknown.
 * **The pre-a-priori estimate of Lemma I is not a forward invariant.** This is local and
   checkable, and the program witnesses it: `kepler_energy_integral_is_kept` proves with `lasts`
-  that the exact-Kepler energy `v^2/2 - 1/R` *is* a forward invariant (so chemlean itself certifies
+  that the exact-Kepler energy `v^2/2 - 1/R` *is* a forward invariant (so totum itself certifies
   the conservation half of C's outer identity, not a read); but `the_drop_never_decreases` proves
   `w' = 1/R^2 > 0`, so `w` strictly increases and `w <= C y` is **not** a forward invariant.
-  `lasts` is chemlean's only rule for motion, and it proves forward invariants only. The drop
+  `lasts` is totum's only rule for motion, and it proves forward invariants only. The drop
   bound is reached by *integrating the first integral over the interval* and bounding the drift by
   the bounded variation of `1/R` — an a-priori estimate no current rule produces. The other rules
   (`show`/`given`, `reaches`/`arrival`, `settles`, `repeats`, `gronwall`) cannot reach it either:
@@ -180,10 +180,10 @@ limits**, and "`exp` and `log` of an unknown are not in the language". So:
 
 A new rule of proof — a real-analysis layer for Taylor/FTC, an ODE-flow layer for completeness and
 period, and a rule that integrates a stated first integral over an interval with a
-bounded-variation remainder — belongs in chemlean, with its part in `certificates.py`, its tests
+bounded-variation remainder — belongs in totum, with its part in `certificates.py`, its tests
 and an ADR, and goes there as a **separate pull request**. This leaf may touch only its own two
 files. So the obstruction is exact: the leaf is complete as a reduction to C and O and *cannot*
-be a strict closure until chemlean gains those layers. It is not a gap in the argument and not a
+be a strict closure until totum gains those layers. It is not a gap in the argument and not a
 missing case.
 
 **Why no cheaper route to the exponent.** The upper bound `ds <= 160 y^3` (DR c) is compatible
@@ -275,7 +275,7 @@ shown by hand in sections 3 to 6 or checked in the program.
 | `r2-g1-drift-true-exponent-sharp.md` (s.1-7) | **read in full** | the exponent-`3/2` lower bound and the failure of `5/2` |
 | `s1-escape-and-return-endpoint-hypotheses.md` (s.1-2) | **read** | the DR statement (the `5/2` guess is not used) |
 | `B-NONH-AUDIT.md` s.3, `LEAF_B.md` node S1, `CONTINUE.md`, `CORE-c1-drift.md` | **read** | residuals r17, r18; the status words; the hard-core verdict (DR stays open) |
-| `chemlean/docs/specs/language.md`, `every-case.md`, `growth.md` | **read in full** | the rule set quoted in section 7 |
+| `totum/docs/specs/language.md`, `every-case.md`, `growth.md` | **read in full** | the rule set quoted in section 7 |
 | `b4-s1-excursions-sharp-drift-constants.md`, `r2-g1-drift-scaling-general-range` | **quoted only, not read here** | the matched constants `270, 7950, 17000` and the scaling to physical units; nothing here rests on their wording |
 | `notes/87-b-grazing.md`, `notes/18-b-kepler-mean.md` | **quoted only, not read here** | note-87/18 constants, only through the sibling leaves above; nothing rests on their wording |
 
@@ -303,4 +303,4 @@ used but not claimed sharp.
 
 ## Files
 
-* `three_bodies/leaves/b4-s1-excursions-repair-pointwise-inputs-and-exponent.chem.py`. No `sorry`.
+* `three_bodies/leaves/b4-s1-excursions-repair-pointwise-inputs-and-exponent.totum.py`. No `sorry`.

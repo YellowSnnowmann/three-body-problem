@@ -11,9 +11,9 @@ The consumer is
 section 4, the sentence "Since `A` is continuous in `e` (the slow data), `A mod pi` covers all of
 `[0, pi)` and attains `pi/2`."
 
-Program: [h7-shared-5-h-j-ivt-a1.chem.py](h7-shared-5-h-j-ivt-a1.chem.py).
-`uv run chemlean` on it: `ok (7 theorems; resting 5 on assumptions)`, exit 0.
-`uv run chemlean --sorries`: the same line, no sorry listed, exit 0.
+Program: [h7-shared-5-h-j-ivt-a1.totum.py](h7-shared-5-h-j-ivt-a1.totum.py).
+`uv run totum` on it: `ok (7 theorems; resting 5 on assumptions)`, exit 0.
+`uv run totum --sorries`: the same line, no sorry listed, exit 0.
 `uv run ruff check` and `uv run ruff format --check`: both clean.
 
 **Status: proved-conditional; not strictly closed.** The implication is a theorem with a complete
@@ -53,7 +53,7 @@ proof (its section A) is correct. Two things around it are not, and this attempt
    section B) and does not pretend to prove it. The IVT rule is proved *given* the spread.
 2. **It reported `proved` while treating continuity as derived.** Its section C.2 derives
    continuity from the flow's `C^1` dependence on initial data. That is a standard analysis fact,
-   not a chemlean check and not a statement of this tree. Here continuity is hypothesis H-CONT
+   not a totum check and not a statement of this tree. Here continuity is hypothesis H-CONT
    (section B.1), supported by note 183 section 1's "smooth dependence through one revolution"
    and by B2, but explicitly not machine-checked.
 
@@ -134,7 +134,7 @@ added, no case is dropped: the join upgrades a read sentence into a proved impli
 * [r3-k4-cnew-rows](r3-k4-cnew-rows.md), section 1: **read** the domain `B(d,V)`, its
   `d <= |A| <= 1-d` and `|v_new| <= V` constraints, and its status `reduced`.
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule and the second-agent requirement.
-* Chemlean's [language specification](../../../chemlean/docs/specs/language.md): **read**, to
+* Totum's [language specification](../../../totum/docs/specs/language.md): **read**, to
   confirm that the checker has no continuity, completeness or real-interval rule, so the IVT
   cannot be machine-checked and only exact ordered-field arithmetic can be checked.
 * No outside paper or textbook is quoted. The IVT, the ceiling step and the extreme value step
@@ -278,7 +278,7 @@ instance matches the consumer's symbols exactly: its advance `A`, its `e = |A_ec
 **Not claimed.**
 
 1. **H-CONT is not proved.** Continuity of `A` in `e` is B2 plus note 183 section 1's smooth
-   dependence. Chemlean cannot check it.
+   dependence. Totum cannot check it.
 2. **H-SPREAD is not proved.** It rests on the consumer's J-KEPLER and on **J-ATTAIN**, which
    [h7-shared-3-h-j-band-a3](h7-shared-3-h-j-band-a3.md) records as open. In particular this leaf
    does **not** infer the spread from `d <= e <= 1-d`; that inference is the error of the previous
@@ -313,18 +313,18 @@ H-CONT.
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-uv run chemlean three_bodies/leaves/h7-shared-5-h-j-ivt-a1.chem.py
+uv run totum three_bodies/leaves/h7-shared-5-h-j-ivt-a1.totum.py
 # ok (7 theorems; resting 5 on assumptions), exit 0
-uv run chemlean --sorries three_bodies/leaves/h7-shared-5-h-j-ivt-a1.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-5-h-j-ivt-a1.totum.py
 # ok (7 theorems; resting 5 on assumptions), exit 0; no sorry listed
-uv run ruff check three_bodies/leaves/h7-shared-5-h-j-ivt-a1.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-5-h-j-ivt-a1.totum.py
 # All checks passed!, exit 0
-uv run ruff format --check three_bodies/leaves/h7-shared-5-h-j-ivt-a1.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-5-h-j-ivt-a1.totum.py
 # 1 file already formatted, exit 0
 ```
 
 The five "resting on assumptions" are the `with given` proofs of the scalar facts; none is a
 `sorry`, and no theorem rests on a sorry. The full pytest suite and
-`general_theorem.chem.py --sorries` were not run: this leaf imports nothing and edits no file
+`general_theorem.totum.py --sorries` were not run: this leaf imports nothing and edits no file
 that program imports. Only the two owned files were written; no other file was edited, and
 nothing was committed.

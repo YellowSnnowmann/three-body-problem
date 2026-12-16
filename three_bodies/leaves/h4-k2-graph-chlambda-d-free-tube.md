@@ -354,12 +354,12 @@ Joins proved in prose (not read), listed for the checker:
   half-plane, the identity theorem, the implicit function theorem (standard, written inline).
 
 The only step joined by reading is `OSC-CHART` (J2 of the program's header). The sibling's broken
-program (`h4-k2-graph-lambda-tube.chem.py` lines 107 and 193) is not used.
+program (`h4-k2-graph-lambda-tube.totum.py` lines 107 and 193) is not used.
 
 ## 12. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-chlambda-d-free-tube.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-chlambda-d-free-tube.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-chlambda-d-free-tube.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-chlambda-d-free-tube.totum.py
 
 Both exit 0. The first prints
 
@@ -373,7 +373,7 @@ then `not finished (35 theorems; resting 1 on sorry, 26 on assumptions)`. The `s
 one: `OSC-CHART` (in `the_one_osculating_primitive`, line 569). The theorems resting on assumptions
 are those whose hypotheses (`R K u = H^2`, `clock R^-2 H = 1`, `rho K nu = gamma`, the rate
 identities, `c^2 + s^2 = 1`) are the chart identities and reductions of sections 3-7. `ruff check` on
-the `.chem.py` reports 49 errors, all of the same pre-existing benign classes as the neighbouring
+the `.totum.py` reports 49 errors, all of the same pre-existing benign classes as the neighbouring
 leaf programs (40 E501, 8 SIM300, 1 I001; no F821); the repo as a whole is not ruff-clean on leaf
 files (the whole tree reports 9727). `ruff format --check` would reformat the file, as it would the
 neighbouring leaves; the file is left in the repo's existing style. No float run is used; the

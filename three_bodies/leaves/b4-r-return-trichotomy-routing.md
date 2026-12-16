@@ -2,7 +2,7 @@
 
 Serves nodes R and M0 of `LEAF_B.md` (the cross-node assembly), and covers the inventory residual
 **r-return-r27** (the per-start trichotomy routing and J-margin). Program:
-[`b4-r-return-trichotomy-routing.chem.py`](b4-r-return-trichotomy-routing.chem.py).
+[`b4-r-return-trichotomy-routing.totum.py`](b4-r-return-trichotomy-routing.totum.py).
 
 **Status: proved-conditional**, `strict_closed = false`. The routing lemma is proved sound and
 complete up to the named hand joins below. The margin that M1 consumes is discharged without H and
@@ -29,7 +29,7 @@ finiteness and divergence between `diam` and `R`; it does **not** make the value
 (c) **Reduced dependencies.** The orbit margin follows from `B` and J1 alone — no `J`, no
 continuation (J2), no `RETURN` (section 4). (d) **A precise obstruction to strict closure**: J1 is
 vector analysis, J2 is ODE continuation, J-Liouville/J-Baire are measure theory; all three lie
-outside chemlean's ordered-real language, so `strict_closed = false` is forced, not accidental
+outside totum's ordered-real language, so `strict_closed = false` is forced, not accidental
 (section 10).
 
 ## Joins made by reading, and sources
@@ -37,13 +37,13 @@ outside chemlean's ordered-real language, so `strict_closed = false` is forced, 
 | Source | Read status |
 | --- | --- |
 | `LEAF_B.md` (nodes R, M0, M1; the B table; "R and M together are bounded diameter"), `CONTINUE.md`, `ROUND2.md`, `leaves/README.md` | read |
-| `c2-m1-c4-rescope-node-m1.md` and its `.chem.py` | **read in full.** The per-start statement of M1, its Theorem 1 (trichotomy), Theorem 2 (interior dichotomy), Theorem 3 (no open certificate), and its joins J-Liouville, J-cont, J-Baire, J-margin, J-a4 |
+| `c2-m1-c4-rescope-node-m1.md` and its `.totum.py` | **read in full.** The per-start statement of M1, its Theorem 1 (trichotomy), Theorem 2 (interior dichotomy), Theorem 3 (no open certificate), and its joins J-Liouville, J-cont, J-Baire, J-margin, J-a4 |
 | `CORE-c2-m1.md` | **read in full.** The core statement (M1's `J` is "by a finite exact test"), the verdict that c4's trichotomy is the round's most useful output, and "M1 for one orbit holds exactly when `sup_n R_n < infinity`" |
 | `r2-g4-ledger-K3-margin-from-diameter-bound.md` | **read in full.** Sections 1 to 5 are the spine of sections 3 here: the Jacobi split, the radial equation at a turn, the pointwise sandwich, both directions of the diameter/margin equivalence, and its correction 3 (interior turns) |
 | `o1-rational-peak-obstruction.md` | **read in full.** Claim 1 (`|D - R| <= r`) is section 1 here (with its limit claim corrected); Theorem A is the B/O/P split |
 | `m0-confinement-bound.md`, `m0-dichotomy-last-trip.md` | **read in full.** The gap bound `g <= P/e`, the trip facts F1 to F4, and the opening leg |
 | `m0-tail-spin-floor.md` | **read in full.** Theorem A (existence of `J` is `NOHIT(d)`), Theorem B (the exact shape of `J`), Corollary B' (no strict barrier). Transferred into section 9 |
-| [b4-r-return-diameter-trichotomy-assembly](b4-r-return-diameter-trichotomy-assembly.md) (+ `.chem.py`) | **read in full.** Prior work on the same residual; agrees; superseded where this note is sharper |
+| [b4-r-return-diameter-trichotomy-assembly](b4-r-return-diameter-trichotomy-assembly.md) (+ `.totum.py`) | **read in full.** Prior work on the same residual; agrees; superseded where this note is sharper |
 | [b4-r-return-bounded-diameter-equivalence](b4-r-return-bounded-diameter-equivalence.md) | **read in full.** The equivalence from the other side. It proves direction (=>) with a **sharper** input (its (K), the deep-turn bound `T_Y <= B_k/(4R)`, from the global spin bound) than the radial equation used here (`T_Y <= 32 B_k/(49R)`); this is a strengthening, not a disagreement, since the routing only needs a positive margin and the radial equation already gives `104/441` |
 | `r2-g4-ledger-K6-...md` (Theorem S, Corollary E) | **quoted through K3 and the assembly, not read.** Only positivity is used, so K3's weaker `104/441` serves. Nothing rests on it |
 | `c5-s2tail-B5-what-is-left-of-the-margin-core.md` (Lemmas 3.1 to 3.3) | **quoted through the assembly, not read.** The far set has a strict nearest pair |
@@ -332,16 +332,16 @@ They cannot be, inside this repo's proof system:
 
 * **J1** is vector analysis and calculus: the Jacobi split of the energy, the distance bounds via the
   triangle inequality, the radial equation `f R'' = f h^2/R^3 + Yhat.F_k` at a turn, and the
-  smoothness convention. chemlean's language is ordered real arithmetic on scalar unknowns, and a
+  smoothness convention. totum's language is ordered real arithmetic on scalar unknowns, and a
   vector can be carried as a tuple of scalars: a polynomial identity such as the Jacobi split, and
   the distance bounds as squared comparisons, are checkable in components (the sibling leaf
-  `b4-r-return-bounded-diameter-equivalence.chem.py` checks both). What chemlean has no language for
+  `b4-r-return-bounded-diameter-equivalence.totum.py` checks both). What totum has no language for
   is the **calculus**: no derivatives, so the radial equation (`R''`) and "an interior maximum of `R`
   is a turn" are not expressible. The program checks the *arithmetic consequences* of the scalar
   inequalities (and does), not the calculus that produces them.
 * **J2** is the ODE continuation theorem (existence of the flow for all `t >= 0` on a compact
   collision-free set, and its continuity). This is a limit/compactness statement, not a polynomial
-  or affine inequality; chemlean's motion prover (`reaches`, `arrival`) follows a prescribed motion
+  or affine inequality; totum's motion prover (`reaches`, `arrival`) follows a prescribed motion
   from a box to a goal with bounded error, not this existence theorem.
 * **J-Liouville, J-Baire** are measure and category theory.
 
@@ -367,7 +367,7 @@ This is T3 coverage of `LEAF_B.md` and the hard core c2/c3/c5. It is the named `
 
 ## 12. What the program checks, and its sorries
 
-`uv run chemlean three_bodies/leaves/b4-r-return-trichotomy-routing.chem.py` prints
+`uv run totum three_bodies/leaves/b4-r-return-trichotomy-routing.totum.py` prints
 
     routing: ok
 
@@ -381,7 +381,7 @@ margin from the diameter bound alone; the kinetic bound `T <= P/d`; the finitene
 totality and exclusivity of B/O/P; the routing soundness table; and the two finite toys of Liouville
 Theorem B.2 and Corollary B'.
 
-`uv run chemlean --sorries three_bodies/leaves/b4-r-return-trichotomy-routing.chem.py` lists exactly
+`uv run totum --sorries three_bodies/leaves/b4-r-return-trichotomy-routing.totum.py` lists exactly
 five steps:
 
 * `the_vector_facts_of_a_turn` — J1. Hand, K3 sections 1 and 2. **Used by the routing.**
@@ -405,7 +405,7 @@ five steps:
 * **Placed on the right claim:** Liouville and Baire (J-Liouville, J-Baire) belong to the
   certificate-side obstruction (section 9), not the routing.
 * **Precise obstruction:** the calculus inside J1 (the radial equation and the smoothness
-  convention), J2 (continuation), J-Liouville/J-Baire (measure) are outside chemlean's language, so
+  convention), J2 (continuation), J-Liouville/J-Baire (measure) are outside totum's language, so
   strict closure is impossible in-repo (section 10). The polynomial parts of J1 (the Jacobi split,
   the distance bounds) are checkable in components and are not the obstruction.
 * **Open:** the classification of a given rational start (section 11). No rational start is decided.

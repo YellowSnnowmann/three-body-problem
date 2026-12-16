@@ -23,7 +23,7 @@ Nothing is weakened: the derivative, both endpoints, the endpoint algebra, and t
 definite integral are all exact identities, and the integral is the library's own
 FTC2 rule applied to the explicit `F3`.
 
-The proof uses the chemlean rules merged on `main` at `0269143d`:
+The proof uses the totum rules merged on `main` at `0269143d`:
 
 - **A15 (#120).** Exact symbolic `sin` and `cos` on an `angle`, the exact angle
   `pi_angle`, and the exact whole turn `whole_turn(k)` whose waves are `0` and `1`.
@@ -73,11 +73,11 @@ I08a-4 turns `2 pi + 3 pi e^2` into `pi (2 + 3 e^2)`.
 
 - **K7-A15 (trig rates and endpoints).** The exact waves of `angle("t")`, their rates
   under `change`, the exact `pi_angle`, and the exact whole turn `whole_turn(k)`. In the
-  ledger A15 was a BLOCKER; it is supplied here by the merged chemlean A15 (#120), so
+  ledger A15 was a BLOCKER; it is supplied here by the merged totum A15 (#120), so
   this leaf no longer names it as an open dependency. The file uses it as a library
   rule; it does not restate the trig derivatives as an assumption.
 - **K7-A06 (FTC2).** `int_a^b F' = F(b) - F(a)`. In the ledger A06 was a BLOCKER with
-  no integral term former. It is supplied here by the merged chemlean A06 (#119) plus
+  no integral term former. It is supplied here by the merged totum A06 (#119) plus
   the wave path (#121) and its soundness fixes (#122).
 - **K7-A05 (FTC part 1).** Not used. The leaf supplies an explicit antiderivative `F3`
   and never forms `H(x) = int_a^x h`.
@@ -86,21 +86,21 @@ I08a-4 turns `2 pi + 3 pi e^2` into `pi (2 + 3 e^2)`.
 
 ## What the prover checks
 
-`uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i08a.chem.py` prints:
+`uv run totum --sorries three_bodies/leaves/h5-mech-k7-i08a.totum.py` prints:
 
 ```
-three_bodies/leaves/h5-mech-k7-i08a.chem.py: ok (6 theorems)
+three_bodies/leaves/h5-mech-k7-i08a.totum.py: ok (6 theorems)
 ```
 
-No `sorry` and no `given` assumption remains. `uv run chemlean --proofs FILE ...`
+No `sorry` and no `given` assumption remains. `uv run totum --proofs FILE ...`
 rechecks every case from the written proof file:
 
 ```
-three_bodies/leaves/h5-mech-k7-i08a.chem.py: ok (6 theorems)
+three_bodies/leaves/h5-mech-k7-i08a.totum.py: ok (6 theorems)
 FILE: ok (5 theorems about every case, checked again)
 ```
 
-`uv run chemlean --evidence ...` reports each wave theorem "rests on the trig circle".
+`uv run totum --evidence ...` reports each wave theorem "rests on the trig circle".
 That is the library's A15 rule `sin^2 t + cos^2 t = 1`, a prover rule, not a
 hypothesis this file supplies; `--sorries` lists no assumptions on the file.
 
@@ -141,10 +141,10 @@ recorded in `CHEMLEAN-WAVE-INTEGRAL-DESIGN.md`, not a hidden assumption.
 
 ## Files and commands
 
-- Program: `three_bodies/leaves/h5-mech-k7-i08a.chem.py`
+- Program: `three_bodies/leaves/h5-mech-k7-i08a.totum.py`
 - Checks:
-  - `uv run chemlean three_bodies/leaves/h5-mech-k7-i08a.chem.py`
-  - `uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i08a.chem.py`
-  - `uv run chemlean --proofs /tmp/i08a-proofs.txt three_bodies/leaves/h5-mech-k7-i08a.chem.py`
-  - `uv run ruff check three_bodies/leaves/h5-mech-k7-i08a.chem.py`
-  - `uv run ruff format --check three_bodies/leaves/h5-mech-k7-i08a.chem.py`
+  - `uv run totum three_bodies/leaves/h5-mech-k7-i08a.totum.py`
+  - `uv run totum --sorries three_bodies/leaves/h5-mech-k7-i08a.totum.py`
+  - `uv run totum --proofs /tmp/i08a-proofs.txt three_bodies/leaves/h5-mech-k7-i08a.totum.py`
+  - `uv run ruff check three_bodies/leaves/h5-mech-k7-i08a.totum.py`
+  - `uv run ruff format --check three_bodies/leaves/h5-mech-k7-i08a.totum.py`

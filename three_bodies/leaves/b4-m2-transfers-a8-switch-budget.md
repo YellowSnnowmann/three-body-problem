@@ -3,7 +3,7 @@
 Group m2-transfers. Residual ids **m2-transfers-r17** (the per-switch margin loss on a finite
 segment) and **m2-transfers-r16** (the switch count versus turns/density). Serves node M2 of
 [LEAF_B.md](../../LEAF_B.md), in the mechanical-sandwich strategy. Program:
-`b4-m2-transfers-a8-switch-budget.chem.py` (29 theorems, 2 named `sorry`, 26 resting on `given`
+`b4-m2-transfers-a8-switch-budget.totum.py` (29 theorems, 2 named `sorry`, 26 resting on `given`
 assumptions).
 
 **Status: reduced.** The lemma is a conjunction, and the two halves land differently.
@@ -261,17 +261,17 @@ Two named `sorry`s:
   it.
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a8-switch-budget.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a8-switch-budget.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-a8-switch-budget.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a8-switch-budget.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a8-switch-budget.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a8-switch-budget.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-a8-switch-budget.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a8-switch-budget.totum.py
 ```
 
-Result. `chemlean`: `not finished (29 theorems; resting 2 on sorry, 26 on assumptions)`. The 26
+Result. `totum`: `not finished (29 theorems; resting 2 on sorry, 26 on assumptions)`. The 26
 "on assumptions" are the `given`-based exact-algebra theorems (A0a, A0b, A1–A9, B1–B2, C1–C3b,
 D1, D3, E1, E2); their steps are the stated linear or polynomial inequalities. `--sorries` lists
 exactly the two above (lines 697 and 709). `ruff check`: all checks passed; `ruff format --check`:
-already formatted. No float run is used. Full tests and `general_theorem.chem.py --sorries` were
+already formatted. No float run is used. Full tests and `general_theorem.totum.py --sorries` were
 not run (the final judge's job).
 
 **Strict closure: not reached.** Status **reduced**: r17 resolves the loss explicitly and fences

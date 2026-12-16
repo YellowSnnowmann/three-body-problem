@@ -5,7 +5,7 @@ Serves node g4-ledger (S2.NEXT_LAUNCH, class L, the admission half). Kind: reduc
 Status: **proved-conditional, corrected statement.** Every step is shown except two textbook
 `sorry`s and the Lipschitz constant imported from `s2-exit-margin-lipschitz`. The statement as
 given is true but has two weaknesses (section 1). Program:
-`r2-g4-ledger-L2-launch-admission-from-enclosure.chem.py`. It runs: 12 theorems, 10 on
+`r2-g4-ledger-L2-launch-admission-from-enclosure.totum.py`. It runs: 12 theorems, 10 on
 assumptions, 2 on `sorry`.
 
 ## Joins made by reading, and sources

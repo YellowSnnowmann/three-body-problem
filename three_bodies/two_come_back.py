@@ -1,6 +1,6 @@
 """Follow every start of a box of start B2's section to the next nearest moment, with the time.
 
-A part of `for_ever_staying.chem.py`, for `the_two_come_back_each_time`. The motion is followed by
+A part of `for_ever_staying.totum.py`, for `the_two_come_back_each_time`. The motion is followed by
 `kam_b2_taylor`, which has the start, the steps, and the end. This file adds the two numbers that
 it does not keep: the time, and how high the third gets on the way.
 

@@ -8,15 +8,15 @@ The exact statement, as the task gives it:
 
 Source: [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md) section 1. Consumer:
 [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md).
-Program: [h7-shared-7-h-j-sign-orient-a1.chem.py](h7-shared-7-h-j-sign-orient-a1.chem.py).
+Program: [h7-shared-7-h-j-sign-orient-a1.totum.py](h7-shared-7-h-j-sign-orient-a1.totum.py).
 
-`uv run chemlean` on it: `ok (16 theorems; resting 15 on assumptions)`, exit 0, where the fifteen
+`uv run totum` on it: `ok (16 theorems; resting 15 on assumptions)`, exit 0, where the fifteen
 assumptions are the explicit `given(...)` hypotheses of fifteen implications, each with an exact
-`example`. `uv run chemlean --sorries` prints no sorry line (exit 0). `uv run ruff check` and
+`example`. `uv run totum --sorries` prints no sorry line (exit 0). `uv run ruff check` and
 `uv run ruff format --check` on the program: clean.
 
 **Status: proved; `strict_closed = true`.** Every theorem is ordered-field algebra checked by
-chemlean for free reals, with both signs `sigma = +1` and `sigma = -1` quantified inside each
+totum for free reals, with both signs `sigma = +1` and `sigma = -1` quantified inside each
 statement. There is **no `sorry`, no join used by any theorem that was made only by reading, no
 open reduction, and no missing case**. The source's convention is recorded in prose and in the
 algebra of section A, but no theorem fixes `eps` or uses its value; the only external input the
@@ -50,7 +50,7 @@ with `P0 = gamma p^6 W^3 > 0`, `c = sigma_spin p > 0`, `n = 1 + O(p^2) > 0`; the
   `q x dq/dlam = i x g = -k`, prograde selection `eps = -1`, and its sentence "It does not change
   any size") and section 3 (3.1)-(3.3), `C_old - C_new = (3 nu sqrt K/8) W^3 p^7 cos 2 lam` at
   the section.
-* [r3-k4-cnew-section-shift.chem.py](r3-k4-cnew-section-shift.chem.py): **read** the docstring
+* [r3-k4-cnew-section-shift.totum.py](r3-k4-cnew-section-shift.totum.py): **read** the docstring
   and the theorems `the_ripple_of_C_at_the_section_has_coefficient_three_quarters_P0_c` and
   `the_derivative_of_the_ripple_matches_the_torque_for_either_sign_of_eps`. The latter says
   explicitly that it does **not** fix `eps`; the orientation comes from the read join of section 1.
@@ -59,7 +59,7 @@ with `P0 = gamma p^6 W^3 > 0`, `c = sigma_spin p > 0`, `n = 1 + O(p^2) > 0`; the
   ("The torque route fixes the sign `+` ... Nothing below depends on it, since the bracket `B`
   carries both signs"), in the displayed phase assignments of sections 3, 5, 6, and in the
   corroboration sentence of section 11.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read in full**, especially `nondegenerate_advance_gives_both_signs_of_the_bracket`,
   `the_per_circuit_increment_of_v_old_takes_both_signs`,
   `the_increment_takes_both_signs_at_the_quarter_turn_with_zero_crossing`,
@@ -68,7 +68,7 @@ with `P0 = gamma p^6 W^3 > 0`, `c = sigma_spin p > 0`, `n = 1 + O(p^2) > 0`; the
   `the_average_increment_is_p2_Lambda_s_plus_error`, the telescoping pair, and
   `the_total_shift_in_v_is_bounded_by_the_two_end_values`.
 * [h6-shared-join-31-h-j-sign-orient](h6-shared-join-31-h-j-sign-orient.md) and
-  [its program](h6-shared-join-31-h-j-sign-orient.chem.py): **read in full**, the prior attempt
+  [its program](h6-shared-join-31-h-j-sign-orient.totum.py): **read in full**, the prior attempt
   and its recorded review. See "Relation to the previous attempt" below.
 * [H-CLOSURE](H-CLOSURE.md): **read** the strict-closure rule and the second-agent requirement.
 * [SHARED-JOIN-AUDIT](SHARED-JOIN-AUDIT.md): **read** the rule that an explicit analysis base or
@@ -87,7 +87,7 @@ The proof of record makes **no** reading join. Precisely:
    recorded convention a premise.
 2. **The consumer's both-signs fact.** `B(0) < 0 < B(pi/2)` is the conclusion of the consumer's
    part (i), supplied by its own trig input `J-TRIG` (which is not machine-checked because
-   chemlean's `cos` carries a bound at `pi`). This leaf neither reads nor re-proves it: it is an
+   totum's `cos` carries a bound at `pi`). This leaf neither reads nor re-proves it: it is an
    explicit hypothesis of an implication, exactly the clause "because `B` carries both signs"
    in the join's statement. The join's burden is the invariance, not the both-signs fact.
 3. **The consumer's zero mean.** `average of B = 0` likewise enters as an explicit hypothesis
@@ -219,7 +219,7 @@ B1-B7: the sign of the ripple coefficient never reaches a conclusion.
   taken as `g = 0`.
 * The consumer remains conditional on its `S-SHIFT`, `S-ROWS`, `J-NFLAM` and `J-KEPLER`; this
   join removes only the sign as a dependency.
-* No new chemlean rule is needed or used; chemlean is not edited.
+* No new totum rule is needed or used; totum is not edited.
 
 ## Relation to the previous attempt, and its review
 
@@ -249,22 +249,22 @@ unconditionally on the convention and by carrying every error term.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-7-h-j-sign-orient-a1.chem.py
+    uv run totum three_bodies/leaves/h7-shared-7-h-j-sign-orient-a1.totum.py
     # H-J-SIGN-ORIENT: ... ; ok (16 theorems; resting 15 on assumptions), exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-7-h-j-sign-orient-a1.chem.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-7-h-j-sign-orient-a1.totum.py
     # ok (16 theorems; resting 15 on assumptions), exit 0; no sorry listed
 
-    uv run ruff check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a1.chem.py
+    uv run ruff check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a1.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a1.chem.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a1.totum.py
     # 1 file already formatted, exit 0
 
 The fifteen "resting on assumptions" are the explicit `given(...)` hypotheses of fifteen
 implications, each with an exact `example`; the sixteenth theorem
 (`the_telescoping_and_total_shift_use_only_the_size_not_the_sign`) rests only on its own numbers.
 `--evidence` lists every antecedent. The full pytest suite and
-`general_theorem.chem.py --sorries` were not run: this leaf imports nothing it edits and is not
+`general_theorem.totum.py --sorries` were not run: this leaf imports nothing it edits and is not
 imported by the general theorem. No file other than the two owned ones was written; nothing was
 committed.

@@ -13,7 +13,7 @@ rational starts (measure zero). It is not a proof of D.
 | `LEAF_B.md`, `leaves/README.md`, `leaves/ROUND2.md` (headers, c1 ranking) | read |
 | Hu, Liu, Ou, Salomao, Yu, JEMS 2023 (doi 10.4171/jems/1678), form (1.1) | The abstract was read. The search tool also returned long extracts of the body (sections 1 to 3, Moeckel's Prop 3.1, Theorems 2.3 to 2.11). I did **not** open the paper itself. The derivation below was done first, from Newton's law, without the extract. I compared after: the third body at height `-2 alpha z`, `alpha = m/m3`, and the factor `(1+2 alpha)` agree. Their scaling of lengths (by the square root of `2m`) is not the one used here. Their Prop 3.1 (Hill region empty, point, sphere-like, unbounded) is **quoted only**. Nothing rests on it. |
 | Corbera and Llibre, SIAM J. Math. Anal. 35 (2004) | abstract and search extract only, **quoted only**. Not used. |
-| `r2-g4-ledger-K1-per-trip-margin-loss-true-flow.chem.py` (the reflection check) | read. Its md section 5 was **not** read in full. |
+| `r2-g4-ledger-K1-per-trip-margin-loss-true-flow.totum.py` (the reflection check) | read. Its md section 5 was **not** read in full. |
 | Repo definition of "launch" and "far body" (notes 89, 107) | **not re-read**. Section 7 gives an exact inequality instead. |
 | Picard-Lindelof uniqueness and continuation | textbook, used without proof |
 
@@ -26,7 +26,7 @@ Joins that no program checks:
 3. The Hill-barrier algebra (section 6) is checked on one exact instance only.
 4. The reading of "launch pair" (section 7).
 
-Program: `c1-b1-isosceles-subspace-invariant-and-rational.chem.py`. `uv run chemlean` reports
+Program: `c1-b1-isosceles-subspace-invariant-and-rational.totum.py`. `uv run totum` reports
 17 theorems, 3 resting on `sorry`. They are listed in section 9.
 
 ## 1. The statement, and what is wrong with it

@@ -2,7 +2,7 @@
 
 Node T: the substrate that T1, T2, T3 call, and that the c4-t3 verifiers call. Kind:
 textbook/synthesis. Program:
-[b4-t-termination-eff-substrate.chem.py](b4-t-termination-eff-substrate.chem.py).
+[b4-t-termination-eff-substrate.totum.py](b4-t-termination-eff-substrate.totum.py).
 
 **Status: proved-conditional, strict_closed = false.** Every step is shown or is a named hand
 join; none is dropped or weakened. This is the second pass. What it adds over the first:
@@ -320,13 +320,13 @@ Named `sorry`s collected here (each belongs to a leaf below; none is weakened or
 **Precise obstruction.** The irreducible unshown inputs are exactly three kinds, and the substrate
 cannot remove any of them from within this repo:
 
-1. **Field theory.** a1, and the inductions over a tower of fields (J1/J5). chemlean has no field,
+1. **Field theory.** a1, and the inductions over a tower of fields (J1/J5). totum has no field,
    no field degree, no tower law, and no induction over nested pairs. The r2-g10 leaves show the
    whole algebraic content of a1 and a4 *is* machine-checked once this is granted; what is left is
    the frame. A recursion-induction rule over a recursive datatype would be a **new rule of proof**,
-   which per `CLAUDE.md` belongs in chemlean with `certificates.py`, tests and an ADR, not in a leaf.
+   which per `CLAUDE.md` belongs in totum with `certificates.py`, tests and an ADR, not in a leaf.
 2. **Real quantifier elimination** (a6, 7.1): Tarski-Seidenberg is a long induction over degrees and
-   variables, also a new rule for chemlean. For a *given* family an explicit witness can replace it
+   variables, also a new rule for totum. For a *given* family an explicit witness can replace it
    (the toy, section 6).
 3. **A limit-defined quantity with no algebraic formula** (a5/t1 `v*`). This is not a missing proof
    step but an absence of an algebraic characterisation; the substrate decides `Rdot` but not
@@ -342,19 +342,19 @@ is *complete* (T3). Coverage is not a property of the substrate.
 ## 10. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/b4-t-termination-eff-substrate.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-eff-substrate.totum.py
   -> not finished (17 theorems; resting 1 on sorry); exit 0
      @main printed: E0 merges to {}; characters orthonormal k=1..6; |Norm|=8 Lmin=1/216 b*=11;
      class groups {1},{1,2},{1,2,3,6},{1,2,3,5,6,10,15,30}; sign=1 calls=8 max bits=18;
      eps>=0 and h2=0 grids; Weil scan
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-eff-substrate.chem.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-eff-substrate.totum.py
   -> exactly one sorry: line 89, theorem 'sqrt_independence_for_zero_test'
-uv run chemlean three_bodies/leaves/r2-g10-textbook-sign-tower-induction.chem.py
+uv run totum three_bodies/leaves/r2-g10-textbook-sign-tower-induction.totum.py
   -> not finished (9 theorems; resting 1 on sorry, 6 on assumptions); sorry = the_induction_over_levels
-uv run chemlean --sorries three_bodies/leaves/r2-g10-textbook-sqrt-independence-induction.chem.py
+uv run totum --sorries three_bodies/leaves/r2-g10-textbook-sqrt-independence-induction.totum.py
   -> three sorries: one_step_lemma_a, nonsquare_in_multiquadratic_field, induction_assembles_independence
 ```
 
 `uv run ruff check` and `uv run ruff format --check` pass on the program. No `pytest` or
-`general_theorem.chem.py --sorries` was run here (the final judge runs the full checks). No float is
+`general_theorem.totum.py --sorries` was run here (the final judge runs the full checks). No float is
 used in any claim.

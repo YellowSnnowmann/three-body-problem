@@ -1,7 +1,7 @@
 # r3-k6-herman-qualitative-suffices: explicit constants are not needed
 
 Round 3 leaf, serves k6-herman, kind reduction. Program:
-[r3-k6-herman-qualitative-suffices.chem.py](r3-k6-herman-qualitative-suffices.chem.py)
+[r3-k6-herman-qualitative-suffices.totum.py](r3-k6-herman-qualitative-suffices.totum.py)
 (13 theorems, none false, 3 named `sorry`, 9 theorems resting on `given` assumptions).
 
 **Verdict: proved-conditional, with three corrections to the task.** The reduction is true and short.
@@ -199,4 +199,4 @@ return map.
 
 `--sorries` of this program lists three: `herman_translated_curve_theorem`,
 `intersection_property_of_the_return_map`, `phi_is_small_in_c5`. I did not run `--sorries` on
-`general_theorem.chem.py`, since no existing file changed.
+`general_theorem.totum.py`, since no existing file changed.

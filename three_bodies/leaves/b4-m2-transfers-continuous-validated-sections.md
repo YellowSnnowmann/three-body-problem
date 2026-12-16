@@ -2,7 +2,7 @@
 
 Group `m2-transfers`, residuals **m2-transfers-r22** (transversal exit) and
 **m2-transfers-r23** (validated segment/cover). Program:
-[b4-m2-transfers-continuous-validated-sections.chem.py](b4-m2-transfers-continuous-validated-sections.chem.py).
+[b4-m2-transfers-continuous-validated-sections.totum.py](b4-m2-transfers-continuous-validated-sections.totum.py).
 
 **Status: proved-conditional. `strict_closed = false`.** The lemma replaces the discontinuous
 labelled-R exit section of `s2-transversal-exit-section` by a label-free continuous analytic section
@@ -27,8 +27,8 @@ all-time tail they do **not** reach is routed (Part 5) to the invariant-tail str
 | `three_bodies/leaves/s2-transversal-exit-section.md` | **read in full** |
 | `three_bodies/leaves/s2-validated-segment-floor.md` | **read in full** |
 | `three_bodies/leaves/r2-g3-s2-finite-cover-good-S.md` | **read in full** |
-| `three_bodies/leaves/r2-g3-s2-finite-cover-good-S.chem.py` | **read in full** |
-| `three_bodies/leaves/s2-validated-segment-floor.chem.py` | **read in full** |
+| `three_bodies/leaves/r2-g3-s2-finite-cover-good-S.totum.py` | **read in full** |
+| `three_bodies/leaves/s2-validated-segment-floor.totum.py` | **read in full** |
 | `three_bodies/leaves/b4-a-admission-m2-gate-transfer-total.md` | **read** (gate, table, state refutation) |
 | `three_bodies/notes/107-b-handover-gate.md` | **read in part** (sections 1, 3-5) |
 | `LEAF_B.md` (nodes S2, M2), `three_bodies/leaves/README.md`, `CONTINUE.md` | **read** |
@@ -259,8 +259,8 @@ Sorries (`--sorries`, the five named above).
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/b4-m2-transfers-continuous-validated-sections.chem.py` —
-exit 0. `uv run chemlean --sorries ... ` — `not finished (14 theorems; resting 5 on sorry, 9 on
+`uv run totum three_bodies/leaves/b4-m2-transfers-continuous-validated-sections.totum.py` —
+exit 0. `uv run totum --sorries ... ` — `not finished (14 theorems; resting 5 on sorry, 9 on
 assumptions)`. The five sorries are named above; the nine resting on assumptions are the conditional
 algebra lemmas (they take their `given` hypotheses as told). Full checks (ruff, pytest, `--sorries`
-on `general_theorem.chem.py`) belong to the final judge.
+on `general_theorem.totum.py`) belong to the final judge.

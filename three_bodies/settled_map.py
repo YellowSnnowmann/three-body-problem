@@ -23,7 +23,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import map_tree
-from chemlean import checker, exact, library, quantity
+from totum import checker, exact, library, quantity
 
 HERE = Path(__file__).resolve().parent
 TABLE = HERE / "data" / "settled_by.csv"
@@ -34,7 +34,7 @@ FAMILIES = ("plane", "triangle", "mirror", "far")
 
 def _load(name, cut):
     """Check the part of a program before its theorems, and keep it for `use`."""
-    path = (HERE / f"{name}.chem.py").resolve()
+    path = (HERE / f"{name}.totum.py").resolve()
     result = checker.check(path.read_text().split(cut)[0], str(path))
     if result.problems:
         raise SystemExit(f"{name} has problems: {result.problems}")

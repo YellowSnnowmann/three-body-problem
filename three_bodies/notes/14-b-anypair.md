@@ -1,6 +1,6 @@
 # 14. Leaf B when any of the three bodies can be the far one
 
-**The question.** `the_end_state.chem.py` reduces "do three bodies with E < 0 and no hit stay
+**The question.** `the_end_state.totum.py` reduces "do three bodies with E < 0 and no hit stay
 together for ever?" to a set J that the motion carries from turn to turn of the far body beyond S1
 (leaf B). In the case "one energy, of any pair" of `what_staying_needs.csv` no pair is kept by
 Hill's bound or by spin, so the far body can differ from trip to trip. That is 165 of the 195
@@ -14,7 +14,7 @@ B look like there, and how much of it can be shown?
   Phi = R'^2 / 2 - G M / R + C / (2 R^2) as in `fact_what_is_left`. Beyond S1, Phi never rises
   while the body goes out. So from a crossing with Phi <= -phi0 the next turn is within G M / phi0,
   and the margin of the pair that was left is between B / (4 R) and 16 B / (15 R) there
-  (`b_anypair.chem.py`, B3a, B3b). The induction over crossings is `repeats` (B5), with H as its
+  (`b_anypair.totum.py`, B3a, B3b). The induction over crossings is `repeats` (B5), with H as its
   `each`. H is enough for B. I did not show it is needed.
 - **Proved here: the three pairs are one condition.** At a turn beyond S1 the two pairs that hold the
   far body have E_pair >= E + 14 W / 15 (B2a). So "all three pairs keep E + e" is the one condition
@@ -54,7 +54,7 @@ B, one energy of any pair
 ```
 
 P: proved by the prover. C: a theorem of `fact_what_is_left`, called. L: logic. M: measured, proves
-nothing. O: open, with a `sorry`. `uv run chemlean examples/three_bodies/b_anypair.chem.py` prints it
+nothing. O: open, with a `sorry`. `uv run totum examples/three_bodies/b_anypair.totum.py` prints it
 and checks the counts below against the data (it takes about 2 minutes).
 
 **Why a crossing and not a turn.** At a turn the margin is U - T, the pull of the far body on the pair
@@ -109,7 +109,7 @@ The same statement, whichever body is far: B1, B2b, B3a, B3b, B5, and B4. The th
 for one number -Phi, and `whichever_body_is_far_...` of `leaves_a_and_c` already gives the margin of
 the lightest B. The step B2c is that of "one energy". H is the claim to put into every tree. B2a
 and B2d are new, and B2d is the only claim that the case with one far body does not have. B4 is the C2
-and C3 of `leaves_a_and_c.chem.py`.
+and C3 of `leaves_a_and_c.totum.py`.
 
 ## 4. What is left
 

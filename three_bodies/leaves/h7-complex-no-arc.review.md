@@ -249,5 +249,5 @@ The two wrong constants and the abbreviated final lifting system should be
 repaired in the leaf, but they do not invalidate either conditional implication.
 The actual mathematical blockers remain exactly P-RES1/P-RES2 and
 C-RES1/C-RES2/C-RES3 as delimited above. All arguments are hand mathematics;
-there is no chemlean certificate for the series, residue inputs, chart,
+there is no totum certificate for the series, residue inputs, chart,
 independence, or no-arc conclusion. Therefore **`strict_closed = false`**.

@@ -3,7 +3,7 @@
 Group `m2-transfers`, residual id **m2-transfers-r7** (the same open statement as `q2_rat` /
 `o-oscillatory-r51`). Serves node **M2** of [LEAF_B.md](../../LEAF_B.md) and the S2 / M2 interface.
 Kind: obstruction (a new attack). Program:
-[b4-m2-transfers-b4-caseii-diameter.chem.py](b4-m2-transfers-b4-caseii-diameter.chem.py)
+[b4-m2-transfers-b4-caseii-diameter.totum.py](b4-m2-transfers-b4-caseii-diameter.totum.py)
 (24 theorems; `--sorries` lists exactly the seven named steps J1, J2, J3, J4, J_rev, S_A1, S_QII).
 
 **This revision supersedes the earlier reduction of the same leaf and does not repeat it.** The
@@ -76,7 +76,7 @@ proved statement; no float run appears, and every number is an exact rational or
 
 | Source | Status |
 | --- | --- |
-| [r2-g3-s2-caseII-restated-trichotomy.md](r2-g3-s2-caseII-restated-trichotomy.md) | **read in full** (the `.chem.py` not read). Theorem T, A, V; the two-sided turn bounds; sections 8.3-8.5. |
+| [r2-g3-s2-caseII-restated-trichotomy.md](r2-g3-s2-caseII-restated-trichotomy.md) | **read in full** (the `.totum.py` not read). Theorem T, A, V; the two-sided turn bounds; sections 8.3-8.5. |
 | [c5-s2tail-A2-q2-is-false-over-the-reals.md](c5-s2tail-A2-q2-is-false-over-the-reals.md) | **read in full.** The conditional real refutation, the data-and-flow no-go (section 4). |
 | [CORE-c5-s2tail.md](CORE-c5-s2tail.md) | **read in full.** The hard-core verdict; `Q_II` open for rational starts. |
 | [b4-r-return-q-ii-case-two.md](b4-r-return-q-ii-case-two.md) | **read in full.** Q_II = margin form; the carrier theorem; the measure no-go; the asymptotic-Kepler shape. |
@@ -86,7 +86,7 @@ proved statement; no float run appears, and every number is an exact rational or
 | [LEAF_B.md](../../LEAF_B.md), [CONTINUE.md](../../CONTINUE.md), [leaves/README.md](README.md) | **read in full.** |
 | [b4-m2-transfers-b3-trichotomy](b4-m2-transfers-b3-trichotomy.md), [-b1-carry-iff-diameter](b4-m2-transfers-b1-carry-iff-diameter.md), [-case-two-exchange-decision](b4-m2-transfers-case-two-exchange-decision.md), [-b5-interface-completion](b4-m2-transfers-b5-interface-completion.md) | **heads read** (sections and status). Cited for the established reduction; not re-derived. |
 | [m2-frozen-reduces-to-M1.md](m2-frozen-reduces-to-M1.md) | **read** (sections 1-5). Gate constants `G0`, `b`; L1; the escaping Case II start. |
-| chemlean `docs/specs/language.md` | **read in full.** |
+| totum `docs/specs/language.md` | **read in full.** |
 | GMPS (arXiv:2207.14351) | **read in outline only**, through A2. The named literature join S_A1 is the only place it enters; nothing else rests on it. |
 | Sitnikov, Alekseev, Chazy, Moeckel, Zhao, Fejoz, Herman, Arnold diffusion | **quoted only** (from A2 and the CORE notes). Nothing rests on them. |
 
@@ -316,10 +316,10 @@ open residual, for the parent, is
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b4-caseii-diameter.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b4-caseii-diameter.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-b4-caseii-diameter.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-b4-caseii-diameter.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b4-caseii-diameter.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b4-caseii-diameter.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-b4-caseii-diameter.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-b4-caseii-diameter.totum.py
 ```
 
 Results, recorded exactly (first command):
@@ -338,7 +338,7 @@ Results, recorded exactly (first command):
 that call them; the 12 "resting on assumptions" are the `with given` theorems, which rest on their
 own hypotheses. Ruff: `All checks passed!` Format: `1 file already formatted`. No float run; every
 number is an exact rational or a symbolic bound. Full checks (ruff on the whole tree, pytest,
-`--sorries` on `general_theorem.chem.py`) belong to the final judge; no file there changed, no
+`--sorries` on `general_theorem.totum.py`) belong to the final judge; no file there changed, no
 other file was edited, nothing was committed.
 
 ## 11. Status

@@ -4,7 +4,7 @@ Lemma **b4-o-oscillatory-a5-peak-divergence**. Group **o-oscillatory** (node O2 
 [LEAF_B.md](../../../LEAF_B.md)). Inventory residuals **o-oscillatory-r16** (J1, the binding at
 the peak), **r17** (J2, the visit hypotheses), **r18** (the cycle contraction `mu > 4/3`) and
 **r22** (the computable peak sequence). Program:
-[b4-o-oscillatory-a5-peak-divergence.chem.py](b4-o-oscillatory-a5-peak-divergence.chem.py)
+[b4-o-oscillatory-a5-peak-divergence.totum.py](b4-o-oscillatory-a5-peak-divergence.totum.py)
 (`ok`, 23 theorems; `--sorries` lists exactly 3 named steps).
 
 Status: **reduced**. The r18 core is **open**, not obstructed: the leaf proves the arithmetic and
@@ -45,7 +45,7 @@ established (the third, about first-order data, is withdrawn — see section 4(c
 
 The first pass also ended at "reduced" and named the contraction open. This file does not repeat that
 remark. It supplies (a) the exact identity `beta(y) - beta(F y) = W(y)` and the two-directional
-equivalence of (GR) with a uniform positive-work bound (checked in chemlean); and (b) a *proved
+equivalence of (GR) with a uniform positive-work bound (checked in totum); and (b) a *proved
 separation*: (GR) is not implied by note 143's non-uniform construction, which prescribes a
 different ratio at each indexed passage. It adds no obstruction beyond that separation. A first-order
 (parity/Melnikov) argument was attempted and is **withdrawn** as unsupported: that data is the phase
@@ -336,17 +336,17 @@ consecutive trips, the saturation `(HN2)` of r2-g8-o-close-encounter-transitions
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.totum.py
 ```
 
-Results. `chemlean`: prints the four `@main` lines, then
+Results. `totum`: prints the four `@main` lines, then
 `not finished (23 theorems; resting 3 on sorry, 20 on assumptions)`. `--sorries` lists exactly the
 three named steps `the_cycle_contracts_the_binding`, `the_actual_rational_start_is_admitted`,
 `the_note_143_hypotheses_hold`. `ruff check`: `All checks passed!`. `ruff format --check`: already
-formatted. `general_theorem.chem.py` was not touched, so its `--sorries` is unchanged and was not run
+formatted. `general_theorem.totum.py` was not touched, so its `--sorries` is unchanged and was not run
 here (full checks belong to the final judge). No float run is used; every number is exact.
 
 **Status: reduced.** r16 proved; r17 proved conditional on J-visit; r18-arithmetic and the

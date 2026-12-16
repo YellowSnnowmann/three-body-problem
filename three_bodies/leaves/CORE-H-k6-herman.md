@@ -2,7 +2,7 @@
 
 Judge of the core **k6-herman** (nodes H43/H44 of [LEAF_B.md](../../LEAF_B.md)). This file reads the
 round-4 `h4-k6-herman-*` leaves, their round-3/round-2 dependencies, and the notes they cite; it runs
-`chemlean` and `--sorries` on the leaves; and it decides whether their conjunction closes the core under
+`totum` and `--sorries` on the leaves; and it decides whether their conjunction closes the core under
 the strict rule. It does not trust the workflow JSON. It writes only itself.
 
 ## 1. The exact original obligation
@@ -257,10 +257,10 @@ whole chain gets an independent second-agent check, the core stays **not closed*
 
 In `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` (branch `h-polar-leaves`):
 
-- `uv run chemlean` on all 28 `h4-k6-herman-*.chem.py`: **all exit 0**, no false theorem. 27 report
-  `not finished (... resting N on sorry ...)`; **only `h4-k6-herman-output-graph-invariance.chem.py`
+- `uv run totum` on all 28 `h4-k6-herman-*.totum.py`: **all exit 0**, no false theorem. 27 report
+  `not finished (... resting N on sorry ...)`; **only `h4-k6-herman-output-graph-invariance.totum.py`
   is `ok`** (7 theorems; 2 on assumptions, no sorry).
-- `uv run chemlean --sorries` on the central leaves confirms their named open inputs:
+- `uv run totum --sorries` on the central leaves confirms their named open inputs:
   `lambda-free-existence` (S1-S6), `moser-complete-proof` (Theorem M, dictionary, generating function),
   `read-10-3-conjugacy` (LOCAL, R3, Rellich), `uniqueness-of-mu-psi` (Denjoy),
   `essential-graph-output` (engine S, intersection J, shift M),
@@ -278,5 +278,5 @@ In `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` (branch `h-po
   `r2-g4-herman-second-source`, `r3-k6-herman-intersection-property-on-band`, `r3-k8-topology-*`,
   `h43-herman-hypotheses-and-separation`).
 - **Not** run (the final judge's checks): full-repo `ruff`, `pytest`, and `--sorries` on
-  `general_theorem.chem.py`. No float run is used as proof. Only this file was written; no round-1/2/3
-  leaf, chemlean, or other worktree was touched; nothing was committed.
+  `general_theorem.totum.py`. No float run is used as proof. Only this file was written; no round-1/2/3
+  leaf, totum, or other worktree was touched; nothing was committed.

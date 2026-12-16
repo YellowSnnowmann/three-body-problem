@@ -5,8 +5,8 @@ Lemma `b4-o-oscillatory-cycle-symmetric-edge`, group `o-oscillatory` (node O; ro
 orbit), **r24** (F\* sign test), **r25** (interval box), **r36** (wrong-side tangency), **r42**
 (E-sym / N).
 
-Program: [b4-o-oscillatory-cycle-symmetric-edge.chem.py](b4-o-oscillatory-cycle-symmetric-edge.chem.py).
-`uv run chemlean` reports `not finished (24 theorems; resting 7 on sorry)`. `--sorries` lists 7
+Program: [b4-o-oscillatory-cycle-symmetric-edge.totum.py](b4-o-oscillatory-cycle-symmetric-edge.totum.py).
+`uv run totum` reports `not finished (24 theorems; resting 7 on sorry)`. `--sorries` lists 7
 named sorries (section 8). Ruff check and format pass on the file.
 
 The lemma asks to construct E\* (a safe parabolic-at-plus-infinity orbit with an S\_\*-fixed matched
@@ -49,7 +49,7 @@ Read in full for this leaf:
 | [b4-o-oscillatory-cycle-checker.md](b4-o-oscillatory-cycle-checker.md) | the trip induction I and the symplectic facts S1–S5 |
 | [b4-o-oscillatory-real-notes143.md](b4-o-oscillatory-real-notes143.md) | the matched-limit reconstruction and the section-7 ledger |
 | [b4-a-admission-symmetric-circle-admission.md](b4-a-admission-symmetric-circle-admission.md) | the isosceles family and the H interface |
-| chemlean `docs/specs/language.md` | the program |
+| totum `docs/specs/language.md` | the program |
 
 Quoted only, **not read**, nothing below rests on a page of these: Moore, *Interval Analysis*
 (the Miranda and inclusion lemmas, named sorries of the sibling leaves); Hartman and Hirsch-Smale
@@ -280,13 +280,13 @@ for the general planar problem, and the H-owned isosceles/polar-band case is lef
 ## 8. Checks
 
 ```sh
-uv run chemlean      three_bodies/leaves/b4-o-oscillatory-cycle-symmetric-edge.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-cycle-symmetric-edge.chem.py
-uv run ruff check    three_bodies/leaves/b4-o-oscillatory-cycle-symmetric-edge.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-cycle-symmetric-edge.chem.py
+uv run totum      three_bodies/leaves/b4-o-oscillatory-cycle-symmetric-edge.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-cycle-symmetric-edge.totum.py
+uv run ruff check    three_bodies/leaves/b4-o-oscillatory-cycle-symmetric-edge.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-cycle-symmetric-edge.totum.py
 ```
 
-Results. `chemlean`: the program runs to the end, `not finished (24 theorems; resting 7 on sorry)`.
+Results. `totum`: the program runs to the end, `not finished (24 theorems; resting 7 on sorry)`.
 `--sorries`: the 7 sorries above. `ruff check`: all checks passed. `ruff format --check`: already
 formatted. No float is used; the matrices are made up and test only the algebra.
 

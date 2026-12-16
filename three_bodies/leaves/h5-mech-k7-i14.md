@@ -1,14 +1,14 @@
 # K7 I14: integration by parts for `M1`
 
 Obligation, from `K7-MICRO-LEDGER.md` row **K7-I14** and the source named sorry
-`sorry_integration_by_parts_for_M1` at `h4-k7-clock-lifted-hit.chem.py` line 287:
+`sorry_integration_by_parts_for_M1` at `h4-k7-clock-lifted-hit.totum.py` line 287:
 
 > Let `e` be `C^1` on `W = [theta0, 2 pi k]`, with `e(theta0) = e0` and
 > `sin(2 pi k) = 0`.  Then
 > `int_W (e - e0) cos t dt = -int_W (de/dt) sin t dt`.
 
-Program: `three_bodies/leaves/h5-mech-k7-i14.chem.py`.  The value `t_m <= 6.5275 < 6.53`
-that consumes `M1` is checked in `h5-k7-correlation-bound.chem.py` and is not repeated here.
+Program: `three_bodies/leaves/h5-mech-k7-i14.totum.py`.  The value `t_m <= 6.5275 < 6.53`
+that consumes `M1` is checked in `h5-k7-correlation-bound.totum.py` and is not repeated here.
 
 ## 1. The proof, in full
 
@@ -80,7 +80,7 @@ dropped, and the interval order does not matter: for `b < a` the oriented integr
 Check output, exact:
 
 ```
-h5-mech-k7-i14.chem.py: not finished (9 theorems; resting 1 on sorry, 4 on assumptions)
+h5-mech-k7-i14.totum.py: not finished (9 theorems; resting 1 on sorry, 4 on assumptions)
 ```
 
 The four "on assumptions" are the three boundary theorems and the rearrangement, whose
@@ -111,7 +111,7 @@ the language has no term for the operation.
 ## 4. The precise missing certificate
 
 The single missing certificate is a **definite-integral construct** in
-`src/chemlean/certificates.py`:
+`src/totum/certificates.py`:
 
 1. **An `integral` atom** `int(f, a, b)`, read as an atom of a new kind, alongside
    `unknown`, `root` and `inverse`.
@@ -145,17 +145,17 @@ particular product.  `D10` is the later bound on `sup |de/dt|`, not part of the 
 * Endpoint `sin(2 pi k) = 0`: checked at `k = 0,1,2,3`; symbolic `k` is the join K7-A15.
 * The integral equality: **proved by hand** in section 1, conditional on K7-A06
   (FTC2 + linearity) and K7-A15.  It remains a named sorry at the machine level because
-  chemlean cannot state an integral.  The leaf does not close K7-I14 on its own.
+  totum cannot state an integral.  The leaf does not close K7-I14 on its own.
 * No float is used as proof.  No claim is weakened and no rule is added.
 
 ## 7. Sources read
 
-* `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py`, lines 283-290 (the source sorry): read.
+* `three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py`, lines 283-290 (the source sorry): read.
 * `three_bodies/leaves/K7-MICRO-LEDGER.md`, rows K7-A06, K7-A09, K7-A15, K7-I14, K7-I17: read.
-* `three_bodies/leaves/h5-mech-k7-i06a.chem.py` and `.md`, `h5-mech-k7-i09a.chem.py` and
+* `three_bodies/leaves/h5-mech-k7-i06a.totum.py` and `.md`, `h5-mech-k7-i09a.totum.py` and
   `.md`: read, as the model for the derivative-checked, integral-open split.
-* `three_bodies/leaves/h4-k7-clock-no-integral-rule.chem.py`: read; its language witnesses
+* `three_bodies/leaves/h4-k7-clock-no-integral-rule.totum.py`: read; its language witnesses
   are reused here.
-* chemlean `docs/specs/language.md` and `docs/specs/certificates.md`: read.
-* `src/chemlean/prover.py` (`change`, `Unknown.change`) and
-  `src/chemlean/certificates.py` (`_read_atoms`): read at chemlean commit `4146822`.
+* totum `docs/specs/language.md` and `docs/specs/certificates.md`: read.
+* `src/totum/prover.py` (`change`, `Unknown.change`) and
+  `src/totum/certificates.py` (`_read_atoms`): read at totum commit `4146822`.

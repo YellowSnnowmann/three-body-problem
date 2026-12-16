@@ -5,7 +5,7 @@ Lemma `b4-o-oscillatory-a2-invariant-rule`, group `o-oscillatory` (nodes O1, O2,
 new-math (tractability 1 of 5). Covers the inventory residual IDs **o-oscillatory-r3** (finite `N` +
 integer first-return `tau`), **o-oscillatory-r4** (existence of `N`), **o-oscillatory-r5** (CS,
 checker soundness) and **o-oscillatory-r6** (real-state trip induction). Program:
-`b4-o-oscillatory-a2-invariant-rule.chem.py`.
+`b4-o-oscillatory-a2-invariant-rule.totum.py`.
 
 Status: **conditionally refuted, of the semialgebraic rule set `N` (the existence half, r3-r4), in
 the generic case; reduced otherwise.** The lemma asks for a finite rational (semialgebraic) set `N`
@@ -137,7 +137,7 @@ of `N` is periodic: `F^k(x0) = x0` for some `k >= 1` (J-period). Then `M(F^k x0)
 Contradiction. QED
 
 *What the program checks.* `a_finite_rule_set_is_impossible` has the body
-`geometric_growth_forbids_a_periodic_point() and sorry(...)`: chemlean checks that body, i.e. that
+`geometric_growth_forbids_a_periodic_point() and sorry(...)`: totum checks that body, i.e. that
 the arithmetic theorem holds and that the pigeonhole step is supplied, **not** that the two
 implications above compose into Theorem F. That composition is the hand proof in this section. The
 program records dependency structure; it does not machine-check Theorem F's logic.
@@ -183,7 +183,7 @@ with `lambda > 1` and FIN, MEAS, INJ, so by J-null `mu(N) = 0`. Contradiction. Q
 
 (Program: `no_semialgebraic_rule_set_carries_a_zariski_dense_orbit`. Its body is the conjunction of
 the two sorry-theorems `a_semialgebraic_set_has_the_dimension_of_its_zariski_closure` (J-zar) and
-`the_rule_set_has_flux_measure_zero` (J-null); chemlean checks that conjunction, **not** the
+`the_rule_set_has_flux_measure_zero` (J-null); totum checks that conjunction, **not** the
 implication "or Zariski-dense `=>` no semialgebraic `N`". The implication, and the dimension and
 measure steps inside it, are the hand proof above. In particular the program does not machine-check
 Theorem Z's logic.)
@@ -304,10 +304,10 @@ nothing from `H1`-`H7`, `H771`-`H774`, or the `CORE-H-*` files. No dependency on
 * **Theorem C** (r6, trip induction), **Theorem CS** (r5, conditional on `a6`, `a7`, Q1-Q4),
   **Proposition O**.
 
-The program `b4-o-oscillatory-a2-invariant-rule.chem.py` checks the arithmetic (items 1-10 in its
+The program `b4-o-oscillatory-a2-invariant-rule.totum.py` checks the arithmetic (items 1-10 in its
 docstring) in exact rational form. It does **not** check Theorems F or Z as implications: their
 bodies are conjunctions of the component sorry-theorems (items 10 and the J-zar/J-null pair), i.e.
-the dependency structure; the implications are hand proofs in sections 2 and 3. `uv run chemlean`
+the dependency structure; the implications are hand proofs in sections 2 and 3. `uv run totum`
 prints the `@main` line
 
     peaks grow: M_k >= M_0 (1 + k (lam - 1)); times: t_k >= (s/2)(k^2-k) - c k -> infinity;
@@ -320,7 +320,7 @@ the five open sites: `a_finite_rule_set_is_impossible` (J-period), and, via Theo
 `the_rule_set_has_flux_measure_zero` (J-null, cited), plus
 `the_prescribed_orbit_is_confined_to_a_proper_algebraic_subset` (the residual `(ZD)`, open) and
 `the_checker_is_sound_symbolically` (CS). `ruff check` and `ruff format --check` pass.
-`general_theorem.chem.py` is not touched, so its `--sorries` list is unchanged and was not run (full
+`general_theorem.totum.py` is not touched, so its `--sorries` list is unchanged and was not run (full
 checks belong to the final judge).
 
 **Not shown (open).** (1) `(ZD)` for the prescribed `x0` (the `H0`-type residual); (2) the confined

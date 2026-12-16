@@ -1,6 +1,6 @@
 # 13. Could an orbit-averaged quantity be the j of Leaf B?
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) asks for a number
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) asks for a number
 j (or a set J) that the motion carries from each turn of the far body to the next, with j >= e at
 the first turn. In a hierarchical triple, an inner pair and a far body, the motion averaged over
 both Kepler orbits keeps more than the full motion does: the Kepler actions, and at quadrupole
@@ -26,7 +26,7 @@ motion keep them? What would "kept up to an error" have to become for B?
 - **What is not refuted:** u >= e (not a band, only a floor): on 24 of the 25 starts of tier 2 or
   3 with enough turns, u never fell under half its first value at a turn of the run (float
   guess; 1557 is the exception).
-- **Proved (prover, in [`j_secular.chem.py`](../j_secular.chem.py)):** a drop of at most eps per
+- **Proved (prover, in [`j_secular.totum.py`](../j_secular.totum.py)):** a drop of at most eps per
   trip keeps j >= e for N trips only if j0 >= e + N eps; a drop that sums to a finite amount
   keeps it for **every** trip; a constant drop, **taken as a bound**, cannot give "for ever", as
   the sequence j0 - n eps is allowed by it; and a kept average with a bounded wobble round the true
@@ -152,7 +152,7 @@ bound.
 ## 5. What an averaged j would give, and what is missing
 
 Write j_n for j at turn n and e for the margin. All four statements are theorems of
-[`j_secular.chem.py`](../j_secular.chem.py), proved for every n by the prover.
+[`j_secular.totum.py`](../j_secular.totum.py), proved for every n by the prover.
 
 1. **Constant error, finite time.** If each trip lowers j by at most eps, and j0 >= e + N eps,
    then j_n >= e + (N - n) eps for every n, so j_n >= e for n <= N.
@@ -219,5 +219,5 @@ explicit constant here.
   memory.
 
 Files: [`j_secular_map.py`](../j_secular_map.py) (the numbers),
-[`j_secular.chem.py`](../j_secular.chem.py) (the proofs and the judging),
+[`j_secular.totum.py`](../j_secular.totum.py) (the proofs and the judging),
 `data/j_secular/` (`table.csv`, `float_summary.csv`, `float_N.csv`, `exact_N.csv`).

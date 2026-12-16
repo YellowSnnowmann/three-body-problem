@@ -2,7 +2,7 @@
 
 Status: **proved-conditional** (adversarial review: two small constant slips fixed in sec 4, nothing else found wrong). Four inductions on the order are shown by
 hand below and checked by no program (they are the four named `sorry` of
-the `.chem.py`). The hypotheses on W and tau come from h43 and r2-g4 and
+the `.totum.py`). The hypotheses on W and tau come from h43 and r2-g4 and
 are used as read. The statement of the task is true in its first part
 and needs three corrections (sec 0): one in the inverse bound, one in
 where the loss p^-3 sits, one in the regularity count.
@@ -226,7 +226,7 @@ bounded first slot. For small p the condition p <= p0 of r2-g4 sec 4
 * R1 to R3 (the form of tau and b), the strip facts, W_t >= mu, and
   ||W||_{C^5} <= M free of p: used as read (J2).
 * The four inductions are by hand (J3). Their program form is the four
-  `sorry` of the `.chem.py` (`--sorries` lists them).
+  `sorry` of the `.totum.py` (`--sorries` lists them).
 * Sharpness of the constants: not claimed. Necessity of W in C^4: not
   claimed (only that this proof needs no more).
 * That the explicit polynomial in M is of high degree is irrelevant here:
@@ -240,5 +240,5 @@ bounded first slot. For small p the condition p <= p0 of r2-g4 sec 4
 4. The use of the inverse function theorem for C^1 maps (plain calculus,
    not looked up in this session).
 
-Run: `uv run chemlean three_bodies/leaves/r3-k6-herman-c4-estimates-explicit.chem.py`
+Run: `uv run totum three_bodies/leaves/r3-k6-herman-c4-estimates-explicit.totum.py`
 checks 14 theorems, 4 resting on `sorry`.

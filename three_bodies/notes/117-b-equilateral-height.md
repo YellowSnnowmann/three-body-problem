@@ -33,7 +33,7 @@ I read the planar estimates in notes 80,
 [The grid calculation](../b_equilateral_height.py) uses the
 [radical comparison](../b_radical_sign.py) shared with
 [b_high_binding](../b_high_binding.py).
-[Chemlean](../b_equilateral_height.chem.py) checks scalar
+[Totum](../b_equilateral_height.totum.py) checks scalar
 products. The geometry, conjugations and dynamical estimates
 are by hand. Section 4 uses the statement of Schmidt's
 Subspace Theorem read for [note 116](116-b-reciprocal-eccentricity.md).

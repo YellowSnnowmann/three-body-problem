@@ -3,12 +3,12 @@
 Leaf of [LEAF_B.md](../../LEAF_B.md), branch H5, kind reduction. It serves
 [note 184 section 5](../notes/184-b-polar-band.md) and
 [note 185 sections 5 and 6](../notes/185-b-shrinking-band.md).
-Companion program: [h5-graph-crossing-contradiction.chem.py](h5-graph-crossing-contradiction.chem.py).
+Companion program: [h5-graph-crossing-contradiction.totum.py](h5-graph-crossing-contradiction.totum.py).
 
 **Verdict: proved-conditional.** Every step from the hypotheses (Z1 to Z6
 and P1 to P5 below) to the radius bound is shown. The hypotheses are
 statements of notes 184 and 185 that no program checks. Two steps that
-chemlean cannot state (the intermediate value theorem, the separation of a
+totum cannot state (the intermediate value theorem, the separation of a
 cylinder by a circle) are `sorry` in the program and proved in words here.
 The note's sentences "by section 5 and continuity" and "the correction is
 small" hide five precise points. They are in section 7, and one of them (the
@@ -68,7 +68,7 @@ P, the physical part (note 185 s2 and s6):
   needed for Z4.
 - Note 185 s1 to s6: **read**. Note 183: **not read in full**; only its use
   in 184 and 185 is quoted.
-- `b_shrinking_band.chem.py`, theorem
+- `b_shrinking_band.totum.py`, theorem
   `a_remote_maximum_has_binding_proportional_to_inverse_radius`: **read, not
   run**. Its scalar content is redone here in the program.
 - [h5-two-sided-zero-threshold-decay](h5-two-sided-zero-threshold-decay.md):
@@ -371,9 +371,9 @@ consistent with note 185 s7: a survivor needs radial maxima of at least
 - `sorry` in the program (2): the intermediate value theorem, which is Claim T,
   proved above in words; and the Jordan type separation by a graph, proved
   in section 3 step 4 in words, which uses invariance of the circle and end
-  preservation only. Run `uv run chemlean --sorries` on the program: it lists exactly these two.
+  preservation only. Run `uv run totum --sorries` on the program: it lists exactly these two.
 - Hand joins: Z1 to Z6, P1 to P5, F2 and F3. The notes 183 to 185 are the
   place to settle them.
 - Not done: no float run. No number in this file is a float result.
-- `general_theorem.chem.py` was not run for `--sorries`: this leaf touches no
+- `general_theorem.totum.py` was not run for `--sorries`: this leaf touches no
   file it uses.

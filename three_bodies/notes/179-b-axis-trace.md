@@ -20,7 +20,7 @@ the statements of [Hasse's bound, theorem 8.3](https://math.mit.edu/classes/18.7
 and [Chebotarev density, theorem 28.9](https://math.mit.edu/classes/18.785/2019fa/LectureNotes28.pdf#page=6).
 I did not check their proofs. The arithmetic argument, normal
 form, continuation, expansions and joins to the descent are
-by hand. [Chemlean](../b_axis_trace.chem.py) checks scalar
+by hand. [Totum](../b_axis_trace.totum.py) checks scalar
 identities. [Finite tests](../../tests/test_b_axis_trace.py)
 check the trace and differential formulas at small primes.
 The [radial clock test](../../tests/test_b_clock_residue.py)

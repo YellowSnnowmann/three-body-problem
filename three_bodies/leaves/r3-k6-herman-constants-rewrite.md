@@ -1,7 +1,7 @@
 # r3-k6-herman-constants-rewrite: h43 section 7 redone with Herman's constants
 
 Round 3 leaf. It serves k6-herman and is of kind computation. Program:
-[r3-k6-herman-constants-rewrite.chem.py](r3-k6-herman-constants-rewrite.chem.py)
+[r3-k6-herman-constants-rewrite.totum.py](r3-k6-herman-constants-rewrite.totum.py)
 (22 theorems, none false, 3 named `sorry`, 12 resting on `given` assumptions).
 
 **Verdict: reduced, with one correction to the task.**
@@ -57,7 +57,7 @@ Round 3 leaf. It serves k6-herman and is of kind computation. Program:
 - **D.** Gamma = 1/4 and delta = 1. Proved in h43.
 - **P.** M <= C p^(K-3). From the C^4 leaf. "p^e <= p for 0 < p <= 1, e >= 1" is one hand line.
 - **Int.** |p^2 + pq - q^2| = u v q^2 is a nonzero integer. This is the hand step already in h43.
-  The substitution s^2 = 5 in g0 (g0 + s) = (9 - s^2)/4 = 1 is also by hand. chemlean finds no
+  The substitution s^2 = 5 in g0 (g0 + s) = (9 - s^2)/4 = 1 is also by hand. totum finds no
   rational case with s^2 = 5, so the program proves the identity and the inequality separately.
 - **W.** The chart (lambda, T) -> (lambda, r) is a bijection on the band (h43 N2).
 - **I.** mu = 0 needs the intersection property and sup|psi| <= delta. It is proved by hand in the
@@ -181,7 +181,7 @@ Line numbers are those of the committed files on branch h-polar-leaves.
 Line 145 does not say 14, 0.097 or 7/8. I list it because it carries the wrong ratio (Correction 2).
 Lines 20-23 are listed because "A.1" is the source of 14 and 0.097.
 
-**h43-herman-hypotheses-and-separation.chem.py**
+**h43-herman-hypotheses-and-separation.totum.py**
 
 | Line | Text now | Change |
 |---|---|---|
@@ -213,12 +213,12 @@ lambda-mu leaf, that should read 5/16 (29/80 with L).
 
 Run:
 
-    uv run chemlean three_bodies/leaves/r3-k6-herman-constants-rewrite.chem.py
+    uv run totum three_bodies/leaves/r3-k6-herman-constants-rewrite.totum.py
     -> not finished (22 theorems; resting 5 on sorry, 12 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/r3-k6-herman-constants-rewrite.chem.py
+    uv run totum --sorries three_bodies/leaves/r3-k6-herman-constants-rewrite.totum.py
 
 The "5 on sorry" are the three sorries and the two collecting theorems. `--sorries` lists
 `herman_theorem_a2_pair` and `a2_needs_lambda_one_on_all_of_k_x` (waited for by
 `the_numbers_with_the_a2_pair`) and `herman_theorem_replacement_pair_5_0_154` (waited for by
-`the_numbers_h43_should_cite`). I did not run `--sorries` on `general_theorem.chem.py`, ruff or the
+`the_numbers_h43_should_cite`). I did not run `--sorries` on `general_theorem.totum.py`, ruff or the
 test suite. The task said not to, and no file there was touched.

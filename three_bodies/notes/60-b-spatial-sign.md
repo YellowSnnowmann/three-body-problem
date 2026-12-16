@@ -12,7 +12,7 @@ This argument is by hand. I read the exterior bounds and
 averaging calculations in [notes 15](15-b-excursion.md),
 [18](18-b-kepler-mean.md), [19](19-b-phase.md),
 [49](49-b-trip-clock.md) and 59. No external paper is used.
-[b_moment_obstruction](../b_moment_obstruction.chem.py) checks
+[b_moment_obstruction](../b_moment_obstruction.totum.py) checks
 algebraic steps. [b_spatial_sign](../b_spatial_sign.py)
 evaluates the signs at fixed data. The averages, valuation
 argument, changes of Hamiltonian and connection to physical
@@ -230,7 +230,7 @@ This contradiction completes the proof.
 
 ~~~sh
 uv run pytest tests/test_b_moment_obstruction.py tests/test_b_spatial_sign.py
-uv run chemlean --evidence three_bodies/b_moment_obstruction.chem.py
+uv run totum --evidence three_bodies/b_moment_obstruction.totum.py
 ~~~
 
 This is a result about rays of rational **initial** data.

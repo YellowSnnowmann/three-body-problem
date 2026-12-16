@@ -13,10 +13,10 @@ the verdict. Details and evidence below.
 
 All from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
 
-- `uv run chemlean three_bodies/leaves/h5-graph-crossing-contradiction.chem.py`
+- `uv run totum three_bodies/leaves/h5-graph-crossing-contradiction.totum.py`
   exit 0, prints `not finished (20 theorems; resting 2 on sorry, 16 on
   assumptions)`. Matches the assembly exactly.
-- `uv run chemlean --sorries ...` lists exactly the two named gaps, at lines 166
+- `uv run totum --sorries ...` lists exactly the two named gaps, at lines 166
   (`the_circle_separates_the_two_ends_of_the_extended_cylinder`) and 172
   (`a_traverse_with_t_between_2d_and_5d_exists_if_t_turns_below_2d`). Matches.
 - `uv run ruff --version` is 0.17.7. `uv run ruff check` on the untouched child
@@ -24,8 +24,8 @@ All from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
   reformatted". This is the pre-existing state the assembly reports; the worktree
   baseline is dirty from unrelated scratch files.
 - **No assembly program exists.** `ls three_bodies/leaves/h5-graph-crossing-contradiction-strict-assembly*`
-  returns only the `.md`. No new chemlean or Ruff target, as the assembly states.
-- `general_theorem.chem.py --sorries` was not re-run here. No proof file was
+  returns only the `.md`. No new totum or Ruff target, as the assembly states.
+- `general_theorem.totum.py --sorries` was not re-run here. No proof file was
   changed by the assembly, so its standing single `sorry`
   (`what_is_left_is_open`, line 328) is untouched by this pass.
 
@@ -36,7 +36,7 @@ Independent support, not merely repeated from the assembly:
 - [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md) line 240 tags the child `EH EL SJ OT`.
 - The same file lists it under "Still blocked by `math-open`/`other` even if
   filled" in two groups: line 76 (`events-happen`) and line 106 (`exp-log`).
-  So the named chemlean features are insufficient by the map's own accounting.
+  So the named totum features are insufficient by the map's own accounting.
 - [h5-graph-crossing-contradiction.md](h5-graph-crossing-contradiction.md)
   lines 76-79 and 320-325 record that the invariant-curve theorem is **quoted,
   not read**, and that Z2 and the constants are ineffective. That is an open
@@ -44,7 +44,7 @@ Independent support, not merely repeated from the assembly:
 - [H-README.md](H-README.md) proves-conditional row: "Two `sorry`, joins Z1 to
   Z6, P1 to P5. Weakest: Z4 (extension to a whole-cylinder homeomorphism)."
 
-`missing-chemlean-feature` is wrong: filling the listed features would still
+`missing-totum-feature` is wrong: filling the listed features would still
 leave the quoted Herman theorem and the hand analyses Z2, P1, P2, P4. `strict`
 is wrong: two program `sorry` plus the read joins.
 
@@ -76,13 +76,13 @@ into the whole of step 4.
 
 Two corrections to the assembly's *framing*:
 
-1. **The "words, not chemlean" reason is too strong as stated.** The assembly
-   says the leaf cannot compose because "chemlean cannot state continuity,
+1. **The "words, not totum" reason is too strong as stated.** The assembly
+   says the leaf cannot compose because "totum cannot state continuity,
    connectedness or a homeomorphism". But the project's strict bar accepts an
    independently reviewed words-level proof: H-CLOSURE lines 18-23 count the
    eight shared joins and older H leaves as strict on exactly that basis, and the
    topology leaf claims `strict_closed=true`. The decisive reason is not "words
-   vs chemlean" but that the leaf disclaims exactly the end-preservation, global
+   vs totum" but that the leaf disclaims exactly the end-preservation, global
    extension and invariant-circle content step 4 still needs (parts b and c).
 2. **Calling that leaf a "strict leaf" is contested.** H-CLOSURE (written
    2026-12-14 04:33, after the leaf's 2026-12-13 22:13) records at lines
@@ -95,7 +95,7 @@ Neither correction changes the outcome: even granting the full words-level
 separation, step 4 still rests on Z4 (a quoted theorem plus an unconstructed
 extension), which no strict leaf supplies.
 
-A related point on Claim T: the assembly says the IVT needs "a rule chemlean does
+A related point on Claim T: the assembly says the IVT needs "a rule totum does
 not have". The same topology leaf actually proves the IVT in words (its Lemma
 D'). The genuine open input for Claim T is the **continuity of `t`** on the
 prefix (child F6), which comes from the smooth chart of note 185 section 2 (P1),
@@ -118,7 +118,7 @@ written and no fake composition is offered.
    theorem and the F2/F3 defects all block strict closure. The gap map
    independently places the child under "blocked even if features filled".
 2. **Reasoning imprecision (non-fatal).** The assembly's central argument
-   "chemlean cannot state topology/IVT, so it cannot compose" is weaker than the
+   "totum cannot state topology/IVT, so it cannot compose" is weaker than the
    project's actual strict bar, which accepts independently reviewed words-level
    proofs. The correct reasons are the leaf's own disclaimer of end-preservation
    and the global extension, and the fact that Z4 (Herman) is quoted, not read.
@@ -132,7 +132,7 @@ written and no fake composition is offered.
    deriving `B_ph >= -K/R` or `-rho B_ph/p^2 <= rho K xi_ph`; P3 is a hypothesis
    there. Join-17 does supply that scalar bound, but the child program does not.
 5. **The assembly correctly refuses to write a program.** A
-   `-strict-assembly.chem.py` here would only rename the two `sorry` strings or
+   `-strict-assembly.totum.py` here would only rename the two `sorry` strings or
    restate Z/P as `given` hypotheses; that is disguised composition, which the
    project forbids. No such file exists.
 

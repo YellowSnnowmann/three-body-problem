@@ -1,6 +1,6 @@
 # r2-g1-drift-uniform-S-star: one section radius for the margin of a single trip
 
-Serves g1-drift. Kind: computation. Program: `r2-g1-drift-uniform-S-star.chem.py`.
+Serves g1-drift. Kind: computation. Program: `r2-g1-drift-uniform-S-star.totum.py`.
 
 **Status: proved-conditional.** Given DR with a loss `C_L S^-3/2`, the one-trip statement is
 proved by algebra in the chem file, with the corrections in section 3. DR is the one named
@@ -25,14 +25,14 @@ Joins that no program checks:
 2. `T = S^(3/2)`. "`S >= (4 C_L/j_*)^(2/3)`" is "`T >= 4 C_L/j_*`" because `x -> x^(3/2)`
    is increasing. The chem file works with `T`.
 3. The generic theorems are used at `s0 = |s|(t0)`, `s2 = |s|(t)`, `a0 = a(t0)`, `a2 = a(t)`,
-   and `J(t)` for the excursion. chemlean does not link the unknowns of different theorems.
+   and `J(t)` for the excursion. totum does not link the unknowns of different theorems.
    The assembly theorem `uniform_S_star_one_trip` joins its parts with `and`.
 4. Textbook Kepler: `r >= a(1-e)`, `|s|^2 = kappa a (1-e^2)`, so `|s0|^2 <= kappa a_hi`
    (so `s_max = sqrt(kappa a_hi)` bounds the launch spin).
 5. The same section radius `S` is used at launch and re-entry (read from `LEAF_B.md`).
 6. Section 4 is by hand.
 
-`uv run chemlean` on the file: "not finished", 14 theorems, 2 resting on sorry (the sorry and
+`uv run totum` on the file: "not finished", 14 theorems, 2 resting on sorry (the sorry and
 the assembly). `--sorries` lists one: `DR_uniform_in_B`. The other 13 rest only on assumptions.
 
 ## 1. Setting

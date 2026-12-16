@@ -5,8 +5,8 @@ jump of R at a label switch: only the two end values were excluded, but every S
 strictly between the values before and after a switch is crossed by the jump.
 See "Adversarial correction" below. Parts C and D2/D3 stand under their stated
 hypotheses.
-No chemlean file was written. The proof is hand analysis with textbook ODE
-facts, and no chemlean rule fits it. So there is no `--sorries` output for it.
+No totum file was written. The proof is hand analysis with textbook ODE
+facts, and no totum rule fits it. So there is no `--sorries` output for it.
 
 ## Joins made by reading, and sources
 
@@ -228,7 +228,7 @@ Hand joins (no program checks them): (H-jump); analytic flow; analytic implicit
 function theorem; (H-lab); (H-simple); that the repo's hysteresis rule is
 a threshold rule of the stated kind.
 
-Sorries: none written, because no chemlean file exists. The unshown
+Sorries: none written, because no totum file exists. The unshown
 step that S2 needs is D2/D3, named:
 `sorry(uniform_transversality_bound_for_family_of_launches)`.
 

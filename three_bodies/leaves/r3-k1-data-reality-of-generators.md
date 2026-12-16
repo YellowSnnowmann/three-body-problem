@@ -1,7 +1,7 @@
 # r3-k1: reality of the generators, the flows and the C^m bounds
 
 Lemma of round 3, serves `r2-g1-h21-assembly-displacement-inverse-cm` (its section 7, "Reality").
-Kind: textbook. Program: [r3-k1-data-reality-of-generators.chem.py](r3-k1-data-reality-of-generators.chem.py).
+Kind: textbook. Program: [r3-k1-data-reality-of-generators.totum.py](r3-k1-data-reality-of-generators.totum.py).
 
 **Status: proved-conditional.** Every step of the induction is shown by hand below. It rests on
 four facts about the data (R1 to R4 in section 1) that are joined by reading and are not proved here.
@@ -187,7 +187,7 @@ This part is conditional on I5, which the assembly itself only assumed.
 * Checked (exact rational, one degree of freedom, polynomials with real coefficients): `{F,G}`, `{{F,G},G}`,
   a quarter-turn mean `A` and weighted primitive `chi` all commute with conjugation; the quarter-turn does too.
   This tests the algebra of Lemma 1 and Lemma 3 on a toy. It is **not** the circle average of the leaf.
-* `chemlean --sorries` on the program lists one theorem with five `sorry`: the identity theorem on the tube
+* `totum --sorries` on the program lists one theorem with five `sorry`: the identity theorem on the tube
   (proved by hand in sections 2, 4), the flow lemma (section 3), the data being real (R-Psi, R-I, R-g, joins),
   the induction (section 5), the `C^m` passage (section 6). Each is a proof written above, not a program.
 * **Hand joins (no program checks them):** R-Psi (statement read, proof not rechecked; real points of the tubes must lie in `U`), R-I, R-g, R-pi, I5 for complex `p`,

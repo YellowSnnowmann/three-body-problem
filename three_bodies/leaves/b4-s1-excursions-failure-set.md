@@ -1,7 +1,7 @@
 # b4-s1-excursions-failure-set: the fresh-margin failure set is exactly O, P and T_d
 
 Group s1-excursions, residual `s1-excursions-r28`. Program:
-`b4-s1-excursions-failure-set.chem.py` (run `uv run chemlean FILE` and `--sorries`).
+`b4-s1-excursions-failure-set.totum.py` (run `uv run totum FILE` and `--sorries`).
 
 **Status: proved-conditional.** The statement is the complete case split of the fresh-margin
 failure set: for the floor-augmented margin UM the failure set is exactly `O` or `P` or `T_d`;
@@ -270,8 +270,8 @@ UM'; both are settled here.
 ## 8. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-failure-set.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-failure-set.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-failure-set.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-failure-set.totum.py
 ```
 
-`general_theorem.chem.py` was not touched, so its `--sorries` list is unchanged (not re-run).
+`general_theorem.totum.py` was not touched, so its `--sorries` list is unchanged (not re-run).

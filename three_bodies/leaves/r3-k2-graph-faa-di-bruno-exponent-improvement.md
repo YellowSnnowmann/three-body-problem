@@ -4,8 +4,8 @@ Serves `r3-k2-graph-decision-relative-hypothesis`. Kind: textbook calculus.
 
 **Result: proved by hand, with q = k.** For k <= 4 the C^k norm of `phi` is at most
 `C_k eps M^k`. At k = 4 that is `q = 4`, not 32, and not even 8. The proof is below. The
-joins by reading are listed first. Scalar steps are in the `.chem.py` file next to this one
-(`uv run chemlean <file>` ends "not finished", resting on 3 named sorries and the given
+joins by reading are listed first. Scalar steps are in the `.totum.py` file next to this one
+(`uv run totum <file>` ends "not finished", resting on 3 named sorries and the given
 hypotheses; the 3 sorries are the analytic steps proved by hand here).
 
 ## 0. Sources and joins
@@ -17,7 +17,7 @@ hypotheses; the 3 sorries are the analytic steps proved by hand here).
   Only the partition form is used (section 5).
 - Joins by reading, no program checks them:
   1. The setting of section 1 equals the one in `r2-g3-shear-chart-c1-small.md` section 1.
-  2. The three analytic steps of the `.chem.py` file (sorries `g_*`) are the hand proofs of
+  2. The three analytic steps of the `.totum.py` file (sorries `g_*`) are the hand proofs of
      sections 3, 4, 5.
   3. The use of sup bounds on `||D^n F||` at the point `Psi^-1(lambda, r)` for `|r| <= 2`
      (the image lies in `U`, by the leaf, section 2, step 5).
@@ -88,7 +88,7 @@ most the weight (each adds at least `1`). With `2M >= 1`:
 
     |monomial| <= (2M)^w <= (2M)^(i-1).
 
-Hence `||D^i J|| <= C_i M^(i-1)` for `1 <= i <= 4`. (`.chem.py`:
+Hence `||D^i J|| <= C_i M^(i-1)` for `1 <= i <= 4`. (`.totum.py`:
 `b_the_weight_of_D_k_J_is_at_most_k_minus_one_at_each_order_up_to_four`; the induction
 itself is the sorry `g_the_inverse_derivative_weight_count...`, shown here by hand.)
 
@@ -137,7 +137,7 @@ C M^(k - |pi|)`. With (II) for `n = |pi|`:
 
     term <= C eps M^|pi| * M^(k - |pi|) = C eps M^k.
 
-The exponent is `k`, **whatever `|pi|` is** (`.chem.py`:
+The exponent is `k`, **whatever `|pi|` is** (`.totum.py`:
 `a_a_term_with_n_outer_slots_has_exponent_n_plus_k_minus_n_equal_k`). The number of
 partitions is a constant depending on `k`. This gives `||D^k phi|| <= C_k eps M^k`, `1 <= k <=
 4`. For `k = 0`, `|phi| <= |F1| + |F2| <= M eps + 2 eps`. Summing orders `0..4`:
@@ -149,7 +149,7 @@ C M eps`: the exponent is `1 = k`. This is the leaf's `C^1` bound, as it should 
 ## 6. Consequences for the leaves that use it
 
 - **The exponent.** `q = 4`. In `r3-k2-graph-exp-threshold-arithmetic`, the net exponent is
-  `(b0 - a) - q (3a/2) = b0 - (1 + 3q/2) a` (`.chem.py`: `e_*`). With `q = 4` this is
+  `(b0 - a) - q (3a/2) = b0 - (1 + 3q/2) a` (`.totum.py`: `e_*`). With `q = 4` this is
   `b0 - 7 a` (`d_the_net_exponent_at_the_new_q_is_b0_minus_7a`). So the C^4 claim holds for
   `a < b0 / 7`. With `a = b0 / (B + J + 11)` this is `B + J + 11 > 7`, true for `B, J >= 0`
   (`d_N_equals_B_plus_J_plus_11_exceeds_seven_with_no_condition_on_J`). The old condition

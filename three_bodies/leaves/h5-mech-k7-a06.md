@@ -3,7 +3,7 @@
 Serves core **k7-clock**, ledger row **K7-A06**. Dependency: **K7-A05** (FTC part 1), which is
 the same missing certificate.
 
-**Status: stuck. The obligation is left open.** `strict_closed = false`. chemlean cannot state
+**Status: stuck. The obligation is left open.** `strict_closed = false`. totum cannot state
 this obligation, so this leaf does not prove it and does not weaken it. It names the exact
 missing certificate, shows with exact checks that no existing construct reaches the statement,
 and records the two encoded forms that are vacuous. No axiom is added and no claim is bent. The
@@ -13,8 +13,8 @@ reports it; as with K7-A05, the gap is machine-visible, not only prose.
 Joins made by reading, which no program here checks:
 
 * **R0 (the tool identification).** The term and rule grammars are those of the running
-  `chemlean` checkout at commit `4146822`, reached through `pyproject.toml` as
-  `/home/ubuntu/work/chemlean`. The program checks identity with the running module, not with
+  `totum` checkout at commit `4146822`, reached through `pyproject.toml` as
+  `/home/ubuntu/work/totum`. The program checks identity with the running module, not with
   its documentation.
 * **R1 (semantics).** Each `unknown` denotes one real number; a formula denotes the polynomial
   in those numbers; a claim is a comparison to zero.
@@ -25,7 +25,7 @@ Joins made by reading, which no program here checks:
   by additivity). The ledger row itself states only FTC-2, not additivity. The program does not
   restate any of this as a formula, because it cannot.
 * **R3 (the closed surface).** That no sixth wave, integral or function name exists is read from
-  `chemlean.__all__` and the vocabulary of `docs/specs/language.md`; the program checks the
+  `totum.__all__` and the vocabulary of `docs/specs/language.md`; the program checks the
   relevant names are absent, not that the list is exhaustive.
 
 ## 1. The obligation, exactly
@@ -66,11 +66,11 @@ real unknowns. Its whole surface, at the pinned checkout, is:
   one supplied. It never differentiates an arbitrary function and never inverts a derivative.
 
 There is no term former that takes an integrand and endpoints and yields a number. There is no
-name `integral`, `derivative` or `antiderivative` in `chemlean.__all__`, the checker's surface;
+name `integral`, `derivative` or `antiderivative` in `totum.__all__`, the checker's surface;
 calling one there is a `NameError`. An integral atom kind is refused by the atom reader. A
 conclusion about an integral has no step and no rule that can derive it.
 
-The library module `src/lib/foundations/calculus.chem.py` does define `derivative(f, *by)` and
+The library module `src/lib/foundations/calculus.totum.py` does define `derivative(f, *by)` and
 `integral(f, start, end)`. They are not a counterexample to the boundary: `derivative` consumes
 and returns a truncated `Series` around a point, and `integral` sums Taylor pieces and adds a
 remainder times an unknown sign, returning an error-bounded `Quantity`; its `fundamental_theorem`
@@ -96,7 +96,7 @@ exact identity, supplies no `F'` term and no arbitrary `C^1` function.
   fragment has no analytic function of a variable at all.
 * **Treating the definite integral as an `unknown`.** The one route left in the exact fragment.
   It proves nothing, because the obligation becomes the `given`. Section 5 shows both halves.
-* **The library calculus (`src/lib/foundations/calculus.chem.py`).** This module does define
+* **The library calculus (`src/lib/foundations/calculus.totum.py`).** This module does define
   `derivative`, `integral` and `fundamental_theorem`, so it must be checked against the
   obligation rather than passed over. `derivative` consumes and returns a truncated `Series`
   around a point, so it needs the Taylor coefficients of a smooth Python callable.
@@ -112,7 +112,7 @@ and not in question.
 
 ## 4. The precise missing certificate
 
-What a chemlean pull request would have to add, stated as the smallest certificate that makes
+What a totum pull request would have to add, stated as the smallest certificate that makes
 A06 derivable (and, with A05, the same family closes the integral rows of the ledger):
 
 1. **An integral term former.** For a scalar or vector integrand \(g\) and endpoints \(a\le b\),
@@ -134,7 +134,7 @@ A06 derivable (and, with A05, the same family closes the integral rows of the le
    its derivative, even if full uniform quantification is not added.
 
 Items 1–4 are the definite-integral certificate named in `K7-MICRO-LEDGER.md`; item 5 is the
-type that lets that certificate be stated. Adding them is a change to `chemlean`, not to this
+type that lets that certificate be stated. Adding them is a change to `totum`, not to this
 leaf: under this repo's rules it belongs in `certificates.py` with its tests and an ADR, as a
 pull request. A rule that merely let a `given` discharge the equality would be adding an axiom
 and is not acceptable.
@@ -145,7 +145,7 @@ and is not acceptable.
   whole obligation: FTC-2 for `C^1` `F` componentwise, plus finite additivity. It is not a case
   or a reduction. `--sorries` lists it.
 * `the_vocabulary_has_no_integral_or_arbitrary_derivative` — no integral or derivative name on
-  the checker's surface, `chemlean.__all__`.
+  the checker's surface, `totum.__all__`.
 * `an_integral_term_is_a_name_error_not_a_formula` — `integral(x, 0, 1)` raises `NameError`.
 * `the_atom_reader_refuses_an_integral_atom` — the atom reader refuses kind `integral`.
 * `the_step_and_motion_sets_are_closed_and_contain_no_integration` — the twelve steps and five
@@ -174,10 +174,10 @@ numbers.
 
 ## 6. Sources and their status
 
-* **Read in full:** `chemlean/docs/specs/language.md`; `src/chemlean/certificates.py`
-  (`_read_atoms`, `_change`, `_STEPS`, `_MOTIONS`, `_check`); `src/chemlean/prover.py`
-  (`change`, `Unknown.as_quantity`); `src/chemlean/units.py` (`Quantity`, `agrees`);
-  `src/chemlean/__init__.py` (`__all__`); `src/lib/foundations/calculus.chem.py` (header,
+* **Read in full:** `totum/docs/specs/language.md`; `src/totum/certificates.py`
+  (`_read_atoms`, `_change`, `_STEPS`, `_MOTIONS`, `_check`); `src/totum/prover.py`
+  (`change`, `Unknown.as_quantity`); `src/totum/units.py` (`Quantity`, `agrees`);
+  `src/totum/__init__.py` (`__all__`); `src/lib/foundations/calculus.totum.py` (header,
   `Series`, `derivative`, `integral`, `fundamental_theorem`), to check the library route and to
   confirm it is quadrature with a bound, not an exact identity.
 * **Read:** [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) (the three-boundary
@@ -191,13 +191,13 @@ numbers.
 ## 7. Checks run
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k7-a06.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-a06.totum.py
     -> not finished (15 theorems; resting 2 on agreement, 1 on sorry, 2 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-a06.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-a06.totum.py
     -> the same line, then theorem 'ftc_two_and_additivity_are_the_open_obligation'
        and its whole statement
-uv run ruff check three_bodies/leaves/h5-mech-k7-a06.chem.py            -> pass
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-a06.chem.py   -> pass
+uv run ruff check three_bodies/leaves/h5-mech-k7-a06.totum.py            -> pass
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-a06.totum.py   -> pass
 ```
 
 The one `sorry` is the whole obligation. The two assumption-resting theorems are the section-5
@@ -208,12 +208,12 @@ on nothing but its own numbers.
 ## 8. What is open, and what would close it
 
 * **Open:** K7-A06 itself. The obligation is not proved here, because it cannot be stated in
-  chemlean. This is not a missing mathematical step; the mathematics is standard and is not in
+  totum. This is not a missing mathematical step; the mathematics is standard and is not in
   doubt. The program's one `sorry` records the whole obligation, so a parent's `--sorries`
   sees that this row is open.
 * **Blocked by:** the same definite-integral certificate as K7-A05 (section 4). A05 and A06
   close together or not at all.
-* **What closes it:** a chemlean PR adding the integral term former, FTC-1/FTC-2, finite
+* **What closes it:** a totum PR adding the integral term former, FTC-1/FTC-2, finite
   additivity, and the minimal \(C^1\)-function/derivative type they quantify over, with its
   tests and ADR, per the repo's rule for a new proof rule. Then A06 can be stated and checked,
   scalar first and componentwise for vectors.

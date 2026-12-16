@@ -3,13 +3,13 @@
 Review of [h5-two-sided-zero-threshold-decay-strict-assembly.md](h5-two-sided-zero-threshold-decay-strict-assembly.md)
 for parent **H5**, child `h5-two-sided-zero-threshold-decay`, in `worktrees/h-polar-leaves`.
 Read fresh: the child [h5-two-sided-zero-threshold-decay.md](h5-two-sided-zero-threshold-decay.md) and
-[h5-two-sided-zero-threshold-decay.chem.py](h5-two-sided-zero-threshold-decay.chem.py), the assembly
+[h5-two-sided-zero-threshold-decay.totum.py](h5-two-sided-zero-threshold-decay.totum.py), the assembly
 report, [m1-extract-h5-two-sided-zero-threshold-decay.md](m1-extract-h5-two-sided-zero-threshold-decay.md),
 [m1-extract-h5.md](m1-extract-h5.md) rows H5-27 to H5-41 and drops H5-D18 to H5-D20,
 [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md), [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md), the four cited
 micro-leaves (`m2-g1947.md`, `m2-g1826.md`, `m2-g1452.recheck.md`, `m2-g1453.recheck.md`), and the
-chemlean language specs at `/home/ubuntu/work/chemlean/docs/specs/` (`language.md`, `every-case.md`,
-`each-n.md`). No proof, statement, report or chemlean file was edited. Only this review file was written.
+totum language specs at `/home/ubuntu/work/totum/docs/specs/` (`language.md`, `every-case.md`,
+`each-n.md`). No proof, statement, report or totum file was edited. Only this review file was written.
 
 **Later coordinator note:** this review predates `h5-extended-cylinder-lipschitz`. Its J3
 possibly-ill-posed and smoothing-gap warnings are historical, not current blockers. J3 is now
@@ -19,14 +19,14 @@ whole child. The whole-child `strict_closed=false` verdict and feature classific
 
 **Later coordinator note:** this review predates `h5-extended-cylinder-lipschitz`. Its J3 warnings
 are historical, not current blockers. The whole-child verdict remains false: J3's (D1)/(G1)
-antecedents, J1/J2, and the chemlean features remain unclosed.
+antecedents, J1/J2, and the totum features remain unclosed.
 
 ## Verdict
 
 - **strict_closed = false.** The child has no strict assembly and cannot have one now. The displayed
-  Parts A, B and C cannot all be stated in chemlean, and every strict leaf that touches the matching
+  Parts A, B and C cannot all be stated in totum, and every strict leaf that touches the matching
   rows is either a weaker lower bound or a gap verdict.
-- **Classification confirmed: `missing-chemlean-feature`.** The primary blocker is the claim language,
+- **Classification confirmed: `missing-totum-feature`.** The primary blocker is the claim language,
   reproduced fresh below. The child also rests on read-only joins (a source-join), and one join (J3) is
   flagged by the child itself as possibly ill-posed; those are recorded, but they do not displace the
   language classification because the language gap blocks the whole statement before any join matters.
@@ -37,20 +37,20 @@ closure it does not have. The findings below are minor wording imprecisions, not
 
 ## Fresh checks run
 
-All chemlean calls with a 180 s timeout from the worktree, using the editable chemlean checkout.
+All totum calls with a 180 s timeout from the worktree, using the editable totum checkout.
 
 | command | result |
 |---|---|
-| `uv run chemlean three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py` | `ok (6 theorems; resting 6 on assumptions)`, exit 0 |
-| `uv run chemlean --sorries three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py` | `ok (6 theorems; resting 6 on assumptions)`, nothing listed, exit 0 |
-| `probe_power.chem.py`: `(1 + a) ** (-e) >= 0`, symbolic `e` | `error: the power of an unknown has to be a whole number`, exit 1 |
-| `probe_exp.chem.py`: `(1 + a) ** (-e) <= exp(-kappa * e)` | `error: the power of an unknown has to be a whole number`, exit 1 |
-| `probe_exp2.chem.py`: `exp(-kappa * e) <= 1` | `error: cannot take exp of - e kappa: it is not an exact number or quantity`, exit 1 |
-| `probe_min.chem.py`: `min(j, n - j) >= 0` | `ok (1 theorems; resting 1 on assumptions)`, exit 0 |
-| `uv run ruff check three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py` | 5 pre-existing errors (1 `E501`, 4 `SIM300`), exit 1 |
+| `uv run totum three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py` | `ok (6 theorems; resting 6 on assumptions)`, exit 0 |
+| `uv run totum --sorries three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py` | `ok (6 theorems; resting 6 on assumptions)`, nothing listed, exit 0 |
+| `probe_power.totum.py`: `(1 + a) ** (-e) >= 0`, symbolic `e` | `error: the power of an unknown has to be a whole number`, exit 1 |
+| `probe_exp.totum.py`: `(1 + a) ** (-e) <= exp(-kappa * e)` | `error: the power of an unknown has to be a whole number`, exit 1 |
+| `probe_exp2.totum.py`: `exp(-kappa * e) <= 1` | `error: cannot take exp of - e kappa: it is not an exact number or quantity`, exit 1 |
+| `probe_min.totum.py`: `min(j, n - j) >= 0` | `ok (1 theorems; resting 1 on assumptions)`, exit 0 |
+| `uv run ruff check three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py` | 5 pre-existing errors (1 `E501`, 4 `SIM300`), exit 1 |
 | `uv run ruff format --check` on the same file | `1 file already formatted`, exit 0 |
 
-Probes were written under `/tmp/h5review-probe/`, outside the repo. There is no assembly `.chem.py`
+Probes were written under `/tmp/h5review-probe/`, outside the repo. There is no assembly `.totum.py`
 (`assembly_file` is empty), so the Ruff/format requirement applies to nothing new; I ran it on the
 unchanged child program only as a courtesy. The 5 Ruff findings are pre-existing (the file is not
 modified in this worktree) and do not bear on the assembly; the report's statement that no new program
@@ -88,7 +88,7 @@ load-bearing.
 4. **The whole-statement coverage table is honest.** Part A's instability/ stability staleness step and
    chain, Part B's two halves and constants, and Part C's recurrence are each mapped to extraction rows
    and either a needed feature or a named dropped join. Nothing is omitted or silently strengthened.
-5. **The non-chemlean blockers are all named.** J1, J2, J3, J4 (textbook plus feature), J5, J6, orbit
+5. **The non-totum blockers are all named.** J1, J2, J3, J4 (textbook plus feature), J5, J6, orbit
    existence (D06), and the asymptotic `O(p^(M+4))` reading (D07/D12) are all recorded. The exact
    `4(c/kappa1)p^4 C` is kept at TZD-28, and the report says it is not an asymptotic certificate.
 
@@ -106,13 +106,13 @@ mathematics; the gaps are expressibility and read-only joins, not falsehood.
    `bL < a`), and the lemma holds "for whichever coordinates give `bL < a`". The assembly records this
    in the J3 bullet. If the coordinate reading cannot be repaired, Part B is math-open for that reason
    too. It does not change the classification here: Parts A and B cannot even be **stated** without the
-   missing features, so `missing-chemlean-feature` is the correct coarse label, matching the gap map's
+   missing features, so `missing-totum-feature` is the correct coarse label, matching the gap map's
    `EL SJ`. Recommend keeping the sentence "If the coordinate reading cannot be repaired by reading,
    this clause becomes math-open" visible whenever this child is promoted; it is the one clause that
    could later move the label.
 2. **"read-only source joins J1 to J5" is imprecise.** J1, J2, J3 are source joins; J4 is a textbook
    inequality that is also a missing feature; J5 is hand index bookkeeping, not a source. The report's
-   later "Non-chemlean blockers" list gets each right, so this is only the summary line at the top.
+   later "Non-totum blockers" list gets each right, so this is only the summary line at the top.
 3. **The probe error quote is slightly off.** The report quotes `cannot take exp of - kappa e`; the
    actual fresh message is `cannot take exp of - e kappa` (factor order). The substance is identical.
 4. **"the exact envelope rows" overstates g1452/g1453.** H5-32 is the division/chain step
@@ -126,7 +126,7 @@ mathematics; the gaps are expressibility and read-only joins, not falsehood.
 
 ## Residuals that keep strict_closed false
 
-- Missing chemlean features: symbolic exponent with order/monotonicity, `exp`/`log` of an unknown, and a
+- Missing totum features: symbolic exponent with order/monotonicity, `exp`/`log` of an unknown, and a
   pointwise finite-family conclusion over an index with `min` selection. All three reproduced fresh.
 - Read-only joins: J1 (note 184 s.5 rows), J2 (base-vs-graph `bD|w_j|`), J3 (Lipschitz in unspecified
   coordinates, possibly ill-posed), J4 (§3 cross-check), J5 (odd-length index bookkeeping), J6 (glue of
@@ -142,6 +142,6 @@ the language plus the named joins, exactly as the assembly says.
 - Parent: **H5**
 - Child: `h5-two-sided-zero-threshold-decay`
 - strict_closed: **false**
-- Classification: **missing-chemlean-feature** (confirmed; source-join residuals recorded, J3 possibly
+- Classification: **missing-totum-feature** (confirmed; source-join residuals recorded, J3 possibly
   math-open if its coordinates cannot be repaired)
 - Assembly program: none written; nothing to run under Ruff/format

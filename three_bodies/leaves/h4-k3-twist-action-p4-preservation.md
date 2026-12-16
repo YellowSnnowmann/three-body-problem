@@ -8,13 +8,13 @@ scalar `O(p^4)` correction to the action stays a relative `O(p^4)` correction to
 after the Legendre transform, through eight `(j,z)`-derivatives, and the extra error against
 `Omega_0(t)` is the exact prefactor scalar `c(t)`.
 
-Checks: [h4-k3-twist-action-p4-preservation.chem.py](h4-k3-twist-action-p4-preservation.chem.py).
+Checks: [h4-k3-twist-action-p4-preservation.totum.py](h4-k3-twist-action-p4-preservation.totum.py).
 
 **Status: proved-conditional.** Everything below is shown, except seven named inputs: the value
 regularity `H-REG` of the action remainder (hand-proved in the sibling action leaf given `U-A`, read
 here, not re-derived), the enclosed-area second-order coefficient `SO2-ANALYTIC` (conditional on
 `H-REG`, section 4), and five reads of note 185 (`U-A`, `CHG`, `N185-3`, `N185-4`, `ETA-SMOOTH`) that
-identify `T` and `omega` with the Legendre transform and supply the smooth data. Chemlean checks the
+identify `T` and `omega` with the Legendre transform and supply the smooth data. Totum checks the
 exact prefactor identity, the exact d-cancellation, the chain-rule algebra and the order counts. It
 cannot check the analysis (it has no derivatives or integrals).
 
@@ -143,7 +143,7 @@ a bounded `C^9` object. Nothing is loosened.
   is a float.
 
 The named `sorry` steps are the seven inputs of section 1. The textbook facts and the hand steps of
-sections 3 to 6 are also not checked by the program (chemlean has no derivatives or integrals); they
+sections 3 to 6 are also not checked by the program (totum has no derivatives or integrals); they
 are written out at their points of use.
 
 ## 3. The exact Kepler factor, and the sharp `d^{1/2}`
@@ -469,8 +469,8 @@ true; they do not enter the algebra of sections 3 to 7.
 
 ## 12. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k3-twist-action-p4-preservation.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-action-p4-preservation.chem.py
+    uv run totum three_bodies/leaves/h4-k3-twist-action-p4-preservation.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k3-twist-action-p4-preservation.totum.py
 
 Result: "not finished (31 theorems; resting 7 on sorry, 17 on assumptions)". `--sorries` lists exactly
 `H-REG`, `SO2-ANALYTIC`, `U-A`, `CHG`, `N185-3`, `N185-4`, `ETA-SMOOTH` (seven gaps). The section-4/6
@@ -479,7 +479,7 @@ scalar theorems (`the_action_derivative...`, `the_moving_endpoint_boundary_term.
 on `SO2-ANALYTIC`, `the_rate_correction_times_the_time_measure_is_p6_w`,
 `the_longitude_rate_correction_coefficient_is_p6_so_delta_is_absolute_p6`) pass, so the sorry count is
 7. `ruff check` and `ruff format --check` pass. The full suite, full-repo `ruff`, and
-`general_theorem.chem.py --sorries` belong to the final judge; no repo float run; the section-4 toy
+`general_theorem.totum.py --sorries` belong to the final judge; no repo float run; the section-4 toy
 was a scratch numeric check (evidence only). Only the two assigned files were written.
 
 ## 13. The step this supplies to the parent

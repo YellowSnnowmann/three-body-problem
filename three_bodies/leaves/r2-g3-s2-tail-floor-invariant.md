@@ -1,7 +1,7 @@
 # r2-g3-s2-tail-floor-invariant: a floor for the infinite compact tail
 
 Serves node S2 of `LEAF_B.md` (the infinite compact tail). Kind: new math.
-Program: `r2-g3-s2-tail-floor-invariant.chem.py` (`uv run chemlean FILE`, then `--sorries`).
+Program: `r2-g3-s2-tail-floor-invariant.totum.py` (`uv run totum FILE`, then `--sorries`).
 
 **Status: reduced.** The claim as asked is neither proved nor refuted. It is
 cut into one precise open core (the spin floor for all time) plus four proved

@@ -1,7 +1,7 @@
 # b4-m1-margin-positive-08-global-turn-m2: the global-turn theorem on all 195 levels
 
 Group `m1-margin`, residual id **m1-margin-r27** (the pair-change part of node M1). Program:
-[b4-m1-margin-positive-08-global-turn-m2.chem.py](b4-m1-margin-positive-08-global-turn-m2.chem.py).
+[b4-m1-margin-positive-08-global-turn-m2.totum.py](b4-m1-margin-positive-08-global-turn-m2.totum.py).
 Serves node M1 of [LEAF_B.md](../../LEAF_B.md) outside subtree H, and the parent
 `what_is_left_is_open` through node D.
 
@@ -259,7 +259,7 @@ from sibling leaves. Hand joins J1-J7 and J-seq are listed in section 0.
 
 ## 10. Summary
 
-* **Proved (conditional on J1-J7 and J-seq), checked by chemlean:** the soft and sharp turn pinch;
+* **Proved (conditional on J1-J7 and J-seq), checked by totum:** the soft and sharp turn pinch;
   the equivalence "common margin iff bounded turn radii iff bounded diameter" for all masses,
   planar or spatial, equal or unequal inner masses, with pair changes; the kind-O two-sided pinch;
   the strict far body and no-kink fact beyond `S`; the 195-level bookkeeping and gate-independence;
@@ -273,8 +273,8 @@ from sibling leaves. Hand joins J1-J7 and J-seq are listed in section 0.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-08-global-turn-m2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-08-global-turn-m2.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-08-global-turn-m2.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-08-global-turn-m2.totum.py
 ```
 
 Both report:
@@ -282,8 +282,8 @@ Both report:
     b4-m1-margin-positive-08-global-turn-m2: the global-turn theorem on all 195 levels checked;
     4 named sorries (the per-start B/O/P decision, the finitely-given invariant certificate, the
     quoted GMPS/Melnikov oscillatory starts, the imported turn sandwich and trichotomy).
-    b4-m1-margin-positive-08-global-turn-m2.chem.py: not finished (20 theorems; resting 5 on sorry,
+    b4-m1-margin-positive-08-global-turn-m2.totum.py: not finished (20 theorems; resting 5 on sorry,
     11 on assumptions)
 
-No false claim; no float run. Full checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`)
+No false claim; no float run. Full checks (ruff, pytest, `--sorries` on `general_theorem.totum.py`)
 were not run: no file there changed. No other file was edited; nothing was committed.

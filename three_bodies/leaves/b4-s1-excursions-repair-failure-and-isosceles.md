@@ -7,7 +7,7 @@ margin), with their exact hypotheses, corrects the statements that were wrong or
 machine-checks the finite content of each. It edits no other leaf; where a sibling proves a part, this
 file re-checks its finite content and cites it.
 
-Program: `b4-s1-excursions-repair-failure-and-isosceles.chem.py`.
+Program: `b4-s1-excursions-repair-failure-and-isosceles.totum.py`.
 
 **Status: proved-conditional.** Each of the four parts is proved by hand below, on top of named
 textbook facts and named cross-leaf interfaces. The program runs 27 theorems and rests **5 on `sorry`**
@@ -227,7 +227,7 @@ Sources: `c1-b1`, `c1-b2`, `b4-s1-excursions-isosceles-flow`,
 
 ## 7. The finite certificate (what the program checks)
 
-`b4-s1-excursions-repair-failure-and-isosceles.chem.py` runs 27 theorems. Its `@main` prints:
+`b4-s1-excursions-repair-failure-and-isosceles.totum.py` runs 27 theorems. Its `@main` prints:
 
 ```text
 repair: failure table OK; scaling + infimum law OK;
@@ -294,12 +294,12 @@ citation are made explicit. The vacuity is reported, not hidden.
 ## 10. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-repair-failure-and-isosceles.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-repair-failure-and-isosceles.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-failure-and-isosceles.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-failure-and-isosceles.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-repair-failure-and-isosceles.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-repair-failure-and-isosceles.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-failure-and-isosceles.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-failure-and-isosceles.totum.py
 ```
 
 The first prints the table above and ends `not finished (27 theorems; resting 5 on sorry, 12 on
 assumptions)`. The second lists the four textbook gaps, each waiting for the assembly theorem. Ruff
-passes. No float is used. `general_theorem.chem.py` was not touched.
+passes. No float is used. `general_theorem.totum.py` was not touched.

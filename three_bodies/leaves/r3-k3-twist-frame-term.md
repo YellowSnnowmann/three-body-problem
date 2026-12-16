@@ -1,7 +1,7 @@
 # r3-k3. Is p^3 d^(-1/2) in (C0) a property of T, of omega, or of the proof?
 
 Lemma `r3-k3-twist-frame-term` (serves k3-twist, kind computation). Second attempt.
-Checks: [r3-k3-twist-frame-term.chem.py](r3-k3-twist-frame-term.chem.py).
+Checks: [r3-k3-twist-frame-term.totum.py](r3-k3-twist-frame-term.totum.py).
 
 **Status: reduced.** In the band, there is no p^3 term and no p^4 term in Delta psi - 2 pi. Over one
 section circuit Delta psi - 2 pi = -Delta phi = -2 pi a0 p^5 v + O(p^6). That is the lock of h22.
@@ -257,6 +257,6 @@ O(p^6). This is a sketch, and it is why NF-FRAME asks only O(p^5). It is not sho
 
 ## 6. Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k3-twist-frame-term.chem.py` prints "not finished (14 theorems;
+`uv run totum three_bodies/leaves/r3-k3-twist-frame-term.totum.py` prints "not finished (14 theorems;
 resting 1 on sorry, 12 on assumptions)". With `--sorries` it lists exactly H22-RATES, C-BAND,
 UNIFORM-E and NF-FRAME. I did not run the test suite or ruff, as the task asked.

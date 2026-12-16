@@ -2,7 +2,7 @@
 
 Node S1 of `LEAF_B.md` (group `s1-excursions`, inventory residual **r21**, the
 `leg_time_integral` / outer-clock family). Kind: computation. Program:
-`b4-s1-excursions-b4-drift-outer-integrals-uniform.chem.py`.
+`b4-s1-excursions-b4-drift-outer-integrals-uniform.totum.py`.
 
 **Status: proved-conditional, not strictly closed.** The lemma is proved in full, with explicit
 constants, for every launch speed `v0 >= 0` and every outer energy (bound, parabolic,
@@ -19,7 +19,7 @@ not a forward invariant** (sections 7.1). Two inputs are not shown here:
 No `sorry`. `strict_closed = false`, and the reason is **precise and local** (section 7.3): the
 drop bound is an *a-priori* estimate reached by integrating the energy first integral over the
 excursion, and `w` is *monotone increasing* along the flow, so `w <= C y` is not a forward
-invariant; chemlean's only rule for motion, `lasts`, proves forward invariants only. So this one
+invariant; totum's only rule for motion, `lasts`, proves forward invariants only. So this one
 step is irreducible under the current language, and no other rule reaches it.
 
 This is Lemma I of `s1-spin-and-energy-drift-whole-excursion` section 2, re-derived for every
@@ -39,7 +39,7 @@ one statement with explicit constants. It is what removes the normalised conditi
 | `b4-s1-excursions-beta-bootstrap.md` sections 1 to 7 | **read in full.** The complete proof of the Beta bound by the split at `x = 1/2`; reproduced in section 6. |
 | `b4-s1-excursions-dr-uniform.md` | **read in full.** The sibling that consumes these `I_k`; it uses `w <= 3.2 y`, `I2 <= 3.3 y`, `I3 <= 3.3 y^3`, `TV(R^-3) <= 2 S^-3`. |
 | `LEAF_B.md` (node S1), `leaves/README.md`, `B-NONH-AUDIT.md` section 3, `CORE-c1-drift.md` | **read.** Node, status words, the `s1-excursions` residual index (r21 = Beta integral), and the hard-core verdict. |
-| `chemlean/docs/specs/language.md` and `every-case.md` | **read.** The rule set used in section 7.3. |
+| `totum/docs/specs/language.md` and `every-case.md` | **read.** The rule set used in section 7.3. |
 | `notes/18-b-kepler-mean.md`, `notes/89`, `notes/108` | **not read here.** Nothing here rests on them. |
 
 Nothing rests on a source that was only quoted: the single imported force input, H1-out, was
@@ -73,7 +73,7 @@ monotone on each leg) gives, exactly,
 `sqrt(2 L)`, depending on `sup Lambda` (program `two_identities_alone_need_a_constant`). The
 bound `|Lambda - 1| <= 26/S` of H1-out is what makes `C` absolute.
 
-chemlean has no integral symbol and no rule that integrates an a-priori estimate, so RA-1 and
+totum has no integral symbol and no rule that integrates an a-priori estimate, so RA-1 and
 RA-2 are read-only joins. Section 7 makes this precise and mechanises what can be mechanised.
 
 ## 3. Statement
@@ -186,16 +186,16 @@ Every irrational constant reduces to the single rational fact `8 <= 9`; the prog
 and the two closures. The float supremum `2 sqrt2/3 ~ 0.9428` reported in the parent leaf is
 evidence only and is not used.
 
-## 7. What chemlean checks, and the obstruction to strict closure
+## 7. What totum checks, and the obstruction to strict closure
 
 ### 7.1 The exact-Kepler invariant is mechanised; the drop bound is not a forward invariant
 
-Chemlean has no integral symbol, but it *does* have `lasts`, which proves forward invariants of an
+Totum has no integral symbol, but it *does* have `lasts`, which proves forward invariants of an
 ODE. For the exact-Kepler radial flow `R' = v`, `v' = -1/R^2` (the case `Lambda = 1`), the program
 proves with `lasts`:
 
 * `kepler_energy_integral_is_kept`: `v^2/2 - 1/R` equals the constant `v0^2/2 - 1/S` at every
-  moment while `R >= S`. So the first half of RA-1 (the conservation) is *certified by chemlean*,
+  moment while `R >= S`. So the first half of RA-1 (the conservation) is *certified by totum*,
   not read.
 * `the_drop_never_decreases`: `v0 - v` never falls, i.e. `w = v0 - v` is monotone increasing along
   the flow (`w' = 1/R^2 > 0`).
@@ -215,7 +215,7 @@ lemma false for large `L = sup Lambda`. H1-out is not a convenience.
 
 ### 7.3 The precise obstruction
 
-RA-1 and RA-2 are irreducible under chemlean's current rule set, and the reason is local, not
+RA-1 and RA-2 are irreducible under totum's current rule set, and the reason is local, not
 diffuse. The rules and why each cannot reach the drop bound:
 
 * **`lasts`** proves claims that *last* (forward invariants). By 7.1 the drop bound is not one:
@@ -233,7 +233,7 @@ So the bound is reached only by *integrating the first integral* `d(v^2/2) = Lam
 excursion and bounding the drift `int (Lambda - 1) d(1/R)` by the bounded variation of `1/R`. That is
 an a-priori estimate, not a forward invariant, and no current rule produces it. A rule that does —
 "integrate a stated first integral over an interval, with a bounded-variation remainder" — would be a
-new proof rule and a chemlean pull request (out of scope here, per the repo rules). Hence this leaf
+new proof rule and a totum pull request (out of scope here, per the repo rules). Hence this leaf
 is `proved-conditional`, `strict_closed = false`, and the missing step is named and localised: **RA-1
 (the energy identity plus the bounded-variation drift) and RA-2 (the Beta calculus)**, nothing else.
 
@@ -259,7 +259,7 @@ scaling to physical units, done in `r2-g1-drift-scaling-general-range`). The fou
 
 ## 9. Program and exact results
 
-`uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-drift-outer-integrals-uniform.chem.py`:
+`uv run totum three_bodies/leaves/b4-s1-excursions-b4-drift-outer-integrals-uniform.totum.py`:
 
     outer-clock lemma: energy integral mechanised; drop, moments, TV, Beta checked
     ok (24 theorems; resting 20 on assumptions)
@@ -269,8 +269,8 @@ The 24 theorems split as: 4 resting on nothing (`sqrt2_square`, `two_sqrt2_le_th
 assumptions; the 2 `lasts` theorems (`kepler_energy_integral_is_kept`, `the_drop_never_decreases`),
 resting on their `throughout`/`given`; and the assembly `outer_integrals_uniform`.
 
-`uv run chemlean --sorries ...` lists **no** `sorry`: every theorem rests only on its assumptions.
+`uv run totum --sorries ...` lists **no** `sorry`: every theorem rests only on its assumptions.
 `uv run ruff check` -> `All checks passed!`; `uv run ruff format --check` -> `1 file already formatted`.
 Markdown is under 500 lines. No float run supports any claim here; the one float (`2 sqrt2/3`) is
-evidence only. `uv run chemlean --sorries three_bodies/general_theorem.chem.py` belongs to the final
+evidence only. `uv run totum --sorries three_bodies/general_theorem.totum.py` belongs to the final
 judge and is unaffected by this leaf (no shared file edited).

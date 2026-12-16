@@ -15,7 +15,7 @@ The lemma has three clauses that are false as written and one that needs a hypot
 corrected statements are Theorems 1 to 5. This file supersedes the earlier
 `b4-a-admission-c1-isosceles-invariant.md` and corrects two of its numbers (section 0).
 
-Program: `b4-a-admission-c1-isosceles-invariant.chem.py`. `uv run chemlean` reports
+Program: `b4-a-admission-c1-isosceles-invariant.totum.py`. `uv run totum` reports
 **`ok (21 theorems)`**, `--sorries` lists **no `sorry`**, and `ruff check` / `ruff format --check`
 pass. The program checks the algebraic identities for all data (exact polynomial arithmetic, no
 sampling) and the arithmetic instances. It checks no dynamics; the dynamical statements are hand
@@ -62,7 +62,7 @@ hypothesis) were found by the earlier file and are kept, sharpened, and re-prove
 | earlier `b4-a-admission-c1-isosceles-invariant.md` (the file this one supersedes) | **read in full** |
 | Hu, Liu, Ou, Salomao, Yu, JEMS 2023, form (1.1) | **quoted only**, through c1-b1. Nothing rests on it. |
 | Fermat's two-square theorem; Hasse-Minkowski for the conic `x^2+y^2=u z^2` | **standard, quoted, not read here.** Used only for the sufficiency in section 4; the admission itself never uses it. |
-| `chemlean/docs/specs/language.md` | read |
+| `totum/docs/specs/language.md` | read |
 
 Joins made by reading, which no program checks:
 
@@ -319,7 +319,7 @@ instances (`the_corrected_floor_and_momentum_bound`, `the_diameter_threshold_is_
 
 ## 6. What the machine checks, and how
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-c1-isosceles-invariant.chem.py` prints
+`uv run totum three_bodies/leaves/b4-a-admission-c1-isosceles-invariant.totum.py` prints
 `ok (21 theorems)`; `--sorries` lists none; `ruff check` and `ruff format --check` pass.
 
 Unlike the earlier version, the program proves the **algebraic identities for all data**, by exact

@@ -1,6 +1,6 @@
 # r2-g6a-units-dictionary: the dictionary between note 95 and note 89
 
-Status: **proved** by hand, with the scalar steps run in chemlean, and with two
+Status: **proved** by hand, with the scalar steps run in totum, and with two
 corrections to the statement as given (section 6). Serves G6a-note89. Kind: reduction.
 
 ## Joins by reading, sources
@@ -23,7 +23,7 @@ corrections to the statement as given (section 6). Serves G6a-note89. Kind: redu
 * **J-d. "Hit distance d" of note 89** is a length in axis units; the floor of h12 is
   a length in note 95 units. They are different numbers (section 4, "The floor").
 * The scalar steps are in
-  [r2-g6a-units-dictionary.chem.py](r2-g6a-units-dictionary.chem.py): 14 theorems, no sorry.
+  [r2-g6a-units-dictionary.totum.py](r2-g6a-units-dictionary.totum.py): 14 theorems, no sorry.
   They rest on their `given` hypotheses only (positive masses, positive axis).
 
 ## 1. The equations in physical units

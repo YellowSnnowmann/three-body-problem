@@ -2,7 +2,7 @@
 
 Leaf `h23-torque-integration-by-parts`. It serves H23 of the
 [proof tree](../../LEAF_B.md). Kind: computation. Program:
-[h23-torque-integration-by-parts.chem.py](h23-torque-integration-by-parts.chem.py).
+[h23-torque-integration-by-parts.totum.py](h23-torque-integration-by-parts.totum.py).
 
 **Status: proved-conditional.** The statement is true as written.
 The earlier attempt left two gaps: S1, the expansion of (3) to p^4,
@@ -54,7 +54,7 @@ checks it. It is written out in full below.
 - Notes 184 to 187: read only for the status of H. Nothing here
   rests on them.
 - The earlier version of this leaf, and `three_bodies/b_polar_averages.py`
-  and `three_bodies/b_polar_torque.chem.py`: read. Not changed.
+  and `three_bodies/b_polar_torque.totum.py`: read. Not changed.
 - No outside paper is used.
 
 ## 1. The statement
@@ -256,7 +256,7 @@ arithmetic only. The H24 terms themselves are not checked here.
 
 ## 5. What is left
 
-`uv run chemlean` reports: not finished, 22 theorems, 1 resting on
+`uv run totum` reports: not finished, 22 theorems, 1 resting on
 sorry. `--sorries` lists two gaps, both in `h23_torque_value`:
 
 1. **R1, R2.** These are the inputs from the normal form and the band

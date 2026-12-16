@@ -48,8 +48,8 @@ T2's claim covers these cases:
 
 A row is **ELIGIBLE** only if it is a self-contained elementary implication of finite
 enumeration, order, integer arithmetic, substitution, or quotient/remainder, with exact
-hypotheses and one proof step, that current chemlean can check with the constructs already in
-`b4-t-termination-finite-validation-dovetail.chem.py` (finite acceptance tables, exact
+hypotheses and one proof step, that current totum can check with the constructs already in
+`b4-t-termination-finite-validation-dovetail.totum.py` (finite acceptance tables, exact
 comparison, `frozenset`/product enumeration, `sorry`-free `@theorem`s). An explicit scalar or
 geometric fact appears **only as an exact antecedent** of such an implication. A row is
 **DROPPED** if it needs A06, A15, wave-integral composition, a cited mathematical source, an
@@ -82,7 +82,7 @@ is not assumed; no conclusion of T2 is placed among its hypotheses.
 
 All bounds and times are exact integers; `infinity` is a distinguished top value, never a
 float. "Route" names the `@theorem` in
-`b4-t-termination-finite-validation-dovetail.chem.py` whose checked finite fragment is this row
+`b4-t-termination-finite-validation-dovetail.totum.py` whose checked finite fragment is this row
 (the program runs; it rests on the single `sorry` `H_S`, which no eligible row concludes).
 
 | id | exact hypotheses | exact conclusion | one proof step | route / status |
@@ -122,7 +122,7 @@ mathematical source), **J** (unproved read-only join), **E** (external analysis)
 
 - **T2-D01 — Theorem V(a), totality of each concrete `V_F`, including the exact sign/zero test.**
   Needs a1 (square-root independence: a hand proof, a program `sorry`, no field theory in
-  chemlean) and a2-a4 (nested-radical sign and zero towers), plus the termination of the
+  totum) and a2-a4 (nested-radical sign and zero towers), plus the termination of the
   interval-refinement sign test. Not a self-contained finite implication: it rests on a
   hand-proved field-theory lemma and textbook analysis. **S, J, A06.**
 - **T2-D02 — Theorem V(b), the explicit operation bound `Fop(|x|,|W|)`.** Needs a4's separation
@@ -185,7 +185,7 @@ No program checks these, so nothing eligible rests on them.
 It does not write or run a proof program. It does not edit any existing file. It does not
 declare T2, T, or any node strict or closed. It does not weaken Theorem V, Theorem D, `H_X` or
 `H_S`. It records the exact finite, order-theoretic and arithmetic content of T2 that current
-chemlean can check, and names every remaining piece together with the reason it is outside the
+totum can check, and names every remaining piece together with the reason it is outside the
 mechanical round.
 
 **No strict closure is claimed.**

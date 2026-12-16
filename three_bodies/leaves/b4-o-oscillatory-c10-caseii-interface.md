@@ -4,7 +4,7 @@ Lemma **b4-o-oscillatory-c10-caseii-interface**. Serves group **o-oscillatory** 
 of [LEAF_B.md](../../LEAF_B.md), and the cross-node S2 / M2 interface). Inventory residuals covered:
 **o-oscillatory-r51** (Q_II for rational starts), **o-oscillatory-r52** (A1, the GMPS real
 oscillatory orbit meeting the Case II gate), **o-oscillatory-r53** (kind O empty in Case I).
-Program: [b4-o-oscillatory-c10-caseii-interface.chem.py](b4-o-oscillatory-c10-caseii-interface.chem.py).
+Program: [b4-o-oscillatory-c10-caseii-interface.totum.py](b4-o-oscillatory-c10-caseii-interface.totum.py).
 
 **Status: proved-conditional.** The lemma has three asks. (r53) **Case I is closed**: kind O is
 empty in Case I, with the explicit margin `(2/21) c / R_max`, from the pair virial and the turn
@@ -42,7 +42,7 @@ obstruction in place of the old "the virial cannot exclude O". No rational start
 | [b4-o-oscillatory-c8-pi2-trichotomy.md](b4-o-oscillatory-c8-pi2-trichotomy.md) | **read in full.** Used: O is Pi-2 (Part 1), Chazy totality (Part 3), the non-wandering corollary (Part 4). The class-level structural facts are owned there, not repeated here. |
 | GMPS = Guardia, Martin, Paradela, Seara, arXiv 2207.14351 | **read in outline only** (abstract, intro, section 2), through the c5-s2tail-A and c9 leaves. Theorem 1.3 is the A1 existence join; the floor is pinned to U. GMPS Propositions 6.4, 6.5 and sections 7-13 are **not read**. Nothing rests on GMPS beyond the named sorry `a_1_gmps_real_orbit_exists`. |
 | Zhao (CPAM), Fejoz (2002), Sitnikov, Alekseev, Moser, Llibre-Simo, Moeckel, Gorodetsky-Kaloshin | **quoted only** (from the GMPS introduction and the CORE/B-NONH notes). Nothing rests on them. |
-| `the_end_state.chem.py`, `fact_what_is_left.chem.py` | **read by reading** (J4). Not reopened line by line here. |
+| `the_end_state.totum.py`, `fact_what_is_left.totum.py` | **read by reading** (J4). Not reopened line by line here. |
 
 No float run is used as proof. Every number in the program is an exact rational.
 
@@ -340,16 +340,16 @@ Corrections to the task text:
 ## Part 8. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-c10-caseii-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-c10-caseii-interface.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-c10-caseii-interface.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c10-caseii-interface.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-c10-caseii-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-c10-caseii-interface.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-c10-caseii-interface.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c10-caseii-interface.totum.py
 ~~~
 
 First command: `not finished (33 theorems; resting 12 on sorry, 20 on assumptions)`. The `@main`
 prints `a_W = 1/4  d = 1/8  b = 17/32` then the Case I / Case II / rational status line. Second
 command lists ten sorry sites: J1 to J7, the GMPS A1 join, the data-and-flow no-go
 (`no_proof_uses_only_the_data_and_the_flow`), and the open `q2_rat`. Ruff: all checks passed.
-Ruff format: already formatted. The full test suite and `--sorries` on `general_theorem.chem.py`
+Ruff format: already formatted. The full test suite and `--sorries` on `general_theorem.totum.py`
 belong to the final judge. No float run is used. Every source is named with its read/quoted status
 in the first section. Only this file and its program were edited.

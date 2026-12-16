@@ -1,7 +1,7 @@
 # h4-k3-twist-tail-parent-assembly: the differentiated twist and return time, re-based on the centred chart
 
 Lemma `h4-k3-twist-tail-parent-assembly` (serves k3-twist / H6, kind reduction).
-Checks: [h4-k3-twist-tail-parent-assembly.chem.py](h4-k3-twist-tail-parent-assembly.chem.py).
+Checks: [h4-k3-twist-tail-parent-assembly.totum.py](h4-k3-twist-tail-parent-assembly.totum.py).
 
 **Status: proved-conditional.** Every step is shown below, on named reads of note 185 (sections 2 to 5),
 the h62 rate table, the h22 kinematics and four textbook facts. The two structural inputs `N185-3` and
@@ -302,12 +302,12 @@ Line by line over the two questions the task names.
 
 ## 10. What is open, and the sorries
 
-Named sorries (`--sorries` lists these): **THETA-GRONWALL** (section 3; hand proof, not chemlean — no
+Named sorries (`--sorries` lists these): **THETA-GRONWALL** (section 3; hand proof, not totum — no
 analysis), **FIXED-B** (the integer `B`, read), **N185-3**, **N185-4**, **U-A**, **CHART**, **RATES**,
 **KIN**, **FLOW**, **FRAME-LON** (reads), **SECOND-READ** (no second-agent check).
 
 * **THETA-GRONWALL** is a complete hand proof (section 3) of a textbook statement; it is a sorry only
-  because chemlean has no derivatives or integrals, as in every H3/H4 leaf.
+  because totum has no derivatives or integrals, as in every H3/H4 leaf.
 * **U-A** is the one place to check if note 52's "all bounds retain `xi^3`" is doubted; it is the deepest
   read. If U-A fails, this leaf and every H63 leaf fail with it.
 * **FRAME-LON** has no source even in the N185-3 leaf; a reader should either supply it or reroute the
@@ -317,11 +317,11 @@ analysis), **FIXED-B** (the integer `B`, read), **N185-3**, **N185-4**, **U-A**,
 ## 11. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-tail-parent-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-tail-parent-assembly.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-tail-parent-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-tail-parent-assembly.totum.py
 ```
 
 The first prints "not finished (21 theorems; resting 7 on sorry, 13 on assumptions)". The second lists
 THETA-GRONWALL, FIXED-B, N185-3, N185-4, U-A, CHART, RATES, KIN, FLOW, FRAME-LON, SECOND-READ. No theorem
-fails. The test suite, ruff, and `--sorries` on `general_theorem.chem.py` were not run (they belong to the
+fails. The test suite, ruff, and `--sorries` on `general_theorem.totum.py` were not run (they belong to the
 final judge). No float run was made. Only the two files of this leaf were written.

@@ -4,7 +4,7 @@ Serves residual **r31** of group `s1-excursions` in `B-NONH-AUDIT.md` section 3 
 history"). Group strategy **C** ("finite-order certificates and the excursion boundary handoff"):
 the boundary of S1 as a computability and interface problem. This leaf re-attacks, independently,
 Theorem F of `c5-s2tail-B3-admission-uses-only-the-turn-state.md` and hands the S1 boundary to S2.
-Program: `b4-s1-excursions-b4-cert-admission-history-quantity.chem.py`
+Program: `b4-s1-excursions-b4-cert-admission-history-quantity.totum.py`
 (**22 theorems; 18 on assumptions, 1 on sorry**; `--sorries` lists the measure glue of section 5).
 
 **What is new against the first version of this leaf.** The first version (and
@@ -15,7 +15,7 @@ a **partition of the excursion time by the value of one scalar**, `J = q . u = r
 pieces `{J > j*}`, `{|J| < j*}`, `{J <= -j*}` have bounded measure, by three mechanised `happens`
 theorems (the first version mechanised only arc-length `lasts` theorems, not the assembly). No
 moving boundary and no temporal order of arcs appears. The single `sorry` is now an **elementary
-measure/partition fact** (three time bounds add), and section 5 proves that chemlean's `joined`
+measure/partition fact** (three time bounds add), and section 5 proves that totum's `joined`
 *cannot* supply it, with the exact refusal quoted. So the gap is strictly smaller and differently
 placed, and the obstruction is precise.
 
@@ -39,9 +39,9 @@ not met: one hand step (the glue) and the joins of section 2 remain. `status=red
 
 | Source | Status |
 | --- | --- |
-| `c5-s2tail-B3-admission-uses-only-the-turn-state.md` and `.chem.py` | **read in full** (this leaf supersedes its J7) |
-| `b4-s1-excursions-window-admission.md` and `.chem.py` | **read in full** (superseded; the order lemma is replaced) |
-| this leaf's own first version (`.md`/`.chem.py`) | **read in full** (superseded by section 5) |
+| `c5-s2tail-B3-admission-uses-only-the-turn-state.md` and `.totum.py` | **read in full** (this leaf supersedes its J7) |
+| `b4-s1-excursions-window-admission.md` and `.totum.py` | **read in full** (superseded; the order lemma is replaced) |
+| this leaf's own first version (`.md`/`.totum.py`) | **read in full** (superseded by section 5) |
 | `s1-compact-launch-set-interval-validation.md` | **read in full** (the admission test, section 2) |
 | `s1-far-gaps-and-pair-identity.md` | read: header and statement |
 | `CORE-c5-s2tail.md` (section 2B) | **read in full** |
@@ -204,7 +204,7 @@ integral bounds, one at a time.)
 goal, given its region holds throughout; `lasts` proves a pointwise invariant. Neither adds the time
 bounds of several regions. `joined` chains several theorems about one motion, but it requires each
 sub-theorem's region to be true **at every moment**, not only on its own phase. A probe
-(`/tmp`, not shipped) put the three `happens` above into `joined` and chemlean refused with:
+(`/tmp`, not shipped) put the three `happens` above into `joined` and totum refused with:
 
     error: theorem 'phase_one_bounds_the_rise' does not fit here:
     cannot show 'J - j* >= 0' here, and it is taken for true at every moment
@@ -216,7 +216,7 @@ it is `J' <= -beta` (a third quantity). Any linear `counts_down` `a (r - d1) + b
 (Rad - r)` requires `a + c` to have **opposite signs** on `I` and `III` (the two regions where
 `r' = J/r` has fixed sign), which is impossible; and the region-dependent rate bounds cannot be
 stated as global `throughout` facts (they are true only on `{|J| < j*}`). This is a **format
-obstruction**: chemlean has no rule that adds the time bounds of finitely many regions of a
+obstruction**: totum has no rule that adds the time bounds of finitely many regions of a
 continuous scalar. Such a rule would be a separate pull request (CLAUDE.md); none is added, and the
 checker is not made laxer. The step is elementary real analysis and is named rather than hidden.
 
@@ -287,13 +287,13 @@ it does not by itself show the future window is needed.
 **Shown.** Theorem F (sections 4-6): part (A) and the J-partition of part (C) mechanised — the two
 region rate facts, the three region measure bounds as `happens`, their sum, the closing — on the
 joins J1-J9, with **one** named `sorry` (Lemma G, the measure glue). The exact obstruction to
-carrying Lemma G in chemlean (`joined` refuses a non-global region; the exact error is quoted). The
+carrying Lemma G in totum (`joined` refuses a non-global region; the exact error is quoted). The
 exact state-only counterexample. The interface table.
 
 **Left, as strictly smaller statements.**
 
 1. **Lemma G**, the measure glue (the one sorry): an elementary partition/measure fact, with a
-   complete hand proof, that chemlean cannot sum. Would be a chemlean PR (a rule that adds the time
+   complete hand proof, that totum cannot sum. Would be a totum PR (a rule that adds the time
    bounds of finitely many regions of a continuous scalar).
 2. **The compact-window floor** (class C): S2 certifies `min gap >= d` on the compact phase and
    `[t_L, t_L + T*]`. This is `S2.FLOOR_TAIL`, unchanged; Theorem F adds only a bounded `T*`.
@@ -312,8 +312,8 @@ would carry it (`joined`) refuses. Under the strict closure rule this leaf is **
 ## 10. Program and exact results
 
 ```sh
-uv run chemlean           three_bodies/leaves/b4-s1-excursions-b4-cert-admission-history-quantity.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-admission-history-quantity.chem.py
+uv run totum           three_bodies/leaves/b4-s1-excursions-b4-cert-admission-history-quantity.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-admission-history-quantity.totum.py
 ```
 
 Both report:
@@ -324,6 +324,6 @@ and **no false claim**. `--sorries` lists exactly one:
 
     theorem 'the_three_regions_partition_the_time_to_d1'  (Lemma G, the measure glue, section 5)
 
-`--sorries` on `general_theorem.chem.py` was **not** run: no file there changed. No float run. Every
+`--sorries` on `general_theorem.totum.py` was **not** run: no file there changed. No float run. Every
 example in the program is an exact fraction. `ruff` was **not** made clean (the leaf programs of this
 fleet are not `ruff`-clean; the full checks belong to the final judge).

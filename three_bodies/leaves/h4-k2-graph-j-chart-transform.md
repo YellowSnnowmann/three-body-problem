@@ -2,7 +2,7 @@
 
 Lemma `h4-k2-graph-j-chart-transform` (new math, third pass). It serves the core
 k2-graph of node H of [LEAF_B.md](../../LEAF_B.md) (H41; note 184 section 3). Program:
-[h4-k2-graph-j-chart-transform.chem.py](h4-k2-graph-j-chart-transform.chem.py).
+[h4-k2-graph-j-chart-transform.totum.py](h4-k2-graph-j-chart-transform.totum.py).
 
 **Status: refuted. Strict closure: no.** The lemma's conclusion is false in the literal
 `j = t/d` chart, and the failure is *structural*, not a size effect. h41's A2 is a
@@ -457,8 +457,8 @@ This route is flagged for the parent; it is an open reduction, not closure.
 
 ## 9. Run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-j-chart-transform.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-j-chart-transform.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-j-chart-transform.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-j-chart-transform.totum.py
 
 The first prints `not finished (36 theorems; resting 2 on sorry, 31 on assumptions)` and
 exits 0. The second lists the two theorems resting on sorry: `exp_beats_every_power` (the

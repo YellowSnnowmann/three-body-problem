@@ -185,7 +185,7 @@ An independent run through order 34 reproduces the displayed
 series and gives p times the order-(2p+8) coefficient as
 4, 6, 11 modulo p for p = 7, 11, 13, respectively.
 
-[Scalar identities](../b_launch_energy.chem.py) check
+[Scalar identities](../b_launch_energy.totum.py) check
 the inclination and eccentricity norms and the velocity
 decomposition. [The tests](../../tests/test_b_launch_energy.py)
 also check removal of the phase through energy order 15,

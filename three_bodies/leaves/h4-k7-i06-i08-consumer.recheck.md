@@ -1,13 +1,13 @@
 # Recheck: K7-I06 / I07 / I08 consumer wiring
 
 Reviewed the current
-[`h4-k7-clock-lifted-hit.chem.py`](h4-k7-clock-lifted-hit.chem.py) (imports lines 38-40; imported
+[`h4-k7-clock-lifted-hit.totum.py`](h4-k7-clock-lifted-hit.totum.py) (imports lines 38-40; imported
 integrals 240-255; doc note 7-9; section header 237) and
-[`h4-k7-clock-lifted-periapsis.chem.py`](h4-k7-clock-lifted-periapsis.chem.py) (imports 38-40;
+[`h4-k7-clock-lifted-periapsis.totum.py`](h4-k7-clock-lifted-periapsis.totum.py) (imports 38-40;
 imported integrals 216-231; doc note 8-9; JF outline 25-26), at repository HEAD `2308fc3`
 ("Wire strict K7 integrals into consumers"). Micro-obligations: **K7-I06**, **K7-I07**,
 **K7-I08** in [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md) lines 88-90. Dependency:
-[`h5-mech-k7-i06a.chem.py`](h5-mech-k7-i06a.chem.py), independently reviewed in
+[`h5-mech-k7-i06a.totum.py`](h5-mech-k7-i06a.totum.py), independently reviewed in
 [`h5-mech-k7-i06a.strict-review.md`](h5-mech-k7-i06a.strict-review.md).
 
 Scope: consumer wiring only. No proof, leaf, ledger or other file was edited. Only this review
@@ -68,7 +68,7 @@ only on "the trig circle", with no `given` or `sorry`.
   strict leaves. True.
 - Periapsis JF outline (lines 25-26) now ends `(three strict K7 imports)`. True.
 
-Residual stale text **outside the two reviewed `.chem.py` files** (minor, not a soundness issue,
+Residual stale text **outside the two reviewed `.totum.py` files** (minor, not a soundness issue,
 worth a follow-up):
 
 - [`h4-k7-clock-lifted-periapsis.md`](h4-k7-clock-lifted-periapsis.md) lines 12 and 236 still say
@@ -86,8 +86,8 @@ None of these changes any checked claim.
 
 | file | `sorry(` calls at old HEAD | now | `--sorries` listed |
 | --- | --- | --- | --- |
-| `h4-k7-clock-lifted-hit.chem.py` | 11 | 8 | 8 |
-| `h4-k7-clock-lifted-periapsis.chem.py` | 4 | 1 | 1 |
+| `h4-k7-clock-lifted-hit.totum.py` | 11 | 8 | 8 |
+| `h4-k7-clock-lifted-periapsis.totum.py` | 4 | 1 | 1 |
 
 Exactly the linear, quadratic and cubic turn-integral sorries are gone; no rename or hidden
 replacement. The removed names occur nowhere in the two files, and neither file contains a
@@ -105,19 +105,19 @@ Remaining parent sorry counts (parents still open, no promotion):
 
 K7-I01 to K7-I05 and K7-I09 to K7-I13 remain blockers in the ledger.
 
-## Checks run fresh (this worktree, chemlean `0269143d`)
+## Checks run fresh (this worktree, totum `0269143d`)
 
 | command | result |
 | --- | --- |
-| `uv run chemlean ...h4-k7-clock-lifted-hit.chem.py` | ok; 36 theorems, 8 on sorry, 7 on assumptions |
-| `uv run chemlean ...h4-k7-clock-lifted-periapsis.chem.py` | ok; 23 theorems, 1 on sorry, 7 on assumptions |
-| `uv run chemlean --sorries ...hit.chem.py` | 8 listed; no linear/quadratic/cubic integral sorry |
-| `uv run chemlean --sorries ...periapsis.chem.py` | 1 listed (angle lift); no integral sorry |
-| `uv run chemlean --proofs /tmp/k7-consumer-recheck/hit.proofs ...hit.chem.py` | ok; proofs file: 7 universal theorems rechecked |
-| `uv run chemlean --proofs /tmp/k7-consumer-recheck/periapsis.proofs ...periapsis.chem.py` | ok; proofs file: 7 universal theorems rechecked |
-| `uv run chemlean --reductions` on both | ok; no open reduction |
-| `uv run chemlean --evidence` on both | all three imported theorems rest on "the trig circle" only |
-| `uv run chemlean --sorries ...h5-mech-k7-i06a.chem.py` | ok; 10 theorems, no sorry listed |
+| `uv run totum ...h4-k7-clock-lifted-hit.totum.py` | ok; 36 theorems, 8 on sorry, 7 on assumptions |
+| `uv run totum ...h4-k7-clock-lifted-periapsis.totum.py` | ok; 23 theorems, 1 on sorry, 7 on assumptions |
+| `uv run totum --sorries ...hit.totum.py` | 8 listed; no linear/quadratic/cubic integral sorry |
+| `uv run totum --sorries ...periapsis.totum.py` | 1 listed (angle lift); no integral sorry |
+| `uv run totum --proofs /tmp/k7-consumer-recheck/hit.proofs ...hit.totum.py` | ok; proofs file: 7 universal theorems rechecked |
+| `uv run totum --proofs /tmp/k7-consumer-recheck/periapsis.proofs ...periapsis.totum.py` | ok; proofs file: 7 universal theorems rechecked |
+| `uv run totum --reductions` on both | ok; no open reduction |
+| `uv run totum --evidence` on both | all three imported theorems rest on "the trig circle" only |
+| `uv run totum --sorries ...h5-mech-k7-i06a.totum.py` | ok; 10 theorems, no sorry listed |
 | `uv run ruff check` on both consumers | all checks passed |
 | `uv run ruff format --check` on both consumers | 2 files already formatted |
 
@@ -126,7 +126,7 @@ K7-I01 to K7-I05 and K7-I09 to K7-I13 remain blockers in the ledger.
 The K7-I06a wiring is exact: both consumers call the leaf's `one_turn_integral_is_two_pi`, carry
 only its trig-circle evidence, and add no hypothesis. The quadratic and cubic wiring is unchanged
 and still exact. All three named turn-integral sorries are genuinely gone (hit 11→8, periapsis
-4→1), with no hidden replacement. The documentation fixes in the two `.chem.py` files are
+4→1), with no hidden replacement. The documentation fixes in the two `.totum.py` files are
 accurate; only sibling `.md` files and the K7-I06 ledger row remain stale, which affects no
 proof.
 

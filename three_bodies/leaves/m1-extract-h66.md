@@ -4,7 +4,7 @@ This is a read-only extraction, not a proof and not a closure. It breaks the exa
 remaining claim of the child **H66** ("A necessary condition on an unbounded
 survivor", note 185 section 7) under parent **H6** ("Keep the barrier as its width
 shrinks") into one-step elementary obligations. It keeps only self-contained
-implications that current chemlean can check, and it names every excluded piece
+implications that current totum can check, and it names every excluded piece
 with the reason it is ineligible. **H66 stays HAND/OPEN and parent H6 stays
 HAND/OPEN.** No node or leaf is closed, no `sorry` is discharged, and no proof
 program is written or edited. This file is new.
@@ -18,7 +18,7 @@ program is written or edited. This file is new.
   **read in full.** This is the directly linked blocker ledger for H66. Its
   inputs S1 to S4 are the four named gaps. Its scalar theorems are the
   cross-references for the rows below.
-- [`r2-g6c-h66-thin-interval-sign-arguments.chem.py`](r2-g6c-h66-thin-interval-sign-arguments.chem.py):
+- [`r2-g6c-h66-thin-interval-sign-arguments.totum.py`](r2-g6c-h66-thin-interval-sign-arguments.totum.py):
   read in full. Twelve scalar theorems; the last holds the four `sorry` S1 to S4.
 - [`r2-g6c-h65-turn-radius-diameter-bound.md`](r2-g6c-h65-turn-radius-diameter-bound.md):
   read for the corollary's conclusion `t_turn >= c1 y` and `y = 1/(p^2 M)` only.
@@ -81,7 +81,7 @@ reciprocal of a positive, or one polynomial identity. A row may cite an earlier
 row in its step. A scalar antecedent that is itself a hand join appears only as
 an explicit hypothesis of a self-contained implication and is listed in the
 dropped section. No row states as a hypothesis the conclusion it is meant to
-prove. The chemlean route is `unknown(...)` with `with given(...): return
+prove. The totum route is `unknown(...)` with `with given(...): return
 show(...)`. The rows use only rational and polynomial order arithmetic. `h_*`,
 `p^4`, `exp` values and the constants are atoms fixed by stated bounds; no
 transcendental identity is evaluated in a row.

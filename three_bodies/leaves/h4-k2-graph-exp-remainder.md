@@ -3,7 +3,7 @@
 Round 4 leaf, kind new-math. It attacks **E1** of
 [r3-k2-graph-exp-small-drift-in-nf-chart](r3-k2-graph-exp-small-drift-in-nf-chart.md), the
 exponential rate the whole k2-graph route turns on. Program:
-[h4-k2-graph-exp-remainder.chem.py](h4-k2-graph-exp-remainder.chem.py) (34 theorems; `--sorries`
+[h4-k2-graph-exp-remainder.totum.py](h4-k2-graph-exp-remainder.totum.py) (34 theorems; `--sorries`
 lists CHART, AVG, IC, E2, E3).
 
 **Status: proved-conditional; strict closure is false.** E1 = `CH-lambda + AVG + one scalar
@@ -330,8 +330,8 @@ arithmetic and the scalar check (sections 2, 8), all scalar-checked by the progr
 
 ## 10. Run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-exp-remainder.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-exp-remainder.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-exp-remainder.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-exp-remainder.totum.py
 
 The first prints the summary line and "not finished (34 theorems; resting 1 on sorry, 28 on
 assumptions)", exit 0. The second lists the five named sorries: CHART, AVG, IC, E2, E3. No float

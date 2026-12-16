@@ -5,7 +5,7 @@ Status: **refuted as stated, corrected statements proved (conditional on named s
 Adversarial check: sound with fixes (wording only). One caveat: the resonant surfaces k.w = l of the
 original text are a countable union of hyperplanes and do contain rational points; the refutation
 concerns the Diophantine exceptional set, which is what a KAM verifier actually needs.
-Program: `t3-negative-energy-zero-measure-exceptional-set.chem.py`
+Program: `t3-negative-energy-zero-measure-exceptional-set.totum.py`
 (`--sorries` lists 6 named sorries: 4 textbook or cited facts, 1 p2 hypothesis, 1 modelling hypothesis).
 
 ## Joins by reading, and sources

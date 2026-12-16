@@ -3,7 +3,7 @@
 Lemma `b4-r-return-return-induction-interface`. Serves node R and node M0 of
 [LEAF_B.md](../../LEAF_B.md) (node R row, node M0 row) and the R-to-t1 join. Kind:
 integration. Residual IDs r-return-r22 (t1 induction interface) and r-return-r23
-(Ret(S1)). Program: `b4-r-return-return-induction-interface.chem.py` (5 theorems, runs,
+(Ret(S1)). Program: `b4-r-return-return-induction-interface.totum.py` (5 theorems, runs,
 no `sorry`; `--sorries` lists nothing).
 
 **Status: proved-conditional.** Two things are shown in full, by hand, with no `sorry`
@@ -34,7 +34,7 @@ Sources, all read in this worktree:
 | Source | Status |
 | --- | --- |
 | [LEAF_B.md](../../LEAF_B.md), nodes R, M0, S, M and the "B to the encounter problems" table | read |
-| [t1-invariant-set-induction.md](t1-invariant-set-induction.md) and `.chem.py` | read in full; the template (Theorem A, B, sections 1 to 5) |
+| [t1-invariant-set-induction.md](t1-invariant-set-induction.md) and `.totum.py` | read in full; the template (Theorem A, B, sections 1 to 5) |
 | [o1-rational-peak-obstruction.md](o1-rational-peak-obstruction.md) | read in full; Claim 1, Theorem A (trichotomy), Lemma B |
 | [m0-dichotomy-last-trip.md](m0-dichotomy-last-trip.md) | read in full; the turn/trip split and the opening leg |
 | [m0-confinement-bound.md](m0-confinement-bound.md) | read in full; diameter below `S1 + a` |
@@ -42,7 +42,7 @@ Sources, all read in this worktree:
 | [r2-hypotheses-at-later-crossings.md](r2-hypotheses-at-later-crossings.md) | read; what node R needs at later crossings |
 | [r2-g1-drift-hyperbolic-and-no-return.md](r2-g1-drift-hyperbolic-and-no-return.md) | read; the `R -> infinity` (escape) corner |
 | [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 5 | read; the r-return residual index |
-| `the_end_state.chem.py`, `fact_what_is_left.chem.py` | header and the named theorems, read (not re-proved) |
+| `the_end_state.totum.py`, `fact_what_is_left.totum.py` | header and the named theorems, read (not re-proved) |
 
 Hand joins (no program checks them), inherited from t1 section "Joins":
 
@@ -289,13 +289,13 @@ Not shown:
 * No rational start is decided, and no node is closed. In particular this leaf does not show
   that any `x0` admits, nor that `K` is nonempty beyond the start.
 
-## 10. chemlean
+## 10. totum
 
-`uv run chemlean three_bodies/leaves/b4-r-return-return-induction-interface.chem.py` prints
+`uv run totum three_bodies/leaves/b4-r-return-return-induction-interface.totum.py` prints
 
     ok (5 theorems; resting 4 on assumptions)
 
-`uv run chemlean --sorries` on the same file lists nothing: the program has no `sorry`. The
+`uv run totum --sorries` on the same file lists nothing: the program has no `sorry`. The
 five theorems are the arithmetic of sections 3, 4 and 6 in exact rational form: the trip
 cover (`the_trips_cover_all_time`), the distance sandwich
 (`the_diameter_is_within_the_far_distance`), the energy gap

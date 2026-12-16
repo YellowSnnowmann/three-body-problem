@@ -1,7 +1,7 @@
 # Rational points on thin sets (T3, round 2, g9)
 
 Serves node T3 of [LEAF_B.md](../../LEAF_B.md), kind new-math. Program:
-[r2-g9-t3-rational-points-on-thin-sets.chem.py](r2-g9-t3-rational-points-on-thin-sets.chem.py).
+[r2-g9-t3-rational-points-on-thin-sets.totum.py](r2-g9-t3-rational-points-on-thin-sets.totum.py).
 
 ## Status
 

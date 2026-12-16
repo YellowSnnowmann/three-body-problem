@@ -75,11 +75,11 @@ def test_kantorovich_refuses_a_slope_that_is_too_flat() -> None:
 @pytest.fixture
 def named(monkeypatch: pytest.MonkeyPatch) -> dict[str, object]:
     """The functions of `for_ever_fence_named`, without checking its theorems (that takes long)."""
-    import chemlean
+    import totum
 
-    monkeypatch.setattr(chemlean, "use", lambda name: None)
-    monkeypatch.setattr(chemlean, "theorem", lambda claim: claim)
-    return runpy.run_path(str(HERE / "for_ever_fence_named.chem.py"))
+    monkeypatch.setattr(totum, "use", lambda name: None)
+    monkeypatch.setattr(totum, "theorem", lambda claim: claim)
+    return runpy.run_path(str(HERE / "for_ever_fence_named.totum.py"))
 
 
 def test_a_point_agrees_with_the_200_bit_stepper_of_the_named_start(

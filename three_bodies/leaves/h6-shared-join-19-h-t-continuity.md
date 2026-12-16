@@ -1,6 +1,6 @@
 # h6-shared-join-19-h-t-continuity: `t` is smooth along the image orbit
 
-Shared join **H-T-SMOOTH** (an analytic rule, not a chemlean rule). It closes, once, the read
+Shared join **H-T-SMOOTH** (an analytic rule, not a totum rule). It closes, once, the read
 join the consumer states as: *continuity of `t` along the image orbit on the whole safe prefix
 (`Phi` a diffeomorphism on its chart, note 185 section 2)*. The statement proved here is the
 stronger regularity claim:
@@ -16,7 +16,7 @@ a sub-band.
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step is
 shown below. There is no `sorry`, no open reduction, and no *new* read join. The one base is
 standard analysis (B1 to B3 below): composition of `C^k` maps is `C^k`, and an analytic vector
-field has an analytic local flow whose time-one map is a local diffeomorphism. Chemlean cannot
+field has an analytic local flow whose time-one map is a local diffeomorphism. Totum cannot
 check either statement, exactly as it cannot check the analysis base of the other shared joins.
 The only tree statements used are the *setting* of the cluster: the source's uniform chart bounds
 (note 185 section 2) and the definition of the object `Phi` (J-xi's J-object). The regularity
@@ -102,8 +102,8 @@ Each is one instance: `t` composed with the inverse chart map along an exact orb
   [h313-traverse-extraction](h313-traverse-extraction.md) section 5. **Read** for the form of the
   same statement.
 * [H-CLOSURE](H-CLOSURE.md) section 1 and the strict closure rule. **Read.**
-* The chemlean language spec [language.md](../../../chemlean/docs/specs/language.md) and
-  [every-case.md](../../../chemlean/docs/specs/every-case.md). **Read**, to write the program.
+* The totum language spec [language.md](../../../totum/docs/specs/language.md) and
+  [every-case.md](../../../totum/docs/specs/every-case.md). **Read**, to write the program.
 * No outside paper. No float run.
 
 ## Joins made by reading
@@ -280,12 +280,12 @@ claim of any leaf. No Cauchy estimate is used here.
   bounds, the consumer's own hypothesis) and the definition of `Phi` (J-xi's J-object). No leaf
   or note is a premise for the regularity being proved.
 * **No open reduction:** the proof is not reduced to another open obligation.
-* **The exact blocker to strict closure:** B1 to B3 are analytic facts. Chemlean's rules (exact
+* **The exact blocker to strict closure:** B1 to B3 are analytic facts. Totum's rules (exact
   arithmetic, `given`/`show`, the estimate rules) cannot state "composition of `C^k` maps is
   `C^k`" or "an analytic vector field has an analytic flow". This is the same analysis-base bar
   that [H-CLOSURE](H-CLOSURE.md) applies to the k7 clock family and that the companion shared
-  joins 5, 6 and 7 record for their own base. No chemlean rule is proposed: a rule for analytic
-  functions or flows would belong in chemlean, with its part in `certificates.py`, its tests and
+  joins 5, 6 and 7 record for their own base. No totum rule is proposed: a rule for analytic
+  functions or flows would belong in totum, with its part in `certificates.py`, its tests and
   an ADR, and is a separate change outside this leaf.
 
 The residual is not a mathematical gap in the statement. It is the tree's rule that an unshown
@@ -294,7 +294,7 @@ analysis base bars strict closure.
 ## H. Checks
 
 The companion program
-[h6-shared-join-19-h-t-continuity.chem.py](h6-shared-join-19-h-t-continuity.chem.py) checks only
+[h6-shared-join-19-h-t-continuity.totum.py](h6-shared-join-19-h-t-continuity.totum.py) checks only
 finite exact algebra: the exterior radial derivative and injectivity, the affine `t`, `1/p^2 != 0`
 for `p > 0`, the implicit derivative of `I_inf`, the near-identity expansion, the chain-rule
 shadow, and the determinant and scaling shadows of the composite. It proves no continuity or flow
@@ -302,18 +302,18 @@ statement; those are the hand proof above. No float is used.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-19-h-t-continuity.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-19-h-t-continuity.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-19-h-t-continuity.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-19-h-t-continuity.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-19-h-t-continuity.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-19-h-t-continuity.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-19-h-t-continuity.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-19-h-t-continuity.totum.py
 
 Results (this pass):
 
-    h6-shared-join-19-h-t-continuity.chem.py: ok (9 theorems; resting 6 on assumptions)
-    h6-shared-join-19-h-t-continuity.chem.py: ok (9 theorems; resting 6 on assumptions)   [--sorries]
+    h6-shared-join-19-h-t-continuity.totum.py: ok (9 theorems; resting 6 on assumptions)
+    h6-shared-join-19-h-t-continuity.totum.py: ok (9 theorems; resting 6 on assumptions)   [--sorries]
     All checks passed!                       [ruff check]
     1 file already formatted                 [ruff format --check]
 
 `--sorries` lists no `sorry`. The six theorems "resting on assumptions" are the ones with `given`
 hypotheses; those are the hypotheses of the algebraic shadows, not unproven steps. `--sorries` on
-`general_theorem.chem.py` was not run: this leaf edits no file that program imports.
+`general_theorem.totum.py` was not run: this leaf edits no file that program imports.

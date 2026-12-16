@@ -3,7 +3,7 @@
 Group `s2-tail`, core problem c5-s2tail, strategy B (margins at turns, not at switches).
 Kind: textbook core, tractability 2/5. Covers residual ids **s2-tail-r13** (B1 far
 geometry), **-r14** (B2 turn margin) and **-r15** (B3 admission).
-Program: `b4-s2-tail-turn-margin-core.chem.py`.
+Program: `b4-s2-tail-turn-margin-core.totum.py`.
 
 **Status: proved-conditional.** The whole algebraic core is shown by the program
 (B1, the one radius, the two widths, the strict-pair section, the scalar RR'' identity,
@@ -78,7 +78,7 @@ checks the algebra; section 3 lists what is `given`, and section 8 is the one ha
 
 These are the inputs of the leaf. The program checks their *consequences*; none is a
 gap in the program's argument, and each is a definitional fact of the setting or an
-elementary fact that lives outside chemlean.
+elementary fact that lives outside totum.
 
 **Model inputs (definitional — the Jacobi change of variables).**
 
@@ -281,17 +281,17 @@ Strict closure needs every step shown with no `sorry`, no read-only join and no 
 reduction. Three separate things stand in the way, and each is intrinsic rather than a
 lack of effort:
 
-1. **The phase walk `J7` is not a `rates` motion.** chemlean follows a motion with
+1. **The phase walk `J7` is not a `rates` motion.** totum follows a motion with
    `lasts`/`event`, which fix one rate formula for a whole path: "a force that changes when
    a body crosses a line cannot" be written, because an `if` on unknowns picks one formula
    once (`docs/specs/cases.md`). The walk's governing inequality for `J'` changes when `r`
    crosses the *moving* level `b_t = (1 + sigma) a_t`, and the walk is a case analysis over
-   *which* phase comes next. No chemlean construct represents a piecewise sign walk, and
+   *which* phase comes next. No totum construct represents a piecewise sign walk, and
    none of `lasts`, `event`, `happens`, `reaches`, `joined` applies. So `J7` is a genuine
    hand proof.
-2. **The model inputs M1–M4 are not expressible.** chemlean has no differentiation and no
+2. **The model inputs M1–M4 are not expressible.** totum has no differentiation and no
    vectors, so the Jacobi change of variables, the splits and the RR'' identity cannot be
-   derived inside a `*.chem.py`. They are the setting, and enter as `given` hypotheses. A
+   derived inside a `*.totum.py`. They are the setting, and enter as `given` hypotheses. A
    library program stating them does not exist to `use`.
 3. **The S1 test is another node.** The word "admitted" is the S1 launch test, and its
    excursion theorem is node S1's. This leaf is careful to rest its claim on the S1 *rows*
@@ -333,13 +333,13 @@ bounded window; the decision `sup R_n < infinity` (Q_II) remains the open core.
 ## 14. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-turn-margin-core.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-turn-margin-core.chem.py
-uv run ruff check three_bodies/leaves/b4-s2-tail-turn-margin-core.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-turn-margin-core.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-turn-margin-core.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-turn-margin-core.totum.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-turn-margin-core.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-turn-margin-core.totum.py
 ```
 
-`uv run chemlean` reports: no false theorem or assertion, and
+`uv run totum` reports: no false theorem or assertion, and
 
     not finished (26 theorems; resting 2 on sorry, 21 on assumptions)
 
@@ -349,4 +349,4 @@ listed in section 3, not hidden. The 2 "on sorry" are the four-phase walk and th
 theorem that uses it. `--sorries` lists one gap,
 `the_four_phase_walk_reaches_d1_within_T_spin`, `waiting for` `the_turn_margin_core`.
 `ruff check` and `ruff format --check` pass. No float run. Only the two files of this leaf
-were written; no old leaf or chemlean file was edited, and nothing was committed.
+were written; no old leaf or totum file was edited, and nothing was committed.

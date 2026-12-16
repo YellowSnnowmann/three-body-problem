@@ -13,10 +13,10 @@ spin certificate, the two sign conditions at the equality face, and the exact ob
 The child is **neither proved nor refuted**, and no attempt closes it. Nothing below weakens the
 claim, widens a bound, or drops a case.
 
-Program: [the checks](b6-focus-p-p3.chem.py). It has 36 theorems: 24 rest on scalar `given`
+Program: [the checks](b6-focus-p-p3.totum.py). It has 36 theorems: 24 rest on scalar `given`
 hypotheses, and six are the named open inputs, written as `sorry`. It proves no dynamical
 statement.
-`uv run chemlean three_bodies/leaves/b6-focus-p-p3.chem.py` prints
+`uv run totum three_bodies/leaves/b6-focus-p-p3.totum.py` prints
 `b6-focus-p-p3: P3 is NOT closed. ... 6 named sorries.` and
 `not finished (36 theorems; resting 6 on sorry, 24 on assumptions)`.
 
@@ -211,14 +211,14 @@ independent of P2's `Delta = 0`.
 On 2026-12-13, in this worktree:
 
 ```text
-uv run chemlean three_bodies/leaves/b6-focus-p-p3.chem.py
+uv run totum three_bodies/leaves/b6-focus-p-p3.totum.py
   -> b6-focus-p-p3: P3 is NOT closed. ... 6 named sorries.
      not finished (36 theorems; resting 6 on sorry, 24 on assumptions)     exit 0
-uv run chemlean --sorries three_bodies/leaves/b6-focus-p-p3.chem.py
+uv run totum --sorries three_bodies/leaves/b6-focus-p-p3.totum.py
   -> lists exactly: the limit binary and element convergence, H_avg, D and the octupole,
      the circular forced eccentricity, the certified prefix, the computable separation
-uv run ruff check three_bodies/leaves/b6-focus-p-p3.chem.py        -> All checks passed!
-uv run ruff format --check three_bodies/leaves/b6-focus-p-p3.chem.py -> 1 file already formatted
+uv run ruff check three_bodies/leaves/b6-focus-p-p3.totum.py        -> All checks passed!
+uv run ruff format --check three_bodies/leaves/b6-focus-p-p3.totum.py -> 1 file already formatted
 ```
 
 The three attempts were re-run: a1 `ok (13 theorems; resting 13 on assumptions)`, no sorry;
@@ -226,7 +226,7 @@ a2 `ok (21 theorems; resting 20 on assumptions)`, no sorry; a3 `not finished (32
 resting 6 on sorry, 21 on assumptions)`. Ruff and format pass on all three. The canonical
 program re-checks the a2 and a3 algebra and adds the factorisation, the small-spin consistency
 statement, and the oddness witness; its 24 "on assumptions" are the `given` hypotheses of the
-scalar lemmas, not premises about the three-body problem. `general_theorem.chem.py` was not
+scalar lemmas, not premises about the three-body problem. `general_theorem.totum.py` was not
 changed, so its `--sorries` was not run.
 
 ## 7. Sources, read status, and joins

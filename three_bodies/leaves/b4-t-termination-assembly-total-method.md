@@ -3,7 +3,7 @@
 Group **t-termination** of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10 (residual **r1**, "the total
 method") and group **x-integration** of section 11 (residuals **r1-r10**, "the nine assembly
 implications plus the H interface"). Kind: integration / cross-node assembly. Program:
-[b4-t-termination-assembly-total-method.chem.py](b4-t-termination-assembly-total-method.chem.py)
+[b4-t-termination-assembly-total-method.totum.py](b4-t-termination-assembly-total-method.totum.py)
 (39 theorems; `--sorries` lists 11 direct sites, 12 resting on `sorry`, 6 on assumptions).
 
 **Status: reduced. `strict_closed = false`.** The assembly is proved to be a
@@ -29,8 +29,8 @@ and the first pass of this stem.
 | `CORE-c4-t3.md` (whole); `c4-t3-s3-l1-collapse-off-strata.md` (whole) | **read** |
 | `t2-dovetail-semidecision.md`; `t2-finite-checkability-of-witnesses.md` | **read** |
 | `r2-g9-t3-chazy-partition.md`; `r2-g9-t3-coverage-reduction.md` | **read** |
-| `t1-hypothesis-ledger.md`; `three_bodies/general_theorem.chem.py` (the sole `sorry`, line 328) | **read** |
-| `worktrees/chemlean/docs/specs/language.md` and `every-case.md` (next to this worktree) | read in part |
+| `t1-hypothesis-ledger.md`; `three_bodies/general_theorem.totum.py` (the sole `sorry`, line 328) | **read** |
+| `worktrees/totum/docs/specs/language.md` and `every-case.md` (next to this worktree) | read in part |
 | `b4-x-integration-*`, `b4-f-foundations-parent-d-assembly`, `b4-t-termination-b4-exact-parent-*` | read (first pass) |
 | Rogers, Sipser (recursion theory); Chazy 1922; Marchal-Saari 1976; McGehee; Herman; GMPS; Julliard-Tosel | **quoted, not read.** Nothing here rests on them |
 
@@ -265,17 +265,17 @@ Nothing here weakens a theorem, widens a bound, drops a case, or treats a refuta
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-t-termination-assembly-total-method.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-assembly-total-method.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-t-termination-assembly-total-method.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-assembly-total-method.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-assembly-total-method.chem.py
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-assembly-total-method.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-assembly-total-method.totum.py
+uv run totum --evidence three_bodies/leaves/b4-t-termination-assembly-total-method.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-assembly-total-method.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-assembly-total-method.totum.py
+uv run totum --sorries three_bodies/general_theorem.totum.py
 ```
 
 Recorded exactly:
 
-* `chemlean`: `not finished (39 theorems; resting 12 on sorry, 6 on assumptions)`, no error.
+* `totum`: `not finished (39 theorems; resting 12 on sorry, 6 on assumptions)`, no error.
 * `--sorries` lists exactly eleven direct sites: `T1_soundness_S_plus`, `T2_textbook_checker_lemmas`,
   `T2_existence_of_witnesses`, `T3_coverage`, `the_two_covers`, `the_sandwich_joins`,
   `bounded_diameter_returns`, `the_five_clearance_rows_and_lemma_U`, `the_three_body_flow_layer`,
@@ -291,8 +291,8 @@ Recorded exactly:
   (`the_total_method_is_assembled_from_the_nodes`, which also rests on `sorry`). The named `sorry`s
   are as listed.
 * `ruff check`: All checks passed. `ruff format --check`: already formatted.
-* `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: the parent is only run, never
+* `uv run totum --sorries three_bodies/general_theorem.totum.py`: the parent is only run, never
   edited; its sole `sorry` is `what_is_left_is_open` at line 328.
 
 No float run is used for any claim. `pytest` and the full checks belong to the final judge. No
-chemlean file and no old leaf was edited; only the two files of this stem were written.
+totum file and no old leaf was edited; only the two files of this stem were written.

@@ -1,7 +1,7 @@
 # s2-compact-spin-bootstrap: ba63d6b4 feature retry
 
-Date: 2026-12-14. Target: `three_bodies/leaves/s2-compact-spin-bootstrap.chem.py` and
-`s2-compact-spin-bootstrap.md`. Editable chemlean checkout: `../chemlean` at
+Date: 2026-12-14. Target: `three_bodies/leaves/s2-compact-spin-bootstrap.totum.py` and
+`s2-compact-spin-bootstrap.md`. Editable totum checkout: `../totum` at
 `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`, "Merge pull request #129 from
 tinyhumansai/gap-vectors"). Features under test: `vectors`, `encloses`, `hits`. Scope: the two
 open obligations of this leaf, the spin-rate / Jacobi equation step (J1) and the continuation /
@@ -12,7 +12,7 @@ claims. Run inside `worktrees/h-polar-leaves`.
 
 **Blocked. No sorry was removed. No CANDIDATE STRICT result.** At `ba63d6b4` the two `sorry`
 theorems cannot be stated and proved without weakening, widening, dropping a case, or
-substituting an example. The `.chem.py` is unchanged: 5 assertions, 13 theorems, the same 3
+substituting an example. The `.totum.py` is unchanged: 5 assertions, 13 theorems, the same 3
 resting on `sorry`, the same 9 on assumptions. The `.md` is unchanged. Only this retry file was
 written. The child stays proved-conditional and non-strict.
 
@@ -25,14 +25,14 @@ None reaches either sorry:
 | `the_set_of_good_times_is_open_and_closed` (J3) | that `A_t = {t : all gaps >= d on [t0,t] and the solution exists}` is nonempty, closed and open in `I`, so `A_t = I`, and that the solution extends while the gaps stay `>= d` | `encloses` | `encloses` takes polynomial rates only and one exact numeric start and time; the three-body force has a division and a root and is refused, and no rule states a clopen-subset continuation for an arbitrary motion |
 | (the same) | a first hit at a deadline | `hits` | `hits` shows one zero of a level that rises at a fixed positive rate; it says nothing of existence or extension of the motion and nothing of a set of times, so it is apart from J3 |
 
-## Chemlean commit and exact outputs
+## Totum commit and exact outputs
 
-Editable checkout `../chemlean` (the dependency in `pyproject.toml`):
+Editable checkout `../totum` (the dependency in `pyproject.toml`):
 
 ```
-$ git -C /home/ubuntu/work/chemlean rev-parse HEAD
+$ git -C /home/ubuntu/work/totum rev-parse HEAD
 ba63d6b472512d7cc275e7849c7aa8d76eb9db83
-$ git -C /home/ubuntu/work/chemlean log --oneline -1
+$ git -C /home/ubuntu/work/totum log --oneline -1
 ba63d6b4 Merge pull request #129 from tinyhumansai/gap-vectors
 ```
 
@@ -40,28 +40,28 @@ Its only working-tree entry is the untracked `.claude/worktrees/`, not code. Com
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, exact output:
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-compact-spin-bootstrap.chem.py
+$ uv run totum three_bodies/leaves/s2-compact-spin-bootstrap.totum.py
 E_cap = 19  sigma^2 = 29/100  K'', K', K = 800 16000 640000
 certified time at s0 = 1: Theta <= (1 - sigma) / K'' with sigma^2 = 29/100
-three_bodies/leaves/s2-compact-spin-bootstrap.chem.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
+three_bodies/leaves/s2-compact-spin-bootstrap.totum.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-compact-spin-bootstrap.chem.py
+$ uv run totum --sorries three_bodies/leaves/s2-compact-spin-bootstrap.totum.py
 E_cap = 19  sigma^2 = 29/100  K'', K', K = 800 16000 640000
 certified time at s0 = 1: Theta <= (1 - sigma) / K'' with sigma^2 = 29/100
-three_bodies/leaves/s2-compact-spin-bootstrap.chem.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
-  three_bodies/leaves/s2-compact-spin-bootstrap.chem.py:192: theorem 'the_set_of_good_times_is_open_and_closed'
+three_bodies/leaves/s2-compact-spin-bootstrap.totum.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
+  three_bodies/leaves/s2-compact-spin-bootstrap.totum.py:192: theorem 'the_set_of_good_times_is_open_and_closed'
     to show: J3: continuity argument (open and closed in I) and extension of the solution while the gaps are bounded below; read, not checked
     waiting for it: theorem 'the_whole_chain_for_all_three_pairs'
-  three_bodies/leaves/s2-compact-spin-bootstrap.chem.py:201: theorem 'the_spin_rate_is_the_tide_in_the_plane'
+  three_bodies/leaves/s2-compact-spin-bootstrap.totum.py:201: theorem 'the_spin_rate_is_the_tide_in_the_plane'
     to show: J1: the equations of motion for the relative vector; the vector step to Lemma T
     waiting for it: theorem 'the_whole_chain_for_all_three_pairs'
 exit=0
 
-$ uv run chemlean --proofs /tmp/s2-compact-spin-bootstrap-ba63-proofs.json three_bodies/leaves/s2-compact-spin-bootstrap.chem.py
+$ uv run totum --proofs /tmp/s2-compact-spin-bootstrap-ba63-proofs.json three_bodies/leaves/s2-compact-spin-bootstrap.totum.py
 E_cap = 19  sigma^2 = 29/100  K'', K', K = 800 16000 640000
 certified time at s0 = 1: Theta <= (1 - sigma) / K'' with sigma^2 = 29/100
-three_bodies/leaves/s2-compact-spin-bootstrap.chem.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
+three_bodies/leaves/s2-compact-spin-bootstrap.totum.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
 /tmp/s2-compact-spin-bootstrap-ba63-proofs.json: ok (10 theorems about every case, checked again)
 exit=0
 ```
@@ -100,38 +100,38 @@ pieces that the extraction ledger `m1-extract-s2-compact-spin-bootstrap.md` had 
 external analysis (its D1) are now mechanically checked:
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_vectors_jacobi.chem.py
-/tmp/s2probe/s2spin_vectors_jacobi.chem.py: ok (1 theorems)
+$ uv run totum /tmp/s2probe/s2spin_vectors_jacobi.totum.py
+/tmp/s2probe/s2spin_vectors_jacobi.totum.py: ok (1 theorems)
 ```
 
 This is the kinematic Jacobi identity: `d/dt (q x v) = q x a` componentwise, when `q' = v` and
 `v' = a`.
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_central_cancel.chem.py
-/tmp/s2probe/s2spin_central_cancel.chem.py: ok (1 theorems)
+$ uv run totum /tmp/s2probe/s2spin_central_cancel.totum.py
+/tmp/s2probe/s2spin_central_cancel.totum.py: ok (1 theorems)
 ```
 
 This is the cancellation: if the acceleration is `lam q + t` (a pull parallel to `q` plus a
 tide `t`), then `d/dt (q x v) = q x t`, componentwise.
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_cauchy_sqrt.chem.py
-/tmp/s2probe/s2spin_cauchy_sqrt.chem.py: ok (1 theorems)
+$ uv run totum /tmp/s2probe/s2spin_cauchy_sqrt.totum.py
+/tmp/s2probe/s2spin_cauchy_sqrt.totum.py: ok (1 theorems)
 ```
 
 This is Cauchy-Schwarz in root form: `dot(u, v) <= sqrt(norm_squared(u)) sqrt(norm_squared(v))`.
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_cross_norm.chem.py
-/tmp/s2probe/s2spin_cross_norm.chem.py: ok (1 theorems)
+$ uv run totum /tmp/s2probe/s2spin_cross_norm.totum.py
+/tmp/s2probe/s2spin_cross_norm.totum.py: ok (1 theorems)
 ```
 
 This is `sqrt(norm_squared(cross(q, t))) <= sqrt(norm_squared(q)) sqrt(norm_squared(t))`.
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_reverse_triangle.chem.py
-/tmp/s2probe/s2spin_reverse_triangle.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/s2probe/s2spin_reverse_triangle.totum.py
+/tmp/s2probe/s2spin_reverse_triangle.totum.py: ok (1 theorems; resting 1 on assumptions)
 ```
 
 This is the reverse triangle in time: with `S = |v|` held as a nonneg unknown pinned by
@@ -141,8 +141,8 @@ sqrt(norm_squared(v'))`. So the length grows no faster than the speed.
 A root rate on a positively marked unknown is also accepted:
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_root_rate.chem.py
-/tmp/s2probe/s2spin_root_rate.chem.py: ok (1 theorems)
+$ uv run totum /tmp/s2probe/s2spin_root_rate.totum.py
+/tmp/s2probe/s2spin_root_rate.totum.py: ok (1 theorems)
 ```
 
 This is `change(sqrt(x), [(x, v)]) == v / (2 sqrt(x))` for `x` marked `above=0`.
@@ -153,16 +153,16 @@ bodies, gap lengths `a, b, r` pinned by `a^2 = |x_c - x_i|^2` and so on, the exa
 cancellation identity is refused by the prover's search:
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_full_rate_identity.chem.py
-/tmp/s2probe/s2spin_full_rate_identity.chem.py:29: error: no case was found in which '2 x1 c1 - x1^2 + ... + a^2 == 0' and '... + b^2 == 0' and '... + r^2 == 0'. If there is one, name it with example=[x == 2, ...], with a number for each unknown
+$ uv run totum /tmp/s2probe/s2spin_full_rate_identity.totum.py
+/tmp/s2probe/s2spin_full_rate_identity.totum.py:29: error: no case was found in which '2 x1 c1 - x1^2 + ... + a^2 == 0' and '... + b^2 == 0' and '... + r^2 == 0'. If there is one, name it with example=[x == 2, ...], with a number for each unknown
 exit=1
 ```
 
 The full absolute bound `|d(n|q x v|)/dt| <= n G m_c r |g(u) - g(w)|` is refused the same way:
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_full_rate_bound.chem.py
-/tmp/s2probe/s2spin_full_rate_bound.chem.py:40: error: no case was found in which '... + a^2 == 0' and '... + b^2 == 0' and '... + r^2 == 0' and '... + S^2 == 0'. If there is one, name it with example=[x == 2, ...], with a number for each unknown
+$ uv run totum /tmp/s2probe/s2spin_full_rate_bound.totum.py
+/tmp/s2probe/s2spin_full_rate_bound.totum.py:40: error: no case was found in which '... + a^2 == 0' and '... + b^2 == 0' and '... + r^2 == 0' and '... + S^2 == 0'. If there is one, name it with example=[x == 2, ...], with a number for each unknown
 exit=1
 ```
 
@@ -178,8 +178,8 @@ numeric time, a unique motion exists, stays in checked Picard boxes, and meets `
 moment and `goal` at the end. Its rates must be polynomials. The three-body force is not:
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_encloses_nonpoly.chem.py
-/tmp/s2probe/s2spin_encloses_nonpoly.chem.py:9: error: a rate is a polynomial here, with no division or root
+$ uv run totum /tmp/s2probe/s2spin_encloses_nonpoly.totum.py
+/tmp/s2probe/s2spin_encloses_nonpoly.totum.py:9: error: a rate is a polynomial here, with no division or root
 exit=1
 ```
 
@@ -196,8 +196,8 @@ below zero and rises at a fixed positive rate hits exactly zero by the deadline 
 resting on assumptions):
 
 ```
-$ uv run chemlean /tmp/s2probe/s2spin_hits.chem.py
-/tmp/s2probe/s2spin_hits.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/s2probe/s2spin_hits.totum.py
+/tmp/s2probe/s2spin_hits.totum.py: ok (1 theorems; resting 1 on assumptions)
 ```
 
 This is apart from both sorries. J3 is not a first hit of a rising level: it is existence, clopen
@@ -292,11 +292,11 @@ Recorded explicitly, unweakened:
 
 **Blocked for `vectors` with `change`, for `encloses`, and for `hits`.** Both sorries are left
 exactly as they were, so no sorry was removed, nothing is promoted, and nothing is CANDIDATE
-STRICT even pending a chemlean follow-up PR. The target `.chem.py` and `.md` are unchanged;
-theorem counts, sorries, assumptions, parents, other leaves, chemlean and config are unchanged.
+STRICT even pending a totum follow-up PR. The target `.totum.py` and `.md` are unchanged;
+theorem counts, sorries, assumptions, parents, other leaves, totum and config are unchanged.
 Only this retry file was written. The child remains proved-conditional and non-strict.
 
-Sources read: chemlean ADRs 36, 41, 42, 43; `docs/specs/vectors.md`, `flows.md`, `first-hits.md`,
-`exp-log.md`, `language.md`; `src/chemlean/prover.py` (`change`, `_is_plain`); this leaf's
-`.chem.py` and `.md`; and `m1-extract-s2-compact-spin-bootstrap.md` for the J1/D1-D7 ledger ids.
+Sources read: totum ADRs 36, 41, 42, 43; `docs/specs/vectors.md`, `flows.md`, `first-hits.md`,
+`exp-log.md`, `language.md`; `src/totum/prover.py` (`change`, `_is_plain`); this leaf's
+`.totum.py` and `.md`; and `m1-extract-s2-compact-spin-bootstrap.md` for the J1/D1-D7 ledger ids.
 No paper was read. The probe programs live under `/tmp/s2probe/` and were not added to the leaf.

@@ -119,9 +119,9 @@ def test_diameter_proofs():
     names = ("b_tidal_work", "b_half_turn", "b_no_long_ascent")
     result = subprocess.run(
         [
-            str(Path(sys.executable).parent / "chemlean"),
+            str(Path(sys.executable).parent / "totum"),
             "--sorries",
-            *(f"{name}.chem.py" for name in names),
+            *(f"{name}.totum.py" for name in names),
         ],
         cwd=HERE,
         capture_output=True,
@@ -129,4 +129,4 @@ def test_diameter_proofs():
         check=True,
     )
     for name in names:
-        assert f"{name}.chem.py: ok" in result.stdout, result.stdout
+        assert f"{name}.totum.py: ok" in result.stdout, result.stdout

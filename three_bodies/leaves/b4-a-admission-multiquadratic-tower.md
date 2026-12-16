@@ -4,7 +4,7 @@ Serves node **A** of [LEAF_B.md](../../../LEAF_B.md) (exact input and decidable 
 Carries inventory residuals `a-admission-r3` and `a-admission-r4` of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 2: the a3 multiquadratic span/basis correction and
 the a4 tower induction. The program is
-[b4-a-admission-multiquadratic-tower.chem.py](b4-a-admission-multiquadratic-tower.chem.py).
+[b4-a-admission-multiquadratic-tower.totum.py](b4-a-admission-multiquadratic-tower.totum.py).
 
 **Status: proved-conditional.** Everything below is shown by hand, and every local law and the
 finitely many cases are machine-checked. The one open condition is the dependency **INDEP**
@@ -301,8 +301,8 @@ and the internal proof of the dependency leaf.
 ## 7. Run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-multiquadratic-tower.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-multiquadratic-tower.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-multiquadratic-tower.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-multiquadratic-tower.totum.py
 ```
 
 The first prints the D-basis sizes `[1, 2, 4, 8]`, the depth-2 Kepler comparison, and the

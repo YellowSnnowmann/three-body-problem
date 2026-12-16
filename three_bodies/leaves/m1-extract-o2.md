@@ -8,8 +8,8 @@ edited. This file adds one new ledger and closes nothing.
 Child **O2** of parent **O** in [LEAF_B.md](../../LEAF_B.md): "The returns of O1: for every bound
 prove some return peak exceeds it." Read for this extraction: `LEAF_B.md`; the child leaf
 `b4-o-oscillatory-a5-peak-divergence.md` and its program
-`b4-o-oscillatory-a5-peak-divergence.chem.py`; and the one directly linked dependency ledger
-`o6-peaks-diverge-along-cycle.md`, which consumes the child's J1 and J2. [o6's program](o6-peaks-diverge-along-cycle.chem.py) was not re-read line by line; only the md's statement of what it
+`b4-o-oscillatory-a5-peak-divergence.totum.py`; and the one directly linked dependency ledger
+`o6-peaks-diverge-along-cycle.md`, which consumes the child's J1 and J2. [o6's program](o6-peaks-diverge-along-cycle.totum.py) was not re-read line by line; only the md's statement of what it
 delegates to this child. `K3-K4-MICRO-LEDGER.md` and `m1-extract-t.md` were read for form only.
 Notes 41, 37, 38, 39, 143, 142 and the other leaves named in the child are **not opened here**;
 nothing eligible rests on them. No float run and no numerical evidence is used.
@@ -38,7 +38,7 @@ exceeds `B`. The child's route is:
 
 A row is **ELIGIBLE** only if it is a self-contained finite implication of substitution, linear or
 polynomial algebra, order, division by a positive quantity, or a finite induction, that current
-chemlean can check (the existing `@theorem` blocks named in the route column check the same finite
+totum can check (the existing `@theorem` blocks named in the route column check the same finite
 claims, or the identical step through `repeats`). A row is **DROPPED** if it needs A06
 (definite integral / FTC2), A15 (symbolic trigonometry), the wave-integral composition, a cited
 mathematical source, an unproved read-only join, external analysis, or numerical evidence.
@@ -70,7 +70,7 @@ No new program is written; the route column names the existing theorem that chec
 
 ### Case r16: the binding at the peak
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | O2-M01 | `h2 = M*M*K`, `K = V*V`, `M > 0`. | `h2/(M*M) = K`. | Substitute `K` for `V*V` into `h2`, then divide the identity by `M*M > 0`. | `the_turn_speed_is_all_tangential`. | outer speed is all tangential. |
 | O2-M02 | `beta = 1/M - K/2`, `h2/(M*M) = K`. | `beta = 1/M - h2/(2*M*M)`. | Replace `K` by `h2/(M*M)` and combine `(1/2)*(h2/(M*M))` into `h2/(2*M*M)`. | `the_binding_is_the_flipped_energy`. | the binding formula (1). |
@@ -79,7 +79,7 @@ No new program is written; the route column names the existing theorem that chec
 
 ### Case r17: the visit sandwich
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | O2-M05 | `2*b*M*M = 2*M - j`, `j >= 0`, `M > 0`. | `b*M <= 1`. | `j >= 0` gives `2*b*M*M <= 2*M`; divide by `2*M > 0` to get `b*M <= 1`. | `the_binding_is_at_most_one_over_the_peak`. | upper sandwich. |
 | O2-M06 | `2*b*M*M = 2*M - j`, `j <= H2`, `M >= S`, `S > 2*H2`. | `b*M >= 3/4`. | `S > 2 H2` and `M >= S` give `2*j <= M`; so `2*b*M*M >= 2*M - M/2 = 3*M/2`; divide by `2*M`. | `the_binding_is_at_least_three_quarters_over_the_peak`. | lower sandwich, constant `3/4`. |
@@ -88,7 +88,7 @@ No new program is written; the route column names the existing theorem that chec
 
 ### Case r18-arithmetic: contraction to growth
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | O2-M09 | `lam = 3*mu/4`, `mu > 4/3`. | `lam > 1`. | Multiply `mu > 4/3` by `3/4 > 0`. | `mu_above_four_thirds_gives_lambda_above_one`. | threshold. |
 | O2-M10 | `lam = 3*mu/4`, `lam > 1`. | `mu > 4/3`. | Multiply `lam > 1` by `4/3 > 0` and substitute. | `lambda_above_one_gives_mu_above_four_thirds`. | converse threshold. |
@@ -99,7 +99,7 @@ No new program is written; the route column names the existing theorem that chec
 
 ### Case tidal-work algebra
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | O2-M15 | `b1 = -E1`, `b2 = -E2`, `E2 = E1 + W`. | `b1 - b2 = W`. | `b1 - b2 = -E1 + E2 = E2 - E1 = W`. | `the_binding_drop_is_the_tidal_work`. | algebraic skeleton of the identity (3), conditional on `E2 = E1 + W`. |
 | O2-M16 | `b1 - b2 = W`, `b2 <= b1/mu`, `b1 > 0`, `mu > 0`. | `b1*(1 - 1/mu) <= W`. | `W = b1 - b2 >= b1 - b1/mu = b1*(1 - 1/mu)`. | `a_binding_contraction_is_a_positive_work_bound`. | (GR) implies the positive work bound. |
@@ -109,7 +109,7 @@ No new program is written; the route column names the existing theorem that chec
 
 ### Case r22: non-Zeno and computable peaks
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | O2-M20 | `n >= 0`, `t' = t + tau`, `t >= (s/2)*(n*n - n) - c*n`, `tau >= s*n - c`. | `t' >= (s/2)*((n+1)*(n+1) - (n+1)) - c*(n+1)`. | Add the two inequalities; the polynomial identity `(s/2)(n^2-n) + s n - c n - c = (s/2)(n^2+n) - c(n+1)` holds. | `repeats` invariant step (`the_return_times_reach_any_bound`). | the quadratic lower bound on return times is preserved one trip at a time. |
 | O2-M21 | `t >= (s/2)*(n*n - n) - c*n`, `s*(n-1) >= 2*(c+1)`, `n >= 1`, `s > 0`. | `t >= n`. | `(s/2)*n*(n-1) >= n*(c+1)`; so `t >= n*(c+1) - c*n = n`. | `the_time_exceeds_any_bound`. | return times pass any bound, given the index `n`. |
@@ -117,7 +117,7 @@ No new program is written; the route column names the existing theorem that chec
 
 ### Case assembly
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | O2-M23 | (R18) `beta(F y) <= beta(y)/mu` with `mu > 4/3` for every `y in N`; (SAND) `4*beta*M >= 3` with `beta*M <= 1` at every peak on `N`; (START) `y in N` rational, `beta(y) = beta0 > 0`. | For every integer `j >= 0`, `M(F^j y) >= (3/(4*beta0))*mu^j`. | Iterate O2-M14 to `beta(F^j y) <= beta0/mu^j`, apply O2-M13 with `muj = mu^j`. | composition of O2-M11, O2-M13, O2-M14. | conditional assembly only; its two substantive premises are O2-D01 and O2-D02. |
 
@@ -167,6 +167,6 @@ No program checks these, so nothing eligible rests on them.
 
 It does not write or run a proof program. It does not edit any existing file. It does not declare
 any node strict or closed, and it does not weaken r16, r17, r18 or r22. It records the exact
-finite algebra, order and induction content of O2 that current chemlean can check, and names every
+finite algebra, order and induction content of O2 that current totum can check, and names every
 remaining piece with the reason it is outside the mechanical round. The child remains **reduced**;
 R18 core, START and J-n143 are open, and O2 is not closed.

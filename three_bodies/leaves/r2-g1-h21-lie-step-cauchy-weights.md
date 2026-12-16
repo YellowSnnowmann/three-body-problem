@@ -2,7 +2,7 @@
 
 Round 2, serves G1-H21 (sections 3 and 4 of
 [h21-equivariant-normal-form.md](h21-equivariant-normal-form.md)). Kind: textbook.
-Program: [r2-g1-h21-lie-step-cauchy-weights.chem.py](r2-g1-h21-lie-step-cauchy-weights.chem.py).
+Program: [r2-g1-h21-lie-step-cauchy-weights.totum.py](r2-g1-h21-lie-step-cauchy-weights.totum.py).
 
 **Status: proved-conditional.** Every analytic step is written out below by hand with explicit
 constants. The program checks the exact parts only (section 8); the analytic parts are named
@@ -222,7 +222,7 @@ the `1/delta^j` Cauchy factors**, and the extra `(1 + 1/delta)` of the last deri
 
 ## 8. What the program checks, and the sorries
 
-Run: `uv run chemlean three_bodies/leaves/r2-g1-h21-lie-step-cauchy-weights.chem.py`
+Run: `uv run totum three_bodies/leaves/r2-g1-h21-lie-step-cauchy-weights.totum.py`
 gives "not finished (7 theorems; resting 1 on sorry, 2 on assumptions)". All 7 pass; the one
 resting on `sorry` is the closing theorem, which names three steps:
 

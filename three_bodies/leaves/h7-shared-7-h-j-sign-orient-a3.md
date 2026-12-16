@@ -10,9 +10,9 @@ Consumers: [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-
 Source: [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md) section 1, through its section 3.
 Prior route: record the convention; the inessentiality is already explicit.
 
-Program: [h7-shared-7-h-j-sign-orient-a3.chem.py](h7-shared-7-h-j-sign-orient-a3.chem.py).
-`uv run chemlean` says `ok (18 theorems; resting 15 on assumptions)`;
-`uv run chemlean --sorries` lists nothing; `uv run ruff check` and
+Program: [h7-shared-7-h-j-sign-orient-a3.totum.py](h7-shared-7-h-j-sign-orient-a3.totum.py).
+`uv run totum` says `ok (18 theorems; resting 15 on assumptions)`;
+`uv run totum --sorries` lists nothing; `uv run ruff check` and
 `uv run ruff format --check` both pass.
 
 **Status: proved; strict for this join.** Every step is exact ordered-field arithmetic, written
@@ -253,7 +253,7 @@ section 2 is a proved statement rather than an observation.
   untouched.
 * The consumer is not closed by this file. It still rests on `S-SHIFT`, `S-ROWS`, `J-NFLAM`
   and `J-KEPLER`; this join removes only the sign as a dependency.
-* No new chemlean proof rule is needed or used.
+* No new totum proof rule is needed or used.
 
 ## Comparison with the previous attempt
 
@@ -311,13 +311,13 @@ antecedents as part of the implication, not as new gaps.
   **read in full**, all sections, joins and checks. Relevant places: section 2 (the sign
   sentence and (2.1)-(2.3)), section 3 (part (i)), section 5 (parts (ii), (iii)), section 6
   (part (iv)), sections 7-10, section 11, section 12.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read in full**, including both named `sorry` theorems and the collector.
 * [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md): **read** section 1 (frame and
   orientation) and section 3 (the hand proof of the ripple and its section value (3.2)-(3.3)).
   Sections 4 onward were not a premise.
 * [h6-shared-join-31-h-j-sign-orient](h6-shared-join-31-h-j-sign-orient.md) and its
-  [program](h6-shared-join-31-h-j-sign-orient.chem.py): **read in full**, as the prior attempt.
+  [program](h6-shared-join-31-h-j-sign-orient.totum.py): **read in full**, as the prior attempt.
 * [h6-shared-join-30-h-j-trig](h6-shared-join-30-h-j-trig.md): **read** the head and the
   statement of `(T8)`.
 * [SHARED-JOIN-AUDIT](SHARED-JOIN-AUDIT.md): **read in full** for the strict rule and the
@@ -329,20 +329,20 @@ antecedents as part of the implication, not as new gaps.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-7-h-j-sign-orient-a3.chem.py
+    uv run totum three_bodies/leaves/h7-shared-7-h-j-sign-orient-a3.totum.py
     # ok (18 theorems; resting 15 on assumptions), exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-7-h-j-sign-orient-a3.chem.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-7-h-j-sign-orient-a3.totum.py
     # ok (18 theorems; resting 15 on assumptions), exit 0; no sorry listed
 
-    uv run ruff check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a3.chem.py
+    uv run ruff check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a3.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a3.chem.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a3.totum.py
     # 1 file already formatted, exit 0
 
 The fifteen "resting on assumptions" are the `with given` proofs, each with an exact
 `example`. Three theorems rest on nothing: the twelve-point frame check, the four-term
 telescoping identity, and the exact rational quarter-turn instance. The full pytest suite and
-`general_theorem.chem.py --sorries` were not run: this leaf edits nothing that either program
+`general_theorem.totum.py --sorries` were not run: this leaf edits nothing that either program
 imports. No file other than the two owned ones was written; nothing was committed.

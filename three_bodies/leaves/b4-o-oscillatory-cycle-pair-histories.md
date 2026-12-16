@@ -2,8 +2,8 @@
 
 Serves the O group of `LEAF_B.md` (rows O1, O2, O3), as the pair-history half of the
 first-return rule set the O fleet builds. Program:
-`b4-o-oscillatory-cycle-pair-histories.chem.py`.
-`uv run chemlean` on it prints
+`b4-o-oscillatory-cycle-pair-histories.totum.py`.
+`uv run totum` on it prints
 `ok` in the sense `not finished (18 theorems; resting 2 on sorry, 10 on assumptions)`;
 `--sorries` lists exactly the two open cores of section 7. Every other theorem of the
 program passes with no `sorry`.
@@ -315,5 +315,5 @@ the section itself; (c) that the two routing facts of section 5 are the whole of
 soundness (they are, with `r2-g4-ledger-L4`'s join J-L4); (d) that no constant from this
 file silently depends on the peak.
 
-Not run: the full test suite and ruff (deferred). `general_theorem.chem.py` was not
+Not run: the full test suite and ruff (deferred). `general_theorem.totum.py` was not
 touched, so its `--sorries` is unchanged.

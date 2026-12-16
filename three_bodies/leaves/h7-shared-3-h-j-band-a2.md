@@ -4,9 +4,9 @@ Shared join **H-J-BAND**, independent attempt 2 of 3. Exact statement: on the ba
 eccentricity `e = |A_ecc|` lies in a fixed interval `[d, 1-d]` with `0 < d < 1/2`. Consumer:
 [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md).
 
-Program: [h7-shared-3-h-j-band-a2.chem.py](h7-shared-3-h-j-band-a2.chem.py).
-`uv run chemlean` on it: `ok (7 theorems; resting 5 on assumptions)`, exit 0.
-`uv run chemlean --sorries`: the same line, and no sorry listed. `uv run ruff check` and
+Program: [h7-shared-3-h-j-band-a2.totum.py](h7-shared-3-h-j-band-a2.totum.py).
+`uv run totum` on it: `ok (7 theorems; resting 5 on assumptions)`, exit 0.
+`uv run totum --sorries`: the same line, and no sorry listed. `uv run ruff check` and
 `uv run ruff format --check`: both clean.
 
 **Status: proved-conditional; not strictly closed.** This attempt takes a different route from
@@ -202,7 +202,7 @@ the right input.
 * [h6-shared-join-8-h-kepler-ellipse-invariant](h6-shared-join-8-h-kepler-ellipse-invariant.md),
   the shared statement KI. **Read.** Corroborates (KI) and its `1 - e^2 = L^2/(mu^2 a)` form.
 * [H-CLOSURE](H-CLOSURE.md), the strict-closure rule and the second-agent requirement. **Read.**
-* Chemlean's `/home/ubuntu/work/chemlean/docs/specs/language.md`. **Read** before writing the
+* Totum's `/home/ubuntu/work/totum/docs/specs/language.md`. **Read** before writing the
   program.
 * No outside paper or textbook. No float run.
 
@@ -253,7 +253,7 @@ of the window: it is no longer only a definition; it is derived from the band wi
 1. **Second-agent check.** [H-CLOSURE](H-CLOSURE.md) requires an independent check of the
    assembled argument. This is a single-agent pass, so it cannot certify itself.
 2. **Named read joins.** J-KEPLER-ID, J-H-ASYMP, J-NF-REM, J-P0 and J-D-EXISTS are reads or
-   elementary order steps that chemlean cannot check. They are band-fixed and uniform in `p`,
+   elementary order steps that totum cannot check. They are band-fixed and uniform in `p`,
    but they are not machine proofs, so the leaf is `proved-conditional`, not strict.
 3. **Containment versus range (a correction, not a weakening of this statement).** The exact
    statement is containment. The consumer additionally uses that `e` attains the window's ends so
@@ -277,20 +277,20 @@ of the window: it is no longer only a definition; it is derived from the band wi
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-3-h-j-band-a2.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-3-h-j-band-a2.chem.py
-    uv run ruff check three_bodies/leaves/h7-shared-3-h-j-band-a2.chem.py
-    uv run ruff format --check three_bodies/leaves/h7-shared-3-h-j-band-a2.chem.py
+    uv run totum three_bodies/leaves/h7-shared-3-h-j-band-a2.totum.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-3-h-j-band-a2.totum.py
+    uv run ruff check three_bodies/leaves/h7-shared-3-h-j-band-a2.totum.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-3-h-j-band-a2.totum.py
 
 Exact outputs:
 
-    h7-shared-3-h-j-band-a2.chem.py: ok (7 theorems; resting 5 on assumptions)
-    h7-shared-3-h-j-band-a2.chem.py: ok (7 theorems; resting 5 on assumptions)
+    h7-shared-3-h-j-band-a2.totum.py: ok (7 theorems; resting 5 on assumptions)
+    h7-shared-3-h-j-band-a2.totum.py: ok (7 theorems; resting 5 on assumptions)
     All checks passed!
     1 file already formatted
 
-The two chemlean lines exit 0; `--sorries` lists no sorry. The five "resting on assumptions" are
+The two totum lines exit 0; `--sorries` lists no sorry. The five "resting on assumptions" are
 the `given(...)` antecedents of the five implication theorems; the exact sample rests on nothing.
-`pytest` and `--sorries` on `general_theorem.chem.py` were not run: this leaf imports nothing and
+`pytest` and `--sorries` on `general_theorem.totum.py` were not run: this leaf imports nothing and
 edits no file that program uses. Only the two owned files were written; no other file was edited;
-chemlean was not touched; nothing was committed.
+totum was not touched; nothing was committed.

@@ -3,8 +3,8 @@
 The **P half** of T3: a finite, decidable certificate for every rational start of kind P
 (zero-speed parabolic departure), and the semidecision of P relative to the promise `X`.
 Serves node T (T1/T2/T3) and the c4-t3 specialization. Kind: new-math. Program:
-[b4-t-termination-b4-exact-parabolic-finite-witness.chem.py](b4-t-termination-b4-exact-parabolic-finite-witness.chem.py)
-(`uv run chemlean` passes: 22 theorems; resting 7 on `sorry`, 5 on `given`; `--sorries` lists
+[b4-t-termination-b4-exact-parabolic-finite-witness.totum.py](b4-t-termination-b4-exact-parabolic-finite-witness.totum.py)
+(`uv run totum` passes: 22 theorems; resting 7 on `sorry`, 5 on `given`; `--sorries` lists
 the 7).
 
 Residual IDs covered: `t-termination-r12` (finite checking / L5'), `r18` (t1 Part B: equality
@@ -271,7 +271,7 @@ B), the analogue of the r1/p3 vehicle programs' assumption steps.
 
 ## 9. What the program checks, exactly
 
-`uv run chemlean three_bodies/leaves/b4-t-termination-b4-exact-parabolic-finite-witness.chem.py`:
+`uv run totum three_bodies/leaves/b4-t-termination-b4-exact-parabolic-finite-witness.totum.py`:
 `not finished (22 theorems; resting 7 on sorry, 5 on assumptions)`. No theorem is false.
 `--sorries` lists the seven names above. `ruff check` and `ruff format --check` pass.
 

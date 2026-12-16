@@ -6,7 +6,7 @@ once, the missing regime sentence behind the hypothesis `r <= R/2` that the cons
 `body_high`, `body_low` and `the_multipole_ratio_is_at_most_a_half` (its G-geom). The source is
 reviewer issue (a): the hypothesis is stated without saying that it holds for small `p`, and the
 task asked for the `d`-free threshold argument. Program:
-[h6-shared-join-27-h-r-le-r-half.chem.py](h6-shared-join-27-h-r-le-r-half.chem.py).
+[h6-shared-join-27-h-r-le-r-half.totum.py](h6-shared-join-27-h-r-le-r-half.totum.py).
 
 **Status: proved-conditional; `strict_closed = false`.** The implication itself is a finite chain
 of ordered-field inequalities, checked exactly by the companion program with no `sorry`, no float,
@@ -16,7 +16,7 @@ re-derived: `r <= r_+` is the sibling join
 conditionally on its own read of note 185 section 2, and `R p^2 >= c` is the same note-185 sentence's
 `R >= const p^{-2}` (or the chart bound `xi <= X`). Those are the residuals; they stay exactly where
 the consumer already records them. Nothing is weakened, no case
-is dropped, and no new chemlean rule is needed.
+is dropped, and no new totum rule is needed.
 
 ## The shared statement
 
@@ -91,7 +91,7 @@ and trivial; the endpoint `p = p_0` gives `R = 2 r_+` and `r = R/2`, which is st
 ## How the consumer's instance is covered
 
 The consumer is [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md), read in full, and its
-[program](h4-k4-cnew-mean-tide-bound.chem.py). The places where `r <= R/2` enters:
+[program](h4-k4-cnew-mean-tide-bound.totum.py). The places where `r <= R/2` enters:
 
 * **`tide_high`** (program line 357) takes `r <= R / 2` as a `given`, together with `r >= 0`,
   `R > 0`, `sig^2 <= 1` and the G-geom definitions. Its `using` list then records
@@ -127,7 +127,7 @@ so restricting to `0 < p <= p_0` is exactly its regime; the effective threshold 
 * [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md) — **read in full**, all sections, to
   confirm the shared predicate covers each instance (sections 1, 2, 3, 7, 9, 11) and that the
   consumer already records `r-plus` as a read.
-* [h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py) — **read**, the
+* [h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py) — **read**, the
   hypotheses and `using` lists of `tide_high`, `tide_low`, `body_high`, `body_low` and
   `the_multipole_ratio_is_at_most_a_half`.
 * [h6-shared-join-21-h-xi4-le-xi3-correction](h6-shared-join-21-h-xi4-le-xi3-correction.md) —
@@ -165,7 +165,7 @@ tree's strict-closure rule the node is therefore conditional on those reads, so
 `strict_closed = false`; what is removed is the separate, previously unstated regime assumption
 `r <= R/2` itself.
 
-**No new chemlean rule.** The statement is polynomial ordered-field arithmetic. The companion
+**No new totum rule.** The statement is polynomial ordered-field arithmetic. The companion
 program uses only `unknown`, `given`, `show` and `exact`; it does not touch `certificates.py`. If a
 future proof wanted to discharge the note-185 read itself, that is a dynamical/energy argument, not
 a prover rule, and belongs in a separate leaf.
@@ -180,21 +180,21 @@ for `R >= 2 r_+`).
 
 In `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean            three_bodies/leaves/h6-shared-join-27-h-r-le-r-half.chem.py
+    uv run totum            three_bodies/leaves/h6-shared-join-27-h-r-le-r-half.totum.py
     # ok (6 theorems; resting 6 on assumptions), exit 0
 
-    uv run chemlean --sorries  three_bodies/leaves/h6-shared-join-27-h-r-le-r-half.chem.py
+    uv run totum --sorries  three_bodies/leaves/h6-shared-join-27-h-r-le-r-half.totum.py
     # ok (6 theorems; resting 6 on assumptions), exit 0; no sorry listed
 
-    uv run ruff check          three_bodies/leaves/h6-shared-join-27-h-r-le-r-half.chem.py
+    uv run ruff check          three_bodies/leaves/h6-shared-join-27-h-r-le-r-half.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-27-h-r-le-r-half.chem.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-27-h-r-le-r-half.totum.py
     # 1 file already formatted, exit 0
 
 The six "resting on assumptions" are the `with given` proofs of the scalar claims, each with its
 own exact rational `example`; no theorem rests on a `sorry`. No other file was edited, and no
-commit was made. `general_theorem.chem.py` was also run with `--sorries`; it reports
+commit was made. `general_theorem.totum.py` was also run with `--sorries`; it reports
 `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`, the unchanged baseline whose
 single sorry is the open problem `what_is_left_is_open` at line 328. This new leaf is not imported
 by that program, so it changes nothing there.

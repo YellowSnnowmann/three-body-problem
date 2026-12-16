@@ -3,12 +3,12 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `s1-escape-and-return-endpoint-hypotheses` under parent `S1` in [`LEAF_B.md`](../LEAF_B.md).
 It is read-only: no existing leaf, program or ledger is edited, and no proof program is written.
-It extracts only elementary obligations that current chemlean could check as exact algebra,
+It extracts only elementary obligations that current totum could check as exact algebra,
 order, substitution or quotient/remainder steps. Nothing here closes `S1`, and no row is a
 self-declared strict closure.
 
 Read for this step: [`s1-escape-and-return-endpoint-hypotheses.md`](s1-escape-and-return-endpoint-hypotheses.md)
-and its chem file `s1-escape-and-return-endpoint-hypotheses.chem.py`, plus the one directly
+and its chem file `s1-escape-and-return-endpoint-hypotheses.totum.py`, plus the one directly
 linked dependency ledger [`s1-far-gaps-and-pair-identity.md`](s1-far-gaps-and-pair-identity.md)
 where the `J` quantity and the `d <= a` correction come from.
 
@@ -92,14 +92,14 @@ explicit order step.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D1 | DR, `drift_over_excursion`: `\|a(t)-a(t0)\| <= da`, `\|\|s\|(t)-\|s\|(t0)\| <= ds` with `da,ds <= C*S^-gamma`, uniform in the turn radius `B` | named `sorry`; perturbed-flow drift needs external dynamical/perturbation analysis and the tide-integral estimate (notes 89/108). Not a finite algebra step and not provable in current chemlean |
+| D1 | DR, `drift_over_excursion`: `\|a(t)-a(t0)\| <= da`, `\|\|s\|(t)-\|s\|(t0)\| <= ds` with `da,ds <= C*S^-gamma`, uniform in the turn radius `B` | named `sorry`; perturbed-flow drift needs external dynamical/perturbation analysis and the tide-integral estimate (notes 89/108). Not a finite algebra step and not provable in current totum |
 | D2 | the exponent claim `gamma = 5/2`, and the leaf's own `S^(-3/2)` estimate from `int R^-3 dt` | asymptotic integral estimate, an unaveraged sketch the leaf itself calls "not a proof"; numerical evidence, no exact step |
 | D3 | TAIL for the final leg: `T_tail(t) = int_t^infty (\|da/dt\| + \|d\|s\|/dt\|) dt` finite and `-> 0` | improper integral to infinity; integrability of the tide bound under `R ~ t^(2/3)`; external analysis that the leaf places in P1/P3, not S1 |
 | D4 | the final-leg positive-clearance conclusion `r(t)-d >= (j_l - Loss(t0))/(2 kappa)` for all `t>=t0` | rests on D3 and D1; the infinite-tail conclusion is not a self-contained algebra step. Only the finite scalar machinery survives (SH-12, SH-11) |
 | D5 | the equality case `J_infty = 0` (periapse exactly `d`) | node P2/P3; no `j_l - Loss > 0` argument reaches it because `Loss > 0`; external analysis of the critical value; the leaf explicitly does not claim it |
 | D6 | uniform launch margin `j_*`, uniform `a_lo, a_hi`, and non-accumulation of `Loss` over trips | supplied by S2/R/M1, not this child; needs unbounded-return analysis (`W(S)=infinity` in note 108); out of scope and external |
 | D7 | Kepler joins `r(t) >= a(1-e)` and `\|s\|^2 = kappa*a*(1-e^2)` (joins 1) | cited textbook Kepler dynamics and unproved read-only joins; the join is dropped, while the scalar implications that take them as exact antecedents are kept (SH-09, SH-12) |
-| D8 | the vector-to-scalar step from `\|s\|` to the scalar `s` (join 2), and instantiating generic theorems at `\|s\|(t0), \|s\|(t), a(t0), a(t)` (join 6) | read-only joins; chemlean does not link unknowns across theorems |
+| D8 | the vector-to-scalar step from `\|s\|` to the scalar `s` (join 2), and instantiating generic theorems at `\|s\|(t0), \|s\|(t), a(t0), a(t)` (join 6) | read-only joins; totum does not link unknowns across theorems |
 | D9 | the convention that the S1 section radius `S` is the same at launch and re-entry (join 4) | read from `LEAF_B.md`; a reading join, not proved here |
 | D10 | NOHIT on `[t0,t1]` as the standing hypothesis of DR (join 7), and the section-4 claim that the inner gap follows from DR without assuming NOHIT | the geometric inner-gap consequence rests wholly on D1 and D7; dropped. Only the scalar order step SH-12 is kept |
 | D11 | `s1_hands_over_margin` as a whole: re-entry admitted with margin `j_l - Loss` on `a in [a_lo, a_hi]` | composes D1 (DR) with the eligible pieces; its A1 axis-range and endpoint admission need DR's `da, ds`. The DR-free algebra survives as SH-04, SH-07, SH-11 |
@@ -115,4 +115,4 @@ This ledger is a mechanical decomposition, not a proof of S1. It does not prove 
 supply the exponent, does not handle the final-leg tail or the equality case, and does not close
 S1. Every eligible row is a single exact implication; every piece that needs a cited source, a
 read join, external analysis, `A06`/`A15`/wave-integral composition, or numerical evidence is
-named in DROPPED. `--sorries` on `general_theorem.chem.py` is unchanged.
+named in DROPPED. `--sorries` on `general_theorem.totum.py` is unchanged.

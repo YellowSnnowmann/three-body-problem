@@ -3,7 +3,7 @@
 **Scope.** Child **h22-inner-averaged-rates** of the [proof tree](../../LEAF_B.md)
 (node H2 under H, "Compute the motion over one revolution in the band"), with
 its statement in [h22](h22-inner-averaged-rates.md) sections 1 and 5 to 7 and
-its reading-joins J1 to J6. This is a ledger, not a proof: it writes no chemlean
+its reading-joins J1 to J6. This is a ledger, not a proof: it writes no totum
 program, edits no existing file, and closes no node. h22 stays
 **proved-conditional** on J1 to J6 and on the one `sorry`
 `the_remainders_are_o_of_p`. Nothing here declares a strict closure.
@@ -11,7 +11,7 @@ program, edits no existing file, and closes no node. h22 stays
 **Sources, and read status.**
 
 - Read in full: `three_bodies/leaves/h22-inner-averaged-rates.md` (308 lines)
-  and `three_bodies/leaves/h22-inner-averaged-rates.chem.py` (490 lines).
+  and `three_bodies/leaves/h22-inner-averaged-rates.totum.py` (490 lines).
 - Read as the directly linked dependency for the one open blocker (R1):
   `three_bodies/leaves/r2-g1-h22-r1-displacement-vs-statement.md` (289 lines)
   and its header. It corrects R1: the size `p^6` is right, the `v^3` and the
@@ -31,7 +31,7 @@ only as the exact antecedent of an implication, never as a desired conclusion.
 No new or lax proof rule is proposed.
 
 **Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that
-current chemlean can check and that needs none of the excluded inputs. DROPPED
+current totum can check and that needs none of the excluded inputs. DROPPED
 = needs A06 (FTC2), A15 (symbolic trigonometry), wave-integral composition, a
 cited source, an unproved read-only join, external analysis, or numerical
 evidence, or is the open conclusion itself. A **phase average is an integral**
@@ -253,7 +253,7 @@ factor `4/3` (E06).
 
 ## 3. Already machine-checked, not open obligations
 
-The child's `.chem.py` already closes the exact-fraction counterparts of E01,
+The child's `.totum.py` already closes the exact-fraction counterparts of E01,
 
 E02, E03, E04, E08, E09, E10, E13, E15, E17, E18 as the theorems
 `legendre_series_gives_the_multipoles`,

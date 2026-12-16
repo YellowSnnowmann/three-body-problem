@@ -3,7 +3,7 @@
 Verdict: **sound as a conditional reduction `NS => FT`, but not a proof of H7 and not an instance
 for the H7 family.** `strict_closed = false`.
 
-I read the leaf, all of `h7-effective-threshold-or-impossibility.md` (the parent) and its chemlean
+I read the leaf, all of `h7-effective-threshold-or-impossibility.md` (the parent) and its totum
 file, and notes 125, 126, 129, 186 in full. I checked the pieces the task named: termination,
 exhaustiveness, degree/component propagation, the `d=0` and `d=1` base cases, the claim that the
 reduction is total, hidden infinite sequences, and unlisted premises. I did not edit the proof and
@@ -12,7 +12,7 @@ ran nothing that changes the programs.
 The central implication is correct. Given the node-search hypothesis NS (W1–W3 and a halting
 certificate at every irreducible node), the finite tree is finite, computable, and exhaustive. I
 could not refute termination, exhaustiveness, the degree bound (Z), `d=0`, `d=1`, or find a hidden
-sequence. But the leaf is a hand proof with no chemlean file, the one premise it needs most (NS)
+sequence. But the leaf is a hand proof with no totum file, the one premise it needs most (NS)
 is open, and one hypothesis it states (W1 boundedness) is **not** met by the family it claims to
 serve. Those are why it does not close H7.
 
@@ -55,7 +55,7 @@ serve. Those are why it does not close H7.
 
 1. **The reduction is not total; NS is the whole content and is unproved.** The leaf's step 1 needs
    `(b,d_1,h)` at every irreducible `A`, i.e. the note-125 sections 3–5 argument on an arbitrary
-   node, including several minimal primes over `(s)`. The parent's chemlean sorry
+   node, including several minimal primes over `(s)`. The parent's totum sorry
    `descent_runs_on_every_irreducible_subvariety` asserts the *descent runs on every A*; this leaf
    proves only the covering induction, not the per-node existence of the descent data. So that
    sorry is **not discharged** by this leaf, and the program keeps its four sorries. The leaf says
@@ -108,14 +108,14 @@ serve. Those are why it does not close H7.
   several minimal primes over `(s)` and a common `b`. This is the mathematical totality of NS and
   is **open**; it is the true bottleneck.
 - **B3. Hilbert/Bezout facts**: the sharp step-2 count for `d>=2`, the component dimension drop,
-  and (Z) over `Q`. Standard, not proved here or by chemlean.
+  and (Z) over `Q`. Standard, not proved here or by totum.
 - **B4. Uniform real-family estimates (this is where W1 fails for H7):** boundedness of all
   adjoined reciprocals, or the subpower substitute; uniform number-field degree; computable height
   constants; explicit `E_k` in (B). The H7 serial families only give subpower growth, so W1 must be
   replaced by a subpower W1'/W3' and the (D) slack re-derived (finding 2).
 - **B5. Series variants**: each series/fractional-root variant needs its own `W,F`, its own
   subpower check, and its own NS verification.
-- **Program status**: no chemlean file for this leaf; the parent's
+- **Program status**: no totum file for this leaf; the parent's
   `descent_runs_on_every_irreducible_subvariety`, `no_algebraic_arc_...`,
   `bezout_lowers_dimension_...`, and `dynamical_constants_are_explicit` remain `sorry`. `--sorries`
   on the parent still lists four.

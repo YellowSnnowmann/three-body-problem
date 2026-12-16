@@ -2,7 +2,7 @@
 
 Shared join **H-I-close-to-one**. This is a new repair of
 [h7-shared-1-h-i-close-to-one-a1](h7-shared-1-h-i-close-to-one-a1.md), not an edit of that attempt.
-Program: [h8-i-close-to-one-normal-form.chem.py](h8-i-close-to-one-normal-form.chem.py).
+Program: [h8-i-close-to-one-normal-form.totum.py](h8-i-close-to-one-normal-form.totum.py).
 
 **Joins made by reading (no program checks these).** The physical and normal-form source identities
 below, their separate band and geometry packages, the vector triangle/Cauchy steps in the two tide
@@ -16,7 +16,7 @@ that note 183's finite-order changed action is not identified with note 185's co
 note 185 identity and its two remainder bounds must be used directly or the identification proved.
 The vector tide steps, mean contraction, and prose package composition remain unproved hand joins.
 The normal-form geometry must also hold uniformly over the inner-longitude averaging fibre. The 16
-chemlean theorems pass with no sorry, and ruff/format pass, but they assume the scalar consequences
+totum theorems pass with no sorry, and ruff/format pass, but they assume the scalar consequences
 of those hand steps. This file does not discharge the consumer's quantitative `E-identity`, or its
 `J-far`, `J-traverse`, or `J-conj` obligations.
 
@@ -222,12 +222,12 @@ exact algebraic rearrangement (N-energy), and this leaf neither proves nor claim
    assertion that one follows from the other is made. Deriving either from a counterexample or a
    coordinate-change estimate remains outside this micro-implication.
 3. **Vector tide steps.** The lower bounds `d_+- >= R/2`, Cauchy's inequality `|Y.q| <= Rr`, and the
-   difference-of-squares estimates in section 5 are hand geometry. Chemlean checks their scalar
+   difference-of-squares estimates in section 5 are hand geometry. Totum checks their scalar
    consequences, not these vector assertions.
 4. **Mean contraction.** `|<Psi_n>| <= sup|Psi_n|` is a hand join. No claim is made that a physical
    mean or physical tide estimate can replace it.
 5. **Scalar composition.** Instantiating the generic scalar and sum theorems with `K_phys`, `K_nf`,
-   and `eta` is recorded in the text. Chemlean checks each generic implication; it does not check the
+   and `eta` is recorded in the text. Totum checks each generic implication; it does not check the
    prose package composition automatically.
 6. **Consumer composition.** Matching the consumer's changed `I,I_inf` to package (N)/(I) is a hand
    name join. The quantitative (E) is deliberately not joined to (N-energy).
@@ -250,7 +250,7 @@ thresholds. No float run is used.
   terminology, `I_inf`, and compact geometry. Its quantitative (2) is not claimed here.
 * [a2](h7-shared-1-h-i-close-to-one-a2.md) and its program: **read in full** as later context only.
   This repair returns to a1's exact-algebra tide and corrects the threshold/package issues directly.
-* Chemlean `docs/specs/language.md` and `docs/specs/every-case.md`: **read** before writing the program.
+* Totum `docs/specs/language.md` and `docs/specs/every-case.md`: **read** before writing the program.
 * Note 52: **not read**. Nothing beyond the cited normal-form premise rests on it.
 
 No outside paper. No numerical evidence is offered as proof.
@@ -259,21 +259,21 @@ No outside paper. No numerical evidence is offered as proof.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h8-i-close-to-one-normal-form.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h8-i-close-to-one-normal-form.chem.py
-    uv run ruff check three_bodies/leaves/h8-i-close-to-one-normal-form.chem.py
-    uv run ruff format --check three_bodies/leaves/h8-i-close-to-one-normal-form.chem.py
-    uv run chemlean --sorries three_bodies/general_theorem.chem.py
+    uv run totum three_bodies/leaves/h8-i-close-to-one-normal-form.totum.py
+    uv run totum --sorries three_bodies/leaves/h8-i-close-to-one-normal-form.totum.py
+    uv run ruff check three_bodies/leaves/h8-i-close-to-one-normal-form.totum.py
+    uv run ruff format --check three_bodies/leaves/h8-i-close-to-one-normal-form.totum.py
+    uv run totum --sorries three_bodies/general_theorem.totum.py
 
-The two h8 chemlean commands each exit `0` and print
+The two h8 totum commands each exit `0` and print
 
     separate physical and normal-form routes give both O(p^2) and 1/20 bounds
-    three_bodies/leaves/h8-i-close-to-one-normal-form.chem.py: ok (16 theorems; resting 16 on assumptions)
+    three_bodies/leaves/h8-i-close-to-one-normal-form.totum.py: ok (16 theorems; resting 16 on assumptions)
 
 `--sorries` lists no sorry. The assumptions are exactly the displayed `given(...)` antecedents; there
 is no open reduction. Ruff prints `All checks passed!`, and format check prints
 `1 file already formatted`. The general-theorem command exits `0` and reports
 `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`. Its only listed sorry is
 `what_is_left_is_open` at line 328, the original open decision problem; this leaf adds no entry.
-Only the two h8 files are created by this pass. No old attempt, chemlean source, consumer, or registry
+Only the two h8 files are created by this pass. No old attempt, totum source, consumer, or registry
 file is altered.

@@ -23,7 +23,7 @@ unless the shape error vanishes.
 
 I read notes 80, [82](82-b-quarter-turn.md),
 [85](85-b-shape-variance.md) and [158](158-b-triangle-refinement.md).
-No outside paper is used. [Chemlean](../b_triangle_margin.chem.py)
+No outside paper is used. [Totum](../b_triangle_margin.totum.py)
 checks scalar eccentricity identities after hand differentiation.
 [The classifier](../b_high_binding.py) compares radical sums.
 [The tests](../../tests/test_b_triangle_margin.py) cover individual

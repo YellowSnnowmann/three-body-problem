@@ -4,7 +4,7 @@ Group `m2-transfers` (M2: a change of the nearest binary). Residual id
 **m2-transfers-r26** ("omega-limit"), the residual split off by
 [B-NONH-AUDIT](B-NONH-AUDIT.md) section 7 line `r23-r29`. Serves nodes **M2**, **S2**
 and **M0** of [LEAF_B.md](../../LEAF_B.md). Kind: new math. Program:
-[b4-m2-transfers-omega-limit-and-inertia.chem.py](b4-m2-transfers-omega-limit-and-inertia.chem.py)
+[b4-m2-transfers-omega-limit-and-inertia.totum.py](b4-m2-transfers-omega-limit-and-inertia.totum.py)
 (23 theorems, 3 named `sorry`s, 19 resting on `given` assumptions; `--sorries` lists
 the three).
 
@@ -28,11 +28,11 @@ same obligation and closes no node.
 ## 0. Sources, joins, and what was read
 
 Read in this pass (all in full): `s2-compact-tail-omega-limit.md`,
-`b4-r-return-regularized-omega-limit.md` (+ `.chem.py`), `CORE-c5-s2tail.md`,
+`b4-r-return-regularized-omega-limit.md` (+ `.totum.py`), `CORE-c5-s2tail.md`,
 `r2-g3-s2-inertia-section.md`, `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`,
 `ROUND2.md`, `B-NONH-AUDIT.md` (section 7), `b4-m2-transfers-jacobi-chart-and-energy.md`,
 `b4-m2-transfers-orbit-level-carry.md`, `b4-m2-transfers-dwell-and-reentry-interface.md`,
-`chemlean docs/specs/language.md`. The identities of sections 2-4 are re-derived here,
+`totum docs/specs/language.md`. The identities of sections 2-4 are re-derived here,
 not quoted.
 
 Quoted, **not read** (nothing rests on them except the named `sorry`s): Sundman 1912
@@ -381,8 +381,8 @@ open set**, no more.
 ## 10. Check commands
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-omega-limit-and-inertia.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-omega-limit-and-inertia.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-omega-limit-and-inertia.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-omega-limit-and-inertia.totum.py
 ```
 
 The first reports 23 theorems, `resting 3 on sorry, 19 on assumptions`, and the file as

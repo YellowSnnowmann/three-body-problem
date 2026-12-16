@@ -2,14 +2,14 @@
 
 **Scope.** Child **H8-scalar-action-package** of the parent **H-I-close-to-one** (H cluster). The
 child is carried by [`h8-i-close-to-one-normal-form.md`](h8-i-close-to-one-normal-form.md) and its
-program [`h8-i-close-to-one-normal-form.chem.py`](h8-i-close-to-one-normal-form.chem.py). This is a
-read-only ledger, not a proof. It writes no chemlean program, edits no existing file, and closes no
+program [`h8-i-close-to-one-normal-form.totum.py`](h8-i-close-to-one-normal-form.totum.py). This is a
+read-only ledger, not a proof. It writes no totum program, edits no existing file, and closes no
 node. H8 stays **sound-with-fixes, `strict_closed = false`**. Nothing here declares a strict closure.
 
 **Sources, and read status.**
 
 - Read in full: `h8-i-close-to-one-normal-form.md` and
-  `h8-i-close-to-one-normal-form.chem.py`.
+  `h8-i-close-to-one-normal-form.totum.py`.
 - Read as the directly linked dependency ledger needed for the blockers: the statement and sections
   B to F of [`h7-shared-1-h-i-close-to-one-a1.md`](h7-shared-1-h-i-close-to-one-a1.md), the attempt
   H8 repairs, and the statement and residual section of
@@ -20,7 +20,7 @@ node. H8 stays **sound-with-fixes, `strict_closed = false`**. Nothing here decla
 - The sibling ledger [`m1-extract-h8-vector-tide.md`](m1-extract-h8-vector-tide.md) was read to keep
   the two synthetic children's boundaries consistent. It treats the vector derivation as dropped
   and the scalar consequences as eligible; this file does the same for the scalar action package.
-- Chemlean constructs named below (`show`, `given`, `exact`, symbolic `max`) are the ones the h8
+- Totum constructs named below (`show`, `given`, `exact`, symbolic `max`) are the ones the h8
   and h9 candidate programs already use; no new rule of proof is proposed.
 
 **Method.** Every eligible row is one self-contained elementary implication, with exact
@@ -362,7 +362,7 @@ reciprocal consequence `-1/(2 I_inf^2) = E` is kept, as a hypothesis of H8S-03 a
 **D04 — The vector tide derivation.** That `|Y.q| <= R r` (Cauchy), that
 `R^2 - |Y+beta q|^2 = -2 beta (Y.q) - beta^2 r^2`, that both `|Y+beta q|` and `|Y-alpha q|` are at
 least `R/2`, and the triangle bounds `|R - d_+| <= (4 beta + beta^2) r`,
-`|R - d_-| <= (4 alpha + alpha^2) r`. Reason: unproved read-only vector/algebra joins; chemlean
+`|R - d_-| <= (4 alpha + alpha^2) r`. Reason: unproved read-only vector/algebra joins; totum
 checks only their scalar consequences. H8S-07 and H8S-08 take those difference bounds as exact
 scalar hypotheses; the vector derivation is not extracted.
 

@@ -2,7 +2,7 @@
 
 Serves node **T** (residuals `t-termination-r2`-`r9`, `r19`) of [LEAF_B.md](../../LEAF_B.md),
 integration group. Program:
-[b4-t-termination-soundness-ledger-clearance.chem.py](b4-t-termination-soundness-ledger-clearance.chem.py).
+[b4-t-termination-soundness-ledger-clearance.totum.py](b4-t-termination-soundness-ledger-clearance.totum.py).
 Read [t1-hypothesis-ledger](t1-hypothesis-ledger.md) and
 [t1-invariant-set-induction](t1-invariant-set-induction.md) first.
 
@@ -33,7 +33,7 @@ counterexample, and five discrete obstruction models.
 Hand joins, no program checks them:
 
 * **J1 (NOHIT).** `NOHIT(x, d)` means `r_ij(t) >= d` for all `t >= 0`. Read in
-  `the_end_state.chem.py` line 11 and `negative_energy_tree.chem.py` line 9.
+  `the_end_state.totum.py` line 11 and `negative_energy_tree.totum.py` line 9.
 * **J2 (row ledger read).** The 40 rows and their statuses are the reading of
   `t1-hypothesis-ledger.md` section 5; only the 20 OPEN rows of the total reading are repeated,
   with their class and composite. A status is a claim about the repo, not a theorem.
@@ -50,7 +50,7 @@ Hand joins, no program checks them:
   status, is the reading of the v2 owner leaves `ledger-c -k -l -rt -z -e -w` (see section 3);
   none was re-audited here.
 * **J-MODEL (the models).** Each finite model below is a discrete shadow; the true flow is joined
-  to it by hand. chemlean has no flow, so every dynamical input is a named `sorry` or a `given`.
+  to it by hand. totum has no flow, so every dynamical input is a named `sorry` or a `given`.
 
 Sources, with read status (all read in this worktree unless said):
 
@@ -245,21 +245,21 @@ No result here depends on `H`.
 ## 6. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-soundness-ledger-clearance.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-soundness-ledger-clearance.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-soundness-ledger-clearance.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-soundness-ledger-clearance.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-soundness-ledger-clearance.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-soundness-ledger-clearance.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-soundness-ledger-clearance.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-soundness-ledger-clearance.totum.py
 ```
 
-Recorded exactly. Both `chemlean` calls print the three `@main` lines and
+Recorded exactly. Both `totum` calls print the three `@main` lines and
 
-    ...chem.py: not finished (19 theorems; resting 4 on sorry, 2 on assumptions)
+    ...totum.py: not finished (19 theorems; resting 4 on sorry, 2 on assumptions)
 
 exit 0. `--sorries` lists exactly the four named gaps: `s_plus_of_the_stay_composite`,
 `s_plus_of_the_parting_composite`, `s_plus_of_the_swinging_composite`,
 `the_seven_classes_are_obstructed_and_none_is_closed`. `ruff check` prints "All checks passed!";
 `ruff format --check` prints "1 file already formatted". No float run. `--sorries` on
-`general_theorem.chem.py` is unchanged (this leaf touches no program it uses). Markdown under 500
+`general_theorem.totum.py` is unchanged (this leaf touches no program it uses). Markdown under 500
 lines.
 
 ## 7. Verdict

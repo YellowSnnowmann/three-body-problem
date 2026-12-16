@@ -6,9 +6,9 @@ time `6.53` and to the periapsis bound `1 - e0 + 44 lambda`, in the large
 eccentricity regime `|s0| <= 1/2`.
 
 **Status: proved-conditional.** Every analytic step is shown by hand below. The
-program [h4-k7-clock-lifted-periapsis.chem.py](h4-k7-clock-lifted-periapsis.chem.py)
+program [h4-k7-clock-lifted-periapsis.totum.py](h4-k7-clock-lifted-periapsis.totum.py)
 checks the exact scalar arithmetic and several polynomial identities
-(`uv run chemlean`: 23 theorems, no false claim). The three turn integrals are now strict
+(`uv run totum`: 23 theorems, no false claim). The three turn integrals are now strict
 imports from independently reviewed K7-I06a/I07a/I08a. Only the continuous angle lift remains
 a named calculus `sorry` (`--sorries` lists it). The one **join made only by reading** is J2: the safe-prefix scalar
 estimates, proved in the sibling [h4-k7-clock-direct-first-exit](h4-k7-clock-direct-first-exit.md)
@@ -323,9 +323,9 @@ uniform denominator `rho^{3/2} - 14 lambda u` (valid for `e >= 0.49`) gives
 
 ## 11. Checks, and what a second reader must check
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-lifted-periapsis.chem.py`:
+`uv run totum three_bodies/leaves/h4-k7-clock-lifted-periapsis.totum.py`:
 `not finished (23 theorems; resting 1 on sorry, 7 on assumptions)`.
-`uv run chemlean --sorries ...`: lists only the continuous lift of the angle. The
+`uv run totum --sorries ...`: lists only the continuous lift of the angle. The
 "assumptions" are the `given` hypotheses of the scalar implications (for example
 `rho > 0`, `ss >= 0`), discharged in the prose.
 

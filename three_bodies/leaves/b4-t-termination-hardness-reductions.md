@@ -4,7 +4,7 @@ Node **T3** of [LEAF_B.md](../../LEAF_B.md) ("coverage of every remaining ration
 `t-termination`. Inventory residual IDs covered: **t-termination-r23** (hardness / lower bounds of
 B, P, O rel X), **t-termination-r24** (the halting reduction RED and its obligations), **t-termination-r35**
 (UM versus no-UM), **t-termination-r61** (the fixed-pair M1 Sigma_2-hardness on computable starts).
-Program: [b4-t-termination-hardness-reductions.chem.py](b4-t-termination-hardness-reductions.chem.py)
+Program: [b4-t-termination-hardness-reductions.totum.py](b4-t-termination-hardness-reductions.totum.py)
 (25 theorems; 6 assertions and 11 theorems checked outright, the assembly resting on the named
 `sorry`s).
 
@@ -402,7 +402,7 @@ which Theorem 19/Corollary 20 reached from the lower-bound side.
 
 ## 10. The program, exactly
 
-`uv run chemlean` on the program checks (exact arithmetic, no float):
+`uv run totum` on the program checks (exact arithmetic, no float):
 
 * **Part A.** The cap as a finite many-one degree model (`the_cap_forbids_the_dual_levels`).
 * **Part B.** The transfer (`a_reduction_into_x_inherits_the_class_of_its_target`) and the duality
@@ -431,10 +431,10 @@ the flow compute, and by Theorem 22 no finite-prefix one can".
 Run in `worktrees/leaf-b-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-hardness-reductions.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-hardness-reductions.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-hardness-reductions.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-hardness-reductions.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-hardness-reductions.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-hardness-reductions.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-hardness-reductions.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-hardness-reductions.totum.py
 ```
 
 The first exits 0 and reports `not finished (6 assertions, 25 theorems; resting 14 on sorry)`.

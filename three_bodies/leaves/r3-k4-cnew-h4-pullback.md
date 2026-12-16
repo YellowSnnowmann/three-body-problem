@@ -1,7 +1,7 @@
 # r3-k4-cnew-h4-pullback
 
 Round 3 leaf, serves k4-cnew. Kind: reduction. Second attempt.
-Program: [r3-k4-cnew-h4-pullback.chem.py](r3-k4-cnew-h4-pullback.chem.py). `uv run chemlean` on it says
+Program: [r3-k4-cnew-h4-pullback.totum.py](r3-k4-cnew-h4-pullback.totum.py). `uv run totum` on it says
 "not finished (18 theorems; resting 4 on sorry, 8 on assumptions)". The 8 "on assumptions" are the
 `with given` proofs for every case. `--sorries` lists J-xi, J-tide, J-conj, J-far, and nothing else.
 
@@ -195,6 +195,6 @@ pullback side.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r3-k4-cnew-h4-pullback.chem.py`: 18 theorems, 4 sorries
-(J-xi, J-tide, J-conj, J-far). `--sorries` on `general_theorem.chem.py` was not run: this leaf edits no file
+`uv run totum three_bodies/leaves/r3-k4-cnew-h4-pullback.totum.py`: 18 theorems, 4 sorries
+(J-xi, J-tide, J-conj, J-far). `--sorries` on `general_theorem.totum.py` was not run: this leaf edits no file
 that program imports. Ruff and the test suite were not run, as instructed.

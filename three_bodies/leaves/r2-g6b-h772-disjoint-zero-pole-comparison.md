@@ -1,11 +1,11 @@
 # H772: disjoint zero-pole comparison
 
 Leaf `r2-g6b-h772-disjoint-zero-pole-comparison` (serves G6b-apsidal, H772; kind computation).
-Program: [r2-g6b-h772-disjoint-zero-pole-comparison.chem.py](r2-g6b-h772-disjoint-zero-pole-comparison.chem.py).
+Program: [r2-g6b-h772-disjoint-zero-pole-comparison.totum.py](r2-g6b-h772-disjoint-zero-pole-comparison.totum.py).
 
 **Status: proved-conditional.** The hand proof below is complete. The program shows every
 identity it uses (18 theorems, 4 resting on assumptions) but leaves two elementary steps as
-named sorries (S1, S2, below). `uv run chemlean --sorries` lists exactly those two.
+named sorries (S1, S2, below). `uv run totum --sorries` lists exactly those two.
 
 ## Joins by reading, and sources
 
@@ -169,7 +169,7 @@ The lemma settles only the algebra in section 3 of note 187. Left open and by ha
 
 ## 8. Program notes
 
-`uv run chemlean r2-g6b-h772-disjoint-zero-pole-comparison.chem.py`: 18 theorems, resting
+`uv run totum r2-g6b-h772-disjoint-zero-pole-comparison.totum.py`: 18 theorems, resting
 2 on sorry, 4 on assumptions. The "assumptions" are `given(...)` blocks with examples.
 `--sorries` lists S1 (clearing and polynomial cancellation) and S2 (degree bound and Taylor
 kernel). Both are in the hand proof above (steps 1 and 4). I did not run ruff or the full tests.

@@ -1,7 +1,7 @@
 # h4-k6-herman-read-11-8-11-9-pair: 11.8/11.9 read term by term, the pair (5, 0.154), and its robustness
 
 Serves the k6-herman core. Program:
-[h4-k6-herman-read-11-8-11-9-pair.chem.py](h4-k6-herman-read-11-8-11-9-pair.chem.py)
+[h4-k6-herman-read-11-8-11-9-pair.totum.py](h4-k6-herman-read-11-8-11-9-pair.totum.py)
 (31 theorems, none false; **2** named `sorry`). Parent: node H43 (Herman's invariant circle theorem)
 of [LEAF_B.md](../../../LEAF_B.md), through the k6-herman core. This leaf writes only its own two files.
 
@@ -310,7 +310,7 @@ particular, for `r >= 1` the `h0` bound is largest at `r = 1`.
 **(b) `z / s` and `exp`.** `z = A' H`, `b0 = e^{z/s}`. `exp` is increasing, so `b0` grows with `z/s`;
 with `s` fixed, `b0` grows with `z`; since `z = A' H` grows with `A'` and `H`, `b0` grows with each
 input of `z`. As `r` grows, `s` grows and `z` falls (see `C1`/`K` below), so `z/s` and `b0` fall with
-`r`. This is the exp step; it is not encoded because chemlean refuses `exp` of an unknown
+`r`. This is the exp step; it is not encoded because totum refuses `exp` of an unknown
 (`cannot take exp of b: it is not an exact number or quantity` — a probe confirmed this).
 
 **The printed expressions, term by term** (each a sum of terms `coeff * (positive factor)^m`, `coeff > 0`
@@ -359,7 +359,7 @@ ratio `x/C2`: both `x` and `C2` rise with `v`, and a float scan shows `C2` risin
 `c = min(x/C2, v)` is maximised near the crossing `v ~ 5.007` (section 6). The leaf takes `v = 5`, inside
 the pair.
 
-**Obstruction (why `A`'s per-variable growth is hand-only).** chemlean's prover cannot expand the printed
+**Obstruction (why `A`'s per-variable growth is hand-only).** totum's prover cannot expand the printed
 `A` in feasible time: a probe pinning the monotonicity of `A` in `f0` alone did not finish in 110 s,
 because of the nested divisions by the unknowns `2 pi`, `2 sqrt 3`, `12 sqrt 5` and the `sqrt(f0)`. So the
 per-variable growth of `A, A', J` is the hand argument above and is not an encoded theorem. This is a
@@ -403,14 +403,14 @@ prover limitation, not a gap in the argument.
 
 ## 10. Program checks
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-read-11-8-11-9-pair.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-read-11-8-11-9-pair.totum.py
     -> not finished (31 theorems; resting 2 on sorry, 23 on assumptions), exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-read-11-8-11-9-pair.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-read-11-8-11-9-pair.totum.py
     -> lists exactly the two sorries: eleven_point_eight_norm_inputs,
        eleven_point_nine_bounds_the_fixed_point.
 
 No `sorry` was replaced by finitely many cases; each names the step it stands for. No float run is used as
 proof. The independent replication is a scratch script kept outside this repo. `--sorries` was not run on
-`general_theorem.chem.py`; no other file was edited; ruff and the full test suite were not run (the task
+`general_theorem.totum.py`; no other file was edited; ruff and the full test suite were not run (the task
 assigns those to the final judge).

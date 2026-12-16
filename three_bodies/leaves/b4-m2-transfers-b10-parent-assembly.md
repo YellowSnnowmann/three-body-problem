@@ -3,7 +3,7 @@
 Group **m2-transfers**, residual ids **m2-transfers-r40** (the parent `the_end_state` turn step)
 and **m2-transfers-r41** (the general theorem). Kind: integration (a routing theorem, up to named
 hand joins). Files: this note and
-[`b4-m2-transfers-b10-parent-assembly.chem.py`](b4-m2-transfers-b10-parent-assembly.chem.py)
+[`b4-m2-transfers-b10-parent-assembly.totum.py`](b4-m2-transfers-b10-parent-assembly.totum.py)
 (10 theorems, **no `sorry`**; `--sorries` lists nothing).
 
 **Status: proved-conditional.** The first pass stated the parent as a seven-fold conjunction
@@ -33,7 +33,7 @@ rational start is decided.** No `sorry` remains in the program (the first pass h
 ## 1. The two parent theorems, quoted exactly
 
 `leaf_b_the_step_from_turn_to_turn` in
-[`the_end_state.chem.py`](../../the_end_state.chem.py) is the sole `sorry` of that file:
+[`the_end_state.totum.py`](../../the_end_state.totum.py) is the sole `sorry` of that file:
 
 > B, for an exact start with `E < 0` that has no symmetry: a set `J`, given by finitely many exact
 > numbers, with `x0` in `J`, such that from each state of `J` the motion reaches its next turn beyond
@@ -44,7 +44,7 @@ whole motions, so it needs a kept number other than energy, momentum, and spin, 
 `x0`, or a surface of motions that `x0` is exactly on. Neither is known for any start of the 195."
 
 `what_is_left_is_open` in
-[`general_theorem.chem.py`](../../general_theorem.chem.py) is the general theorem's sole `sorry`:
+[`general_theorem.totum.py`](../../general_theorem.totum.py) is the general theorem's sole `sorry`:
 
 > open: a finite calculation that tells, for every exact start with energy of 0 or below, whether the
 > three stay within some size, or one leaves with no speed to spare, or one swings out for ever
@@ -234,17 +234,17 @@ does not claim otherwise, and it does not treat `B`, `P`, `O`, `D` or `H` as pro
 ## 8. The program: what is checked, and its exact results
 
 ```
-$ uv run chemlean three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.chem.py
+$ uv run totum three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.totum.py
 parent assembly: ok
-three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.chem.py: ok (10 theorems; resting 3 on assumptions)
+three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.totum.py: ok (10 theorems; resting 3 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.chem.py
+$ uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.totum.py
 parent assembly: ok
-three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.chem.py: ok (10 theorems; resting 3 on assumptions)
+three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.totum.py: ok (10 theorems; resting 3 on assumptions)
 
-$ uv run chemlean --no-sorry three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.chem.py
+$ uv run totum --no-sorry three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.totum.py
 parent assembly: ok
-three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.chem.py: ok (10 theorems; resting 3 on assumptions)
+three_bodies/leaves/b4-m2-transfers-b10-parent-assembly.totum.py: ok (10 theorems; resting 3 on assumptions)
 ```
 
 `--sorries` lists **nothing**: the program has no `sorry` (the first pass had eight). The three
@@ -267,17 +267,17 @@ they are hypotheses, not unshown steps. Checked exactly, no `sorry`, no float:
 
 | Source | Status |
 | --- | --- |
-| [`the_end_state.chem.py`](../../the_end_state.chem.py) (full: `leaf_b_the_step_from_turn_to_turn`, `what_j_has_to_be`, `staying_is_the_margin_at_every_turn`, the family table) | **read in full** |
-| [`general_theorem.chem.py`](../../general_theorem.chem.py) (parts 3 and 4, `what_goes_on_for_ever_is_one_of_three_kinds`, `what_is_left_is_open`) | **read in full** |
+| [`the_end_state.totum.py`](../../the_end_state.totum.py) (full: `leaf_b_the_step_from_turn_to_turn`, `what_j_has_to_be`, `staying_is_the_margin_at_every_turn`, the family table) | **read in full** |
+| [`general_theorem.totum.py`](../../general_theorem.totum.py) (parts 3 and 4, `what_goes_on_for_ever_is_one_of_three_kinds`, `what_is_left_is_open`) | **read in full** |
 | `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md`, `B-NONH-AUDIT.md` §7 | **read** |
 | `ROUND2.md` (the M0/M1/M2 and g2 rows) | **read in part** |
 | [b4-m2-transfers-turn-induction-object.md](b4-m2-transfers-turn-induction-object.md) (the object, the induction, the one gap S1) | **read in full** |
-| [b4-m2-transfers-b1-carry-iff-diameter.md](b4-m2-transfers-b1-carry-iff-diameter.md) / `.chem.py` | **read in full** |
-| [b4-r-return-diameter-trichotomy-assembly.md](b4-r-return-diameter-trichotomy-assembly.md) (Lemma 6.1 the J-margin, sections 2 to 6) / `.chem.py` | **read in full** |
+| [b4-m2-transfers-b1-carry-iff-diameter.md](b4-m2-transfers-b1-carry-iff-diameter.md) / `.totum.py` | **read in full** |
+| [b4-r-return-diameter-trichotomy-assembly.md](b4-r-return-diameter-trichotomy-assembly.md) (Lemma 6.1 the J-margin, sections 2 to 6) / `.totum.py` | **read in full** |
 | [b4-m2-transfers-general-fate-assembly.md](b4-m2-transfers-general-fate-assembly.md) | **read in full** |
 | `m2-band-transfer.md`, `m2-frozen-reduces-to-M1.md`, `m2-infinite-switches-time.md` | **read in full** |
 | [CORE-c5-s2tail.md](CORE-c5-s2tail.md) (sections 1 to 2), [CORE-c2-m1.md](CORE-c2-m1.md) (the rows) | **read in part** |
-| chemlean `docs/specs/language.md`, `every-case.md`, `each-n.md`, `sorry.md` | **read** |
+| totum `docs/specs/language.md`, `every-case.md`, `each-n.md`, `sorry.md` | **read** |
 | note 107 (handover gate), GMPS (arXiv 2207.14351), Herman (ICM 1998), Zhao, Fejoz, Chazy, Liouville/Baire | **quoted, not read in this leaf.** Each is named where an open item lives (sections 5, 6, 7); that item is a named `sorry` or a join of a leaf that read it. Nothing here rests on an unread source. |
 
 No outside paper is used. No float run is used in any claim.
@@ -300,7 +300,7 @@ No outside paper is used. No float run is used in any claim.
    invariant, and the flow is complete there. Textbook; the named `sorry` `J-cont` of
    `c2-m1-c4` and `b4-m2-transfers-turn-induction-object` §3(b).
 6. **J-D.** The general theorem's kinds (part 4) map onto `B`, `P`, `O`, and its terminal cases `F`
-   and `T` are as stated. Reading of `general_theorem.chem.py` and
+   and `T` are as stated. Reading of `general_theorem.totum.py` and
    `b4-m2-transfers-general-fate-assembly` §5.
 7. **J-Herman.** The kept-number statement and the Liouville/Baire/GMPS bars of section 7 are read
    joins from `the_end_state.what_j_has_to_be` and `c2-m1-c4` Theorems 2c and 3.

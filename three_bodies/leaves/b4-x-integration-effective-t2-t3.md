@@ -5,7 +5,7 @@ enumeration and validation"; "coverage of every remaining rational input"). It c
 x-integration inventory residual IDs **r83** (t2 dovetail), **r84** (t2 finite check / the
 four encodings), **r85** (t3 necessity) and **r86** (coverage) of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11. Group x-integration. Program:
-[b4-x-integration-effective-t2-t3.chem.py](b4-x-integration-effective-t2-t3.chem.py)
+[b4-x-integration-effective-t2-t3.totum.py](b4-x-integration-effective-t2-t3.totum.py)
 (30 theorems; 23 rest on nothing but their own numbers, 6 are named `sorry`, 1 on a
 `given`).
 
@@ -383,16 +383,16 @@ closes.
 ## 12. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-effective-t2-t3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-effective-t2-t3.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-x-integration-effective-t2-t3.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-effective-t2-t3.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-effective-t2-t3.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-effective-t2-t3.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-effective-t2-t3.totum.py
+uv run totum --evidence three_bodies/leaves/b4-x-integration-effective-t2-t3.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-effective-t2-t3.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-effective-t2-t3.totum.py
 ```
 
 Recorded exactly:
 
-* `uv run chemlean`: `not finished (30 theorems; resting 6 on sorry, 1 on assumptions)`, no
+* `uv run totum`: `not finished (30 theorems; resting 6 on sorry, 1 on assumptions)`, no
   error. The 1 assumption is the `given (bar_x >= 0)` of the barrier identity. (Was 29
   theorems, 9 on `sorry`: the `H_X`, `J3` and recursion-theory sorries are removed, the
   mis-quantified `L5'` sorry is replaced by the corrected `completeness` and `Q1`, and the
@@ -404,6 +404,6 @@ Recorded exactly:
   shadow).
 * `ruff check`: all checks passed. `ruff format --check`: already formatted.
 
-Not run (as instructed): `pytest` and `--sorries` on `general_theorem.chem.py` (no file
-there changed). No old leaf and no chemlean file was edited; only the two files of this
+Not run (as instructed): `pytest` and `--sorries` on `general_theorem.totum.py` (no file
+there changed). No old leaf and no totum file was edited; only the two files of this
 stem were written. Nothing is committed.

@@ -1,6 +1,6 @@
 # r2-g4-ledger-K3-margin-from-diameter-bound: a diameter bound gives a margin, and back
 
-Serves g4-ledger. Kind: reduction. Program: `r2-g4-ledger-K3-margin-from-diameter-bound.chem.py`
+Serves g4-ledger. Kind: reduction. Program: `r2-g4-ledger-K3-margin-from-diameter-bound.totum.py`
 (runs ok; `--sorries` lists none; its five theorems rest on the givens, which are the joins below).
 
 **Status: proved-conditional.** Both directions are shown. The task's list of tools is corrected in
@@ -17,7 +17,7 @@ diameter bound, so that is renamed RETURN. B also needs RETURN as a hypothesis, 
 | `leaves/m0-confinement-bound.md` (g <= P/e, diameter from R) | read in full |
 | `leaves/m0-pair-floor-from-spin.md` | read in full. Not used (section 6). |
 | `leaves/m2-turn-margin-formula.md` (Jacobi split, formula F) | read in full. Only the split is used. Its tide bound T2 is not needed. |
-| `the_end_state.chem.py` ("R is largest at a turn", STAY) | grep and 60 lines read. Quoted, not re-derived. |
+| `the_end_state.totum.py` ("R is largest at a turn", STAY) | grep and 60 lines read. Quoted, not re-derived. |
 | Textbook mechanics (Jacobi coordinates, Cauchy-Schwarz, Lagrange) | not read in a text. Derived below. |
 
 Joins that no program checks:
@@ -30,7 +30,7 @@ Joins that no program checks:
    R' = 0 and R'' <= 0 (a local maximum of R for that fixed pair). The first zero of R' after an
    outward leg is of this kind. A maximum of R that sits on a switch of the nearest pair
    (a kink) is not covered. That is M2 and is left out here.
-4. "R is largest on a trip at a turn" (quoted from `the_end_state.chem.py`), used in direction B.
+4. "R is largest on a trip at a turn" (quoted from `the_end_state.totum.py`), used in direction B.
 5. Float evidence only, not proof: 200000 random draws (masses in 10^-1.5 to 10^1.5, R/r in 8 to 1000,
    random orientation of q) of an outer body with R'' = 0 gave u R / B >= 0.498. The proved
    constant is 104/441 = 0.2358, so the proof is not tight.
@@ -144,7 +144,7 @@ R <= S at all times. Now for the nearest pair at time t, d_ij = g <= P/e and
 d_ik, d_jk <= R + g by the triangle inequality (F2). So all three are <= S + P/e.
 Program: `a_radius_bound_gives_a_diameter_bound`. QED.
 
-Note that B needs RETURN (not STAY: in `the_end_state.chem.py` STAY is itself Lagrange stability, a diameter bound, so using it here would be circular): without "every trip turns" a final outward leg is allowed, and then u is
+Note that B needs RETURN (not STAY: in `the_end_state.totum.py` STAY is itself Lagrange stability, a diameter bound, so using it here would be circular): without "every trip turns" a final outward leg is allowed, and then u is
 never evaluated on it. This is why `LEAF_B.md` says R and M together, not M alone, are equivalent
 to a bounded diameter.
 
@@ -191,7 +191,7 @@ proof) and M = (the margin u*, from A).
 * H. Nothing here proves a diameter bound.
 * The definition of safe prefix is not re-derived (join 1).
 * Join 4 and the smooth-turn convention (join 3) are not proved in the program. Join 4 is quoted from
-  `the_end_state.chem.py`.
+  `the_end_state.totum.py`.
 * The vector steps (F1), (F2), section 2 are hand proofs. The program checks only arithmetic, on
   numbers.
 * The float run is evidence for the constant only, not part of the proof.

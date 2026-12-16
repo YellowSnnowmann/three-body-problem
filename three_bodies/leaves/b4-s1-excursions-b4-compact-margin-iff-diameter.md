@@ -2,7 +2,7 @@
 
 Group `s1-excursions`, residual **`s1-excursions-r34`** ("K3 margin", the `K3` row of
 `r2-g4-ledger`). Program:
-[b4-s1-excursions-b4-compact-margin-iff-diameter.chem.py](b4-s1-excursions-b4-compact-margin-iff-diameter.chem.py).
+[b4-s1-excursions-b4-compact-margin-iff-diameter.totum.py](b4-s1-excursions-b4-compact-margin-iff-diameter.totum.py).
 Serves node M (margin), node S1 (inner passages during an excursion) and node R of
 [LEAF_B.md](../../LEAF_B.md), and the parent `what_is_left_is_open` through node D.
 
@@ -35,15 +35,15 @@ directions and adds the launch interface; it supersedes the K3 content where the
 | --- | --- |
 | `r2-g4-ledger-K3-margin-from-diameter-bound.md` (all) | **read in full.** Directions A and B, F1-F5, joins 1-5 and section 6 are re-derived or corrected here. |
 | `CORE-c1-drift.md` (all) | **read in full.** Section 2A ("the margin is compactness") and section 4.1 are the target of this reduction. |
-| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` and its `.chem.py` | **read in full.** `START(S)`, `RET(S)`, the J-def, the launch margin `J`, `J-peri` and `DR`, and section 5 (the compact clause) are taken from here. |
+| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` and its `.totum.py` | **read in full.** `START(S)`, `RET(S)`, the J-def, the launch margin `J`, `J-peri` and `DR`, and section 5 (the compact clause) are taken from here. |
 | `b4-s1-excursions-b4-compact-j-peri.md` | **read in full.** Carries `J-peri` conditionally (three standard analytic steps, all named `sorry` there). |
-| `b4-s1-excursions-b4-compact-launch-j-from-floor.md` and its `.chem.py` | **read in full.** The launch interface and the floor-to-margin step. |
+| `b4-s1-excursions-b4-compact-launch-j-from-floor.md` and its `.totum.py` | **read in full.** The launch interface and the floor-to-margin step. |
 | `b4-s1-excursions-b4-drift-dr-uniform-exponent.md` | **read in full.** Carries `DR` (no `sorry`; rests on read-only joins and the H1-out interface). |
-| `b4-s1-excursions-k3-turn-margin.md` and its `.chem.py` | **read in full.** The turn directions and the kink lemma are reused. |
+| `b4-s1-excursions-k3-turn-margin.md` and its `.totum.py` | **read in full.** The turn directions and the kink lemma are reused. |
 | `LEAF_B.md` (nodes R, M, S1; "R and M together"), `CONTINUE.md`, `leaves/README.md`, `ROUND2.md`, `B-NONH-AUDIT.md` (group 3, residuals r29-r34) | **read** |
 | `m2-turn-margin-formula.md` | **quoted, not read directly.** Only the Jacobi split (F) is used; it is the same split as K3's F1, re-derived by hand here. |
 | `b4-m2-transfers-section-and-kink-repair.md` | **quoted by other leaves, not read.** The kink lemma used here is self-contained (section 6); nothing rests on that file. |
-| `the_end_state.chem.py` ("R is largest at a turn") | **quoted** through K3 and `c1-a2`, not read directly. Join 4. |
+| `the_end_state.totum.py` ("R is largest at a turn") | **quoted** through K3 and `c1-a2`, not read directly. Join 4. |
 | Textbook mechanics (Jacobi coordinates, Cauchy-Schwarz, the Hessian of `1/|x|`) | **not read in a text.** Derived by hand in sections 4 and 6. |
 
 Joins that no program checks:
@@ -61,7 +61,7 @@ Joins that no program checks:
    pair. Hand proof in section 6; the program checks the scalar inequality. This is the correction to
    K3 join 3.
 4. **J-turn.** On an excursion beyond `S1` the value of `R_max` is largest at a turn, and `RETURN`
-   says every such excursion ends in a turn. K3 join 4, quoted from `the_end_state.chem.py`, corrected
+   says every such excursion ends in a turn. K3 join 4, quoted from `the_end_state.totum.py`, corrected
    to `R_max`. Not proved here.
 5. **J-flow.** The orbit is analytic (NOHIT), so `R_max`, `diam`, `g` and every gap are continuous,
    and `R_max` is `C^2` wherever it is smooth.
@@ -309,14 +309,14 @@ this leaf states that interface and leaves the proof of it to the separate H/c5 
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-compact-margin-iff-diameter.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-margin-iff-diameter.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-margin-iff-diameter.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-compact-margin-iff-diameter.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-margin-iff-diameter.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-margin-iff-diameter.totum.py
 ```
 
-`chemlean` and `--sorries` both report:
+`totum` and `--sorries` both report:
 
-    b4-s1-excursions-b4-compact-margin-iff-diameter.chem.py: not finished (13 theorems; resting 5 on
+    b4-s1-excursions-b4-compact-margin-iff-diameter.totum.py: not finished (13 theorems; resting 5 on
     sorry, 11 on assumptions)
 
 `--sorries` lists exactly two sites, each in one direction:
@@ -333,4 +333,4 @@ uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-margin-iff-dia
 `a_far_turn_keeps_a_fixed_part_of_B_over_R`, `a_diameter_bound_gives_the_common_margin`,
 `a_common_margin_bounds_every_turn_radius`, `a_radius_bound_gives_a_diameter_bound`,
 `beyond_the_section_the_nearest_pair_is_strict`, `the_compact_margin_iff_diameter`. No false claim;
-no float run. `general_theorem.chem.py` and `chemlean` were not touched.
+no float run. `general_theorem.totum.py` and `totum` were not touched.

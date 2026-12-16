@@ -1,8 +1,8 @@
 # a3 multiquad scalar package
 
 This file records the six universal scalar obligations proved in
-`a3-multiquad-reduction.chem.py` and now kept in the standalone
-`a3-multiquad-scalar-package.chem.py`. The a3 file keeps the same six public theorem names
+`a3-multiquad-reduction.totum.py` and now kept in the standalone
+`a3-multiquad-scalar-package.totum.py`. The a3 file keeps the same six public theorem names
 as wrappers through `use("a3-multiquad-scalar-package")`. The package has no `sorry`, no
 assertions, and no random or concrete-state checks.
 
@@ -54,22 +54,22 @@ the general rank-two merge, whose square-class relation is
 - **J4.** The a3 wrappers expose these six functions unchanged through `use`; their relevance
   to the d-form algorithm is read with the a3 report.
 
-Sources read: the a3 chem file and report, and chemlean `docs/specs/language.md`. Notes 79
+Sources read: the a3 chem file and report, and totum `docs/specs/language.md`. Notes 79
 and 117 were not read, and nothing here rests on them. All checks are exact; no float is used.
 
-## Verification at chemlean `6f04e153`
+## Verification at totum `6f04e153`
 
 ```text
-$ uv run chemlean three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-three_bodies/leaves/a3-multiquad-scalar-package.chem.py: ok (6 theorems; resting 6 on assumptions)
+$ uv run totum three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+three_bodies/leaves/a3-multiquad-scalar-package.totum.py: ok (6 theorems; resting 6 on assumptions)
 EXIT:0
 
-$ uv run chemlean --sorries three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-three_bodies/leaves/a3-multiquad-scalar-package.chem.py: ok (6 theorems; resting 6 on assumptions)
+$ uv run totum --sorries three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+three_bodies/leaves/a3-multiquad-scalar-package.totum.py: ok (6 theorems; resting 6 on assumptions)
 EXIT:0
 
-$ uv run chemlean --proofs /tmp/a3-multiquad-scalar-package-proofs.json three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-three_bodies/leaves/a3-multiquad-scalar-package.chem.py: ok (6 theorems; resting 6 on assumptions)
+$ uv run totum --proofs /tmp/a3-multiquad-scalar-package-proofs.json three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+three_bodies/leaves/a3-multiquad-scalar-package.totum.py: ok (6 theorems; resting 6 on assumptions)
 /tmp/a3-multiquad-scalar-package-proofs.json: ok (6 theorems about every case, checked again)
 EXIT:0
 ```

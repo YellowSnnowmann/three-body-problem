@@ -8,7 +8,7 @@ and why. It claims no strict closure.
 ## Sources read
 
 - [`h773-fifth-pole-determinant-independence.md`](h773-fifth-pole-determinant-independence.md)
-  and [`h773-fifth-pole-determinant-independence.chem.py`](h773-fifth-pole-determinant-independence.chem.py),
+  and [`h773-fifth-pole-determinant-independence.totum.py`](h773-fifth-pole-determinant-independence.totum.py),
   the whole child.
 - [`H-README.md`](H-README.md), the H7 leaf table (h773: "proved-conditional", "One `sorry`
   (Taylor and mod-`p` step). Five joins; form of `F6` from note 129, not read.") and the
@@ -16,7 +16,7 @@ and why. It claims no strict closure.
 - [`m1-micro-inventory.md`](m1-micro-inventory.md), the H7 list, which records the child as
   non-strict.
 
-I did not reopen note 187, note 129, note 130, or `b_apsidal_reflection.chem.py`. They are the
+I did not reopen note 187, note 129, note 130, or `b_apsidal_reflection.totum.py`. They are the
 child's read joins J1 and J4; nothing eligible rests on them. I ran the child's program once,
 read-only, to confirm its status: 5 theorems, 1 resting on `sorry`
 (`taylor_functionals_separate_span_from_F6`), 2 resting on assumptions, and `--sorries` lists
@@ -72,7 +72,7 @@ exact identity or implication is checked by the child's program; `rule` means it
 substitution, product, division and order rules and was not separately run, since this
 extraction writes no program.
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | H773-01 | `x = n^2 - l^2`, `y = 2*n*l`, `(n*l)^2 > 0`, `(n^2 - l^2)^2 > 0` | `x^2 > 0` and `y^2 > 0` | `x^2 = (n^2-l^2)^2 > 0`; `y^2 = 4*(n*l)^2 > 0` since `4 > 0` | turns `nl(n^2-l^2) != 0` into the antecedents `x^2>0, y^2>0` | rule · substitution and positive product |
 | H773-02 | none | `4*(n^2 - l^2)*(2*n*l) = 8*n*l*(n^2 - l^2)` | commute and associate; `4*2 = 8` | the imaginary coefficient `4xy` of the determinant | shown · T1 |
@@ -100,13 +100,13 @@ The conclusion of H773-19 is the explicit sum of squares
   + (x*a1 + y*a2 + x*c1 - y*c2)^2 + (x*a2 - y*a1 + x*c2 + y*c1)^2  >  0.
 
 H773-01 and H773-14 to H773-19 are over real scalars. H773-01 uses the child's `nl != 0` and
-`n^2 != l^2` as exact antecedents in the squared form that chemlean can state; it does not
+`n^2 != l^2` as exact antecedents in the squared form that totum can state; it does not
 assume them as a conclusion. H773-19's hypothesis `a1^2 + a2^2 + c1^2 + c2^2 > 0` is exactly
 "`A, C` not both zero" over the reals.
 
 ## Coverage of the claim
 
-- **Item 1, the pole coefficients.** The exact complex statement is not a chemlean statement:
+- **Item 1, the pole coefficients.** The exact complex statement is not a totum statement:
   `i` is not a type, and `i^2 = -1` is not a satisfiable `given` over the reals. Its real
   arithmetic is H773-02 to H773-07 (the four linear forms and the determinant's real and
   imaginary parts) and H773-08 to H773-13 (their joint vanishing). The evaluation at `±i`, the
@@ -132,7 +132,7 @@ unaccounted for.
 
 **D-PRESENTATION.** The use of the complex unit `i`: evaluating `P±` at `±i`, the powers
 `(u+i)^5 = 32i` and `(u-i)^5 = -32i`, `Q_i` and `Q_-i` as complex numbers, the coefficient
-factor `1/(8i)`, and its unit `8i != 0`. Reason: complex numbers are not a chemlean type, as
+factor `1/(8i)`, and its unit `8i != 0`. Reason: complex numbers are not a totum type, as
 the child itself says. `given` needs a satisfiable real case, so `i^2 = -1` cannot be assumed
 of a real unknown, and `read_claim` admits only real polynomial comparisons. This is a join of
 presentation, not of substance; the substance is H773-02 to H773-13 and H773-19.
@@ -152,7 +152,7 @@ identification and the nonzero facts are a read join.
 
 **D-ORDER.** Claim E: the pole of `g + c*F6` has order exactly 5 at `i` when `c*Q_i != 0` and at
 `-i` when `c*Q_-i != 0`, and the disjunction that one of the two points is hit. Reason:
-comparison of Laurent orders of rational functions, outside chemlean's scalar fragment, and it
+comparison of Laurent orders of rational functions, outside totum's scalar fragment, and it
 consumes D-JOIN2. H773-19 gives "at least one nonzero" but not the order statement.
 
 **D-SPAN.** `F6` is not in `V`, and `V + K*F6` has dimension `dim V + 1` (section 4). Reason:
@@ -165,12 +165,12 @@ inequalities.
 `tau_N` (`P_w` of degree at most `N` vanishing mod `u^(N+1)` is zero), the rank `r+1` minor
 `Delta`, the functional `L` with `L(v_j) = 0` and `L(f) = Delta != 0`, and `k! * t_k` for
 derivatives. Reason: rational functions, a polynomial object with a degree, matrices and
-determinants, and derivatives are none of them chemlean types; only scalar polynomial
+determinants, and derivatives are none of them totum types; only scalar polynomial
 comparisons are. `D0(0) != 0` also uses D-JOIN4. This is exactly the `sorry` the child holds.
 
 **D-MODP.** Section 6: the ring of `S`-integers, units, reduction modulo primes, the nonzero
 minor surviving all but finitely many primes, Cramer's rule, and the residue-field case.
-Reason: modular arithmetic and a cited textbook method (Cramer's rule), outside chemlean's
+Reason: modular arithmetic and a cited textbook method (Cramer's rule), outside totum's
 fragment; it consumes D-TAYLOR and the unit `8i*nl*(n^2-l^2)` of D-PRESENTATION.
 
 **D-DEGENERATE.** `n = 0`, `l = 0`, or `n = ±l`. Reason: the child's hypotheses `nl != 0` and
@@ -179,7 +179,7 @@ not cases of this claim but a stated limit. This ledger may not add them, and it
 
 **D-NONREAL.** Non-real `n, l` in a general number field `K`. Reason: the eligible rows are
 real-arithmetic shadows in real `x, y, a1..c2`. The child's hand argument over a general field
-containing `i` (section 2) is not a real scalar identity, and non-real `K` is not a chemlean
+containing `i` (section 2) is not a real scalar identity, and non-real `K` is not a totum
 type. The child says the hand argument covers it; that is a read hand join, dropped here.
 
 **D-NUM.** Any float run or numerical order test. Reason: the child uses none as proof, and
@@ -202,4 +202,4 @@ do not prove the coefficient factor `1/(8i)`, Claim E, the span exclusion, the T
 the mod-`p` persistence. The form of `F6`, the span and its pole orders, the quadratics'
 provenance, the pole-order comparison, the function-space and Taylor argument, and the prime
 reduction remain in DROPPED, unweakened and unproved. No existing file was edited and no
-chemlean program was written for this extraction. This is not a strict closure.
+totum program was written for this extraction. This is not a strict closure.

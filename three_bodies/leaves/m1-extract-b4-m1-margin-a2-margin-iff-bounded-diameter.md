@@ -8,7 +8,7 @@ and why. It claims no strict closure.
 ## Sources read
 
 - [`b4-m1-margin-a2-margin-iff-bounded-diameter.md`](b4-m1-margin-a2-margin-iff-bounded-diameter.md)
-  and [`b4-m1-margin-a2-margin-iff-bounded-diameter.chem.py`](b4-m1-margin-a2-margin-iff-bounded-diameter.chem.py),
+  and [`b4-m1-margin-a2-margin-iff-bounded-diameter.totum.py`](b4-m1-margin-a2-margin-iff-bounded-diameter.totum.py),
   the whole child.
 - [`c2-m1-a1-margin-iff-bounded-apocentres.md`](c2-m1-a1-margin-iff-bounded-apocentres.md), header
   and joins list only, to confirm the turn sandwich `(275/686) B <= u R <= (345/343) B` is a
@@ -49,10 +49,10 @@ the countermodel are DROPPED in the last section, unweakened.
 
 Every row is a self-contained implication over the reals (or an exact rational identity).
 Hypotheses are exact scalar antecedents; no row assumes a margin, a bound, a floor or its own
-conclusion. The route names a proposed chemlean theorem; each is the same claim the child's
+conclusion. The route names a proposed totum theorem; each is the same claim the child's
 program already states. `supplies` says which part of the claim the row feeds.
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | B4A2-01 | none | `1/2 - 32/343 - 2/343 = 275/686`, `1 + 2/343 = 345/343`, `275/686 > 0` | evaluate the three rational expressions over a common denominator and compare | Theorem A, sandwich constants read as numbers | `the_sandwich_constants_are_what_the_md_says` |
 | B4A2-02 | `R>r`, `u*(R-r) <= B_k`, `u >= u_*`, `B_k <= B_max`, `u_* > 0` | `R - r <= B_max/u_*` | from `u >= u_*` and `R-r>0`, `u_*(R-r) <= u(R-r) <= B_k <= B_max`; divide by `u_* > 0` | Theorem A, (a): radius gap bounded by margin | `a_margin_bounds_the_turn_radius` |
@@ -123,7 +123,7 @@ excludes the kink/pair-switch maximum flagged in `r2-g4-K3` join 3, and no progr
 supplies the `max(S, R(0), ...)` placement in Theorem A (a).
 
 **D-JOIN the `J-def`, `J-osc`, `J-split`, `S_0` assembly joins, and the instantiation of generic
-chemlean theorems at the child's named quantities.** Reason: chemlean does not link unknowns
+totum theorems at the child's named quantities.** Reason: totum does not link unknowns
 across theorems; the assembly joins them by hand. Every step the child's `and`-combinator makes is
 of this kind and has no scalar content.
 

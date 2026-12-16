@@ -2,19 +2,19 @@
 
 This file is for the next agent. Read [CLAUDE.md](CLAUDE.md) first,
 then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-14. Focused parent, shared-join,
-and chemlean-certificate work is listed under "Current work" below.
+and totum-certificate work is listed under "Current work" below.
 
 ## Where things stand
 
 One theorem of the general theorem waits on open steps:
-[`what_is_left_is_open`](three_bodies/general_theorem.chem.py). It
+[`what_is_left_is_open`](three_bodies/general_theorem.totum.py). It
 asks for a finite method that decides the fate of every exact
 rational start at energy 0 or below. `LEAF_B.md` is the proof tree
 for it. **D is still open. No tree node is closed.**
 
 On 2026-12-13 a fleet of agents broke the tree into about 300 leaf
 lemmas in [`three_bodies/leaves/`](three_bodies/leaves/). Each leaf
-has a `.md` proof and usually a `.chem.py` program.
+has a `.md` proof and usually a `.totum.py` program.
 
 **The sorry tree (2026-12-14).** The tree is now code, in
 [`three_bodies/tree/`](three_bodies/tree/). `what_is_left_is_open`
@@ -174,8 +174,8 @@ the old thing. Fix them in a branch, citing the leaf.
 
 **Current strict count: 468 leaves, 0 tree nodes.** Two hundred twenty are in H and 248 are
 non-H micro-obligations. A frozen manifest of 439 unique mechanical obligations passed independent
-review and fresh coordinator chemlean/`--sorries` checks; see `M2-STRICT-REGISTRY.md`. Together with
-the 22 retained older chemlean-checked H leaves, the scalar action package, the five-leaf K7 batch
+review and fresh coordinator totum/`--sorries` checks; see `M2-STRICT-REGISTRY.md`. Together with
+the 22 retained older totum-checked H leaves, the scalar action package, the five-leaf K7 batch
 (I01a, I06a, I07a, I08a, I11a), and the independently reviewed six-obligation A3 scalar package,
 this gives the total. The A3 package is one non-H micro-leaf; its parent retains three sorries. Their explicit hypotheses are
 part of the exact obligations. Do not count a verdict that still lists a sorry, open reduction, or
@@ -185,14 +185,14 @@ The final four-shard audit is in `m2-blocker-tally.md`. The journals contain 510
 independently checked obligations, not all 800 queued rows: shard 2 loaded 100/200 and shard 3
 loaded 10/200, leaving 290 unattempted. Among attempted rows, 439 are strict after removing the
 later-refuted `g0477` and `g0953` and independently closing the repaired finite-sum row `g2032`;
-71 remain non-strict. The taxonomy snapshot's main primary blockers were 34 missing chemlean
+71 remain non-strict. The taxonomy snapshot's main primary blockers were 34 missing totum
 features (now 33 after `g2032`), 26 model/definitional joins, six remaining intrinsic proof gaps
 (after `g3567` and `g2675`), five false
 or missing-antecedent rows, and one missing proof. No residual needs A06/A15/composition.
 The late repair `g2675` adds one strict non-H row: all fifteen pairwise order decisions are now
 machine-instantiated at the six actual values. It promotes no consumer or parent. The reviewed
 hand proof `h5-extended-cylinder-lipschitz` removes J3's mathematical smoothing gap, but is
-**not strict**: chemlean does not check its vector calculus. The strict-count audit also moved four
+**not strict**: totum does not check its vector calculus. The strict-count audit also moved four
 older hand-proof H entries out of the count: extended Poisson weights, intrinsic tie-clock evenness,
 elementary graph separation, and Jacobi canonicity. See `STRICT-COUNT-AUDIT.md`. These five remain
 reviewed mathematical results, not strict leaves. The H5 child and all parents remain open.
@@ -234,10 +234,10 @@ classification is `three_bodies/leaves/ASSEMBLY-BLOCKER-TABLE.md`. F2 is feature
 `program-formula`, `events-happen` and `integers`; the two discrete H5 children need exp/log,
 symbolic exponents and finite-family support. The other eight assembled children remain math-open.
 The feature-retry workflow `wf_d78bdf41-092` independently closed zero of eleven targeted children
-on chemlean `6f04e153`: polynomial Taylor/MVT, fixed-rise `hits`, and explicit finite lists do not
+on totum `6f04e153`: polynomial Taylor/MVT, fixed-rise `hits`, and explicit finite lists do not
 express the actual sine/traverse/inverse-distance/general-family claims. Exact blockers are in
 `FEATURE-RETRY-6f04e153.md`. Its only strict addition is the separate A3 scalar package above.
-The five K7 micro-parents I01a, I06a, I07a, I08a and I11a are strict on merged chemlean #122 and
+The five K7 micro-parents I01a, I06a, I07a, I08a and I11a are strict on merged totum #122 and
 were freshly rechecked at `6f04e153`.
 I01 is wired into the direct Sundman consumer. I06/I07/I08 are wired into both lifted consumers,
 reducing their sorry counts to 8 and 1 respectively; I11 then reduces lifted-hit to 7. These
@@ -268,7 +268,7 @@ parents. The merged files remain the evidence base, not a closed proof.
   `h6-rewrite-k3-k7-return-inv` is the independently strict fourteenth mechanical leaf. Its fresh
   check reports 18 theorems, no sorries, and clean ruff/format. The other 32 rows stay parked.
   The outcome and exact parked IDs are in `MECHANICAL-PROGRESS.md`. Do not rerun the same
-  extraction. Reopen a parked row only for a new proof route or a new sound chemlean rule.
+  extraction. Reopen a parked row only for a new proof route or a new sound totum rule.
 - **GMPS source closure:** one Sonnet subagent read the paper itself.
   The closure candidate and its independent reviewer both find U and
   upper LS mathematically **SOUND**, but **not strict**: J-source,
@@ -305,7 +305,7 @@ parents. The merged files remain the evidence base, not a closed proof.
   quotient/remainder identity. Its finite-witness wording also now allows three-integer inexact
   balls rather than falsely claiming every numeric field is an exact rational. These checks pass;
   model-to-code joins and F2 remain open, and no strict leaf is counted.
-- **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
+- **Draft totum work:** A06 definite-integral/FTC2 passed independent soundness and separate
   adversarial review. A15's structural proof-graph traversal at `1d147409` is independently **SOUND**
   and **contract CLEAN**, with no reachable adversarial break. Final nested-root hardening at
   `7285e980` passed 2550 tests and its narrow independent audit returned **SOUND**. Wave-aware FTC composition
@@ -352,7 +352,7 @@ finished workflow is not a closed theorem.
 The scripts are in
 [`three_bodies/leaves/workflows/`](three_bodies/leaves/workflows/).
 They are Claude Code Workflow scripts. The paths inside are absolute
-to this machine; edit `W` and the chemlean path before reuse.
+to this machine; edit `W` and the totum path before reuse.
 
 - `decompose-attack-verify.js`: one Sonnet agent per gap breaks it
   into 5 to 10 precise lemmas. Each lemma goes to Sonnet, stuck ones
@@ -364,7 +364,7 @@ to this machine; edit `W` and the chemlean path before reuse.
   Opus judge writes `CORE-<key>.md`.
 
 What worked: each agent writes only its own new files
-(`leaves/<id>.md`, `.chem.py`), so parallel agents never clash.
+(`leaves/<id>.md`, `.totum.py`), so parallel agents never clash.
 Checkers that default to "gap" when unsure caught real errors.
 What to watch: one slow agent holds a whole workflow at the end;
 stop it and rebuild results from `journal.jsonl`. Decomposers write
@@ -374,17 +374,17 @@ for the deep lemma.
 ### Setup
 
 - Work in `worktrees/<slug>`, from an up-to-date `main`. The
-  worktree needs the symlink `worktrees/chemlean -> ../../chemlean`
+  worktree needs the symlink `worktrees/totum -> ../../totum`
   (already present). `worktrees/` is in `.git/info/exclude`.
-- Never edit the shared chemlean checkout. New proof rules go to
-  chemlean as a pull request (see `CLAUDE.md`).
-- Run `uv run chemlean <file>` and `--sorries` on each leaf. Full
-  checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`)
+- Never edit the shared totum checkout. New proof rules go to
+  totum as a pull request (see `CLAUDE.md`).
+- Run `uv run totum <file>` and `--sorries` on each leaf. Full
+  checks (ruff, pytest, `--sorries` on `general_theorem.totum.py`)
   were deferred and have not been run on the leaves.
 
 ## Not done yet
 
-- The leaves are joined into `general_theorem.chem.py` through
+- The leaves are joined into `general_theorem.totum.py` through
   `three_bodies/tree/`, but every join from children to parent is a
   hand step. Rounds 2 to 4 and the `b4-*` residual files are reached
   only through the canonical children of the parent inventory.

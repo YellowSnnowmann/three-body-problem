@@ -10,14 +10,14 @@ and does not close `H1`.
 ## Sources read
 
 - [`h312-closest-pair-trap.md`](h312-closest-pair-trap.md) and
-  [`h312-closest-pair-trap.chem.py`](h312-closest-pair-trap.chem.py), the whole child, both read.
+  [`h312-closest-pair-trap.totum.py`](h312-closest-pair-trap.totum.py), the whole child, both read.
 - [`H-README.md`](H-README.md) H1 table row for `h312` and the H1 corrections note, read.
 - [`H-CLOSURE.md`](H-CLOSURE.md) row `H1`, read.
 - The child's notes 95, 99, 101, 183, 184 are named and marked read by the child; I did **not**
   open them, and nothing in the eligible ledger rests on them.
 - The child's program has 11 `@theorem`s, all scalar. The three `sorry` are J1, J2, J3.
 
-No other leaf was opened. The child is `proved by hand`: the scalar arithmetic is in chemlean, and
+No other leaf was opened. The child is `proved by hand`: the scalar arithmetic is in totum, and
 the three geometric joins (Jacobi form, triangle inequality, continuity) are prose only.
 
 ## The exact remaining claim
@@ -205,5 +205,5 @@ This is a mechanical decomposition of `h312-closest-pair-trap`, not a proof of i
 `r12=g1`. The body-speed clause of (i) (D-VEL) and the constancy of the pair label across the prefix
 (D-CONT) are not covered. The Jacobi identification, the spin geometry and the gap triangle
 inequality remain unproved, read-only joins; the parameter hypotheses remain inputs. No existing
-file was edited and no chemlean program was written for this extraction. `--sorries` on
-`general_theorem.chem.py` is unchanged.
+file was edited and no totum program was written for this extraction. `--sorries` on
+`general_theorem.totum.py` is unchanged.

@@ -3,8 +3,8 @@
 Group **t-termination**, inventory residual **t-termination-r2** ("total method; soundness S+"; the
 `r1-r9` line of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10). The lemma: for each of the three
 composite verifiers prove the total-reading soundness `S+(V)`, and show the task's `S(V)` alone is
-insufficient. Program: [b4-t-termination-soundness-ledger.chem.py](b4-t-termination-soundness-ledger.chem.py)
-(`uv run chemlean`: "not finished (12 theorems; resting 1 on sorry)"; `--sorries` lists the one
+insufficient. Program: [b4-t-termination-soundness-ledger.totum.py](b4-t-termination-soundness-ledger.totum.py)
+(`uv run totum`: "not finished (12 theorems; resting 1 on sorry)"; `--sorries` lists the one
 `sorry`; `ruff check` and `ruff format --check` clean).
 
 ## Status
@@ -63,8 +63,8 @@ Hand joins (no program checks them):
   [t2-finite-checkability-of-witnesses](t2-finite-checkability-of-witnesses.md) Theorems 1 to 4,
   read. Its three textbook sorries (the Taylor recurrence, Picard-Lindeloef, interval arithmetic)
   are its own; its J6 (that the repo's integrator is an instance of the scheme) is **not shown**.
-* **J-nohit.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.chem.py` line
-  11, `negative_energy_tree.chem.py` line 9; read through the t1 leaf, not re-read).
+* **J-nohit.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.totum.py` line
+  11, `negative_energy_tree.totum.py` line 9; read through the t1 leaf, not re-read).
 * **J-osc.** That `S1.TRUE_ORBIT` is the osculating floor — "the S1 bounds are for the osculating
   ellipse. No bound to the true flow" — is [t1-hypothesis-ledger](t1-hypothesis-ledger.md) section 5,
   read. That an osculating bound is positive at `H1` while the true gaps dip below `d` is the
@@ -76,13 +76,13 @@ Hand joins (no program checks them):
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md` (nodes T, T1 to T3); `CONTINUE.md`; `B-NONH-AUDIT.md` section 10 | read |
-| [t1-hypothesis-ledger](t1-hypothesis-ledger.md) `.md` and `.chem.py` | read in full |
+| [t1-hypothesis-ledger](t1-hypothesis-ledger.md) `.md` and `.totum.py` | read in full |
 | [b4-x-integration-verifier-ledger](b4-x-integration-verifier-ledger.md) | read in full |
 | [b4-x-integration-clearance](b4-x-integration-clearance.md) | read in full; its section 3 (a reject-all verifier satisfies `S+`) is the same independence as section 3 here, for `C` alone |
 | [t2-finite-checkability-of-witnesses](t2-finite-checkability-of-witnesses.md) | header, section 0 and section 1 read; its Theorems 1 to 5 and J6 taken as stated |
 | [CORE-c4-t3.md](CORE-c4-t3.md) | read in full |
 | class-owner leaves [ledger-l](b4-t-termination-ledger-l.md), [ledger-rt](b4-t-termination-ledger-rt.md), [ledger-z](b4-t-termination-ledger-z.md), [ledger-e](b4-t-termination-ledger-e.md) | headers and status read |
-| `the_end_state.chem.py`, `negative_energy_tree.chem.py` | read through the t1 leaf, not re-read |
+| `the_end_state.totum.py`, `negative_energy_tree.totum.py` | read through the t1 leaf, not re-read |
 | notes 41, 132, 178, 182; Chazy 1922; Herman 1998; GMPS; McGehee, Robinson, Baldoma-Fontich-Martin | **not read**, quoted only; nothing here rests on them |
 
 No float run is used. Every number in the program is an exact fraction or an integer.
@@ -260,19 +260,19 @@ Nothing here weakens a theorem, widens a bound, drops a case, or treats an open 
 ## 8. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-soundness-ledger.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-soundness-ledger.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-soundness-ledger.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-soundness-ledger.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-soundness-ledger.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-soundness-ledger.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-soundness-ledger.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-soundness-ledger.totum.py
 ```
 
 Recorded exactly:
 
-* `uv run chemlean`: `not finished (12 theorems; resting 1 on sorry)`, no error. The eleven theorems
+* `uv run totum`: `not finished (12 theorems; resting 1 on sorry)`, no error. The eleven theorems
   other than the `sorry` all pass.
 * `--sorries`: lists exactly one `sorry`,
   `the_residual_of_soundness_is_the_witness_format_not_the_seven_true_orbit_classes`, whose text
   names `sigma` as the residual and the osculating `S1` as the obstruction.
 * `ruff check`: all checks passed. `ruff format --check`: already formatted.
-* No float run. No chemlean file and no old leaf was edited; only the two files of this stem were
+* No float run. No totum file and no old leaf was edited; only the two files of this stem were
   written. Nothing is committed.

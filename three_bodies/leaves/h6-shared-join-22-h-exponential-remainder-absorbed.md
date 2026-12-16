@@ -1,6 +1,6 @@
 # h6-shared-join-22-h-exponential-remainder-absorbed: the exponential remainder is absorbed into `p^4 xi^3`
 
-Shared join **h-exponential-remainder-absorbed** (an analytic estimate, not a chemlean rule). It
+Shared join **h-exponential-remainder-absorbed** (an analytic estimate, not a totum rule). It
 closes once the step that [h4-k4-cnew-traverse-end-energy-tests](h4-k4-cnew-traverse-end-energy-tests.md)
 reads in its section 2 table (line 133) and uses to assemble its size bound (E): the remainder
 `F = O(exp(-b0/p^3) xi^3)` of note 185 (1) satisfies `exp(-b0/p^3) <= p^6` once `p` is below a bound
@@ -11,7 +11,7 @@ sentence appears in two further leaves, listed under "Consumers" below.
 pass did not obtain the independent second-agent check that [H-CLOSURE](H-CLOSURE.md) also requires).
 Every step is shown below. There is no `sorry`, no new read join, no open reduction, and no missing
 case. The sole non-algebraic input is B1, the standard power-series lower bound `e^u >= u^3/6` for
-`u >= 0`; it is stated and derived from the series, and chemlean cannot check it because `exp` of an
+`u >= 0`; it is stated and derived from the series, and totum cannot check it because `exp` of an
 unknown is outside its proof language. Nothing else is assumed.
 
 ## The shared statement
@@ -77,8 +77,8 @@ No statement of any consumer is a premise of the proof; each is the same inequal
   constant and `a, B, J` are finite choices independent of the orbit (`a(B+J+10) < b0`). Section 7 was
   seen only through the consumer's quotation; nothing here rests on it.
 * The three consumer leaves above: the task consumer **in full**; the other two at the cited sections.
-* [language.md](../../../chemlean/docs/specs/language.md) and
-  [every-case.md](../../../chemlean/docs/specs/every-case.md): **read**, to write the program. They
+* [language.md](../../../totum/docs/specs/language.md) and
+  [every-case.md](../../../totum/docs/specs/every-case.md): **read**, to write the program. They
   state that `exp` and `log` of an unknown are not in the proof language, which is why B1 is a hand
   step.
 * [h6-shared-join-4-h-weierstrass-theorem](h6-shared-join-4-h-weierstrass-theorem.md),
@@ -115,7 +115,7 @@ the term `k = 3` is `1 + u + u^2/2 + u^3/6`, and it is a lower bound for the sum
 nonnegative terms; hence `e^u >= u^3/6`. For `u > 0` the terms `k = 0, 1, 2` are strictly positive,
 so the inequality is strict. ∎
 
-B1 is the sole input that chemlean cannot check: the proof search has no rule for `exp` of an
+B1 is the sole input that totum cannot check: the proof search has no rule for `exp` of an
 unknown (see every-case.md, "Products of given facts"). It is a definition-level property of `exp`,
 not a result borrowed from another leaf.
 
@@ -180,7 +180,7 @@ every `xi >= 0` including `xi = 0` (where SJE(3) reads `0 <= 0`). Nothing is mis
 
 ## B. The companion program
 
-[h6-shared-join-22-h-exponential-remainder-absorbed.chem.py](h6-shared-join-22-h-exponential-remainder-absorbed.chem.py)
+[h6-shared-join-22-h-exponential-remainder-absorbed.totum.py](h6-shared-join-22-h-exponential-remainder-absorbed.totum.py)
 checks the two exact-algebra gates of the proof and a concrete instance; it does **not** check B1.
 
 * `the_threshold_clears_the_cubic_power`: from `b0 > 0` and `0 < p <= b0/2`,
@@ -192,7 +192,7 @@ checks the two exact-algebra gates of the proof and a concrete instance; it does
   exponential factor. This is the same device as the consumer, where `exp` of an unknown cannot be
   named.
 * `the_concrete_exponential_bound_is_below_p_six` and `the_concrete_absorption_holds`: the exact
-  instance `b0 = 1`, `p = 1/2`, `xi = 3`, `C = 7`. These use chemlean's `exp` on an exact number and
+  instance `b0 = 1`, `p = 1/2`, `xi = 3`, `C = 7`. These use totum's `exp` on an exact number and
   are **evidence only**, as the tree requires; the proof is A.1-A.4.
 
 The program has no `sorry`. Its `with given` theorems are stated for every case of their hypotheses
@@ -207,7 +207,7 @@ consumer's own constant and `p_F = b0/2` sits inside the consumer's `min(1, p_F,
 Strictly closed: **no**, and the reasons are the tree's, not a gap in the argument.
 
 1. **Analysis base.** B1 (`e^u >= u^3/6`, `u >= 0`) is a standard property of the exponential series
-   that chemlean's proof search cannot express for an unknown `u` (it has no rule for `exp` of an
+   that totum's proof search cannot express for an unknown `u` (it has no rule for `exp` of an
    unknown). This is the same kind of unshown analytic base that bars
    [h6-shared-join-4-h-weierstrass-theorem](h6-shared-join-4-h-weierstrass-theorem.md) and
    [h6-shared-join-6-h-real-slice-identity](h6-shared-join-6-h-real-slice-identity.md) from strict

@@ -5,7 +5,7 @@ solves it). Every step is shown by program except two named sorries. Both are te
 facts about whole numbers. A model shows that no program built only from identities,
 residue tables and Euclidean division can remove the second one.
 
-Program: `r2-g10-textbook-mod3-descent.chem.py`. `uv run chemlean` on it says
+Program: `r2-g10-textbook-mod3-descent.totum.py`. `uv run totum` on it says
 `not finished (15 theorems; resting 2 on sorry, 6 on assumptions)`, exit 0.
 `--sorries` lists two sorries, both inside
 `a2_plus_b2_equals_3c2_has_no_whole_solution_with_c_positive`:
@@ -54,7 +54,7 @@ part on real numbers, and one induction that needs the word "whole".
    c/3 are whole. Proof: Euclidean division writes a = 9q + r with r in 0..8, and the same
    for b, c. Then a^2 = r^2 mod 9, so the residues satisfy the table of step 2, so each r is
    0 mod 3, so 3 divides a, b, c. This is about one triple. It uses no induction beyond the
-   division algorithm itself. chemlean has no word for "whole" or for "divides", so it is a
+   division algorithm itself. totum has no word for "whole" or for "divides", so it is a
    sorry.
 4. **The identity of one step.** (3a)^2 + (3b)^2 - 3(3c)^2 = 9(a^2 + b^2 - 3c^2), and
    0 < c < 3c. Program: `dividing_a_solution_by_three...`.
@@ -107,7 +107,7 @@ So any proof that uses only the ring rules, the order, the residue tables, and E
 division is also a proof about R, where the claim is false. No such proof exists. A proof
 has to use that whole numbers are standard: either an induction over them (sorry 2, or
 well-ordering), or that they are real numbers where Archimedes holds, together with an
-induction that carries "whole" through k steps. chemlean gives the Archimedes half
+induction that carries "whole" through k steps. totum gives the Archimedes half
 (`for_each_n`), and not the induction half.
 
 The same model also shows that "a solution has 3 | a, b, c" plus "dividing by 3 gives a
@@ -125,13 +125,13 @@ divisible by 3 (k = least of the two valuations), so a1^2 + b1^2 is 1 or 2 mod 3
 Write 3c^2 = 3 * 9^j m^2 with m^2 = 1 mod 3. If k <= j then a1^2 + b1^2 = 3 * 9^(j-k) m^2
 is 0 mod 3; if k > j then m^2 = 3 * 9^(k-j-1) (a1^2 + b1^2) is 0 mod 3. Both are false.
 V3 is false in R (t is no 3^k m), and its proof is an induction too. It is not smaller
-than sorry 2, only different. chemlean has no 3^k for a whole unknown k, so it is not
+than sorry 2, only different. totum has no 3^k for a whole unknown k, so it is not
 coded.
 
 ## What would close it
 
-A chemlean rule of induction on whole numbers, or a predicate "whole" that `repeats` can
-keep, with its part in `certificates.py`, tests and an ADR. That is a chemlean pull
+A totum rule of induction on whole numbers, or a predicate "whole" that `repeats` can
+keep, with its part in `certificates.py`, tests and an ADR. That is a totum pull
 request. It is not made here. The checker was not touched.
 
 ## Evidence only
@@ -142,5 +142,5 @@ claims about R are J2.
 
 ## Effect on the parent
 
-In `f3-no-rational-lagrange-cp.chem.py`, the sorry `three_is_not_a_sum_of_two_squares` can
+In `f3-no-rational-lagrange-cp.totum.py`, the sorry `three_is_not_a_sum_of_two_squares` can
 be narrowed to the two sorries named here. That file is not edited by this leaf.

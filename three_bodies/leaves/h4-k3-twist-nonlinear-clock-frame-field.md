@@ -1,7 +1,7 @@
 # h4-k3: the nonlinear clock and frame field through xi = 0
 
 Lemma `h4-k3-twist-nonlinear-clock-frame-field` (serves k3-twist, kind new-math).
-Checks: [h4-k3-twist-nonlinear-clock-frame-field.chem.py](h4-k3-twist-nonlinear-clock-frame-field.chem.py).
+Checks: [h4-k3-twist-nonlinear-clock-frame-field.totum.py](h4-k3-twist-nonlinear-clock-frame-field.totum.py).
 
 **Status: proved-conditional.** The two pieces of new work are (i) the derivation of the exact
 `dY'`, `dV'` and the canonical outer clock **from the full nonlinear field**, with the `Y x dY'`
@@ -348,7 +348,7 @@ Nothing here is a float run. Nothing rests on a paper seen only quoted.
 ## 10. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-nonlinear-clock-frame-field.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-nonlinear-clock-frame-field.totum.py
 ```
 prints
 
@@ -357,11 +357,11 @@ h4-k3-twist-nonlinear-clock-frame-field: scalar and power-count checks only; see
 ...: not finished (23 theorems; resting 1 on sorry, 21 on assumptions)
 ```
 
-`uv run chemlean --sorries ...` lists exactly ten: U-A, CHART, NF, CHG, N185-4, KIN, ALIGN,
+`uv run totum --sorries ...` lists exactly ten: U-A, CHART, NF, CHG, N185-4, KIN, ALIGN,
 CANON-LONG, FLOW, NF-FRAME-CALC/UNIFORM-E. No theorem failed. The 21 "on assumptions" are proofs
 from their `given` hypotheses (the scalar identities and power counts listed above). The program
 checks scalar and polynomial identities and power counts only; it proves no dynamics. As
-instructed I did not run the full test suite, ruff, or `--sorries` on `general_theorem.chem.py`.
+instructed I did not run the full test suite, ruff, or `--sorries` on `general_theorem.totum.py`.
 No other file was edited, and no round-1/2/3 leaf was touched.
 
 **Status, restated.** `proved-conditional`: the new work (the nonlinear field, the exact clock

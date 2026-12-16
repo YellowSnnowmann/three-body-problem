@@ -5,7 +5,7 @@ that are not already a hit and not a positive-speed escape, decide clearance. Pa
 exact start to a finite witness or a settled energy sign; f3 is its zero-energy classification and
 clearance step.
 
-Program: [b6-focus-f-f3-a1.chem.py](b6-focus-f-f3-a1.chem.py) (14 theorems, **no `sorry`**; run
+Program: [b6-focus-f-f3-a1.totum.py](b6-focus-f-f3-a1.totum.py) (14 theorems, **no `sorry`**; run
 results in section 11). This file is an independent attempt; it does not edit any existing proof.
 
 **Status: `reduced`, not proved. `strict_closed = false`.** The central per-start clearance decision
@@ -21,11 +21,11 @@ whole-future gap comparison `m(x) > d` (sections 4-6).
 | Source | Read? | Used for |
 | --- | --- | --- |
 | `LEAF_B.md` (F, F3, D-to-Q) | read | the child obligation |
-| `general_theorem.chem.py` (top, hit convention, `what_is_left_is_open`) | read | the parent, the `d` convention |
-| `fact_what_is_left.chem.py` (F-a, F-b, F-c and docstrings) | read | classification and boundedness (called) |
-| `b4-x-integration-f3-node.md` / `.chem.py` | read | the node assembly, the four sorries |
+| `general_theorem.totum.py` (top, hit convention, `what_is_left_is_open`) | read | the parent, the `d` convention |
+| `fact_what_is_left.totum.py` (F-a, F-b, F-c and docstrings) | read | classification and boundedness (called) |
+| `b4-x-integration-f3-node.md` / `.totum.py` | read | the node assembly, the four sorries |
 | `b4-x-integration-fix-f3-node.md` | read | the corrected verdict layer, Theorem E' context |
-| `b4-f-foundations-f3-clearance-of-parabolic-orbits.md` / `.chem.py` | read | Theorem P, Theorem R, attainment |
+| `b4-f-foundations-f3-clearance-of-parabolic-orbits.md` / `.totum.py` | read | Theorem P, Theorem R, attainment |
 | `b4-f-foundations-rational-cp-and-pericentre.md` | read (sections 2d, 2e, 2f, 3e, 3f) | Theorem T, Lemma M, Theorem E', r37, r38 |
 | `b4-f-foundations-three-kinds-and-search-joins.md` | read | the model-to-code reading boundary |
 | `b4-x-integration-effective-f1.md` | read | the exact-sign route of parent F |
@@ -37,7 +37,7 @@ No float is used. Every number in the program is exact.
 ## 1. The child, restated exactly
 
 Fix an exact valid start `x` with rational masses, places, velocities, `G > 0`, and `E = 0`. Fix the
-hit distance `d > 0` of `general_theorem.chem.py`. Write `r_ij(t)` for the pair gaps and
+hit distance `d > 0` of `general_theorem.totum.py`. Write `r_ij(t)` for the pair gaps and
 
     m(x) = inf over t >= 0 of g(t),   g(t) = min over pairs r_ij(t).
 
@@ -85,7 +85,7 @@ pairs tend to infinity, so `g(t) -> infinity`; choose `T` with `g(t) > g(0) + 1`
 and `inf_{t>T} g >= g(0) + 1 > g(0) >= min_{[0,T]} g` (as `0` is in `[0,T]`). So the infimum equals
 `min_{[0,T]} g`, attained on the compact interval; it is `> 0` because `g > 0` everywhere. QED.
 
-This is the only real-analysis step. It is complete as written and is not machine-checked: chemlean
+This is the only real-analysis step. It is complete as written and is not machine-checked: totum
 has no topology, no continuity and no compactness. It is **not** a `sorry` here; the program simply
 does not restate it. The same step is in `b4-f-foundations-rational-cp-and-pericentre` Lemma M and in
 `b4-f-foundations-f3-clearance-of-parabolic-orbits` Theorem P.
@@ -191,7 +191,7 @@ are incompatible by definition**: ESC says one body leaves a pair that stays wit
 ALLPART fails, and a report without `not ESC` is false. (`E = 0` does not rule ESC out: F-a to F-c do
 not exclude it, and the sibling's pair-energy ceiling shows an `E = 0` escape leaves a *bound* pair.)
 **Remaining join:** that the report's prose names (NOHIT, ESC, ALLPART, speeds) are F-b/F-c's own — a
-definitional/model-to-code join that no chemlean program can check, the same boundary recorded in
+definitional/model-to-code join that no totum program can check, the same boundary recorded in
 [b4-f-foundations-three-kinds-and-search-joins](b4-f-foundations-three-kinds-and-search-joins.md)
 section 6. It is not a missing mathematical step.
 
@@ -234,7 +234,7 @@ requirement would mix two branches that the `E = 0` classification keeps disjoin
   ALLPART, speeds and size as the report and STAY is a definitional/model-to-code join (section 7).
   Same boundary as `b4-f-foundations-three-kinds-and-search-joins` section 6.
 - **J2 (convention).** HIT is `gap <= d` and CLEAR is `gap > d`; STAY is all-time-and-bounded; read
-  from `general_theorem.chem.py` top and `f3-verdict-semantics-cp`.
+  from `general_theorem.totum.py` top and `f3-verdict-semantics-cp`.
 - **J3 (homothetic ansatz).** That `x_i = s(t) a_i` solves Newton for a central configuration, and
   the scaling law `x -> mu^2 x`, `v -> v/mu`, `t -> mu^3 t`, are read from
   `f3-exact-homothetic-clearance` and its Euler splice; the program checks the arithmetic those give,
@@ -248,18 +248,18 @@ requirement would mix two branches that the `E = 0` classification keeps disjoin
 ## 11. Program and exact run results
 
 ```sh
-uv run chemlean           three_bodies/leaves/b6-focus-f-f3-a1.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f3-a1.chem.py
-uv run ruff check         three_bodies/leaves/b6-focus-f-f3-a1.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f3-a1.chem.py
+uv run totum           three_bodies/leaves/b6-focus-f-f3-a1.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f3-a1.totum.py
+uv run ruff check         three_bodies/leaves/b6-focus-f-f3-a1.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f3-a1.totum.py
 ```
 
 Recorded exactly:
 
-- `chemlean`: `ok (14 theorems; resting 8 on assumptions)`; prints
+- `totum`: `ok (14 theorems; resting 8 on assumptions)`; prints
   `child f3 attempt 1: per-start verdict checked; existence does not decide a start; F-a, F-b, F-c
   called; core obstruction CLEAR_CERT and TIE carried open`.
-- `chemlean --sorries`: no `to show:` line. The program and the three repository theorems it calls
+- `totum --sorries`: no `to show:` line. The program and the three repository theorems it calls
   have **no `sorry`**. The 8 "on assumptions" are the `given`s of the conditional theorems, as in the
   sibling leaves — hypotheses, not gaps.
 - `ruff check`: `All checks passed!`; `ruff format --check`: already formatted.

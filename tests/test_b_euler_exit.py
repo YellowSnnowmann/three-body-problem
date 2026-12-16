@@ -16,7 +16,7 @@ import b_euler_exit as e  # noqa: E402
 
 def test_mode_identities():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_euler_mode.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_euler_mode.totum.py"],
         cwd=HERE,
         check=True,
     )

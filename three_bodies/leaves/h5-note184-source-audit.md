@@ -20,9 +20,9 @@ is proved, no proof is edited, no agent is launched, nothing is committed.
 * The two children: `h5-hyperbolic-max-step.md`, `h5-two-sided-zero-threshold-decay.md`.
   **Read in full.**
 * Their strict assemblies and reviews: four files. **Read in full.**
-* [`b_polar_shadow.chem.py`](../b_polar_shadow.chem.py). **Read.**
+* [`b_polar_shadow.totum.py`](../b_polar_shadow.totum.py). **Read.**
 * Not read: notes 52, 95, 100, 101, 104, 105, 185; any external source.
-* Not run: chemlean. This is a source-reading audit, not a machine check.
+* Not run: totum. This is a source-reading audit, not a machine check.
 
 ---
 
@@ -233,7 +233,7 @@ hypothesis. It asserts the sum is `O_d(p⁴)`, which converges only if
 `(1+O_d(p⁹)) exp(−κ₂p⁵) < 1`, i.e. `O_d(p⁹) < κ₂ p⁵`, i.e. `p⁴` small. The scalar
 induction `(1−(1+b)/(1+a))e ≤ b` is a preserved invariant only when `1+b < 1+a`,
 i.e. `b < a`. The note's scalar check file supplies this directly:
-`b_polar_shadow.chem.py` proves
+`b_polar_shadow.totum.py` proves
 `diagonal_rate_gap_gives_strict_contraction_factor` (`a > b ≥ 0 ⇒ q = (1+b)/(1+a) < 1`,
 l.14–20), `geometric_shadow_injection_is_bounded` (l.32–39) and
 `every_length_of_the_normalized_comparison_has_the_same_bound` (l.52–63). Note 184
@@ -250,7 +250,7 @@ This is **not** a source contradiction and **not** `math-open` on these grounds.
 
 **Update:** [h5-extended-cylinder-lipschitz](h5-extended-cylinder-lipschitz.md) supplies the
 missing differentiation and global inverse argument. Independent review passed the hand proof,
-but it is **not chemlean-strict**. Its explicit fixed-band return-map and `C^5` graph
+but it is **not totum-strict**. Its explicit fixed-band return-map and `C^5` graph
 inputs. With `K=C_F(2+C_sigma)` and `K p^9<=1/2`, both maps are `(1+2Kp^9)`-Lipschitz;
 `2Kp^4<kappa_1` gives exactly `bL<a`. This resolves the source gap without confining the orbit to
 the working band. The original audit finding is retained below for provenance.
@@ -311,10 +311,10 @@ cylinder to avoid assuming confinement.
 Neither boolean is changed by this audit from the assemblers' `false`; what changes is
 the **classification reason** for the two-sided child: J3 is now proved, while J1/J2 and J3's
 (D1)/(G1) antecedents remain `source-join (read)` and composition remains
-`missing-chemlean-feature`, not `math-open`.
+`missing-totum-feature`, not `math-open`.
 
 ## Boundary
 
 Only this file was written. No canonical proof, statement, ledger or program was
-edited. No chemlean run, agent, workflow or commit was made. All quotations are from
+edited. No totum run, agent, workflow or commit was made. All quotations are from
 the note text as it stands in this worktree.

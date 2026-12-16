@@ -1,10 +1,10 @@
 # r2-g6a-bootstrap. The first-exit bootstrap of note 89 section 2
 
-Serves G6a. Checks: [r2-g6a-bootstrap.chem.py](r2-g6a-bootstrap.chem.py).
+Serves G6a. Checks: [r2-g6a-bootstrap.totum.py](r2-g6a-bootstrap.totum.py).
 
-**Status: proved by hand, with the scalar arithmetic checked by chemlean.**
+**Status: proved by hand, with the scalar arithmetic checked by totum.**
 The vector steps (J1, J2) and the continuity argument (J3) are hand joins,
-named as `sorry` in the file (chemlean reports the file as not finished: 1 sorry, 3 given-assumptions). No step is unproved by hand. Round 2 adversarial check found no false step. One small correction:
+named as `sorry` in the file (totum reports the file as not finished: 1 sorry, 3 given-assumptions). No step is unproved by hand. Round 2 adversarial check found no false step. One small correction:
 the exact product is 14.112 lambda, not 14.1 lambda. It still closes.
 
 ## Sources and joins
@@ -18,7 +18,7 @@ the exact product is 14.112 lambda, not 14.1 lambda. It still closes.
     mean value step, and R'' >= -|Y''| (section 2 here, by hand).
   * **J3.** The first-exit argument (section 4 here, by hand).
   * **J4.** Time reversal (section 5 here).
-* The inequalities between numbers are checked in the .chem.py with exact
+* The inequalities between numbers are checked in the .totum.py with exact
   rationals. No float is used.
 
 ## 0. Statement
@@ -185,5 +185,5 @@ for [-7,7].
 ## 7. What is not shown
 
 Nothing in the statement. The only sorries are the hand joins J1 to J4
-above, each shown by hand in this file. `uv run chemlean --sorries` on
-the .chem.py lists exactly these four.
+above, each shown by hand in this file. `uv run totum --sorries` on
+the .totum.py lists exactly these four.

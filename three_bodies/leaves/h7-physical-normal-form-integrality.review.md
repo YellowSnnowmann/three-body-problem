@@ -6,7 +6,7 @@
 normal-form and denominator argument survives review, but Lemma NF2 contains a
 definite wrong Jacobian entry and an incorrect determinant calculation. These
 must be corrected before the claimed exact determinant is justified. This is a
-review of a hand proof, not a chemlean certificate or a strict closure.
+review of a hand proof, not a totum certificate or a strict closure.
 
 ## Sources checked
 

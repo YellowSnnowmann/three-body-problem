@@ -5,12 +5,12 @@ ever, or do they stay together? No formula answers this, and no method is known 
 This folder tries to prove as much of it as it can. It is open research, so **CI does not run it**.
 
 ```sh
-uv run chemlean three_bodies/three_body_fates.chem.py   # about half a minute
+uv run totum three_bodies/three_body_fates.totum.py   # about half a minute
 ```
 
 ## What there is
 
-[`three_body_fates.chem.py`](three_body_fates.chem.py) follows three bodies with a proven bound on the
+[`three_body_fates.totum.py`](three_body_fates.totum.py) follows three bodies with a proven bound on the
 error, and stops when their fate is certain:
 
 | Answer | What is proved |
@@ -22,14 +22,14 @@ error, and stops when their fate is certain:
 
 The start has to be exact. One with an error, such as a state that `follow` gave, is refused.
 
-[`three_body_ellipsoid.chem.py`](three_body_ellipsoid.chem.py) gives the same kinds of answers much faster. It
+[`three_body_ellipsoid.totum.py`](three_body_ellipsoid.totum.py) gives the same kinds of answers much faster. It
 follows the shape of the error, and not only its size. Masses of 3, 4, and 5 at rest, a well-known hard start,
 took it 8 to 14 seconds, where the first program took 806. Its bounds are argued in its
-docstrings, and [`for_ever_step.chem.py`](for_ever_step.chem.py) shows them for every case.
+docstrings, and [`for_ever_step.totum.py`](for_ever_step.totum.py) shows them for every case.
 
 ## One function for any start
 
-[`any_start.chem.py`](any_start.chem.py) joins the rest. It takes any exact start and how near is a hit. The masses
+[`any_start.totum.py`](any_start.totum.py) joins the rest. It takes any exact start and how near is a hit. The masses
 need not be alike, and nothing has to be lined up.
 
 - `what_happens_to(rows, size)` goes on until the answer is **for ever**: *stay*, *part* (all three), *leaves* (one,
@@ -38,7 +38,7 @@ need not be alike, and nothing has to be lined up.
   that one *leaves* for good, unless two of them hit later.
 - `places_at(rows, size, time, within)` gives where the three are then, as near as asked.
 
-[`general_theorem.chem.py`](general_theorem.chem.py) says when it ends with no time given:
+[`general_theorem.totum.py`](general_theorem.totum.py) says when it ends with no time given:
 
 | Start | Does it end? |
 | --- | --- |
@@ -54,49 +54,49 @@ That theorem is **not finished**. One step is not shown, and it is a `sorry`:
 | Energy of 0 or below: do they stay together for ever? | **Open.** Nobody knows. |
 
 The textbook facts that it rested on are now shown here, without the sources: that a motion is there
-([`fact_a_motion_exists`](fact_a_motion_exists.chem.py), by polygons and `settles`), steady speeds above
+([`fact_a_motion_exists`](fact_a_motion_exists.totum.py), by polygons and `settles`), steady speeds above
 energy 0, and that all three part at energy 0 if no one leaves with speed to spare
-([`fact_zero_push`](fact_zero_push.chem.py), [`fact_zero_all_part`](fact_zero_all_part.chem.py),
-[`fact_zero_one_leaves`](fact_zero_one_leaves.chem.py)). Besides that step, many theorems
+([`fact_zero_push`](fact_zero_push.totum.py), [`fact_zero_all_part`](fact_zero_all_part.totum.py),
+[`fact_zero_one_leaves`](fact_zero_one_leaves.totum.py)). Besides that step, many theorems
 are joined by reading, as "What to trust" below says. Each file lists its own joins. To list the steps:
 
 ```sh
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
+uv run totum --sorries three_bodies/general_theorem.totum.py
 ```
 
 The `fact_*` files show the textbook facts. Their word `settles` says that a number comes nearer and
-nearer to some value. [`fact_what_is_left.chem.py`](fact_what_is_left.chem.py) uses it for the speed of a body that
-flies off, and [`fact_a_motion_exists.chem.py`](fact_a_motion_exists.chem.py) for each number of a motion, as a limit of
+nearer to some value. [`fact_what_is_left.totum.py`](fact_what_is_left.totum.py) uses it for the speed of a body that
+flies off, and [`fact_a_motion_exists.totum.py`](fact_a_motion_exists.totum.py) for each number of a motion, as a limit of
 polygons.
-[`fact_steady_pairs.chem.py`](fact_steady_pairs.chem.py) shows that, with energy above zero, no body goes back and forth
+[`fact_steady_pairs.totum.py`](fact_steady_pairs.totum.py) shows that, with energy above zero, no body goes back and forth
 between the other two for ever. One number never rises, and after some time it leaves no room for such a flight. So
-[each body tends to a steady speed](fact_steady_speeds.chem.py).
-[`fact_the_pair_returns.chem.py`](fact_the_pair_returns.chem.py) needs no limit. It shows that once one body has left, it is
-always found out whether the other two ever hit. [`fact_stay_is_true.chem.py`](fact_stay_is_true.chem.py) shows that
+[each body tends to a steady speed](fact_steady_speeds.totum.py).
+[`fact_the_pair_returns.totum.py`](fact_the_pair_returns.totum.py) needs no limit. It shows that once one body has left, it is
+always found out whether the other two ever hit. [`fact_stay_is_true.totum.py`](fact_stay_is_true.totum.py) shows that
 `stay` is right, for both kinds of start that get it.
 
 On 2026-12-11, [`any_start_map.py`](any_start_map.py) asked about 2,000 starts drawn at random, with hits at 1/1000 m,
 no time given, and five minutes for each. It settled 1,805 for ever: 1,156 *leaves*, 423 *hit*, and 226 *part*. All 663
 with energy above 0 are among them. The other 195 have energy below 0.
-[`tree_what_is_left.chem.py`](tree_what_is_left.chem.py) sends those down a tree of questions. For 176 of them the three
+[`tree_what_is_left.totum.py`](tree_what_is_left.totum.py) sends those down a tree of questions. For 176 of them the three
 are at about the same distance from each other at the start. Many need only more time.
 [With two hours each](data/any_start_longer.csv), 106 of them were settled so far (75 *leaves*, 31 *hit*), 70 were not, and 19
 had not ended when this was written.
 
-**Can those that are left stay together for ever?** [`what_staying_needs.chem.py`](what_staying_needs.chem.py) shows
+**Can those that are left stay together for ever?** [`what_staying_needs.totum.py`](what_staying_needs.totum.py) shows
 what every start that stays must do, such as have room enough for its energy and its spin.
-[`what_staying_rests_on.chem.py`](what_staying_rests_on.chem.py) lists the known reasons to stay, and rules two
+[`what_staying_rests_on.totum.py`](what_staying_rests_on.totum.py) lists the known reasons to stay, and rules two
 kinds of them out for starts with no symmetry (one step of each is in words). What is left is one number. If no two hit,
 the three stay exactly if the far body turns back on each long trip, and the pair that it left keeps back a fixed share of
 the energy each time. Nobody knows how to show that for every trip. None of the 195 has an exact symmetry now.
-[`what_could_be_kept.chem.py`](what_could_be_kept.chem.py) tries the statements that one would hope are kept from one
+[`what_could_be_kept.totum.py`](what_could_be_kept.totum.py) tries the statements that one would hope are kept from one
 turn to the next, on exact runs of [`what_could_be_kept_map.py`](what_could_be_kept_map.py), and refutes most of
 them on named starts. [Note 8](notes/8-what-a-kept-quantity-would-be.md) says what is left.
-[`kam_for_the_195.chem.py`](kam_for_the_195.chem.py) measures, with [`kam_map.py`](kam_map.py), how near each
+[`kam_for_the_195.totum.py`](kam_for_the_195.totum.py) measures, with [`kam_map.py`](kam_map.py), how near each
 start is to the two nested Kepler motions that KAM theorems start from, and [note 9](notes/9-kam-for-the-195.md)
 says why KAM gives none of them a finite proof.
 
-**What a proof would have to show.** [`the_end_state.chem.py`](the_end_state.chem.py) writes the question as a
+**What a proof would have to show.** [`the_end_state.totum.py`](the_end_state.totum.py) writes the question as a
 formula, STAY and NOHIT, and builds the tree down to it. A proof is an induction over the turns of the far body,
 with a set J of states: A, the start is in J; B, the motion carries J from one turn to the next; C, in J the pair
 keeps back a fixed margin and no two hit. The induction and the step from the margin to staying are proved. B is
@@ -105,29 +105,29 @@ three leaves are closed for a mirror with spin below its floor, and for the shap
 mirror in the window they are closed for one named start. For each of the 195 it says which sub-claim is needed,
 and which were refuted by longer runs: 106, so far, and 89 are open.
 
-**Every start with E < 0, as one tree.** [`negative_energy_tree.chem.py`](negative_energy_tree.chem.py) breaks the
+**Every start with E < 0, as one tree.** [`negative_energy_tree.totum.py`](negative_energy_tree.totum.py) breaks the
 question "what happens in the end, and what can be decided?" into 27 leaves: 18 proved, 1 refuted, 4 assumed, and 4
 open. It covers each final motion (a hit; HE, PE, and OS, where one body goes out; and B, bounded). A hit and HE
 always get a finite witness that they do not stay. A yes is known only in the symmetric families. For PE and OS no test
 here says anything, and that is proved. Of the 1,337 starts with E < 0, 855 end at HE, 393 at a hit, and 89 are open.
 [Note 11](notes/11-the-negative-energy-tree.md) says what is new.
 
-[`leaves_a_and_c.chem.py`](leaves_a_and_c.chem.py) takes leaves A and C apart, for each kind of J: a number j, the
+[`leaves_a_and_c.totum.py`](leaves_a_and_c.totum.py) takes leaves A and C apart, for each kind of J: a number j, the
 energy of the near pair, three spins, and the families. A is one exact sign. C has its margin and its no-hit part
 proved, except that a margin of energy alone gives no distance. It finds that C holds at the turns only, so a hit
 between two turns is one more open claim, B2, next to B. It takes about 3 minutes.
 
 **Motions without a symmetry that stay.** Leaf B is open for every start without a symmetry.
-[`leaf_b_without_symmetry.chem.py`](leaf_b_without_symmetry.chem.py) takes J to be one closed motion: a
+[`leaf_b_without_symmetry.totum.py`](leaf_b_without_symmetry.totum.py) takes J to be one closed motion: a
 motion that comes back to its own start, turned. It shows with exact bounds that a box of starts holds one,
 for masses 100, 2, 1 near the triangle of Lagrange, and for masses 3, 4, 5. On each, the three stay between
 two named distances for all time. The first has no symmetry at all, and that is shown too.
-[`leaf_b_three_alike.chem.py`](leaf_b_three_alike.chem.py) does the same for masses 3, 4, 5 with no symmetry
+[`leaf_b_three_alike.totum.py`](leaf_b_three_alike.totum.py) does the same for masses 3, 4, 5 with no symmetry
 at all; it takes about four minutes. **None of them is an exact start.** Each start is known to 15 or 18
 digits, so leaf A holds for a start that is shown to exist, and for none of the 195.
 [Note 12](notes/12-leaf-b-without-symmetry.md) says why this road was taken, and what stays open.
 
-**How wide could J be?** [`who_leaves_nearby.chem.py`](who_leaves_nearby.chem.py) turns the question round. A start
+**How wide could J be?** [`who_leaves_nearby.totum.py`](who_leaves_nearby.totum.py) turns the question round. A start
 that leaves or hits is in no J, so if one lies within delta of a start, no J holds the box of that half-width round
 it. [`who_leaves_nearby_map.py`](who_leaves_nearby_map.py) moves each number of the 94 open starts by at most delta,
 lets a float run guess which neighbours end soonest, and proves those with exact bounds. For 42 of the 94 a neighbour
@@ -139,7 +139,7 @@ No start is shown to stay. [Note 10](notes/10-leaf-b-another-way.md) says what t
 
 "It leaves" shows up after finitely many steps. "It never leaves" does not, as one can always run a bit longer. So
 a question about for ever can stay open. A question about a time T can not.
-[`settled_by.chem.py`](settled_by.chem.py) takes an exact start, a time T, and a size d, and gives exactly one of:
+[`settled_by.totum.py`](settled_by.totum.py) takes an exact start, a time T, and a size d, and gives exactly one of:
 
 | Answer | What is proved | For how long |
 | --- | --- | --- |
@@ -147,11 +147,11 @@ a question about for ever can stay open. A question about a time T can not.
 | B, one leaves | One body, named, leaves for good. | For ever, unless the other two collide. |
 | C, together at T | No two came within d, and the distances at T are between reported numbers. | Up to T, and **no longer**. |
 
-[`settled_by_proof.chem.py`](settled_by_proof.chem.py) shows that one of them always comes, after finitely many
+[`settled_by_proof.totum.py`](settled_by_proof.totum.py) shows that one of them always comes, after finitely many
 steps, and is true. It rests on facts from textbooks. It can be slow: starts that magnify small errors need
 many digits.
 
-[`the_tree.chem.py`](the_tree.chem.py) asks first what can be settled **for ever**, and needs no run for most of
+[`the_tree.totum.py`](the_tree.totum.py) asks first what can be settled **for ever**, and needs no run for most of
 it. The `tree_*` files show what its answers mean. New there: a mirror without spin always ends in a collision,
 starts whose shape never changes, and two bodies of the three that can never leave.
 
@@ -165,30 +165,30 @@ Whether "never leaves" can be shown for ordinary starts is an open problem.
 
 ## The theorem
 
-[`for_ever.chem.py`](for_ever.chem.py) states the goal as one theorem about any number of steps, and splits it
-into smaller ones. All of it is in Python, with Chemlean's own [prover](https://github.com/tinyhumansai/litmas/blob/main/docs/specs/every-case.md). A step
+[`for_ever.totum.py`](for_ever.totum.py) states the goal as one theorem about any number of steps, and splits it
+into smaller ones. All of it is in Python, with Totum's own [prover](https://github.com/tinyhumansai/litmas/blob/main/docs/specs/every-case.md). A step
 that nobody has shown is a [`sorry`](https://github.com/tinyhumansai/litmas/blob/main/docs/specs/sorry.md). To see what is left, and what waits for it:
 
 ```sh
-uv run chemlean --sorries three_bodies/for_ever.chem.py
+uv run totum --sorries three_bodies/for_ever.totum.py
 ```
 
 | Part | What it says |
 | --- | --- |
-| [`for_ever_step`](for_ever_step.chem.py) | One step of the faster program keeps the true motion inside its bounds. |
-| [`for_ever_time`](for_ever_time.chem.py) | Its steps reach every time, up to a collision if there is one. |
-| [`for_ever_after`](for_ever_after.chem.py) | An answer that is given at some step is true from then on. |
-| [`for_ever_rules`](for_ever_rules.chem.py) | The errors of the first program are no larger than it says, and vanish with more digits. |
-| [`for_ever_escapes`](for_ever_escapes.chem.py) | The first program finds every body that leaves with speed to spare. |
-| [`for_ever_staying`](for_ever_staying.chem.py) | Livelier motions that stay together. |
-| [`for_ever_fence`](for_ever_fence.chem.py) | Starts with energy enough to part that never do, as a fence stands around them. |
-| [`for_ever_fence_named`](for_ever_fence_named.chem.py) | One of those starts, written in whole numbers. It takes about 7 minutes. |
-| [`for_ever_fence_kam`](for_ever_fence_kam.chem.py) | The inequality of the KAM theorem that the named start rests on, on fractions, and what is exact about start B2. [`kam_b2_map.py`](kam_b2_map.py) measures the rest; [`kam_b2_taylor.py`](kam_b2_taylor.py), [`kam_b2_fence.py`](kam_b2_fence.py), and [`kam_b2_curve.py`](kam_b2_curve.py) bound it, with Taylor models (note 9, section 6). |
+| [`for_ever_step`](for_ever_step.totum.py) | One step of the faster program keeps the true motion inside its bounds. |
+| [`for_ever_time`](for_ever_time.totum.py) | Its steps reach every time, up to a collision if there is one. |
+| [`for_ever_after`](for_ever_after.totum.py) | An answer that is given at some step is true from then on. |
+| [`for_ever_rules`](for_ever_rules.totum.py) | The errors of the first program are no larger than it says, and vanish with more digits. |
+| [`for_ever_escapes`](for_ever_escapes.totum.py) | The first program finds every body that leaves with speed to spare. |
+| [`for_ever_staying`](for_ever_staying.totum.py) | Livelier motions that stay together. |
+| [`for_ever_fence`](for_ever_fence.totum.py) | Starts with energy enough to part that never do, as a fence stands around them. |
+| [`for_ever_fence_named`](for_ever_fence_named.totum.py) | One of those starts, written in whole numbers. It takes about 7 minutes. |
+| [`for_ever_fence_kam`](for_ever_fence_kam.totum.py) | The inequality of the KAM theorem that the named start rests on, on fractions, and what is exact about start B2. [`kam_b2_map.py`](kam_b2_map.py) measures the rest; [`kam_b2_taylor.py`](kam_b2_taylor.py), [`kam_b2_fence.py`](kam_b2_fence.py), and [`kam_b2_curve.py`](kam_b2_curve.py) bound it, with Taylor models (note 9, section 6). |
 | [`kam_b2_krawczyk`](kam_b2_krawczyk.py) | A Krawczyk test (the contraction mapping theorem, in Newton form) for a periodic orbit of B2's return map: one elliptic fixed point in a box, its period, and no low resonance. Refuses a wrong box and a wrong period (note 11). |
-| [`for_ever_cases`](for_ever_cases.chem.py) | Every start, as a tree of yes-or-no questions. |
+| [`for_ever_cases`](for_ever_cases.totum.py) | Every start, as a tree of yes-or-no questions. |
 
-[`proof_of_the_ellipsoid`](proof_of_the_ellipsoid.chem.py) and [`proof_of_the_sums`](proof_of_the_sums.chem.py)
-hold the algebra that several parts use. [`rare_starts`](rare_starts.chem.py) is about what a start picked at
+[`proof_of_the_ellipsoid`](proof_of_the_ellipsoid.totum.py) and [`proof_of_the_sums`](proof_of_the_sums.totum.py)
+hold the algebra that several parts use. [`rare_starts`](rare_starts.totum.py) is about what a start picked at
 random does.
 
 **What to trust.** The prover checks each theorem for every case. It does not check these, and each file
@@ -211,13 +211,13 @@ The goal is a method that decides the fate of *every* exact start. Each question
 | [1](notes/1-are-the-answers-right.md) | Is every answer right? | Yes, for the formulas that the two programs compute, and up to facts from textbooks. The faults that the note lists are mended. |
 | [2](notes/2-every-escape-is-found.md) | Does it stop for *every* start from which a body is thrown out with speed to spare? | Yes for the first program with no limit on steps and bits, up to facts from textbooks. Starts that need over 3000 digits are left out. |
 | [3](notes/3-what-it-costs.md) | What does it cost? | A power of the number of steps. The steps can grow exponentially with the digits of the start. This is a proof by hand. |
-| [4](notes/4-can-staying-together-be-proved.md) | Can a finite proof show that three bodies stay together for ever? | Yes for some starts with a mirror, also where a body has the energy to leave (one is [named](for_ever_fence_named.chem.py)), and for a few without one. Open for ordinary ones. |
+| [4](notes/4-can-staying-together-be-proved.md) | Can a finite proof show that three bodies stay together for ever? | Yes for some starts with a mirror, also where a body has the energy to leave (one is [named](for_ever_fence_named.totum.py)), and for a few without one. Open for ordinary ones. |
 | [5](notes/5-is-there-a-method-for-every-start.md) | Is there a method for every start? | Open for exact starts. Impossible if a start is known only by approximations. By hand, and not checked by an expert. |
 | [6](notes/6-how-many-starts-are-settled.md) | How many starts does it settle in practice? | Of 1,600 starts with equal masses and no spin, 44% within 2,000 steps: 34.5% fly apart by their energy alone, and 9.1% are shown to throw a body out. Measured with the program as it was before its faults were mended. |
 | [7](notes/7-when-a-no-for-ever-is-possible.md) | When can a finite calculation show that nobody ever leaves? | For two of the three bodies, on whole regions of starts. For all three, with some symmetry only. Otherwise not known. |
 | [8](notes/8-what-a-kept-quantity-would-be.md) | Is there a quantity, kept from one turn of the far body to the next, that shows the three stay? | None found. Every candidate that a run can judge failed on a named start; what is left is the question itself, a symmetry, or a KAM torus that no finite calculation can put a start on. |
 | [9](notes/9-kam-for-leaf-b-on-b2.md), [22](notes/22-b2-barrier.md) | Can a KAM curve close Leaf B for mirror start B2, where the third moves at 1/2? | Note 22 gives a computer-assisted proof using the Taylor models of note 9. Suspending the curve bounds every distance between 121/280 and 242/35. The analytic and separation arguments are by hand. |
-| [9](notes/9-kam-for-the-195.md) | Can KAM show that one of the 195 starts stays? | No. For none of them can a KAM theorem's hypotheses be checked: mu >= 3/880, where the only known number is 1e-85, and the theorems for any masses give no number. 65 are two nested Kepler ellipses now. With 3 or 4 free numbers a start must lie *on* a torus, which is a Diophantine inequality for every k; no finite proof of that is known. [`kam_for_the_195.chem.py`](kam_for_the_195.chem.py) has the table. |
+| [9](notes/9-kam-for-the-195.md) | Can KAM show that one of the 195 starts stays? | No. For none of them can a KAM theorem's hypotheses be checked: mu >= 3/880, where the only known number is 1e-85, and the theorems for any masses give no number. 65 are two nested Kepler ellipses now. With 3 or 4 free numbers a start must lie *on* a torus, which is a Diophantine inequality for every k; no finite proof of that is known. [`kam_for_the_195.totum.py`](kam_for_the_195.totum.py) has the table. |
 | [10](notes/10-leaf-b-another-way.md) | How wide could the set J of Leaf B be round an open start? | For 24 of the 94 open starts it cannot hold the box of half-width 1/10^9 round the start, and for 42 not that of 1/1000: an exact start that near is proved to leave or hit. Three of the 94 end themselves. For 52, mostly two nested ellipses, no neighbour was proved. No start is shown to stay. |
 | [11](notes/11-the-negative-energy-tree.md) | With E < 0, what happens in the end, and what can be decided? | A tree of 27 leaves. A hit and HE always get a witness; a yes only in a family; for PE and OS nothing here can say. What is left is leaf B, and Herman's question. |
 | [12](notes/12-leaf-b-without-symmetry.md) | Can leaf B be closed for a motion without a symmetry? | For three closed motions in boxes of starts, two of them with no symmetry at all, one with masses 3, 4, 5: proved, up to two textbook facts. For an exact start in fractions: no, and no step towards it is known. |
@@ -242,7 +242,7 @@ to encode a sequence of integers in the maximum radii. [Note 28](notes/28-b-rati
 counts rational launches giving a long return and then fast escape.
 [Note 29](notes/29-b-threshold.md) studies the unique transition on a branch.
 
-[`b_uniform_twist`](b_uniform_twist.chem.py) checks six scalar calculations.
+[`b_uniform_twist`](b_uniform_twist.totum.py) checks six scalar calculations.
 [`b_return_code`](b_return_code.py) computes finite codes and precision bounds.
 [`b_launch_denominators`](b_launch_denominators.py) finds fractions in supplied
 intervals. [`b_threshold`](b_threshold.py) narrows a bracket using observations
@@ -256,7 +256,7 @@ checks signs of the limiting work and its derivative over a full half-period.
 [Note 32](notes/32-b-escape-law.md) gives a proposed limiting law for escape
 after a fixed number of passages. [`b_escape_law`](b_escape_law.py) computes
 the limiting shares and the error from sampling fractions.
-[`b_escape_law.chem.py`](b_escape_law.chem.py) checks scalar identities.
+[`b_escape_law.totum.py`](b_escape_law.totum.py) checks scalar identities.
 
 ## Polynomial boundaries in the full phase space
 
@@ -264,7 +264,7 @@ the limiting shares and the error from sampling fractions.
 hypersurfaces tangent to the Newtonian field. [Note 34](notes/34-b-no-polynomial-region.md)
 uses a path at fixed energy and spin to rule out compact collision-free
 invariant regions with interior and a polynomial boundary.
-[`b_free_flight`](b_free_flight.chem.py) checks seven scalar steps.
+[`b_free_flight`](b_free_flight.totum.py) checks seven scalar steps.
 
 [Note 35](notes/35-b-orbit-jets.md) applies the obstruction to the
 195 original starts, including sets of empty interior. To repeat the
@@ -276,7 +276,7 @@ uv run python three_bodies/b_polynomial_rank.py --jobs 4
 ~~~
 
 [Note 36](notes/36-b-any-degree.md) gives a proposed exceptional-set
-theorem at any fixed degree. [`b_orbit_identities`](b_orbit_identities.chem.py)
+theorem at any fixed degree. [`b_orbit_identities`](b_orbit_identities.totum.py)
 checks four scalar steps in notes 35 and 36. The geometric and algebraic
 arguments are by hand. Leaf B for sets tested only at turns remains open.
 
@@ -285,7 +285,7 @@ arguments are by hand. Leaf B for sets tested only at turns remains open.
 [Note 37](notes/37-b-transit.md) bounds the time and size of a whole
 excursion, including safety between crossings. [`b_transit`](b_transit.py)
 checks returns and [`b_departure`](b_departure.py) checks escape.
-[`b_transit.chem.py`](b_transit.chem.py) checks scalar steps. To repeat
+[`b_transit.totum.py`](b_transit.totum.py) checks scalar steps. To repeat
 the seven starts, including both boxes for draw 554, run
 
 ~~~sh
@@ -327,7 +327,7 @@ excludes rational points on the large motions of note 42 on those
 levels. Run from the root.
 
 ~~~sh
-uv run chemlean --evidence three_bodies/b_pass_moments.chem.py three_bodies/b_pass_bounds.chem.py
+uv run totum --evidence three_bodies/b_pass_moments.totum.py three_bodies/b_pass_bounds.totum.py
 uv run python three_bodies/b_match_level.py
 uv run python three_bodies/b_level_radicals.py
 uv run python three_bodies/b_radial_flip.py

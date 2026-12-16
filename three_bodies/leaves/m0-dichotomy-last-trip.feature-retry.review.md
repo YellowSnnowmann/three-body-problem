@@ -1,7 +1,7 @@
 # Independent feature-retry review: m0-dichotomy-last-trip
 
-Date: 2026-12-14. Reviewer target: `m0-dichotomy-last-trip.chem.py` and
-`m0-dichotomy-last-trip.feature-retry.md`. Editable chemlean checkout: `/home/ubuntu/work/chemlean`,
+Date: 2026-12-14. Reviewer target: `m0-dichotomy-last-trip.totum.py` and
+`m0-dichotomy-last-trip.feature-retry.md`. Editable totum checkout: `/home/ubuntu/work/totum`,
 main at `6f04e153` (`6f04e153299ade20f6e562c101820d66d7e436f7`). Review run from
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
 
@@ -12,7 +12,7 @@ unchanged. The retry adds only its record and this review.
 ## Claim preservation
 
 The original obligation is still `the_trip_facts` at
-`three_bodies/leaves/m0-dichotomy-last-trip.chem.py:47`. Its `sorry` still names Rolle, strict
+`three_bodies/leaves/m0-dichotomy-last-trip.totum.py:47`. Its `sorry` still names Rolle, strict
 concavity from `R'' < 0`, and continuity of `R` across `R = S1`, including nearest-pair uniqueness
 for `R >= S1 / 2`. `the_last_trip_dichotomy` still depends on that theorem and on the scalar margin.
 No hypothesis, conclusion, case split, bound, or `sorry` was changed or removed. In particular, the
@@ -20,24 +20,24 @@ existence-only `hits` prototype described in the retry record is not inserted in
 not replace the original hypotheses with `R'(a) > 0` and `R'' <= -c`.
 
 The markdown still separates the hand facts F1 to F4 and their reading joins. No hand proof or
-reading join is counted as a chemlean proof here.
+reading join is counted as a totum proof here.
 
 ## Fresh checks and actual outputs
 
 ```text
-$ uv run chemlean three_bodies/leaves/m0-dichotomy-last-trip.chem.py
-three_bodies/leaves/m0-dichotomy-last-trip.chem.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
+$ uv run totum three_bodies/leaves/m0-dichotomy-last-trip.totum.py
+three_bodies/leaves/m0-dichotomy-last-trip.totum.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
 EXIT=0
 
-$ uv run chemlean --sorries three_bodies/leaves/m0-dichotomy-last-trip.chem.py
-three_bodies/leaves/m0-dichotomy-last-trip.chem.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
-  three_bodies/leaves/m0-dichotomy-last-trip.chem.py:47: theorem 'the_trip_facts'
+$ uv run totum --sorries three_bodies/leaves/m0-dichotomy-last-trip.totum.py
+three_bodies/leaves/m0-dichotomy-last-trip.totum.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
+  three_bodies/leaves/m0-dichotomy-last-trip.totum.py:47: theorem 'the_trip_facts'
     to show: Rolle, strict concavity from R'' < 0, and that R is continuous across R = S1 (the nearest pair is unique for R >= S1 / 2): hand joins, not checked by a program here
     waiting for it: theorem 'the_last_trip_dichotomy'
 EXIT=0
 
-$ uv run chemlean --proofs /tmp/m0-dichotomy-last-trip-feature-review-proofs.json three_bodies/leaves/m0-dichotomy-last-trip.chem.py
-three_bodies/leaves/m0-dichotomy-last-trip.chem.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
+$ uv run totum --proofs /tmp/m0-dichotomy-last-trip-feature-review-proofs.json three_bodies/leaves/m0-dichotomy-last-trip.totum.py
+three_bodies/leaves/m0-dichotomy-last-trip.totum.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
 /tmp/m0-dichotomy-last-trip-feature-review-proofs.json: ok (1 theorems about every case, checked again)
 EXIT=0
 ```
@@ -55,7 +55,7 @@ does not mean finished, as their explicit `not finished` lines show.
 
 1. **The original `sorry` remains open at line 47.** The child needs the universal trip facts, not a
    special sufficient condition for one hit.
-2. **Rolle and strict concavity for the implicit physical `R(t)` are not chemlean-checked.** The
+2. **Rolle and strict concavity for the implicit physical `R(t)` are not totum-checked.** The
    polynomial/free-runner interval rules do not supply these statements or an intermediate point.
 3. **At-most-one-turn and post-hit behaviour remain open.** `hits` supplies existence of a first zero
    for its own rising-level hypotheses; it does not count all zeros or prove what follows the hit.

@@ -4,7 +4,7 @@ Serves hard core "exact equality in P2" (strategy S2, part (i)). Kind: reduction
 Status: **proved-conditional.** Every step below is shown, but the whole statement
 sits on one named sorry (computability of Delta, section 2) and, for the global
 version, a second (J6). Not "proved".
-Program: [the program](c3-p2-s2-l1-decidable-iff-computable-separation.chem.py)
+Program: [the program](c3-p2-s2-l1-decidable-iff-computable-separation.totum.py)
 (8 theorems, 5 checked under assumptions, 3 named sorries).
 
 ## Joins by reading, and sources
@@ -242,14 +242,14 @@ The relativization barrier (ii) of S2 is a different leaf. Nothing here proves i
 
 ## 8. Sorries (program, `--sorries`)
 
-`uv run chemlean --sorries three_bodies/leaves/c3-p2-s2-l1-decidable-iff-computable-separation.chem.py`:
+`uv run totum --sorries three_bodies/leaves/c3-p2-s2-l1-decidable-iff-computable-separation.totum.py`:
 8 theorems, 3 resting on sorry, 5 on assumptions:
 
 - `delta_is_a_computable_real_on_rational_section_states` (H16(a+), H16(c), J1, J3, J5);
 - `post_theorem_c_e_and_co_c_e_is_decidable` (textbook);
 - `global_delta_at_the_k_th_crossing_is_computable_on_the_promise` (J6 and a7 enclosures).
 
-Not run: ruff, pytest, the full `general_theorem.chem.py --sorries` (the task said not to).
+Not run: ruff, pytest, the full `general_theorem.totum.py --sorries` (the task said not to).
 
 ## 9. What is left
 

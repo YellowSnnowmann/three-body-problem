@@ -13,7 +13,7 @@ I read notes 65, [66](66-b-euler-space.md),
 [b_euler_jet](../b_euler_jet.py) calculates order two with
 [b_euler_quadratic](../b_euler_quadratic.py) and the field
 operations of [note 70](70-b-critical-series.md).
-[The scalar checks](../b_euler_jet.chem.py) split the two
+[The scalar checks](../b_euler_jet.totum.py) split the two
 forces and factor the frequency products, taking the square
 of the vertical frequency as D. The dynamics, estimates,
 projection, differential identities

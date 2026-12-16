@@ -4,9 +4,9 @@ Serves the k5 tie sign / the repair of [note 187](../notes/187-b-apsidal-reflect
 term is a **possibly zero** multiple of `phi`. Kind: computation. Tractable 4/5. Fifth pass; it repairs the fourth
 after an independent check.
 
-Program: [h4-k5-tie-radial-column-dichotomy.chem.py](h4-k5-tie-radial-column-dichotomy.chem.py). I ran
-`uv run chemlean`, `uv run chemlean --sorries`, `uv run ruff check` and `uv run ruff format --check` on **this file
-only**; the output is reported at the end of this section. I did not run `general_theorem.chem.py` or the test suite.
+Program: [h4-k5-tie-radial-column-dichotomy.totum.py](h4-k5-tie-radial-column-dichotomy.totum.py). I ran
+`uv run totum`, `uv run totum --sorries`, `uv run ruff check` and `uv run ruff format --check` on **this file
+only**; the output is reported at the end of this section. I did not run `general_theorem.totum.py` or the test suite.
 
 **Status: proved-conditional.** The proof is complete given the read joins NF, OR, AR, W0, C3, C2-SHIFT,
 POISSON and STRUCT, and the two textbook joins (LAGRANGE, DIRICHLET). **Strict closure is not met.** The new
@@ -23,14 +23,14 @@ two cases holds at each selected prime, (a) present at difference exactly 5, (b)
 `F_p` and the finite bad set `B(A)` are explicit; the odd rows vanish (section 7); the b-row vanishes (section 8).
 No step needs the false "`c_+ - c_-` nonzero at all large `p`".
 
-Check output. `uv run chemlean three_bodies/leaves/h4-k5-tie-radial-column-dichotomy.chem.py` prints
-`not finished (51 theorems; resting 15 on sorry)`. `uv run chemlean --sorries ...` prints the same and lists exactly
+Check output. `uv run totum three_bodies/leaves/h4-k5-tie-radial-column-dichotomy.totum.py` prints
+`not finished (51 theorems; resting 15 on sorry)`. `uv run totum --sorries ...` prints the same and lists exactly
 ten named apologies, `NF`, `OR`, `C2-SHIFT`, `POISSON`, `C3`, `STRUCT`, `AR`, `W0`, `LAGRANGE`, `DIRICHLET`. The
 theorems resting on them are those ten plus `mean_quadrupole_is_even_in_the_eccentricity`,
 `the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal`, `id_the_b_positive_row_vanishes`,
 `formula_3_of_note_129_from_the_recurrence` and `radial_column_scalar_is_kappa_p_e_1_of_t_to_the_p`. The program
 passes `ruff check` and `ruff format --check`. I ran neither the test suite nor `--sorries` on
-`general_theorem.chem.py`. The markdown file is under 500 lines. Only the two owned files were written; no commit.
+`general_theorem.totum.py`. The markdown file is under 500 lines. Only the two owned files were written; no commit.
 
 **Notation.** In this file `e_1`, `e_2` are the components of the **outer** launch vector `e = Y` (as in
 `e_1(t^p)` in the lemma). The **inner** eccentricity vector is written `eps = (eps_1, eps_2)`, and the ideal of
@@ -480,4 +480,4 @@ LAGRANGE and DIRICHLET are textbook; J6 is the residual of the quantifier. **Con
 3. **NF.** Rederive the integrality of the normal-form chart below `7p/6` (note 74 section 2).
 4. **Scope.** Check the radial structure against note 130's nearly circular series, or keep it as a named join.
 5. A second-agent check of this leaf. I wrote only `h4-k5-tie-radial-column-dichotomy.md` and
-   `h4-k5-tie-radial-column-dichotomy.chem.py`, and changed no other file.
+   `h4-k5-tie-radial-column-dichotomy.totum.py`, and changed no other file.

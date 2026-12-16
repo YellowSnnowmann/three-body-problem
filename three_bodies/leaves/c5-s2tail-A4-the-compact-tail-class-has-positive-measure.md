@@ -1,8 +1,8 @@
 # c5-s2tail-A4: the compact-tail class has positive measure
 
 Serves node S2 of `LEAF_B.md` (the infinite compact tail), strategy A (counterexample).
-Program: `c5-s2tail-A4-the-compact-tail-class-has-positive-measure.chem.py`
-(`uv run chemlean FILE`, then `--sorries`; 8 theorems, 4 rest on a named `sorry`).
+Program: `c5-s2tail-A4-the-compact-tail-class-has-positive-measure.totum.py`
+(`uv run totum FILE`, then `--sorries`; 8 theorems, 4 rest on a named `sorry`).
 
 **Status: reduced.** The claim as asked is true for a suitable class of masses, but it rests on a KAM
 theorem I read only in part, so it is not "proved". Two sharper points came out:
@@ -194,5 +194,5 @@ class `F` meets the rational starts for some masses. It does not make a claim ab
 * **A4d** (open): explicit `d0`, `S0` and a level.
 * **A4e** (hand, section 6): rational Euler start with `F_1(2)` gaps, `E < 0` (shown, exact, program).
 
-Run: `uv run chemlean --sorries` lists the four sorries (closedness and measure bookkeeping,
+Run: `uv run totum --sorries` lists the four sorries (closedness and measure bookkeeping,
 KAM input, level slice, rational point on a torus).

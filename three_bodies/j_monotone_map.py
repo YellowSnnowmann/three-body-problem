@@ -1,7 +1,7 @@
-"""Write the exact masses and angular momentum of the starts that `j_monotone.chem.py` tests.
+"""Write the exact masses and angular momentum of the starts that `j_monotone.totum.py` tests.
 
 `what_could_be_kept_map.py` followed each start and wrote bounds on u, v, R, and r at its turns,
-and E of the start. The tests of `j_monotone.chem.py` also need the three masses, and the size C of
+and E of the start. The tests of `j_monotone.totum.py` also need the three masses, and the size C of
 the angular momentum about the centre of mass (it is kept by the motion, and Sundman's inequality
 uses it). Both are exact fractions of the drawn start, with G = 1 as in the map. This writes them
 to `data/j_monotone/starts.csv` (C is written squared, so that it stays a fraction).

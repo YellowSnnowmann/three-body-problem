@@ -2,7 +2,7 @@
 
 Lemma `h4-k1-data-angle-s4a`. Kind: refutation of the proposed reduction. It serves S4a of
 [r2-g2-corrected-interface-contract](r2-g2-corrected-interface-contract.md).
-Program: [h4-k1-data-angle-s4a.chem.py](h4-k1-data-angle-s4a.chem.py).
+Program: [h4-k1-data-angle-s4a.totum.py](h4-k1-data-angle-s4a.totum.py).
 
 **Status: refuted as a proof; the actual H21 remainder is still open.** The previous version of
 this leaf claimed `beta0 = beta0' = 9`, `beta1 = 0`, `b0 = 36`, and a `d`-free `p0`. That proof is
@@ -291,8 +291,8 @@ through `W^9 eps`. The formulas themselves are rederived here.
 
 ## 9. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-angle-s4a.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-angle-s4a.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-angle-s4a.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-angle-s4a.totum.py
 
 The program checks the Laurent formula for `v`, its derivative, the exact example coefficients,
 the `a-5` and `s-2` exponents, the unaffected row ledger, the canonical longitude matrix, and the

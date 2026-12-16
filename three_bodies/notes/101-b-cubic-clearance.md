@@ -14,7 +14,7 @@ I read the derivations in notes [95](95-b-forced-pair.md),
 [97](97-b-angular-growth.md), [98](98-b-parabolic-growth.md),
 [99](99-b-polar-survival.md) and 100. No outside paper
 is used. The mechanics, averaging, error estimates, limits
-and joins to [the equilibrium identity](../b_polar_threshold.chem.py)
+and joins to [the equilibrium identity](../b_polar_threshold.totum.py)
 are by hand. The coefficients here are asymptotic.
 [Note 102](102-b-cubic-diameter.md) gives a separate
 effective test with conservative constants.

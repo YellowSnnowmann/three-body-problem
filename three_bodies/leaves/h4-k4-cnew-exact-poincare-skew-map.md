@@ -1,8 +1,8 @@
 # h4-k4-cnew-exact-poincare-skew-map
 
 Leaf of core k4-cnew, of node H4. Kind: **new-math** (second route, independent of the flow normal
-form). Program: [h4-k4-cnew-exact-poincare-skew-map.chem.py](h4-k4-cnew-exact-poincare-skew-map.chem.py).
-`uv run chemlean` on it: **ok (16 theorems; resting 6 on assumptions)**; `--sorries` lists nothing.
+form). Program: [h4-k4-cnew-exact-poincare-skew-map.totum.py](h4-k4-cnew-exact-poincare-skew-map.totum.py).
+`uv run totum` on it: **ok (16 theorems; resting 6 on assumptions)**; `--sorries` lists nothing.
 The 6 "on assumptions" are the `given` hypotheses of the algebra (frame orthonormality, bounded
 eccentricity), not gaps.
 
@@ -360,7 +360,7 @@ close H4: the invariant circle (H43/Herman) and the H5 contradiction are outside
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-exact-poincare-skew-map.chem.py`: ok (16 theorems;
-resting 6 on assumptions). `uv run chemlean --sorries` on the same file: no `sorry`. Ruff, the test
-suite and `--sorries` on `general_theorem.chem.py` were not run: this leaf edits no file that program
+`uv run totum three_bodies/leaves/h4-k4-cnew-exact-poincare-skew-map.totum.py`: ok (16 theorems;
+resting 6 on assumptions). `uv run totum --sorries` on the same file: no `sorry`. Ruff, the test
+suite and `--sorries` on `general_theorem.totum.py` were not run: this leaf edits no file that program
 imports.

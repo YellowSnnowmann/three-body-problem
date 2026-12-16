@@ -1,7 +1,7 @@
 # r3: is the order-ten top pole on U_b outside the span of the lower terms?
 
-Program: [r3-k9-uc-ub-order-ten-pole-not-in-span.chem.py](r3-k9-uc-ub-order-ten-pole-not-in-span.chem.py)
-(12 theorems, 4 asserts. Four named `sorry`s. `uv run chemlean` and `--sorries` run on this file only.)
+Program: [r3-k9-uc-ub-order-ten-pole-not-in-span.totum.py](r3-k9-uc-ub-order-ten-pole-not-in-span.totum.py)
+(12 theorems, 4 asserts. Four named `sorry`s. `uv run totum` and `--sorries` run on this file only.)
 
 **Status: reduced.** The algebra is proved. The claim that the pole is an obstruction is
 not. It splits into four precise gaps (section 4). One of them, the two `b = 1, d = 1` rows
@@ -56,7 +56,7 @@ leaf program, give
 
 At R = 0 the factor (R-1)(R-2)^2 is -4, so the R^-9 coefficient is 1680 (-4)/64 = -105
 times N1 n^4 (`top_coefficient_of_f10_on_u_b`). The pole pair in the normalisation of the
-earlier leaf is Q10+ = Q10- = -4 n^4 N1. Both are nonzero together. Proved in chemlean:
+earlier leaf is Q10+ = Q10- = -4 n^4 N1. Both are nonzero together. Proved in totum:
 
 * `u_b_has_n_squared_at_most_one_half`: n^2 + l^2 <= 1 and l^2 = n^2 give n^2 <= 1/2, so
   N1^2 = 1 - n^2 >= 1/2.
@@ -134,5 +134,5 @@ pole is not in S", is the corrected form (P) with gaps 1 to 4. The "unknown-scal
 is clean: no unknown-scalar row reaches pole 9. The danger is the fixed rows, not the
 unknown ones.
 
-What I ran: `uv run chemlean` and `--sorries` on the program only. I did not run the test
-suite, ruff, or `--sorries` on `general_theorem.chem.py`. No other file was edited.
+What I ran: `uv run totum` and `--sorries` on the program only. I did not run the test
+suite, ruff, or `--sorries` on `general_theorem.totum.py`. No other file was edited.

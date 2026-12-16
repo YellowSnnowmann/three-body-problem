@@ -3,7 +3,7 @@
 Serves node A of `LEAF_B.md`. Kind: computation.
 
 **Status: proved-conditional (adversarial check: one gap, see 6a).** Every formula is derived and the exact identities are checked in
-`a5-kepler-state-table.chem.py` (6 theorems, 1 named sorry). It rests on the hand joins J1 to J4
+`a5-kepler-state-table.totum.py` (6 theorems, 1 named sorry). It rests on the hand joins J1 to J4
 and on lemmas a1/a2/a4. It does not say what the certificates S, R, M, P read: I did not read their
 definitions in full, so the table lists the scalars named in the task, plus a few that they need.
 
@@ -13,10 +13,10 @@ definitions in full, so the table lists the scalars named in the task, plus a fe
 | --- | --- |
 | `three_bodies/what_could_be_kept_map.py`, `energy`, `_state`, `_row` (field names `pair energy`, `spin2`, `u`, `v`, `lean`, `R`, `r`) | read for those functions |
 | `three_bodies/leaves/a2-radical-sign-sound.md`, `b_radical_sign.py` | read (a2 is stated there, with its own hand join a1) |
-| `three_bodies/leaves/a4-sign-tower.chem.py` | read the first 200 lines; its general correctness is a named sorry there |
+| `three_bodies/leaves/a4-sign-tower.totum.py` | read the first 200 lines; its general correctness is a named sorry there |
 | `LEAF_B.md` (nodes S1, S2, P2, A) | read |
 | `notes/16-b-radial-graph.md` | first 40 lines only. The critical speed v* is not used beyond its name. |
-| `the_end_state.chem.py`, `negative_energy_tree.chem.py`, `b_anypair.chem.py`, `notes/89-b-binary-clock.md` | **not read** for this leaf. Nothing here rests on them. |
+| `the_end_state.totum.py`, `negative_energy_tree.totum.py`, `b_anypair.totum.py`, `notes/89-b-binary-clock.md` | **not read** for this leaf. Nothing here rests on them. |
 | lemma a3 of LEAF_B | **correction by the adversarial check:** `a3-multiquad-reduction.md` exists in this worktree. It treats polynomials in inverse pair distances as elements of a multiquadratic field K. This table's E, E_in, u, e^2, a are of that kind; I did not re-check them against a3's exact statement. The earlier reading "a3 = linear sums of roots (a2)" was a guess. |
 
 Joins no program checks:
@@ -25,7 +25,7 @@ Joins no program checks:
   uses this in `energy`. The chem file checks it equals (n/2)|u|^2 + (f/2)|V|^2 exactly.
 * **J2.** Kepler facts: energy per reduced mass eps = |u|^2/2 - K/r, apsides satisfy the radial
   equation, and e is the length of the Laplace-Runge-Lenz vector. Textbook, not looked up.
-* **J3.** The chemlean checks use random rational samples, not all inputs. The proofs for all inputs
+* **J3.** The totum checks use random rational samples, not all inputs. The proofs for all inputs
   are the short algebra below. The sample is a check of my algebra, not a proof.
 * **J4.** The sign procedures themselves (a1, a2, a4).
 
@@ -221,8 +221,8 @@ quotients in a field, one nested root of a proven non-negative element).
 
 ## 9. Run
 
-    uv run chemlean three_bodies/leaves/a5-kepler-state-table.chem.py
-    uv run chemlean --sorries three_bodies/leaves/a5-kepler-state-table.chem.py
+    uv run totum three_bodies/leaves/a5-kepler-state-table.totum.py
+    uv run totum --sorries three_bodies/leaves/a5-kepler-state-table.totum.py
 
 The first reports 6 theorems, resting 1 on sorry (the critical speed). The program uses seeded random
 rational data, so it is repeatable.

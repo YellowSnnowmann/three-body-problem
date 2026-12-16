@@ -1,7 +1,7 @@
 # b4-s1-excursions-l4-pair-interface: the re-entry box, the exhaustive routing, and the sole S2 interface
 
 Group s1-excursions, residual `s1-excursions-r32` of `B-NONH-AUDIT.md` section 3 ("L4 pair
-identity"). Program: `b4-s1-excursions-l4-pair-interface.chem.py` (8 assertions, 28 theorems;
+identity"). Program: `b4-s1-excursions-l4-pair-interface.totum.py` (8 assertions, 28 theorems;
 resting 1 on `sorry`, 25 on assumptions; `--sorries` lists one, the S2 conclusion). This file
 supersedes the interface half of `r2-g4-ledger-L4-reentry-pair-identity-handoff.md`, and states
 the one external obligation (S2) that the next S1 excursion and the L4 handoff both wait on.
@@ -24,7 +24,7 @@ crossing gives it. This is exactly the separation `r2-g4-ledger-L4` section 1 dr
 
 ## 0. Joins by reading, and sources
 
-Joins no program checks (the `.chem.py` lists the same ones):
+Joins no program checks (the `.totum.py` lists the same ones):
 
 * **J1 Vectors are components.** Each scalar theorem in the program is about one component. That
   these are the gaps and Jacobi vectors of the lemma is read, as in
@@ -218,11 +218,11 @@ obligation (S2), and the dispatch around it (box, routing, instantiation) is sho
 ## 10. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-l4-pair-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-l4-pair-interface.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-l4-pair-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-l4-pair-interface.totum.py
 ```
 
 The first reports "not finished (8 assertions, 28 theorems; resting 2 on sorry, 25 on assumptions)"
 and no false claim. `--sorries` lists one: `s2_next_launch_conclusion` (the S2 conclusion, section
 4), with `whole_leaf` waiting for it. `uv run ruff check` and `ruff format --check` pass on the
-program. `--sorries` on `general_theorem.chem.py` was not run: no file there changed. No float run.
+program. `--sorries` on `general_theorem.totum.py` was not run: no file there changed. No float run.

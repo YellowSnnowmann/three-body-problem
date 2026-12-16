@@ -3,7 +3,7 @@
 Node A (admission), residual **a-admission-r19**, the certified invariant-circle route of core
 `c1-drift`, strategy B (exact invariant objects in the equal-mass isosceles family). Kind: new math.
 
-Program: `b4-a-admission-invariant-circle.chem.py`. `uv run chemlean` reports
+Program: `b4-a-admission-invariant-circle.totum.py`. `uv run totum` reports
 `not finished (24 theorems; resting 3 on sorry, 19 on assumptions)`. The three resting on `sorry`
 are the two named external theorems and the main theorem that waits for them; `--sorries` lists the
 two gaps.
@@ -53,12 +53,12 @@ needs a circle above `S1`, and the only circles built sit below".
 
 | Source | Status |
 | --- | --- |
-| `leaves/c1-b5-certified-invariant-circle-encloses-start.md`, `.chem.py` | **read in full** this round |
+| `leaves/c1-b5-certified-invariant-circle-encloses-start.md`, `.totum.py` | **read in full** this round |
 | `leaves/CORE-c1-drift.md` | **read in full** this round |
 | `leaves/b4-a-admission-symmetric-circle-admission.md` | **read in full** this round |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/B-NONH-AUDIT.md` | **read** |
 | `leaves/ROUND2.md` (status words, M1 section) | read in part |
-| chemlean `docs/specs/language.md`, `every-case.md` | **read** |
+| totum `docs/specs/language.md`, `every-case.md` | **read** |
 | Figueras, Haro, Luque, arXiv:1601.00084, Thm 2.5 | **quoted, not read.** Named `sorry`. No constants transcribed. Nothing else rests on it. |
 | Jordan curve theorem, Jordan-Brouwer / Alexander duality | **not looked up.** Named `sorry`. |
 | Moser twist, Herman, Russmann | recalled, **not read.** Not used. |
@@ -238,7 +238,7 @@ start in its near side.
 
 ## 9. The program and its checks
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-invariant-circle.chem.py` runs to the end:
+`uv run totum three_bodies/leaves/b4-a-admission-invariant-circle.totum.py` runs to the end:
 `not finished (24 theorems; resting 3 on sorry, 19 on assumptions)`. `--sorries` lists two gaps,
 `jordan_brouwer_separation_of_the_swept_torus` and `a_posteriori_kam_installs_an_invariant_circle`,
 both waiting for `the_certified_invariant_circle_admission`.
@@ -265,7 +265,7 @@ Checked without `sorry`:
 The topology (J1–J4) is by hand. Program formatted with `uv run ruff format`;
 `uv run ruff check` reports E501 in long docstring lines (as in the source leaf `c1-b5`) and five
 pre-existing SIM300 notes in the `given` clauses carried over unchanged; no new non-E501 finding is
-introduced. Full checks (ruff over the repo, pytest, `--sorries` on `general_theorem.chem.py`) belong
+introduced. Full checks (ruff over the repo, pytest, `--sorries` on `general_theorem.totum.py`) belong
 to the final judge. This leaf edits no other file and is not committed.
 
 ## 10. Residual a-admission-r19: what this changes

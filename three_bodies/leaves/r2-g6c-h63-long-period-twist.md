@@ -16,7 +16,7 @@ this leaf takes from note 185 and does not prove.
   The step that reduces 1/W^2 to 1/W is checked by a rational identity
   (theorem 1 and 2 in the chem file). The mean of 1/W itself is the
   tangent half-angle integral; I redo it below by hand.
-* **Chemlean `b_shrinking_band.chem.py`: read, not rerun.** The new chem
+* **Totum `b_shrinking_band.totum.py`: read, not rerun.** The new chem
   file repeats its circle identity and adds more.
 * **No paper is used.** No claim rests on a quoted source.
 
@@ -207,6 +207,6 @@ correction terms (frame rate, dchi/dtime, e - e0, U), each with its
 power of W.
 
 `sorries` list: three, I1, I2, I3, all named in the chem file.
-`uv run chemlean three_bodies/leaves/r2-g6c-h63-long-period-twist.chem.py`:
+`uv run totum three_bodies/leaves/r2-g6c-h63-long-period-twist.totum.py`:
 13 theorems, none fails; 3 rest on sorry and 8 on stated hypotheses
 (the `given` clauses). No float runs are used.

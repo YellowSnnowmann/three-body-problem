@@ -14,7 +14,7 @@ arithmetic **for an exact target level**, so the open part of W2 is membership, 
 An adversarial pass also corrects this pass's own Theorem 2(d) ("`A` closed" is not enough; the
 complement must be c.e.) and scopes the W2 level-match to exact targets.
 
-The program `b4-a-admission-o-infinite-orbit.chem.py` checks the arithmetic: the `1/(b q)`
+The program `b4-a-admission-o-infinite-orbit.totum.py` checks the arithmetic: the `1/(b q)`
 gap, the gap/energy identities, the level-match identity, and the magnitude-test separation
 that the criterion rests on. It holds one named `sorry`, the discreteness of `Z`.
 
@@ -432,8 +432,8 @@ either way.
 
 **Sorries.** `--sorries` on the program lists exactly one named `sorry`,
 `a_nonzero_integer_has_square_at_least_one` (the discreteness of `Z`, not expressible in
-chemlean's real closed field; proved by hand in o7 and in
-`b4-o-oscillatory-c7-arithmetic-membership`). `general_theorem.chem.py` was not run and not
+totum's real closed field; proved by hand in o7 and in
+`b4-o-oscillatory-c7-arithmetic-membership`). `general_theorem.totum.py` was not run and not
 touched; its `--sorries` is unchanged.
 
 **Status.** **Reduced.** The admission criterion is proved (on o1); the oscillatory set `O` and

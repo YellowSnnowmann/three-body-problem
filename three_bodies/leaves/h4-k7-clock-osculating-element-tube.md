@@ -9,7 +9,7 @@ inner eccentricity `e = |b|`.
 
 **Status: proved.** Every analytic step is shown below. The scalar arithmetic and the three
 polynomial vector identities behind the element rates are checked by
-[h4-k7-clock-osculating-element-tube.chem.py](h4-k7-clock-osculating-element-tube.chem.py)
+[h4-k7-clock-osculating-element-tube.totum.py](h4-k7-clock-osculating-element-tube.totum.py)
 (`--sorries` lists nothing). There is **no join made only by reading**: no note, paper or
 sibling leaf is used as a premise. The only non-derived ingredients are foundational
 real-analysis facts (the fundamental theorem of calculus, the product and chain rules, the
@@ -400,16 +400,16 @@ functions explicitly shown to be `C^1` or `C^2`:
 * the vector triple-product identity `a x (b x c) = (a·c) b - (a·b) c` (machine-checked in
   its three instances `q x (q x u)`, `u x (q x u)`, `u x (q x T)`).
 
-chemlean has no derivative or integral of a function, so it cannot carry these steps; they
+totum has no derivative or integral of a function, so it cannot carry these steps; they
 are the prose proof above, not a gap. **No `sorry` is used.** No note, paper, or sibling
 leaf is a premise. The single thing not supplied here is the independent second-agent check
 that strict closure requires.
 
 ## 11. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-osculating-element-tube.chem.py`:
+`uv run totum three_bodies/leaves/h4-k7-clock-osculating-element-tube.totum.py`:
 `ok (21 theorems; resting 8 on assumptions)`.
-`uv run chemlean --sorries ...`: the same line; it lists no `sorry` (the 8
+`uv run totum --sorries ...`: the same line; it lists no `sorry` (the 8
 "assumptions" are the `given` hypotheses of the scalar implications, for example `r > 0` and
 `R(0) - 2.04 c > D`, discharged in the prose proof). `uv run ruff check` and
 `uv run ruff format --check` pass on the program.
@@ -425,7 +425,7 @@ the eccentricity identity `|u x s - q/r|^2 = 1 - (2/r - |u|^2)|s|^2` assembled f
 pieces. It does not and cannot check the calculus or the first-exit topology; those are the
 prose proof above.
 
-Assets: [program](h4-k7-clock-osculating-element-tube.chem.py). Note 89 sections 1-4
+Assets: [program](h4-k7-clock-osculating-element-tube.totum.py). Note 89 sections 1-4
 (**read**, all five sections): its condition (1) is the hypothesis (H1); sections 2-4 state
 the same drift bounds `|s - s0| <= 29 lambda`, `|e - e0| <= 29 lambda` and the identity
 `e^2 = 1 - rho|s|^2`; nothing is imported from it. The program re-derives them.

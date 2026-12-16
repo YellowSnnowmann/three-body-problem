@@ -5,7 +5,7 @@ body, that the motion carries from turn to turn for ever, and that gives u >= e 
 refuted the simple candidates (u, v, R, linear mixes, bands). This note takes the classical
 toolbox of three-body inequalities, and asks of each piece: is it a possible ingredient of J?
 
-The program is [`j_monotone.chem.py`](../j_monotone.chem.py). Its numbers come from the rows of
+The program is [`j_monotone.totum.py`](../j_monotone.totum.py). Its numbers come from the rows of
 `what_could_be_kept_map.py` (bounds on u, v, R, r at one true turn each), the masses and angular
 momentum in `data/j_monotone/starts.csv` (written by `j_monotone_map.py`), and E from
 `data/what_could_be_kept/starts.csv`. G = 1. Floats only print.

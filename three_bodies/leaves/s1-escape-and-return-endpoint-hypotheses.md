@@ -25,7 +25,7 @@ Joins that no program checks:
 3. DR below. Not shown. A named sorry.
 4. The convention that the S1 section radius `S` is the same at launch and at re-entry. It is read from `LEAF_B.md`.
 5. The two-line sum in `J_loss_under_drift` is trivial algebra. The program checks the two parts, not the sum.
-6. `s1_hands_over_margin` joins its parts with `and`. chemlean does not link the unknowns of
+6. `s1_hands_over_margin` joins its parts with `and`. totum does not link the unknowns of
    different theorems. The instantiation is by reading: `s`, `s2` are `|s|(t0)`, `|s|(t)`; `a`, `a2` are
    `a(t0)`, `a(t)`; the `J` of `margin_from_J` is `J(t) >= j_l - Loss`, with `e(t)` in `[0,1)` and
    `d <= a_lo <= a(t)`. Likewise `handover_margin` proves `J/(2 kappa) >= (j_l-Loss)/(2 kappa)`, and
@@ -33,8 +33,8 @@ Joins that no program checks:
 7. The audit found that DR must be read under NOHIT (all gaps at least d on `[t0,t1]`), as in the task,
    not as a free-standing claim. See section 4.
 
-Program: `three_bodies/leaves/s1-escape-and-return-endpoint-hypotheses.chem.py`.
-`uv run chemlean` on it: "not finished", 14 theorems, 2 resting on sorry. `--sorries`: one,
+Program: `three_bodies/leaves/s1-escape-and-return-endpoint-hypotheses.totum.py`.
+`uv run totum` on it: "not finished", 14 theorems, 2 resting on sorry. `--sorries`: one,
 `drift_over_excursion`. The other 13 theorems rest only on assumptions (their `given`s).
 
 ## 1. There is no drift lemma yet

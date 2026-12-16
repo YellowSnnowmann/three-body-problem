@@ -1,8 +1,8 @@
 # h4-k5-tie-finite-laurent-cover
 
 Leaf of k5-tie (subtree H, node H7/H773, notes 181, 129, 130, 187). Kind: textbook.
-Program: [h4-k5-tie-finite-laurent-cover.chem.py](h4-k5-tie-finite-laurent-cover.chem.py).
-`uv run chemlean` on it says "not finished (25 theorems; resting 7 on sorry, 8 on assumptions)".
+Program: [h4-k5-tie-finite-laurent-cover.totum.py](h4-k5-tie-finite-laurent-cover.totum.py).
+`uv run totum` on it says "not finished (25 theorems; resting 7 on sorry, 8 on assumptions)".
 `--sorries` lists exactly S-laurentA, S-taylorA, S-laurentB, S-taylorB, S-degreeC, J1, J2, J3, J4.
 
 ## Verdict
@@ -275,7 +275,7 @@ the data mod a prime ideal over p:
 
 So the contradiction of sections 3 to 6 persists after reduction at every prime outside B(A).
 This is the characteristic-p transfer the task asks for: it is a short, complete argument, not a
-read result. (It is carried in the program as S-degreeC and the J-sorries, since chemlean cannot
+read result. (It is carried in the program as S-degreeC and the J-sorries, since totum cannot
 express number fields.)
 
 ## 8. Conclusion for both ranges
@@ -318,11 +318,11 @@ joins (the descent, the two series of note 187 section 5). No float run was used
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k5-tie-finite-laurent-cover.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-finite-laurent-cover.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-finite-laurent-cover.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-finite-laurent-cover.totum.py
 ```
 
-Both were run in this pass. `chemlean` says "not finished (25 theorems; resting 7 on sorry, 8 on
+Both were run in this pass. `totum` says "not finished (25 theorems; resting 7 on sorry, 8 on
 assumptions)". `--sorries` lists exactly S-laurentA, S-taylorA, S-laurentB, S-taylorB, S-degreeC,
-J1, J2, J3, J4. The full test suite, `ruff`, and `--sorries` on `general_theorem.chem.py` were not
+J1, J2, J3, J4. The full test suite, `ruff`, and `--sorries` on `general_theorem.totum.py` were not
 run in this pass; they belong to the final judge.

@@ -2,7 +2,7 @@
 
 Lemma `h4-k1-data-cart-real-geometry`, kind computation. It supplies the real geometry for
 G1/G2, H21's tube N0, and the arc-only input to S4a. Program:
-[h4-k1-data-cart-real-geometry.chem.py](h4-k1-data-cart-real-geometry.chem.py).
+[h4-k1-data-cart-real-geometry.totum.py](h4-k1-data-cart-real-geometry.totum.py).
 
 **Status: proved by the complete hand proof below. Strict closure is not claimed:** a second agent
 has not yet checked the whole argument. There are no named sorries, no read-only joins, and no open
@@ -394,14 +394,14 @@ those remain separate parent obligations.
 
 Run
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-cart-real-geometry.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-cart-real-geometry.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-cart-real-geometry.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-cart-real-geometry.totum.py
 
 Both commands print
 
     h4-k1-data-cart-real-geometry: exact checks pass; no sorry.
     Arc drift factor: 64 pi; Lambda band and Cartesian margin are mass-only.
-    three_bodies/leaves/h4-k1-data-cart-real-geometry.chem.py: ok (9 theorems; resting 3 on assumptions)
+    three_bodies/leaves/h4-k1-data-cart-real-geometry.totum.py: ok (9 theorems; resting 3 on assumptions)
 
 The `--sorries` command lists no item. The three assumption counts are the universally quantified
 statements with explicit `given` hypotheses, not sorries. The program checks the exact vector

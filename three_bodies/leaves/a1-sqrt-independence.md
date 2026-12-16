@@ -1,15 +1,15 @@
 # a1: square roots of positive rationals are independent
 
 Node A, kind textbook. Status: proved by hand, in full. The program
-`a1-sqrt-independence.chem.py` checks only the exact bookkeeping and holds the
-theorem as one named sorry (`sqrt_independence`), because chemlean has no
+`a1-sqrt-independence.totum.py` checks only the exact bookkeeping and holds the
+theorem as one named sorry (`sqrt_independence`), because totum has no
 field theory.
 
 ## Joins made by reading, and sources
 
 - J1. This whole proof is a hand proof. No program checks it. The `sorry`
-  `sqrt_independence` in the `.chem.py` stands for it.
-- J2. The integer routines in the `.chem.py` (`squarefree_part`, `split`,
+  `sqrt_independence` in the `.totum.py` stands for it.
+- J2. The integer routines in the `.totum.py` (`squarefree_part`, `split`,
   `merge`, `is_zero`) are checked on a few cases only. That they are right
   for every input is read from Section 2.
 - J3. `sqrt(a) * sqrt(b) = sqrt(a*b)` for positive reals, and the tower law
@@ -133,7 +133,7 @@ statement and the Corollary. QED.
   positive rational p_i, merge by squarefree part (Section 2) and test the
   merged coefficients. All zero iff the value is 0. This is exact,
   needs only integer factoring of numerators and denominators, and always
-  terminates. `is_zero` in the `.chem.py` implements it.
+  terminates. `is_zero` in the `.totum.py` implements it.
 - Sign. If the merged coefficients are not all zero, the value is a
   nonzero real, so interval arithmetic with halving error eventually
   separates it from 0. So the search for a strict sign terminates and the
@@ -151,14 +151,14 @@ Shown by hand in full: Sections 2 to 5. Not machine checked (J1). The
 only machine content is exact integer bookkeeping on four examples and
 one sorry:
 
-    uv run chemlean --sorries three_bodies/leaves/a1-sqrt-independence.chem.py
+    uv run totum --sorries three_bodies/leaves/a1-sqrt-independence.totum.py
     -> lists theorem 'sqrt_independence' (the hand proof above).
 
 A float run was not used for anything here.
 
 ## 8. Feature retry: integers and explicit finite sets
 
-The editable chemlean at `6f04e153` has whole-number checker atoms (ADR 39) and `least`/`greatest`
+The editable totum at `6f04e153` has whole-number checker atoms (ADR 39) and `least`/`greatest`
 for written-out lists (ADR 40). Neither reaches this statement:
 
 - There is no set type, no indexed family `s_1..s_n` with symbolic `n`, no `forall i < n`, and no
@@ -167,8 +167,8 @@ for written-out lists (ADR 40). Neither reaches this statement:
 - At a fixed length the vocabulary is still missing: no squarefree predicate, no rational-valued
   unknowns (real coefficients make the claim false), no `not in Q`, and a concrete non-square
   `sqrt(2)` is inexact and cannot enter a theorem.
-- The hand proof is an induction on `n`, and no chemlean rule states that induction.
+- The hand proof is an induction on `n`, and no totum rule states that induction.
 
 The `sorry` `sqrt_independence` stays. This is an expressiveness gap, not a mathematical one. The
 probes and exact outputs are in `a1-sqrt-independence.feature-retry.md`. No theorem was proved, so
-nothing is strict; a future success is CANDIDATE STRICT only, pending the chemlean follow-up PR.
+nothing is strict; a future success is CANDIDATE STRICT only, pending the totum follow-up PR.

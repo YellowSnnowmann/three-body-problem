@@ -47,7 +47,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import any_start_map
-from chemlean import exact, quantity
+from totum import exact, quantity
 from what_could_be_kept_map import _cross_square, _dot, _Iv
 
 HERE = Path(__file__).resolve().parent

@@ -1,7 +1,7 @@
 # b4-a-admission-tight-invariant-admission
 
 Serves node A (residual `a-admission-r9`, invariant-set admission K5/t1) of `LEAF_B.md`.
-Kind: new math. Program: `b4-a-admission-tight-invariant-admission.chem.py`
+Kind: new math. Program: `b4-a-admission-tight-invariant-admission.totum.py`
 (13 theorems: 8 shown, 5 on `sorry`; `--sorries` lists the five).
 
 **Status: reduced, with the soundness reduction and the tightness theorem proved.** The
@@ -334,9 +334,9 @@ rests on named theorems, the tail floor is open, and the routing exhaustiveness 
 
 ## 11. Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-a-admission-tight-invariant-admission.chem.py`:
+* `uv run totum three_bodies/leaves/b4-a-admission-tight-invariant-admission.totum.py`:
   13 theorems, none false; 5 rest on `sorry`, 4 on assumptions.
-* `uv run chemlean --sorries ...`: lists the five gaps
+* `uv run totum --sorries ...`: lists the five gaps
   `the_tight_format_supplies_the_t1_hypotheses`,
   `the_kam_torus_the_invariant_graph_and_the_stable_manifold_are_invariant`,
   `a_compact_returning_set_has_a_least_return_time`,
@@ -345,5 +345,5 @@ rests on named theorems, the tail floor is open, and the routing exhaustiveness 
 * Shown without `sorry`: the finite membership count, two exact rational membership
   samples, the flux bookkeeping (non-strict and strict), the covering of time by
   `repeats`, and the cofactor identity (kind (V)).
-* Full tests, ruff, and `--sorries` on `general_theorem.chem.py` were not run, as
+* Full tests, ruff, and `--sorries` on `general_theorem.totum.py` were not run, as
   instructed. This leaf edits no other file. Nothing is committed.

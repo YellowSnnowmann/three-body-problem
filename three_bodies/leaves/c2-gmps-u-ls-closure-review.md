@@ -15,7 +15,7 @@ therefore sufficient. Works cited inside GMPS were not independently read. No fl
 used here.
 
 Joins made by reading: the GMPS source statements, the smooth ODE arguments, and the coordinate
-dictionaries identified in the closure. This note is a mathematical review, not a chemlean
+dictionaries identified in the closure. This note is a mathematical review, not a totum
 certificate.
 
 ## 1. U and the two-sided flow decomposition
@@ -48,7 +48,7 @@ c_out Theta^2/kappa >= 2(125/64)L0^2/mu.
 Clearing denominators actually gives the weaker sufficient threshold `125/(32 c_out)`; the closure's
 `125/(2 c_out)` is 16 times more conservative and therefore valid. One parenthetical is numerically
 wrong: at `c_out=1/16`, the closure gives `1000 kappa L0^2/mu`, whereas the existing
-`threshold_is_explicit` condition in `b4-m1-margin-b1-gmps-uniform-control-u.chem.py` lines 194--203
+`threshold_is_explicit` condition in `b4-m1-margin-b1-gmps-uniform-control-u.totum.py` lines 194--203
 is `125/2 kappa L0^2/mu`. Both are sufficient, and the closure's larger threshold still depends only
 on the masses and `L0`; only the claimed equality needs correction. Raising `Theta_U` is legitimate.
 Thus the complete U obligation, including `|Q|>=2|q0-q1|`, follows for unequal inner masses. Nothing
@@ -178,7 +178,7 @@ There is no remaining mathematical reduction in the four added interfaces:
 - **J-ODE** includes smooth finite-time dependence, the reviewed bootstrap/Gronwall proof, and the
   exact turn calculation. Their mathematical steps are displayed, but they remain hand analysis.
 - **J-coordinates** includes the physical/GMPS/McGehee dictionaries. The load-bearing algebra has
-  been checked here, but not represented as a chemlean coordinate certificate.
+  been checked here, but not represented as a totum coordinate certificate.
 
 Accordingly `strict_closed=false` is mandatory under the requested criterion. This classification
 does not reopen U or upper LS as mathematical claims, and it does not assert anything for equal
@@ -189,19 +189,19 @@ inner masses.
 I ran, from this worktree,
 
 ```sh
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
+uv run totum --sorries three_bodies/general_theorem.totum.py
 ```
 
 It exited with code 0 and printed exactly:
 
 ```text
-three_bodies/general_theorem.chem.py: not finished (10 theorems; resting 1 on sorry, 9 on assumptions)
-  three_bodies/general_theorem.chem.py:328: theorem 'what_is_left_is_open'
+three_bodies/general_theorem.totum.py: not finished (10 theorems; resting 1 on sorry, 9 on assumptions)
+  three_bodies/general_theorem.totum.py:328: theorem 'what_is_left_is_open'
     to show: open: a finite calculation that tells, for every exact start with energy of 0 or below, whether the three stay within some size, or one leaves with no speed to spare, or one swings out for ever
 ```
 
 Thus the claim that no sorries were printed is **false**. The sole listed sorry is the known open
-`what_is_left_is_open`; no U or LS sorry is added to `general_theorem.chem.py` by this markdown
+`what_is_left_is_open`; no U or LS sorry is added to `general_theorem.totum.py` by this markdown
 closure. This independent result does not change the verdicts above or the declared
 `strict_closed=false` status.
 

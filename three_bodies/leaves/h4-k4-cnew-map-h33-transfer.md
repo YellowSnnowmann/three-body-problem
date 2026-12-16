@@ -1,7 +1,7 @@
 # h4-k4-cnew-map-h33-transfer. H33 for the section map, and its transfer
 
 Leaf of k4-cnew (move H3/H4 to `C_new`), core lemma **h4-k4-cnew-map-h33-transfer**.
-Kind: reduction. Program: [h4-k4-cnew-map-h33-transfer.chem.py](h4-k4-cnew-map-h33-transfer.chem.py).
+Kind: reduction. Program: [h4-k4-cnew-map-h33-transfer.totum.py](h4-k4-cnew-map-h33-transfer.totum.py).
 
 **Status: proved-conditional.** The h331 lift-and-half-window argument is shown
 to transfer **word for word** to the section function `v_P`, and the transfer to
@@ -18,7 +18,7 @@ The point of this leaf is that H33 needs only the map's coarse rates, so it is
 genuinely independent of the flow normal form and its `e^{i k omega}-1`
 divisors.
 
-Program result: `uv run chemlean` prints
+Program result: `uv run totum` prints
 `not finished (15 theorems; resting 5 on sorry, 12 on assumptions)`. The 10
 scalar theorems pass; the 12 assumptions are the `given` hypotheses of the
 abstract setup. `--sorries` lists exactly `J-L`, `J-G`, `J-A` (in
@@ -269,7 +269,7 @@ the "place every retained node uniformly" requirement, conditional on J-place.
 
 ## 7. What is checked, what is a join
 
-Checked by chemlean (10 scalar theorems, no sorry, `--sorries` clean):
+Checked by totum (10 scalar theorems, no sorry, `--sorries` clean):
 
 * the half-window step, both cases (`small_mismatch_...`,
   `large_mismatch_...`);
@@ -315,6 +315,6 @@ h3-transfer already rest on, and item 3 is asked of H3 by h44 section 6.
   section 1); for the section function the sharp constant is `M_P + eta`, and no
   such term appears in (T).
 * Ruff check and `ruff format --check` pass on this leaf's program. The full test
-  suite and `--sorries` on `general_theorem.chem.py` were **not** run: they
+  suite and `--sorries` on `general_theorem.totum.py` were **not** run: they
   belong to the final judge. This leaf edits no file that program imports. No
   float run was used.

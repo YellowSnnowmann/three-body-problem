@@ -22,7 +22,7 @@ the unforced Kepler flow. None is an O() statement.
   - J5. `beta` is C^1 across `beta = 0` (note 38 section 4). Named `sorry`.
   - J6. Gronwall comparison for a 2x2 system; `int sqrt(s/(1-s)) = pi/2`. Textbook, named `sorry`s.
   - J7. The energy identity with the exact potential `Psi*`; time reversal for the incoming leg. Named `sorry`s.
-- The program `r2-g8-o-n39-explicit-const.chem.py` checks scalar steps only (exponents, the barrier
+- The program `r2-g8-o-n39-explicit-const.totum.py` checks scalar steps only (exponents, the barrier
   inequality, I_j, Gronwall numbers, closure of bootstraps, the final sum). It runs clean. `--sorries`
   lists the eight named `sorry`s above. No float run is used anywhere.
 - The constants below are **explicit but astronomically pessimistic** (`2^171` appears). They prove that C

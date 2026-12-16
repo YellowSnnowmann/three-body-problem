@@ -45,9 +45,9 @@ def test_periapse_scalar_checks():
     names = ("b_delaunay", "b_apsidal_mean", "b_polar_clock", "b_periapse", "b_circuit")
     result = subprocess.run(
         [
-            str(Path(sys.executable).parent / "chemlean"),
+            str(Path(sys.executable).parent / "totum"),
             "--sorries",
-            *(f"{name}.chem.py" for name in names),
+            *(f"{name}.totum.py" for name in names),
         ],
         cwd=HERE,
         capture_output=True,
@@ -55,7 +55,7 @@ def test_periapse_scalar_checks():
         check=True,
     )
     for name in names:
-        assert f"{name}.chem.py: ok" in result.stdout, result.stdout
+        assert f"{name}.totum.py: ok" in result.stdout, result.stdout
 
 
 def test_explicit_turn_count_and_escape():

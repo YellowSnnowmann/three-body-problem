@@ -3,7 +3,7 @@
 Group `m2-transfers`. Residual ids **m2-transfers-r2** (M2 node; finite changes) and
 **m2-transfers-r19** (finite changes on a rational level). Serves node M2 of
 [LEAF_B.md](../../LEAF_B.md). Kind: new math, exact arithmetic. Program:
-[b4-m2-transfers-rational-change-itinerary.chem.py](b4-m2-transfers-rational-change-itinerary.chem.py)
+[b4-m2-transfers-rational-change-itinerary.totum.py](b4-m2-transfers-rational-change-itinerary.totum.py)
 (21 theorems; `--sorries` lists 4, all named in section 9).
 
 **Status: reduced.** The lemma is cut into the pieces that are exactly decidable and the pieces
@@ -24,7 +24,7 @@ one exact statement (section 6) whose two cases are the bound and kind O of node
 
 ## Joins made by reading, and sources
 
-No program checks these. The `.chem.py` checks exact scalar algebra only.
+No program checks these. The `.totum.py` checks exact scalar algebra only.
 
 | Join | What it is | Status |
 | --- | --- | --- |
@@ -309,16 +309,16 @@ routes the finite case through node B.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run ruff check three_bodies/leaves/b4-m2-transfers-rational-change-itinerary.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-rational-change-itinerary.chem.py
-uv run chemlean three_bodies/leaves/b4-m2-transfers-rational-change-itinerary.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-rational-change-itinerary.chem.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-rational-change-itinerary.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-rational-change-itinerary.totum.py
+uv run totum three_bodies/leaves/b4-m2-transfers-rational-change-itinerary.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-rational-change-itinerary.totum.py
 ```
 
 Results:
 
 * ruff: `All checks passed!`; format: `1 file already formatted`.
-* `chemlean`: `not finished (21 theorems; resting 4 on sorry, 13 on assumptions)`, exit 0.
+* `totum`: `not finished (21 theorems; resting 4 on sorry, 13 on assumptions)`, exit 0.
 * `--sorries` lists exactly the four named `sorry`s above (lines 256, 265, 273, 281). The 13
   "resting on assumptions" are the `given`-based theorems whose steps are the exact algebra of
   sections 2 to 7.

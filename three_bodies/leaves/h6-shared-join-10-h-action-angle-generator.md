@@ -12,7 +12,7 @@ standard Kepler and action-angle inputs it uses precisely as a base in section B
 used the chain as a standard fact; here it is a theorem with a written proof.
 
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** There is no
-`sorry`, no join made only by reading, no open reduction, and no missing case. Chemlean checks the
+`sorry`, no join made only by reading, no open reduction, and no missing case. Totum checks the
 finite algebra of the chain (section E). It cannot check the differential and geometric base
 (section B): differentials on a symplectic manifold, a flow, and the existence of action-angle
 coordinates. By [H-CLOSURE](H-CLOSURE.md) an unshown analysis base bars strict closure, exactly as
@@ -101,7 +101,7 @@ with the same convention. It is not a task consumer; the statement below covers 
   7 (lines 1-300) **read in full**, including the statement item 1, section 6 and section 7; its
   program's section-7 Fourier checks **read**. Sections 8 to 11 were skimmed for the status and
   for the analysis-base convention; the present join does not depend on them.
-* Its program `h4-k3-twist-fixed-tube-majorant.chem.py`: the mode helpers, `the_average_keeps_only_the_mean`,
+* Its program `h4-k3-twist-fixed-tube-majorant.totum.py`: the mode helpers, `the_average_keeps_only_the_mean`,
   `the_primitive_has_the_homological_coefficient`, and `the_generator_reconstructs_D_minus_AD`
   **read**.
 * [h4-k3-twist-umean-chg-table](h4-k3-twist-umean-chg-table.md) lines 320-375, **read**, as the
@@ -316,8 +316,8 @@ Take the consumer's setting of [h4-k3-twist-fixed-tube-majorant]
 
 ## E. The companion program
 
-[h6-shared-join-10-h-action-angle-generator.chem.py]
-(h6-shared-join-10-h-action-angle-generator.chem.py) checks only finite exact algebra, with
+[h6-shared-join-10-h-action-angle-generator.totum.py]
+(h6-shared-join-10-h-action-angle-generator.totum.py) checks only finite exact algebra, with
 `Fraction` and exact complex pairs, no float:
 
 * `H = -mu^3/(2 I^2)` from `I^2 = mu^2 a` and `H = -mu/(2a)`, symbolically and at the exact
@@ -338,10 +338,10 @@ Kepler orbit theory; those are the hand proof over B1-B6.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.totum.py
 
 Results are recorded in section G.
 
@@ -357,11 +357,11 @@ Results are recorded in section G.
 * **No join made by reading:** no leaf or note is a premise. B1-B6 are standard, stated.
 * **No open reduction:** the proof reduces to no other open obligation.
 * **The exact blocker to `strict_closed`:** B1-B6, the differential and Kepler base, are not
-  checked by chemlean. This is the same "bar from an unshown analysis base" that
+  checked by totum. This is the same "bar from an unshown analysis base" that
   [H-CLOSURE](H-CLOSURE.md) applies to the k7 clock family and that the consumer records for its
-  own hand proof. No chemlean rule can remove it: chemlean checks exact arithmetic and finite
+  own hand proof. No totum rule can remove it: totum checks exact arithmetic and finite
   polynomial identities, and cannot quantify over a manifold, a differential, a flow, or the
-  existence of action-angle coordinates. There is therefore no chemlean PR, `certificates.py`
+  existence of action-angle coordinates. There is therefore no totum PR, `certificates.py`
   entry, test, or ADR to propose here. The right verdict is `proved` with `strict_closed = false`,
   and the residual is B1-B6.
 
@@ -371,8 +371,8 @@ chain those use as a standard fact.
 
 ## G. Run results
 
-    three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.chem.py: ok (11 theorems)
-    three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.chem.py: ok (11 theorems)   [--sorries]
+    three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.totum.py: ok (11 theorems)
+    three_bodies/leaves/h6-shared-join-10-h-action-angle-generator.totum.py: ok (11 theorems)   [--sorries]
     ruff check: All checks passed!
     ruff format --check: 1 file already formatted
 

@@ -1,11 +1,11 @@
 # Independent review: s2 exit-margin vector retry
 
-Date: 2026-12-14. chemlean: `ba63d6b4`
-(`ba63d6b472512d7cc275e7849c7aa8d76eb9db83`). The editable chemlean checkout reports only the
+Date: 2026-12-14. totum: `ba63d6b4`
+(`ba63d6b472512d7cc275e7849c7aa8d76eb9db83`). The editable totum checkout reports only the
 untracked `.claude/worktrees/`; no source change is present.
 
 **candidate=true, for the eight vector micro-obligations only. CANDIDATE STRICT remains pending
-the chemlean follow-up PR; it is not strict now. The child remains proved-conditional, non-strict,
+the totum follow-up PR; it is not strict now. The child remains proved-conditional, non-strict,
 and open.**
 
 ## Fresh checks
@@ -13,16 +13,16 @@ and open.**
 Run independently from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
+$ uv run totum three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
-  three_bodies/leaves/s2-exit-margin-lipschitz.chem.py:92: theorem 'the_gradient_bound_and_the_mean_value_inequality'
+$ uv run totum --sorries three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
+  three_bodies/leaves/s2-exit-margin-lipschitz.totum.py:92: theorem 'the_gradient_bound_and_the_mean_value_inequality'
     to show: calculus by hand in the md: gradient of E_pair and of |r x v|^2 on the box, then |F(x) - F(c)| <= sup |grad F| |x - c| along the segment, which lies in the convex box
 
-$ uv run chemlean --proofs /tmp/s2-exit-margin-lipschitz-ba63-review-proofs.json three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
+$ uv run totum --proofs /tmp/s2-exit-margin-lipschitz-ba63-review-proofs.json three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
 /tmp/s2-exit-margin-lipschitz-ba63-review-proofs.json: ok (16 theorems about every case, checked again)
 ```
 
@@ -85,4 +85,4 @@ The retry correctly keeps all non-vector work outside its scoped result:
 - The section 8 float evidence remains a guess, not a proof; section 7 remains a scope limitation.
 
 Thus the retry does not remove a `sorry`, close S2, or justify promotion to strict. Its accurate
-result is the scoped, independently reproduced candidate above, pending the chemlean follow-up PR.
+result is the scoped, independently reproduced candidate above, pending the totum follow-up PR.

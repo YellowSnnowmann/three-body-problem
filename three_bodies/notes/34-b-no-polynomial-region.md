@@ -22,7 +22,7 @@ angular momentum of an exact start as an equality.
 This is a hand proof for review. I use the proposed classification
 of tangent patches in note 33. The flow, volume, geometry of
 energy levels and extension from a fixed spin are joined by
-reading. [b_free_flight](../b_free_flight.chem.py) checks the
+reading. [b_free_flight](../b_free_flight.totum.py) checks the
 linear cost comparison and the second derivative on a circle.
 No external paper is used here.
 

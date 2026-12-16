@@ -12,7 +12,7 @@ Claim, exactly as in the group text:
 This discharges the named `sorry` `leg_time_integral` of
 [`r2-g1-drift-bootstrap-nohit`](r2-g1-drift-bootstrap-nohit.md), sec 4 step 3. The
 proof is the split at `x = 1/2` with rational majorants; every scalar inequality is an
-exact rational fact, checked in `b4-s1-excursions-beta-bootstrap.chem.py`. No float
+exact rational fact, checked in `b4-s1-excursions-beta-bootstrap.totum.py`. No float
 extremum is used. The float supremum `2 sqrt2 / 3 ~ 0.9428` reported in the bootstrap
 leaf is evidence only and is not used.
 
@@ -34,7 +34,7 @@ Hence, by the fundamental theorem of calculus, for `0 < a < b < 1`,
 `int_a^b f <= int_a^b g`.
 
 Both are standard; nothing here rests on an unread source. They are named joins because
-chemlean has no integrals and does not check them (section 5).
+totum has no integrals and does not check them (section 5).
 
 ## 2. Proof of the bound
 
@@ -129,7 +129,7 @@ is the content of section 2 here; before this leaf it was the named `sorry`
 
 | Source | Status |
 | --- | --- |
-| [`r2-g1-drift-bootstrap-nohit`](r2-g1-drift-bootstrap-nohit.md) and its `.chem.py` | **read in full**. Sec 4 step 3 is the statement this leaf proves; sec 3 and 5 give the insertion context. |
+| [`r2-g1-drift-bootstrap-nohit`](r2-g1-drift-bootstrap-nohit.md) and its `.totum.py` | **read in full**. Sec 4 step 3 is the statement this leaf proves; sec 3 and 5 give the insertion context. |
 | `LEAF_B.md` (node S1), `leaves/README.md`, `CONTINUE.md` | **read**. Provide the node, the status words, and the residual `s1-excursions-r21`. |
 | `s1-tidal-force-and-potential-bounds-general` | **not read here.** The bootstrap's tidal theorem is its own join; this leaf does not use it. |
 | `s1-far-gaps-and-pair-identity`, `s1-escape-and-return-endpoint-hypotheses`, `s2-hysteresis-dwell-time`, `s1-spin-and-energy-drift-whole-excursion` | **not read here.** Used by the parent, not by this leaf. |
@@ -141,7 +141,7 @@ only quoted number (`2 sqrt2 / 3`) is a float supremum, which is not used.
 ## 5. Joins no program checks
 
 1. **J1** — the two antiderivatives and their evaluation (FTC for a power): elementary,
-   stated in section 1. chemlean has no integrals, so this is a read-only join. It is
+   stated in section 1. totum has no integrals, so this is a read-only join. It is
    the whole of the "analysis" content.
 2. **J2** — monotonicity of the Riemann integral (`f <= g` on `[a,b]` implies
    `int f <= int g`): elementary, stated in section 1. Read-only join.
@@ -154,7 +154,7 @@ No other step is left open. The scalar and rational content is checked by the pr
 
 ## 6. Program and exact results
 
-`b4-s1-excursions-beta-bootstrap.chem.py` checks, exactly and with no float:
+`b4-s1-excursions-beta-bootstrap.totum.py` checks, exactly and with no float:
 
 * the rational cruxes `8 <= 9` and `16 <= 24`;
 * the exact value `(turn(1/8) + turn(-1/8))^2 = 2` (so `sqrt 2` is exact) and
@@ -164,7 +164,7 @@ No other step is left open. The scalar and rational content is checked by the pr
   `d z <= 9 z` for `d <= 3`, `z >= 0` (case B);
 * the two-leg constant `2 * 9 = 18 = c3 * sqrt(mt)`, i.e. `c3 = 18/sqrt(mt)`.
 
-Results of `uv run chemlean` and `uv run chemlean --sorries` on the program are stated
+Results of `uv run totum` and `uv run totum --sorries` on the program are stated
 in the return value of this task; the program has **no `sorry`**.
 
 ## 7. What is shown, what is left

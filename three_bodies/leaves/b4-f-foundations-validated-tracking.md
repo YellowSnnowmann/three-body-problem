@@ -5,7 +5,7 @@ Serves node F1 (the finite-tracking half: "exact sign and finite tracking") of
 enclosure, the r5 to r9 block of the f-foundations inventory). Kind: computation /
 new math. Tractable at 4/5.
 
-Program: [`b4-f-foundations-validated-tracking.chem.py`](b4-f-foundations-validated-tracking.chem.py)
+Program: [`b4-f-foundations-validated-tracking.totum.py`](b4-f-foundations-validated-tracking.totum.py)
 (28 theorems; 7 rest on a named `sorry`; `--sorries` lists exactly the 7 below).
 
 **The assigned lemma is a conjunction, and its two halves have different verdicts.**
@@ -66,7 +66,7 @@ width `-> 0` as the precision grows. (B) Boundary equality for transcendental
 images is soundly decided.
 
 The proof uses seven named textbook results in all. **None is read; each is a
-named `sorry`.** (E) proper uses J1 to J5; the close-approach extension of section
+named `sorry`,** except J6, whose algebra is checked since 2026-12-16 (section 4). (E) proper uses J1 to J5; the close-approach extension of section
 4 adds J6; (B) uses J7. Beyond these the proof assumes the six hand joins H1 to H6
 of section 7, and the library rules `gronwall`, `repeats` and `for_each_n`.
 
@@ -77,7 +77,7 @@ of section 7, and the library rules `gronwall`, `repeats` and `for_each_n`.
 | J3 `taylor_remainder_with_integral_form` | Taylor with integral remainder | sections 1, 2 |
 | J4 `mean_value_theorem_for_a_C1_crossing` | the mean value theorem | section 3 |
 | J5 `intermediate_value_theorem_for_a_continuous_crossing` | a sign change gives a zero | section 3 |
-| J6 `levi_civita_and_ks_regularize_a_binary_collision` | LC/KS regularity of a binary collision | section 4 |
+| J6 `levi_civita_and_ks_regularize_a_binary_collision` | LC/KS regularity of a binary collision; **checked since 2026-12-16** (rests on J1) | section 4 |
 | J7 `no_enclosure_rule_decides_a_transcendental_boundary_equality` | `p2` N1 with N3; inherits `p2`'s H16 | section 5 |
 
 J4 and J5 are listed **explicitly** here; the earlier pass left them inside the
@@ -87,19 +87,19 @@ read theorem `r2-g10`. J1, J2, J3 and J6 are the four steps the task names.
 
 Read for this leaf:
 
-* [`a7-section-propagation.md`](a7-section-propagation.md) and its `.chem.py`: the
+* [`a7-section-propagation.md`](a7-section-propagation.md) and its `.totum.py`: the
   three sorries (`validated_enclosure_converges`,
   `transversal_first_crossing_enclosure`,
   `boundary_equality_for_transcendental_images`), Theorem 1 (integral saturation)
   and Theorem 2 (conditional enclosure). Reading (a) is false there; U1 decides
   the integral faces exactly; U2 (H-bd) is the open non-integral face.
 * [`r2-g10-textbook-validated-enclosure-width.md`](r2-g10-textbook-validated-enclosure-width.md)
-  and `.chem.py`: the plain bound `exp(LT)(delta + N eps + C h^p T)` is false
+  and `.totum.py`: the plain bound `exp(LT)(delta + N eps + C h^p T)` is false
   (exact counterexample); the corrected `guarded_gronwall_up_to_n` and the guard
   `exp(Lam T) theta <= rho` with `Lam = L + D h^p + K rho`. The guarded induction
   is re-proved here so this leaf does not rest on a read theorem for its order.
 * [`r2-g10-textbook-interval-newton-crossing.md`](r2-g10-textbook-interval-newton-crossing.md)
-  and `.chem.py`: T0 to T6, the containment `t* in N(X) cap X`, the halving, and
+  and `.totum.py`: T0 to T6, the containment `t* in N(X) cap X`, the halving, and
   the correction that `g' >= m > 0` must hold on the **whole** window.
 * [`p2-no-algebraic-certificate.md`](p2-no-algebraic-certificate.md): N1 (no
   positive-width enclosure rule certifies equality), N3 (`Pi^0_1`-complete on
@@ -122,7 +122,7 @@ Quoted, **not read**:
 * Picard-Lindelof / Cauchy-Lipschitz (Coddington-Levinson, Hartman); the
   mean value theorem and intermediate value theorem; Taylor's theorem.
 * Gronwall (1919). The `gronwall` primitive is used as the library rule
-  ([`docs/specs/growth.md`](../../../worktrees/chemlean/docs/specs/growth.md)).
+  ([`docs/specs/growth.md`](../../../worktrees/totum/docs/specs/growth.md)).
 * Moore, *Interval Analysis*; Neumaier; Lohner (AWA); Makino and Berz (Taylor
   models); Tucker (Validated Numerics).
 * Levi-Civita (1920); Kustaanheimo-Stiefel (1965); Stiefel-Scheifele; McGehee
@@ -237,6 +237,14 @@ converges in `(u,s)`. **Transfer back:** on a compact tube `|u| <= R`,
 `r` is bounded on the tube, a physical-time bracket is recovered from `t = int r ds`.
 A **boundary start** on the collision manifold (`u = 0`) is a regular point of the
 regularized flow: this is the task's "boundary starts need the regularized chart".
+**J6, checked (2026-12-16).** The regularized equations are written as rates in `s`
+and checked with `change`: planar in `the_levi_civita_equation_gives_newton_with_the_tide`,
+spatial in `spatial_kustaanheimo_stiefel_identities` of `p1-certified-prefix`. The rates
+of `(u, w, h)` are polynomials (for the two-body field, `u' = w`, `w' = (h/2) u`,
+`h' = 0`). Off a collision they give `x'' = -kappa x / |x|^3 + P` where the constraints
+hold, and both constraints are kept. Read: a polynomial field is analytic and so
+locally Lipschitz; the chain rule for `dt/ds = r`; a rate 0 keeps a value. J6 calls J1.
+
 A *simultaneous* (triple) collision is not regularized by pairwise LC/KS; it needs
 McGehee / Sundman (quoted, not read) and is reported, not claimed.
 
@@ -331,12 +339,15 @@ starts Leaf B uses. Node F1 is not closed; no rational start is decided.
 ## 8. Run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-f-foundations-validated-tracking.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-validated-tracking.chem.py
+uv run totum three_bodies/leaves/b4-f-foundations-validated-tracking.totum.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-validated-tracking.totum.py
 ```
 
-The first prints `not finished (28 theorems; resting 7 on sorry, 14 on
-assumptions)`: the 7 `sorry`s are the named inputs of section 0, and the 14 on
+Since 2026-12-16 the first prints `not finished (29 theorems; resting 7 on sorry,
+16 on assumptions)`: 6 `sorry`s are named inputs of section 0, J6 rests on J1, and
+the regularized equations add two theorems under `r > 0`. Before, it printed
+`not finished (28 theorems; resting 7 on sorry, 14 on
+assumptions)`: the 7 `sorry`s were the named inputs of section 0, and the 14 on
 assumptions are, one each, the single `gronwall` call plus the thirteen theorems
 that are proved under a `given` (the `show`/`repeats` theorems with hypotheses,
 reported once per theorem, not once per hypothesis). The second lists exactly:
@@ -346,12 +357,11 @@ reported once per theorem, not once per hypothesis). The second lists exactly:
 * `taylor_remainder_with_integral_form` (J3);
 * `mean_value_theorem_for_a_C1_crossing` (J4);
 * `intermediate_value_theorem_for_a_continuous_crossing` (J5);
-* `levi_civita_and_ks_regularize_a_binary_collision` (J6);
 * `no_enclosure_rule_decides_a_transcendental_boundary_equality` (J7 = `p2` N1/N3).
 
 `ruff check` and `ruff format --check` pass on the program. This leaf adds no
-theorem to `general_theorem.chem.py`. A run of
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` gives
+theorem to `general_theorem.totum.py`. A run of
+`uv run totum --sorries three_bodies/general_theorem.totum.py` gives
 `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` and lists the
 one sorry `what_is_left_is_open` at line 328; the file is unmodified by this leaf.
 

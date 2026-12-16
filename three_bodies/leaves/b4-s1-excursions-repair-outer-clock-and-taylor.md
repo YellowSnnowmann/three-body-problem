@@ -8,12 +8,12 @@ Beta integral / outer clock). Kind: computation.
 read-only joins J1-J6 (section 7): Taylor with integral remainder, the vector-integral
 norm inequality, the reverse triangle inequality, the Gegenbauer coefficient identity,
 the fundamental theorem of calculus with monotone integrals, and the integration of the
-radial equation. chemlean has no reals-as-complete, no integrals, no vectors and no
+radial equation. totum has no reals-as-complete, no integrals, no vectors and no
 calculus, so these cannot be made into finite rational claims; a proof rule for any of
-them belongs in chemlean as a pull request (`CLAUDE.md`), not here. So the leaf is
+them belongs in totum as a pull request (`CLAUDE.md`), not here. So the leaf is
 **not strictly closed**, and section 7 states the exact obstruction. Every scalar and
-rational crux is mechanised in `b4-s1-excursions-repair-outer-clock-and-taylor.chem.py`
-(`uv run chemlean`: `ok (23 theorems; resting 18 on assumptions)`; `--sorries`: the same,
+rational crux is mechanised in `b4-s1-excursions-repair-outer-clock-and-taylor.totum.py`
+(`uv run totum`: `ok (23 theorems; resting 18 on assumptions)`; `--sorries`: the same,
 with **no `sorry`**).
 
 **One correction to the earlier write-up of this leaf.** Part (b) earlier wrote
@@ -107,7 +107,7 @@ generating function of `(1 + 2ct + t^2)^{-3/2} = p^{-3/2}`, `p = |z + th|^2`, wi
 so `|D^3F(z)[h,h,h]| <= 24 |h|^3/rho^5` (equality iff `h || z`). Both slacks are checked
 as exact polynomial identities. Homogeneity of `F` (degree `-2`) gives the general `rho`
 (the join J4). The two identities were re-verified with exact rational arithmetic at
-several `c in [-1,1]` outside chemlean; that check is corroborating evidence, not a proof.
+several `c in [-1,1]` outside totum; that check is corroborating evidence, not a proof.
 
 ### 3.2 Taylor on the segment (program: `taylor_remainder_coefficients`)
 
@@ -290,7 +290,7 @@ theorem, so it is no longer a join.)
 
 1. **J1 (Taylor with integral remainder).**  For a `C^3` map `g: [0,1] -> R^3`,
    `g(1) - g(0) - g'(0) - g''(0)/2 = (1/2) int_0^1 (1-u)^2 g'''(u) du` and the lower
-   version. Standard real analysis; chemlean has no calculus. Used in section 3.2.
+   version. Standard real analysis; totum has no calculus. Used in section 3.2.
 2. **J2 (vector-integral norm).**  `|int_0^1 w(u) du| <= int_0^1 |w(u)| du`. Standard
    (pair with the unit vector along the integral). Used in section 3.2.
 3. **J3 (reverse triangle inequality).**  `|Y + u h| >= R - |h| >= (1 - theta) R` for
@@ -309,14 +309,14 @@ theorem, so it is no longer a join.)
    Lambda_g dt/R^2`; and `Lambda_g > 0` so `v` turns at most once. Used in sections 4.1-4.3.
 
 **Obstruction to strict closure.**  J1-J5 are statements about continuous functions on a
-segment: a C^3 map's Taylor remainder and the Riemann integral of powers. Chemlean's
+segment: a C^3 map's Taylor remainder and the Riemann integral of powers. Totum's
 terms are exact rationals, fractions and amplitudes, with `unknown/given/show` doing
 polynomial algebra over them; it has no `R` as a complete ordered field, no limits, no
 integration, no vectors or norms, and no differentiation. So none of J1-J5 can be written
 as a finite rational claim in that language, and no amount of scalar bookkeeping replaces
 them. J6 is an ODE-integration statement of the same kind. A proof rule covering any of
-them would have to be added to chemlean with its part in `certificates.py`, its tests and
-an ADR, through a separate chemlean pull request (the rule is that the checker must never
+them would have to be added to totum with its part in `certificates.py`, its tests and
+an ADR, through a separate totum pull request (the rule is that the checker must never
 be made laxer to pass a proof here). Therefore this leaf cannot be strictly closed by
 editing only its two owned files; what can be mechanised has been. The leaf is
 **proved-conditional** on J1-J6, with no `sorry` and no open reduction.
@@ -324,13 +324,13 @@ editing only its two owned files; what can be mechanised has been. The leaf is
 ## 8. Program and exact results
 
 ```
-uv run chemlean three_bodies/leaves/b4-s1-excursions-repair-outer-clock-and-taylor.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-repair-outer-clock-and-taylor.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-outer-clock-and-taylor.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-outer-clock-and-taylor.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-repair-outer-clock-and-taylor.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-repair-outer-clock-and-taylor.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-outer-clock-and-taylor.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-outer-clock-and-taylor.totum.py
 ```
 
-`uv run chemlean` prints `ok (23 theorems; resting 18 on assumptions)`; `--sorries` prints
+`uv run totum` prints `ok (23 theorems; resting 18 on assumptions)`; `--sorries` prints
 the same and lists **no `sorry`**. The 18 "assumptions" are the `given(...)` hypotheses of
 the individual scalar steps (e.g. `|c| <= 1`, `y <= 10^{-6}`, `m_tot > 0`), not unproved
 mathematics. `ruff check` reports `All checks passed!` and `ruff format --check` reports
@@ -366,7 +366,7 @@ checks bite:
 
 **Left open (outside this leaf; none is part of the two residuals).**
 
-* The six read-only joins J1-J6 (a proof rule for them would belong in chemlean, not here).
+* The six read-only joins J1-J6 (a proof rule for them would belong in totum, not here).
 * The multi-trip common margin (M1): the per-trip loss is `O(S^{-3/2})` and does not shrink
   with the trip index; a common margin for all trips is a different node.
 * The `J = 0` equality at periapse (P2/P3) and the final-leg TAIL.

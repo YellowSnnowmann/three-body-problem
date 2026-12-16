@@ -7,8 +7,8 @@ Covers residuals **s2-tail-r19** (L2), **s2-tail-r20** (L3), **s2-tail-r21**
 `B-NONH-AUDIT.md` section 4 (r18-r22 lists ID/L2/L3/segment floor/H-jump; r23-r29
 lists box transversality at r27; r36-r41 lists m1o re-entry at r41).
 
-Program: `b4-s2-tail-b4-finite-validated-return-engine.chem.py`.
-`uv run chemlean`: **31 theorems, 8 resting on a named `sorry`, 19 on `with given`
+Program: `b4-s2-tail-b4-finite-validated-return-engine.totum.py`.
+`uv run totum`: **31 theorems, 8 resting on a named `sorry`, 19 on `with given`
 assumptions.** `--sorries` lists exactly the eight named below.
 
 ## Status
@@ -395,7 +395,7 @@ them. No float run was used.
 
 ## 13. The eight named sorries
 
-`chemlean --sorries` lists exactly these:
+`totum --sorries` lists exactly these:
 
 1. `picard_a_priori_enclosure_gives_existence_and_inclusion` (textbook).
 2. `lagrange_remainder_encloses_the_taylor_step` (textbook).
@@ -424,9 +424,9 @@ them. No float run was used.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-finite-validated-return-engine.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-finite-validated-return-engine.chem.py
-uv run ruff check three_bodies/leaves/b4-s2-tail-b4-finite-validated-return-engine.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-finite-validated-return-engine.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-finite-validated-return-engine.totum.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-b4-finite-validated-return-engine.totum.py
 ```
 
 The first reports **31 theorems, 8 resting on `sorry`, 19 on assumptions**; the

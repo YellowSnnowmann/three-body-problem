@@ -7,7 +7,7 @@ the repair of note 187 section 3 (H772) and section 4 (H773). Kind: computation.
 proved units by the program, and `S2` is proved as an explicit functional by a real remainder
 computation. Four steps are named `sorry`: the structure of the `B_1` scalar, the identification of
 row two with `B_1`, the absence of `A_a`, and the finite-Taylor expression of the functional. The
-program [h4-k5-tie-nonzero-scalars-outside-ba.chem.py](h4-k5-tie-nonzero-scalars-outside-ba.chem.py)
+program [h4-k5-tie-nonzero-scalars-outside-ba.totum.py](h4-k5-tie-nonzero-scalars-outside-ba.totum.py)
 passes 24 theorems; `--sorries` lists exactly four steps. `strict_closed` is false: the four reads,
 one hand join (the disjunction of the remainder lemmas, section 4), and the read order-six assembly
 (note 187 section 4) are not shown here.
@@ -249,7 +249,7 @@ independent modulo constants (pole orders 3 at `+-i` for the radial, 2 at the qu
 
 **Verification of the cancelled check.** The a-a-b1 program was re-run in this pass:
 
-    uv run chemlean three_bodies/leaves/r3-k5-tie-a-a-b1-leading-scalars.chem.py
+    uv run totum three_bodies/leaves/r3-k5-tie-a-a-b1-leading-scalars.totum.py
     -> A_a scalar: K0 * (p/N) * [x^a y^p] W^N, divisible by p for a >= 1
        not finished (14 theorems; resting 2 on sorry, 9 on assumptions); EXIT=0
 
@@ -309,7 +309,7 @@ minors appear, so the printed set `B(A)` is enlarged accordingly.
 
 ## 5. Program and checks
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-nonzero-scalars-outside-ba.chem.py` passes 24
+`uv run totum three_bodies/leaves/h4-k5-tie-nonzero-scalars-outside-ba.totum.py` passes 24
 theorems: 4 rest on a named `sorry`, 10 on assumptions (the nonzero denominators they are given). It
 reports "not finished" because of the sorries. `--sorries` lists exactly four:
 

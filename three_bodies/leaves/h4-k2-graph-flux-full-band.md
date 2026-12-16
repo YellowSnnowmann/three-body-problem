@@ -5,7 +5,7 @@ new-math (a second, sharper route to an existing reduction). It supplies the
 `J-flux` input of
 [r3-k2-graph-decision-relative-hypothesis](r3-k2-graph-decision-relative-hypothesis.md),
 available there only on `|r| <= 3/2`. Program:
-[h4-k2-graph-flux-full-band.chem.py](h4-k2-graph-flux-full-band.chem.py).
+[h4-k2-graph-flux-full-band.totum.py](h4-k2-graph-flux-full-band.totum.py).
 
 **Verdict: proved-conditional; strict closure: no.** The signed `rho`-flux is
 zero through every circle of the working band, in particular every circle
@@ -355,7 +355,7 @@ of `U` outside the strip `|r| <= 3/2` is used. The previous pass's `sorry`
 `the_flux_is_the_period_of_the_closed_form` (change of variables plus Stokes on
 the explicit region `R` between `C0` and the graph of `G(C0)`), and the
 propagation step is Stokes-free closedness. One Stokes-type step remains; it is
-not an open mathematical statement, only a calculus fact chemlean cannot state.
+not an open mathematical statement, only a calculus fact totum cannot state.
 
 ## 8. Relation to the sibling and the previous pass
 
@@ -374,16 +374,16 @@ longer needed beyond the strip.
 
 ## 9. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-flux-full-band.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-flux-full-band.chem.py
-    uv run ruff check three_bodies/leaves/h4-k2-graph-flux-full-band.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k2-graph-flux-full-band.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-flux-full-band.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-flux-full-band.totum.py
+    uv run ruff check three_bodies/leaves/h4-k2-graph-flux-full-band.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k2-graph-flux-full-band.totum.py
 
-chemlean reports `not finished (20 theorems; resting 6 on sorry, 12 on
+totum reports `not finished (20 theorems; resting 6 on sorry, 12 on
 assumptions)`; `--sorries` lists the five named gaps, each waiting for the
 aggregate `zero_flux_on_the_full_band` (the sixth sorry). ruff check passes and
-the file is already formatted. `uv run chemlean --sorries
-three_bodies/general_theorem.chem.py` (read-only, run for the record) reports
+the file is already formatted. `uv run totum --sorries
+three_bodies/general_theorem.totum.py` (read-only, run for the record) reports
 `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`, the one sorry
 being `what_is_left_is_open`; this leaf is not linked from it. The full test
 suite was not run here; the task reserves it for the final judge. No float is

@@ -1,7 +1,7 @@
 # T2: finite checkability of witnesses
 
 Serves node T2 of [LEAF_B.md](../../LEAF_B.md), kind computation. Program:
-[t2-finite-checkability-of-witnesses.chem.py](t2-finite-checkability-of-witnesses.chem.py).
+[t2-finite-checkability-of-witnesses.totum.py](t2-finite-checkability-of-witnesses.totum.py).
 
 ## Status
 
@@ -42,13 +42,13 @@ Hand joins (no program checks them):
   computation, by reading.
 * J2. The Taylor recurrence gives the derivatives of the flow (named sorry, proof in section 1).
 * J3. Picard-Lindelof local existence (named sorry).
-* J4. The fundamental theorem of interval arithmetic (named sorry).
+* J4. Interval arithmetic: shown per operation in the program; the build induction is read (J-IA).
 * J5. Sum-of-squares certificates over Q are checked by exact LDL^T. Standard linear algebra,
   by reading.
 * J6. That the repo's integrator is an instance of the scheme in section 1 is **not shown**.
   Section 2 uses note 3 only for its step count, as quoted.
 * J7. The definitions of B, P and O are taken from LEAF_B.md and the t1, t3 leaves, not from
-  `general_theorem.chem.py`. In particular: P is forward parabolic-elliptic final motion, the
+  `general_theorem.totum.py`. In particular: P is forward parabolic-elliptic final motion, the
   far body leaves with radial speed tending to 0; O is limsup diameter infinite and liminf finite.
 * J8. Q_P and Q_T (section 5) are quoted theorems about parabolic infinity. **Not read.**
   Theorems 7 and 8 rest on them and say so.
@@ -62,7 +62,7 @@ Sources and read status.
 | --- | --- |
 | LEAF_B.md (tree, T2 row, B to encounter, P and O tables) | read |
 | notes/3-what-it-costs.md (step cost 0.307 bits, step count) | proof sections read, not re-audited. Only the quoted bounds are used. |
-| three_body_fates.chem.py header, three_body_ellipsoid.chem.py | header of the first read. The second **not read**. Nothing rests on it. |
+| three_body_fates.totum.py header, three_body_ellipsoid.totum.py | header of the first read. The second **not read**. Nothing rests on it. |
 | b_clock_trip.py, b_clock_interval.py (first 100 lines), note 131 (first 50 lines) | read in part. Used only to see that the exterior test is a finite interval comparison with a strict gap `low > error` or `high < -error`. |
 | b_return_code.py header, note 27 first 60 lines | read in part. Used for the shape "finite symbols plus finite word". Not checked. |
 | leaves/t1-sign-and-equality-verifier.md header, t1-invariant-set-induction.md header, t3-necessary-semidecidability.md header, s2-validated-segment-floor.md header, f3-no-open-clearance-near-euler-cp.md lines 100 to 130 | headers or a few lines read. Their statements are quoted, not rechecked. |
@@ -72,7 +72,7 @@ Sources and read status.
 | Alekseev; Gorodetski and Kaloshin 2012 (oscillatory motions, the measure question of Kolmogorov) | **quoted, not read.** Used only to say that Theorem 9's alternative is an open question. Nothing rests on it. |
 
 A float run is not used for any claim. The program prints widths as floats for display only.
-Every theorem in the program is exact Fraction arithmetic or the chemlean prover.
+Every theorem in the program is exact Fraction arithmetic or the totum prover.
 
 ## 0. The statement, corrected
 
@@ -105,7 +105,7 @@ Proof. Induction on k. y is C^infinity because P is polynomial. Differentiate y'
 at 0. The k-th derivative of P(y(t)) at 0 over k! is the coefficient of degree k of P applied to the Taylor
 polynomial of y of degree k, by the Cauchy product rule and the chain rule (Faa di Bruno).
 That coefficient uses only y^(j)(0), j <= k, so the recurrence closes. QED (written as a sorry in the
-program because chemlean has no induction over series.)
+program because totum has no induction over series.)
 
 The program checks the claim exactly for the circular orbit (x, y, u, w, s) = (1, 0, 0, 1, 1) up
 to order 12: the coefficients are those of cos and sin
@@ -207,7 +207,7 @@ L g = 0 identically, where L is the Lie derivative of the lifted field. It is a 
 polynomial* if L g = kappa g with kappa polynomial. Both are finite checks by expanding polynomials
 over Q. If g(y0) = 0 then g(y(t)) = 0 for all t on the existence interval, because g(y(t)) solves a
 linear equation u' = kappa(y(t)) u with u(0) = 0, and its only solution is 0.
-The program proves by the chemlean prover, for all x, y, u, w, s:
+The program proves by the totum prover, for all x, y, u, w, s:
 
 * `the_energy_is_a_first_integral_of_the_lifted_field`: E = (u^2 + w^2)/2 - s has L E = 0.
 * `the_angular_momentum_is_a_first_integral_of_the_lifted_field`.
@@ -475,7 +475,7 @@ Conditional on quoted Q_P: Theorem 8 (H_P). On Q_P and Q_T: Theorem 7. Theorem 9
 
 Not shown. Each is a precise smaller statement.
 
-* **L1 (J2, J3, J4).** Claim 1.1, Picard-Lindelof and the interval inclusion theorem. Textbook.
+* **L1 (J2, J3).** Claim 1.1 and Picard-Lindelof. Textbook. (J4 is now shown, up to J-IA.)
 * **L2.** Theorem 2 constants in the three-body lift: uniform M, C, D on K.
 * **L3.** A barrier or closed graph of the formats exists for the sets that S, R, M need (T3).
 * **Q_P, Q_T.** Quoted, not read. Q_T is not known for the exact data of the target.
@@ -494,7 +494,7 @@ stated** for P if Q_P, Q_T hold and L5' fails: then no finite witness of this ki
 rational start of kind P. The corrected statement is Theorem 5 plus Theorem 6: V is total, and
 it accepts only starts in the relative interior of A_a inside an invariant variety.
 
-The program was run with `uv run chemlean` and `--sorries`: 28 theorems, 10 rest on sorry, 3 on
+The program was run with `uv run totum` and `--sorries`: 28 theorems, 10 rest on sorry, 3 on
 `given` hypotheses. The sorries are J2, J3, J4, the width recursion, the Metzler positivity, Q_P,
 Q_T, H_O, L5' and L3. The full test suite, ruff and the general theorem check were not run, as
 instructed.

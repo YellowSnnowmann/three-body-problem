@@ -7,7 +7,7 @@ section 3 (its Q1, Q2), which is step 1 of the global barrier of
 and of h43 5(i): the base map `f = id + b` of the extended system is a
 homeomorphism of the whole cylinder `Z = S^1 x R` with bounded `T`-displacement.
 Program:
-[h4-k8-topology-banach-cylinder-homeomorphism.chem.py](h4-k8-topology-banach-cylinder-homeomorphism.chem.py).
+[h4-k8-topology-banach-cylinder-homeomorphism.totum.py](h4-k8-topology-banach-cylinder-homeomorphism.totum.py).
 
 **Status: proved.** Every step of the lemma below is shown by hand, from the
 completeness of the real line and the geometric estimate. No paper is used.
@@ -266,8 +266,8 @@ outside this leaf.
 
 ## 7. Program, run, and what it rests on
 
-    uv run chemlean three_bodies/leaves/h4-k8-topology-banach-cylinder-homeomorphism.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-banach-cylinder-homeomorphism.chem.py
+    uv run totum three_bodies/leaves/h4-k8-topology-banach-cylinder-homeomorphism.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k8-topology-banach-cylinder-homeomorphism.totum.py
 
 The first prints the two `@main` lines and reports "not finished (14 theorems;
 resting 2 on sorry, 12 on assumptions)" and exits 0. The second lists exactly
@@ -317,7 +317,7 @@ Read: [r3-k8-topology-audit-global-extension.md](r3-k8-topology-audit-global-ext
 sections 3 and 7; [h41-graph-transform-gap.md](h41-graph-transform-gap.md)
 sections 1 to 4 and 7; [h43-herman-normal-form.md](h43-herman-normal-form.md)
 item 5(i) as reported; [r3-k8-topology-graph-separation.md](r3-k8-topology-graph-separation.md)
-in full. No paper was opened. Ran `uv run chemlean` and `--sorries` on this
-leaf's program only. `general_theorem.chem.py`, the test suite and `ruff` were
+in full. No paper was opened. Ran `uv run totum` and `--sorries` on this
+leaf's program only. `general_theorem.totum.py`, the test suite and `ruff` were
 not run (no file they use was changed). No round-1, round-2 or round-3 leaf was
 edited. No commit was made. A float run is not used.

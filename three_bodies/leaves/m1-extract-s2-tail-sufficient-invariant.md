@@ -10,10 +10,10 @@ that every gap stays at least `d` until the next launch, or for all time. The ch
 is `three_bodies/leaves/s2-tail-sufficient-invariant.md` (call it the child), which asks what a
 finite check of an invariant set can be.
 
-Read for this extraction: the child `.md` in full and the child `.chem.py` in full; and the
-directly linked dependency `r2-g3-s2-tail-floor-invariant.md` in full together with its `.chem.py`,
+Read for this extraction: the child `.md` in full and the child `.totum.py` in full; and the
+directly linked dependency `r2-g3-s2-tail-floor-invariant.md` in full together with its `.totum.py`,
 only to see which facts are already checked and which are named joins. The child program's three
-non-`sorry` theorems are the anchors. The prover `src/chemlean/prover.py` was read for what
+non-`sorry` theorems are the anchors. The prover `src/totum/prover.py` was read for what
 `show` accepts (rational-function identities, order steps by sums of nonnegative parts, squares,
 roots, `given`, `exact`). The notes named in the child (note 9, note 9 for the 195 starts),
 Herman, Arnold and Fejoz were **not** read here, and nothing below rests on them.
@@ -40,7 +40,7 @@ to 3. Q-wall and Q-torus are dropped as open, not as mechanically incomplete.
 ## Method and drop rule
 
 A row is **eligible** only when it is a self-contained elementary implication that current
-chemlean can check: a finite polynomial or rational-function identity, an order step, a
+totum can check: a finite polynomial or rational-function identity, an order step, a
 substitution, or a quotient step, with exact rational or symbolic hypotheses. Explicit scalar
 hypotheses are used only as the exact antecedents of that one step; no desired conclusion is
 written as a hypothesis. A row is **dropped** if it needs A06 (a definite integral or the
@@ -87,7 +87,7 @@ assembly are dropped with the ids above; no eligible row claims them.
 Notation: `U` is the positive force function, so the potential energy is `-U`; `K` is kinetic
 energy; `L` is angular momentum; `I` is the moment of inertia; `x = 1/lambda` is the inverse
 scale of a shape with `I = 1`; `gmin` is the least gap; `g_P` is the gap of the kept pair. Route
-names are the kind of chemlean step, not a proof file. None of these rows was re-run here; each
+names are the kind of totum step, not a proof file. None of these rows was re-run here; each
 is a rational-function identity, an order step or a substitution of the shape the prover already
 checks (M01, M02, M05 to M07 and M19 are exactly the child program's checked theorems).
 
@@ -241,7 +241,7 @@ completeness, and none occurs.
 | S2T-D23 | Section 4, Q-wall: an invariant compact hypersurface of `M` inside `{gmin >= d}`, or an open set of starts with a floor. | Open; Herman's question. **S, E.** |
 | S2T-D24 | Section 5, Q-torus (first part): an a posteriori KAM theorem for the flow with three angles and checked constants (Figueras-Haro-Luque, via note 9, not read). | Open; cited source, not read. **S, E.** |
 | S2T-D25 | Section 5, Q-torus (second part): a rational point on a KAM torus; positive measure does not decide it. | Open arithmetic/measure question. **E.** |
-| S2T-D26 | Section 5 and the joins table: the `FAMILIES` reading that the 195 starts have no symmetry, and symmetric families are exact by construction. | Read join about another program (`the_end_state.chem.py`) and external. **J, E.** |
+| S2T-D26 | Section 5 and the joins table: the `FAMILIES` reading that the 195 starts have no symmetry, and symmetric families are exact by construction. | Read join about another program (`the_end_state.totum.py`) and external. **J, E.** |
 | S2T-D27 | Dependency N1: the explicit near-collision family for masses `(1,1,2)` and `k = 1..40`, and the scaling form. | A finite instance (`k <= 40`), not a proof for every `k`; numerical/instance evidence, and not used by Q-robust. **N.** |
 | S2T-D28 | Dependency Lemma 2, Corollary 3 and Lemma 4 (spin-floor reduction), and the open `spin_floor_for_all_time`. | Out of scope for this child's barrier claim; the spin floor is the open core. **E, J.** |
 

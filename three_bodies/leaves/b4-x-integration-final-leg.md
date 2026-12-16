@@ -4,8 +4,8 @@ Serves node R of `LEAF_B.md` (group **x-integration**). Residual IDs covered:
 **x-integration-r14** (ledger row Rt), **r43** (later crossings), **r44** (grid route dead),
 **r45** (r5/r6), **r46** (Claim W), **r47** (r7 soft). Kind: integration and reduction.
 
-Program: [b4-x-integration-final-leg.chem.py](b4-x-integration-final-leg.chem.py)
-(`uv run chemlean FILE` prints `not finished (30 theorems; resting 7 on sorry, 19 on assumptions)`;
+Program: [b4-x-integration-final-leg.totum.py](b4-x-integration-final-leg.totum.py)
+(`uv run totum FILE` prints `not finished (30 theorems; resting 7 on sorry, 19 on assumptions)`;
 `--sorries` lists the 7 named in section 10).
 
 **Status: reduced.** The lemma asks for one of two things: a proof of node R with uniform
@@ -287,7 +287,7 @@ the return certificate is obtained only when `b_{k0}` is bounded and negative. T
 
 ## 10. What is shown, and what is not; the sorries
 
-**Shown by hand and checked in chemlean:** the record-height exponent compatibility (`A > C`),
+**Shown by hand and checked in totum:** the record-height exponent compatibility (`A > C`),
 the slope-one shortfall (`H + 1/2 < 2H+5`), the apocentre threshold failure (`5/2, 3 > 1/2 + delta`);
 the non-drifting tail constants (monotone, next-crossing-smaller, eccentricity slack); the
 boundary-layer dichotomy arithmetic (turn root, layer domination, widths); the rational-preimage
@@ -314,13 +314,13 @@ sharper, it is cited, not repeated.
 ## 11. Checks run
 
 ```sh
-uv run ruff check three_bodies/leaves/b4-x-integration-final-leg.chem.py     # All checks passed!
-uv run ruff format --check three_bodies/leaves/b4-x-integration-final-leg.chem.py  # already formatted
-uv run chemlean three_bodies/leaves/b4-x-integration-final-leg.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-final-leg.chem.py
+uv run ruff check three_bodies/leaves/b4-x-integration-final-leg.totum.py     # All checks passed!
+uv run ruff format --check three_bodies/leaves/b4-x-integration-final-leg.totum.py  # already formatted
+uv run totum three_bodies/leaves/b4-x-integration-final-leg.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-final-leg.totum.py
 ```
 
 Recorded exactly: `not finished (30 theorems; resting 7 on sorry, 19 on assumptions)`; the seven
 sorries above; the 19 "assumptions" are the `given(...)` hypotheses of the analytic steps. No
-float run. `--sorries three_bodies/general_theorem.chem.py` was not run: no file there changed.
+float run. `--sorries three_bodies/general_theorem.totum.py` was not run: no file there changed.
 No node closes.

@@ -3,7 +3,7 @@
 Lemma `h4-k2-graph-area-density-d-uniform`, new mathematics for core k2-graph and
 the `J-area` input of
 [r3-k2-graph-decision-relative-hypothesis](r3-k2-graph-decision-relative-hypothesis.md).
-Program: [h4-k2-graph-area-density-d-uniform.chem.py](h4-k2-graph-area-density-d-uniform.chem.py).
+Program: [h4-k2-graph-area-density-d-uniform.totum.py](h4-k2-graph-area-density-d-uniform.totum.py).
 
 **Status: reduced. Strict closure: no.** The exact restricted form on the invariant
 graph, its invariance, the change from `t` to `j=t/d`, the C4 bookkeeping, the spread
@@ -421,8 +421,8 @@ the model obstruction (Lemma O), the spread and C4 ratio, the `1/(50 kappa+2)` b
 `15/2` exponent budget, and the failure when a `d`-power is not absorbed. It has exactly two
 named sorries, `the_graph_lambda_tangent` and `the_averaged_energy_lambda_flatness`.
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-area-density-d-uniform.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-area-density-d-uniform.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-area-density-d-uniform.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-area-density-d-uniform.totum.py
 
 Exact results:
 
@@ -434,5 +434,5 @@ Exact results:
 `--sorries` lists exactly `the_graph_lambda_tangent` and
 `the_averaged_energy_lambda_flatness`, both waited on by
 `the_lemma_h4_k2_graph_area_density_d_uniform`. `ruff check` passes and the file is
-formatted. No pytest or `general_theorem.chem.py --sorries` was run; those belong to the
+formatted. No pytest or `general_theorem.totum.py --sorries` was run; those belong to the
 final judge. No commit was made.

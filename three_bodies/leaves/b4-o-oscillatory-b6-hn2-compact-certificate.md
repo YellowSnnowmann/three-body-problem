@@ -3,7 +3,7 @@
 Lemma `b4-o-oscillatory-b6-hn2-compact-certificate`, group `o-oscillatory` (node O; O1, O2, O3).
 Covers the inventory residual **o-oscillatory-r31** (HN2 of `r2-g8-o-close-encounter-transitions`,
 the safety hypothesis of the compact passage). Program:
-`b4-o-oscillatory-b6-hn2-compact-certificate.chem.py`.
+`b4-o-oscillatory-b6-hn2-compact-certificate.totum.py`.
 
 **Status: reduced.** HN2 is not decided either way here, and the FIRST decision of this leaf
 ("refuted") is corrected: HN2 as posed is false **exactly when** its phase-saturated set `Q` meets
@@ -74,7 +74,7 @@ Joins made by reading (no program checks them; program names in brackets):
 * **J-part.** A finite partition of a set is a cover, so a point of the set lies in some piece.
 
 A float run is a guess and not a proof. This leaf runs none; the program uses exact fractions only.
-No chemlean rule was changed, and nothing rests on an unopened page.
+No totum rule was changed, and nothing rests on an unopened page.
 
 ## 1. What HN2 asks, and the two decisions
 
@@ -108,7 +108,7 @@ tube. If `W'` contains a state with `|r_ij| = 0`, then `lo(|r_ij|^2)(W') <= 0 < 
 satisfy T2, at any `d > 0`.
 
 *Proof.* `|r_ij|^2 >= 0` everywhere, so its lower bound over `W'` is at most the value `0` at the
-collision. T2 needs `lo > d^2 > 0`. QED. (chemlean `a_strict_floor_is_positive`,
+collision. T2 needs `lo > d^2 > 0`. QED. (totum `a_strict_floor_is_positive`,
 `the_floor_bound_is_above_zero_for_every_d`,
 `a_piece_with_a_colliding_state_fails_the_strict_floor`.)
 
@@ -124,7 +124,7 @@ time. QED.
 
 *Proof.* `<=`: `Sigma_c` is closed (J-closed), so `dist(Q, Sigma_c) = 2 rho > 0`; by J-cover `Q` is
 covered by finitely many boxes inside `U`, and the validated-flow interface (J-Q, T1 to T6) gives
-the certificate. `=>`: Corollary A'. QED. (chemlean
+the certificate. `=>`: Corollary A'. QED. (totum
 `a_box_inside_the_separation_ball_avoids_the_collision_set`, `the_separation_margin_is_positive`,
 `HN2_is_exactly_the_separation_of_Q_from_the_collision_set`.)
 
@@ -147,7 +147,7 @@ Define the **width** `w := R - c|q|`; it is a lower bound for both outer gaps an
 bound **exactly when** body 3 lies outside the pair band `{|x| <= c|q|}`.
 
 **Theorem W1.** With `R >= rho` and `|q| <= Qb` and `c > 0`, every outer gap is `>= rho - c Qb`.
-If in addition `rho - c Qb > d > 0`, then every outer gap is `> d`. (chemlean
+If in addition `rho - c Qb > d > 0`, then every outer gap is `> d`. (totum
 `the_triangle_gives_the_outer_gap_floor`, `the_wide_passage_keeps_every_gap_above_d`.)
 
 **Theorem W2 (the wide route).** Suppose a finite box cover of `Q` carries a validated flow that
@@ -161,14 +161,14 @@ case is read, item I1 below). Then the exit exists (J-exit), every gap is `> d`,
 gap `> d`; so no pair can reach distance 0, the field is smooth on each tube, and the validated
 flow is a chain of boxes. The exit exists by J-exit (a smooth `R` bounded below in `[rho, S1]` has
 a turning point and recrosses `R = S1`). So `Q ∩ Sigma_c = ∅`, and Theorem B gives HN2. QED.
-(chemlean `HN2_holds_when_the_passage_stays_wide`.)
+(totum `HN2_holds_when_the_passage_stays_wide`.)
 
 **Item I1 (inner clearance, read on the excursion only).** On the exterior leg (`R >= S1`) the
 drift leaf gives `|q| >= q(t) >= q0 - C_q S1^(-3/2) = d + delta`, with
 `delta := mu0 - C_q S1^(-3/2) > 0` and no `B` in any constant (J-drift). So on the **excursion**
 `q_lo = d + delta > d`. The same floor is **not** established on the compact passage (`R <= S1`),
 where body 3 can come close; W2 therefore carries a passage-level inner floor as an explicit
-premise and does not claim I1 supplies it there. (chemlean `the_inner_gap_floor_is_the_launch_data`
+premise and does not claim I1 supplies it there. (totum `the_inner_gap_floor_is_the_launch_data`
 is the scalar step `qa >= q_lo > d`.)
 
 **The excursion is automatically wide (read).** On the excursion `R >= S1 >= 14 a_hi` and
@@ -180,7 +180,7 @@ not of the trip.
 ## 4. The deep locus (new, rigorous necessary form for outer collisions)
 
 **Theorem D1.** If an outer gap is 0 at some time (a collision of body 3 with body 1 or 2), then by
-(W), `R - c|q| <= 0`, i.e. `R <= c|q| <= c Qb` at the collision instant. (chemlean
+(W), `R - c|q| <= 0`, i.e. `R <= c|q| <= c Qb` at the collision instant. (totum
 `a_collision_forces_the_width_to_vanish`, `the_obstruction_lives_inside_the_pair_band`.)
 
 **Theorem D2 (the failure locus, outer collisions).** If `Q ∩ Sigma_c ≠ ∅` (Corollary A') and the
@@ -189,7 +189,7 @@ of `Q` has `R <= c Qb` at its collision: the third body has entered the **pair b
 `{|x - Y| <= c Qb}`, and the width `w = R - c|q|` has changed sign.
 
 *Proof.* Corollary A' gives a colliding `y* in Q`; D1 gives `R(y*) <= c|q| <= c Qb` at the
-collision. QED. (chemlean `HN2_can_only_fail_on_a_deep_passage`,
+collision. QED. (totum `HN2_can_only_fail_on_a_deep_passage`,
 `the_deep_encounter_is_the_only_obstruction`.)
 
 **Remark (the cases D1 does not reach).** `Sigma_c` also contains the states whose passage has an
@@ -230,7 +230,7 @@ separate residue.
 In the deep band the third body's outer pericentre `Rstar` drops below the inner edge of the band
 traced by body 1, `Rstar < c q0` (with `q0 = a(1-e)` the pair pericentre). The arithmetic part is
 a theorem: `q0 <= Q0` gives `Rstar < c Q0`, so the third body reaches inside the body-1 **ellipse**
-`E_1 = {c q(t)}` (chemlean `the_deep_pericentre_reaches_inside_the_body_one_ellipse`). The
+`E_1 = {c q(t)}` (totum `the_deep_pericentre_reaches_inside_the_body_one_ellipse`). The
 genuinely dynamical step is the crossing:
 
 **Join J-cross (the deep join, named `sorry`).** A third body whose pericentre is inside the body-1
@@ -269,7 +269,7 @@ point" is false for open sets, so the openness of `Q` proves nothing either.)
    range of slow data collide on a whole arc of phases. The correct statement is only: `pi_psi` of
    a closed set is closed, and if the intersection is transverse it is finite. The "finite
    partition of `Q`" impossibility (first decision's Theorem C) is correct but is exactly the
-   contrapositive of Corollary A' (chemlean
+   contrapositive of Corollary A' (totum
    `no_finite_partition_of_the_saturated_set_carries_the_certificate`); it needs no separate proof.
 3. **The first decision's Assembly `the_certificate_exists_iff_the_saturated_set_is_safe`** is
    Theorem B, kept. Its two winding `sorries` are replaced by the single sharp J-cross plus the
@@ -291,14 +291,14 @@ finite.
 state of trip `k` is a single point `y_k`, its phase pinned by the winding equation (J-wind). A box
 of radius `delta_k/2` about `y_k` lies in `U` iff `y_k ∉ Sigma_c` (J-closed), and then carries T1
 to T6 (J-T). So the phase-local family exists **iff** `y_k ∉ Sigma_c` for the finitely many trips
-in the itinerary. (chemlean `the_phase_local_family_is_the_correct_replacement`.)
+in the itinerary. (totum `the_phase_local_family_is_the_correct_replacement`.)
 
 **Consequence (why this is not a free premise).** "`y_k ∉ Sigma_c` for all `k`" is exactly the
 orbit's gap floor — the conclusion of O1/O3. So the replacement is **equivalent** to the orbit's
 safety and supplies no free input: the drift encloses `y_k` but does not show `y_k ∉ Sigma_c`, and
 the validated flow turns a given separation into T1 to T6 but does not produce it. The excluded
 phases are the **colliding** ones: those orbits are hits, not returns, and lie outside the O branch
-(node F handles hits). The cover-length count (chemlean
+(node F handles hits). The cover-length count (totum
 `a_finite_cover_of_the_circle_has_total_length_at_least_one`) shows the saturation is essential: a
 single box never covers a phase circle.
 
@@ -352,14 +352,14 @@ awaits J-cross (a genuine close-encounter existence question, r2-g8 section 7 ca
 "a hand count, not a proof either way"); (ii) the inner-gap and non-exit cases of the converse
 await a passage-level inner floor and J-exit on `R <= S1`, neither proved nor refuted here; (iii)
 the interface `sorries` (J-Q, J-closed, T3/T6, J-wind, O1/O3) are external. None is a scalar step
-chemlean could check, and none is discharged by this repair. The forward wide route (W2) and the
+totum could check, and none is discharged by this repair. The forward wide route (W2) and the
 outer-collision localisation (D1/D2) are complete and program-checked.
 
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-b6-hn2-compact-certificate.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-b6-hn2-compact-certificate.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-b6-hn2-compact-certificate.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-b6-hn2-compact-certificate.totum.py
 ```
 
 First command prints the result banner, then `not finished (27 theorems; resting 13 on
@@ -367,5 +367,5 @@ sorry, 18 on assumptions)`. The 13 are the eight `sorry` theorems of section 7 p
 that use them. The second lists exactly those eight names. Fourteen theorems rest only on their
 assumptions; four more rest on a `sorry` and their assumptions (which is the 18 in the banner). No
 theorem rests on a float. Ruff, pytest and the `--sorries` of
-`general_theorem.chem.py` belong to the final judge and were not run here. Under the strict rule
+`general_theorem.totum.py` belong to the final judge and were not run here. Under the strict rule
 ("no `sorry`, no read-only join, no open reduction"), `strict_closed = false`, `status = reduced`.

@@ -11,7 +11,7 @@ interface, and this leaf fixes it, sorry-free.
 paper or a sibling leaf; the only non-derived ingredients are the foundational
 real-analysis facts listed in section 11, all applied to functions shown to be `C^2`.
 The scalar algebra is checked by
-[h4-k7-clock-osculating-input-packet.chem.py](h4-k7-clock-osculating-input-packet.chem.py);
+[h4-k7-clock-osculating-input-packet.totum.py](h4-k7-clock-osculating-input-packet.totum.py);
 `--sorries` lists nothing. **No join is made by reading a source.** The packet is
 derived from Newton's law and the hypotheses of `h12` alone.
 
@@ -352,14 +352,14 @@ input lemma.
 
 ## 12. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-osculating-input-packet.chem.py`
+`uv run totum three_bodies/leaves/h4-k7-clock-osculating-input-packet.totum.py`
 reports `ok (8 assertions, 9 theorems; resting 9 on assumptions)`; the assumptions are
 the `given` hypotheses of the scalar implications, discharged in the prose proof.
-`uv run chemlean --sorries ...` reports the same line and lists nothing. The program
+`uv run totum --sorries ...` reports the same line and lists nothing. The program
 checks: the exact constants (`23/50`, `21/2`, `1024`, `1024000`); the `-7|w'|` margin
 `23/50` of (6.1); the cubic bound (7.1) and the threshold (7.2); the axis bounds (4.3);
 the rescaling identities `rho0 = 1` (4.2) and `R' >= c1/(4p)` (5.1); the `e = e0`
 identity (9.1); and the arithmetic of each item of `p0`. It cannot check the calculus,
 continuity or the intermediate value argument; those are the prose proof. `ruff check`
 and `ruff format --check` pass on the program. The full test suite and `--sorries` on
-`general_theorem.chem.py` were not run, by instruction.
+`general_theorem.totum.py` were not run, by instruction.

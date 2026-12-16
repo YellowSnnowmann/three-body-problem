@@ -3,7 +3,7 @@
 Group **f-foundations** (node F, the staying branch), residual **f-foundations-r14** of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 1 (r11-r14: "dependency sorries ... `for_ever_fence`
 (1)"). The obligation is the one named `sorry` **`a_twist_makes_fences`** in
-[`three_bodies/for_ever_fence.chem.py`](../../three_bodies/for_ever_fence.chem.py) line 420, the
+[`three_bodies/for_ever_fence.totum.py`](../../three_bodies/for_ever_fence.totum.py) line 420, the
 classical invariant-curve theorem that `a_third_near_the_middle_never_leaves` consumes.
 
 **Status: proved-conditional.** The sorry is a cited theorem; it is not discharged, and
@@ -11,7 +11,7 @@ classical invariant-curve theorem that `a_third_near_the_middle_never_leaves` co
 
 1. the elementary dictionary between the theorem's wording and the four numbers the fence
    program computes -- share of a turn, eigenvalue, trace, resonant shares -- is now
-   **machine-checked** in [the companion program](b4-f-foundations-siegel-moser-fence.chem.py)
+   **machine-checked** in [the companion program](b4-f-foundations-siegel-moser-fence.totum.py)
    (5 theorems), not left as a hand join;
 2. a **precise obstruction**: exactly why the sorry cannot be discharged from anything the fence
    program computes, and what a computer-assisted discharge would instead need (section 5);
@@ -24,7 +24,7 @@ side conditions, reduced (section 6) to a *finite* computer-assisted computation
 
 ## 1. The claim, and the sorry it rests on
 
-`for_ever_fence.chem.py` watches the two equal masses m at their nearest, from nearest to
+`for_ever_fence.totum.py` watches the two equal masses m at their nearest, from nearest to
 nearest, and reads the return map of the third body M near the middle. `_turning` reads off
 `trace`, `twist`, and three structural numbers; `_has_a_twist` requires `-2 < trace < 2`,
 `trace` away from `-1` and `0`, `twist` away from `0`, and the three structural numbers
@@ -106,7 +106,7 @@ nearest to nearest of the third at fixed energy, in the `(x, v) = (h, h')` coord
 
 ### 4a. The dictionary, machine-checked
 
-[The companion program](b4-f-foundations-siegel-moser-fence.chem.py) proves, with chemlean's
+[The companion program](b4-f-foundations-siegel-moser-fence.totum.py) proves, with totum's
 *exact* amplitudes (`turn(1/4)` is `i`, not a rounded root), the facts that carry (H2)+(H3)
 (four bullets covering its five theorems):
 
@@ -123,7 +123,7 @@ nearest to nearest of the third at fixed energy, in the `(x, v) = (h, h')` coord
 This is what the earlier pass listed as hand join J5; it is now a checked theorem. It changes
 nothing about the existence statement -- it only makes the *hypothesis* side exact.
 
-Certified trace and twist, printed by `uv run chemlean three_bodies/for_ever_fence.chem.py`
+Certified trace and twist, printed by `uv run totum three_bodies/for_ever_fence.totum.py`
 (exact interval arithmetic on `Quantity`s, not float point values):
 
 | M/m | e | trace | in (-2,2), not -1, 0 | twist |
@@ -156,7 +156,7 @@ The sorry is an implication whose hypothesis is a *finite jet* and whose conclus
   Cauchy's estimate bounds the tail of a Fourier series. `_first_orders` produces the opposite: it
   integrates the return with real interval boxes over real starts, and its Taylor remainder is a
   bound taken along the real angle. Its enclosure lives in the real `(x, v)` plane, never in a
-  complex polydisc: nowhere in `for_ever_fence.chem.py` is the return map enclosed over a complex
+  complex polydisc: nowhere in `for_ever_fence.totum.py` is the return map enclosed over a complex
   start. (The one piece of complex arithmetic there, `_turned`/`_turning`, is the fixed point's
   jet, not an enclosure over a polydisc of starts.) So the fence's data is real and local to the
   fixed point; a certificate is complex and holds on a neighbourhood. That is the gap.
@@ -194,10 +194,10 @@ third *at rest* in the middle, with `H = -(1 + 8k)²(1 - e²)`, where `k = M/(2m
 program's `k` (half the mass ratio; e.g. `-0.8575` for `(1/10, 3/4)`, where `M/m = 1/10` so
 `k = 1/20`).
 B2 is near, not equal to, shape `(1/10, 3/4)`. The named route
-([`for_ever_fence_named.chem.py`](../../three_bodies/for_ever_fence_named.chem.py), third moving
+([`for_ever_fence_named.totum.py`](../../three_bodies/for_ever_fence_named.totum.py), third moving
 at `1/10`) is a third distinct start, and *does* cite a KAM theorem
 (`the_kam_theorem_of_figueras_haro_luque`, a sorry in
-[`for_ever_fence_kam.chem.py`](../../three_bodies/for_ever_fence_kam.chem.py)).
+[`for_ever_fence_kam.totum.py`](../../three_bodies/for_ever_fence_kam.totum.py)).
 
 **The reduction.** So the residual `f-foundations-r14` is now: *run note 22's Newton/Krawczyk
 method on the return map of each of the four fence shapes.* The exact missing ingredient is a
@@ -209,29 +209,29 @@ that computation is not carried out here.
 ## 7. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/b4-f-foundations-siegel-moser-fence.chem.py
+uv run totum three_bodies/leaves/b4-f-foundations-siegel-moser-fence.totum.py
   -> share 0 of a turn: eigenvalue 1, trace 2
      share 1/2 of a turn: eigenvalue -1, trace -2
      share 1/3 of a turn: eigenvalue (-1/2) + i (0.8660254038...), trace -1
      share 1/4 of a turn: eigenvalue (0) + i (1), trace 0
   -> ok (5 theorems)
 
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-siegel-moser-fence.chem.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-siegel-moser-fence.totum.py
   -> ok (5 theorems); no gap listed (the program carries no sorry)
 
-uv run chemlean three_bodies/for_ever_fence.chem.py
+uv run totum three_bodies/for_ever_fence.totum.py
   -> the four trace/twist lines of the table above
   -> not finished (10 theorems; resting 2 on sorry, 4 on assumptions); no theorem false
 
-uv run chemlean --sorries three_bodies/for_ever_fence.chem.py
+uv run totum --sorries three_bodies/for_ever_fence.totum.py
   -> line 420: theorem 'a_twist_makes_fences'
        to show: known: C. L. Siegel and J. K. Moser, ...
        waiting for it: theorem 'a_third_near_the_middle_never_leaves'
 ```
 
 The one sorry is the external theorem pinned in section 2; the program's dictionary carries none.
-`for_ever_fence_named.chem.py` is the independent named route: its one cited sorry is the
-Figueras-Haro-Luque theorem of `for_ever_fence_kam.chem.py`, and it does not rest on the Moser
+`for_ever_fence_named.totum.py` is the independent named route: its one cited sorry is the
+Figueras-Haro-Luque theorem of `for_ever_fence_kam.totum.py`, and it does not rest on the Moser
 sorry (it calls none of `for_ever_fence`'s theorems that reach `a_twist_makes_fences`).
 
 ## 8. Joins and hand joins

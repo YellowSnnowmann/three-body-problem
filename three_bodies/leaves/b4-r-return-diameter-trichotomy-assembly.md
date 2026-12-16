@@ -4,7 +4,7 @@ Serves nodes R and M0 of `LEAF_B.md`, and the assembly of the per-start trichoto
 integration (a theorem, up to named hand joins). Covers residual IDs **r-return-r21** (the
 bounded-diameter equivalence and the exclusion of a last outward leg) and **r-return-r27** (the
 per-start B/O/P assembly and J-margin). Files: this note and
-[`b4-r-return-diameter-trichotomy-assembly.chem.py`](b4-r-return-diameter-trichotomy-assembly.chem.py).
+[`b4-r-return-diameter-trichotomy-assembly.totum.py`](b4-r-return-diameter-trichotomy-assembly.totum.py).
 
 **Status: proved-conditional.** Sections 2, 3, 4, 5 and 6 are shown: the bounded-diameter
 equivalence, with the opening leg handled and the kink case proved impossible; the per-start
@@ -32,8 +32,8 @@ restriction ("a maximum of R on a pair switch is M2") by proving that maximum im
 | `c2-m1-c4-rescope-node-m1.md` (all) | **read in full.** The per-start statement of M1, joins J-margin and J-cont, is the object of sections 5, 6 and 7. |
 | `m0-dichotomy-last-trip.md` (all), `m0-confinement-bound.md` (all) | **read in full.** The trip dichotomy, the opening leg (F4), and the gap bound are sections 4 and 5. |
 | `b4-r-return-tail-calculus.md` (all) | **read in full.** The tail calculus on a zero-speed departure; not used as an input here (it is the calculus of the P case, node R). |
-| `b4-r-return-no-zeno-turns.chem.py` (docstring only) | **read (docstring).** Its statement "turn times do not accumulate at a finite time" is quoted for section 5's `liminf diam` step; its proof was not read. |
-| `general_theorem.chem.py` (`what_goes_on_for_ever_is_one_of_three_kinds`, `what_is_left_is_open`) | read (lines 300 to 346). |
+| `b4-r-return-no-zeno-turns.totum.py` (docstring only) | **read (docstring).** Its statement "turn times do not accumulate at a finite time" is quoted for section 5's `liminf diam` step; its proof was not read. |
+| `general_theorem.totum.py` (`what_goes_on_for_ever_is_one_of_three_kinds`, `what_is_left_is_open`) | read (lines 300 to 346). |
 | `ROUND2.md` (g3-s2, g4-ledger, g5-p2, g6-r rows), `CORE-c5-s2tail.md` (all) | read |
 | GMPS (arXiv 2207.14351), Zhao (CPAM), Fejoz 2002, Herman (ICM 1998), Chazy, Sitnikov, Alekseev | **quoted, not read.** Named only where the open items live (section 7). Nothing here rests on them. |
 | Textbook mechanics (Jacobi coordinates, Cauchy-Schwarz, Rolle, Taylor) | **quoted, not read in a text.** Derived or recalled below; held as joins J1 and J2. |
@@ -212,7 +212,7 @@ Now identify the two descriptions.
 
 Programs: `the_b_o_p_partition_is_total_and_exclusive`,
 `return_and_margin_matches_bounded_diameter`. The trichotomy is total and exclusive; it is the same
-split as `what_goes_on_for_ever_is_one_of_three_kinds` in `general_theorem.chem.py`, restricted to
+split as `what_goes_on_for_ever_is_one_of_three_kinds` in `general_theorem.totum.py`, restricted to
 `E < 0`, NOHIT and no positive-speed escape.
 
 ## 6. J-margin without the misnamed H hypothesis
@@ -284,10 +284,10 @@ fleet; the only open item is section 7.
 
 ## 9. What the program checks, and its sorries
 
-`uv run chemlean three_bodies/leaves/b4-r-return-diameter-trichotomy-assembly.chem.py` prints
+`uv run totum three_bodies/leaves/b4-r-return-diameter-trichotomy-assembly.totum.py` prints
 
     assembly: ok
-    three_bodies/leaves/b4-r-return-diameter-trichotomy-assembly.chem.py: not finished (13 theorems; resting 2 on sorry, 8 on assumptions)
+    three_bodies/leaves/b4-r-return-diameter-trichotomy-assembly.totum.py: not finished (13 theorems; resting 2 on sorry, 8 on assumptions)
 
 It checks, exactly: the turn-sandwich constant `8/9 - 32/49 = 104/441 > 0`; the pointwise sandwich
 `104 B/(441 R) <= u <= B/(R - r)`; the strict-nearest-pair inequality (`R >= 8r` gives the other gaps

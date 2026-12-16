@@ -4,7 +4,7 @@ Serves node A of [`LEAF_B.md`](../LEAF_B.md) at residuals **a-admission-r29**
 (tail-sufficient-invariant), **a-admission-r33** (transversal exit), **a-admission-r37** (the
 remaining node-own residuals), and the S2 admission interface of
 [`s2-transversal-exit-section.md`](s2-transversal-exit-section.md). Program:
-[`b4-a-admission-s2-exit-and-remaining.chem.py`](b4-a-admission-s2-exit-and-remaining.chem.py).
+[`b4-a-admission-s2-exit-and-remaining.totum.py`](b4-a-admission-s2-exit-and-remaining.totum.py).
 
 **Status: proved-conditional, `strict_closed = false`.** This is the escalation of the first pass.
 The first pass left the S2 exit theorem conditional on five hypotheses: (H-jump), (H-lab),
@@ -18,7 +18,7 @@ No node closes and the parent `what_is_left_is_open` is untouched.
 
 ## Joins made by reading, and sources
 
-No program checks these. The `.chem.py` checks exact scalar cores and finite bookkeeping only.
+No program checks these. The `.totum.py` checks exact scalar cores and finite bookkeeping only.
 
 - **J-mean.** `R_j` (far-body radius), `rho = sqrt(I)`, the gaps `g_ab`, the Jacobi coordinates and
   the margins are the flow quantities of nodes S1/S2 and of note 107. That the program's scalar
@@ -302,11 +302,11 @@ threshold and the sharp `S^{-3/2}` exponent; the register.
 - Textbook, not read: analytic flow and analytic section function; the analytic IFT; finitely many
   zeros of a nonzero analytic function on a compact interval; Painleve.
 
-**Chemlean results (exact).** Commands:
+**Totum results (exact).** Commands:
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-s2-exit-and-remaining.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-s2-exit-and-remaining.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-s2-exit-and-remaining.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-s2-exit-and-remaining.totum.py
 ```
 
 The first prints `done` and `not finished (27 theorems; resting 5 on sorry, 7 on assumptions)`. The
@@ -315,7 +315,7 @@ second lists exactly the five sorries: `the_flow_is_real_analytic_off_collisions
 `a_nonzero_analytic_function_has_finitely_many_zeros_on_a_compact_interval`,
 `the_only_singularities_are_collisions`, `uniform_transversality_bound_for_the_family_of_launches`.
 `uv run ruff check` passes and `ruff format --check` reports one file already formatted. No float run
-is used. `general_theorem.chem.py` and chemlean are untouched; only the two owned files were written.
+is used. `general_theorem.totum.py` and totum are untouched; only the two owned files were written.
 
 **Status: proved-conditional, `strict_closed = false`.** On the `rho`-section the S2 exit theorem
 has no open dynamical hypothesis of its own: (H-jump), (H-lab) and (H-simple) are eliminated, the

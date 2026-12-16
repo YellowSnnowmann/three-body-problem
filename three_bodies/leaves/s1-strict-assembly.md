@@ -12,7 +12,7 @@ its eight direct children. Every one of the eight is non-strict. Three name
 an open step in the mathematics itself (a band the method cannot decide, a
 final-leg integral not proved, an equality case owned by another node).
 The rest carry named `sorry`s or read joins that the 465 strict leaves do
-not touch. So the child cannot be assembled and no `s1-strict-assembly.chem.py`
+not touch. So the child cannot be assembled and no `s1-strict-assembly.totum.py`
 is written. A consumer program here would have to pass the open clauses in
 as givens; that is disguised composition, not composition, and this rule
 forbids it.
@@ -57,7 +57,7 @@ files.
 
 ## 3. Why no consumer program can be strict
 
-chemlean checks scalar real-arithmetic statements. The strict registry rows
+totum checks scalar real-arithmetic statements. The strict registry rows
 that touch S1 are twelve scalar facts inside
 `s1-escape-and-return-endpoint-hypotheses`: the pericentre identity and
 floor (`g0271`, `g0384`, `g0618`, `g2680`), the margin and loss arithmetic
@@ -75,7 +75,7 @@ These rows do not state, and cannot supply:
 - a decision of the grazing band `j_l <= Loss`;
 - the `J_infty = 0` equality case, which belongs to P2/P3.
 
-An `s1-strict-assembly.chem.py` would therefore have to start from `sorry`s
+An `s1-strict-assembly.totum.py` would therefore have to start from `sorry`s
 renamed as hypotheses: `drift_over_excursion`, `grazing_launch_band_...`,
 `taylor_remainder_...`, and a TAIL premise. That is not reuse of strict
 theorems. The project rule says a child is strict only when its whole
@@ -99,7 +99,7 @@ strict `sorry` or the other clauses below.
 | Degenerate torque / high eccentricity | open, statement ill-posed | A corrected finite-order statement and a tangency certificate, or a proof no finite test recognises it. |
 | Corrected compact-launch interval | conditional | Interval margin not named in `LEAF_B.md`. |
 
-## 5. Needed chemlean features (not sufficient alone)
+## 5. Needed totum features (not sufficient alone)
 
 These features would remove the scalar gaps inside the children but would
 not close S1 while the math-open clauses stand. From
@@ -117,7 +117,7 @@ integrals-ext`, plus `source-join` and `math-open`.
 
 ## 6. Rules kept
 
-- No new chemlean rule was used or added. No chemlean file was touched.
+- No new totum rule was used or added. No totum file was touched.
 - No K7 integral+wave rule is used; litmas#122 has not merged.
 - No existing proof was edited and no statement was weakened.
 - No commit was made.
@@ -127,15 +127,15 @@ integrals-ext`, plus `source-join` and `math-open`.
 - `LEAF_B.md` in full; `M2-PARENT-INVENTORY.md`; the S1 section of
   `m1-micro-inventory.md`; `M2-STRICT-REGISTRY.md` rows for S1;
   `CHEMLEAN-GAP-MAP.md`.
-- Each of the eight S1 child `.md` heads and their `.chem.py` `sorry`
+- Each of the eight S1 child `.md` heads and their `.totum.py` `sorry`
   lines; `b4-s1-excursions-parent-assembly.md` §§2, 5-12 in full.
-- `s1-uniform-drift.md` and `.chem.py` head and tail.
+- `s1-uniform-drift.md` and `.totum.py` head and tail.
 
 ## 8. Checks
 
 No new program was written, so there is no new `--sorries` run to report.
-The last standing result is unchanged: `uv run chemlean --sorries
-three_bodies/general_theorem.chem.py` lists only
+The last standing result is unchanged: `uv run totum --sorries
+three_bodies/general_theorem.totum.py` lists only
 `what_is_left_is_open` at line 328. Ruff and format were not run on a new
 file because none was created.
 

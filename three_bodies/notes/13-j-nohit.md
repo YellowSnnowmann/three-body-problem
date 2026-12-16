@@ -1,10 +1,10 @@
 # 13. What a J must carry so that no two bodies ever hit
 
-**The question.** `leaves_a_and_c.chem.py` closes A and C for each J, but its C speaks of the turns
+**The question.** `leaves_a_and_c.totum.py` closes A and C for each J, but its C speaks of the turns
 of the far body. NOHIT is for all t, and a hit between two turns is excluded by nothing at the
 turns (its claim B2, also C2 for J2). What would a J have to carry for NOHIT, and which of three
 ingredients is the best part of one: a floor on each pair's spin, a floor on its distance, or a
-bound e <= 1 - delta on its eccentricity? Program: `j_nohit.chem.py`. Runs: `j_nohit_map.py`.
+bound e <= 1 - delta on its eccentricity? Program: `j_nohit.totum.py`. Runs: `j_nohit_map.py`.
 Tables: `data/j_nohit/`, written by `j_nohit_table.py`.
 
 **Verdict, short.**

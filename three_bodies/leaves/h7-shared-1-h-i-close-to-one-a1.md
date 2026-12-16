@@ -6,7 +6,7 @@ attempt 1 of 3. It closes the read step that
 "For `|I - 1|, |I_inf - 1| <= 1/20`, `g` lies in `[3/4, 5/4]` ... `I = 1 + O(p^2)` by note 183
 (read)." The consumer takes the `1/20` bound as a hypothesis; this leaf derives both bounds from
 the near-binary-circle regime, with exact algebra and no derivative. Program:
-[h7-shared-1-h-i-close-to-one-a1.chem.py](h7-shared-1-h-i-close-to-one-a1.chem.py).
+[h7-shared-1-h-i-close-to-one-a1.totum.py](h7-shared-1-h-i-close-to-one-a1.totum.py).
 
 **Status: sound-with-fixes; `strict_closed = false`.** The independent Sonnet review rejected the
 author's strict claim. The scalar and tide algebra survives, but the exact consumer join does not.
@@ -15,7 +15,7 @@ distinguishes these, so physical band and tide bounds do not bound the changed t
 coordinate-change estimate. Second, `(H3)` assumes `r <= R/2` while `p0` omits the geometric
 threshold that derives it; that adds a regime hypothesis not supplied to the consumer. Third, the
 consumer's `E-identity` is the quantitative remainder estimate, not merely the exact normal-form
-rearrangement `(H4)`. The independent reviewer ran chemlean and `--sorries`: 13 theorems on 13
+rearrangement `(H4)`. The independent reviewer ran totum and `--sorries`: 13 theorems on 13
 assumptions, no sorry; ruff and format also pass. Those checks do not close the semantic gaps.
 
 This attempt differs from the earlier [h6-shared-join-23](h6-shared-join-23-h-i-close-to-one.md),
@@ -128,7 +128,7 @@ it. `E-identity`, `J-far`, `J-traverse` and `J-conj` remain the consumer's oblig
 * [H-CLOSURE](H-CLOSURE.md) sections 1, 5 and 6: **read**, for the strict-closure rule.
 * [h6-shared-join-23-h-i-close-to-one](h6-shared-join-23-h-i-close-to-one.md) and its program:
   **read in full**, to avoid its physical/changed-action conflation and its Taylor remainder.
-* Chemlean's `docs/specs/language.md` and `docs/specs/every-case.md`: **read**, before writing the
+* Totum's `docs/specs/language.md` and `docs/specs/every-case.md`: **read**, before writing the
   program.
 * [Note 52](../notes/52-b-averaging.md): **not read**. Note 183 cites it for the averaging behind
   (1); nothing here rests on it, because (1) is taken as the hypothesis `(H4)`.
@@ -298,27 +298,27 @@ removes only its note-183 read `I = 1 + O(p^2)`.
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.chem.py
-    uv run ruff check three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.chem.py
-    uv run ruff format --check three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.chem.py
+    uv run totum three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.totum.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.totum.py
+    uv run ruff check three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.totum.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.totum.py
 
 Exact outputs:
 
     both inner actions are 1 + O(p^2) and within 1/20 of one for small p
-    three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.chem.py: ok (13 theorems; resting 13 on assumptions)
+    three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.totum.py: ok (13 theorems; resting 13 on assumptions)
     both inner actions are 1 + O(p^2) and within 1/20 of one for small p
-    three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.chem.py: ok (13 theorems; resting 13 on assumptions)
+    three_bodies/leaves/h7-shared-1-h-i-close-to-one-a1.totum.py: ok (13 theorems; resting 13 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first two command pairs are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries`
+The first two command pairs are `totum` and `totum --sorries`; both exit `0`, and `--sorries`
 lists no sorry. The thirteen "resting on assumptions" are the `with given(...)` hypotheses: the
 physical identity, the exact cancellation, the tide inequalities, the remainder bounds, the two
 reciprocal bounds, the threshold, the scalar step and the two infinity bounds. No theorem is
 vacuous: each `show` is a nontrivial algebraic claim, and none is an `0 == 0` identity. The program
 uses exact rationals only; no float.
 
-`--sorries` on `general_theorem.chem.py` was **not** run: this leaf edits no file that program
+`--sorries` on `general_theorem.totum.py` was **not** run: this leaf edits no file that program
 imports, and the full-repo check belongs to the final judge. Only this file and its program were
-written; no other file was edited, no commit was made, and chemlean was not touched.
+written; no other file was edited, no commit was made, and totum was not touched.

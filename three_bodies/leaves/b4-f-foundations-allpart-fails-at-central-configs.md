@@ -23,7 +23,7 @@ configuration by a factor `1/2`, and fails on a neighbourhood of a CP orbit.  Wh
 
 Three steps are **not** closed, each stated exactly:
 
-- **J3'.  The concrete instantiation of the triangle inequality.**  chemlean proves the triangle
+- **J3'.  The concrete instantiation of the triangle inequality.**  totum proves the triangle
   inequality abstractly and each norm identity, but does **not** close the concrete instance in
   reasonable time: substituting the three pull vectors (rational functions of the coordinates
   with `sqrt` denominators) leaves the prover's search intractable.  Every tested form exceeded
@@ -40,7 +40,7 @@ Strict closure is not met: J3', J1 and J5b stand.
 
 ## What `all_part` computes (read from the code)
 
-`three_bodies/for_ever_parting.chem.py`, lines 92 to 118.  For each pair `k = (i,j)` with third
+`three_bodies/for_ever_parting.totum.py`, lines 92 to 118.  For each pair `k = (i,j)` with third
 body `l`, `size = r_k`, `growing = (x_i-x_j).(v_i-v_j)/r_k = s_k`, `slow = s_k/2 = w_k`; if
 `growing.least <= 0` it returns `None`.  With `share = 1/(w r)` for each pair, the loss of pair
 `k` is `strength*((m_i+m_j) share[k] + m_l (others))`, `others` the two partner shares, and it
@@ -77,7 +77,7 @@ on an open neighbourhood of every CP homothetic state.
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/for_ever_parting.chem.py` (`all_part`) | **Read** (code and docstring), lines 92 to 118. |
+| `three_bodies/for_ever_parting.totum.py` (`all_part`) | **Read** (code and docstring), lines 92 to 118. |
 | `three_bodies/leaves/f3-lagrange-test-gap.md` | **Read.**  Its Lagrange derivation is re-done here. |
 | `three_bodies/leaves/f3-allpart-fails-at-any-central-config.md` | **Read.**  Its factor-1/2 argument is re-done here. |
 | `three_bodies/leaves/ROUND2.md`, `B-NONH-AUDIT.md` | **Read** (node F3, residuals r20 to r38). |
@@ -202,9 +202,9 @@ neighbourhood the statement needs.
 ## 5. Program results (exact)
 
 ```
-uv run chemlean three_bodies/leaves/b4-f-foundations-allpart-fails-at-central-configs.chem.py
+uv run totum three_bodies/leaves/b4-f-foundations-allpart-fails-at-central-configs.totum.py
   -> ok (27 theorems; resting 20 on assumptions)
-uv run chemlean --sorries <same>   -> ok (27 theorems; resting 20 on assumptions), no sorry
+uv run totum --sorries <same>   -> ok (27 theorems; resting 20 on assumptions), no sorry
 uv run ruff check <same>           -> All checks passed!
 uv run ruff format --check <same>  -> 1 file already formatted
 ```
@@ -241,11 +241,11 @@ concrete J5a instance) and the code read J4 are not shown by a program.
 
 **Not settled.**
 
-- J3' (the concrete triangle-inequality instance) is a provable obstruction of chemlean's search,
+- J3' (the concrete triangle-inequality instance) is a provable obstruction of totum's search,
   not of the mathematics.  A new rule would not be needed to *state* the step; the step is
   substitution.  A tractable reduction of the search, or a coordinate-free norm primitive in
-  chemlean, would close it; both are outside this leaf.
-- J1 needs a differentiation rule, which chemlean does not have.  It is needed only for the
+  totum, would close it; both are outside this leaf.
+- J1 needs a differentiation rule, which totum does not have.  It is needed only for the
   orbit-wide statement, not for the instantaneous refutation at the CP homothetic E = 0 state.
 - No new certifiable family is produced: `all_part` fails at every CP for every mass choice, so
   the strict test cannot be weakened "for free" into an F3 certificate.  This does not say every

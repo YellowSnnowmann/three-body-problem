@@ -2,7 +2,7 @@
 
 Lemma `h4-k1-data-angle-normal-form`, kind reduction. It serves
 `r2-g1-h21-induction-and-p-analyticity` (D1 to D4 and N0), and through it G1, G2 and H6.
-Program: [h4-k1-data-angle-normal-form.chem.py](h4-k1-data-angle-normal-form.chem.py).
+Program: [h4-k1-data-angle-normal-form.totum.py](h4-k1-data-angle-normal-form.totum.py).
 
 **Status: proved-conditional.** This pass removes the two open geometric reductions of the
 previous version. First, section 2 constructs the regularized inner atlas explicitly; no
@@ -334,7 +334,7 @@ Open items, named exactly:
    joins, not re-derived in this file.
 2. **JS:** S4a's arc chart and contract identifications remain conditional in their own leaf.
 3. **Analysis:** the implicit/fixed-point, ODE, Cauchy, Taylor, and identity-theorem steps are
-   proved by hand as indicated but are not represented in chemlean.
+   proved by hand as indicated but are not represented in totum.
 4. **Independent review:** no second agent has checked this whole argument. Strict closure is
    therefore false. There is no remaining open geometric reduction in the N0 route itself.
 

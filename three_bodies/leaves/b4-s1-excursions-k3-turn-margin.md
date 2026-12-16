@@ -1,7 +1,7 @@
 # b4-s1-excursions-k3-turn-margin: both K3 directions, with the kink gap closed
 
 Group s1-excursions, residual `s1-excursions-r34` ("K3 margin"). Program:
-`b4-s1-excursions-k3-turn-margin.chem.py` (`uv run chemlean FILE` says
+`b4-s1-excursions-k3-turn-margin.totum.py` (`uv run totum FILE` says
 `ok (6 theorems; resting 6 on assumptions)`; `--sorries` lists none). This reproves the two directions
 of K3 (`r2-g4-ledger-K3-margin-from-diameter-bound`) from the Jacobi split, and replaces the
 smooth-fixed-pair turn convention by **local maxima of `R_max` beyond the strict-pair section**, so a
@@ -31,7 +31,7 @@ section 8 fixes the reading. The two agree where both speak.
 | `c5-s2tail-B5-what-is-left-of-the-margin-core.md` (all) | read in full. Its section 3 (no kinks beyond `S1`) is reused; I did not re-run its program. |
 | `m2-turn-margin-formula.md` (all) | read in full. Only the split (F) is used. Its tide bound T2 is not needed. |
 | `LEAF_B.md` (nodes R and M, the paragraph "R and M together") | read |
-| `the_end_state.chem.py` (head, lines 1 to 75: STAY, `staying_is_the_margin_at_every_turn`) | read |
+| `the_end_state.totum.py` (head, lines 1 to 75: STAY, `staying_is_the_margin_at_every_turn`) | read |
 | `c1-a2-...md` (head, J-def and START(S)) | read. It fixes the same smooth-turn convention this leaf replaces. |
 | Textbook mechanics (Jacobi coordinates, Cauchy-Schwarz, Lagrange, the Hessian of `1/|x|`) | not read in a text. Derived in section 3 and 4 below. |
 
@@ -47,7 +47,7 @@ Joins that no program checks:
    and a local maximum of `R_max` beyond `S1` is a smooth local maximum of the fixed nearest pair.
    Hand proof in section 5. This is the correction to K3 join 3.
 4. **J-turn.** On an excursion beyond `S1` the value of `R_max` is largest at a turn, and RETURN says
-   every such excursion ends in a turn. This is K3 join 4, quoted from `the_end_state.chem.py` and
+   every such excursion ends in a turn. This is K3 join 4, quoted from `the_end_state.totum.py` and
    corrected to `R_max`. Not proved in the program.
 5. **J-flow.** The orbit is analytic (NOHIT), so `R_max` is `C^2` wherever it is smooth, and
    `diam`, `g` and `R_max` are continuous.
@@ -206,7 +206,7 @@ that may not start beyond `S1`. So `R_max <= S` at all times. Now for the neares
 `d_ij = g <= P/e` and `d_ik, d_jk <= R_max + g` by the triangle inequality (F2). So all three are
 `<= S + P/e`. Program: `a_radius_bound_gives_a_diameter_bound`. QED.
 
-Note that Claim B needs RETURN (not the stronger "STAY" of `the_end_state.chem.py`, which is itself
+Note that Claim B needs RETURN (not the stronger "STAY" of `the_end_state.totum.py`, which is itself
 Lagrange stability, a diameter bound, and would be circular): without "every excursion turns" a final
 outward leg is allowed, and then `u` is never evaluated on it. This is why `LEAF_B.md` says `R` and
 `M` together, not `M` alone, are equivalent to a bounded diameter.
@@ -262,7 +262,7 @@ Claim B in the other direction.
   radius is bounded).
 * The definition of safe prefix is not re-derived (join 1).
 * J-turn and the smooth-turn convention (join 3 of K3) are not proved in the program; J-turn is quoted
-  from `the_end_state.chem.py`, and the smooth-turn convention is replaced by section 5, whose scalar
+  from `the_end_state.totum.py`, and the smooth-turn convention is replaced by section 5, whose scalar
   content the program checks.
 * The vector steps (F1), (F2), sections 3 and 4 are hand proofs. The program checks only arithmetic, on
   numbers.
@@ -272,12 +272,12 @@ Claim B in the other direction.
 ## 11. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-k3-turn-margin.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-k3-turn-margin.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-k3-turn-margin.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-k3-turn-margin.totum.py
 ```
 
 Both report `ok (6 theorems; resting 6 on assumptions)`; `--sorries` lists none. The six theorems are
 `a_far_turn_keeps_a_fixed_part_of_B_over_R`, `a_diameter_bound_gives_the_common_margin`,
 `a_common_margin_bounds_every_turn_radius`, `a_radius_bound_gives_a_diameter_bound`,
 `beyond_the_section_the_nearest_pair_is_strict`, and `the_two_directions_up_to_the_interfaces`.
-`general_theorem.chem.py` was not touched.
+`general_theorem.totum.py` was not touched.

@@ -1,6 +1,6 @@
 # m2-turn-margin-formula: vectors retry at ba63d6b4
 
-Date: 2026-12-14. Target: `three_bodies/leaves/m2-turn-margin-formula.chem.py` and its `.md`.
+Date: 2026-12-14. Target: `three_bodies/leaves/m2-turn-margin-formula.totum.py` and its `.md`.
 Feature under test: the merged vector language (ADR 42, `docs/specs/vectors.md`, `vectors.py`):
 `vector`, `dot`, `cross`, `norm_squared`, `==` on vectors. Scope: only the Jacobi vector energy
 split and the exact norm identities. The inverse-distance Taylor remainder is out of scope and is
@@ -9,7 +9,7 @@ left open. Work done inside `worktrees/h-polar-leaves`.
 ## Result
 
 **Partial success, not a closed child.** The exact Jacobi vector identities are now program-checked
-at chemlean `ba63d6b4`, and the `jacobi_split` sorry is gone. `tide_is_small` is still a sorry: its
+at totum `ba63d6b4`, and the `jacobi_split` sorry is gone. `tide_is_small` is still a sorry: its
 scalar function is a reciprocal square root of a quadratic, so the merged Taylor rules cannot state
 it. The leaf stays `proved-conditional`; nothing is promoted strict.
 
@@ -18,13 +18,13 @@ it. The leaf stays `proved-conditional`; nothing is promoted strict.
 - `--proofs` writes 13 certificates, every non-sorry theorem including `jacobi_split`, and the
   second checker reads them again.
 
-The new steps are CANDIDATE STRICT for the vector content, pending the chemlean follow-up PR (the
+The new steps are CANDIDATE STRICT for the vector content, pending the totum follow-up PR (the
 plain-name refusal now on main as PR #132), and are not promoted strict. The child is not closed:
 the non-polynomial Taylor step still blocks the parent.
 
-## Chemlean version and exact outputs
+## Totum version and exact outputs
 
-Editable chemlean main is `ba63d6b4`:
+Editable totum main is `ba63d6b4`:
 
 ```
 ba63d6b472512d7cc275e7849c7aa8d76eb9db83
@@ -35,28 +35,28 @@ While this session ran, another session advanced the main checkout to `50ac9f02`
 names, the three runs below used a read-only archive of `ba63d6b4`:
 
 ```
-$ rm -rf /tmp/chemlean-ba63 && mkdir -p /tmp/chemlean-ba63
-$ git -C /home/ubuntu/work/chemlean archive ba63d6b4 | tar -x -C /tmp/chemlean-ba63
-$ PYTHONPATH=/tmp/chemlean-ba63/src uv run python -c "import chemlean; print(chemlean.__file__)"
-/tmp/chemlean-ba63/src/chemlean/__init__.py
+$ rm -rf /tmp/totum-ba63 && mkdir -p /tmp/totum-ba63
+$ git -C /home/ubuntu/work/totum archive ba63d6b4 | tar -x -C /tmp/totum-ba63
+$ PYTHONPATH=/tmp/totum-ba63/src uv run python -c "import totum; print(totum.__file__)"
+/tmp/totum-ba63/src/totum/__init__.py
 ```
 
 Commands run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, with
-`PYTHONPATH=/tmp/chemlean-ba63/src`, exact output:
+`PYTHONPATH=/tmp/totum-ba63/src`, exact output:
 
 ```
-$ uv run chemlean three_bodies/leaves/m2-turn-margin-formula.chem.py
-three_bodies/leaves/m2-turn-margin-formula.chem.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
+$ uv run totum three_bodies/leaves/m2-turn-margin-formula.totum.py
+three_bodies/leaves/m2-turn-margin-formula.totum.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
 EXIT=0
 
-$ uv run chemlean --sorries three_bodies/leaves/m2-turn-margin-formula.chem.py
-three_bodies/leaves/m2-turn-margin-formula.chem.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
-  three_bodies/leaves/m2-turn-margin-formula.chem.py:240: theorem 'tide_is_small'
+$ uv run totum --sorries three_bodies/leaves/m2-turn-margin-formula.totum.py
+three_bodies/leaves/m2-turn-margin-formula.totum.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
+  three_bodies/leaves/m2-turn-margin-formula.totum.py:240: theorem 'tide_is_small'
     to show: Taylor remainder of 1 / |x| along the pair segment, Hessian norm 2 / |x|^3
 EXIT=0
 
-$ uv run chemlean --proofs /tmp/m2-turn-margin-formula-ba63-proofs.json three_bodies/leaves/m2-turn-margin-formula.chem.py
-three_bodies/leaves/m2-turn-margin-formula.chem.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
+$ uv run totum --proofs /tmp/m2-turn-margin-formula-ba63-proofs.json three_bodies/leaves/m2-turn-margin-formula.totum.py
+three_bodies/leaves/m2-turn-margin-formula.totum.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
 /tmp/m2-turn-margin-formula-ba63-proofs.json: ok (13 theorems about every case, checked again)
 EXIT=0
 ```
@@ -86,7 +86,7 @@ The same three commands also pass at the checkout now on main (`50ac9f02`), with
 - `the_kinetic_energy_splits_in_jacobi_variables`. The exact vector polynomial identity
   `M M_p sum m_a |v_a|^2 = M_p |sum m_a v_a|^2 + m_i m_j M |v_j - v_i|^2
   + m_k |M_p v_k - m_i v_i - m_j v_j|^2`. This replaces the earlier one-component scalar identity
-  with one vector equation whose entries chemlean expands.
+  with one vector equation whose entries totum expands.
 - `the_far_position_is_the_outer_position_plus_the_pair_offset`. `x_k - x_i = Y + alpha q` and
   `x_k - x_j = Y - beta q`, as vector equalities, from `Y = x_k - (m_i x_i + m_j x_j)/M_p`,
   `q = x_j - x_i`, `alpha = m_j/M_p`, `beta = m_i/M_p`.
@@ -131,9 +131,9 @@ So the child is not closed, and no success here promotes it to strict.
 
 ## Files changed
 
-- `three_bodies/leaves/m2-turn-margin-formula.chem.py` (target).
+- `three_bodies/leaves/m2-turn-margin-formula.totum.py` (target).
 - `three_bodies/leaves/m2-turn-margin-formula.md` (target).
 - `three_bodies/leaves/m2-turn-margin-formula.ba63d6b4-retry.md` (this note).
 
-No count ledger, parent, other leaf, chemlean file or config was changed. No float is used in any
+No count ledger, parent, other leaf, totum file or config was changed. No float is used in any
 claim. The checked vector claims are exact polynomial identities over exact unknowns.

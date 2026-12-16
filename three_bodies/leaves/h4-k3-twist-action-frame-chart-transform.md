@@ -3,14 +3,14 @@
 Lemma `h4-k3-twist-action-frame-chart-transform` (serves the core k3-twist, kind computation;
 tractability 3/5). It is the leaf assigned for the **Hamilton-Jacobi return-action route**.
 
-Checks: [h4-k3-twist-action-frame-chart-transform.chem.py](h4-k3-twist-action-frame-chart-transform.chem.py).
+Checks: [h4-k3-twist-action-frame-chart-transform.totum.py](h4-k3-twist-action-frame-chart-transform.totum.py).
 
 **Status: proved-conditional.** The frame angle, the canonical-to-spin-frame longitude term, the
 exact energy-coordinate shift `D_B - D = p^4 Theta`, the physical-chart `(1+x)^(3/2)` formula and its
 attained coefficient, the band floor and centred-band disjointness, and the centred correction
 `I_c = -(3 pi/2) K/((1+u) u^3)` are all produced here as the boundary and Legendre-transform terms of
 ONE scalar object: a two-point (action) generating function on the energy shell whose inner fast degree
-contributes the exact Kepler action `2 pi I`. All scalar algebra is shown in chemlean. What is **not**
+contributes the exact Kepler action `2 pi I`. All scalar algebra is shown in totum. What is **not**
 shown is the analytic content, which is read from the project's hand notes or is standard: the
 Hamilton-Jacobi first-variation/Legendre join (ACT), note 183's flow (N183-FLOW), note 185 (1)-(5)
 including the pivot "no negative power of xi" claim (N185-1-3, N185-4-5), the note 185 section 2 change
@@ -58,7 +58,7 @@ Standard or quoted, not looked up in a source:
 * The Legendre expansion `1/|Y + s q| = 1/R - s (N.q)/R^2 + s^2 r^2 P2/R^3 + ...`, converging since `r/R = O(p^2)`.
 * The Kepler circle action `int_0^{2 pi} I dlambda = 2 pi I` and the circle mean `mean(W_f^-2) = (1-e_f^2)^(-3/2)`.
 * The circular second moment `mean(q_i q_j) = (a^2/2)(delta_ij - k_i k_j)` (textbook, quoted from memory;
-  used only to fix the shape and sign of `Theta`, cross-checked in chemlean by the `nu = alpha beta` coefficient).
+  used only to fix the shape and sign of `Theta`, cross-checked in totum by the `nu = alpha beta` coefficient).
 * The Fourier closed form of `I_1` (join SYM). A float run is **not** used as proof anywhere.
 
 Joins that no program checks (each is a named `sorry` in the program): **ACT**, **N183-FLOW**,
@@ -224,7 +224,7 @@ signs are thus covered by the same identity.
 
 ## 8. What is shown, and what is not
 
-**Shown (chemlean).** Every scalar identity of sections 3 to 7: the Kepler-action first variation, the
+**Shown (totum).** Every scalar identity of sections 3 to 7: the Kepler-action first variation, the
 action split, the frame angle and the lock `Delta psi - 2 pi = -Delta phi`, the `nu = alpha beta`
 coefficient, the section spin factor, the `Theta` coefficient and its identification with `U/p^6`, the
 `(1+x)^(3/2)` squeeze with both bounds factored, the comparability of `x` with `p^4/d`, the two band
@@ -257,7 +257,7 @@ remain open.
 
 ## 10. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k3-twist-action-frame-chart-transform.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k3-twist-action-frame-chart-transform.totum.py` prints
 `not finished (20 theorems; resting 1 on sorry, 17 on assumptions)`. `--sorries` lists exactly ACT,
 N183-FLOW, N185-1-3, N185-4-5, CHG-and-N95-PSI, SYM, CHART-square-root-and-C8. No test suite, no ruff and
 no float run were made; those belong to the final judge. Only the two files of this leaf were written.

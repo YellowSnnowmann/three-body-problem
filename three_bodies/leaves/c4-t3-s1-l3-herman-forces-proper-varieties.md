@@ -1,8 +1,8 @@
 # c4-t3-s1-l3: what Herman forces on the varieties of a BV scheme
 
 Serves core problem c4-t3 (T3), strategy S1 (Herman reduction), lemma 3. Second pass.
-Program: [c4-t3-s1-l3-herman-forces-proper-varieties.chem.py](c4-t3-s1-l3-herman-forces-proper-varieties.chem.py)
-(`uv run chemlean FILE` passes with no false claim. `--sorries`: 17 theorems, 6 rest on a sorry, 2 on
+Program: [c4-t3-s1-l3-herman-forces-proper-varieties.totum.py](c4-t3-s1-l3-herman-forces-proper-varieties.totum.py)
+(`uv run totum FILE` passes with no false claim. `--sorries`: 17 theorems, 6 rest on a sorry, 2 on
 assumptions (`given`). Section 9 lists the sorries.)
 
 ## Status
@@ -304,4 +304,4 @@ which invariant varieties exist.
 6. `the_corrected_lemma` (waits on 1, 2, 3).
 
 Two theorems rest on assumptions (`given`, the sign E < 0). The exact checks (items 1 to 7 of the
-program docstring) pass. `general_theorem.chem.py --sorries` was not run: this leaf edits no other file.
+program docstring) pass. `general_theorem.totum.py --sorries` was not run: this leaf edits no other file.

@@ -1,7 +1,7 @@
 # r3-k6-herman-d-uniformity: what depends on d in the Herman step
 
 Round 3 leaf, serves k6-herman, kind reduction. Program:
-[r3-k6-herman-d-uniformity.chem.py](r3-k6-herman-d-uniformity.chem.py)
+[r3-k6-herman-d-uniformity.totum.py](r3-k6-herman-d-uniformity.totum.py)
 (45 theorems, none false, 7 named `sorry`, the rest exact arithmetic on `given` hypotheses).
 
 **Verdict: reduced.** This is the second pass. The first pass (sections 1 to 5, kept) showed that
@@ -359,9 +359,9 @@ step, the non-exactness of the constant drift, the Taylor step and the interpola
 the single constant eps*, the two necessity models, and the exponent bookkeeping for p0. Each rests on
 `given` hypotheses that are the joins above. pi appears as an unknown P > 3.
 
-    uv run chemlean three_bodies/leaves/r3-k6-herman-d-uniformity.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r3-k6-herman-d-uniformity.chem.py
+    uv run totum three_bodies/leaves/r3-k6-herman-d-uniformity.totum.py
+    uv run totum --sorries three_bodies/leaves/r3-k6-herman-d-uniformity.totum.py
 
 Result: "not finished (45 theorems; resting 8 on sorry, 33 on assumptions)". The eighth is the
-collecting theorem. Not run: ruff, the full suite, `--sorries` on `general_theorem.chem.py`
+collecting theorem. Not run: ruff, the full suite, `--sorries` on `general_theorem.totum.py`
 (this leaf is not linked from it). No other file was edited.

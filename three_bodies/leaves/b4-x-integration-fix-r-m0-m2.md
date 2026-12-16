@@ -2,8 +2,8 @@
 
 Group **x-integration** (coverage completion), residual IDs **r42-r51, r58-r60**. Serves node **R**
 and nodes **M0** and **M2** of [`LEAF_B.md`](../../LEAF_B.md). Files: this note and
-[b4-x-integration-fix-r-m0-m2.chem.py](b4-x-integration-fix-r-m0-m2.chem.py)
-(`uv run chemlean FILE` prints `not finished (21 theorems; resting 8 on sorry, 9 on assumptions)`;
+[b4-x-integration-fix-r-m0-m2.totum.py](b4-x-integration-fix-r-m0-m2.totum.py)
+(`uv run totum FILE` prints `not finished (21 theorems; resting 8 on sorry, 9 on assumptions)`;
 `--sorries` lists eight).
 
 **Status: reduced.** The parent ("close R, M0, M2") is **not closed** and no rational start is
@@ -63,7 +63,7 @@ The two v1 **errors** v2 corrects:
 [b4-m2-transfers-b3-trichotomy](b4-m2-transfers-b3-trichotomy.md),
 [b4-m2-transfers-b1-carry-iff-diameter](b4-m2-transfers-b1-carry-iff-diameter.md),
 [b4-s2-tail-b4-algebraic-statement-p-pivot](b4-s2-tail-b4-algebraic-statement-p-pivot.md).
-**Read in the code:** `three_bodies/fact_what_is_left.chem.py` (lines 315-420: `rho`, `C`, `jm^2`,
+**Read in the code:** `three_bodies/fact_what_is_left.totum.py` (lines 315-420: `rho`, `C`, `jm^2`,
 `S1`).
 
 **Quoted, not read.** Notes 132, 178, 179, 180, 182 are used only as quoted inside the leaves;
@@ -99,7 +99,7 @@ route's structure; v1 did not have it, so v2 (this file) cites it rather than re
 
 * **r42 (r1).** `r1-parabolic-asymptotics` is **proved** with no `sorry`. Its four analytic joins
   J1-J4 (tidal Taylor bound with the constant `6`, the `R`-integrals and limits, the concavity
-  giving `s_inf != 0`, the planar-to-spatial extension) are **not program-checkable** in chemlean
+  giving `s_inf != 0`, the planar-to-spatial extension) are **not program-checkable** in totum
   (no reals, no vectors). Named `sorry r1_analytic_joins_J1_to_J4` (program). The one algebraic
   constant r1 also checks, `(3/2)^2 * 2K = 9K/2`, is in r1's own program.
 * **r43 (later crossings).** `r2-hypotheses-at-later-crossings` checks notes 132/178/182 **by
@@ -286,13 +286,13 @@ interface (M1 outside the polar band) stays with the H fleet and is not touched 
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-fix-r-m0-m2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-r-m0-m2.chem.py
-uv run ruff check --output-format concise three_bodies/leaves/b4-x-integration-fix-r-m0-m2.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-r-m0-m2.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-fix-r-m0-m2.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-r-m0-m2.totum.py
+uv run ruff check --output-format concise three_bodies/leaves/b4-x-integration-fix-r-m0-m2.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-r-m0-m2.totum.py
 ```
 
-Recorded exactly: `uv run chemlean` prints the `@main` line
+Recorded exactly: `uv run totum` prints the `@main` line
 `M0 confinement, r49 turn energy, r59 sandwich, r58 gate and refutation, r60 gate ok` then
 `not finished (21 theorems; resting 8 on sorry, 9 on assumptions)`, no error; `--sorries` lists the
 eight above; `--evidence` reports four theorems resting on nothing but their own numbers, nine on
@@ -300,5 +300,5 @@ assumptions, eight on sorry. Ruff check and format pass. Sibling programs re-run
 [b4-x-integration-r-node](b4-x-integration-r-node.md) (3 sorries),
 [b4-m2-transfers-a4-gate-mechanics](b4-m2-transfers-a4-gate-mechanics.md) (no sorry),
 [b4-m1-margin-c6](b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.md) (5 sorries). `--sorries
-three_bodies/general_theorem.chem.py` was not run: no file there changed. **No node closes.** This
+three_bodies/general_theorem.totum.py` was not run: no file there changed. **No node closes.** This
 leaf supersedes v1 of itself; it edits no old leaf.

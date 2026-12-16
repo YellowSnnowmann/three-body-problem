@@ -4,18 +4,18 @@ Serves core **k7-clock**. It closes the one step K7-D08 left open: if `w` is `C^
 interval `I` containing `0`, `w'' + w = 0`, and `w(0) = w'(0) = 0`, then `w = 0` on `I`.
 
 **Status: proved.** The companion program
-[h5-mech-k7-d08u.chem.py](h5-mech-k7-d08u.chem.py) checks the whole argument with chemlean's own
+[h5-mech-k7-d08u.totum.py](h5-mech-k7-d08u.totum.py) checks the whole argument with totum's own
 rules (`change`, `show`, `lasts`): 7 theorems, **no `sorry`**, `--sorries` lists nothing, and no
 float is used. The energy derivative `E' = 0` (K7-D08) is re-checked here, and the step from
 `E' = 0` to `E = 0` — which the ledger recorded as the mean-value certificate K7-A11 with "no MVT
-construct" — is carried by `lasts`, chemlean's motion rule for the no-first-exit argument. That
+construct" — is carried by `lasts`, totum's motion rule for the no-first-exit argument. That
 rule is the zero-derivative step in motion form: a quantity whose rate is at least zero never
 falls below its starting value. The initial value needed by `lasts` is itself checked by `show`
 from `w(0) = w'(0) = 0`, so it is not an extra hypothesis.
 
 One thing is not a formula of the language: the **model** of the obligation. The values `w`, `v`
 and the clock `t` are read as a `C^2` function `w` on an interval `I` with `w'' + w = 0`, its
-derivative, and physical time; chemlean has no function type, so the rates are declared rather than
+derivative, and physical time; totum has no function type, so the rates are declared rather than
 derived from a function symbol. Given that reading, every derivative identity is checked: in
 particular the chain rule from parameter time to physical time, `w_ss = w_tt (t')^2`, is an
 identity the prover verifies on each half, not a step taken on trust. This is stated in section 4
@@ -44,12 +44,12 @@ zero derivative makes `E` constant (and zero from zero data) is the mean-value/u
 still a named join." The ledger's K7-A11 row reads "NONE: no MVT construct". The route recorded by
 the task is: `E' = 0`, then `E` constant, then `E(0) = 0`, then `E >= 0`, then `w = 0`.
 
-This leaf does not weaken that route or add a rule. It observes that chemlean already has a
+This leaf does not weaken that route or add a rule. It observes that totum already has a
 construct exactly for "a rate of at least zero never lets a quantity fall below its start":
 `lasts`. The first-exit leaf
 [h4-k7-clock-first-exit-gapfree](h4-k7-clock-first-exit-gapfree.md) already uses `lasts` in place
 of the hand `sup`/closed-set argument; this leaf uses the same rule in place of the
-mean-value/constant step. `lasts` is an existing chemlean rule with its own documentation and
+mean-value/constant step. `lasts` is an existing totum rule with its own documentation and
 tests, not a change to the checker.
 
 ## 2. The proof
@@ -74,7 +74,7 @@ every later moment.
 Why `lasts` is the mean-value step and not a new axiom. `lasts` proves: if a formula whose rate is
 at least zero starts at a value, it never goes below it. That is the first-exit form of "a `C^1`
 function with a nonnegative derivative on an interval does not decrease" — the mean value theorem,
-applied to the formula on the motion. The rule's soundness is documented and is the one chemlean
+applied to the formula on the motion. The rule's soundness is documented and is the one totum
 supplies for exactly this kind of step; the ledger's "no MVT construct" meant no construct for a
 *function symbol*, and `lasts` works on a motion instead.
 
@@ -124,7 +124,7 @@ prover refuses both.
 
 ## 4. The interval and the model
 
-chemlean has no function type and no interval type. The obligation is therefore carried by a
+totum has no function type and no interval type. The obligation is therefore carried by a
 motion:
 
 * the unknowns `w, v` are the values of `w` and of an auxiliary along the motion;
@@ -160,12 +160,12 @@ Sources read: [h4-k7-clock-direct-sundman-oscillator](h4-k7-clock-direct-sundman
 section 7 and its program (the original hand argument and `d08_oscillator_energy_has_zero_derivative`),
 [K7-MICRO-LEDGER](K7-MICRO-LEDGER.md) rows K7-A11, K7-A12 and K7-D08,
 [h4-k7-clock-first-exit-gapfree](h4-k7-clock-first-exit-gapfree.md) (precedent for `lasts`), and
-`chemlean/docs/specs/language.md` with `every-case.md`. No paper or note was read; nothing rests on
+`totum/docs/specs/language.md` with `every-case.md`. No paper or note was read; nothing rests on
 one. No float is used.
 
 ## 6. What the prover reports
 
-`uv run chemlean --evidence` reports `resting 3 on assumptions`:
+`uv run totum --evidence` reports `resting 3 on assumptions`:
 
 * `zero_energy_forces_w_and_v_zero` rests on its `given` `w^2 + v^2 <= 0`;
 * theorems 6 and 7 rest on their `given` initial data and `T >= 0`, on the `lasts` start claim
@@ -179,7 +179,7 @@ not hypotheses about `w`.
 
 ## 7. Checks run
 
-`uv run chemlean three_bodies/leaves/h5-mech-k7-d08u.chem.py`:
+`uv run totum three_bodies/leaves/h5-mech-k7-d08u.totum.py`:
 `ok (7 theorems; resting 3 on assumptions)`. `--sorries`: the same line; it lists nothing (no
 `sorry`). `uv run ruff check` and `uv run ruff format --check` on the program: pass. The chain-rule
 controls of section 3 were run on copies of the program and both were refused. Repo-wide

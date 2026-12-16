@@ -2,8 +2,8 @@
 
 The O group of `LEAF_B.md` (rows O1, O2, O3). Covers the inventory residuals
 **o-oscillatory-r19** and **o-oscillatory-r20** (the single-orbit and diagonal-limit step behind
-O1/O2). Program: `b4-o-oscillatory-real-diagonal.chem.py`. `uv run chemlean` on it prints
-`ok (6 theorems; resting 6 on assumptions)`; `uv run chemlean --sorries` on it prints nothing (no
+O1/O2). Program: `b4-o-oscillatory-real-diagonal.totum.py`. `uv run totum` on it prints
+`ok (6 theorems; resting 6 on assumptions)`; `uv run totum --sorries` on it prints nothing (no
 `sorry`). It checks only the strictness arithmetic of Parts 3 to 5; the analysis is by hand here.
 
 Status: **proved-conditional.** The single-orbit diagonal limit (Theorem B), the interval and peak

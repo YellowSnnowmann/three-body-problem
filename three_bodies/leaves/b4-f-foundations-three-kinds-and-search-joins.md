@@ -3,17 +3,17 @@
 Serves the F and D-to-Q interfaces of [LEAF_B.md](../../../LEAF_B.md): the three-kinds theorem
 `what_goes_on_for_ever_is_one_of_three_kinds` and the fate search of `any_start`. Covers the
 inventory residuals **f-foundations-r17** (the joins at the top of
-`fact_what_is_left.chem.py`, lines 39-48), **f-foundations-r18** (the joins of `any_start.chem.py`
-lines 49-50, `the_loner_is_found.chem.py` and `for_ever_escapes.chem.py`) and **f-foundations-r19**
-(the joins of `tree_escapes_sooner.chem.py` / `tree_pair_alone.chem.py`, lines 17-29), of
+`fact_what_is_left.totum.py`, lines 39-48), **f-foundations-r18** (the joins of `any_start.totum.py`
+lines 49-50, `the_loner_is_found.totum.py` and `for_ever_escapes.totum.py`) and **f-foundations-r19**
+(the joins of `tree_escapes_sooner.totum.py` / `tree_pair_alone.totum.py`, lines 17-29), of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 1. Program:
-[b4-f-foundations-three-kinds-and-search-joins.chem.py](b4-f-foundations-three-kinds-and-search-joins.chem.py).
+[b4-f-foundations-three-kinds-and-search-joins.totum.py](b4-f-foundations-three-kinds-and-search-joins.totum.py).
 
 The sibling leaf [b4-f-foundations-leaver-pair-return-joins](b4-f-foundations-leaver-pair-return-joins.md)
 covers r15 and r16 the same way; this leaf covers the three residuals next to them.
 
 **Status: proved-conditional.** The program has **no `sorry`**, and neither does anything it builds
-on: `uv run chemlean --sorries` prints one `ok` line and no `to show:`. Every join that is algebra
+on: `uv run totum --sorries` prints one `ok` line and no `to show:`. Every join that is algebra
 or plain logic is a checked theorem A1-A5, B1-B4, C1-C5. What keeps `strict_closed = false` is not
 a missing mathematical step: it is the **model-to-code reading** (which Python object a function is
 passed, and the use-graph reading of J18.4), the modelling assumptions the parent already carries as
@@ -47,7 +47,7 @@ H dependency.
 4. **The 3000-digit condition is not in the served chain** (J18.4): the search and the general
    theorem reach the *faster* solver, which caps no digits. Correction of a claimed dependency.
 
-## 1. r17. The joins at the top of `fact_what_is_left.chem.py`
+## 1. r17. The joins at the top of `fact_what_is_left.totum.py`
 
 The file lists five joins (its docstring, lines 39-48). Each is stated here and given a status.
 
@@ -69,7 +69,7 @@ four exact rational states (`the_vector_identity_holds_at_rational_samples`).
 **The identification `Y''.N = -g` is a naming, not a gap.** A1' proves that A1's identity, with the
 pull *named* `g = -(Y''.N)`, is exactly the `given` `R'' == j^2/R^3 - g` that the parent
 `the_far_body_is_pulled_as_by_one_mass` starts from (its line `_acc == _j2 / _R**3 - _g`,
-`fact_what_is_left.chem.py:372`). So the vector calculus is shown, and calling the radial
+`fact_what_is_left.totum.py:372`). So the vector calculus is shown, and calling the radial
 acceleration of the far body "the pull of the pair" is a definition. That this pull is (to within
 `6 G M rho/R^3`) `G M/R^2` is the parent's checked `the_pull_of_the_pair_is_near_G_M_over_R_squared`,
 whose hypotheses about the geometry of the pair are its own `given`s; it is Newton's law of
@@ -138,7 +138,7 @@ the last step — and of the fixed start, and never of the true state. In partic
 `_one_that_leaves` (`_settled._sooner.leaves_sooner`, `_parting.leaves_a_loose_pair`) and
 `_parting.never_this_near` all take `now`.
 
-**Status: join by reading.** `any_start.chem.py:49-50` lists exactly this ("that the tests are asked
+**Status: join by reading.** `any_start.totum.py:49-50` lists exactly this ("that the tests are asked
 about the bounds that the steps give"). Read from the code: `what_happens_to` (lines 146-178) forms
 `near` and the `_Watched` run once; `_search.ask` (lines 210-226) computes `now = run.now()` and
 passes it to each test; the `_advance` hit test and the `stay`/`clearance` tests all read `run.now()`.
@@ -155,9 +155,9 @@ which the parent calls.
 **Proof (unit conversion checked; the identity of the object is read).** With `close = near/length`
 and `length > 0`, `x >= close` iff `x * length >= near`, and `x * length < near` implies `x < close`
 (`a_run_unit_distance_past_close_is_past_near`, `a_distance_below_near_is_below_close`). That the
-code passes one object to all three is read from `any_start.chem.py` (`_read` lines 79-95 forms the
+code passes one object to all three is read from `any_start.totum.py` (`_read` lines 79-95 forms the
 one `near`; the hit test line 164, the `stay` test via `_least_for_ever` lines 111-123, `_search.ask`
-lines 210-226). Read join, listed by the parent (`any_start.chem.py:50`); named `sorry` in the earlier
+lines 210-226). Read join, listed by the parent (`any_start.totum.py:50`); named `sorry` in the earlier
 program, removed now.
 
 ### J18.3 The loner facts match the three leaving kinds
@@ -174,13 +174,13 @@ the facts of the kinds from `fact_someone_leaves.each_place_is_a_speed_times_tim
 `the_bound_pair_leaver_is_named_from_three_A_plus_eps_over_w`,
 `the_loose_pair_leaver_is_named_from_six_eps_over_v`); the parent theorems are called again
 (`the_two_loner_theorems_are_the_checked_ones`). The reading that the code's `loner` asks exactly
-this formula is the parent's ("Joined by reading" at the top of `the_loner_is_found.chem.py`).
+this formula is the parent's ("Joined by reading" at the top of `the_loner_is_found.totum.py`).
 
 ### J18.4 The 3000-digit condition is not in the served chain — a corrected dependency
 
 **Statement.** `for_ever_escapes.every_clean_escape_is_found` is about the older solver `fate`
 (`three_body_fates`), which works out the energy and its test with at most 3000 digits
-(`for_ever_escapes.chem.py`, top, lines 12-17; `three_body_fates._enough` caps at 3000). So *that*
+(`for_ever_escapes.totum.py`, top, lines 12-17; `three_body_fates._enough` caps at 3000). So *that*
 claim holds only where `2 c 10^-3000 < room`. There are escapes that need more.
 
 **Finding (read from the `use` graph).** This condition is **not** needed by the search of
@@ -189,31 +189,31 @@ claim holds only where `2 c 10^-3000 < room`. There are escapes that need more.
 * `any_start` builds on `settled_by`, `the_tree`, `for_ever_parting`; those build, transitively, on
   `three_body_fates`, `tree_escapes_sooner`, `three_body_ellipsoid`, `tree_pair_alone`,
   `tree_two_pulls` — none of which uses `for_ever_escapes`.
-* `for_ever_escapes.every_clean_escape_is_found` is called from **one** place: `for_ever.chem.py:85`.
+* `for_ever_escapes.every_clean_escape_is_found` is called from **one** place: `for_ever.totum.py:85`.
 * The general theorem calls the *faster* solver instead: `a_clean_escape_is_found_by_the_faster_solver`
-  (`general_theorem.chem.py:190`), about `three_body_ellipsoid`/`settled_by`, whose own docstring
+  (`general_theorem.totum.py:190`), about `three_body_ellipsoid`/`settled_by`, whose own docstring
   says "The limit of 3000 digits is that of `fate`. `settled_by` has none, unless it is given a
   `budget`."
 
-So the 3000-digit condition belongs to `for_ever.chem.py`'s theorem, not to any start the search or
+So the 3000-digit condition belongs to `for_ever.totum.py`'s theorem, not to any start the search or
 the general theorem is asked about. The earlier program named it `sorry` `three_thousand_digits` as
 if this leaf's claim rested on it; that over-claimed a dependency. The program keeps only the
 checked arithmetic: **if** each number is within `c 10^-3000` of the truth and `2 c 10^-3000 < room`,
 then a value above `room` is seen above 0
 (`three_thousand_digits_are_enough_when_the_margin_beats_the_error`), which is
 `the_test_passes_on_tight_bounds` with the floor `10^-3000`. Whether 3000 digits suffice for a
-particular `fate` run is left to `for_ever.chem.py`'s leaf, and no start is decided here.
+particular `fate` run is left to `for_ever.totum.py`'s leaf, and no start is decided here.
 
 ## 3. r19. The joins of `tree_escapes_sooner` / `tree_pair_alone`
 
-`tree_escapes_sooner` says its hand joins are "the joins that `tree_pair_alone.chem.py` lists at its
+`tree_escapes_sooner` says its hand joins are "the joins that `tree_pair_alone.totum.py` lists at its
 top" (lines 17-29). Those are five items; each is stated here.
 
 ### J19.1 The names of each theorem are those of the next
 
-**Statement.** `x` is `R - A`, `v` is `R'`, `a` is `R''` (`tree_pair_alone.chem.py:19`).
+**Statement.** `x` is `R - A`, `v` is `R'`, `a` is `R''` (`tree_pair_alone.totum.py:19`).
 
-**Status: join by reading.** A naming convention across two files; checked by reading. No chemlean
+**Status: join by reading.** A naming convention across two files; checked by reading. No totum
 theorem about two files' variable names is possible. Listed by reading, not a `sorry`.
 
 ### J19.2 The arm length
@@ -238,7 +238,7 @@ program. That `E` is constant is `for_ever_after.the_energy_stays_the_same`, whi
 or `the_sooner_tests_last`); and `l' >= -2 G m3 r^2/(R - A)^3 >= -2 G m3 A^2/(R - A)^3`, from
 `the_third_turns_the_pair_by_this` with `the_two_pulls_are_close` and `r < A`.
 
-**Status.** The `v >= w` step is a join by reading (`tree_pair_alone.chem.py:25-27`); the spin rate
+**Status.** The `v >= w` step is a join by reading (`tree_pair_alone.totum.py:25-27`); the spin rate
 bound is checked in `tree_pair_alone` and called through
 `the_two_extra_escape_tests_are_the_checked_ones`.
 
@@ -263,17 +263,17 @@ checked theorems of `tree_pair_alone` (`the_two_extra_escape_tests_are_the_check
 
 ## 4. Sources, and whether they were read
 
-**Read this session, in this repo.** `fact_what_is_left.chem.py` (joins 39-48; sections 2 and the
-`given` of `the_far_body_is_pulled_as_by_one_mass` line 372); `any_start.chem.py` (joins 49-50;
-`_read`, `_least_for_ever`, `what_happens_to`, `_search`, `_one_that_leaves`); `the_loner_is_found.chem.py`
-(full); `for_ever_escapes.chem.py` (top 1-22; `every_clean_escape_is_found` 995-1010;
-`a_clean_escape_is_found_by_the_faster_solver` 1249-1282); `for_ever.chem.py:82-85`;
-`general_theorem.chem.py` (imports 46-57; `each_kind_of_leaving_is_found` 148-200;
+**Read this session, in this repo.** `fact_what_is_left.totum.py` (joins 39-48; sections 2 and the
+`given` of `the_far_body_is_pulled_as_by_one_mass` line 372); `any_start.totum.py` (joins 49-50;
+`_read`, `_least_for_ever`, `what_happens_to`, `_search`, `_one_that_leaves`); `the_loner_is_found.totum.py`
+(full); `for_ever_escapes.totum.py` (top 1-22; `every_clean_escape_is_found` 995-1010;
+`a_clean_escape_is_found_by_the_faster_solver` 1249-1282); `for_ever.totum.py:82-85`;
+`general_theorem.totum.py` (imports 46-57; `each_kind_of_leaving_is_found` 148-200;
 `what_goes_on_for_ever_is_one_of_three_kinds` 302-318; `what_is_left_is_open` 321-332);
-`settled_by.chem.py` (imports 111-113); `three_body_fates.chem.py` (`_enough` 664-666, top 1-20);
-`fact_the_motion_goes_on.chem.py` (full); `tree_escapes_sooner.chem.py` (top 1-43);
-`tree_pair_alone.chem.py` (top 1-29, `the_pull_of_each_alone`, `the_spin_of_the_pair`);
-`tree_two_pulls.chem.py` (`an_arm_is_this_long`); `tree_tide.chem.py`
+`settled_by.totum.py` (imports 111-113); `three_body_fates.totum.py` (`_enough` 664-666, top 1-20);
+`fact_the_motion_goes_on.totum.py` (full); `tree_escapes_sooner.totum.py` (top 1-43);
+`tree_pair_alone.totum.py` (top 1-29, `the_pull_of_each_alone`, `the_spin_of_the_pair`);
+`tree_two_pulls.totum.py` (`an_arm_is_this_long`); `tree_tide.totum.py`
 (`the_energy_is_that_of_the_two_motions`); `LEAF_B.md`; `CONTINUE.md`; `leaves/README.md`;
 `leaves/ROUND2.md`; `B-NONH-AUDIT.md` section 1; the sibling leaf
 `b4-f-foundations-leaver-pair-return-joins.{md,chem.py}`.
@@ -289,12 +289,12 @@ continuation uses the repo's own `fact_the_motion_goes_on`, not a citation.
 
 ## 5. The program, and exact run results
 
-    uv run chemlean      three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.chem.py
+    uv run totum      three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.totum.py
 
 Both print, exactly:
 
-    three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.chem.py:
+    three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.totum.py:
       ok (22 theorems; resting 19 on assumptions)
 
 `--sorries` lists **no** `to show:` entry: the program and everything it builds on have no `sorry`.
@@ -303,7 +303,7 @@ conditional theorems, as in the sibling leaf; `--evidence` names them. `ruff che
 `ruff format --check` pass. Runtime about 95 s, most of it checking `tree_tide`, `tree_pair_alone`,
 `fact_what_is_left` and `fact_the_motion_goes_on`.
 
-## 6. What stays outside chemlean, and why (the obstruction)
+## 6. What stays outside totum, and why (the obstruction)
 
 `strict_closed = false` for the reasons below. Each is a join by reading, a modelling `given` the
 parent already carries, or a join inherited from a called parent that stays open in that parent's
@@ -320,32 +320,32 @@ file. None is a missing mathematical step and none is a `sorry`.
 - **Inherited, and still open in their own files:** the `assumed each` of
   `fact_the_motion_goes_on.spans_reach_any_time` (listed by that file under "Joined by hand");
   `the_loner_is_found`'s code join (that `three_body_ellipsoid._Run.loner` computes the named
-  formula); the joins `tree_pair_alone.chem.py` lists at its top; and `fact_what_is_left`'s
+  formula); the joins `tree_pair_alone.totum.py` lists at its top; and `fact_what_is_left`'s
   branch-to-kind naming and `E = 0` split (J17.5).
 
 Everything else the leaf states — A1-A5, B1-B4, C1-C5 — is a checked theorem with no `sorry`.
 
 Each join by reading is a proposition of the form **"the Python function `f` at call site `s` is
-passed the object `o`."** Chemlean checks `@theorem` claims, which are statements about `unknown`
+passed the object `o`."** Totum checks `@theorem` claims, which are statements about `unknown`
 quantities and the library's operations. Its logic has **no theory of Python programs**:
-`any_start.chem.py` is a chemlean *program*, but its executable part (`what_happens_to`, `_search`,
+`any_start.totum.py` is a totum *program*, but its executable part (`what_happens_to`, `_search`,
 `ask`) is ordinary Python that the prover neither parses nor reasons about. There is no rule of
 proof that turns "the code passes `now` to `all_part`" into a checked sentence. So these joins
-cannot be closed inside chemlean as it stands; they are read, exactly as the parent files read
+cannot be closed inside totum as it stands; they are read, exactly as the parent files read
 theirs. Closing them would need a *new rule of proof* — a "model-to-code adequacy" rule — which per
-`CLAUDE.md` belongs in chemlean, with its part in `certificates.py`, its tests and an ADR, as a pull
+`CLAUDE.md` belongs in totum, with its part in `certificates.py`, its tests and an ADR, as a pull
 request; and no such rule exists. This is a precise obstruction, not an oversight: the residual
 r17-r19 is the boundary between the checked mathematics and the Python model, and it is not a
 mathematical gap.
 
 The physical `given` of J17.1 (`R'' == j^2/R^3 - g`) is the modelling assumption (Newton's law); the
-parent carries it as a `given`, and chemlean treats it as a hypothesis of the conditional theorems,
+parent carries it as a `given`, and totum treats it as a hypothesis of the conditional theorems,
 not as a `sorry`.
 
 ## 7. What is not claimed, and what changed from the previous attempt
 
 - No rational start is decided. The `E = 0` classification and clearance (F3) are not touched.
-- `strict_closed = false`: the joins by reading of section 6 remain, and they are not chemlean
+- `strict_closed = false`: the joins by reading of section 6 remain, and they are not totum
   theorems. Everything the program *does* claim is checked, with no `sorry`.
 - **Removed from the previous attempt**: the six named `sorry`s. `continuation` is now the checked
   `fact_the_motion_goes_on.the_motion_goes_on_while_it_stays_apart`; the radial pull is A1' (a

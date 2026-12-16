@@ -1,6 +1,6 @@
 # S2: carrying a certificate across a change of binary
 
-Serves node S2 (and M2) of `LEAF_B.md`. Program: `s2-switch-certificate-carry.chem.py`
+Serves node S2 (and M2) of `LEAF_B.md`. Program: `s2-switch-certificate-carry.totum.py`
 (6 theorems, 2 named sorries, 4 resting on assumptions; `--sorries` lists the two).
 
 **Status: the statement as given is ill-posed in three places and is not proved.** A corrected
@@ -16,7 +16,7 @@ gate the carry is open, and the additive-loss form is shown to be unusable.
 | `leaves/s2-hysteresis-dwell-time.md` | read in full. The rule (switch when g_P = h gmin, to a pair with g_Q = gmin) is taken from it. |
 | `leaves/s2-switch-gate-all-levels.md` | read in full. The table of gated levels is quoted, not recomputed (H2). |
 | `leaves/s2-exit-margin-lipschitz.md`, `s2-compact-spin-bootstrap.md`, `m2-infinite-switches-time.md`, `m2-turn-margin-formula.md` | read in part (headers and set-up). Used only for the remarks in section 4. |
-| `the_end_state.chem.py` | read, docstring. The margin is u = E_pair - E at a turn. |
+| `the_end_state.totum.py` | read, docstring. The margin is u = E_pair - E at a turn. |
 | `notes/93-b-state-errors.md` | read, section 1 start. `notes/108-b-tail-work.md` | read, section 1 only. Neither is used beyond a remark. |
 | Any outside paper | none used. |
 
@@ -86,7 +86,7 @@ time (h-1) d/(2V) stays positive. For the four levels of note 107 hg = 1.002 is 
    shortest possible dwell, not the longest. The statement as written confuses the two.
 3. **(iii) is node B in disguise.** "The next outward crossing has margin e'' >= e' - loss" is the
    step from one turn to the next across the whole compact segment. Its open status is the
-   `sorry` of `the_end_state.chem.py`. A loss "explicit" in the data (e, eta, t, h, m, E, L)
+   `sorry` of `the_end_state.totum.py`. A loss "explicit" in the data (e, eta, t, h, m, E, L)
    would solve B on those levels, which nobody has. Named sorry
    `the_margin_across_a_compact_segment_with_switches`.
 

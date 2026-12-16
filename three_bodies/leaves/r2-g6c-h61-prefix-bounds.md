@@ -3,7 +3,7 @@
 Status: **proved-conditional**. The statement is true as given (two entries are weaker than what the
 proof gives, see "Corrections"). Every step is shown except one named `sorry`: note 89 (3), the hit
 test, which I take as an input. Program:
-[r2-g6c-h61-prefix-bounds.chem.py](r2-g6c-h61-prefix-bounds.chem.py). It checks the real-number
+[r2-g6c-h61-prefix-bounds.totum.py](r2-g6c-h61-prefix-bounds.totum.py). It checks the real-number
 steps only. `--sorries` lists exactly one step, `note_89_three_gives_the_periapsis_floor`.
 
 ## Joins by reading, and sources

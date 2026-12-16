@@ -1,7 +1,7 @@
 # h4-k3-twist-weighted-lie-ideal: xi^3 divisibility is an invariant weighted class
 
 Lemma `h4-k3-twist-weighted-lie-ideal` (serves `k3-twist`, kind new-math, tractability 3/5).
-Checks: [h4-k3-twist-weighted-lie-ideal.chem.py](h4-k3-twist-weighted-lie-ideal.chem.py)
+Checks: [h4-k3-twist-weighted-lie-ideal.totum.py](h4-k3-twist-weighted-lie-ideal.totum.py)
 (12 theorems; 11 pass on their stated assumptions, 1 rests on `sorry`, 4 named sorry).
 
 **Status: proved-conditional.** The whole *operational* content is proved here by hand: on a fixed
@@ -305,8 +305,8 @@ leaf is **proved-conditional**, not proved: the four reads remain.
 
 ## 12. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k3-twist-weighted-lie-ideal.chem.py` gives
+`uv run totum three_bodies/leaves/h4-k3-twist-weighted-lie-ideal.totum.py` gives
 "not finished (12 theorems; resting 1 on sorry)". `--sorries` lists exactly EXT-POISSON, CROSS-0,
 COUPLING-DIV, FLOW-CAUCHY. `uv run ruff check` and `uv run ruff format --check` pass on this file. No
-test suite and no `general_theorem.chem.py --sorries` were run (those belong to the final judge). No
+test suite and no `general_theorem.totum.py --sorries` were run (those belong to the final judge). No
 float run is used. This leaf writes only its own two files.

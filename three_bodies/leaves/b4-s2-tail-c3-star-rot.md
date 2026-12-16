@@ -1,8 +1,8 @@
 # b4-s2-tail-c3-star-rot (second pass): C3-rot by the arithmetic of rotation numbers
 
 Serves group **s2-tail**, node **S2**, core **c5**, residual **`s2-tail-r51`**. Program:
-[b4-s2-tail-c3-star-rot.chem.py](b4-s2-tail-c3-star-rot.chem.py)
-(`uv run chemlean`: 22 theorems, runs and prints one line; `--sorries` lists the ten named sorries
+[b4-s2-tail-c3-star-rot.totum.py](b4-s2-tail-c3-star-rot.totum.py)
+(`uv run totum`: 22 theorems, runs and prints one line; `--sorries` lists the ten named sorries
 below). This leaf keeps the equivalence of
 [b4-s2-tail-b4-algebraic-c3rot](b4-s2-tail-b4-algebraic-c3rot.md) as a **cited** step and does
 **not** re-prove it.
@@ -232,7 +232,7 @@ M2b): that is why the smooth obstruction is invisible and only algebraicity bite
 
 ## 7. Joins made by reading, and the sorries
 
-Ten named sorries, exactly those `--sorries` lists. Each is a step that chemlean does not check.
+Ten named sorries, exactly those `--sorries` lists. Each is a step that totum does not check.
 
 * **J-W** (`weight_decomposition_of_a_rational_function`). The Fourier projection is rational and
   commutes with the field; weight parts of a first integral are first integrals. Hand, section 2.
@@ -257,7 +257,7 @@ No step of Lemma Q, Lemma Q2, Theorem B2 or Theorem JC is a sorry beyond these n
 
 ## 8. Checks and sorries
 
-`uv run chemlean three_bodies/leaves/b4-s2-tail-c3-star-rot.chem.py` runs and prints
+`uv run totum three_bodies/leaves/b4-s2-tail-c3-star-rot.totum.py` runs and prints
 
 ```
 C3-rot by rotation numbers: acts (R1,R2); k in 2pi(1/k)Z (Q,QG); no k if denominators
@@ -283,7 +283,7 @@ literal appears):
 
 The ten named sorries are listed in section 7. The grid checks are samples that confirm the algebra
 of the hand arguments; the general statements are the hand proofs. No float literal appears; no
-other leaf and no chemlean file was edited; nothing was committed.
+other leaf and no totum file was edited; nothing was committed.
 
 ## 9. Where each claim stands
 

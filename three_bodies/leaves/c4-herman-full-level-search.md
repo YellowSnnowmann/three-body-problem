@@ -364,9 +364,9 @@ This does not change any conclusion of sections 1 to 6; it makes the target well
 
 ## 8. Checks
 
-No program was run for this search note itself, and it adds no theorem to any `.chem.py`. The
+No program was run for this search note itself, and it adds no theorem to any `.totum.py`. The
 second-pass arithmetic claims in the companion analysis are checked by
-`c4-herman-full-level-analysis.chem.py` (`uv run chemlean`: 12 theorems; `--sorries`: none).
-`general_theorem.chem.py --sorries`: not finished (10 theorems; 1 resting on a sorry, 9 on
+`c4-herman-full-level-analysis.totum.py` (`uv run totum`: 12 theorems; `--sorries`: none).
+`general_theorem.totum.py --sorries`: not finished (10 theorems; 1 resting on a sorry, 9 on
 assumptions); the sorry is line 328, theorem `what_is_left_is_open`. Its list is unchanged by these
 notes. `ruff` and `pytest` are not claimed for this note.

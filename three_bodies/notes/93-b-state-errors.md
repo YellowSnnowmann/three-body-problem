@@ -25,7 +25,7 @@ escaping trajectories to leave the graph.
 
 I read the path argument in [note 34](34-b-no-polynomial-region.md),
 the volume argument in [note 36](36-b-any-degree.md), the Euler
-intervals in [j_hill](../j_hill.chem.py) and note 92.
+intervals in [j_hill](../j_hill.totum.py) and note 92.
 No outside source is used. The volume growth, paths, critical
 state calculation and joins to [the level tests](../../tests/test_b_regular_levels.py)
 are by hand.

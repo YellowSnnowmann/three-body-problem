@@ -266,7 +266,7 @@ the outer force.** Reason: read-only joins from notes 183/184 and leaves h22/h23
 **D35 h332 section 2 moment identities: `mean(xyW)=0`, `mean(W x^2)=1/2`,
 `mean(F_I)=3Y1/8`, `mean(G_I)=-3X/8`.** Reason: wave-integral composition over the inner phase
 and `A15` trigonometric atoms; the mean is computed by a Python polynomial helper, not by
-chemlean's proof rules. This is an unproved read-only join.
+totum's proof rules. This is an unproved read-only join.
 
 **D36 h332 sections 3-5: the C1 and C2 derivations, the bootstrap over a circuit, and the
 `Lambda` variation.** Reason: dynamics plus the dropped moment identities; no eligible row

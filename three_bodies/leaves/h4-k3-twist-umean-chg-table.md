@@ -1,7 +1,7 @@
 # h4-k3-twist-umean-chg-table: U-A and CHG, with the analytic majorant derived
 
 Lemma `h4-k3-twist-umean-chg-table` (serves the core k3-twist, kind new-math).
-Checks: [h4-k3-twist-umean-chg-table.chem.py](h4-k3-twist-umean-chg-table.chem.py).
+Checks: [h4-k3-twist-umean-chg-table.totum.py](h4-k3-twist-umean-chg-table.totum.py).
 
 **Status: proved; not strictly closed — conditional on the two §7.1 read joins.** This pass proves
 the two reads that chart-split, band-recentering and shift-order name as their residual:
@@ -456,7 +456,7 @@ mean defect (§4) are. **Hand join:** the removable-singularity extraction.
 
 ## 9. What is proved, the hand joins, and what U-A/CHG feed
 
-* **Proved here by hand and chemlean:** Lemmas 1.1–1.2, Corollary 1.3 (the derived tensor and its
+* **Proved here by hand and totum:** Lemmas 1.1–1.2, Corollary 1.3 (the derived tensor and its
   weights); Lemmas 2.1–2.5, Theorem 2.6 (the class `W_3` and the pivot — the U-A/CHG half of
   obligation (1)); Theorems
   3.1–3.3, Corollary 3.4 (base, leading mean, the **corrected** eccentric correction); Lemmas
@@ -484,9 +484,9 @@ makes no claim about a specific real orbit.
 
 ## 10. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k3-twist-umean-chg-table.chem.py
+    uv run totum three_bodies/leaves/h4-k3-twist-umean-chg-table.totum.py
     -> ok (46 theorems; resting 11 on assumptions).  No theorem failed.
-    uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-umean-chg-table.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k3-twist-umean-chg-table.totum.py
     -> ok (46 theorems; resting 11 on assumptions); no `sorry` is listed.
     uv run ruff check ...        -> All checks passed!
     uv run ruff format --check ... -> 1 file already formatted

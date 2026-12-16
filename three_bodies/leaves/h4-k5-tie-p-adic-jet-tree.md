@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-p-adic-jet-tree` (serves k5, the tie sign and the repair of note 187; kind
 computation, tractability 2/5).
-Program: [h4-k5-tie-p-adic-jet-tree.chem.py](h4-k5-tie-p-adic-jet-tree.chem.py).
+Program: [h4-k5-tie-p-adic-jet-tree.totum.py](h4-k5-tie-p-adic-jet-tree.totum.py).
 
 **Status: reduced.** This leaf replaces the leaf-by-leaf readings of the tie repair with one
 object, a tree of *jet levels* ordered lexicographically by (arc order, difference above
@@ -14,7 +14,7 @@ None of the five is proved here. So the lemma is **not closed**: it is not shown
 terminates in a nonzero fixed Laurent/monodromy coefficient, and no explicit infinite tie is
 constructed. The two known refutations are carried through to the parent in section 10.
 
-The program prints the lines above its `@main`. `uv run chemlean` reports
+The program prints the lines above its `@main`. `uv run totum` reports
 `not finished (11 assertions, 15 theorems; resting 5 on sorry, 6 on assumptions)`, and
 `--sorries` lists exactly the five sorries named in section 11.
 
@@ -248,7 +248,7 @@ peeling and full-rank obstruction criteria (F, T); the termination dichotomy.
 order-six pole for `N1 = 0`; the radial Wieferich dichotomy; the order-nine log refutation (J4);
 the cancel branch's emptiness below difference 7 (J5); the characteristic-0 pole comparison (J6).
 
-**Named sorries** (`uv run chemlean --sorries` lists exactly these five):
+**Named sorries** (`uv run totum --sorries` lists exactly these five):
 
 1. `individual_vanishing_at_every_level` — the residue ideal is full rank at every level, so the
    Delta-7 scalars vanish one by one before the next digit.
@@ -284,9 +284,9 @@ No float run is used anywhere. The program is exact.
 
 ## 13. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-p-adic-jet-tree.chem.py` prints the lines above
+`uv run totum three_bodies/leaves/h4-k5-tie-p-adic-jet-tree.totum.py` prints the lines above
 its `@main` and reports `not finished (11 assertions, 15 theorems; resting 5 on sorry, 6 on
 assumptions)`.
-`uv run chemlean --sorries ...` lists the five sorries of section 11. I did not run the test
-suite, ruff, or `--sorries` on `general_theorem.chem.py`. I wrote only the two files named in the
+`uv run totum --sorries ...` lists the five sorries of section 11. I did not run the test
+suite, ruff, or `--sorries` on `general_theorem.totum.py`. I wrote only the two files named in the
 task and edited no other file.

@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-physical-dichotomy-uc` (serves core k5-tie / residue U_c of
 [h77](h77-degenerate-apsidal-cases.md), kind impossibility, tractability 1/5).
-Program: [h4-k5-tie-physical-dichotomy-uc.chem.py](h4-k5-tie-physical-dichotomy-uc.chem.py)
+Program: [h4-k5-tie-physical-dichotomy-uc.totum.py](h4-k5-tie-physical-dichotomy-uc.totum.py)
 (18 theorems, 12 of them on assumptions, 6 `sorry`; the exact runs are in section 10).
 
 **Status: reduced.** The dichotomy is not proved. What is shown by hand is that the four
@@ -15,7 +15,7 @@ does not end; they are not discarded (section 7). The two possible refutations h
 different consequences and must not be conflated (section 8).
 
 I read the program and `--sorries` on it (section 10). The full test suite, `ruff` and
-`--sorries` on `general_theorem.chem.py` were not run here; those belong to the final judge.
+`--sorries` on `general_theorem.totum.py` were not run here; those belong to the final judge.
 
 ## 1. Joins made by reading (no program checks them)
 
@@ -271,7 +271,7 @@ depend on the same three open steps of section 5.
 | The formal tie and the minimal-jet programme | **reduced**, no counterexample produced |
 | The physical counterexample | **not constructed** |
 
-**Named `sorry` in the program** (`uv run chemlean --sorries`, section 10):
+**Named `sorry` in the program** (`uv run totum --sorries`, section 10):
 `every_uc_orbit_meets_hit_or_escapes_or_is_compact_or_is_recurrent` (the lemma, open);
 `no_apocentre_return_orbit_in_uc_is_unbounded_and_recurrent` (the falsification target, open);
 `real_orbit_follows_the_first_order_formula_to_relative_error_o_one` (Rem, open);
@@ -286,12 +286,12 @@ repair list, the height descent, and the two textbook facts of the motion.
 ## 10. Exact run of the program
 
 ```
-$ uv run chemlean three_bodies/leaves/h4-k5-tie-physical-dichotomy-uc.chem.py
-three_bodies/leaves/h4-k5-tie-physical-dichotomy-uc.chem.py: not finished (18 theorems;
+$ uv run totum three_bodies/leaves/h4-k5-tie-physical-dichotomy-uc.totum.py
+three_bodies/leaves/h4-k5-tie-physical-dichotomy-uc.totum.py: not finished (18 theorems;
 resting 6 on sorry, 12 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-physical-dichotomy-uc.chem.py
-three_bodies/leaves/h4-k5-tie-physical-dichotomy-uc.chem.py: not finished (18 theorems;
+$ uv run totum --sorries three_bodies/leaves/h4-k5-tie-physical-dichotomy-uc.totum.py
+three_bodies/leaves/h4-k5-tie-physical-dichotomy-uc.totum.py: not finished (18 theorems;
 resting 6 on sorry, 12 on assumptions)
   ...:169  every_uc_orbit_meets_hit_or_escapes_or_is_compact_or_is_recurrent
           to show: the physical dichotomy on U_c; reduces to KM (the kepler-map decision

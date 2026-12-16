@@ -3,7 +3,7 @@
 Node b4-s2-tail, group s2-tail (S2 compact encounters and infinite tails). Covers the s2-tail
 residuals r4, r5, r8, r34 (the Q_II / kind-O residue of core c5, its pinch, its assembly into
 `m2_fixed_pair_diameter`, and the Case II datum). Program:
-`b4-s2-tail-b4-analytic-kind-o-arithmetic.chem.py` (runs; 20 theorems; `--sorries` lists 2).
+`b4-s2-tail-b4-analytic-kind-o-arithmetic.totum.py` (runs; 20 theorems; `--sorries` lists 2).
 
 **Status: reduced.** Two of the four things the lemma asks for are proved here, exactly, and they
 do not assume BR:
@@ -244,8 +244,8 @@ start exists (open here).
 ## 7. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-analytic-kind-o-arithmetic.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-kind-o-arithmetic.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-analytic-kind-o-arithmetic.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-kind-o-arithmetic.totum.py
 ~~~
 
 First command: 20 theorems, no false step; "resting 3 on sorry, 16 on assumptions". `--sorries`

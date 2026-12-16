@@ -16,7 +16,7 @@ I read both, [52](52-b-averaging.md), [89](89-b-binary-clock.md),
 and [100](100-b-polar-alignment.md). I use the same invariant
 curve theorem as note 184 with the source status given there.
 The angular extension, derivative estimates and joins are by
-hand. [Chemlean](../b_shrinking_band.chem.py) checks
+hand. [Totum](../b_shrinking_band.totum.py) checks
 the action identity, leading twist, circle derivative
 and two scalar bounds. No program establishes this barrier.
 

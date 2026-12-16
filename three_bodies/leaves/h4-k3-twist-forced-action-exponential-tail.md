@@ -1,7 +1,7 @@
 # h4-k3-twist-forced-action-exponential-tail: the forced return map by the return action
 
 Lemma `h4-k3-twist-forced-action-exponential-tail` (serves `k3-twist`, kind new-math, tractability 3/5).
-Checks: [h4-k3-twist-forced-action-exponential-tail.chem.py](h4-k3-twist-forced-action-exponential-tail.chem.py).
+Checks: [h4-k3-twist-forced-action-exponential-tail.totum.py](h4-k3-twist-forced-action-exponential-tail.totum.py).
 
 **Status: proved-conditional.** The propagation is shown step by step. The proof rests on the five reads
 of N185-3 (U-A, CHART, RATES, KIN and the read exponential smallness of F, note 185 (1) and section 4)
@@ -299,8 +299,8 @@ closure**.
 
 ## 10. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k3-twist-forced-action-exponential-tail.chem.py` prints "not
+`uv run totum three_bodies/leaves/h4-k3-twist-forced-action-exponential-tail.totum.py` prints "not
 finished (10 theorems; resting 1 on sorry, 7 on assumptions)", and `--sorries` lists exactly U-A, CHART,
-RATES, KIN, F-EXP, JACOBI, DUHAMEL/FDB/IFT. No test suite, no `ruff`, no `general_theorem.chem.py
+RATES, KIN, F-EXP, JACOBI, DUHAMEL/FDB/IFT. No test suite, no `ruff`, no `general_theorem.totum.py
 --sorries` (those belong to the final judge). No float run is used as proof. This leaf writes only its own
 two files.

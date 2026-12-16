@@ -3,14 +3,14 @@
 Serves group **s2-tail** (S2 compact encounters and infinite tails), lemma b4. Covers inventory
 residuals `s2-tail-r10`, `s2-tail-r40`, `s2-tail-r43`, `s2-tail-r54`. Kind: new math (a certificate
 class outside class K for the genuinely infinite obligations). Program:
-`b4-s2-tail-b4-analytic-rational-anchored-tori.chem.py`.
+`b4-s2-tail-b4-analytic-rational-anchored-tori.totum.py`.
 
 Checks run, exact output:
 
 ```text
-uv run chemlean b4-s2-tail-b4-analytic-rational-anchored-tori.chem.py
+uv run totum b4-s2-tail-b4-analytic-rational-anchored-tori.totum.py
   -> not finished (15 theorems; resting 5 on sorry)
-uv run chemlean --sorries b4-s2-tail-b4-analytic-rational-anchored-tori.chem.py
+uv run totum --sorries b4-s2-tail-b4-analytic-rational-anchored-tori.totum.py
   -> lists the 5 named sorries of section 6
 ```
 
@@ -291,5 +291,5 @@ mass-preserving relabelling; section 4), **J-KAM** (the a posteriori theorem; so
 * No certificate for `x0` is exhibited; the anchor is open.
 * No validated (interval) integration of `x0`; the float run is C5-a's, a guess.
 * FHL full text and Fejoz's lunar paper were not read in full; the status is as in section 2.
-* No full checks (`ruff`, `pytest`, `--sorries` on `general_theorem.chem.py`); those belong to the
-  final judge. `uv run chemlean` and `--sorries` were run on this program only (section top).
+* No full checks (`ruff`, `pytest`, `--sorries` on `general_theorem.totum.py`); those belong to the
+  final judge. `uv run totum` and `--sorries` were run on this program only (section top).

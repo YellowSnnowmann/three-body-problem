@@ -2,11 +2,11 @@
 
 Lemma `h4-k9-uc-second-digit-logarithm-obstruction` (serves k9-uc, the `U_b` core). Kind: computation
 plus a hand proof. Program:
-[h4-k9-uc-second-digit-logarithm-obstruction.chem.py](h4-k9-uc-second-digit-logarithm-obstruction.chem.py).
-`uv run chemlean` on that file prints the six lines listed in section 12 and ends
+[h4-k9-uc-second-digit-logarithm-obstruction.totum.py](h4-k9-uc-second-digit-logarithm-obstruction.totum.py).
+`uv run totum` on that file prints the six lines listed in section 12 and ends
 `not finished (1 assertions, 20 theorems; resting 5 on sorry)`; `--sorries` lists the four named steps
 of section 11; `ruff check` and `ruff format --check` are clean. I ran those on this file only; I did
-not run pytest or `--sorries` on `general_theorem.chem.py`.
+not run pytest or `--sorries` on `general_theorem.totum.py`.
 
 **Status: proved-conditional.** The statement below is at `a = 0` in the `s^5` band of note 129.
 Everything analytic is shown, conditional on the four named steps O1 to O4 and the read joins R1 to
@@ -335,7 +335,7 @@ is addressed by the sibling `h4-k9-uc-leading-log-monodromy-nonzero` through `el
 3. `second_digit_assembly_over_n` (O3; section 9): the assembly / char-0 lift / `n`-freeness.
 4. `a_positive_rows_are_out_of_scope` (O4; section 10): the `s^3` band.
 
-`uv run chemlean --sorries` lists exactly these four and names
+`uv run totum --sorries` lists exactly these four and names
 `order_n_second_digit_logarithm_obstruction_on_ub` as waiting on all four.
 
 **Residuals (open cases, not `sorry`s).** The `s^3` band; the descent from an algebraic arc to a
@@ -347,8 +347,8 @@ strict closure is **no**.
 
 ## 12. Checks
 
-**Program results.** `uv run chemlean
-three_bodies/leaves/h4-k9-uc-second-digit-logarithm-obstruction.chem.py` prints
+**Program results.** `uv run totum
+three_bodies/leaves/h4-k9-uc-second-digit-logarithm-obstruction.totum.py` prints
 
 ```
 order six on U_b: first-digit R^-5 coefficient collapses (fifth-order pole gone)

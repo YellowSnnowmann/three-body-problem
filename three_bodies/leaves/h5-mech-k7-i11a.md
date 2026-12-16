@@ -1,13 +1,13 @@
 # K7-I11a: the window integral of cos^2
 
 Status: **closed, strict.** The window integral and its bound are now checked exactly by
-chemlean, with no `sorry`, no open reduction, and one disclosed representation limit. This is K7-I11 of
+totum, with no `sorry`, no open reduction, and one disclosed representation limit. This is K7-I11 of
 [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md), the old gap
-`sorry_integral_of_cos_squared_over_a_period` at `h4-k7-clock-lifted-hit.chem.py` line 280.
+`sorry_integral_of_cos_squared_over_a_period` at `h4-k7-clock-lifted-hit.totum.py` line 280.
 
-Program: [`h5-mech-k7-i11a.chem.py`](h5-mech-k7-i11a.chem.py).
+Program: [`h5-mech-k7-i11a.totum.py`](h5-mech-k7-i11a.totum.py).
 
-The result uses merged chemlean main at `0269143d`: A06 (#119, definite integrals and
+The result uses merged totum main at `0269143d`: A06 (#119, definite integrals and
 FTC2), A15 (#120, exact waves at a symbolic angle), and the wave-aware integral
 composition (#121), with the soundness fixes (#122).
 
@@ -27,9 +27,9 @@ product form.
 Dependencies named by the ledger for K7-I11: K7-A05 (FTC1), K7-A06 (FTC2) and K7-A15
 (trig rates, `sin(whole_turn(k)) = 0`). The leaf uses A06 and A15. It does not use A05: the
 obligation is FTC2 applied to an exhibited antiderivative, so no integral-as-a-function
-construction is needed. A06 and A15 are now rules of chemlean, not assumptions of this leaf.
+construction is needed. A06 and A15 are now rules of totum, not assumptions of this leaf.
 
-## What chemlean checks
+## What totum checks
 
 All exact, no float:
 
@@ -68,12 +68,12 @@ wave-aware certificate checks the derivative and endpoints itself.
 ## Non-integral dependencies, explicit
 
 - **A15, exact waves.** `sin` and `cos` of a symbolic angle, their chain rule, the circle,
-  and the exact whole-turn values are chemlean rules. They are implemented in the wave atom,
-  the prover and `certificates.py`, tested in `tests/test_waves.py`, and recorded in chemlean's
+  and the exact whole-turn values are totum rules. They are implemented in the wave atom,
+  the prover and `certificates.py`, tested in `tests/test_waves.py`, and recorded in totum's
   `docs/adr/0034-exact-waves-at-a-symbolic-angle.md`.
 - **A06, FTC2.** `integral` is a certificate, not an axiom: the checker recomputes the
   antiderivative's rate and the endpoint value. It is implemented with tests and recorded in
-  chemlean's `docs/adr/0033-definite-integrals-and-ftc.md`; the wave composition is
+  totum's `docs/adr/0033-definite-integrals-and-ftc.md`; the wave composition is
   `docs/adr/0035-wave-aware-ftc-composition.md`.
 - **Hypotheses of the two integral theorems.** `whole_turn(k) = theta0 + length` and
   `length < 2*pi` (`window_integral_at_most_pi_plus_quarter`); the circle for `theta0` is a
@@ -83,7 +83,7 @@ wave-aware certificate checks the derivative and endpoints itself.
 
 **No unrecorded mathematical join.** One representation-level spelling bridge remains explicit:
 the parent's `sin(2 theta0)/4` is the standard double-angle form of `sin(theta0) cos(theta0)/2`.
-Chemlean keeps `sin(2 theta0)` opaque and proves the product form; the ledger's inequality does
+Totum keeps `sin(2 theta0)` opaque and proves the product form; the ledger's inequality does
 not depend on this spelling bridge. The independent review classifies it as a representation
 limit, not a hidden proof join.
 
@@ -105,19 +105,19 @@ ordinary universal instantiation, not a reading join.
 From `worktrees/h-polar-leaves`, on the files above:
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k7-i11a.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i11a.chem.py
-uv run chemlean --no-sorry three_bodies/leaves/h5-mech-k7-i11a.chem.py
-uv run chemlean --proofs /tmp/k7-i11a-final2-proofs.txt three_bodies/leaves/h5-mech-k7-i11a.chem.py
-uv run chemlean --evidence three_bodies/leaves/h5-mech-k7-i11a.chem.py
-uv run chemlean --reductions three_bodies/leaves/h5-mech-k7-i11a.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k7-i11a.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-i11a.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i11a.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i11a.totum.py
+uv run totum --no-sorry three_bodies/leaves/h5-mech-k7-i11a.totum.py
+uv run totum --proofs /tmp/k7-i11a-final2-proofs.txt three_bodies/leaves/h5-mech-k7-i11a.totum.py
+uv run totum --evidence three_bodies/leaves/h5-mech-k7-i11a.totum.py
+uv run totum --reductions three_bodies/leaves/h5-mech-k7-i11a.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k7-i11a.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-i11a.totum.py
 ```
 
 Results:
 
-- `chemlean`, `--sorries`, `--no-sorry`: `ok (6 theorems; resting 6 on assumptions)`. The
+- `totum`, `--sorries`, `--no-sorry`: `ok (6 theorems; resting 6 on assumptions)`. The
   "assumptions" are the explicit `given` hypotheses listed by `--evidence`; there is no
   `sorry` step.
 - `--proofs`: `ok (6 theorems about every case, checked again)`. The written file is
@@ -130,16 +130,16 @@ Results:
 ## Sources
 
 Read in this worktree: `three_bodies/leaves/K7-MICRO-LEDGER.md` (rows K7-I11, K7-A05,
-K7-A06, K7-A15), `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py` (the old sorry at line 280),
-`three_bodies/leaves/h5-mech-k7-i11a.md` and `.chem.py`, the scratch draft
-`/tmp/k7-wave-integral-drafts/h5-mech-k7-i11a.chem.py`, and the workflow task statement that
-merged chemlean main is `0269143d`.
+K7-A06, K7-A15), `three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py` (the old sorry at line 280),
+`three_bodies/leaves/h5-mech-k7-i11a.md` and `.totum.py`, the scratch draft
+`/tmp/k7-wave-integral-drafts/h5-mech-k7-i11a.totum.py`, and the workflow task statement that
+merged totum main is `0269143d`.
 
-Read in the chemlean checkout: `docs/specs/integrals.md`,
+Read in the totum checkout: `docs/specs/integrals.md`,
 `docs/adr/0033-definite-integrals-and-ftc.md`,
 `docs/adr/0034-exact-waves-at-a-symbolic-angle.md`, and
 `docs/adr/0035-wave-aware-ftc-composition.md`.
 
 Not read: `direct-sundman-oscillator.md` section 12 (named by the ledger for K7-A15). The
-wave rules used here are the implemented chemlean rules above, not that paper. No outside
+wave rules used here are the implemented totum rules above, not that paper. No outside
 paper was read, and no claim rests on one.

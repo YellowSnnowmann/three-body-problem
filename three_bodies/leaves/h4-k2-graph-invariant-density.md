@@ -2,7 +2,7 @@
 
 Lemma `h4-k2-graph-invariant-density`, new mathematics for core k2 and the
 absolute-smallness route of H6. Program:
-[h4-k2-graph-invariant-density.chem.py](h4-k2-graph-invariant-density.chem.py).
+[h4-k2-graph-invariant-density.totum.py](h4-k2-graph-invariant-density.totum.py).
 
 **Status: reduced. Strict closure: no.** The exact restricted form, its
 invariance, and the scalar spread estimates are proved below. The previous
@@ -359,19 +359,19 @@ the rational exponential majorant. It has exactly two named sorries,
 `ch_lambda_ft_the_section_embedding` and `h_graph_the_d_uniform_invariant_graph`.
 No ambient-form sorry and no exponential-series sorry remain.
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-invariant-density.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-invariant-density.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-invariant-density.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-invariant-density.totum.py
 
 Exact run results:
 
     density: one Omega_w term; C4 ratio <= 2 eps/(1-eps)
     open inputs: CH-lambda/FT, H-graph
-    three_bodies/leaves/h4-k2-graph-invariant-density.chem.py:
+    three_bodies/leaves/h4-k2-graph-invariant-density.totum.py:
       not finished (19 theorems; resting 3 on sorry, 16 on assumptions)
 
 `--sorries` lists exactly `ch_lambda_ft_the_section_embedding` and
 `h_graph_the_d_uniform_invariant_graph`, both waited on by
 `the_lemma_h4_k2_graph_invariant_density`. Ruff reports `All checks passed!`
 and `1 file already formatted`. No full-repo tests, no
-`general_theorem.chem.py --sorries`, and no commit were run or made; those
+`general_theorem.totum.py --sorries`, and no commit were run or made; those
 belong to the final judge and the assignment respectively.

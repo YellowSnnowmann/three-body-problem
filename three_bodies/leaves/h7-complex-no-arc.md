@@ -10,7 +10,7 @@ was found.
 **Micro-obligation B1, `strict_closed = false`:** all proofs here are hand
 proofs. Independent review found both conditional residue-to-CNA reductions sound with fixes;
 the two logarithmic-derivative constants and full affine lift have been corrected. There is no
-chemlean certificate for the series, their residues, the pole calculations, or the no-arc conclusions.
+totum certificate for the series, their residues, the pole calculations, or the no-arc conclusions.
 
 ## Joins made by reading (no program checks these)
 

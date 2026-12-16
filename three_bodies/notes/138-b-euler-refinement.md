@@ -28,7 +28,7 @@ There is no decision of equality for arbitrary input here.
 
 I read notes 65, [66](66-b-euler-space.md), 67, 68, 113,
 [114](114-b-phase-reversal.md) and 137. No outside source
-is used. [Chemlean](../b_euler_refine.chem.py) checks scalar
+is used. [Totum](../b_euler_refine.totum.py) checks scalar
 derivatives and spin substitutions. The coordinate changes,
 series enclosures, transport, bounds on the graph, meaning
 of the exits and complexity argument are by hand. These

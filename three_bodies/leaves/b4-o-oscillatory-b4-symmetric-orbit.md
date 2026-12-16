@@ -4,8 +4,8 @@ Lemma `b4-o-oscillatory-b4-symmetric-orbit`, group `o-oscillatory` (node O; rows
 [LEAF_B.md](../../LEAF_B.md)). Inventory residuals covered: **o-oscillatory-r23** (E\*) and
 **o-oscillatory-r24** (F\*).
 
-Program: [b4-o-oscillatory-b4-symmetric-orbit.chem.py](b4-o-oscillatory-b4-symmetric-orbit.chem.py).
-`uv run chemlean` reports `not finished (35 theorems; resting 10 on sorry)`; `--sorries` lists 9 named
+Program: [b4-o-oscillatory-b4-symmetric-orbit.totum.py](b4-o-oscillatory-b4-symmetric-orbit.totum.py).
+`uv run totum` reports `not finished (35 theorems; resting 10 on sorry)`; `--sorries` lists 9 named
 sorries. Ruff check and format pass. This leaf **supersedes** the E\*/F\* sorries of
 [o5-symmetric-self-return-edge](o5-symmetric-self-return-edge.md),
 [b4-o-oscillatory-cycle-symmetric-edge](b4-o-oscillatory-cycle-symmetric-edge.md) and the predecessor
@@ -54,7 +54,7 @@ r23-r38); [o5-symmetric-self-return-edge.md](o5-symmetric-self-return-edge.md);
 [b4-o-oscillatory-b5-interval-enclosure.md](b4-o-oscillatory-b5-interval-enclosure.md);
 [notes/143-b-infinite-matches.md](../notes/143-b-infinite-matches.md) sections 1-7;
 [notes/41-b-matched-limits.md](../notes/41-b-matched-limits.md) sections 1-3 (lines 1-140);
-chemlean `docs/specs/language.md`.
+totum `docs/specs/language.md`.
 
 Quoted only, **not read**; nothing here rests on a page of these: note 39 (the binding `beta`, read
 only through o4/r2-g8-o/b5), notes 38, 92, 142, note 41 beyond section 3; Moore, *Interval Analysis*
@@ -316,18 +316,18 @@ clearance; matching `Z` fixes the pericentre `p* = (kappa - |A|)/(2|I|)` but doe
   and is not assumed here.
 
 `status = reduced`, `strict_closed = false`: E\* and F\* are open, node O is not closed, and no
-`general_theorem.chem.py` node gains a closed leaf from this file.
+`general_theorem.totum.py` node gains a closed leaf from this file.
 
 ## 8. Checks
 
 ```sh
-uv run chemlean      three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.chem.py
-uv run ruff check    three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.chem.py
+uv run totum      three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.totum.py
+uv run ruff check    three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.totum.py
 ```
 
-Results. `chemlean`: the program runs to the end, `not finished (35 theorems; resting 10 on sorry)`.
+Results. `totum`: the program runs to the end, `not finished (35 theorems; resting 10 on sorry)`.
 `--sorries`: the 9 sorries of section 7 (`J_flow`, `J_beta_out_equals_beta_in_under_the_reversal`,
 `J_kernel_the_phase_vector_is_the_form_dual_of_d_beta`,
 `J_e_the_asymptotic_direction_is_automatic_in_class_one`,

@@ -57,7 +57,7 @@ Joins that no program checks:
    reflection symmetry of the force law, and the divergent sum of a constant bound.
 5. The float runs in sections 4 and 5 are **evidence, not proof**.
 
-Program: `r2-g4-ledger-K1-per-trip-margin-loss-true-flow.chem.py`.
+Program: `r2-g4-ledger-K1-per-trip-margin-loss-true-flow.totum.py`.
 
 ## 1. The statement as given, and what is wrong with it
 

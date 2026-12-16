@@ -2,8 +2,8 @@
 
 Node A (admission), inventory residual **a-admission-r16** (GMPS regime membership). Serves the
 M1 core c2 and the Q/T interfaces. Kind: source reading plus exact cores. Program:
-[b4-a-admission-gmps-effective-theta.chem.py](b4-a-admission-gmps-effective-theta.chem.py)
-(`uv run chemlean`: `not finished (9 assertions, 16 theorems; resting 7 on sorry, 10 on
+[b4-a-admission-gmps-effective-theta.totum.py](b4-a-admission-gmps-effective-theta.totum.py)
+(`uv run totum`: `not finished (9 assertions, 16 theorems; resting 7 on sorry, 10 on
 assumptions)`; `--sorries`: six named `sorry`s plus the assembling theorem).
 
 ## Status
@@ -304,8 +304,8 @@ The exact facts are unchanged (recomputed in the program).
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-gmps-effective-theta.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-gmps-effective-theta.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-gmps-effective-theta.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-gmps-effective-theta.totum.py
 ```
 
 Recorded exactly:
@@ -313,10 +313,10 @@ Recorded exactly:
 ```
 195 starts: 30 planar, 165 spatial; 15 with one equal pair, 0 with more.
 planar unequal pairs: 87; max 4 TE^2 = 2732287.7 (start 726) < 2732409: A1 needs no eccentricity join.
-three_bodies/leaves/b4-a-admission-gmps-effective-theta.chem.py: not finished
+three_bodies/leaves/b4-a-admission-gmps-effective-theta.totum.py: not finished
 (9 assertions, 16 theorems; resting 7 on sorry, 10 on assumptions)
 ```
 
 `--sorries` lists the six named `sorry`s of section 8, each "waiting for" the assembling theorem
 `b4_a_admission_gmps_effective_theta`. No theorem is false; no float is used as proof.
-`general_theorem.chem.py` was not run (unchanged). No node closes.
+`general_theorem.totum.py` was not run (unchanged). No node closes.

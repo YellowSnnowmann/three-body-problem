@@ -4,7 +4,7 @@ Group p-parabolic (node P, node P2, core c3-p2, strategy B). Kind: new-math.
 Residuals covered: `p-parabolic-r60` (equivariance up to time reparametrisation),
 `p-parabolic-r61` (parabolic escape preserved), `p-parabolic-r62` (time reversal leaves
 `Z_sec`), `p-parabolic-r63` (the finite-orbits alternative).
-Files: this note and [the program](b4-p-parabolic-b8-symmetry-and-orbit-count.chem.py).
+Files: this note and [the program](b4-p-parabolic-b8-symmetry-and-orbit-count.totum.py).
 This note **supersedes** the first version of this leaf; it edits no other file.
 
 **Status: proved-conditional.** Every mathematical step is shown by hand and the algebra is
@@ -451,13 +451,13 @@ alternative needs finiteness".
 ## 10. Program and checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-b8-symmetry-and-orbit-count.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-b8-symmetry-and-orbit-count.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-b8-symmetry-and-orbit-count.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-b8-symmetry-and-orbit-count.totum.py
 ```
 
 Result, recorded exactly:
 
-- `uv run chemlean`: the program's own print line, then
+- `uv run totum`: the program's own print line, then
   `not finished (32 theorems; resting 3 on sorry, 16 on assumptions)`, exit 0. No false
   claim.
 - `--sorries`: lists exactly three named sorries:
@@ -467,8 +467,8 @@ Result, recorded exactly:
   decidable from the action alone). The 16 "on assumptions" are the `given` hypotheses of the
   inequality lemmas, each shown for all reals under its hypotheses.
 - `uv run ruff check` and `uv run ruff format --check`: pass.
-- No float run. `general_theorem.chem.py --sorries` was not run: no file there changed. This
-  file changes no program of the repository, so the sorry list of `general_theorem.chem.py`
+- No float run. `general_theorem.totum.py --sorries` was not run: no file there changed. This
+  file changes no program of the repository, so the sorry list of `general_theorem.totum.py`
   is unchanged (sole sorry `what_is_left_is_open`).
 
 ## 11. Residual ledger and status
@@ -492,6 +492,6 @@ What is left, most useful first:
    existence content (`Q1`: is there a rational start of kind P) is open, and `b7` shows it is
    `Sigma^0_2`-complete over the H16 class.
 2. **J-a and J-b** (r60, r61). Standard ODE facts (flow conjugacy, limit transfer) that the
-   chemlean prover does not formalise; they remain hand joins, each stated exactly above.
+   totum prover does not formalise; they remain hand joins, each stated exactly above.
 3. **J-d.** The precise definition of the family `K` (its rotation invariance, its tie to the
    mass and inner-energy data) is a reading of note 16, not checked.

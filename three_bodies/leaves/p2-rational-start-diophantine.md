@@ -5,7 +5,7 @@ Status: **reduced, with one corrected and proved-conditional theorem.**
 The statement as posed is ill-posed in two places (section 0). The corrected
 theorem (section 3) is proved from hypothesis H16 and the hand joins below. The
 second-order case (F = 0) and later crossings are named sorries.
-Program: [the checks](p2-rational-start-diophantine.chem.py)
+Program: [the checks](p2-rational-start-diophantine.totum.py)
 (12 theorems, 3 named sorries: W, N2, LATER).
 
 ## Joins by reading, and sources

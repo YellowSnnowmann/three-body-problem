@@ -1,7 +1,7 @@
 # h4-k3-twist-mixed-flow-divided-root: weighted normal form, real jets and return time
 
 Lemma `h4-k3-twist-mixed-flow-divided-root` (serves `k3-twist`). Checks:
-[h4-k3-twist-mixed-flow-divided-root.chem.py](h4-k3-twist-mixed-flow-divided-root.chem.py).
+[h4-k3-twist-mixed-flow-divided-root.totum.py](h4-k3-twist-mixed-flow-divided-root.totum.py).
 
 **Status: proved-conditional; not strictly closed.** This pass replaces the old five downstream
 reads by derivations. The only read input left is **NF-MAJORANT**, stated precisely in section 2:
@@ -368,9 +368,9 @@ strict closure. The previous U-A, CHART, RATES, KIN, FRAME-LON, LOCK, FLOW, IFT 
 not residual joins here. Restoring the discarded exponential `F` and proving note 185 (6) are
 outside this `F`-omitted lemma.
 
-`uv run chemlean three_bodies/leaves/h4-k3-twist-mixed-flow-divided-root.chem.py` and
-`uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-mixed-flow-divided-root.chem.py` were
+`uv run totum three_bodies/leaves/h4-k3-twist-mixed-flow-divided-root.totum.py` and
+`uv run totum --sorries three_bodies/leaves/h4-k3-twist-mixed-flow-divided-root.totum.py` were
 run after this rewrite. Exact output is recorded at the foot of the program. It checks scalar and
 polynomial identities only, not the analytic dynamics. No float run, full test suite, ruff run or
-`general_theorem.chem.py --sorries` run was made; the latter full-repo checks belong to the final
+`general_theorem.totum.py --sorries` run was made; the latter full-repo checks belong to the final
 judge. Only this leaf's two owned files were written.

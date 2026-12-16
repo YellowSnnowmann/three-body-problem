@@ -1,8 +1,8 @@
 # b4-r-return-equal-mass-transfer: the equal-inner-mass transfer to note 178
 
 **Status: proved-conditional.** Serves node R of [LEAF_B.md](../../LEAF_B.md) (residual r6,
-note-179 FL-eq). Files: this note and `b4-r-return-equal-mass-transfer.chem.py`.
-`uv run chemlean` on the program: 25 theorems, resting 7 on `sorry` (six named gaps; the main
+note-179 FL-eq). Files: this note and `b4-r-return-equal-mass-transfer.totum.py`.
+`uv run totum` on the program: 25 theorems, resting 7 on `sorry` (six named gaps; the main
 theorem rests on three of them). Float runs: none. Every number in the program is exact.
 
 This leaf does three jobs.

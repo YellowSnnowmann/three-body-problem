@@ -6,7 +6,7 @@ validation") of parent **T** ("Combine sound certificates with a proof of termin
 report, the parent leaf [b4-t-termination-finite-validation-dovetail.md](b4-t-termination-finite-validation-dovetail.md)
 and its program, the ledger [m1-extract-t2.md](m1-extract-t2.md), [LEAF_B.md](../../LEAF_B.md),
 [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md), every claimed dependency, and the seven
-micro-leaf `.md`/`.chem.py` files were read. No proof, program, ledger or report was edited.
+micro-leaf `.md`/`.totum.py` files were read. No proof, program, ledger or report was edited.
 
 ## Verdict
 
@@ -86,7 +86,7 @@ operation bound and soundness, and a dovetail halting exactly at `c(x)`". The ga
 dropped content `D01`–`D14` of `m1-extract-t2.md`, which the report reproduces clause by clause:
 
 - `D01` `Va` totality of each concrete `V_F`: needs a1 (hand proof, program `sorry` because
-  chemlean has no field theory) and a2–a4 radical sign/zero towers, plus termination of the
+  totum has no field theory) and a2–a4 radical sign/zero towers, plus termination of the
   interval-refinement sign test. Source/join/A06.
 - `D02` `Vb` explicit operation bound: the sign-test term needs a separation (Weil-height)
   lower bound; `m1-extract-t2.md` records no bit-size bound exists. Source/external analysis.
@@ -116,7 +116,7 @@ scoping the project's ledger uses, for these reasons:
 
 1. `m1-extract-t2.md` includes `Vc = H_S` in T2's exact remaining claim, and `H_S` is the
    parent program's sole `sorry`, the t1 obligation that `CHEMLEAN-GAP-MAP.md` line 147 tags
-   `MO` at T1. Filling chemlean features does not discharge it.
+   `MO` at T1. Filling totum features does not discharge it.
 2. `Vb`'s explicit bound needs a finite nonzero-value separation bound that the ledger records
    as absent ("no bit-size bound exists"), and `D07`'s modulus is proved for no format. These
    are unproved analytic/arithmetic statements, not missing syntax.
@@ -132,23 +132,23 @@ the label would not change. This agrees with the sibling reports [t1](t1-strict-
 
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-- `uv run chemlean` on the seven leaves: all exit 0 — g0005 `ok (13 theorems; resting 11 on
+- `uv run totum` on the seven leaves: all exit 0 — g0005 `ok (13 theorems; resting 11 on
   assumptions)`, g0258 `ok (10 theorems)`, g1067 `ok (7 theorems; resting 5 on assumptions)`,
   g1975 `ok (3 assertions, 6 theorems; resting 3 on assumptions)`, g2243 `ok (2 theorems;
   resting 2 on assumptions)`, g2660 `ok (13 theorems)`, g3320 `ok (1 theorems; resting 1 on
   assumptions)`. These match the report's `13 / 10 / 7 / 3+6 / 2 / 13 / 1` line for line.
-- `uv run chemlean --sorries` on all seven: exit 0, no `sorry` listed. Matches.
-- `uv run chemlean three_bodies/leaves/b4-t-termination-finite-validation-dovetail.chem.py`:
+- `uv run totum --sorries` on all seven: exit 0, no `sorry` listed. Matches.
+- `uv run totum three_bodies/leaves/b4-t-termination-finite-validation-dovetail.totum.py`:
   exit 0, `not finished (12 theorems; resting 1 on sorry)` after `dovetail checked on 9 keys,
   4**9 acceptance tables; the three kinds partition 10 size pairs`. Matches.
-- `uv run chemlean --sorries` on the parent: lists exactly one gap at
-  `b4-t-termination-finite-validation-dovetail.chem.py:244`, theorem
+- `uv run totum --sorries` on the parent: lists exactly one gap at
+  `b4-t-termination-finite-validation-dovetail.totum.py:244`, theorem
   `soundness_of_a_verifier_is_the_t1_obligation` (`H_S`). Matches the report.
 - `uv run ruff check` on the seven leaves plus the parent: `All checks passed!`.
 - `uv run ruff format --check` on the same eight files: `8 files already formatted`.
-- No assembly program exists (`t2-strict-assembly.chem.py` is absent, only the `.md`). That is
+- No assembly program exists (`t2-strict-assembly.totum.py` is absent, only the `.md`). That is
   correct given no consumer is written; there is no assembly program to check.
-- `general_theorem.chem.py --sorries` was not rerun by the author because no program or import
+- `general_theorem.totum.py --sorries` was not rerun by the author because no program or import
   changed; I agree that is sufficient, since the report adds only a markdown file.
 
 ## Non-blocking observations
@@ -180,4 +180,4 @@ is discharged. T2 remains open: 7 of its 14 eligible ledger rows are strict micr
 `g1067` only under the recheck's definitional reading of `min`); Theorem V (`Va`, `Vb`,
 `Vc = H_S`), the general dovetail and its fuel/listing joins, the modulus, the general
 real-sequence partition, and the concrete format encodings are open, unread, or outside current
-chemlean.
+totum.

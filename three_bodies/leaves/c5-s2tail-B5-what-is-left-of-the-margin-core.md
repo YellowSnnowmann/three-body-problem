@@ -1,7 +1,7 @@
 # c5-s2tail-B5: what is left of the margin core
 
 Serves core problem c5-s2tail, strategy B (margins at turns, not at switches). Kind: reduction.
-Program: `c5-s2tail-B5-what-is-left-of-the-margin-core.chem.py` (runs; 10 theorems; `--sorries` lists 4).
+Program: `c5-s2tail-B5-what-is-left-of-the-margin-core.totum.py` (runs; 10 theorems; `--sorries` lists 4).
 
 **Status: proved-conditional, and the claim is corrected.** (Adversarial check: the quantitative bound in Theorem 4.1(c) had dropped the NFD constant `L`. The proof gives `rho(T) <= max(Sigma, L, R(0), S)`, and no bound without `L`, since `R` could rise monotonically to a finite limit with no turn. Fixed. The program does not check the K3 arithmetic `8/9 - 32/49 = 104/441` of B2. That step is by reading of K3 only.) What holds is shown below. Two parts of
 the task statement are not true as written (section 7). The margin part of S2 and M2 is
@@ -16,7 +16,7 @@ the switch out of the interface, and it retires `per_switch_loss_c` as an input 
 | `r2-g4-ledger-K3-margin-from-diameter-bound.md` (all) | read in full. Its sections 1 to 4 are reused. Its program was not re-run. |
 | `r2-g4-ledger-L4-reentry-pair-identity-handoff.md` (head, sections 1 to 3) | read. Used for the open item ID. |
 | `r2-g3-s2-caseII-restated-trichotomy.md` (head to section 4) | read. Used for the shape of the dichotomy and the pinch `u R ~ c`. |
-| `r2-g3-s2-finite-segment-switch-budget.md` and `.chem.py` | read. Used for the retired `per_switch_loss_c`. |
+| `r2-g3-s2-finite-segment-switch-budget.md` and `.totum.py` | read. Used for the retired `per_switch_loss_c`. |
 | `m2-frozen-reduces-to-M1.md` (head) | read. |
 | `LEAF_B.md`, `ROUND2.md` (summary, hard core list) | read. |
 | Rows K1, K4 of the ledger | their ROUND2 table lines read; the leaves **not read**. Nothing rests on them. |
@@ -262,8 +262,8 @@ program's `--sorries` list, because nothing here depends on it.
 
 Commands:
 
-    uv run chemlean three_bodies/leaves/c5-s2tail-B5-what-is-left-of-the-margin-core.chem.py
-    uv run chemlean --sorries three_bodies/leaves/c5-s2tail-B5-what-is-left-of-the-margin-core.chem.py
+    uv run totum three_bodies/leaves/c5-s2tail-B5-what-is-left-of-the-margin-core.totum.py
+    uv run totum --sorries three_bodies/leaves/c5-s2tail-B5-what-is-left-of-the-margin-core.totum.py
 
 Result: 10 theorems, 4 resting on a sorry, 6 on assumptions. No test suite and no ruff were run, by instruction.
 

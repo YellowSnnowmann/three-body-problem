@@ -5,7 +5,7 @@ numbers for one explicit family, from the cone argument of note 16, which is a
 hand proof that needs review. The uniform-in-T bound `dF(T)/dv >= S^(-1/2)` of the
 p2 leaf, section 6.2, is **not** obtained, and the cone argument cannot give it
 (section 6). It is not needed for the dichotomy. It is needed for C^1 only.
-Program: [the .chem.py](r2-g5-p2-effective-dichotomy-at-fixed-S.chem.py)
+Program: [the .totum.py](r2-g5-p2-effective-dichotomy-at-fixed-S.totum.py)
 (22 theorems, 3 resting on sorry, see section 8).
 
 ## Joins by reading, and sources
@@ -19,7 +19,7 @@ Program: [the .chem.py](r2-g5-p2-effective-dichotomy-at-fixed-S.chem.py)
 - Note 15 (the pair-size and acceleration bounds `-2K/R^2 <= R'' <= -K/(2R^2)`):
   **read**, hand proof, used as H16(a) input. Not re-derived.
 - [p2 leaf](p2-equality-is-stable-manifold.md) sections 1, 5.2, 6.2: **read.**
-- [b_shot_bounds](../b_shot_bounds.chem.py): **read**, not re-run here.
+- [b_shot_bounds](../b_shot_bounds.totum.py): **read**, not re-run here.
 - No outside paper was read or used.
 - Hand joins in this file, no program checks them:
   - (E1) topology of the outcome sets and the existence of `v*` (section 4);
@@ -281,7 +281,7 @@ effective, not practical.
 
 ## 8. The program and the sorries
 
-`uv run chemlean three_bodies/leaves/r2-g5-p2-effective-dichotomy-at-fixed-S.chem.py`:
+`uv run totum three_bodies/leaves/r2-g5-p2-effective-dichotomy-at-fixed-S.totum.py`:
 22 theorems, 3 resting on sorry. `--sorries` lists exactly:
 
 - `the_cone_estimates_of_note_16_section_7_hold_with_the_stated_constants` (E5);
@@ -292,7 +292,7 @@ Everything else is exact fractions through `must`: the Jacobi weights, the box, 
 number of the table in section 2, the clock, the deadline `1728`, the root threshold, the
 net coefficient in Lemma M, and the decay of the cone-only bound. The program does not
 check that the tables list every term (E3, E4). Not run: ruff, pytest, and `--sorries` on
-`general_theorem.chem.py` (deferred by the task).
+`general_theorem.totum.py` (deferred by the task).
 
 ## 9. Verdict
 

@@ -16,7 +16,7 @@ Serves node M0 of `LEAF_B.md`. Kind: impossibility (a statement about two tools,
   - Poincare recurrence theorem: textbook. **Not read** in repo form. Used only as stated in section 2.
     Nothing rests on its proof.
   - Lagrange-Jacobi identity: textbook, **not read**. Section 3 re-derives it.
-  - `three_bodies/the_end_state.chem.py`, "made of whole motions": **read**. It says J must be
+  - `three_bodies/the_end_state.totum.py`, "made of whole motions": **read**. It says J must be
     made of whole motions, and that no check of boxes carried into boxes shows B.
   - Existence of orbits with E < 0 that eject a body (Chazy, Alekseev): **quoted from memory only,
     not read**. Nothing rests on it.
@@ -27,7 +27,7 @@ The condition: the hand joins above. The request for a pair of "nearby confined 
 starts" is met in the weak sense (section 4). The strong sense (one confined, one not) is
 **open**, and is a named sorry. See section 5.
 
-Chem file: `m0-recurrence-excludes-nothing.chem.py`. 8 theorems, 5 shown, 3 named sorries.
+Chem file: `m0-recurrence-excludes-nothing.totum.py`. 8 theorems, 5 shown, 3 named sorries.
 
 ## 1. The statement, and what is ill-posed in it
 
@@ -61,7 +61,7 @@ Why it gives nothing for M0, four reasons, each enough alone.
 3. **No bound on the time.** Recurrence gives no time. A finite float run to time T cannot
    decide that no passage happens after T. This is why finite integration plus a bound cannot
    work: the missing piece is a statement for all t >= 0, which a finite run never gives.
-4. **Wrong object.** `the_end_state.chem.py` says J must be made of whole motions. Recurrence
+4. **Wrong object.** `the_end_state.totum.py` says J must be made of whole motions. Recurrence
    is a statement about measure of sets of starts. It gives no set J with the exact start inside
    and a margin e at each turn.
 
@@ -124,7 +124,7 @@ So there is a two-parameter family (scale t, rotation) of rational confined star
 dense in a continuum of confined starts. This **shows the weak claim**: a list of rational
 starts can be confined and near each other. It does **not** show that confinement is stable.
 
-These starts have a symmetry (collinear, equal masses). `the_end_state.chem.py` asks for an
+These starts have a symmetry (collinear, equal masses). `the_end_state.totum.py` asks for an
 exact start with no symmetry. So they do not serve as an instance of M0 for the open leaf.
 They are an example of the thing M0 asks for, for the wrong kind of start.
 
@@ -151,7 +151,7 @@ I' and I'', neither of which has a fixed sign on the set {E = e}. So I, I' and U
 carried semi-algebraic set **by this argument only**. That is a hand argument, not a proof: no
 non-confined orbit with the same (E, I, I', U) at a point is exhibited, so a sharper set built
 from them is not refuted. It is a heuristic backed by the repo's 'edge is whole motions' result
-(`the_end_state.chem.py`, read), which says a never-left bounded set must have an edge of whole
+(`the_end_state.totum.py`, read), which says a never-left bounded set must have an edge of whole
 motions; no such edge is shown for I, I', U. Hand join 5. Energy, momentum and spin are the known kept numbers, and
 `what_j_has_to_be` says they hold no start of the needed kind. What remains is a new kept number
 (KAM action) or a surface of whole motions. That is `m0-tail-spin-floor` or a restriction to a family.
@@ -163,6 +163,6 @@ motions; no such edge is shown for I, I', U. Hand join 5. Energy, momentum and s
 2. (open) A rational start for which recurrence fails, or proof that every rational start
    recurs. Both are beyond a finite-measure argument.
 3. (hand, easy) The countable-null step of section 2, and the LJ proof of section 3, can be
-   moved into chemlean once chemlean has a measure term. Not needed for the conclusion.
+   moved into totum once totum has a measure term. Not needed for the conclusion.
 4. Effort for M0 goes to `m0-tail-spin-floor`, or to a family where confinement is exact
    (such as the Euler starts above), not to recurrence or virial.

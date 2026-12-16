@@ -1,8 +1,8 @@
 # r3-k4-cnew-h3-transfer
 
 Round 3 leaf, serves k4-cnew. Kind: reduction.
-Program: [r3-k4-cnew-h3-transfer.chem.py](r3-k4-cnew-h3-transfer.chem.py).
-`uv run chemlean` on it: "not finished (13 theorems; resting 1 on sorry, 13 on assumptions)". The 12
+Program: [r3-k4-cnew-h3-transfer.totum.py](r3-k4-cnew-h3-transfer.totum.py).
+`uv run totum` on it: "not finished (13 theorems; resting 1 on sorry, 13 on assumptions)". The 12
 scalar theorems pass. `--sorries` lists five items, S-avg, S-rem, S-shift, S-dir and J23, and nothing else.
 
 This is the second pass on this leaf. The first pass could not read `r3-k4-cnew-definition` and
@@ -259,10 +259,10 @@ than those leaves state.
 
 ## 9. What was checked and what was not
 
-Checked by chemlean (12 theorems, no failure): the contradiction of section 2; the cost of `R` in both rows; the
+Checked by totum (12 theorems, no failure): the contradiction of section 2; the cost of `R` in both rows; the
 additive transfer of C1; the ledger `J` and its bound in closed form; C2 with `eta`; the Lipschitz step; the phi
 error per unit `s`; moving the alignment; absorbing its shift into `c1`; excluding Case B with explicit thresholds;
 the bound in `lambda`; the physical `v` in the same form. The theorem `h3_transfer_to_C_new` collects them and
 rests on the five sorries above. All dynamics is by hand and conditional. No float run was used.
-`--sorries` on `general_theorem.chem.py` was **not run**: this leaf edits no file it imports. Ruff check and the
+`--sorries` on `general_theorem.totum.py` was **not run**: this leaf edits no file it imports. Ruff check and the
 test suite were not run, as instructed; `ruff format` was applied to this leaf's program only.

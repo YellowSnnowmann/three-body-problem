@@ -1,7 +1,7 @@
 # r2-g6c: the divided return rows are uniform down to t = 0 (serves H62)
 
 Serves H62 of [LEAF_B.md](../../LEAF_B.md). Kind: new-math.
-Program: [r2-g6c-h62-return-rows-uniform-to-zero.chem.py](r2-g6c-h62-return-rows-uniform-to-zero.chem.py)
+Program: [r2-g6c-h62-return-rows-uniform-to-zero.totum.py](r2-g6c-h62-return-rows-uniform-to-zero.totum.py)
 (18 theorems, 3 named `sorry`, no failure).
 
 **Status: proved-conditional.** The lemma is true once its range and
@@ -346,7 +346,7 @@ s.3: `O(p^-5 exp(-b0/p^3))` change in `t`); derivatives in `p`
 
 ## 8. Named sorries
 
-`uv run chemlean --sorries` on the program lists three:
+`uv run totum --sorries` on the program lists three:
 
 1. `structure_hypothesis_S`: smoothness of the slow right side on the
    closed set, with the Taylor expansion in `p`. Notes 183 s.2 to 4,
@@ -358,5 +358,5 @@ s.3: `O(p^-5 exp(-b0/p^3))` change in `t`); derivatives in `p`
 2. `hypothesis_form_of_U`: HU, owned by H61.
 3. `smooth_dependence_and_taylor_in_a_parameter`: textbook ODE theory.
 
-I did not run `--sorries` on `general_theorem.chem.py`. No other file
+I did not run `--sorries` on `general_theorem.totum.py`. No other file
 was changed.

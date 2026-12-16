@@ -6,10 +6,10 @@ names `sorry_fundamental_theorem_of_calculus`. The old gap was the whole row; th
 was NONE.
 
 **Status: open (tool boundary).** The obligation is not proved here, and it cannot be stated in
-chemlean's proof fragment. This leaf does not reduce the claim and does not state a weaker
+totum's proof fragment. This leaf does not reduce the claim and does not state a weaker
 version. It states the obligation exactly, shows why no existing construct reaches it, and names
 the certificate that would be needed. That certificate does not exist, so the row stays open.
-`h5-mech-k7-a05.chem.py` runs with one `sorry`, and `--sorries` lists it. The claims the program
+`h5-mech-k7-a05.totum.py` runs with one `sorry`, and `--sorries` lists it. The claims the program
 does not check are the joins by reading, declared in section 5.
 
 ## 1. The obligation, exactly
@@ -24,10 +24,10 @@ Then `H` is `C^1` on `I`, and `H'(x) = h(x)` for every `x` in `I`.
 This is FTC part 1 for a one-variable real function. Its proof needs the integral, continuity, and
 the mean value theorem or the sup/inf estimate. It says nothing about three bodies.
 
-## 2. What chemlean can say
+## 2. What totum can say
 
-The proof fragment is the editable chemlean checkout named in `pyproject.toml`: the language spec
-`docs/specs/language.md` and the certificate checker `src/chemlean/certificates.py`. It has:
+The proof fragment is the editable totum checkout named in `pyproject.toml`: the language spec
+`docs/specs/language.md` and the certificate checker `src/totum/certificates.py`. It has:
 
 * atoms of exactly three kinds: `unknown`, `root`, `inverse` (`certificates.py` `_read_atoms`
   refuses any other kind);
@@ -51,7 +51,7 @@ All routes below were tried and rejected.
 1. **Declare `H` as an unknown with rate `h`.** `change(H, [(H, h)]) == h` is true, but it only
    returns the rate that was declared. Whether that rate is `H'` is the obligation itself. Using
    it as a rate assumes FTC part 1: that is a lax step, and it is forbidden.
-2. **Use the library `integral`.** `src/lib/foundations/calculus.chem.py` has
+2. **Use the library `integral`.** `src/lib/foundations/calculus.totum.py` has
    `integral(f, start, end)`, which sums a Taylor series of a Python callable and returns a number
    carrying an error bound; `fundamental_theorem` then checks it with `agrees`. That is a
    numerical bound check, not an exact identity. It cannot form `H` as a function, gives no
@@ -62,7 +62,7 @@ All routes below were tried and rejected.
    continuous `h` need not be a polynomial. Passing it as A05 would bend the claim.
 4. **Mark it `sorry` and continue.** That is what this leaf does. A `sorry` is not a proof; it
    names the missing step. This is the honest result.
-5. **Add the rule to chemlean.** This is the only repair. It is a chemlean pull request, since
+5. **Add the rule to totum.** This is the only repair. It is a totum pull request, since
    CLAUDE.md forbids making the checker laxer. Its shape is below.
 
 ## 4. The precise missing certificate
@@ -103,7 +103,7 @@ For a function term `f` and points `a <= b`:
 
 The touched parts would be `certificates.py` (reader, writer, `_change`, `_STEPS`), the specs
 `docs/specs/language.md` and `docs/specs/certificates.md`, the tests, and an ADR. Until that
-lands, no chemlean program can state A05, so `--sorries` can never clear it and `--no-sorry` can
+lands, no totum program can state A05, so `--sorries` can never clear it and `--no-sorry` can
 never either.
 
 ## 5. What is open, and what is joined by reading
@@ -122,14 +122,14 @@ the checker and the language spec, so they are listed here rather than implied.
   in `>`, `>=`, `==`, `!=`; there are 12 steps and 9 rules. The program witnesses the reader
   accepting `unknown` and `root` and refusing `integral`, `function`, `interval` and `continuous`
   atoms. That there are no other kinds, forms, steps or rules is read from
-  `src/chemlean/certificates.py` (`_read_atoms`, `_polynomial`, `_STEPS`, `_check`) and
+  `src/totum/certificates.py` (`_read_atoms`, `_polynomial`, `_STEPS`, `_check`) and
   `docs/specs/language.md`.
 * **R2. The exact statement cannot be encoded.** There is no function sort, no set or interval
   sort, no continuity predicate, and no quantification over functions, so `continuous(h, I)` and
   `a in I` cannot be written. The program witnesses that no surface name offers any of these and
   that the reader refuses such atom kinds; that no other construct in the fragment supplies them
   is read from the same two files.
-* **R3. The library integral is numerical.** `src/lib/foundations/calculus.chem.py`'s `integral`
+* **R3. The library integral is numerical.** `src/lib/foundations/calculus.totum.py`'s `integral`
   sums a Taylor series of a Python callable and returns an error-bounded number checked by
   `agrees`. It cannot form `H` as a function, gives no derivative, and proves no exact identity.
   Read, and not used as proof.
@@ -141,11 +141,11 @@ the checker and the language spec, so they are listed here rather than implied.
 In `worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k7-a05.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-a05.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k7-a05.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-a05.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-a05.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-a05.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k7-a05.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-a05.totum.py
 ```
 
-`chemlean`: `not finished (6 theorems; resting 1 on sorry)`. `--sorries`: the same line, listing
+`totum`: `not finished (6 theorems; resting 1 on sorry)`. `--sorries`: the same line, listing
 `ftc_part_1_is_the_open_obligation` and its statement. `ruff` and format: pass.

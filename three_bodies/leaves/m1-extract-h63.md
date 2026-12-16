@@ -10,10 +10,10 @@ closure.
 - [`notes/185-b-shrinking-band.md`](../notes/185-b-shrinking-band.md) section 4 (H63), the whole
   child, plus section 3 only where section 4 points at it for the frozen integrand and rates.
 - [`r2-g6c-h63-long-period-twist.md`](r2-g6c-h63-long-period-twist.md) and
-  [`r2-g6c-h63-long-period-twist.chem.py`](r2-g6c-h63-long-period-twist.chem.py), the first-half
+  [`r2-g6c-h63-long-period-twist.totum.py`](r2-g6c-h63-long-period-twist.totum.py), the first-half
   leaf: its claims A and B, its inputs I1 to I3, and its 13 scalar theorems.
 - [`r2-g6c-h63-F-perturbation-C8-bound.md`](r2-g6c-h63-F-perturbation-C8-bound.md) and
-  [`r2-g6c-h63-F-perturbation-C8-bound.chem.py`](r2-g6c-h63-F-perturbation-C8-bound.chem.py), the
+  [`r2-g6c-h63-F-perturbation-C8-bound.totum.py`](r2-g6c-h63-F-perturbation-C8-bound.totum.py), the
   second-half leaf: its Statement S, premises P0 to P3, and its exponent bookkeeping.
 - [`m1-micro-inventory.md`](m1-micro-inventory.md) H6 row, which records `H63` as a non-strict
   child with no dedicated program.
@@ -53,7 +53,7 @@ theorem is already checked by one of the two child programs; `rule` means the ro
 same order, positive-power, substitution and quotient rules those programs use and was not
 separately run, since this extraction writes no program.
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | H63-01 | `x^2 + y^2 = 1`, `W = 1 + e*x`, `W > 0` | `(1 - e^2)/W^2 = 1/W - e*D(y/W)`, `D` the circle derivative `x' = -y`, `y' = x` | expand `D(y/W) = (x*W + e*y^2)/W^2`; `W*(1 - e*x) = 1 - e^2*x^2`; `x^2 + y^2 = 1` | first half, mean reduction | shown · `squared_denominator_reduces_to_one_circle_derivative` |
 | H63-02 | `x^2 + y^2 = 1`, `W = 1 + e*x`, `W > 0` | `D(y/W) = (x + e)/W^2` | quotient rule on `y/W`; `x*W + e*y^2 = x + e*(x^2 + y^2)` | first half, closed form of the circle derivative | shown · `the_derivative_of_y_over_w_is_cos_plus_e_over_w_squared` |
@@ -134,7 +134,7 @@ trajectory. Reason: hand join read from note 185 section 3; derivative estimates
 The algebra H63-13 to H63-15 keeps only what follows once the smooth `j`-factor is granted.
 
 **D-LIMIT.** `p^3*d^(3/2)*omega -> K*(rho/(2*j))^(3/2)` in `C^8` as `p, d -> 0`, with `I -> 1`
-and `g -> 1`. Reason: asymptotic limits and `O`-notation, external analysis; chemlean has no
+and `g -> 1`. Reason: asymptotic limits and `O`-notation, external analysis; totum has no
 limit or `O`-calculus. H63-13 and H63-14 give the algebraic rewriting only.
 
 **D-GRONWALL.** Lemma A of the second-half leaf: the zeroth-order Gronwall bound, the Faà di
@@ -202,5 +202,5 @@ Kepler mean (D-MEAN), the zero-mean step (D-ZEROMEAN), the general eight-derivat
 (D-C8-ORDER), the frame rates (D-FRAME), the `C^8` limit (D-LIMIT), the flow-perturbation lemma
 (D-GRONWALL), the field and box premises (D-P0 to D-P3), the constant choice (D-CONST) and the
 chart identification (D-ALIGN) remain dropped, unweakened and unproved. The reverse traverse and
-the negative-`t` mirror do not belong to this child. No existing file was edited and no chemlean
+the negative-`t` mirror do not belong to this child. No existing file was edited and no totum
 program was written for this extraction. This is not a strict closure.

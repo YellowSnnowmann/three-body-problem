@@ -6,7 +6,7 @@ The obligation, in the task's words:
 > At the saddle `phi in pi Z`, `v = 0`, the slow field `phi' = v`, `v' = Lambda X Y1` has a fixed
 > point, so `D0 v_* = O(p^3)`.
 
-Program: [h7-shared-6-h-j-saddle-a2.chem.py](h7-shared-6-h-j-saddle-a2.chem.py). `uv run chemlean`
+Program: [h7-shared-6-h-j-saddle-a2.totum.py](h7-shared-6-h-j-saddle-a2.totum.py). `uv run totum`
 on it: `ok (8 theorems; resting 6 on assumptions)`. `--sorries` lists nothing. `uv run ruff check`
 and `uv run ruff format --check` on it: clean. The six "assumptions" are the `with given(...)`
 antecedents of six implication-shaped theorems; none is a `sorry`.
@@ -77,7 +77,7 @@ Only one consumer is listed.
 * [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md):
   **read in full** (500 lines), including the sources, joins, Section 5 (ii)/(iii), Section 12 and
   the checks. This is the consumer.
-* [h6-shared-join-36-h-j-saddle](h6-shared-join-36-h-j-saddle.md) and its `.chem.py`: **read in
+* [h6-shared-join-36-h-j-saddle](h6-shared-join-36-h-j-saddle.md) and its `.totum.py`: **read in
   full**, as the prior proof and the known-error check. Its conclusion agrees with this file. Its
   route expands the off-graph `T` term by term; this file takes the assembled on-graph route and is
   otherwise independent of it. No step is copied from it.
@@ -233,20 +233,20 @@ behind `(R)`:
 
 H-CLOSURE Section 6 lists this route as the minimal obligation `S_avg` / `ROWS`. Closing it with a
 uniformly bounded `O(p)` remainder would make this file strictly closed with no change to its proof.
-No new chemlean rule is needed: every checked step is exact algebra or an exact rational turn.
+No new totum rule is needed: every checked step is exact algebra or an exact rational turn.
 
 ## Checks run
 
 In `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h7-shared-6-h-j-saddle-a2.chem.py
+uv run totum three_bodies/leaves/h7-shared-6-h-j-saddle-a2.totum.py
 #   ok (8 theorems; resting 6 on assumptions), exit 0
-uv run chemlean --sorries three_bodies/leaves/h7-shared-6-h-j-saddle-a2.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-6-h-j-saddle-a2.totum.py
 #   ok (8 theorems; resting 6 on assumptions), exit 0; no sorry listed
-uv run ruff check three_bodies/leaves/h7-shared-6-h-j-saddle-a2.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-6-h-j-saddle-a2.totum.py
 #   All checks passed!, exit 0
-uv run ruff format --check three_bodies/leaves/h7-shared-6-h-j-saddle-a2.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-6-h-j-saddle-a2.totum.py
 #   1 file already formatted, exit 0
 ```
 
@@ -254,11 +254,11 @@ The six "assumptions" are the `given` antecedents of six theorems (a fixed point
 vanishing, a polynomial identity, a graph substitution, a row remainder bound, a scalar instance);
 none is a `sorry`, and no theorem rests on a sorry.
 
-For the consumer I also ran `uv run chemlean three_bodies/leaves/h4-k4-cnew-physical-per-circuit-impossible.chem.py`:
+For the consumer I also ran `uv run totum three_bodies/leaves/h4-k4-cnew-physical-per-circuit-impossible.totum.py`:
 exit 0, "not finished (24 theorems; resting 3 on sorry, 19 on assumptions)". The consumer's own
 saddle theorem passes inside that run; its three sorries are `S-SHIFT`, `S-ROWS` and the collecting
 theorem, none of which this file claims to close.
 
-`general_theorem.chem.py --sorries` was not run: this leaf edits no file that program imports.
-Only the two owned files were written; no other file was edited, chemlean was not touched, and
+`general_theorem.totum.py --sorries` was not run: this leaf edits no file that program imports.
+Only the two owned files were written; no other file was edited, totum was not touched, and
 nothing was committed.

@@ -1,22 +1,22 @@
 # s2-exit-margin-lipschitz: vectors feature retry
 
-Date: 2026-12-14. Feature under test: **vectors** at chemlean main `ba63d6b4`
+Date: 2026-12-14. Feature under test: **vectors** at totum main `ba63d6b4`
 (full hash `ba63d6b472512d7cc275e7849c7aa8d76eb9db83`, "Merge pull request #129 from
 tinyhumansai/gap-vectors"). Scope: only the exact vector norm / gradient / Cauchy-Schwarz
-micro-obligations of `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py` and its `.md`. The
+micro-obligations of `three_bodies/leaves/s2-exit-margin-lipschitz.totum.py` and its `.md`. The
 non-polynomial Taylor and multivariable mean-value step was not in scope. No hand proof counts.
 
-Read in the chemlean checkout: `docs/specs/vectors.md`, ADR 42
+Read in the totum checkout: `docs/specs/vectors.md`, ADR 42
 (`docs/adr/0042-vectors-as-scalar-formulas.md`), `docs/specs/exp-log.md`, ADR 36
 (`docs/adr/0036-exp-and-log-of-an-unknown.md`), the rules table and vector row of
 `docs/specs/language.md`, `docs/specs/intervals.md`, and `_is_plain` / `intervals._bound` at the
-named commit. Also read: this leaf's `.chem.py` and `.md`, and
+named commit. Also read: this leaf's `.totum.py` and `.md`, and
 `m1-extract-s2-exit-margin-lipschitz.md` (the `D-LAG` and `D-DIST` rows). No paper was read. The
 section 8 float run remains a guess and decides nothing.
 
 ## Result
 
-**CANDIDATE STRICT pending the chemlean follow-up PR, for the vector micro-obligations only. Not
+**CANDIDATE STRICT pending the totum follow-up PR, for the vector micro-obligations only. Not
 promoted strict. The child is not closed.**
 
 - The nine original theorems, their hypotheses, and the one `sorry` are kept unchanged (the
@@ -29,28 +29,28 @@ promoted strict. The child is not closed.**
   formulas **and** the multivariable mean-value inequality); the vector feature reaches only its
   exact norm algebra, not the derivative identification or the analytic step.
 - The child stays proved-conditional and non-strict: 17 theorems, resting 1 on `sorry`, 7 on
-  assumptions. Counts of sorries and strict closures in the audit files, parents, chemlean, and
+  assumptions. Counts of sorries and strict closures in the audit files, parents, totum, and
   config were not changed.
 
-## Chemlean version and exact outputs
+## Totum version and exact outputs
 
-The editable checkout `../chemlean` is at `ba63d6b4`; its only working-tree entry is the
+The editable checkout `../totum` is at `ba63d6b4`; its only working-tree entry is the
 untracked `.claude/worktrees/`, not code. Commands run from
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
+$ uv run totum three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
-  three_bodies/leaves/s2-exit-margin-lipschitz.chem.py:92: theorem 'the_gradient_bound_and_the_mean_value_inequality'
+$ uv run totum --sorries three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
+  three_bodies/leaves/s2-exit-margin-lipschitz.totum.py:92: theorem 'the_gradient_bound_and_the_mean_value_inequality'
     to show: calculus by hand in the md: gradient of E_pair and of |r x v|^2 on the box, then |F(x) - F(c)| <= sup |grad F| |x - c| along the segment, which lies in the convex box
 exit=0
 
-$ uv run chemlean --proofs /tmp/s2-exit-margin-lipschitz-ba63-proofs.json three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
+$ uv run totum --proofs /tmp/s2-exit-margin-lipschitz-ba63-proofs.json three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (17 theorems; resting 1 on sorry, 7 on assumptions)
 /tmp/s2-exit-margin-lipschitz-ba63-proofs.json: ok (16 theorems about every case, checked again)
 exit=0
 ```
@@ -109,7 +109,7 @@ compile to scalar formulas and need no new checker step (ADR 42).
 ## The exact sorry, and why vectors cannot remove it
 
 The only `sorry` is `the_gradient_bound_and_the_mean_value_inequality` at
-`three_bodies/leaves/s2-exit-margin-lipschitz.chem.py:90`. It stands for two joined things:
+`three_bodies/leaves/s2-exit-margin-lipschitz.totum.py:90`. It stands for two joined things:
 
 1. the **gradient formulas** for `E_pair` and for `|r x v|^2` on the box;
 2. `|F(x) - F(c)| <= sup |grad F| |x - c|` along the segment, which lies in the convex box.
@@ -124,11 +124,11 @@ Neither is reachable with vectors at `ba63d6b4`:
   the bound. Fresh refusals at `ba63d6b4` (probes in `/tmp/s2probe/`):
 
 ```
-$ uv run chemlean /tmp/s2probe/mvtrefuse.chem.py
-/tmp/s2probe/mvtrefuse.chem.py:9: error: the function has to be a polynomial in unknowns
+$ uv run totum /tmp/s2probe/mvtrefuse.totum.py
+/tmp/s2probe/mvtrefuse.totum.py:9: error: the function has to be a polynomial in unknowns
 exit=1
-$ uv run chemlean /tmp/s2probe/boundrefuse.chem.py
-/tmp/s2probe/boundrefuse.chem.py:9: error: the upper bound has to be a polynomial in unknowns
+$ uv run totum /tmp/s2probe/boundrefuse.totum.py
+/tmp/s2probe/boundrefuse.totum.py:9: error: the upper bound has to be a polynomial in unknowns
 exit=1
 ```
 
@@ -147,15 +147,15 @@ and the two refusals before touching the target. The target's own fresh runs are
 commands above.
 
 ```
-$ uv run chemlean /tmp/s2probe/vec.chem.py
-/tmp/s2probe/vec.chem.py: ok (5 theorems)
-$ uv run chemlean --proofs /tmp/s2probe-vec-proofs.json /tmp/s2probe/vec.chem.py
+$ uv run totum /tmp/s2probe/vec.totum.py
+/tmp/s2probe/vec.totum.py: ok (5 theorems)
+$ uv run totum --proofs /tmp/s2probe-vec-proofs.json /tmp/s2probe/vec.totum.py
 /tmp/s2probe-vec-proofs.json: ok (5 theorems about every case, checked again)
-$ uv run chemlean /tmp/s2probe/floorgrad.chem.py
-/tmp/s2probe/floorgrad.chem.py: ok (1 theorems)
-$ uv run chemlean /tmp/s2probe/vec10.chem.py
-/tmp/s2probe/vec10.chem.py: ok (2 theorems; resting 1 on assumptions)
-$ uv run chemlean --proofs /tmp/s2probe-vec10-proofs.json /tmp/s2probe/vec10.chem.py
+$ uv run totum /tmp/s2probe/floorgrad.totum.py
+/tmp/s2probe/floorgrad.totum.py: ok (1 theorems)
+$ uv run totum /tmp/s2probe/vec10.totum.py
+/tmp/s2probe/vec10.totum.py: ok (2 theorems; resting 1 on assumptions)
+$ uv run totum --proofs /tmp/s2probe-vec10-proofs.json /tmp/s2probe/vec10.totum.py
 /tmp/s2probe-vec10-proofs.json: ok (2 theorems about every case, checked again)
 ```
 
@@ -167,7 +167,7 @@ split them into the checked square identity plus the checked Cauchy-Schwarz and 
 ## Remaining joins and blockers, recorded explicitly
 
 - `D-MVT`: the multivariable mean value inequality on the convex box, and `C^1` where gaps are at
-  least `d`. Outside chemlean. **Blocks the child; the `sorry` stands for it.**
+  least `d`. Outside totum. **Blocks the child; the `sorry` stands for it.**
 - `D-GRAD`: the gradient formulas are derivatives by hand. The exact squared-norm algebra is now
   checked in `the_floor_gradient_squared_norm` and `the_pair_energy_gradient_squared_norm`, but
   the identification with the derivative is not. **Blocks the child.**
@@ -184,16 +184,16 @@ split them into the checked square identity plus the checked Cauchy-Schwarz and 
   algebra.
 - `D-FLOAT`, `D-SCOPE`: the section 8 float run is a guess; section 7 (one launch, M1 open) is
   scope, not an implication.
-- Source joins: `the_end_state.chem.py` does not define a vector margin; the margin vector is a
+- Source joins: `the_end_state.totum.py` does not define a vector margin; the margin vector is a
   reading of the task text. The pair-floor reading of `s_ij, n_ij, k_ij` is a join. No source was
   read for this retry.
 
 ## Status
 
-The vector micro-obligations are **CANDIDATE STRICT pending the chemlean follow-up PR**: they are
+The vector micro-obligations are **CANDIDATE STRICT pending the totum follow-up PR**: they are
 machine-checked at `ba63d6b4` and re-checked by the second checker, but nothing is promoted strict
 until that PR. The child is **not** closed and stays proved-conditional and non-strict; the one
-`sorry` at line 92 is unchanged. Files touched: the target `.chem.py` (eight theorems appended and
+`sorry` at line 92 is unchanged. Files touched: the target `.totum.py` (eight theorems appended and
 one pre-existing line wrapped), the target `.md` (counts and the vector join statements updated,
 section 9 added), and this retry file. No other file was touched; counts of sorries and strict
-closures in the audit files, parents, other leaves, chemlean, and config are unchanged.
+closures in the audit files, parents, other leaves, totum, and config are unchanged.

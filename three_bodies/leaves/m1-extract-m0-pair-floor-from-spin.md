@@ -9,17 +9,17 @@ is not eligible and why. It claims no strict closure and does not close `M0`.
 ## Sources read
 
 - [`m0-pair-floor-from-spin.md`](m0-pair-floor-from-spin.md) and
-  [`m0-pair-floor-from-spin.chem.py`](m0-pair-floor-from-spin.chem.py), the whole child.
+  [`m0-pair-floor-from-spin.totum.py`](m0-pair-floor-from-spin.totum.py), the whole child.
 - [`notes/41-b-matched-limits.md`](../notes/41-b-matched-limits.md) sections 1 and 2, the source the
   child names for the tide step J2. The note derives `|U| <= 16a/R^3` by hand integration and
-  `|e'| <= H/R^2`; it is a cited hand source, not a chemlean program.
+  `|e'| <= H/R^2`; it is a cited hand source, not a totum program.
 - [`m1-micro-inventory.md`](m1-micro-inventory.md), which records the child's status:
   "M0 leaf; non-strict".
 - `LEAF_B.md` row `M0`.
 - The child's two `not read` sources (Goldstein/Whittaker, note 89) were not opened; nothing rests
   on them.
 
-No other leaf was opened. The child is `proved-conditional`: the algebra is in chemlean (6
+No other leaf was opened. The child is `proved-conditional`: the algebra is in totum (6
 theorems checked, resting 4 on assumptions), and the tide bound, the caller's bound `M`, and the
 hypothesis `eps <= 0` sit outside the proof.
 
@@ -38,7 +38,7 @@ corrected lemma plus the two downstream uses it feeds:
 > state with distance `d` exists.
 
 The coverage map at the end shows every case. Eligible rows are self-contained real-algebra, order,
-substitution, and exact-rational steps that the current chemlean already proves or reproduces by the
+substitution, and exact-rational steps that the current totum already proves or reproduces by the
 same one-step rule. The vector Lagrange identity and its equality case, the tide bound, the
 integration over the excursion, the caller-supplied `M`, the dynamical hypothesis `eps <= 0`, and
 the strict claim as originally written are DROPPED.
@@ -132,9 +132,9 @@ antecedents and the floor.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D-LAG1 | the Lagrange identity `|q x u|^2 + (q.u)^2 = r^2 |u|^2` and its scalar shadow `s^2 <= r^2 |u|^2` | unproved read-only join: chemlean has no vectors or cross product here. The rows take `s2<=r^2*u2` as an explicit antecedent, never derive it |
+| D-LAG1 | the Lagrange identity `|q x u|^2 + (q.u)^2 = r^2 |u|^2` and its scalar shadow `s^2 <= r^2 |u|^2` | unproved read-only join: totum has no vectors or cross product here. The rows take `s2<=r^2*u2` as an explicit antecedent, never derive it |
 | D-LAG2 | the equality case `s^2 = r^2|u|^2` iff `q.u = 0`, needed for the `q.u=0` half of (c) both ways | unproved read-only join to the same vector identity (`s^2 = r^2 u^2 - (q.u)^2`). Only the scalar direction M0F-20..M0F-22 survives |
-| D-TIDE | the tide step `|s'| <= r|U|` and `|U| <= 16a/R^3` (J2) | cited source plus read join plus external analysis: `|U|` is a hand integral of the third-body field in note 41 section 1, and `|s'|` is a cross-product derivative inequality. Nothing here is a chemlean step |
+| D-TIDE | the tide step `|s'| <= r|U|` and `|U| <= 16a/R^3` (J2) | cited source plus read join plus external analysis: `|U|` is a hand integral of the third-body field in note 41 section 1, and `|s'|` is a cross-product derivative inequality. Nothing here is a totum step |
 | D-INTEGRAL | the passage from `|s'| <= M` to the pointwise floor `|s(t)| >= |s0| - M T` (J3): integration of `s'` over the excursion and the reverse triangle inequality | external analysis (a definite integral and a supremum bound over a time interval); the reverse triangle over an interval is not a one-step finite algebra obligation. M0F-25/M0F-26 take `sn>=a` as an explicit antecedent |
 | D-CALLER | the bound `M` on `16a^2/R^3` (or on its integral) "supplied by the caller", with note 41's `R>S` giving `M=16a^2/S^3` | structural caller input and a cited reading of note 41; no finite algebra implication produces `M` |
 | D-DYN-EPS | that `eps <= 0` holds, and its persistence over the excursion | the child states this is a hypothesis, not derived; it is the pair's two-body energy and drifts in the three-body orbit. Dynamical/external analysis, and a separate statement if needed over time |
@@ -153,6 +153,6 @@ corrected floor (a) and its strict form (b) are fully covered by scalar rows giv
 bound; the equality condition (c) is covered only on its `eps=0` side, the `q.u=0` side being the
 vector join D-LAG2. The spin floor's distance conclusion is covered given the pointwise spin floor,
 which the tide supplies only through D-TIDE and D-INTEGRAL. The hypothesis `eps<=0`, the tide rate
-`M`, and the Lagrange bound remain open, unweakened. No existing file was edited and no chemlean
-program was written for this extraction. `--sorries` on `general_theorem.chem.py` is unchanged; the
+`M`, and the Lagrange bound remain open, unweakened. No existing file was edited and no totum
+program was written for this extraction. `--sorries` on `general_theorem.totum.py` is unchanged; the
 child's own file reports `ok (6 theorems; resting 4 on assumptions)` with no `sorry`.

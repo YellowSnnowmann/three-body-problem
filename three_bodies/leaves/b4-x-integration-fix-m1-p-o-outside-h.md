@@ -4,7 +4,7 @@ Group **x-integration**. Closes M1 outside the polar band and nodes P and O on u
 only. Residuals `x-integration-r52..r57, r61..r72, r75..r80` (24 of the audit's 99). `r58..r60`
 (M2) and `r73..r74` (o3, o4) belong to other groups and are left to them.
 
-Program: `b4-x-integration-fix-m1-p-o-outside-h.chem.py` (32 theorems; 11 on `sorry`).
+Program: `b4-x-integration-fix-m1-p-o-outside-h.totum.py` (32 theorems; 11 on `sorry`).
 Status: **proved-conditional**. `strict_closed = false`. No node is closed.
 
 ## 0. What this pass changes, and why it is not the first attempt again
@@ -220,7 +220,7 @@ must agree on; it does not prove any leaf.
 ## 10. Checks run
 
 ```
-$ uv run chemlean three_bodies/leaves/b4-x-integration-fix-m1-p-o-outside-h.chem.py
+$ uv run totum three_bodies/leaves/b4-x-integration-fix-m1-p-o-outside-h.totum.py
 residuals covered: 24 of the task's 24 (r52-r57, r61-r72, r75-r80)
 supersession: 10 citations re-carried by the ten groups' leaves
 retired from D's path: summable-loss, switch-count, gate, 188-level F
@@ -228,9 +228,9 @@ M1: margin iff diameter; drags Q_II and node A (open)
 P: rates -3/-3/2/-1/2; P2 first rung S>6; P3 floor a(1-e)
 O: peaks 3/4<=betaM<=1; HN2 width route; entry (S') open
 none of the 24 residuals is an unconditional closure
-three_bodies/leaves/b4-x-integration-fix-m1-p-o-outside-h.chem.py: not finished (32 theorems; resting 11 on sorry)
+three_bodies/leaves/b4-x-integration-fix-m1-p-o-outside-h.totum.py: not finished (32 theorems; resting 11 on sorry)
 
-$ uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-m1-p-o-outside-h.chem.py
+$ uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-m1-p-o-outside-h.totum.py
 ... not finished (32 theorems; resting 11 on sorry)
   to show: Q_II ...  (11 named gaps, section 7)
 

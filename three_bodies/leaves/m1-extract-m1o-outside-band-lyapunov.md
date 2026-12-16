@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `m1o-outside-band-lyapunov` of parent `M1` in [`LEAF_B.md`](../LEAF_B.md). It is read-only:
 this file is new, no existing leaf, program or ledger is edited, and no proof program is
-written. It extracts only elementary obligations that current chemlean could check as exact
+written. It extracts only elementary obligations that current totum could check as exact
 algebra, order, substitution or quotient/remainder. Nothing here closes `m1o`, `M1`, `M`, `B`,
 `H` or `D`, and no row is a self-declared strict closure.
 
@@ -12,7 +12,7 @@ algebra, order, substitution or quotient/remainder. Nothing here closes `m1o`, `
 - [`m1o-outside-band-lyapunov.md`](m1o-outside-band-lyapunov.md): read in full. Section 0 is the
   lemma as stated; section 1 says it is ill-posed; section 2 is Theorem A; section 3 is
   Proposition B; sections 4 and 5 are OS1 and OS2; section 6 is the corrected statement.
-- [`m1o-outside-band-lyapunov.chem.py`](m1o-outside-band-lyapunov.chem.py): read in full. Three
+- [`m1o-outside-band-lyapunov.totum.py`](m1o-outside-band-lyapunov.totum.py): read in full. Three
   named `sorry`s (`budget_is_exhausted_for_every_budget`,
   `invariant_circle_exists_in_the_trip_map`, `exact_start_lies_on_such_a_set`). The only proved
   theorems are the finite grid (`bounded_trips_exhaust_any_eta_budget`), the integer dimension
@@ -199,5 +199,5 @@ membership of the rational start. Its eligible rows are exactly the finite algeb
 Theorem A (a per-trip positive floor and an Archimedean budget over exact rationals) and of
 Proposition B (telescoping and the triangle bound). These two statements are the leaf's own
 proved residue; the ledger does not add to them and does not close anything. `--sorries` on
-`general_theorem.chem.py` is unchanged. No strict closure is claimed. No float and no source
+`general_theorem.totum.py` is unchanged. No strict closure is claimed. No float and no source
 enters.

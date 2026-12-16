@@ -2,7 +2,7 @@
 
 Leaf of [LEAF_B.md](../../LEAF_B.md) (branch H4, closing into K8), kind textbook
 (tractability 3/5). Program:
-[h4-k8-topology-mayer-vietoris-read.chem.py](h4-k8-topology-mayer-vietoris-read.chem.py).
+[h4-k8-topology-mayer-vietoris-read.totum.py](h4-k8-topology-mayer-vietoris-read.totum.py).
 
 It supplies the "region between two curves" / component-count step of h42
 `Claim` step 1, r2-g3-annulus-embedding-extends step 4, and h43 / G4.
@@ -89,7 +89,7 @@ the lemma's conclusion — three components, rank `2` — is proved.
   siblings `h4-k8-topology-read-mayer-vietoris-two-curves`,
   `h4-k8-topology-two-curves-three-components`,
   `h4-k8-topology-sphere-jordan-read`,
-  `h4-k8-topology-read-jordan-winding-essential-separation`; chemlean
+  `h4-k8-topology-read-jordan-winding-essential-separation`; totum
   `docs/specs/language.md`.
 - **Not read, not used.** Schoenflies, Thomassen, Hatcher 2B.3 (invariance of
   domain), Alexander duality, the smooth-Jordan route, the graph-separation
@@ -440,19 +440,19 @@ which is reproduced here rather than cited.
 
 ## 16. Sorries, joins and checks
 
-- **No `sorry`** in the program and none in the words above. chemlean cannot
+- **No `sorry`** in the program and none in the words above. totum cannot
   state a group, a component, a functor, continuity or compactness, so the
   topology is not in the program; the program checks only the scalar/real
   arithmetic the proof uses (indices, the count `c − 1 = 2 ⇒ c = 3`, the
   subdivision ratio, the cone cancellation, the halving lengths).
 - **Checks (exact output).**
-  - `uv run chemlean three_bodies/leaves/h4-k8-topology-mayer-vietoris-read.chem.py`
+  - `uv run totum three_bodies/leaves/h4-k8-topology-mayer-vietoris-read.totum.py`
     -> `ok (12 theorems; resting 9 on assumptions)`, exit 0 (re-run this pass).
-  - `uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-mayer-vietoris-read.chem.py`
+  - `uv run totum --sorries three_bodies/leaves/h4-k8-topology-mayer-vietoris-read.totum.py`
     -> the same line, and no `sorry` listed (0 sorries).
-  - `uv run ruff check three_bodies/leaves/h4-k8-topology-mayer-vietoris-read.chem.py`
+  - `uv run ruff check three_bodies/leaves/h4-k8-topology-mayer-vietoris-read.totum.py`
     -> `All checks passed!`; `uv run ruff format --check ...` -> `1 file already formatted`.
   - The credited Hatcher statements were re-fetched and matched against the
     source text this pass; the exact lines are quoted in Section 0.
-  - `general_theorem.chem.py` was not run: this leaf edits no file it uses.
+  - `general_theorem.totum.py` was not run: this leaf edits no file it uses.
 - **No float run.** No number here is a float result.

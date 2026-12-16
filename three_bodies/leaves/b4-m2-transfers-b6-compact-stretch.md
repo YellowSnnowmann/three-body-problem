@@ -3,8 +3,8 @@
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md), residual ids **m2-transfers-r12** (the orbit carry
 across one compact stretch) and **m2-transfers-r13** (the level-uniform psi). Kind: new math
 (orbit-level carry) plus an impossibility. Program:
-[b4-m2-transfers-b6-compact-stretch.chem.py](b4-m2-transfers-b6-compact-stretch.chem.py)
-(20 theorems, **no `sorry`**; run `uv run chemlean` and `--sorries` on it).
+[b4-m2-transfers-b6-compact-stretch.totum.py](b4-m2-transfers-b6-compact-stretch.totum.py)
+(20 theorems, **no `sorry`**; run `uv run totum` and `--sorries` on it).
 
 **Status: proved-conditional.** Both residuals are settled, in exact arithmetic: r12's orbit-level
 content is an inequality (a loss), and r13 is the impossibility. The first pass left
@@ -303,14 +303,14 @@ Commands:
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b6-compact-stretch.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b6-compact-stretch.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b6-compact-stretch.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b6-compact-stretch.totum.py
 ```
 
 Both report `ok (20 theorems; resting 20 on assumptions)`. `--sorries` lists **nothing** (no
 `sorry`). The "resting on assumptions" are the `given` hypotheses of each theorem.
 
-**Checked by chemlean, no sorry:** the kinetic split (A1); the energy split residual (A2); the margin
+**Checked by totum, no sorry:** the kinetic split (A1); the energy split residual (A2); the margin
 formula (A3); `T_k <= T` (A4); the energy bound (A5); the far-kinetic difference bound (A6); the
 crossing identity (X) (B1); the compact-stretch carry (B2); the level constant (B2b); the positivity
 condition (B3); the additive drift and its negativity (B4, B5); the nearest-gap bound (C1); the

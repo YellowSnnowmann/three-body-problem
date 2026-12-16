@@ -4,8 +4,8 @@ Group `s1-excursions`, residual **s1-excursions-r14** (inventory line "exact J =
 Node **S1**. Kind: **impossibility**. Strategy **C** (finite-order certificates and the
 excursion boundary handoff).
 
-Program: `b4-s1-excursions-b4-cert-tangency-decision.chem.py`
-(run `uv run chemlean FILE` and `uv run chemlean --sorries FILE`).
+Program: `b4-s1-excursions-b4-cert-tangency-decision.totum.py`
+(run `uv run totum FILE` and `uv run totum --sorries FILE`).
 
 **Status: proved-conditional.** The lemma is a disjunction, and it is settled by its **second
 branch (b)**: no finite **open** test (and no finite-order expansion) recognises the true-flow
@@ -61,15 +61,15 @@ finite-**open** class (open tests and finite-order expansions), which is exactly
 
 | Source | Read? | Used for |
 | --- | --- | --- |
-| `c1-a4-tangency-class-has-no-open-certificate.md`, `.chem.py` | **read in full** | the scaling law `mu(s_lam x) = lam mu(x)`, the open-test obstruction, non-emptiness, the rational-point open question |
-| `b4-s1-excursions-b4-compact-tangency-no-open-test.md` (r27), `.chem.py` | **read in full** | the solution-set route that removes the ODE sorry; `int T_d = empty`; the rigid Lagrange triangle; **this leaf extends it to the equality set** |
+| `c1-a4-tangency-class-has-no-open-certificate.md`, `.totum.py` | **read in full** | the scaling law `mu(s_lam x) = lam mu(x)`, the open-test obstruction, non-emptiness, the rational-point open question |
+| `b4-s1-excursions-b4-compact-tangency-no-open-test.md` (r27), `.totum.py` | **read in full** | the solution-set route that removes the ODE sorry; `int T_d = empty`; the rigid Lagrange triangle; **this leaf extends it to the equality set** |
 | `b4-s1-excursions-rational-tangency-decision.md` (r14) | **read in full** | the two readings; the stratum decision (Theorem 1) and the off-strata reduction (Theorem 2) |
 | `s1-degenerate-torque-and-high-eccentricity.md` §2–5 | **read** | the finite-order regress ("no finite order closes the band"), the "exact equality has no support" verdict |
 | `b4-s1-excursions-failure-set.md` (r28) §3 | **read** | the four classes HIT / NOHIT / B_strict / `T_d` and the partition |
-| `b4-s1-excursions-b4-cert-s1-assembly.md`/`.chem.py` (line 304) | **read** | the interface this leaf fills for r14 |
+| `b4-s1-excursions-b4-cert-s1-assembly.md`/`.totum.py` (line 304) | **read** | the interface this leaf fills for r14 |
 | `CORE-c3-p2.md` §81–98 | **read** | the computable-separation paradigm |
 | `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md`, `B-NONH-AUDIT.md` §3 (r10–r28) | **read** | the tree, the status words, the residual index |
-| chemlean `docs/specs/language.md`, `sorry.md` | **read** | the language and `sorry` |
+| totum `docs/specs/language.md`, `sorry.md` | **read** | the language and `sorry` |
 | any ODE text; any Kepler text; GMPS; Pila–Wilkie; Herman; Chenciner and Montgomery | **not read** | named for orientation only; nothing rests on them |
 
 Nothing here rests on a source that was only quoted. No float run: every number in the program is
@@ -259,7 +259,7 @@ leaf's business, not a failure of S1.
    `{s_lam x : |lam - 1| < delta}`, since `|s_lam x - x| = sqrt((lam-1)^2 |q|^2 + (lam^(-1/2)-1)^2
    |v|^2) -> 0`. The program checks the exact distance formula; the "for every `r` there is a
    `delta`" passage is the join. Used by Theorem N. A statement about *open* sets cannot be a closed
-   chemlean theorem.
+   totum theorem.
 3. **`J-def` (reading).** The solution-set reading of `mu`, `HIT`, `B_strict`, `E` (§2) is the
    reading fixed here; under the ODE uniqueness that is true for this field it is the earlier
    definition.
@@ -302,13 +302,13 @@ leaf's business, not a failure of S1.
 ## 10. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-cert-tangency-decision.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-tangency-decision.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-cert-tangency-decision.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-tangency-decision.totum.py
 ```
 
 Exact results, 2026-12-13, in the worktree `leaf-b-leaves` (branch `leaf-b-leaves`; no commit):
 
-- `uv run chemlean ...`: prints
+- `uv run totum ...`: prints
   `the tangency decision: the impossibility holds (no open test), exact on strata`, then
   `not finished (33 theorems; resting 5 on sorry, 14 on assumptions)`.
 - `--sorries` lists exactly **two** named `sorry`s: `solutions_of_the_newton_field_from_a_start_are_unique`
@@ -319,4 +319,4 @@ Exact results, 2026-12-13, in the worktree `leaf-b-leaves` (branch `leaf-b-leave
   list: the impossibility rests on no `sorry`.
 - `uv run ruff check ...`: `All checks passed!`; `uv run ruff format --check ...`: `1 file already
   formatted`.
-- `general_theorem.chem.py` was **not** touched, so its `--sorries` list is unchanged (not re-run).
+- `general_theorem.totum.py` was **not** touched, so its `--sorries` list is unchanged (not re-run).

@@ -1,7 +1,7 @@
 # A generic rational start has a Zariski-dense orbit (c4-t3, S2, lemma 6)
 
 Serves core problem c4-t3 (T3), strategy S2. Program:
-[c4-t3-s2-l6-generic-rational-start-is-zariski-dense.chem.py](c4-t3-s2-l6-generic-rational-start-is-zariski-dense.chem.py).
+[c4-t3-s2-l6-generic-rational-start-is-zariski-dense.totum.py](c4-t3-s2-l6-generic-rational-start-is-zariski-dense.totum.py).
 
 ## Status
 

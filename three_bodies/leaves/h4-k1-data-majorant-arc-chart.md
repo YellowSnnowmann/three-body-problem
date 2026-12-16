@@ -2,7 +2,7 @@
 
 Lemma `h4-k1-data-majorant-arc-chart`, kind computation (tractability 3/5). It supplies the chart
 interface for N0 and S4a after the Cartesian one-shot construction.
-Program: [h4-k1-data-majorant-arc-chart.chem.py](h4-k1-data-majorant-arc-chart.chem.py).
+Program: [h4-k1-data-majorant-arc-chart.totum.py](h4-k1-data-majorant-arc-chart.totum.py).
 
 **Status: proved-conditional, not strictly closed.** The outer chart, both directions (F) and (I),
 the inner/contract dictionary, and the constants below are proved here on the explicit arc set `A`.
@@ -439,11 +439,11 @@ remain conditional inputs, and no second agent has checked the whole argument.
 
 Run
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-majorant-arc-chart.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-majorant-arc-chart.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-majorant-arc-chart.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-majorant-arc-chart.totum.py
 
 The program checks the exact scalar algebra of the band ratio `9`, the thresholds, the coefficient
 simplifications `C_A=513/5`, `C_sin=2803/20+24sqrt2 C_e`, `C_nu=6927/10+52sqrt2 C_e`, and the inverse
 weight identities. It does not pretend that finite samples prove the hand estimates. No float run is
-used. Full-repository tests, ruff and `general_theorem.chem.py --sorries` are left to the final judge;
+used. Full-repository tests, ruff and `general_theorem.totum.py --sorries` are left to the final judge;
 only the two assigned files were written.

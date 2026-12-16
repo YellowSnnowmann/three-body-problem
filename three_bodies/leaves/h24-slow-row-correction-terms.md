@@ -4,7 +4,7 @@ Status: **proved-conditional**. Every number in the statement is shown.
 Two joins are made by reading and are listed below. One of them, that
 no other term of relative order p^4 exists, is a `sorry` in the program.
 
-Program: [h24-slow-row-correction-terms.chem.py](h24-slow-row-correction-terms.chem.py).
+Program: [h24-slow-row-correction-terms.totum.py](h24-slow-row-correction-terms.totum.py).
 It runs clean, and `--sorries` lists exactly one item, the join above.
 
 ## Joins made by reading, and sources
@@ -18,7 +18,7 @@ Sources, with read status:
   cross-check. The program re-derives the Kepler means and does not use them.
 - [b_polar_averages.py](../b_polar_averages.py). **Read, and run.** It gives
   5/16 for (4). The two first means of the statement are also in
-  [b_polar_torque.chem.py](../b_polar_torque.chem.py).
+  [b_polar_torque.totum.py](../b_polar_torque.totum.py).
 - Note 101 (the rows of (2)). **Not re-read.** Quoted from note 183.
 - No outside paper is used.
 

@@ -7,7 +7,7 @@ sibling of [b4-o-oscillatory-cycle-checker](b4-o-oscillatory-cycle-checker.md) (
 substrate), [b4-o-oscillatory-cycle-drift](b4-o-oscillatory-cycle-drift.md) (the excursion floor)
 and [b4-o-oscillatory-cycle-pair-histories](b4-o-oscillatory-cycle-pair-histories.md) (the pair
 bookkeeping, whose sorry `the_ungated_transition_certificate_is_not_shown` is exactly this
-obligation). Program: `b4-o-oscillatory-cycle-saturated-cover.chem.py`.
+obligation). Program: `b4-o-oscillatory-cycle-saturated-cover.totum.py`.
 
 **Status: reduced, with a conditional refutation of the statement as posed.** Three things are
 shown in full, by hand, with no `sorry` and no open reduction:
@@ -66,7 +66,7 @@ Hand joins (no program checks them; program names in brackets):
   number). Standard; used at Proposition 2.
 
 A float run is a guess and not a proof. This leaf runs none; the program uses exact fractions only.
-No chemlean rule was changed.
+No totum rule was changed.
 
 ## 1. The statement, and what it gets wrong
 
@@ -133,7 +133,7 @@ satisfy T2 with any `d > 0`.
 
 *Proof.* `|r_ij|^2 >= 0` everywhere, so the interval lower bound of `|r_ij|^2` over `W'` is at most
 its value `0` at the collision: `lo(|r_ij|^2)(W') <= 0`. T2 requires `lo(|r_ij|^2)(W') > d^2`. With
-`d > 0`, `d^2 > 0`, so `lo(|r_ij|^2)(W') > 0`, a contradiction. QED. (chemlean
+`d > 0`, `d^2 > 0`, so `lo(|r_ij|^2)(W') > 0`, a contradiction. QED. (totum
 `a_strict_floor_is_positive`, `the_floor_bound_is_above_zero_for_every_d`.)
 
 **Proposition 1' (unconditional form).** If `Q ∩ Sigma_c ≠ ∅`, then no finite box cover of `Q`
@@ -162,7 +162,7 @@ exit on the compact passage).
 (the complement of `Sigma_c`). On each `B_j ⊂ U` the passage `P` is well-defined, finite, and
 transversal, and the gaps stay `> 0`; the validated-flow interface (J-Q, T1 to T6) produces the
 certificate for `B_j`. The union is a finite cover of `Q` with T1 to T6. (i) `=>` (ii) is
-Proposition 1' (contrapositive). QED. (chemlean
+Proposition 1' (contrapositive). QED. (totum
 `a_box_inside_the_separation_ball_avoids_the_collision_set`, `the_separation_margin_is_positive`.)
 
 So **HN2 = "the phase-saturated re-entry set misses the collision set."** This is a
@@ -177,7 +177,7 @@ dynamical fact (section 5).
 *Proof.* Cover the phase circle `T^1` (length 1) by `N` boxes of diameter `ell`. Since the cover
 contains the circle, `N ell >= 1`; with `ell = 1/2` this forces `N >= 2`, and in general
 `N >= 1/ell`. So a single box never covers a phase circle, and the certificate must be uniform in
-the phase unless the phase is pinned. QED. (chemlean
+the phase unless the phase is pinned. QED. (totum
 `a_finite_cover_of_the_circle_has_total_length_at_least_one`,
 `the_cover_count_is_at_least_one_over_the_diameter`.)
 
@@ -220,10 +220,10 @@ drift leaf and the compact-passage floor of the certificate. Then every gap on e
 with a constant free of the peak `B` and valid in the parabolic limit `B = infinity`.
 
 *Proof.* On the excursion, the drift leaf gives `q >= q0 - L_S` with `L_S = C_q S1^(-3/2)`
-**free of `B`**, `q0 >= d + mu0`, and `L_S < mu0`; hence `q > d` (chemlean
+**free of `B`**, `q0 >= d + mu0`, and `L_S < mu0`; hence `q > d` (totum
 `the_excursion_floor_is_peak_free`). On the compact passage, the certificate gives all gaps `> d`
 with a margin from T2 and T5. The whole trip's gaps are `min` of the two, both `> d`, so the trip
-floor is `> d` (chemlean `the_whole_trip_floor_is_the_smaller_of_the_two`). Every constant is
+floor is `> d` (totum `the_whole_trip_floor_is_the_smaller_of_the_two`). Every constant is
 `C_q S1^(-3/2)`, `theta_S`, or the certificate margin, none containing `B`; the parabolic leg is the
 case `B = infinity`, where the drift integrals converge (drift leaf section 1) and the same floor
 holds. QED.
@@ -235,7 +235,7 @@ and nothing else.
 ## 8. Verdict, and what is left
 
 **Status: reduced, with a conditional refutation of the statement as posed.** Shown by hand, with
-the arithmetic checked exactly in chemlean:
+the arithmetic checked exactly in totum:
 
 * Proposition 1, 1': the T2 obstruction. A box containing a colliding orbit cannot carry the strict
   floor;
@@ -267,12 +267,12 @@ rule ("no `sorry`, no read-only join, no open reduction"), `strict_closed = fals
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-cycle-saturated-cover.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-cycle-saturated-cover.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-cycle-saturated-cover.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-cycle-saturated-cover.totum.py
 ```
 
 First command: prints the result line, then `not finished (19 theorems; resting 6 on sorry, 14 on
 assumptions)` — the 6 being the five `sorry` theorems of section 8 plus the assembly that uses them.
 Second command lists exactly those five. No float run is used; every source is named with its
-read/quoted status in the table above. Ruff, pytest and the `--sorries` of `general_theorem.chem.py`
+read/quoted status in the table above. Ruff, pytest and the `--sorries` of `general_theorem.totum.py`
 belong to the final judge and were not run here.

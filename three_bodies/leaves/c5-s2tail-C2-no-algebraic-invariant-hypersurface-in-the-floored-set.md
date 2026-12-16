@@ -2,8 +2,8 @@
 
 Serves node S2 of `LEAF_B.md`, strategy C (what finite certificates can exist for the compact tail).
 Kind: reduction plus a corrected statement. Program:
-`c5-s2tail-C2-no-algebraic-invariant-hypersurface-in-the-floored-set.chem.py`
-(`uv run chemlean FILE`, then `--sorries`). It runs clean: 16 theorems, 5 resting on `sorry`.
+`c5-s2tail-C2-no-algebraic-invariant-hypersurface-in-the-floored-set.totum.py`
+(`uv run totum FILE`, then `--sorries`). It runs clean: 16 theorems, 5 resting on `sorry`.
 
 **Status: reduced.** The lemma as worded is ill-posed in four places (section 1). The corrected
 lemma, Q-C2, is **not proved and not refuted**. This round adds three things to the first attempt.
@@ -49,7 +49,7 @@ lemma, Q-C2, is **not proved and not refuted**. This round adds three things to 
 | J7. The mass Laplacian of a translation-invariant function is the Laplacian on the centre-of-mass space | **hand**, section 4.4, three lines. The program checks `Lap_m I = 8 = 2 * 4` as a consistency test. |
 | Q-C2 (J5), M, G | **open.** Named `sorry`s. |
 
-Checked by chemlean, exactly (rational masses 2, 3, 5, G = 1, no float): P1 to P6 of the program.
+Checked by totum, exactly (rational masses 2, 3, 5, G = 1, no float): P1 to P6 of the program.
 Nothing in this note is a float run.
 
 ## 1. What is wrong with the lemma as worded
@@ -371,6 +371,6 @@ proved part is Theorems A, B, D and Lemmas E, F.
 
 ## 10. What was not done
 
-Not run: the test suite, ruff, or `--sorries` on `general_theorem.chem.py` (the task says not to
+Not run: the test suite, ruff, or `--sorries` on `general_theorem.totum.py` (the task says not to
 run the suite; this leaf is not imported there). No other file is edited. Subtree H was not read.
 No float run. G was not computed, not even as a float monodromy.

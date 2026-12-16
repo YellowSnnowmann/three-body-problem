@@ -3,12 +3,12 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `a5-kepler-state-table` of parent `A` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: no
 existing leaf, program or ledger is edited, and no proof program is written. It extracts only
-elementary obligations that current chemlean could check as exact algebra, order, substitution
+elementary obligations that current totum could check as exact algebra, order, substitution
 or quotient/remainder steps. Nothing here closes `a5`, `A`, `B` or `D`, and no row is a
 self-declared strict closure.
 
 Read for this extraction: `three_bodies/leaves/a5-kepler-state-table.md` and
-`three_bodies/leaves/a5-kepler-state-table.chem.py`; the directly linked dependency statements
+`three_bodies/leaves/a5-kepler-state-table.totum.py`; the directly linked dependency statements
 `a1-sqrt-independence.md`, `a2-radical-sign-sound.md`, `a4-sign-tower.md` (their statements and
 joins only, needed to name the blockers); and `LEAF_B.md` node A. The literature those leaves
 name (Besicovitch 1940, Mordell 1953, Basu-Pollack-Roy, Bochnak-Coste-Roy, note 16) was **not
@@ -136,10 +136,10 @@ named dropped piece with its reason.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| DA-01 | a1 Lemma `sqrt_independence`: distinct squarefree `sqrt(s_i)` are `Q`-independent, and the zero test derived from it | needs field degree and the tower law, cited standard facts; no chemlean field theory; named `sorry` in a1. Cited source, not mechanical |
-| DA-02 | a2 `radical_sign` merge, termination and general zero-test completeness (`sum a_i sqrt(x_i)=0` iff merged coefficients vanish) | rests on DA-01 and on the `math.isqrt` read join J2 of a2; named joins, not a chemlean step |
+| DA-01 | a1 Lemma `sqrt_independence`: distinct squarefree `sqrt(s_i)` are `Q`-independent, and the zero test derived from it | needs field degree and the tower law, cited standard facts; no totum field theory; named `sorry` in a1. Cited source, not mechanical |
+| DA-02 | a2 `radical_sign` merge, termination and general zero-test completeness (`sum a_i sqrt(x_i)=0` iff merged coefficients vanish) | rests on DA-01 and on the `math.isqrt` read join J2 of a2; named joins, not a totum step |
 | DA-03 | a3 multiquadratic reduction: `[K:Q]=2^k`, d-form uniqueness, zero and sign over `K`, squarefree-part existence/uniqueness | field theory and unique factorization; a3 itself was not read for a5, so its fit is unchecked (a5 joins table) |
-| DA-04 | a4 correctness and termination of the tower sign by induction on the level (`the_decision_is_correct_for_every_tower`, named sorry) | structural induction over a tower type chemlean lacks; named `sorry`. Only per-level rules AK-33, AK-34 are kept |
+| DA-04 | a4 correctness and termination of the tower sign by induction on the level (`the_decision_is_correct_for_every_tower`, named sorry) | structural induction over a tower type totum lacks; named `sorry`. Only per-level rules AK-33, AK-34 are kept |
 | DA-05 | Kepler dynamical facts J2: `eps=abs(u)^2/2-K/r` as energy, apsides solve the radial equation, `e` is the Laplace-Runge-Lenz length, `e^2>=0` as a physical norm | cited textbook dynamics, "not looked up"; read join. The algebra of `e^2` is kept (AK-17 to AK-19, AK-36); the physical meanings are not derived |
 | DA-06 | J1: centre-frame kinetic energy equals the pair sum `sum m_a m_b abs(v_a-v_b)^2/(2M)`, and `L=n q x u+f Y x V` is the angular momentum about the centre of mass | read join from `what_could_be_kept_map.energy`; not derived. Only the algebraic expansion AK-06 and the definitional value AK-43 are kept |
 | DA-07 | J3: the seeded random-rational checks of theorems 1 to 4 | numerical evidence over samples, not all inputs; a sample cannot prove a universal algebraic identity |
@@ -167,5 +167,5 @@ cases that the leaf itself leaves as hand statements (AK-29, AK-30). Every piece
 radical independence or a sign procedure, a field-degree or multiquadratic claim, a cited
 source, a read-only join, external analysis, `A06`/`A15`/wave-integral composition, or
 numerical evidence is named in DROPPED. No desired conclusion is written as a hypothesis, and
-no row is a self-declared strict closure. `--sorries` on `general_theorem.chem.py` is
+no row is a self-declared strict closure. `--sorries` on `general_theorem.totum.py` is
 unchanged by this read-only extraction.

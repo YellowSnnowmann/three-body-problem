@@ -6,8 +6,8 @@ approximant at the exclusion exponent". The parent is [b4-x-integration-r-node](
 the record arithmetic is [b4-r-return-record-arithmetic](b4-r-return-record-arithmetic.md);
 the closest sibling is [b4-r-return-ap-height-at-records](b4-r-return-ap-height-at-records.md).
 
-Files: this note and [b6-focus-r-claim-w-a3.chem.py](b6-focus-r-claim-w-a3.chem.py)
-(`uv run chemlean` prints `ok (18 theorems; resting 18 on assumptions)`, no `sorry`).
+Files: this note and [b6-focus-r-claim-w-a3.totum.py](b6-focus-r-claim-w-a3.totum.py)
+(`uv run totum` prints `ok (18 theorems; resting 18 on assumptions)`, no `sorry`).
 
 **Status: refuted as a lemma.** The residual's warning is correct, and sharper than stated.
 Claim W is not an open arithmetic fact that a proof could supply. Take the exponent `A` at
@@ -105,7 +105,7 @@ in every case.
 Fix `H, D`. Let `C_ex` be any exponent for which the route can certify `Ex(C_ex)` for the
 record. Note 132 supplies one (J1), and the chain gives `C_ex > 2H+5` or the case's larger
 bound (J2). Let `A` be the exponent at which W is claimed. The corrected dichotomy of the
-parent note (checked in `b4-x-integration-r-node.chem.py`, Theorems 3.1-3.4, and again in
+parent note (checked in `b4-x-integration-r-node.totum.py`, Theorems 3.1-3.4, and again in
 Part 2 of the program here) says: `W(A)` and `Ex(C_ex)` are contradictory at a common radius
 **iff `A >= C_ex`**; at `A = C_ex` the strict inequalities `dist < R^-C_ex` and
 `dist > R^-C_ex` already conflict.
@@ -273,12 +273,12 @@ and the conclusion is a refutation, not a proof of the child.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b6-focus-r-claim-w-a3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-claim-w-a3.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-r-claim-w-a3.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-claim-w-a3.chem.py
+uv run totum three_bodies/leaves/b6-focus-r-claim-w-a3.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-claim-w-a3.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-r-claim-w-a3.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-claim-w-a3.totum.py
 ```
 
-Recorded: `uv run chemlean` prints `ok (18 theorems; resting 18 on assumptions)`;
+Recorded: `uv run totum` prints `ok (18 theorems; resting 18 on assumptions)`;
 `--sorries` prints the same line and lists no `sorry`; ruff reports `All checks passed!` and
 `1 file already formatted`. No other file in the repository was changed. No node closes.

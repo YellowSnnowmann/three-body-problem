@@ -21,7 +21,7 @@ two exits in [note 66](66-b-euler-space.md).
 [b_euler_arc](../b_euler_arc.py) uses the arithmetic of
 [b_euler_field](../b_euler_field.py) and
 [b_euler_series](../b_euler_series.py).
-[b_euler_coeff](../b_euler_coeff.chem.py) checks the
+[b_euler_coeff](../b_euler_coeff.totum.py) checks the
 resolvent, radial and area identities. The convergence
 bounds, equations of motion, interpretation of the series,
 joins to the force projection and the two exits are by
@@ -277,7 +277,7 @@ exceptional set just counted.
 
 ~~~sh
 uv run pytest tests/test_b_euler_arc.py tests/test_b_euler_field.py tests/test_b_euler_series.py
-uv run chemlean --evidence three_bodies/b_euler_coeff.chem.py
+uv run totum --evidence three_bodies/b_euler_coeff.totum.py
 ~~~
 
 ## 5. Two planar starts that need the extra test

@@ -3,7 +3,7 @@
 Serves g9-t3 (node T3, join J1 of
 [t3-necessary-semidecidability](t3-necessary-semidecidability.md), sorry `flow_computable_on_X`).
 Kind: computation. Program:
-[r2-g9-t3-flow-computable.chem.py](r2-g9-t3-flow-computable.chem.py).
+[r2-g9-t3-flow-computable.totum.py](r2-g9-t3-flow-computable.totum.py).
 
 ## Status
 
@@ -28,7 +28,7 @@ Hand joins (no program checks them):
 * J6. Blow-up alternative for a polynomial field: a solution that stays bounded on a finite maximal
   interval cannot exist. Sorry `a_polynomial_orbit_that_stays_bounded_exists_for_all_time`.
 * J7. g' = kappa g, g(0) = 0 gives g = 0. Sorry `a_linear_equation_with_zero_start_has_only_the_zero_solution`.
-* J8. What "x in X" and "hit" mean is read from t3 section 1 and the top of `general_theorem.chem.py`:
+* J8. What "x in X" and "hit" mean is read from t3 section 1 and the top of `general_theorem.totum.py`:
   x is exact rational masses (above 0), gravity, positions, velocities, and a hit distance d > 0 that is
   part of the problem, and "hit" is some pair distance at most d. I use only: the orbit has all pair
   distances above d on the whole interval where it exists (section 0 says what to do if hit means r = 0).
@@ -41,7 +41,7 @@ Sources and read status.
 | --- | --- |
 | t2-finite-checkability-of-witnesses.md, sections 0 to 2 (Theorems 1 and 2, step cost) | read in full for those sections. Theorem 1 is used as written. Theorem 2 is re-proved in a finder form (section 4), and its sum bound is corrected (section 4, remark). |
 | t3-necessary-semidecidability.md, header, sections 1 and 7, J1 | read. |
-| three_bodies/general_theorem.chem.py, top docstring | read. Used only for what a start and a hit are. |
+| three_bodies/general_theorem.totum.py, top docstring | read. Used only for what a start and a hit are. |
 | Moore, Interval Analysis; Lohner (Taylor enclosures) | named, **not read**. Nothing rests on them: the facts used are J2 to J4, which are textbook. |
 | Painlevé (finite-time singularities are collisions for n = 3) | named, **not read**. Not used: Lemma 0 replaces it by an energy bound when the hit distance is positive. |
 
@@ -265,6 +265,6 @@ of section "Joins" (the lift). Nothing in t3 that depends on J2 and J3 there is 
 
 None is open. In decreasing order of how much I would audit:
 
-1. Theorem 2' (hand proof; width Lipschitz of the recurrence). Move into a program only with induction over series, which chemlean lacks.
+1. Theorem 2' (hand proof; width Lipschitz of the recurrence). Move into a program only with induction over series, which totum lacks.
 2. The lift equations J1 for DIM = 3 (the prover shows two identities, not the field itself).
 3. The explicit running-time bound (section 0 c), which t3 does not need.

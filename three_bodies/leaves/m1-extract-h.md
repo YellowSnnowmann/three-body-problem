@@ -4,7 +4,7 @@
 unequal pair", under **M1**, "Same inner pair on consecutive trips"), with the
 precise statement in [note 184](../notes/184-b-polar-band.md) section 1 and the
 torque input in [note 183](../notes/183-b-polar-torque.md). This is a ledger,
-not a proof: it writes no chemlean program, edits no existing file, and closes
+not a proof: it writes no totum program, edits no existing file, and closes
 no node. H stays **OPEN**. Nothing here declares a strict closure.
 
 **Sources, and read status.**
@@ -15,8 +15,8 @@ no node. H stays **OPEN**. Nothing here declares a strict closure.
   (238 lines) and [`three_bodies/notes/184-b-polar-band.md`](../notes/184-b-polar-band.md)
   (443 lines).
 - Read only to name the existing machine checks and constructs, not as sources
-  of proof: `three_bodies/b_polar_shadow.chem.py`, `three_bodies/b_polar_torque.chem.py`,
-  `three_bodies/b_shrinking_band.chem.py`.
+  of proof: `three_bodies/b_polar_shadow.totum.py`, `three_bodies/b_polar_torque.totum.py`,
+  `three_bodies/b_shrinking_band.totum.py`.
 - Not read, not used: notes 52, 89, 95, 99, 100, 101, 104, 105 (the upstream
   inputs that notes 183 and 184 cite), notes 185, 186, 187 (the separate H6/H7
   extensions), `b_polar_averages.py`, and the paper cited in note 184
@@ -27,13 +27,13 @@ no node. H stays **OPEN**. Nothing here declares a strict closure.
 **Method.** Each eligible row is one self-contained elementary implication with
 exact hypotheses, one exact conclusion, and exactly one proof step. The step is
 a finite polynomial identity, an order or quotient comparison, a substitution,
-or a finite enumeration. A row names the existing chemlean construct that checks
+or a finite enumeration. A row names the existing totum construct that checks
 it (`show`, `change`, `exact`, `given`). No new or lax proof rule is proposed. A
 scalar or geometric hypothesis is admitted only as the exact antecedent of the
 implication; no desired conclusion is hidden as a hypothesis.
 
 **Legend.** ELIGIBLE = a finite algebra, order, substitution or quotient step
-that current chemlean can check and that needs none of the excluded inputs.
+that current totum can check and that needs none of the excluded inputs.
 DROPPED = the piece requires A06 (FTC2), A15 (symbolic trigonometry),
 wave-integral composition, a cited source, an unproved read-only join, external
 analysis, or numerical evidence, or it is the open dynamical conclusion itself.
@@ -317,18 +317,18 @@ of a three-element minimum and maximum.
 These are the existing checks the notes link. They are not re-listed as
 obligations.
 
-- `b_polar_shadow.chem.py`: `diagonal_rate_gap_gives_strict_contraction_factor`,
+- `b_polar_shadow.totum.py`: `diagonal_rate_gap_gives_strict_contraction_factor`,
   `one_row_dominates_under_componentwise_coupling`,
   `geometric_shadow_injection_is_bounded`,
   `row_error_after_normalization_has_the_shadow_factor`, and
   `every_length_of_the_normalized_comparison_has_the_same_bound`. They cover the
   scalar shadow recurrence and the row domination used in H44/H5. H-E25 and
   H-E26 are the two further scalar pieces not in that file.
-- `b_polar_torque.chem.py`: the three exact circle-mean identities of note 183
+- `b_polar_torque.totum.py`: the three exact circle-mean identities of note 183
   (the zero mean, the `w²xy/32` mean, and the two cubic derivative values). They
   are finite polynomial averages and are closed. The *derivation* that these
   means are the torque is a hand join, dropped (D06).
-- `b_shrinking_band.chem.py`: the exact fraction identities for the centred
+- `b_shrinking_band.totum.py`: the exact fraction identities for the centred
   action, the strict twist sign, and the launch projection. They are closed;
   their physical reading is dropped (D13).
 
@@ -378,7 +378,7 @@ obligations.
 - **D11. H44/H5's envelopes and series (note 184 §5).** The exponential envelope
   `|w_j| ≤ C exp(−κ₂p⁵ min(j,n−j))`, the infinite geometric series for the
   accumulated base error, and the compactness step are A06-external analysis
-  (`exp` is an inexact wave in chemlean). Ineligible; only the algebraic
+  (`exp` is an inexact wave in totum). Ineligible; only the algebraic
   recurrence rows (section 3) and H-E25/H-E26 are eligible.
 - **D12. The physical identifications behind H-E09.** `B = −K/(2a_out)` and
   `R ≤ 2a_out` for a bound Kepler ellipse are a physics read join and an

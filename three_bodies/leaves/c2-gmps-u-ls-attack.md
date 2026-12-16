@@ -193,6 +193,6 @@ makes `r_-` increasing. Therefore the literal two-sided local-passage LS holds w
   The excluded fixed graph neighborhood of `u=0` is respected and bypassed by Lemma 7.18, not
   declared irrelevant.
 
-No `.chem.py` file is added: the new content is the cited ODE/chart extraction and Gronwall, for
-which the existing chemlean quantity rules provide no useful assertion. No new rule and no
+No `.totum.py` file is added: the new content is the cited ODE/chart extraction and Gronwall, for
+which the existing totum quantity rules provide no useful assertion. No new rule and no
 `float` proof is used.

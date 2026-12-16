@@ -3,7 +3,7 @@
 Node T of [LEAF_B.md](../../LEAF_B.md) (`T1` soundness, `T2` finite checking, `T3` coverage).
 Group `t-termination`. Inventory residuals **r57** (the P1 certified prefix) and **r62** (the
 T2 / S2 validated step). Program:
-[b4-t-termination-validation-substrate.chem.py](b4-t-termination-validation-substrate.chem.py).
+[b4-t-termination-validation-substrate.totum.py](b4-t-termination-validation-substrate.totum.py).
 
 It supplies once, for the leaves below, the three things they each leave open:
 
@@ -74,9 +74,9 @@ same shape as `T3`.
 | `b4-m2-transfers-a9-exit-section.md` | **read in full** (the label-free `D` vs Jacobi radius `Phi_k`; the convex-combination and `D <= Phi_k + r_ij` relations; (H-jump) discharged) |
 | `s2-validated-segment-floor.md` | **read** in the header/joins (the planar Levi-Civita algebra is checked there, not here) |
 | `r2-g10-textbook-validated-enclosure-width.md` | **read in full** (the literal `exp(L T)` bound refuted in the plane; the corrected `exp(T(L + D h^p + K rho))` form) |
-| `b4-t-termination-b4-exact-validation-substrate.md` + `.chem.py` | **read** (the guarded recursion `invariant_stays_in_the_guard`, `the_guard_gives_the_growth_factor`, `guarded_width_recursion_up_to_n`, `rounding_alone_forces_n_eps`; reused in the `C4` group) |
+| `b4-t-termination-b4-exact-validation-substrate.md` + `.totum.py` | **read** (the guarded recursion `invariant_stays_in_the_guard`, `the_guard_gives_the_growth_factor`, `guarded_width_recursion_up_to_n`, `rounding_alone_forces_n_eps`; reused in the `C4` group) |
 | `t2-dovetail-semidecision.md`, `t2-finite-checkability-of-witnesses.md` | **read in part** (the interfaces r11, r57, r62) |
-| chemlean `docs/specs/language.md`, `each-n.md`, `every-case.md`, `orbits.md` | **read** (each-n.md and orbits.md in full; language.md and every-case.md in the relevant sections) |
+| totum `docs/specs/language.md`, `each-n.md`, `every-case.md`, `orbits.md` | **read** (each-n.md and orbits.md in full; language.md and every-case.md in the relevant sections) |
 | Moore, *Interval Analysis*; Lohner 1987; Tucker 2011; Neumaier 1990; Hartman; Coddington-Levinson; Levi-Civita; Kustaanheimo-Stiefel | **named, not read.** Nothing rests on their wording; the facts used are the named `sorry`s |
 
 No float run is used; no value here is a float guess. Nothing rests on a source only quoted.
@@ -267,10 +267,10 @@ J4 (EVT and openness of transversality), J5 (`D` is `1`-Lipschitz), J6 (the text
 ## Checks run
 
 ```
-uv run chemlean <program>
+uv run totum <program>
   -> b4-t-termination-validation-substrate: mechanical substrate checked
      not finished (30 theorems; resting 7 on sorry, 20 on assumptions)   [exit 0]
-uv run chemlean --sorries <program>
+uv run totum --sorries <program>
   -> lists exactly the 7 named steps: validated_step_existence_and_inclusion (Picard-Lindelof),
      the_interval_extension_encloses_the_range,
      the_validated_step_width_has_the_guarded_order (guarded Gronwall form),
@@ -278,12 +278,12 @@ uv run chemlean --sorries <program>
      the_flow_is_lipschitz_on_a_compact_collision_free_tube,
      the_analytic_implicit_function_theorem_gives_the_exit_map,
      spatial_kustaanheimo_stiefel_regularisation   [exit 0]
-uv run chemlean --no-sorry <program>
+uv run totum --no-sorry <program>
   -> flags those same 7 as unfinished (confirms no hidden sorry)
 uv run ruff check <program>          -> All checks passed!
 uv run ruff format --check <program> -> 1 file already formatted
 ```
 
-Full checks (ruff on the whole tree, pytest, `--sorries` on `general_theorem.chem.py`) belong to the
+Full checks (ruff on the whole tree, pytest, `--sorries` on `general_theorem.totum.py`) belong to the
 final judge and were not run here. Markdown is under 500 lines. No file outside this leaf was
 edited; no commit was made.

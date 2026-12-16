@@ -15,7 +15,7 @@ and the final leg — with constants free of the turn radius `B`, of `v0`, of `v
 energy, of the duration and of the trip index. All scalar and polynomial algebra is mechanised in
 the program, which has **no `sorry`**. Strict closure fails, and the reason is precise and
 mechanised (section 9), not a missing case: the drift is an integral of a first integral along the
-flow of an ODE, and the present chemlean has no rule that integrates an a-priori estimate over an
+flow of an ODE, and the present totum has no rule that integrates an a-priori estimate over an
 unbounded interval. `lasts` proves only forward invariants, and the drop bound is **provably not
 one** (its drop is monotone increasing; this is checked in the program). The four named `sorry`s of
 the S1 chain are discharged by four sibling leaves carrying no `sorry`; this file assembles them,
@@ -45,12 +45,12 @@ Sources, and whether I actually read them (read in this pass):
 | Source | Read? | Used for |
 | --- | --- | --- |
 | `LEAF_B.md` (nodes S, S1), `CONTINUE.md`, `leaves/README.md`, `leaves/B-NONH-AUDIT.md` s.3, `leaves/ROUND2.md` s.`g1-drift`, `leaves/CORE-c1-drift.md` s.1 | **read** | the node, the status words, and the residual index r2/r5/r17/r18 |
-| `b4-s1-excursions-b4-drift-h3-one-excursion.md` (+`.chem.py`) | **read** | input IV: H3, `| |s|^2 - |s0|^2 - A | <= C_H3 S^{-5/2}`, with the `|s0|`-scaled arithmetic of its s.7 step 4 |
-| `b4-s1-excursions-b4-drift-force-mean-recompute.md` (+`.chem.py`) | **read** | input II: general-mass `|T|,|T-T0|,|U|,|Psi*|,|grad_Y Psi*|,|s'|,|h'|,|Lambda-1|`, no `sorry` |
-| `b4-s1-excursions-explicit-kepler-primitive.md` (+`.chem.py`) | **read** | input III: the primitive `W`, `L W = g`, `|W| <= C_W`, `|D_u W| <= C_W'`, `Lip_K(Mbar) <= L_M`; no `sorry` |
-| `b4-s1-excursions-b4-drift-outer-integrals-uniform.md` (+`.chem.py`) | **read** | input I: the outer clock `w, I2, I3, I4, TV(R^-3)`, for every `v0`; no `sorry` |
+| `b4-s1-excursions-b4-drift-h3-one-excursion.md` (+`.totum.py`) | **read** | input IV: H3, `| |s|^2 - |s0|^2 - A | <= C_H3 S^{-5/2}`, with the `|s0|`-scaled arithmetic of its s.7 step 4 |
+| `b4-s1-excursions-b4-drift-force-mean-recompute.md` (+`.totum.py`) | **read** | input II: general-mass `|T|,|T-T0|,|U|,|Psi*|,|grad_Y Psi*|,|s'|,|h'|,|Lambda-1|`, no `sorry` |
+| `b4-s1-excursions-explicit-kepler-primitive.md` (+`.totum.py`) | **read** | input III: the primitive `W`, `L W = g`, `|W| <= C_W`, `|D_u W| <= C_W'`, `Lip_K(Mbar) <= L_M`; no `sorry` |
+| `b4-s1-excursions-b4-drift-outer-integrals-uniform.md` (+`.totum.py`) | **read** | input I: the outer clock `w, I2, I3, I4, TV(R^-3)`, for every `v0`; no `sorry` |
 | `b4-s1-excursions-repair-dr-uniform.md` | **read** | the identical correction `CF = C1 r_+^2`; the r2 loss/threshold assembly |
-| `b4-s1-excursions-sharp-drift-constants.md` (+`.chem.py`) | **read** | the matched box constants `270, 7950, 17000, 2.2*10^5`; its program still rests on two `sorry`s (its own inputs, not mine) |
+| `b4-s1-excursions-sharp-drift-constants.md` (+`.totum.py`) | **read** | the matched box constants `270, 7950, 17000, 2.2*10^5`; its program still rests on two `sorry`s (its own inputs, not mine) |
 | `s1-spin-and-energy-drift-whole-excursion.md` s.0-4 | **read** | the model: Theorems A and B, Lemma I, Corollary C and its named `sorry` |
 | `r2-g1-drift-pointwise-from-integrals.md`, `r2-g1-drift-true-exponent-sharp.md`, `r2-g1-drift-uniform-S-star.md` | **read** | the DR split, the sharp `3/2` lower bound and the falsity of `5/2`, the one-trip threshold |
 | `three_bodies/notes/87-b-grazing.md` s.1-5, s.7 | **read** | the model `P, F, F1, M0`, the ranges; its constants are the *targets*, re-derived in the siblings |
@@ -308,7 +308,7 @@ must **integrate a first integral along the flow**: the outer energy identity `d
 by parts (H3), and, for the sharp `3/2`, the two-sided H3. The obstruction is local, and the program
 makes it **checkable** rather than asserted:
 
-* **`kepler_energy_integral_is_kept`.** chemlean *does* prove the exact-Kepler specific energy
+* **`kepler_energy_integral_is_kept`.** totum *does* prove the exact-Kepler specific energy
   `v^2/2 - 1/R` is a genuine forward invariant (via `lasts`); so the conservation half of input I is
   certified, not joined.
 * **`the_drop_never_decreases`.** `w = v0 - v` never falls (`w' = 1/R^2 > 0`). Hence `w <= C y` is
@@ -322,7 +322,7 @@ makes it **checkable** rather than asserted:
 
 Therefore the one missing ingredient is a **single proof rule** — "integrate a stated first integral
 over an interval, with a bounded-variation remainder" — whose absence is a property of the present
-chemlean language, not a gap in the mathematics and not a missing case. Adding it is a chemlean pull
+totum language, not a gap in the mathematics and not a missing case. Adding it is a totum pull
 request (out of scope; repo rules). Until then, the four named `sorry`s of the S1 chain
 (`averaging_remainder_note_87_section_3`, `compact_primitive_W`, `note87_force_bounds_H1`,
 `quartic_equals_true_integral`) are discharged by inputs I-IV (this file supplies IV's role and
@@ -331,7 +331,7 @@ analytic fact proved in place in a cited leaf, none a note constant, none a `sor
 
 ## 10. Program and exact results
 
-`three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.chem.py` checks, as exact
+`three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.totum.py` checks, as exact
 rational/polynomial arithmetic: the axis identity and the `eps -> a` constant `540 a_hi^2`; the
 **corrected** spin-force bound `|s'| <= C1 r_+^2/R^3` and `CF = 4 C1 a_hi^2`; the spin upper bound
 `(33/10)(48) = 158.4 <= 160`; the two-sided residual constant `17000`; the sharpness arithmetic
@@ -341,13 +341,13 @@ rational/polynomial arithmetic: the axis identity and the `eps -> a` constant `5
 bookkeeping `y^6 <= y^3`; and the **mechanised obstruction** (the dropping/monotone facts). It has
 **no `sorry`**.
 
-    $ uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.chem.py
+    $ uv run totum three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.totum.py
     drift with true exponents and Corollary C: scalar algebra and the obstruction checked
-    three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.chem.py: ok (27 theorems; resting 25 on assumptions)
+    three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.totum.py: ok (27 theorems; resting 25 on assumptions)
 
-    $ uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.chem.py
+    $ uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.totum.py
     drift with true exponents and Corollary C: scalar algebra and the obstruction checked
-    three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.chem.py: ok (27 theorems; resting 25 on assumptions)
+    three_bodies/leaves/b4-s1-excursions-b4-drift-dr-uniform-exponent.totum.py: ok (27 theorems; resting 25 on assumptions)
 
 `--sorries` lists **no** `sorry`: no theorem rests on one (the 25 "assumptions" are the `given`
 ranges of the scalar theorems, or the `throughout`/`lasts` bounds). `uv run ruff check` ->

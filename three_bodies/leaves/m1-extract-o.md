@@ -4,7 +4,7 @@ Node **O** of [`LEAF_B.md`](../../LEAF_B.md): "Recognize arbitrarily large retur
 Parent is **Q** ("Separate the remaining negative-energy motions"); by the checked DAG,
 `Q <- B, P, O` is a UNION and `O <- O1, O2, O3` is an AND. This file splits O's exact
 remaining claim into elementary obligations. It proves nothing about the motion, adds no
-chemlean rule, and edits no existing file. `strict_closed = false`; no node is closed.
+totum rule, and edits no existing file. `strict_closed = false`; no node is closed.
 
 ## Sources, and whether they were read
 
@@ -12,10 +12,10 @@ chemlean rule, and edits no existing file. `strict_closed = false`; no node is c
 | --- | --- |
 | [`LEAF_B.md`](../../LEAF_B.md), especially the O rows and "P, O and termination" | **read in full** |
 | [`m1-micro-inventory.md`](m1-micro-inventory.md), the O section and the blocked-parent table | **read in full**; this is the directly linked dependency ledger |
-| [`b4-o-oscillatory-a1-rational-start.md`](b4-o-oscillatory-a1-rational-start.md) and `.chem.py` | **read in full** (leaf O1's file) |
-| [`b4-o-oscillatory-a5-peak-divergence.md`](b4-o-oscillatory-a5-peak-divergence.md) and `.chem.py` | **read in full** (leaf O2's file) |
-| [`b4-o-oscillatory-b8-gate-pairchange.md`](b4-o-oscillatory-b8-gate-pairchange.md) and `.chem.py` | **read in full** (leaf O3's file) |
-| [`b4-o-oscillatory-real-peak-assembly.md`](b4-o-oscillatory-real-peak-assembly.md) head and `.chem.py` | **read**; used only for the checked O1/O2/O3 assembly arithmetic |
+| [`b4-o-oscillatory-a1-rational-start.md`](b4-o-oscillatory-a1-rational-start.md) and `.totum.py` | **read in full** (leaf O1's file) |
+| [`b4-o-oscillatory-a5-peak-divergence.md`](b4-o-oscillatory-a5-peak-divergence.md) and `.totum.py` | **read in full** (leaf O2's file) |
+| [`b4-o-oscillatory-b8-gate-pairchange.md`](b4-o-oscillatory-b8-gate-pairchange.md) and `.totum.py` | **read in full** (leaf O3's file) |
+| [`b4-o-oscillatory-real-peak-assembly.md`](b4-o-oscillatory-real-peak-assembly.md) head and `.totum.py` | **read**; used only for the checked O1/O2/O3 assembly arithmetic |
 | [`b4-x-integration-dependency-dag.md`](b4-x-integration-dependency-dag.md) | **read** for the O <- O1,O2,O3 edge and the Q UNION node |
 | [`CHEMLEAN-WAVE-INTEGRAL-DESIGN.md`](CHEMLEAN-WAVE-INTEGRAL-DESIGN.md) | **read** (header and gap statement); status is design only |
 | [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md), [`K3-K4-MICRO-LEDGER.md`](K3-K4-MICRO-LEDGER.md) | **read** for the construct names and for the meanings of A06 and A15 |
@@ -28,7 +28,7 @@ No float run is used. Every number below is exact or an explicit rational bound.
 
 One row is one elementary implication: one rational inequality, one substitution, one
 quotient or remainder step, or one finite induction. Every row names a checked theorem in an
-existing O program where one exists, or the exact chemlean construct. The hard exclusions of
+existing O program where one exists, or the exact totum construct. The hard exclusions of
 the task are applied: A06 (FTC part 2), A15 (the trig-circle certificate), wave-integral
 composition, a cited mathematical source, an unproved read-only join, external analysis, and
 numerical evidence are all kept out of the eligible rows.
@@ -38,7 +38,7 @@ the row is a self-contained implication from that premise. Such a premise is *no
 established; where the leaf takes it by reading it is listed again in the dropped section.
 
 Legend: **CHECKED** = an existing theorem in an O program checks the row. **ROUTE** = the row
-is elementary and chemlean's `show`/`exact`/`change`/`repeats`/`for_each_n` can carry it, but
+is elementary and totum's `show`/`exact`/`change`/`repeats`/`for_each_n` can carry it, but
 it is not a separate existing theorem. **CONDITIONAL** = eligible arithmetic whose antecedent
 is one of the dropped premises; the implication is elementary, the antecedent is not proved.
 
@@ -65,7 +65,7 @@ The AND node splits exhaustively:
   arithmetic; (d) the section-7 sign-test logic; (e) the occurrence question.
 
 Sections 2 to 4 place every one of these pieces in the eligible ledger or in the dropped
-section. The parent edge `O => Q` is the classification read from `general_theorem.chem.py`;
+section. The parent edge `O => Q` is the classification read from `general_theorem.totum.py`;
 it is dropped.
 
 **Coverage map.** Every piece of the case split appears in at least one of the two lists; no
@@ -105,7 +105,7 @@ piece is omitted and no piece is both.
 
 | id | exact hypotheses | exact conclusion | one proof step (route) | status |
 | --- | --- | --- | --- | --- |
-| O2-01 | real vectors `Y,V`; `Y.V = 0`; `M = abs(Y) > 0`; `K = abs(V)^2`; `h = Y x V` | `h^2 = M^2*K` | Lagrange identity `abs(Y x V)^2 = abs(Y)^2*abs(V)^2-(Y.V)^2`, then `Y.V = 0`; chemlean K7-T02 Lagrange identity | ROUTE |
+| O2-01 | real vectors `Y,V`; `Y.V = 0`; `M = abs(Y) > 0`; `K = abs(V)^2`; `h = Y x V` | `h^2 = M^2*K` | Lagrange identity `abs(Y x V)^2 = abs(Y)^2*abs(V)^2-(Y.V)^2`, then `Y.V = 0`; totum K7-T02 Lagrange identity | ROUTE |
 | O2-02 | `b = 1/M - j/(2*M^2)`; `M > 0` | `2*b*M^2 = 2*M - j` | multiply by `2*M^2`; a5 `the_binding_rearrangement` | CHECKED |
 | O2-03 | `2*b*M^2 = 2*M - j`; `j >= 0`; `M > 0` | `b*M <= 1` | from `2*b*M^2 <= 2*M`, divide by `2*M > 0`; a5 `the_binding_is_at_most_one_over_the_peak` | CHECKED |
 | O2-04 | `2*b*M^2 = 2*M - j`; `j <= H2`; `M >= S`; `S > 2*H2` | `4*b*M >= 3` | `j < M/2`, so `2*b*M^2 > 3*M/2`; divide by `2*M`; a5 `the_binding_is_at_least_three_quarters_over_the_peak` | CONDITIONAL |
@@ -136,7 +136,7 @@ piece is omitted and no piece is both.
 | O3-04 | `t <= y <= 1+h`; `t < 1`; `h >= 1`; `g(t) < K`; `g(1+h) < K`; O3-02 and O3-03 | `g(y) < K` | split on `y^3 <= h^2` or `y^3 >= h^2`; apply O3-02 or O3-03 and transitivity; b8 `the_band_values_of_the_gate_function_are_all_below_K` | CHECKED |
 | O3-05 | `h >= 1`; `0 < t < 1` | `h^2 >= 1`; `(1+h)^3 >= h^2`; `t^3 < h^2` | order algebra; b8 `the_critical_point_lies_inside_the_band` | CHECKED |
 | O3-06 | `W = U-T`; `L^2 <= 2*T*I`; `T > 0`; `I > 0`; `M > 0`; `W > 0`; `U > 0` | `2*W*M*L^2 <= M*I*U^2` | `L^2 <= 2*T*I` and `U^2 = (T+W)^2 >= 4*T*W`, multiply by `M*I > 0`; b8 `the_energy_split_bounds_K_by_the_inertia` | CHECKED |
-| O3-07 | point masses `m_a > 0` at `x_a` with velocities `v_a`; `L = sum m_a*(x_a cross v_a)`; `T = sum (m_a/2)*abs(v_a)^2`; `I = sum m_a*abs(x_a)^2` | `L^2 <= 2*T*I` | Lagrange identity / sum of squares; chemlean K7-T02 Lagrange identity (plane and space) | ROUTE |
+| O3-07 | point masses `m_a > 0` at `x_a` with velocities `v_a`; `L = sum m_a*(x_a cross v_a)`; `T = sum (m_a/2)*abs(v_a)^2`; `I = sum m_a*abs(x_a)^2` | `L^2 <= 2*T*I` | Lagrange identity / sum of squares; totum K7-T02 Lagrange identity (plane and space) | ROUTE |
 | O3-08 | `m = m_j+m_k > 0`; `M = m_i+m`; `S = abs(Y)^2`; `r_ij^2+r_ik^2-l^2 = 2*D`; `S = (m_j^2*r_ij^2+m_k^2*r_ik^2+2*m_j*m_k*D)/m^2` | `S + (m_j*m_k/m^2)*l^2 = (m_j*r_ij^2+m_k*r_ik^2)/m` | substitute `2*D` and expand; b8 `the_far_position_identity_general` | CHECKED |
 | O3-09 | `m = m_j+m_k`; `M = m_i+m`; `h >= 1`; `r_ij <= h*p`; `r_ik <= h*p`; O3-08 identity; `A = m_j*m_k`; `B = m_i*m` | `A*(M/m)*l^2 + B*S <= A*l^2 + B*h^2*p^2` | substitute both band bounds into O3-08; b8 `the_inertia_is_at_most_the_band_value_general` | CHECKED |
 | O3-10 | `U = A/l + m_i*m_j/r_ij + m_i*m_k/r_ik`; `B = m_i*(m_j+m_k)`; `l = y*p`; `r_ij >= p`; `r_ik >= p`; `p > 0` | `(A/y+B)/p >= U` | substitute `r_ij,r_ik >= p` and `l = y*p`, combine fractions; b8 `the_potential_is_at_most_its_band_value` | CHECKED |
@@ -172,13 +172,13 @@ more than one.
 
 | id | dropped piece | reason it is ineligible |
 | --- | --- | --- |
-| D01 | `O => Q` third alternative: under negative energy, no hit, no positive-speed departure, `B or P or O` | classification read from `general_theorem.chem.py`; unproved read-only join and cited program source, not an elementary implication |
+| D01 | `O => Q` third alternative: under negative energy, no hit, no positive-speed departure, `B or P or O` | classification read from `general_theorem.totum.py`; unproved read-only join and cited program source, not an elementary implication |
 | D02 | O1: existence of an exact rational `x0` with `Osc(x0)` (Q-O; residuals r1, r44, r11) | OPEN dynamical existence; rests on note 143's matched-limit construction and the real flow — cited source, read join, external analysis |
 | D03 | O1: the proposed infinite itinerary or first-return rule `Rl` with (N1)-(N5), `F = G|_N` (Q-Omega) | OPEN; needs the QE oracle a6, the enclosure a7 and the ODE substrate Q1-Q4 — read joins and external analysis |
 | D04 | O1(b): every chosen excursion returns safely, all gaps at least `d` for all time | OPEN; the horseshoe joins J-loop, J-N, J-dur, J-cov, J-hyp of `b4-o-oscillatory-real-shift` are read, not proved |
 | D05 | O1(a): entry `x0 in N` by a finite sign test in a radical tower (J-entry) | unproved read-only join from a2/a3; the radical-tower sign oracle is not part of this leaf |
-| D06 | `P^2+R^2 = 3*W^2` has no nonzero integer solution ("3 is not a sum of two rational squares") | cited number-theory source (Fermat, a prime 3 mod 4); chemlean has no integer/divisibility type, so the existing program leaves it as `sorry` |
-| D07 | a nonzero whole number has square at least 1 (integrality of `a*q-b*p`) | needs an integer/well-ordering certificate chemlean cannot state; existing program `sorry` |
+| D06 | `P^2+R^2 = 3*W^2` has no nonzero integer solution ("3 is not a sum of two rational squares") | cited number-theory source (Fermat, a prime 3 mod 4); totum has no integer/divisibility type, so the existing program leaves it as `sorry` |
+| D07 | a nonzero whole number has square at least 1 (integrality of `a*q-b*p`) | needs an integer/well-ordering certificate totum cannot state; existing program `sorry` |
 | D08 | the Gauss map lowers the denominator, so a rational continued fraction has a finite itinerary | needs integer division/denominator descent and Lagrange's theorem; cited source and existing program `sorry` |
 | D09 | transfer of the linear continued-fraction/expanding-model answer to the three-body return map | external analysis; the leaf itself says the coding is only a continuous semiconjugacy and the two models are unrelated |
 | D10 | O1(c) and O2(c): the actual orbit's return times tend to infinity, using the visit duration `D >= (pi/2)*M^(3/2)-2*C0` (o2 item 2) | requires A06 (FTC part 2), A15 (trig/angle), the Beta integral `int_0^1 sqrt(x/(1-x)) dx = pi/2`, and wave-integral composition — all excluded; the constants are a hand join |
@@ -229,4 +229,4 @@ more than one.
   composition, a cited source, an unproved read-only join, external analysis or numerical
   evidence. None is replaced by a hypothesis of the same name: an antecedent that is dropped
   is named in the row and again here.
-* No new chemlean rule is proposed, and no checker is made laxer.
+* No new totum rule is proposed, and no checker is made laxer.

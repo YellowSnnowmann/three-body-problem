@@ -228,9 +228,9 @@ Left, as inputs from other nodes (not proved here, not sorries of S1):
 
 ## 7. Program and checks
 
-`three_bodies/leaves/b4-s1-excursions-final-tail-p-interface.chem.py`.
+`three_bodies/leaves/b4-s1-excursions-final-tail-p-interface.totum.py`.
 
-`uv run chemlean` on it: "not finished", **17 theorems**, resting 3 on sorry, 14 on assumptions.
+`uv run totum` on it: "not finished", **17 theorems**, resting 3 on sorry, 14 on assumptions.
 `--sorries` lists exactly two:
 
 - `true_outer_arc_tail_join` (r2-g1 section 7);
@@ -239,4 +239,4 @@ Left, as inputs from other nodes (not proved here, not sorries of S1):
 The other 15 theorems rest only on their `given` assumptions (the admitted set, the outer data, and
 the sign hypotheses). The perturbation, the limit step, and the P2/P3 identification are the joins
 listed at the top. No float run was made; no number here is a numerical claim. This file uses only
-chemlean; no rule of proof was added, and none was weakened.
+totum; no rule of proof was added, and none was weakened.

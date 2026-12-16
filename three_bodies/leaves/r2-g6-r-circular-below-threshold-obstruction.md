@@ -1,7 +1,7 @@
 # r2-g6-r-circular-below-threshold-obstruction
 
 Serves node R (gap g6-r). Kind: impossibility, here **reduced**. Program:
-`r2-g6-r-circular-below-threshold-obstruction.chem.py` (`uv run chemlean FILE` prints "not
+`r2-g6-r-circular-below-threshold-obstruction.totum.py` (`uv run totum FILE` prints "not
 finished", 26 theorems, 5 resting on sorry; `--sorries` lists five).
 
 ## Status

@@ -3,7 +3,7 @@
 Node M1 outside H (the margin for every trip; the same inner pair on consecutive trips). This leaf
 covers the residual id `m1-margin-r10` and the named `sorry` `gmps_uniform_control` / `U` / `J-G`
 that a2, a3, a4, c3, c4, `c5-s2tail-A1`, c1-c1, c1-c5 and b5 (T4) all rest on. Program:
-[b4-m1-margin-b1-gmps-uniform-control-u.chem.py](b4-m1-margin-b1-gmps-uniform-control-u.chem.py)
+[b4-m1-margin-b1-gmps-uniform-control-u.totum.py](b4-m1-margin-b1-gmps-uniform-control-u.totum.py)
 (18 theorems; 6 resting on `sorry`, 14 on assumptions; `--sorries` lists the three gaps, section 4).
 
 The task of this leaf: read GMPS (Guardia, Martin, Paradela, Seara, arXiv:2207.14351) sections 5, 7
@@ -212,8 +212,8 @@ read, and nothing here rests on an unread proof.
 ## 6. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-b1-gmps-uniform-control-u.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b1-gmps-uniform-control-u.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-b1-gmps-uniform-control-u.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-b1-gmps-uniform-control-u.totum.py
 ```
 
 The first prints:

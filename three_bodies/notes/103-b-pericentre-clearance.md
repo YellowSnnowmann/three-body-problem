@@ -15,7 +15,7 @@ I read [notes 17](17-b-diameter.md),
 [96](96-b-forced-diameter.md), [97](97-b-angular-growth.md),
 [98](98-b-parabolic-growth.md) and 102. No outside
 paper is used. The mechanics, inequalities, integrations
-and joins to the [scalar checks](../b_pericentre_clearance.chem.py),
+and joins to the [scalar checks](../b_pericentre_clearance.totum.py),
 [calculator](../b_pericentre_clearance.py) and
 [tests](../../tests/test_b_pericentre_clearance.py)
 are by hand. The tests check initial data and the

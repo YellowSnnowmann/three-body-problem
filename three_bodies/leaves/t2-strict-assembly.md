@@ -1,22 +1,22 @@
 # t2-strict-assembly: strict-assembly attempt for child T2 of parent T
 
 Date: 2026-12-14. Assembly author's report. **No consumer program is written**: the child cannot
-be made strict by composing existing strict results, so a `.chem.py` here would be a fake consumer.
+be made strict by composing existing strict results, so a `.totum.py` here would be a fake consumer.
 This file classifies T2 exactly and lists what remains. No existing proof, program, ledger or
-chemlean file was edited; no new chemlean rule is used; no K7 integral+wave rule is used
+totum file was edited; no new totum rule is used; no K7 integral+wave rule is used
 (litmas#122 has not merged); nothing is committed.
 
 ## Classification: `math-open`
 
-T2 is **not** `strict` and not closable by a missing chemlean feature alone. It is `math-open`.
+T2 is **not** `strict` and not closable by a missing totum feature alone. It is `math-open`.
 `CHEMLEAN-GAP-MAP.md` gives T2 the first-pass tag `PF SJ` (program-formula, source-join); it does
 not tag `math-open`, but that map is a one-reader first pass and says so. The child's own ledger
 [m1-extract-t2.md](m1-extract-t2.md) and its leaf program show the open content directly: the
 child's one surviving `sorry` is `H_S` (soundness of each format verifier), and the explicit
 operation bound `Vb` needs a separation bound that `m1-extract-t2.md` records as "no bit-size
-bound exists". Filling the chemlean features below would leave those open mathematical statements
+bound exists". Filling the totum features below would leave those open mathematical statements
 and unread sources standing, so the exact classification is `math-open`, not
-`missing-chemlean-feature`. `strict_closed = false`.
+`missing-totum-feature`. `strict_closed = false`.
 
 ## The exact child statement
 
@@ -73,7 +73,7 @@ rows.
 
 ## Why the seven strict leaves cannot be composed into T2
 
-Chemlean composes theorem by theorem (a consumer would call `use`/`@theorem` on the seven names).
+Totum composes theorem by theorem (a consumer would call `use`/`@theorem` on the seven names).
 Their conjunction is: the stage work bound, the exact stage `c` on a given finite table, two
 concrete finite instances, the scan-count growth, the four-level partition, and the
 soundness-contradiction truth table. That conjunction does **not** entail "there exist total finite
@@ -97,7 +97,7 @@ Each names the criterion that excludes it: **A06** (definite integral/FTC2 or me
 **J** (unproved read-only join), **E** (external analysis), **N** (numerical evidence).
 
 - **T2-D01 — Theorem V(a), totality of each concrete `V_F`, incl. the exact sign/zero test.** Needs
-  a1 (square-root independence: hand proof, program `sorry`, no field theory in chemlean) and
+  a1 (square-root independence: hand proof, program `sorry`, no field theory in totum) and
   a2–a4 (nested-radical sign/zero towers) plus termination of the interval-refinement sign test.
   **S, J, A06.**
 - **T2-D02 — Theorem V(b), the explicit operation bound.** Needs a4's separation bound on nonzero
@@ -132,11 +132,11 @@ Each names the criterion that excludes it: **A06** (definite integral/FTC2 or me
 
 ## Needed features (insufficient alone)
 
-- **chemlean field theory / algebraic-radical exact arithmetic** — for `D01` (a1 zero test, a2–a4
-  sign towers). `a1`'s program `sorry` is exactly "chemlean has no field theory".
-- **chemlean `series` (real sequences, liminf/limsup, the `liminf ≤ limsup` order theory)** — for
+- **totum field theory / algebraic-radical exact arithmetic** — for `D01` (a1 zero test, a2–a4
+  sign towers). `a1`'s program `sorry` is exactly "totum has no field theory".
+- **totum `series` (real sequences, liminf/limsup, the `liminf ≤ limsup` order theory)** — for
   the general half of `D10`; the finite four-level model is already strict.
-- **chemlean `program-formula` (machine model, fuel predicate, listing computability)** — for
+- **totum `program-formula` (machine model, fuel predicate, listing computability)** — for
   `D04`, `D05`, `D06`; the model-to-code joins around the verifiers.
 - **Source reads** — Rogers, Sipser (recursion theory); Tarski/Collins/Bochnak–Coste–Roy (via a6);
   Bombieri–Gubler, Waldschmidt (Weil height); Moore/Lohner/Neumaier/Tucker; McGehee, Robinson,
@@ -145,7 +145,7 @@ Each names the criterion that excludes it: **A06** (definite integral/FTC2 or me
 - **Open mathematics** — `D02` (separation/bit-size bound), `D03` (`H_S`, the analytic substrate),
   `D07` (modulus), `D08` (T3 coverage), the general `D10` sequence statement, and `D11` concrete
   soundness must be decided by proof, not by a rule. These are why the classification is
-  `math-open` rather than `missing-chemlean-feature`.
+  `math-open` rather than `missing-totum-feature`.
 
 ## Joins made by reading, and sources
 
@@ -157,9 +157,9 @@ classification. The child's own open content already rests on the named joins `J
 `J-kind`, `J-HS`, `J-model` and the source inputs above, all unchanged and all still open.
 
 Sources opened and read this session: `LEAF_B.md` rows T and T2; `b4-t-termination-finite-
-validation-dovetail.md` and `.chem.py`; `m1-extract-t2.md`; `M2-PARENT-INVENTORY.md`;
+validation-dovetail.md` and `.totum.py`; `m1-extract-t2.md`; `M2-PARENT-INVENTORY.md`;
 `M2-STRICT-REGISTRY.md`; `CHEMLEAN-GAP-MAP.md`; the seven micro-leaf `.md` files with their
-`.chem.py`, and the g1067 recheck; the `t3-strict-assembly.md` precedent. Sources quoted, not
+`.totum.py`, and the g1067 recheck; the `t3-strict-assembly.md` precedent. Sources quoted, not
 read: the readers, textbooks and notes listed under "Needed features"; nothing here rests on them.
 
 ## Checks run (fresh, this session)
@@ -167,18 +167,18 @@ read: the readers, textbooks and notes listed under "Needed features"; nothing h
 No new program was written, so there is no new program to check. The consumed programs were run
 fresh:
 
-- `uv run chemlean` on `m2-g0005`, `m2-g0258`, `m2-g1067`, `m2-g1975`, `m2-g2243`, `m2-g2660`,
+- `uv run totum` on `m2-g0005`, `m2-g0258`, `m2-g1067`, `m2-g1975`, `m2-g2243`, `m2-g2660`,
   `m2-g3320`: all exit 0 — `ok (13 / 10 / 7 / 3 assertions + 6 / 2 / 13 / 1 theorems; resting
   11 / 0 / 5 / 3 / 2 / 0 / 1 on assumptions)`. No `sorry` in any.
-- `uv run chemlean --sorries` on the same seven: all exit 0 and list no `sorry`.
-- `uv run chemlean three_bodies/leaves/b4-t-termination-finite-validation-dovetail.chem.py`:
+- `uv run totum --sorries` on the same seven: all exit 0 and list no `sorry`.
+- `uv run totum three_bodies/leaves/b4-t-termination-finite-validation-dovetail.totum.py`:
   exit 0, `not finished (12 theorems; resting 1 on sorry)`.
-- `uv run chemlean --sorries` on that program: lists the one gap at
-  `b4-t-termination-finite-validation-dovetail.chem.py:244`, theorem
+- `uv run totum --sorries` on that program: lists the one gap at
+  `b4-t-termination-finite-validation-dovetail.totum.py:244`, theorem
   `soundness_of_a_verifier_is_the_t1_obligation` (`H_S`). None discharged.
 - `uv run ruff check` on the seven leaves and the parent program: `All checks passed!`.
 - `uv run ruff format --check` on the same eight files: `8 files already formatted`.
-- `chemlean --sorries three_bodies/general_theorem.chem.py` was not rerun; this report changes no
+- `totum --sorries three_bodies/general_theorem.totum.py` was not rerun; this report changes no
   program and imports nothing, so its sorry list is unchanged.
 
 ## What is not claimed
@@ -187,4 +187,4 @@ No strict closure. No consumer is written and no fake composition is offered. T2
 seven of its fourteen eligible ledger obligations are strict micro-leaves; Theorem V (`Va`, `Vb`,
 `Vc = H_S`), the general dovetail and its fuel/listing predicates, the modulus, the general
 sequence partition, and the concrete format encodings are open, unread, or outside current
-chemlean.
+totum.

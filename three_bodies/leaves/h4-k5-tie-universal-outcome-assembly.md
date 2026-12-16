@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-universal-outcome-assembly` (core k5-tie; parent H7/H77, notes 186 and 187).
 Kind: **reduction**. Program:
-[h4-k5-tie-universal-outcome-assembly.chem.py](h4-k5-tie-universal-outcome-assembly.chem.py).
+[h4-k5-tie-universal-outcome-assembly.totum.py](h4-k5-tie-universal-outcome-assembly.totum.py).
 
 **Status: reduced.** This leaf takes the one universal residue-ideal certificate of the sibling
 leaf `h4-k5-tie-determinantal-prime-certificate`, specialises it to every case note 187 names, and
@@ -12,7 +12,7 @@ signs, the all-time radius-or-departure alternatives, and the finite search conc
 **not** close the parent: the tie sign is an input (J2/J3), the per-prime quantifier order
 (Q-fixed) is open, the degenerate launches `U_a`, `U_b` order ten and `U_c` stay open, and every
 dynamical join is read from notes 185 to 187. Under the repo's strict rule this is **not closure**.
-The program is `uv run chemlean`-clean except for three named sorries (J7, J8/H6, Q-fixed).
+The program is `uv run totum`-clean except for three named sorries (J7, J8/H6, Q-fixed).
 
 ## Joins made by reading, and sources
 
@@ -72,7 +72,7 @@ small `eta` and sufficiently large launch radius `S`, under NOHIT,
   of the general theorem terminates (a strict breach, or a positive-speed departure).
 
 The thresholds are ineffective. The exact rational masses, floor and hit distance are those of
-`general_theorem.chem.py`.
+`general_theorem.totum.py`.
 
 The assembly rests on three things: the universal certificate (J1) that rules out a formal arc;
 the tie sign (J2/J3) that makes the certificate apply in one convention; and the dynamical joins
@@ -318,8 +318,8 @@ Q-fixed, and the degenerate sets.
 ## 13. Program and checks
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k5-tie-universal-outcome-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-universal-outcome-assembly.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-universal-outcome-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-universal-outcome-assembly.totum.py
 ```
 
 Output: `not finished (18 theorems; resting 1 on sorry, 13 on assumptions)`; `--sorries` lists
@@ -328,5 +328,5 @@ exactly `J7: the two-series transport and height descent (note 186 sections 3, 4
 `Q-fixed: the arc and its finite derivative list are fixed before the prime p_j`. The 13
 assumptions are the `given` nonvanishing and ordering hypotheses of the identities. No float run
 is used. I did not run
-`--sorries` on `general_theorem.chem.py`, the full tests or ruff; those belong to the final judge.
+`--sorries` on `general_theorem.totum.py`, the full tests or ruff; those belong to the final judge.
 No other file was edited.

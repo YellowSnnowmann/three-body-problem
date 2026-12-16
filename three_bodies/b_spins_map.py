@@ -1,4 +1,4 @@
-"""The 23 starts of the case "three spins", with their exact numbers, for `b_spins.chem.py`.
+"""The 23 starts of the case "three spins", with their exact numbers, for `b_spins.totum.py`.
 
 A start is in this case if `data/what_staying_needs.csv` says that "what is left" for it is
 "three spins": no pair is held by Hill's test, and each of the three pairs has a spin above the
@@ -174,7 +174,7 @@ def turns(number):
     """The rows of one start's run, as bounds of fractions. [] if no run.
 
     Note 8's runs are in `data/what_could_be_kept/`. The runs made for this file are kept apart in
-    `data/b_spins/`, as `what_could_be_kept.chem.py` reads every file of the first folder.
+    `data/b_spins/`, as `what_could_be_kept.totum.py` reads every file of the first folder.
     """
     path = DATA / "what_could_be_kept" / f"{number}.csv"
     if not path.exists():

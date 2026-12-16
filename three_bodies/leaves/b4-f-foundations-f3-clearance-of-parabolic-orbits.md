@@ -3,7 +3,7 @@
 Node **F3** of [`LEAF_B.md`](../../LEAF_B.md) (zero-energy classification and clearance). Covers
 inventory residual **`f-foundations-r27`** ("verdict semantics" of the F3 body) of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 1. Program:
-[`b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py`](b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py).
+[`b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py`](b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py).
 
 This leaf supersedes the earlier `b4-f-foundations-f3-clearance-of-parabolic-orbits` for the
 clearance clause. The earlier pass read "clearance of parabolic orbits" as *decide the fate of every
@@ -57,7 +57,7 @@ Fix an exact valid start `x`: masses and `G > 0`, places distinct, rational data
 
 - **noCOLL**: every gap stays above `0` for all time (no collision).
 - **HIT(`d`)**: some gap is at most `d` at a finite time; this is the repository's convention ("any
-  size `d` at which two bodies hit", `general_theorem.chem.py` top). A collision is `HIT(0)`.
+  size `d` at which two bodies hit", `general_theorem.totum.py` top). A collision is `HIT(0)`.
   **CLEAR(`d`)** is its negation: every gap is `> d` for all time.
 - **CP** (completely parabolic): `noCOLL` and all `r_ij -> infinity`.
 - **ESC**: `noCOLL` and one body leaves with a positive limit speed ("speed to spare").
@@ -140,7 +140,7 @@ wrong as a sufficiency list.
 
 1. **A positive-speed escape is not a `NOHIT` certificate.** The repository's leaver test
    `leaves_a_loose_pair` concludes "one leaves for good, **unless two of them hit**"
-   (`for_ever_parting.chem.py` top, read); the theorem that produces the leaver,
+   (`for_ever_parting.totum.py` top, read); the theorem that produces the leaver,
    `fact_zero_one_leaves.if_P_passes_every_bound_one_leaves_with_speed_to_spare`, *assumes* no hit.
    Using it to output `NOHIT` is circular. At `E = 0` escape forces the remaining pair's energy below
    a negative ceiling (`escape_forces_a_negative_pair_energy`, checked), so the pair is *bound*; but a
@@ -250,9 +250,9 @@ hypotheses are needed (`ESC` at `E = 0` is not excluded by `F-a` to `F-c`). This
 
 No program checks the following. Each is named where used.
 
-- **J1 (F-a, F-b, F-c).** Read from `fact_what_is_left.chem.py` (statements and docstrings) and
+- **J1 (F-a, F-b, F-c).** Read from `fact_what_is_left.totum.py` (statements and docstrings) and
   [f3-verdict-semantics-cp](f3-verdict-semantics-cp.md) section 1, which read the two `fact_zero_*`
-  carriers. All three are `.chem.py` theorems with no `sorry`. I did not re-run their proofs. Used in
+  carriers. All three are `.totum.py` theorems with no `sorry`. I did not re-run their proofs. Used in
   sections 5, 7, 9.
 - **J2 (hypothesis matching).** That the report's hypotheses and Theorem R's hypotheses are those of
   `F-b`/`F-c` is read, not checked.
@@ -265,7 +265,7 @@ No program checks the following. Each is named where used.
   [f3-verdict-semantics-cp](f3-verdict-semantics-cp.md) section 3. Load-bearing: a homothetic collapse
   is bounded on `[0, 40/3)`, so under the maximal-interval reading Claim 7 would be false.
 - **J5 (leaver tests).** The table ("unless two of them hit") is read from
-  `for_ever_parting.chem.py` top; the circularity of `fact_zero_one_leaves` from its statement; the
+  `for_ever_parting.totum.py` top; the circularity of `fact_zero_one_leaves` from its statement; the
   Kepler pericentre `q <= c^2/mu` from [f3-no-open-clearance-near-euler-cp](f3-no-open-clearance-near-euler-cp.md)
   Claim K.
 - **J6 (the residuals r37, r38/O1).** Read from
@@ -274,16 +274,16 @@ No program checks the following. Each is named where used.
 
 **Sources, with read status.**
 
-- Read, in full or in the cited sections: `fact_what_is_left.chem.py` (zero-energy theorems and
-  docstrings); `general_theorem.chem.py` (top, the parent `sorry`, the hit convention);
-  `for_ever_parting.chem.py` (top docstring); `LEAF_B.md` (F3, T1); `CONTINUE.md`; `B-NONH-AUDIT.md`
+- Read, in full or in the cited sections: `fact_what_is_left.totum.py` (zero-energy theorems and
+  docstrings); `general_theorem.totum.py` (top, the parent `sorry`, the hit convention);
+  `for_ever_parting.totum.py` (top docstring); `LEAF_B.md` (F3, T1); `CONTINUE.md`; `B-NONH-AUDIT.md`
   section 1; `ROUND2.md` (g7-f3); the F3 leaves named above: `f3-verdict-semantics-cp`,
   `f3-exact-homothetic-clearance`, `f3-cp-structure`, `f3-no-open-clearance-near-euler-cp`,
   `f3-allpart-fails-at-any-central-config`, and the siblings
   `b4-f-foundations-cp-structure-and-pair-tails`, `b4-f-foundations-rational-cp-and-pericentre`,
   `b4-f-foundations-euler-clearance-and-u1`, `b4-f-foundations-euler-cc-and-homothetic-clearance`,
   `b4-f-foundations-limit-binary-and-asymptotics`.
-- **Quoted, NOT read:** Marchal and Saari 1976 (named in `general_theorem.chem.py` and
+- **Quoted, NOT read:** Marchal and Saari 1976 (named in `general_theorem.totum.py` and
   `fact_zero_all_part`). Chazy 1922, McGehee 1974, Fenichel, Saari 1971 (H4), Hirsch-Pugh-Shub (H1),
   Moulton: quoted through the leaves above. **Nothing here rests on any of them.**
 - No float is used. The program is exact.
@@ -291,15 +291,15 @@ No program checks the following. Each is named where used.
 ## 11. Program results (exact)
 
 ```sh
-uv run chemlean           three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py
-uv run ruff check         three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py
+uv run totum           three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py
+uv run totum --evidence three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py
+uv run ruff check         three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py
 ```
 
 Recorded exactly:
 
-- `chemlean`: passes, `not finished (13 theorems; resting 5 on sorry, 3 on assumptions)`. Prints
+- `totum`: passes, `not finished (13 theorems; resting 5 on sorry, 3 on assumptions)`. Prints
   `parabolic clearance: verdict is the gap comparison; 5 named sorries`. No false claim.
 - `--sorries` lists exactly the five steps in section "Status", at lines 166, 177, 190, 203, 216.
 - `--evidence`: the five exact theorems rest on nothing but their own numbers
@@ -311,7 +311,7 @@ Recorded exactly:
   rest on sorry.
 - `ruff check` and `ruff format --check`: pass.
 
-Not run here: `pytest`, and `--sorries` on `general_theorem.chem.py`. I changed neither that file nor
+Not run here: `pytest`, and `--sorries` on `general_theorem.totum.py`. I changed neither that file nor
 any `h-*`, `r3-*`, `h4-*`, `CORE-H-*` file. The full check belongs to the final judge.
 
 ## 12. What stays open

@@ -254,7 +254,7 @@ By note 24 section 3 the tails |u| ≥ 6 cost at most
 counts on [0,1], [1,2], [2,4], [4,6] are respectively
 300, 150, 100 and 60. Reflect the cells for negative u.
 Bound sine and cosine at the midpoint of the time interval
-with chemlean, enlarging by its half width. Do the same for
+with totum, enlarging by its half width. Do the same for
 each ψ interval and combine by angle addition. Use outward
 rounding in units of 2⁻⁶⁴ and interval sums including both tails.
 

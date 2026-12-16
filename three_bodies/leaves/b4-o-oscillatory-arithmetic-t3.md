@@ -3,8 +3,8 @@
 Serves node O of [LEAF_B.md](../../LEAF_B.md) (group `o-oscillatory`, residual ids
 `o-oscillatory-r46`, `o-oscillatory-r47`), through the T3 kind-reduction chain. Kind:
 impossibility / arithmetic classification. Program:
-[b4-o-oscillatory-arithmetic-t3.chem.py](b4-o-oscillatory-arithmetic-t3.chem.py)
-(`uv run chemlean`: 16 theorems; 7 checked outright and 9 resting on the named `sorry`s below).
+[b4-o-oscillatory-arithmetic-t3.totum.py](b4-o-oscillatory-arithmetic-t3.totum.py)
+(`uv run totum`: 16 theorems; 7 checked outright and 9 resting on the named `sorry`s below).
 
 ## Status
 
@@ -311,12 +311,12 @@ leaf does not close node O.
 ## 8. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-arithmetic-t3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-arithmetic-t3.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-arithmetic-t3.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-arithmetic-t3.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-arithmetic-t3.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-arithmetic-t3.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-arithmetic-t3.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-arithmetic-t3.totum.py
 ```
 
-Results: `chemlean`: not finished (16 theorems; 7 resting on `sorry`). `--sorries` lists exactly
+Results: `totum`: not finished (16 theorems; 7 resting on `sorry`). `--sorries` lists exactly
 the seven names above. `ruff check`: all checks passed. `ruff format --check`: already formatted.
-No change to `general_theorem.chem.py`; no repository `sorry` is discharged.
+No change to `general_theorem.totum.py`; no repository `sorry` is discharged.

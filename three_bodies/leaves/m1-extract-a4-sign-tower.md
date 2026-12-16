@@ -3,12 +3,12 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `a4-sign-tower` under node `A` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: it edits no
 existing leaf, program or ledger, and it writes no proof program. It extracts only elementary
-obligations that current chemlean could check as exact algebra, order, substitution or
+obligations that current totum could check as exact algebra, order, substitution or
 quotient/remainder steps. Nothing here closes `a4-sign-tower`, `A`, `B` or `D`, and no row is a
 self-declared strict closure.
 
 Files read: [`a4-sign-tower.md`](a4-sign-tower.md) and its program
-[`a4-sign-tower.chem.py`](a4-sign-tower.chem.py), both in full; and the directly linked
+[`a4-sign-tower.totum.py`](a4-sign-tower.totum.py), both in full; and the directly linked
 dependency [`r2-g10-textbook-sign-tower-induction.md`](r2-g10-textbook-sign-tower-induction.md),
 which reduces a4's named sorry to the level-induction frame plus two read joins. No other leaf
 is used.
@@ -123,12 +123,12 @@ composition or numerical evidence is named in DROPPED.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D-ST-01 | Termination of `sign` and `inv` for every tower ("every call drops the level by one, so every call terminates") | needs the level-induction frame over nested pairs; chemlean has no recursion/induction rule over recursive data (`r2-g10` join 1, its named sorry). The per-level arithmetic is in A4-17, but the universal termination statement is not a one-step implication |
+| D-ST-01 | Termination of `sign` and `inv` for every tower ("every call drops the level by one, so every call terminates") | needs the level-induction frame over nested pairs; totum has no recursion/induction rule over recursive data (`r2-g10` join 1, its named sorry). The per-level arithmetic is in A4-17, but the universal termination statement is not a one-step implication |
 | D-ST-02 | `the_decision_is_correct_for_every_tower`: for every tower and element, `Tower.sign` returns the true sign | the named `sorry`; structural induction over nested pairs and the outer natural-number frame. This is the central blocker; only its level-local content is extracted (A4-11..A4-19) |
 | D-ST-03 | Level uniformity of the bodies: `l` appears only in level-`l-1` calls and `self.z[l]` | read from the source; unproved read-only join (`r2-g10` join 2), not an algebraic implication |
 | D-ST-04 | Invariant that every stored radicand `z_i` has value `> 0` | read from `Num.sqrt`'s code plus induction at the lower level (`r2-g10` join 3); a code-reading join. A4-03 uses `z>0` only as an antecedent |
-| D-ST-05 | Degree at most `2^n` over `Q` for `n` quadratic steps (`[K_n:Q] = prod [K_i:K_{i-1}] <= 2^n`) | field theory: the tower law and `[K_i:K_{i-1}] <= 2`; no chemlean field theory, and a cited standard fact |
-| D-ST-06 | Representation as a depth-`n` binary tree with `2^n` rational leaves, and cost about `c^n` | combinatorial induction on tree depth (no tree type in chemlean) and algorithmic complexity accounting; external, not an algebraic step |
+| D-ST-05 | Degree at most `2^n` over `Q` for `n` quadratic steps (`[K_n:Q] = prod [K_i:K_{i-1}] <= 2^n`) | field theory: the tower law and `[K_i:K_{i-1}] <= 2`; no totum field theory, and a cited standard fact |
+| D-ST-06 | Representation as a depth-`n` binary tree with `2^n` rational leaves, and cost about `c^n` | combinatorial induction on tree depth (no tree type in totum) and algorithmic complexity accounting; external, not an algebraic step |
 | D-ST-07 | `E_in` lies in `Q(r_12)`, `L_in^2` is rational, `e^2 = |LRL|^2 >= 0` | physics read from the repo notes; the unproved read-only join 2. Not a self-contained scalar implication, and the last is a squared-norm fact of the dynamics, not of the sign procedure |
 | D-ST-08 | `a = -k/(2 E_in)` needs `E_in < 0`; periapse `a(1-e)`, apoapse `a(1+e)`; apsides are the roots of the radial equation | textbook orbital dynamics and definitions; identifying these with the algebraic quantities is a physical reading, not an algebraic step. The pure substitution `periapse=a(1-e)` is trivial notation, not a claim |
 | D-ST-09 | `r_12 = sqrt(r.r)`, `mu = m1 m2/(m1+m2)`, `k = G m1 m2` as rational data, and the level table (1,1,0,1,2,2) | definitions plus the depth claim; the depth levels rest on D-ST-05, and the mass/energy formulas are physics read from notes, not derived in the leaf |

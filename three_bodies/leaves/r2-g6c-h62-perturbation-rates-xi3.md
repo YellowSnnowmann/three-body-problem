@@ -3,7 +3,7 @@
 Status: **proved-conditional**. Every algebraic step is shown. The
 conditions are the named joins below, all about hypotheses and read
 from notes, none about the computation. The program
-[r2-g6c-h62-perturbation-rates-xi3.chem.py](r2-g6c-h62-perturbation-rates-xi3.chem.py)
+[r2-g6c-h62-perturbation-rates-xi3.totum.py](r2-g6c-h62-perturbation-rates-xi3.totum.py)
 checks 7 theorems with no `sorry`. It checks the Kepler cancellation and
 the power counting, not any analysis.
 

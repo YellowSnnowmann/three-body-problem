@@ -4,7 +4,7 @@ Serves hard core "exact equality in P2", strategy S3 (definability and counting)
 Status: **proved-conditional, for a corrected statement.** The lemma as posed is wrong in one
 clause (the graph clause, section 4). The corrected statement is shown below, up to the named
 sorry AN (analyticity of Sigma, the parent claim) and the hand joins listed. Not "proved".
-Program: [the program](c3-p2-s3-l2-symmetry-reduction-over-Q.chem.py)
+Program: [the program](c3-p2-s3-l2-symmetry-reduction-over-Q.totum.py)
 (planar case; 17 theorems, 12 checked, 5 named sorries).
 
 ## Joins by reading, and sources

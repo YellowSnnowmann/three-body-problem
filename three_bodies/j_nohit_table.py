@@ -1,4 +1,4 @@
-"""Write the tables of `j_nohit.chem.py`: the spins at the start, and what each run kept.
+"""Write the tables of `j_nohit.totum.py`: the spins at the start, and what each run kept.
 
     uv run python examples/three_bodies/j_nohit_table.py
 

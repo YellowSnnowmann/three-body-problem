@@ -5,13 +5,13 @@ Here is a condition we can check **before** a distant trip. It gives a return, a
 bound on the turning radius and a lower bound on all three distances until re-entry.
 There is also a necessary condition on the limit of arbitrarily long returning trips.
 
-The scalar inequalities are in [b_excursion](../b_excursion.chem.py) and
-[b_radial](../b_radial.chem.py). The joins below are by hand. In particular the checker
+The scalar inequalities are in [b_excursion](../b_excursion.totum.py) and
+[b_radial](../b_radial.totum.py). The joins below are by hand. In particular the checker
 does not derive the vector equations from Newton's law, integrate the spatial Taylor
 remainders, prove the continuity arguments, or verify the provenance of the saved runs.
-I read the relevant parts of [fact_what_is_left](../fact_what_is_left.chem.py),
-[j_nohit](../j_nohit.chem.py), [j_trip](../j_trip.chem.py) and
-[b_anypair](../b_anypair.chem.py). No external paper is used.
+I read the relevant parts of [fact_what_is_left](../fact_what_is_left.totum.py),
+[j_nohit](../j_nohit.totum.py), [j_trip](../j_trip.totum.py) and
+[b_anypair](../b_anypair.totum.py). No external paper is used.
 
 ## Two exact answers to the energy question
 
@@ -193,7 +193,7 @@ unbounded returns. Entering it alone proves nothing about escape.
 Run from the repository root.
 
 ```sh
-uv run chemlean --sorries three_bodies/b_radial.chem.py three_bodies/b_excursion.chem.py
+uv run totum --sorries three_bodies/b_radial.totum.py three_bodies/b_excursion.totum.py
 uv run python three_bodies/b_excursion_map.py
 ```
 
@@ -229,8 +229,8 @@ pair, and show that all later crossings avoid the escaping limit set.
 ## A sufficient condition for all trips under NOHIT
 
 There is a case in which we can bypass the crossing test entirely. This
-uses the virial identity in [j_monotone](../j_monotone.chem.py), which I read.
-The scalar proof is in [b_inertia](../b_inertia.chem.py).
+uses the virial identity in [j_monotone](../j_monotone.totum.py), which I read.
+The scalar proof is in [b_inertia](../b_inertia.totum.py).
 
 Write M for total mass, P for the sum of the three G m_i m_j, and A_max
 for their maximum. Assume W = −E > 0. If

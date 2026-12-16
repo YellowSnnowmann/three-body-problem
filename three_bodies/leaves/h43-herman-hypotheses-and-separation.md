@@ -2,12 +2,12 @@
 
 Leaf of H43 in [LEAF_B.md](../../LEAF_B.md), kind textbook. It makes
 precise [note 184](../notes/184-b-polar-band.md) section 4, last
-paragraph. Program: [h43-herman-hypotheses-and-separation.chem.py](h43-herman-hypotheses-and-separation.chem.py).
+paragraph. Program: [h43-herman-hypotheses-and-separation.totum.py](h43-herman-hypotheses-and-separation.totum.py).
 
 **Verdict: proved, conditional on named joins** (adversarially rechecked: no false step found; the topology in step 3 and the Stokes step are textbook joins, not program checks). The theorem applies
 as the note says, with one fix to the wording and two hypotheses that the
 note leaves unsaid (E1, E2 below). Every step between the joins is
-shown, by hand or by the chemlean file. The joins are listed next.
+shown, by hand or by the totum file. The joins are listed next.
 
 ## Joins by reading, and sources
 
@@ -27,7 +27,7 @@ shown, by hand or by the chemlean file. The joins are listed next.
 - [Note 184](../notes/184-b-polar-band.md) sections 3 and 4, and the leaf
   [h42](h42-exact-reduced-return.md): **read.**
 - Leaves H41 and `h43-herman-normal-form`: **no markdown for either exists in
-  this branch.** I read only the program `h43-herman-normal-form.chem.py`
+  this branch.** I read only the program `h43-herman-normal-form.totum.py`
   and note 184 section 3. So the facts H41 and the normal form must supply are
   stated below as N1 to N4, and checked against the note, not against a leaf.
 
@@ -127,7 +127,7 @@ reduction), so the hypothesis holds with room. The change of variables from
 T to r does not lose derivatives: dT/dr is of order p^3 and bounded above,
 so by Faa di Bruno the C^4 norm of phi is bounded by a fixed power of
 p^-1 times the C^5 error of H41 (the shown scalar steps in
-`h43-herman-normal-form.chem.py`). Since that error is O(p^J) for every J
+`h43-herman-normal-form.totum.py`). Since that error is O(p^J) for every J
 (note 184 section 3, last paragraph), the product tends to 0. This is
 a read join (N1), not shown.
 
@@ -330,8 +330,8 @@ band, since the extended base map preserves the two ends.
 
 Run:
 
-    uv run chemlean three_bodies/leaves/h43-herman-hypotheses-and-separation.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h43-herman-hypotheses-and-separation.chem.py
+    uv run totum three_bodies/leaves/h43-herman-hypotheses-and-separation.totum.py
+    uv run totum --sorries three_bodies/leaves/h43-herman-hypotheses-and-separation.totum.py
 
 The first reports no false claim (it ends "not finished", because of the
 sorries). The second lists four sorries (the summary line says "5 on sorry": those four
@@ -346,7 +346,7 @@ Joins that are not sorries in the file but are in the list at the top:
 N1 to N4, A and E (the dynamical parts), each read in note 184 or h42, none
 rechecked here. The sharpest is E, through J3 of h42, and A, the sign of the
 density on the exact graph. I did not run `--sorries` on
-`general_theorem.chem.py`; no file there was touched.
+`general_theorem.totum.py`; no file there was touched.
 
 **Status.** *Proved, conditional* on S, N1 to N4, A, E and the textbook
 items. *Not* "proved": S rests on a statement read second hand, and E and A

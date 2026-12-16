@@ -4,14 +4,14 @@ Group x-integration. Residuals covered: `x-integration-r23` (F2 needs no new lea
 `x-integration-r93`..`x-integration-r99` (the round-1 proof base, the set-aside leaves, the
 prefix triage, the CORE-c1 handoff, the non-H ledger files, the four programless leaves, and the
 enumerated stale corrections). Parent: `LEAF_B.md`, node D, the one open step
-`what_is_left_is_open` (`three_bodies/general_theorem.chem.py:328`).
+`what_is_left_is_open` (`three_bodies/general_theorem.totum.py:328`).
 
 **Status: proved-conditional. `strict_closed = false`.** This is the second pass. The first pass
 kept the counts as literals and derived them by hand `grep`, so its ledger rested on six reading
 joins. This pass makes the program
-[b4-x-integration-fix-inventory-coverage-stale.chem.py](b4-x-integration-fix-inventory-coverage-stale.chem.py)
+[b4-x-integration-fix-inventory-coverage-stale.totum.py](b4-x-integration-fix-inventory-coverage-stale.totum.py)
 **read the repository** -- the leaves directory, the two round indexes, the five `CORE-c*.md`
-notes, `CONTINUE.md`, and `general_theorem.chem.py` -- and assert every count, every H/non-H
+notes, `CONTINUE.md`, and `general_theorem.totum.py` -- and assert every count, every H/non-H
 partition, every file-existence claim and every quoted correction string. So the ledger's
 conformance to the repository is now **machine-checked**, not read off disk by hand. The join set
 shrinks from six to **three**, each thin and named below (section 2). The leaf proves nothing
@@ -29,7 +29,7 @@ about the motion, composes no node, and closes no node.
 | `three_bodies/leaves/B-NONH-AUDIT.md` | read (head) |
 | `CORE-c1-drift.md` | read in full |
 | `CORE-c2-m1.md`, `CORE-c3-p2.md`, `CORE-c5-s2tail.md` | read (sections 3, items 16 to 18, refutation 6) |
-| `three_bodies/general_theorem.chem.py` | read (the `--sorries` docstring and the F2 chain) |
+| `three_bodies/general_theorem.totum.py` | read (the `--sorries` docstring and the F2 chain) |
 | carriers: `s1-far-gaps-and-pair-identity`, `m1o-reentry-same-pair-gap-floor`, `r2-g9-t3-rational-points-on-thin-sets`, `r2-g6-r-ch-exponent-chain`, `r2-g6-r-ch-alpha-below-one-or-refute`, `r4-exponent-comparison`, `c2-m1-a1-margin-iff-bounded-apocentres`, `c3-p2-s1-l3-liouville-gap-ladder`, `c3-p2-s1-l5-beyond-all-orders-remainder`, `c5-s2tail-B5-what-is-left-of-the-margin-core`, `c2-m1-b5-equal-mass-fixed-pair-oscillatory-orbit` | read (heads and the quoted rows) |
 | the four programless leaves `o1`, `o2`, `r2-hypotheses`, `s2-transversal-exit-section` | heads read |
 | siblings `b4-x-integration-inventory`, `b4-x-integration-stale`, `b4-x-integration-dependency-dag` | read in full |
@@ -51,7 +51,7 @@ check.
   be given b2, b3 T4, b4 Theorem A and b6" -- *means* c1's positive side lies in H's domain and
   c1 retires into cores 4 and 5. The program checks the sentence is present; the interpretation
   is a reading.
-* **J3. The prover mapping.** That `chemlean --sorries general_theorem.chem.py` lists exactly the
+* **J3. The prover mapping.** That `totum --sorries general_theorem.totum.py` lists exactly the
   one `sorry(` call the program counts in the source, and that F2 and its premises are not on
   that list. The program checks the source text (exactly one `sorry(`, inside
   `what_is_left_is_open`); the per-theorem regret list is the prover's own, reported by the run in
@@ -63,7 +63,7 @@ text-presence parts of its J5/J6 are **gone**: the program now computes them.
 ## 3. (a) F2 needs no new leaf (`x-integration-r23`)
 
 `LEAF_B.md` node F splits into F1 (sign and finite tracking), F2 (hit or positive-speed escape)
-and F3 (zero-energy classification and clearance). In `general_theorem.chem.py`, F2 is part 3,
+and F3 (zero-energy classification and clearance). In `general_theorem.totum.py`, F2 is part 3,
 the theorem `a_hit_or_a_leaver_with_speed_to_spare_is_always_found` (line 280). The program
 reads the source and asserts: the file makes **exactly one** `sorry(` call, inside
 `what_is_left_is_open` (the open part 4, line 322); F2 and its four premises
@@ -142,9 +142,9 @@ flight" claims are stale.
 
 **(f) The programless leaves (`x-integration-r98`).** Over every non-H leaf stem the program owns
 (`README` links + set-aside + the 99 round-2 non-H leaves = 184), the program finds those with no
-companion `.chem.py` and checks the set is exactly four: `o1-rational-peak-obstruction`,
+companion `.totum.py` and checks the set is exactly four: `o1-rational-peak-obstruction`,
 `o2-visit-peak-time-lower-bound`, `r2-hypotheses-at-later-crossings`,
-`s2-transversal-exit-section`. These must be hand-checked; no `chemlean` run can.
+`s2-transversal-exit-section`. These must be hand-checked; no `totum` run can.
 
 ## 6. (r99) The enumerated stale corrections, carried with citations
 
@@ -186,15 +186,15 @@ leaf of record for the consumer audit; this leaf is the r99 ledger of counts and
 
 ## 7. Checks
 
-    uv run chemlean three_bodies/leaves/b4-x-integration-fix-inventory-coverage-stale.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-inventory-coverage-stale.chem.py
+    uv run totum three_bodies/leaves/b4-x-integration-fix-inventory-coverage-stale.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-inventory-coverage-stale.totum.py
 
 Both print `ok (19 theorems)`; `--sorries` lists nothing, since the program has no `sorry` and
 no `use`. `uv run ruff check` prints "All checks passed!"; `uv run ruff format --check` prints
 "1 file already formatted".
 
-    uv run chemlean three_bodies/general_theorem.chem.py
-    uv run chemlean --sorries three_bodies/general_theorem.chem.py
+    uv run totum three_bodies/general_theorem.totum.py
+    uv run totum --sorries three_bodies/general_theorem.totum.py
 
 print `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` and then list exactly
 one unshown step, `what_is_left_is_open` (line 328) -- the output the sibling
@@ -205,7 +205,7 @@ confirm (exactly one `sorry(`, ten `@theorem`s, F2 and its premises defined) are
 program itself, section 3. This is join J3: on another machine the run must be re-checked.
 
 Not run for this leaf: `pytest` and the full test suite (they belong to the final judge). This
-leaf adds only its own program, which touches no file that `general_theorem.chem.py` uses, so its
+leaf adds only its own program, which touches no file that `general_theorem.totum.py` uses, so its
 sorry list is unchanged.
 
 ## 8. What this leaf does and does not do
@@ -215,7 +215,7 @@ sorry list is unchanged.
   handoff, the non-H ledger files and the `CONTINUE.md` staleness, the four programless leaves,
   and the eight enumerated stale corrections with citations -- every fact read from the files.
 * It **does not**: prove any leaf, compose any node, or close any node. The one open step of
-  `general_theorem.chem.py` stays `what_is_left_is_open`. The three reading joins (J1, J2, J3)
+  `general_theorem.totum.py` stays `what_is_left_is_open`. The three reading joins (J1, J2, J3)
   remain, which is why `strict_closed = false`. The one genuinely mathematical refinement this
   pass adds is the correction to the earlier inventory leaf: a prefix-only naming rule loses the
   two round-1 leaves with `r2-`/`r3-` names.

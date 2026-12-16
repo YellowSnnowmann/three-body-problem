@@ -6,7 +6,7 @@ threshold). Kind: new mathematics and correction. Residual IDs covered:
 (V-PH), `p-parabolic-r55` (BS-S), `p-parabolic-r56` (MEL+LW).
 
 Files: this note and
-[`b4-p-parabolic-c5-beyond-all-orders-corrected.chem.py`](b4-p-parabolic-c5-beyond-all-orders-corrected.chem.py).
+[`b4-p-parabolic-c5-beyond-all-orders-corrected.totum.py`](b4-p-parabolic-c5-beyond-all-orders-corrected.totum.py).
 
 **Status: proved-conditional.** What this round adds, and what stays open:
 
@@ -363,7 +363,7 @@ route, not the `Z_Q` problem, and not the generic case `D != 0`.
 
 ## 9. The program, and its exact result
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-c5-beyond-all-orders-corrected.chem.py`:
+`uv run totum three_bodies/leaves/b4-p-parabolic-c5-beyond-all-orders-corrected.totum.py`:
 
     at the first secular order the mean is the secular coefficient: True
     higher orders in the tide enter first at k = 10: True
@@ -371,7 +371,7 @@ route, not the `Z_Q` problem, and not the generic case `D != 0`.
     the l5 magic-angle cascade does not stop by order 8: True
     ...: ok (14 theorems; resting 5 on assumptions)
 
-`uv run chemlean --sorries ...` prints the same and lists **no sorry**. The five theorems resting
+`uv run totum --sorries ...` prints the same and lists **no sorry**. The five theorems resting
 on assumptions rest only on `given` inequalities (`m1, m2, a, S > 0`, `0 <= ecc < 1`,
 `n1^2 + n2^2 = 1`, `N3 > 0`, `s^2 = 1/S`), not on mathematical hypotheses.
 
@@ -407,7 +407,7 @@ above, not joined.
 
 | source | read status |
 | --- | --- |
-| `c3-p2-s1-l5-beyond-all-orders-remainder.md` and `.chem.py` | **read in full** |
+| `c3-p2-s1-l5-beyond-all-orders-remainder.md` and `.totum.py` | **read in full** |
 | `c3-p2-s1-l1-critical-energy-expansion.md` (parts 0 to 6) | **read** |
 | `CORE-c3-p2.md`, `LEAF_B.md`, `CONTINUE.md`, `ROUND2.md`, `leaves/README.md` | **read** |
 | `b4-p-parabolic-c1`, `-c3`, `-c4` (headers, FR1/descent, the correction) | **read** |

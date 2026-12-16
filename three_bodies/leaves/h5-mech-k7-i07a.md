@@ -1,10 +1,10 @@
 # K7-I07a: `int_0^{2 pi} (1 - e cos t)^2 dt = pi (2 + e^2)`
 
-Program: `three_bodies/leaves/h5-mech-k7-i07a.chem.py`.
+Program: `three_bodies/leaves/h5-mech-k7-i07a.totum.py`.
 
 Source obligation: K7-I07 in `K7-MICRO-LEDGER.md`, the named sorry
-`sorry_integral_of_u_squared_over_a_turn` at `h4-k7-clock-lifted-hit.chem.py` line 242,
-with a second copy at `h4-k7-clock-lifted-periapsis.chem.py` line 220. `t` is the angle
+`sorry_integral_of_u_squared_over_a_turn` at `h4-k7-clock-lifted-hit.totum.py` line 242,
+with a second copy at `h4-k7-clock-lifted-periapsis.totum.py` line 220. `t` is the angle
 variable and `e` is a real constant (the eccentricity parameter); the identity holds for
 every real `e`, with no bound and no sign.
 
@@ -56,7 +56,7 @@ whole_turn(k)(1 + e^2/2)`, and `F2(0) = 0`, in theorem
 `antiderivative_at_a_whole_turn`.
 
 **(3) FTC part 2.** By (1), `F2' = u^2` on the interval, and `F2` is `C^1` there (a
-polynomial in `t`, `sin t`, `cos t`). By K7-A06, now implemented as chemlean's `integral`
+polynomial in `t`, `sin t`, `cos t`). By K7-A06, now implemented as totum's `integral`
 certificate,
 
     int_0^{2 pi} (1 - e cos t)^2 dt = int_0^{2 pi} F2'(t) dt
@@ -87,7 +87,7 @@ Check output (exact):
 
 ```
 h5-mech-k7-i07a: exact full-turn quadratic integral checked
-three_bodies/leaves/h5-mech-k7-i07a.chem.py: ok (4 theorems)
+three_bodies/leaves/h5-mech-k7-i07a.totum.py: ok (4 theorems)
 ```
 
 `--sorries` lists nothing. `--proofs` rechecks every case from the written proof and
@@ -97,13 +97,13 @@ checker's exact symbolic-wave rule, not a leaf-level gap. `ruff check` and
 
 ## Dependencies
 
-Both former external dependencies are now rules of merged chemlean main, not `sorry`s:
+Both former external dependencies are now rules of merged totum main, not `sorry`s:
 
-- **K7-A15** (trig rates, circle, endpoint values). chemlean's exact symbolic waves supply
+- **K7-A15** (trig rates, circle, endpoint values). totum's exact symbolic waves supply
   `(sin t)' = cos t`, `(cos t)' = -sin t`, `sin^2 t + cos^2 t = 1`, and the exact values
   `sin(2 pi k) = 0`, `cos(2 pi k) = 1` at `whole_turn(k)`. This leaf uses those rules and
   does not restate them as hypotheses.
-- **K7-A06** (FTC part 2). chemlean's `integral` certificate, `int_a^b F' = F(b) - F(a)`,
+- **K7-A06** (FTC part 2). totum's `integral` certificate, `int_a^b F' = F(b) - F(a)`,
   checks the antiderivative's rate and evaluates it at the ends. It is applied directly in
   the two integral theorems.
 
@@ -125,16 +125,16 @@ These are assumed, not checked by this program:
 
 - `three_bodies/leaves/K7-MICRO-LEDGER.md` rows K7-A06, K7-A15, K7-I07 (read).
 - `three_bodies/leaves/MECHANICAL-PROGRESS.md` section 6 (read).
-- `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py` lines 236-248 and
+- `three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py` lines 236-248 and
   `h4-k7-clock-lifted-hit.md` section 6 (read).
-- `three_bodies/leaves/h5-mech-k7-i06a.md` and `h5-mech-k7-i06a.chem.py` (read; the
+- `three_bodies/leaves/h5-mech-k7-i06a.md` and `h5-mech-k7-i06a.totum.py` (read; the
   sibling I06a route this leaf follows).
-- `chemlean/docs/specs/language.md`, `integrals.md`, and ADRs 0033 and 0035 (read).
+- `totum/docs/specs/language.md`, `integrals.md`, and ADRs 0033 and 0035 (read).
 
 ## Status
 
 Closed exactly. The derivative half, the endpoint half, and the integral itself are all
 proved by the prover, with the exact symbolic waves and the `integral` certificate of
-merged chemlean main. There is no `sorry`, no assumption, no open reduction, and no float.
+merged totum main. There is no `sorry`, no assumption, no open reduction, and no float.
 The full I07 equality is checked for every whole turn; `k = 1` is the stated `0` to `2 pi`
 case. No claim was weakened.

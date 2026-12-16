@@ -208,7 +208,7 @@ the height descent and the pole comparison remain outside.
 | --- | --- | --- |
 | D-SEQ | the unbounded sequence of launch radii in (3) with (1), (2) and `NOHIT` | a case/existence hypothesis, not an elementary implication. (1), (2), (3) enter eligible rows only as explicit antecedents |
 | D-CLOCK | `A_c-1=O(x^6)` from the normalized energy equation, `B_physical=O(x^6)` and the tidal bound; the identification of `H_c` with the true binary eccentricity up to `|A_c-1|` | asymptotic estimates and a cited source (note 181). Their scalar consequences enter only as antecedents of H73-29 to H73-31; the derivations are not re-proved |
-| D-EPS | the eventual lower bound `H_c > x^(2+eps)` for every fixed rational `0<eps<1`; the rotating binary frame of note 130 §5; true eccentricity `O(x^(2+eps))`; launch perturbations; expansion of the physical series in sections 1 to 4; Taylor remainder and higher integer truncation; adjunction of a fixed root at a fractional order | cited note 130 plus external asymptotic analysis; rational powers of a small variable are not in the current chemlean scalar language. Only the ordered-field existence of `beta` is retained (H73-26 to H73-28) |
+| D-EPS | the eventual lower bound `H_c > x^(2+eps)` for every fixed rational `0<eps<1`; the rotating binary frame of note 130 §5; true eccentricity `O(x^(2+eps))`; launch perturbations; expansion of the physical series in sections 1 to 4; Taylor remainder and higher integer truncation; adjunction of a fixed root at a fractional order | cited note 130 plus external asymptotic analysis; rational powers of a small variable are not in the current totum scalar language. Only the ordered-field existence of `beta` is retained (H73-26 to H73-28) |
 | D-NONVAN | `z^2=2K+O(x^4)`; `w(3K-w^2)` bounded away from zero by (1); the positive lower bounds as derived objects; adjoining their reciprocals in the descent | asymptotics and a read-only descent join. Retained are the direct order consequences of (1), (2) (H73-14 to H73-19) and the vector identities (H73-20 to H73-24); the joint nonvanishing of `w(3K-w^2)` is not established |
 | D-ARC | complex arcs and their constant points; the two critical value sets differ; neither `G` sign vanishes; the independence argument of note 130 §3; the cubic pole killing `B0(1/R)`; the note 129 §5 derivatives (requiring `3w^2-K` and `2K-3w^2` nonzero); the fifth-order pole of note 130 §4; the height descent of note 129 §6; invariance of polynomial denominators and conjugate bounds under rotations and fixed roots | cited sources and external complex/pole analysis |
 | D-CLOCK-DESCENT | the clock part of note 181: `x_c`, the adjoined `H_c`, `H_c/x_c`, `(r-A_c)/H_c`, `D_c/H_c`, `x_c^2/H_c`; subpower growth; polynomial heights; directional inverses; regularity of the binary frame; the descent of notes 125 and 126 §4 | cited height and valuation theory, not re-proved |
@@ -219,7 +219,7 @@ the height descent and the pole comparison remain outside.
 | D-LAUNCH | "all height arguments here are at launch; no later state has been approximated by rational data of some assumed height" | a scope remark, no mathematical obligation |
 | D-SIGN | "no restriction on the sign of `w` is used" and "no component of `z` has been bounded" | remarks about what the argument does not use; no obligation |
 | D-COMPLEX | the complex signed factors `h+ = (r-A_c-i*D_c)/2`, `h- = (r-A_c+i*D_c)/2` and their unit product | complex algebra over `i` is outside the real scalar ledger; only the real identity `a^2+d^2=1` and its consequences are retained |
-| D-TRUNC | truncation-order arithmetic: through order `l` the change is `O_l(x^(l-2))`, `n>l`, `l` larger than any fixed `k` | sibling H72 content, and fractional powers `x^(2+eps)` are not expressible symbolically in the current chemlean scalar language |
+| D-TRUNC | truncation-order arithmetic: through order `l` the change is `O_l(x^(l-2))`, `n>l`, `l` larger than any fixed `k` | sibling H72 content, and fractional powers `x^(2+eps)` are not expressible symbolically in the current totum scalar language |
 | D-SOURCE | notes 181, 177, 130, 129, 125, 126 and 185, named in note 186 | cited hand sources. Notes 130, 125, 126 and 185 were not opened; nothing in the eligible rows rests on them |
 | D-NUM | numerical evidence | none was used |
 | D-FLOAT | a float run | none was made or used |
@@ -243,5 +243,5 @@ are `D-SEQ`, `D-CLOCK`, `D-EPS`, `D-NONVAN`, `D-ARC`, `D-CLOCK-DESCENT`, `D-ORDE
 `D-WIDE` and `D-EXCL`. The H7 leaf reduces the arithmetic half to EA and the dynamical
 half to D1 to D3; none of those is asserted here.
 
-No existing file was edited and no chemlean program was written for this extraction.
-`--sorries` on `general_theorem.chem.py` is unchanged. No strict closure is claimed.
+No existing file was edited and no totum program was written for this extraction.
+`--sorries` on `general_theorem.totum.py` is unchanged. No strict closure is claimed.

@@ -4,7 +4,7 @@ Status: **refuted as stated.** The claim is false for the abstract class it is p
 explicit orbit. Neither route (i) nor route (ii) of the task can be made to work on that class. The
 file proves four smaller statements that are true (sections 4 and 5), shows that in the planar
 model route (i) fails at the leading order (section 6), and lists the strictly smaller statements
-that are still open (section 8). Checks: `r2-g2-m1-moser-trapping-planar.chem.py` (23 theorems,
+that are still open (section 8). Checks: `r2-g2-m1-moser-trapping-planar.totum.py` (23 theorems,
 5 named `sorry`).
 
 ## Joins made by reading, and sources
@@ -36,7 +36,7 @@ Sources.
 | `r2-g2-m1-reversibility-sign-cancellation.md` (header) | read. |
 | `r2-g2-m1-twist-nondegeneracy.md` (header and joins list) | read (header only). |
 | `m1o-no-summable-shortcut.md` (sections 1 to 3) | read. |
-| `chemlean/docs/specs/language.md` | read. |
+| `totum/docs/specs/language.md` | read. |
 | Moser twist theorem (Siegel-Moser) | recalled, **not read**. Not used. |
 | Herman, Ann. IHES 1983 | recalled, **not read**. Not used. |
 | Cheng-Wang (fibred KAM) | **not read**. Used only as a named `sorry` in section 8. |
@@ -339,4 +339,4 @@ So the target `sup_n <= C S^-K for every K` is out of reach even in the best cas
 
 ## Not done here
 
-Full tests, ruff, and `--sorries` on `general_theorem.chem.py` were not run. No other file was edited.
+Full tests, ruff, and `--sorries` on `general_theorem.totum.py` were not run. No other file was edited.

@@ -1,7 +1,7 @@
 # c5-s2tail-C3: lower-dimensional semialgebraic invariant sets
 
 Serves node S2, strategy C (class-K certificates of the compact tail). Program:
-`c5-s2tail-C3-lower-dimensional-semialgebraic-invariant-sets.chem.py`.
+`c5-s2tail-C3-lower-dimensional-semialgebraic-invariant-sets.totum.py`.
 
 **Status: reduced. The statement as written is false (energy-only reading) or ill-posed; the corrected
 statement C3\* is open.** This round adds four things to the first attempt.
@@ -318,7 +318,7 @@ handled by C2 and C4). The first attempt's point stands: omega-limit sets of gen
 
 ## 10. Checks and sorries
 
-`uv run chemlean ...C3....chem.py`: runs, prints
+`uv run totum ...C3....totum.py`: runs, prints
 `fibre dim 6, reduced 5; classical families in the fibre: [4, 4, 2]`, ends "not finished
 (12 theorems; resting 5 on sorry)". `--sorries` lists three gaps:
 `real_algebraic_dimension_facts` (H8, BCR not read), `C3_inv_rotation_invariant_part` (open),

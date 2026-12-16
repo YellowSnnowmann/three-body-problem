@@ -5,8 +5,8 @@ all-row covariance, per-circuit monotonicity and both transfers at the **actual 
 the normal form is built from the one scalar `H` (the outer angular momentum), and every size claim on
 `C_new − C*` is a claim on `H` through the exact identity (4.1).
 
-Program: [h4-k4-cnew-scalar-h-normal-form.chem.py](h4-k4-cnew-scalar-h-normal-form.chem.py).
-`uv run chemlean` on it says `not finished (14 theorems; resting 3 on sorry, 3 on assumptions)`.
+Program: [h4-k4-cnew-scalar-h-normal-form.totum.py](h4-k4-cnew-scalar-h-normal-form.totum.py).
+`uv run totum` on it says `not finished (14 theorems; resting 3 on sorry, 3 on assumptions)`.
 `--sorries` lists `T-flow`, `T-Cauchy`, `L-N185`, and nothing else. The `3 on assumptions` are the
 `given(...)` hypotheses of the symbolic identities.
 
@@ -303,7 +303,7 @@ comparison — those are the other k4 leaves and k2/k6.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-scalar-h-normal-form.chem.py`:
+`uv run totum three_bodies/leaves/h4-k4-cnew-scalar-h-normal-form.totum.py`:
 `not finished (14 theorems; resting 3 on sorry, 3 on assumptions)`.
 `--sorries` lists exactly `T-flow`, `T-Cauchy`, `L-N185`. Ruff, the test suite and `--sorries` on
-`general_theorem.chem.py` were **not** run: this leaf edits no file that program imports.
+`general_theorem.totum.py` were **not** run: this leaf edits no file that program imports.

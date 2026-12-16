@@ -2,8 +2,8 @@
 
 Group `o-oscillatory`, node O3 of [LEAF_B.md](../../LEAF_B.md). Inventory residual
 **o-oscillatory-r32** ("HN3 is M1"). Kind: new-math. Program:
-[b4-o-oscillatory-b7-hn3-closure.chem.py](b4-o-oscillatory-b7-hn3-closure.chem.py)
-(`uv run chemlean`: 12 theorems; resting 5 on `sorry`, 10 on assumptions; `--sorries` lists two).
+[b4-o-oscillatory-b7-hn3-closure.totum.py](b4-o-oscillatory-b7-hn3-closure.totum.py)
+(`uv run totum`: 12 theorems; resting 5 on `sorry`, 10 on assumptions; `--sorries` lists two).
 This file states the corrected reading of the lemma in full; the three changes that produce it are
 listed under "What is new" below, and the reduction itself is not repeated.
 
@@ -251,7 +251,7 @@ diameter-bounded and no H lemma applies to it).
 
 ## 7. What is shown, what is open
 
-**Shown (by hand; joins named; arithmetic checked in exact rational chemlean).**
+**Shown (by hand; joins named; arithmetic checked in exact rational totum).**
 
 * §2 Theorems 1-3: the turn-margin floor `<=>` a bounded turn radius, per orbit; the dichotomy is the
   (P)/M1 statement = the H branch. Orbit-specific `=` level-uniform.
@@ -267,7 +267,7 @@ diameter-bounded and no H lemma applies to it).
    `inf_N beta = 0` for an invariant-growth `N`. It follows directly from the contraction (§3,
    Step C); [cycle-invariance](b4-o-oscillatory-cycle-invariance.md) Theorem A supplies the
    structural accumulation statement. Kept as a named `sorry` because the program has no
-   set-infimum construct; not re-proved inside chemlean.
+   set-infimum construct; not re-proved inside totum.
 2. `the_hn3_closure_is_the_open_o_core` (O1). A rational start with the closure and the growth ratio.
    Equal to O1; open in every O leaf. This is the honest remainder of the lemma.
 3. The read joins J-sand, J-bind, J-peak, J-A, J-peri, J-eq. Not program-checked here.
@@ -283,8 +283,8 @@ No step of the closure is closed. No rational start is decided either way.
 ## 8. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-b7-hn3-closure.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-b7-hn3-closure.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-b7-hn3-closure.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-b7-hn3-closure.totum.py
 ```
 
 First command prints the four `@main` lines and ends
@@ -294,5 +294,5 @@ named `sorry`s: `the_binding_infimum_is_zero_on_an_invariant_growth_set` (waitin
 `hn3_with_a_turn_margin_floor_is_not_the_o_clause`) and `the_hn3_closure_is_the_open_o_core` (waiting
 for `the_honest_hn3_is_the_open_o_core` and `hn3_with_a_turn_margin_floor_is_not_the_o_clause`).
 `uv run ruff check` and `uv run ruff format --check` pass. No float run is used.
-`general_theorem.chem.py` was not touched, and its `--sorries` was not run here (full checks belong
+`general_theorem.totum.py` was not touched, and its `--sorries` was not run here (full checks belong
 to the final judge). This leaf edits no old leaf.

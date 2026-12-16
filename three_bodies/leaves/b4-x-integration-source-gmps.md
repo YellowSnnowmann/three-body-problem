@@ -6,7 +6,7 @@ Group `x-integration`, residual id **r88** (GMPS source). Serves the M1/S2 route
 and 9 to 12 to discharge U and LS". This leaf does that read and reports what the paper proves, what
 it only asserts, and what it does not contain.
 
-Program: [b4-x-integration-source-gmps.chem.py](b4-x-integration-source-gmps.chem.py) (runs;
+Program: [b4-x-integration-source-gmps.totum.py](b4-x-integration-source-gmps.totum.py) (runs;
 20 theorems; `--sorries` lists 4).
 
 **Status: proved-conditional for U (read estimates plus one precisely stated join);
@@ -270,12 +270,12 @@ bracket; the two LS obstructions; and the `N3` sign and vanishing.
 
 ## 8. Checks
 
-    $ uv run chemlean three_bodies/leaves/b4-x-integration-source-gmps.chem.py
+    $ uv run totum three_bodies/leaves/b4-x-integration-source-gmps.totum.py
     done
-    three_bodies/leaves/b4-x-integration-source-gmps.chem.py: not finished
+    three_bodies/leaves/b4-x-integration-source-gmps.totum.py: not finished
     (20 theorems; resting 4 on sorry, 16 on assumptions)
 
-    $ uv run chemlean --sorries three_bodies/leaves/b4-x-integration-source-gmps.chem.py
+    $ uv run totum --sorries three_bodies/leaves/b4-x-integration-source-gmps.totum.py
     done
     ...: not finished (20 theorems; resting 4 on sorry, 16 on assumptions)
       ... theorem 'the_flow_orbit_stays_in_the_parabola_region' ...
@@ -284,4 +284,4 @@ bracket; the two LS obstructions; and the `N3` sign and vanishing.
       ... theorem 'the_equal_mass_T4_interface_needs_m0_ne_m1' ...
 
 `uv run ruff check` and `uv run ruff format --check` pass on the program. Only this leaf's two files
-were written; no old leaf, chemlean, or other worktree was touched; nothing was committed.
+were written; no old leaf, totum, or other worktree was touched; nothing was committed.

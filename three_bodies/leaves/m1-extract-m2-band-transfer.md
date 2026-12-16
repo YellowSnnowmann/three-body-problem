@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `m2-band-transfer` of row `M2` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: this file is
 new, no existing leaf, program or ledger is edited, and no proof program is written. It extracts
-only elementary obligations that current chemlean could check as exact algebra, order,
+only elementary obligations that current totum could check as exact algebra, order,
 substitution or quotient/remainder steps. Nothing here closes `m2-band-transfer`, `M2` or `M`.
 No row is a self-declared strict closure.
 
@@ -30,12 +30,12 @@ or open piece is in DROPPED.
 ## Read basis
 
 - [`m2-band-transfer.md`](m2-band-transfer.md) and
-  [`m2-band-transfer.chem.py`](m2-band-transfer.chem.py), the whole child (16 theorems, 5 named
+  [`m2-band-transfer.totum.py`](m2-band-transfer.totum.py), the whole child (16 theorems, 5 named
   `sorry`s).
 - The directly linked dependency ledger needed for the blockers:
   [`m2-turn-margin-formula.md`](m2-turn-margin-formula.md) (the Jacobi split `(F)` and the
   sandwich `(S)`, sections 1 to 4) and [`m2-gate-exact-decision.md`](m2-gate-exact-decision.md)
-  (the gate arithmetic test, sections 1 and 2). Their `.chem.py` files were read for the algebra
+  (the gate arithmetic test, sections 1 and 2). Their `.totum.py` files were read for the algebra
   already checked.
 - [`m1-extract-m2.md`](m1-extract-m2.md), the parent extraction, for notation and the M2 row
   inventory. Rows there that cover the same algebra are cross-checked; the IDs here are fresh.
@@ -205,5 +205,5 @@ This ledger is a mechanical decomposition, not a proof of `m2-band-transfer`. It
 dynamical fact: no orbit-level carry, no margin floor along switches, no gate mechanics, no
 existence of a witness orbit. It decides no start and closes no node. Every eligible row is a
 single exact implication, conditional on the dropped joins and child conclusions named above.
-`--sorries` on `general_theorem.chem.py` is unchanged. `strict_closed = false`; no strict closure
+`--sorries` on `general_theorem.totum.py` is unchanged. `strict_closed = false`; no strict closure
 is claimed.

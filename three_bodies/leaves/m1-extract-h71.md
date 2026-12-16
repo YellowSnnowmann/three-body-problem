@@ -23,7 +23,7 @@ strict closure.
 - Format only: `m1-extract-h16-action-coordinate-identity.md`.
 - Not opened here: notes 74, 95, 100, 122, 125, 126, 129, 130, 181, 183, 184. They
   are quoted through note 186 or note 185 and are dropped as sources below.
-- Chemlean's `docs/specs/every-case.md` and `docs/specs/cases.md` were inspected only
+- Totum's `docs/specs/every-case.md` and `docs/specs/cases.md` were inspected only
   to decide which steps the current prover can show (`abs`, order, powers, cases).
   `exp` of an unknown is not in the language.
 
@@ -100,7 +100,7 @@ Every row is a self-contained implication over the reals. Hypotheses are exact
 scalar antecedents; no row assumes (A) to (F), a note 185 estimate, or its own
 conclusion. `h` abbreviates `h_*`; `V2` abbreviates `|V|^2`. In the route column,
 `rule` means the row composes order, division, substitution, power or absolute-value
-rules that existing chemlean theorems already use; no new program was written for
+rules that existing totum theorems already use; no new program was written for
 this extraction.
 
 | id | exact hypotheses | exact conclusion | one proof step | supplies | route |
@@ -202,7 +202,7 @@ one of E01 to E15 or a named D entry.
   enough, and "for each fixed `n > 1`" uniformly.** Asymptotic and ineffective
   constants; no numerical evidence is admissible. E12 and E13 give only concrete
   fixed `n`. Ineligible: external analysis, and the general symbolic-`n` schema is
-  outside chemlean's fragment.
+  outside totum's fragment.
 - **D-H71-14. The scale identity `H^2 = S T`, hence `p` comparable to
   `S^(-1/2)`.** A cited algebraic join of note 185 section 1. Its two scalar
   halves, `p^2 S <= K` and `p <= c x`, are taken as hypotheses in E05 and E11.
@@ -242,5 +242,5 @@ one of E01 to E15 or a named D entry.
   first-crossing stop, the two orbit bounds `R|V|^2 = O(1)` and `int R^-2 = O(x)`,
   and the compact domain are exactly the dropped D entries. The child remains a
   hand proposal resting on note 185 and note 186.
-- No existing file was edited and no chemlean program was written. This is not a
+- No existing file was edited and no totum program was written. This is not a
   strict closure; `strict_closed` is not asserted, and H71/H7 stay open.

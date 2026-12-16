@@ -1,7 +1,7 @@
 # r2-g4-ledger-K5: one invariant set closes L and K for the STAY verifier
 
 Serves g4-ledger. Kind: reduction. Round 2. Program:
-`r2-g4-ledger-K5-invariant-set-closure-decidable.chem.py` (8 theorems: 2 on
+`r2-g4-ledger-K5-invariant-set-closure-decidable.totum.py` (8 theorems: 2 on
 named `sorry`, 6 on assumptions; `--sorries` lists the two).
 
 **Status: reduced, with a corrected statement and one negative result.**
@@ -433,7 +433,7 @@ Proposition N (hand, J4).
 
 ## 9. Checks
 
-`uv run chemlean three_bodies/leaves/r2-g4-ledger-K5-invariant-set-closure-decidable.chem.py`
+`uv run totum three_bodies/leaves/r2-g4-ledger-K5-invariant-set-closure-decidable.totum.py`
 runs: 8 theorems, 6 on assumptions, 2 on named `sorry` (`--sorries`:
 `the_dynamics_of_a_trip_is_the_flow` for Theorem 1 and 2,
 `the_poincare_map_keeps_flux_volume_and_the_section_has_no_compact_component`

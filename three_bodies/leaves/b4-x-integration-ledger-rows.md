@@ -3,8 +3,8 @@
 Group **x-integration**. Owns the inventory residuals **x-integration-r12** (L), **-r13** (K),
 **-r14** (Rt), **-r15** (Z), **-r16** (E), **-r17** (W) and the audit's "t1 ledger; t1 induction"
 (**-r81**, **-r82**) of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11 ("clearance C; ledger L, K,
-Rt, Z, E, W"). Program: [b4-x-integration-ledger-rows.chem.py](b4-x-integration-ledger-rows.chem.py)
-(`uv run chemlean`: "not finished (24 theorems; resting 1 on sorry, 4 on assumptions)"; `--sorries`
+Rt, Z, E, W"). Program: [b4-x-integration-ledger-rows.totum.py](b4-x-integration-ledger-rows.totum.py)
+(`uv run totum`: "not finished (24 theorems; resting 1 on sorry, 4 on assumptions)"; `--sorries`
 lists the single status theorem of section 9; `ruff check` and `ruff format --check` clean).
 
 This leaf **supersedes** the earlier `b4-x-integration-fix-t1-ledger-rows.*` (the fleet's coverage
@@ -53,13 +53,13 @@ hand joins J-SANDWICH, J-CONC, J-VOL, J-L4, J-FATE, J-JZ, J-C3.
 | `c1-a1` (turn sandwich `275/686`, `345/343`), `r2-g4-ledger-K6` | **quoted only**, via CORE-c1-drift |
 | `r2-g4-ledger-L4`, `-L1`, `c3-p2-s2-l6` Theorem R, `r2-g5-p2-no-open-certificate` | **quoted only** |
 | notes 16/41/108/132/178/182/179, GMPS, Herman, McGehee, BFM, Pila-Wilkie, Chazy | **not read**, quoted only by `LEAF_B.md` and the `CORE-*`; nothing here rests on them |
-| chemlean `docs/specs/language.md` | read |
+| totum `docs/specs/language.md` | read |
 
 ## Joins made by reading, not by any program
 
 * **J-ROW.** Every row (id, status, node, group) is my reading of `LEAF_B.md`,
   `t1-hypothesis-ledger.md` and the audit. A status is a claim about the repo, not a theorem.
-* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.chem.py`
+* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.totum.py`
   line 11). Used only in the words of the row statements.
 * **J-SANDWICH.** At every far turn `(275/686) B <= u_n R_n <= (345/343) B`. This is `a1`
   (proved-conditional) and `K6`; the constants are quoted, not re-derived. `u_n` is the turn margin
@@ -72,8 +72,8 @@ hand joins J-SANDWICH, J-CONC, J-VOL, J-L4, J-FATE, J-JZ, J-C3.
   of `r2-g4-ledger-K5` (read, quoted, not re-proved).
 * **J-L4.** `r2-g4-ledger-L4`: the re-entry box decides the **re-entry** pair, not the next
   launch's, which is the S2 conclusion `next_launch_pair_is_the_s2_conclusion` (quoted).
-* **J-FATE.** A start has exactly one fate among B, P, O (`general_theorem.chem.py`, the split of
-  `fact_what_is_left.chem.py`); the three outputs are disjoint.
+* **J-FATE.** A start has exactly one fate among B, P, O (`general_theorem.totum.py`, the split of
+  `fact_what_is_left.totum.py`); the three outputs are disjoint.
 * **J-JZ.** `LEAF_B.md` lines 7–8: "finite integration, however long, is evidence only up to its
   certified endpoint unless joined to a theorem about the future."
 * **J-C3.** `c3-p2-s2-l6` Theorem R: no robust verifier accepts a P start; `Sigma = {Delta = 0}` has
@@ -212,11 +212,11 @@ step of each row. No float run was made.
 
 ## 9. Checks
 
-* `uv run chemlean three_bodies/leaves/b4-x-integration-ledger-rows.chem.py` —
+* `uv run totum three_bodies/leaves/b4-x-integration-ledger-rows.totum.py` —
   "not finished (24 theorems; resting 1 on sorry, 4 on assumptions)".
-* `uv run chemlean --sorries three_bodies/leaves/b4-x-integration-ledger-rows.chem.py` —
+* `uv run totum --sorries three_bodies/leaves/b4-x-integration-ledger-rows.totum.py` —
   lists exactly `the_six_ledger_rows_are_open_and_this_leaf_is_a_reduction_not_a_closure`.
 * `uv run ruff check` and `uv run ruff format --check` on the program — clean.
 
-Full ruff, pytest and `--sorries` on `general_theorem.chem.py` belong to the final judge. `LEAF_B.md`,
+Full ruff, pytest and `--sorries` on `general_theorem.totum.py` belong to the final judge. `LEAF_B.md`,
 the README, `CONTINUE.md` and the earlier leaves were not edited.

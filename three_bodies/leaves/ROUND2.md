@@ -4,7 +4,7 @@ Round 2 works the ten gaps that round 1 left (see [README](README.md))
 and the 21 lemmas that round 1 set aside. It adds 120 leaf lemmas.
 The tree is in `LEAF_B.md`. Subtree H is not here.
 
-Each leaf is one `.md` (the hand proof) and one `.chem.py`. Every
+Each leaf is one `.md` (the hand proof) and one `.totum.py`. Every
 link below is the `.md`. The program has the same stem.
 
 ## Result in one table
@@ -399,5 +399,5 @@ leaves reduce to and do not move.
 
 ## Not done here
 
-Full tests, ruff, and `--sorries` on `general_theorem.chem.py` were
+Full tests, ruff, and `--sorries` on `general_theorem.totum.py` were
 not run for this file. `LEAF_B.md` and the README were not edited.

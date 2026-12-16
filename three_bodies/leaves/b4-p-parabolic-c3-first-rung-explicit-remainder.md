@@ -7,7 +7,7 @@ rung), **`p-parabolic-r48`** (OPEN (A)(B)(C); the descent replaces the empty con
 set `V_N`).
 
 Files: this note and
-[the program](b4-p-parabolic-c3-first-rung-explicit-remainder.chem.py) (20 theorems, **no sorry**,
+[the program](b4-p-parabolic-c3-first-rung-explicit-remainder.totum.py) (20 theorems, **no sorry**,
 7 resting only on `given` inequalities).
 
 **Status: proved-conditional on H16 and J1 to J9 (the H interface).** The one step that was open in
@@ -325,14 +325,14 @@ the window is `S <= 16 C_5/9`.
 
 ## 7. The program, and its exact result
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-c3-first-rung-explicit-remainder.chem.py`:
+`uv run totum three_bodies/leaves/b4-p-parabolic-c3-first-rung-explicit-remainder.totum.py`:
 
     first rung, explicit remainder: ... No sorry: AD-1 is hand-proved in regular variables; H16
     is read, not run.
-    three_bodies/leaves/b4-p-parabolic-c3-first-rung-explicit-remainder.chem.py: ok
+    three_bodies/leaves/b4-p-parabolic-c3-first-rung-explicit-remainder.totum.py: ok
     (20 theorems; resting 7 on assumptions)
 
-`uv run chemlean --sorries ...` prints the same and lists **no sorry**. The 7 theorems "resting on
+`uv run totum --sorries ...` prints the same and lists **no sorry**. The 7 theorems "resting on
 assumptions" rest only on `given` inequalities (`m1, m2, m3 > 0`, `S > 0`, `u <= 1`, `u <= u0`,
 the sign bounds on `kappa_3, Q_3, d_6`), not on mathematical hypotheses.
 
@@ -363,7 +363,7 @@ used only in section 6.
 | --- | --- |
 | `c3-p2-s1-l1-critical-energy-expansion.md` | **read in full** this repair round |
 | `c3-p2-s1-l3-liouville-gap-ladder.md` | **read in full** this repair round |
-| `b4-x-integration-p2-equality.md` and `.chem.py` | **read in full** this repair round |
+| `b4-x-integration-p2-equality.md` and `.totum.py` | **read in full** this repair round |
 | `c3-p2-s1-l2-...`, `CORE-c3-p2.md`, `p2-rational-start-diophantine.md` | read in the leaf's earlier rounds; **not re-opened** this round. Nothing added this round rests on them |
 | `b4-p-parabolic-c4-...`, `c5-...`, `LEAF_B.md`, `CONTINUE.md`, `ROUND2.md`, `leaves/README.md` | read in earlier rounds; not re-opened this round |
 | note 16 (`notes/16-b-radial-graph.md`), `p2-equality-is-stable-manifold.md` | read in earlier rounds; **not opened** this round. H16 and J1 to J9 are used as the quoted H interface |

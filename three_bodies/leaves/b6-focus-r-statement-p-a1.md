@@ -4,8 +4,8 @@ Parent R of [LEAF_B.md](../../LEAF_B.md) (row R). Child **Statement P**: the sub
 circular first-leg separator. Exact residual assigned here: *prove the exact circular first-leg
 separator with a computable decision, not only an enclosure.* Independent Sonnet attempt 1/3.
 
-Program: [b6-focus-r-statement-p-a1.chem.py](b6-focus-r-statement-p-a1.chem.py). `uv run
-chemlean` prints `ok (18 theorems; resting 5 on assumptions)`; `--sorries` lists **no sorry**.
+Program: [b6-focus-r-statement-p-a1.totum.py](b6-focus-r-statement-p-a1.totum.py). `uv run
+totum` prints `ok (18 theorems; resting 5 on assumptions)`; `--sorries` lists **no sorry**.
 The five assumptions are the `given(...)` hypotheses of the symbolic steps, not missing proofs.
 
 **Status: reduced. Not closed. `strict_closed = false`.** What this attempt supplies:
@@ -38,14 +38,14 @@ No statement below is weakened, no bound widened, no case dropped.
 
 | Source | Read status |
 | --- | --- |
-| [b4-x-integration-r-node.md](b4-x-integration-r-node.md) and its `.chem.py` header | **read in full** |
-| [b4-r-return-statement-p-radial-circular.md](b4-r-return-statement-p-radial-circular.md) and its `.chem.py` | **read in full** |
+| [b4-x-integration-r-node.md](b4-x-integration-r-node.md) and its `.totum.py` header | **read in full** |
+| [b4-r-return-statement-p-radial-circular.md](b4-r-return-statement-p-radial-circular.md) and its `.totum.py` | **read in full** |
 | [r2-g6-r-circular-below-threshold-obstruction.md](r2-g6-r-circular-below-threshold-obstruction.md) | **read in full** |
 | `LEAF_B.md` rows R, P, P1, P2, O2, T3; `CONTINUE.md` R rows | **read** |
 | [CORE-c3-p2.md](CORE-c3-p2.md) sections 2 and 3 | **read** |
 | [b6-focus-p-p2-a1.md](b6-focus-p-p2-a1.md) sections 0 to 2 | **read** |
 | [b6-focus-p-p1-a1.md](b6-focus-p-p1-a1.md) | **read in full** (sibling style and the class-B counterexample) |
-| `chemlean/docs/specs/language.md`, `every-case.md`, `cases.md`, `sorry.md` | **read** |
+| `totum/docs/specs/language.md`, `every-case.md`, `cases.md`, `sorry.md` | **read** |
 | notes 125, 129, 130, 131, 132, 178, 180, 181, 182, 41 | **not read directly this pass.** Used only through the leaves above, which say they read them. Nothing here rests on any note beyond the sibling leaf's stated content. |
 | any paper outside the repo | **none read, none used** |
 
@@ -235,24 +235,24 @@ routes and their state:
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b6-focus-r-statement-p-a1.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-statement-p-a1.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-r-statement-p-a1.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-statement-p-a1.chem.py
+uv run totum three_bodies/leaves/b6-focus-r-statement-p-a1.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-statement-p-a1.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-r-statement-p-a1.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-statement-p-a1.totum.py
 ```
 
 Recorded exactly (run 2026-12-13 in this worktree):
 
 ```text
-b6-focus-r-statement-p-a1.chem.py: ok (18 theorems; resting 5 on assumptions)
-b6-focus-r-statement-p-a1.chem.py: ok (18 theorems; resting 5 on assumptions)
+b6-focus-r-statement-p-a1.totum.py: ok (18 theorems; resting 5 on assumptions)
+b6-focus-r-statement-p-a1.totum.py: ok (18 theorems; resting 5 on assumptions)
 All checks passed!
 1 file already formatted
 ```
 
 `--sorries` lists **no sorry**. The five assumptions are the `given(...)` hypotheses of
 the two directions of Theorem 1, the two uniform-margin directions and the vanishing-margin
-step; they are conditional implications, not missing steps. `general_theorem.chem.py --sorries` was **not**
+step; they are conditional implications, not missing steps. `general_theorem.totum.py --sorries` was **not**
 run: no file it depends on changed. `uv run pytest` and whole-tree ruff were not run, per the
 task's scope.
 

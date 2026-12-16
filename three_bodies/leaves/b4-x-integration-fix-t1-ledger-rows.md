@@ -3,8 +3,8 @@
 Group **x-integration**. Owns the inventory residuals **x-integration-r12** (L), **-r13** (K),
 **-r14** (Rt), **-r15** (Z), **-r16** (E), **-r17** (W) and the audit's "t1 ledger; t1 induction"
 (**-r81**, **-r82**) of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11. Program:
-[b4-x-integration-fix-t1-ledger-rows.chem.py](b4-x-integration-fix-t1-ledger-rows.chem.py)
-(`uv run chemlean`: "not finished (32 theorems; resting 2 on sorry, 10 on assumptions)";
+[b4-x-integration-fix-t1-ledger-rows.totum.py](b4-x-integration-fix-t1-ledger-rows.totum.py)
+(`uv run totum`: "not finished (32 theorems; resting 2 on sorry, 10 on assumptions)";
 `--sorries` lists `the_weak_no_zeno_form_is_proved_for_the_real_flow_by_isolated_crossings` and
 `the_six_rows_are_open_and_this_leaf_is_a_reduction_not_a_closure`; `ruff check` and
 `ruff format --check` clean).
@@ -65,15 +65,15 @@ K on the true orbit is the open c1/c2 core.
 | `CORE-c1-drift.md`, `CORE-c2-m1.md`, `CORE-c3-p2.md`, whole files | read (verdicts and open joins) |
 | `b4-m1-margin-a2-margin-iff-bounded-diameter.md`, `b4-m1-margin-negative-05.md` | headers read |
 | `r2-g4-ledger-L4`, `r3-grid-approximation`, `m1o-reentry-same-pair-gap-floor` | headers read |
-| `c3-p2-s2-l6` Theorem R; `the_end_state.chem.py` line 11 (NOHIT) | read |
-| chemlean `docs/specs/language.md`, `every-case.md`, `each-n.md`, `sorry.md` | read |
+| `c3-p2-s2-l6` Theorem R; `the_end_state.totum.py` line 11 (NOHIT) | read |
+| totum `docs/specs/language.md`, `every-case.md`, `each-n.md`, `sorry.md` | read |
 | notes 16/108/132/178/179/182, GMPS, Herman, McGehee, BFM, Pila-Wilkie, Lindemann-Weierstrass | **not read**, quoted only (via `LEAF_B.md` / the leaves above); nothing here rests on them |
 
 ## Joins made by reading, not by any program
 
 * **J-ROW.** Each row (id, status, node, group) is my reading of `LEAF_B.md`,
   `t1-hypothesis-ledger.md` and the audit. A status is a claim about the repo, not a theorem.
-* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.chem.py`
+* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.totum.py`
   line 11). It is itself a floor (Lemma U), so the floor rows are the clearance C, not a hypothesis.
 * **J-ASSEMBLY.** The hypothesis list `(a, b, b2, c, d)` of Theorem A and which rows supply four of
   them is my reading of `t1-invariant-set-induction` sections 1–2 and `t1-hypothesis-ledger`
@@ -160,7 +160,7 @@ holds for free:
 * if there are infinitely many launches they therefore tend to infinity, so the trip times diverge
   and the weak `(b2)` holds.
 
-This is the named join **J-AN** (the isolated-zeros theorem is not proved in chemlean); the program
+This is the named join **J-AN** (the isolated-zeros theorem is not proved in totum); the program
 has it as the sorry `the_weak_no_zeno_form_is_proved_for_the_real_flow_by_isolated_crossings`.
 
 **A correction to the interface.** `b4-x-integration-t1-induction` section 4 supplies `(b2)` from "a
@@ -250,17 +250,17 @@ analyticity argument that supplies the weak `(b2)`; that the Theorem A regime sl
 
 Not shown: any of L, K, Rt, Z, E, W on the true orbit. No rational start is decided either way. The
 one substantial unshown step is **J-AN** (real-analyticity ⇒ weak no-Zeno): it is not an open ledger
-row and it is not proved in chemlean. The two sorries are `the_weak_no_zeno_form_…
+row and it is not proved in totum. The two sorries are `the_weak_no_zeno_form_…
 _by_isolated_crossings` (J-AN) and `the_six_rows_are_open_and_this_leaf_is_a_reduction_not_a_closure`
 (the honest status). No float run was made.
 
 ## 7. Checks
 
-* `uv run chemlean three_bodies/leaves/b4-x-integration-fix-t1-ledger-rows.chem.py` —
+* `uv run totum three_bodies/leaves/b4-x-integration-fix-t1-ledger-rows.totum.py` —
   "not finished (32 theorems; resting 2 on sorry, 10 on assumptions)".
-* `uv run chemlean --sorries …` — lists exactly `the_weak_no_zeno_form_is_proved_for_the_real_flow_
+* `uv run totum --sorries …` — lists exactly `the_weak_no_zeno_form_is_proved_for_the_real_flow_
   by_isolated_crossings` and `the_six_rows_are_open_and_this_leaf_is_a_reduction_not_a_closure`.
 * `uv run ruff check` and `uv run ruff format --check` on the program — clean.
 
-Full ruff, pytest and `--sorries` on `general_theorem.chem.py` belong to the final judge. `LEAF_B.md`,
+Full ruff, pytest and `--sorries` on `general_theorem.totum.py` belong to the final judge. `LEAF_B.md`,
 the README, `CONTINUE.md` and the older leaves were not edited. No commit was made.

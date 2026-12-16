@@ -4,7 +4,7 @@ Node M1 outside H. Inventory residual covered: **m1-margin-r17** ("J5 computabil
 `B-NONH-AUDIT.md` section 6. Serves hard cores c1 (`CORE-c1-drift.md`) and c2 (`CORE-c2-m1.md`).
 This version **rewrites and corrects** the earlier `b4-m1-margin-b9`; it also sharpens
 `b4-m1-margin-negative-03`. Program:
-[b4-m1-margin-b9-j5-computability.chem.py](b4-m1-margin-b9-j5-computability.chem.py)
+[b4-m1-margin-b9-j5-computability.totum.py](b4-m1-margin-b9-j5-computability.totum.py)
 (`--sorries` lists 8; 24 theorems; exact arithmetic, no float).
 
 **Status: reduced.** J5 is neither proved nor refuted; but the reduction is now to **effectivity of the
@@ -232,8 +232,8 @@ and 5.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-b9-j5-computability.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b9-j5-computability.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-b9-j5-computability.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-b9-j5-computability.totum.py
 ```
 
 Both print the six `@main` lines (recorded above `@main` in the program), then
@@ -245,7 +245,7 @@ named sorries of section 2: `gmps_theorem_1_4_skew_shift`, `gmps_uniform_control
 `the_margin_is_the_diameter`, `gmps_uniform_cone_condition`,
 `the_adapted_charts_have_bounded_condition_number`,
 `uniform_hyperbolicity_gives_a_geometric_coding_modulus`, `the_gmps_boxes_are_computable`. No theorem is
-false. Exact rational arithmetic only; no float literal. Markdown is under 500 lines. `general_theorem.chem.py`
+false. Exact rational arithmetic only; no float literal. Markdown is under 500 lines. `general_theorem.totum.py`
 and every other leaf were not touched. The owned program passes `uv run ruff check` and
 `uv run ruff format --check` with no error (no E501, B007, RUF005 or RUF060); the earlier note that
 every leaf carries `E501` was wrong, as `b4-m1-margin-a2` is also clean.

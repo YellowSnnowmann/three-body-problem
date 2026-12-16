@@ -1,7 +1,7 @@
 # r3-k3: N185-3, the smooth slow flow
 
 Lemma `r3-k3-twist-N185-3-smooth-slow-flow` (serves k3-twist, kind new-math).
-Checks: [r3-k3-twist-N185-3-smooth-slow-flow.chem.py](r3-k3-twist-N185-3-smooth-slow-flow.chem.py).
+Checks: [r3-k3-twist-N185-3-smooth-slow-flow.totum.py](r3-k3-twist-N185-3-smooth-slow-flow.totum.py).
 
 **Status: proved-conditional.** The input that the last attempt called EXT is no longer
 assumed. Section 3 derives it from statements already in the tree. They are read, not proved
@@ -360,9 +360,9 @@ not proved. For `c` of order one the `p^3` term is real.
 
 ## 9. Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k3-twist-N185-3-smooth-slow-flow.chem.py` prints
+`uv run totum three_bodies/leaves/r3-k3-twist-N185-3-smooth-slow-flow.totum.py` prints
 "not finished (18 theorems; resting 1 on sorry, 17 on assumptions)". No theorem failed.
 `--sorries` lists five: U-A + CHART, RATES, KIN, FLOW, FRAME-LON. The first three are reads. FLOW is
 textbook analysis by hand. FRAME-LON is a hand step with no source. The chem file checks scalar and polynomial identities and bounds only. It proves no
 dynamics. No float runs. As instructed, I did not run the full test suite, ruff, or
-`--sorries` on `general_theorem.chem.py`. No other file was edited.
+`--sorries` on `general_theorem.totum.py`. No other file was edited.

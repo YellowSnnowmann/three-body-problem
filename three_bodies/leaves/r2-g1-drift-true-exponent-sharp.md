@@ -3,7 +3,7 @@
 **Status: proved-conditional.** The claim is true, as stated, once the two-sided Theorem B of
 `s1-spin-and-energy-drift-whole-excursion` is granted. That theorem rests on the note 87
 averaging remainder (H3), which is a `sorry` there and is not shown here. Every other step is
-shown, by hand below and in `r2-g1-drift-true-exponent-sharp.chem.py` (scalar arithmetic).
+shown, by hand below and in `r2-g1-drift-true-exponent-sharp.totum.py` (scalar arithmetic).
 So the exponent `gamma = 5/2` in DR of `s1-escape-and-return-endpoint-hypotheses` is **false**
 for the spin change `ds`, and `3/2` is sharp.
 
@@ -174,5 +174,5 @@ The limit `B -> infinity` is `(2 sqrt 2 / 3) = 0.9428`. These are bounded betwee
 
 ## Files
 
-`three_bodies/leaves/r2-g1-drift-true-exponent-sharp.chem.py` (6 theorems; 2 named sorries:
+`three_bodies/leaves/r2-g1-drift-true-exponent-sharp.totum.py` (6 theorems; 2 named sorries:
 `theorem_B_two_sided_input` and `lemma_I_inputs`).

@@ -8,7 +8,7 @@ from pathlib import Path
 def test_nonresonance_identities():
     here = Path(__file__).resolve().parents[1] / "three_bodies"
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_nonresonance.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_nonresonance.totum.py"],
         cwd=here,
         check=True,
     )

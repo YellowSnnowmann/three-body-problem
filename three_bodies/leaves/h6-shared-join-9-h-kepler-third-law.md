@@ -1,6 +1,6 @@
 # h6-shared-join-9-h-kepler-third-law: the Kepler period and mean motion, proved once
 
-Shared join **H-KEPLER-OMEGA** (the two-body third law, a classical-mechanics fact, not a chemlean rule):
+Shared join **H-KEPLER-OMEGA** (the two-body third law, a classical-mechanics fact, not a totum rule):
 for the inner Kepler problem of the consumer,
 
     qddot = -q/|q|^3,     E = H_inner = (mu/2)|qdot|^2 - mu/|q|,     I = mu sqrt(a),
@@ -17,7 +17,7 @@ ellipse (`Delta theta = 2 pi`). No textbook and no note of this tree is a premis
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step is
 shown below. There is no `sorry`, no join made only by reading, no open reduction, and no missing
 case. The base is the standard one-variable calculus and the consumer's own Hamiltonian ODE,
-stated in section B. Chemlean cannot check a real integral, a derivative in time, or a conservation
+stated in section B. Totum cannot check a real integral, a derivative in time, or a conservation
 law, so by [H-CLOSURE](H-CLOSURE.md) the node is barred from strict closure exactly as the consumer
 already records for its own hand proof. The join itself is no longer a read join: it is a theorem
 with a written proof.
@@ -84,12 +84,12 @@ Only one consumer is listed in the task.
 
 * [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md): the header, the Statement,
   sections 1, 2, 4, 5, 6, 7, 8, 9, 10 and 11, **read in full**. The consumer's program
-  (h4-k3-twist-fixed-tube-majorant.chem.py) was skimmed for its `omega` conventions; the
+  (h4-k3-twist-fixed-tube-majorant.totum.py) was skimmed for its `omega` conventions; the
   identities used here are the text's.
 * [H-CLOSURE](H-CLOSURE.md) and [H-README](H-README.md): read for the strict-closure rule and for
   the existing "analysis base" bar.
 * [h6-shared-join-7-h-ode-uniqueness](h6-shared-join-7-h-ode-uniqueness.md) and the program of
-  [h6-shared-join-8-h-kepler-ellipse-invariant](h6-shared-join-8-h-kepler-ellipse-invariant.chem.py):
+  [h6-shared-join-8-h-kepler-ellipse-invariant](h6-shared-join-8-h-kepler-ellipse-invariant.totum.py):
   read as companion files in the same series, for format and for the ellipse relation `(E)`.
   Neither is a premise: the relation `ell^2 = mu^2 a (1 - e^2)` is re-derived here in A.2 and A.3.
 * **No external paper, textbook or note of this tree was read.** In particular, "Kepler's third
@@ -187,7 +187,7 @@ on `[r_-, r_+]`, and `r` cannot leave that interval. Since `a > 0` and `e < 1`,
 **Remark A.2b (semimajor axis).** The roots have midpoint `(r_- + r_+)/2 = a`. So `a` is the
 semimajor axis and `e` the eccentricity. The identity `ell^2 = mu^2 a(1-e^2)` is the consumer's
 equation (E) `1 - e^2 = L^2/(mu^2 a)`, re-derived here, not read from
-[h6-shared-join-8](h6-shared-join-8-h-kepler-ellipse-invariant.chem.py).
+[h6-shared-join-8](h6-shared-join-8-h-kepler-ellipse-invariant.totum.py).
 
 ### A.3 The period and the closure of the ellipse
 
@@ -376,23 +376,23 @@ exactly what the task's source lines state.
   stated in full.
 * **No open reduction:** the proof is not reduced to another open obligation. The ellipse relation
   `(E)` is re-derived here (A.2), so it is not a read join either.
-* **The exact blocker to `strict_closed`:** B1-B4 are analytic. Chemlean works with exact
+* **The exact blocker to `strict_closed`:** B1-B4 are analytic. Totum works with exact
   arithmetic and its `change`/`lasts` machinery; it has no rule for a continuous real interval, a
   derivative in time, an integral, a substitution in an integral, or a conservation law. So the
   hand proof cannot be kernel-checked, exactly the "bar from an unshown analysis base" that
   [H-CLOSURE](H-CLOSURE.md) applies to the k7 clock family and that the consumer already records
-  for its own section-10 inputs. A kernel-checked version would require a genuinely new chemlean
+  for its own section-10 inputs. A kernel-checked version would require a genuinely new totum
   rule (a real-analysis/ODE conservation base) with its part in `certificates.py`, its tests, and
-  an ADR; that would be a separate chemlean pull request. It is **not** proposed or needed here:
+  an ADR; that would be a separate totum pull request. It is **not** proposed or needed here:
   the join is a classical fact, and the standard derivation closes it without a new rule. This
-  file does not edit chemlean.
+  file does not edit totum.
 * **Status:** `proved`, `strict_closed = false`, residual B1-B4 and the absent independent
   second-agent check in this pass.
 
 ## F. Checks
 
 The companion program
-[h6-shared-join-9-h-kepler-third-law.chem.py](h6-shared-join-9-h-kepler-third-law.chem.py) checks
+[h6-shared-join-9-h-kepler-third-law.totum.py](h6-shared-join-9-h-kepler-third-law.totum.py) checks
 only finite exact scalar algebra in the `p`-free, `d`-free constants `mu, E, a, I, omega, T`:
 `a > 0` and `a(-2E/mu) = 1` from `2aE = -mu`; `a^{-3} = (-2E/mu)^3`; `I^2 = mu^2 a` and
 `mu^6/I^6 = a^{-3}` from `I = mu sqrt(a)`; `sqrt(a^{-3}) = mu^3/I^3`; `E = -mu^3/(2I^2)`; the third
@@ -403,17 +403,17 @@ conservation law; those are the hand proof above.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.totum.py
 
 ## G. Run results
 
 Exact output in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.chem.py: ok (11 theorems; resting 11 on assumptions)
-    three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.chem.py: ok (11 theorems; resting 11 on assumptions)   [--sorries]
+    three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.totum.py: ok (11 theorems; resting 11 on assumptions)
+    three_bodies/leaves/h6-shared-join-9-h-kepler-third-law.totum.py: ok (11 theorems; resting 11 on assumptions)   [--sorries]
     ruff: All checks passed!
     ruff format --check: 1 file already formatted
 
@@ -424,7 +424,7 @@ period. None is an unproven step; the hypotheses are the data of H-KEPLER-OMEGA.
 those `given` facts, no agreement, no measurement and no reduction. The program checks scalar and
 symbolic-differentiation identities only; it checks no integral, no derivative in time and no
 conservation law, which are the hand proof of sections A and B. Ruff and ruff format pass on the
-program. No float run, no full test suite, and no `general_theorem.chem.py --sorries` run is made
+program. No float run, no full test suite, and no `general_theorem.totum.py --sorries` run is made
 here; those full-repo checks belong to the final judge. Only the two owned files were written (this
-`.md`, and the program's docstring to match the proof); no other file, and no chemlean source, was
+`.md`, and the program's docstring to match the proof); no other file, and no totum source, was
 edited.

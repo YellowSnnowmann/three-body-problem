@@ -6,8 +6,8 @@ density in every open cell** and the certificate corollaries. It complements
 [c2-m1-a4](c2-m1-a4-no-open-certificate-near-the-horseshoe.md) (the same bar, read from a "certified
 set") and [b4-m1-margin-negative-03](b4-m1-margin-negative-03-computable-horseshoe.md) (the same
 density with no certificate reading). Program:
-[b4-m1-margin-b4-no-open-certificate-near-horseshoe.chem.py](b4-m1-margin-b4-no-open-certificate-near-horseshoe.chem.py)
-(`uv run chemlean`: 36 theorems; `--sorries` lists five named steps).
+[b4-m1-margin-b4-no-open-certificate-near-horseshoe.totum.py](b4-m1-margin-b4-no-open-certificate-near-horseshoe.totum.py)
+(`uv run totum`: 36 theorems; `--sorries` lists five named steps).
 
 **Status: proved-conditional; `strict_closed = false`.** Sections 3 to 5 are a complete hand proof of
 the lemma and its corollaries, modulo five named inputs (section 8). Three things are new over the
@@ -33,8 +33,8 @@ it as a precise obstruction — the lemma is exactly as hard as GMPS Thm 1.4.
 | Source | Status |
 | --- | --- |
 | GMPS, Guardia-Martin-Paradela-Seara, arXiv:2207.14351: **Thm 1.4** (p. 3), **Thm 6.1**, **Prop 6.4**, **Prop 6.5**, the **topology footnote (section 6, footnote 6)**, the **paragraph after Prop 6.5**, and the box around **eq (10)-(11)** | **read here**, in a text extraction of the PDF (`/home/ubuntu/gmps-src/gmps.txt`). I did not open the PDF image, and I did not read GMPS 3.1, 4.2, 9.2 (those are read in local-08, below). Quoted in section 2. |
-| [b4-m1-margin-local-08-gmps-control](b4-m1-margin-local-08-gmps-control.md) and its `.chem.py` | **read in full.** It read GMPS sections 5, 6, 7, 9-12 and Appendices A-B; its (U) extraction is the source of J-SZ and J-NG. |
-| [c2-m1-a1](c2-m1-a1-margin-iff-bounded-apocentres.md) and its `.chem.py` | **read in full.** The far-turn sandwich `(275/686) B <= u R <= (345/343) B` at `R >= 8 r`, and the two calculus inputs it names. |
+| [b4-m1-margin-local-08-gmps-control](b4-m1-margin-local-08-gmps-control.md) and its `.totum.py` | **read in full.** It read GMPS sections 5, 6, 7, 9-12 and Appendices A-B; its (U) extraction is the source of J-SZ and J-NG. |
+| [c2-m1-a1](c2-m1-a1-margin-iff-bounded-apocentres.md) and its `.totum.py` | **read in full.** The far-turn sandwich `(275/686) B <= u R <= (345/343) B` at `R >= 8 r`, and the two calculus inputs it names. |
 | [b4-m1-margin-local-01-turn-calculus](b4-m1-margin-local-01-turn-calculus.md) | **read in full.** The same sandwich in the group's language; it proves both constants. |
 | [c2-m1-a4](c2-m1-a4-no-open-certificate-near-the-horseshoe.md) | **read in full.** The same lemma; this leaf is its direct re-proof and sharpening. |
 | [b4-m1-margin-negative-03](b4-m1-margin-negative-03-computable-horseshoe.md), [b4-m1-margin-negative-04](b4-m1-margin-negative-04-herman-neighbourhood.md) | **read.** The same density without the certificate reading; the accumulation form `X cap cl(int B) = empty`. |
@@ -370,10 +370,10 @@ Two further readings, made by hand and checked in the finite model, are not sorr
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-b4-no-open-certificate-near-horseshoe.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b4-no-open-certificate-near-horseshoe.chem.py
-uv run ruff check three_bodies/leaves/b4-m1-margin-b4-no-open-certificate-near-horseshoe.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-b4-no-open-certificate-near-horseshoe.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-b4-no-open-certificate-near-horseshoe.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-b4-no-open-certificate-near-horseshoe.totum.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-b4-no-open-certificate-near-horseshoe.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-b4-no-open-certificate-near-horseshoe.totum.py
 ```
 
 Exact result. The first prints the `@main` line
@@ -385,5 +385,5 @@ exactly five named steps — `J_top_homeomorphism_and_window_topology`,
 `J_LS_symbol_rate_and_windows`, `J_SZ_pair_size_bound`, `J_NG_nearest_pair_and_gap_floor`,
 `J_S_turn_sandwich`. `ruff check` prints `All checks passed!`; `ruff format --check` prints
 `1 file already formatted`. No float literal appears; all program arithmetic is exact `Fraction`.
-Full `ruff`/`pytest` and `--sorries` on `three_bodies/general_theorem.chem.py` belong to the final
+Full `ruff`/`pytest` and `--sorries` on `three_bodies/general_theorem.totum.py` belong to the final
 judge; no file there changed. No other file was edited; nothing was committed.

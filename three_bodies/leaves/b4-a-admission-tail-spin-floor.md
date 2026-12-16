@@ -2,8 +2,8 @@
 
 Serves node A residual **r30** (M0 tail spin) and the M0 row of `LEAF_B.md`. Kind: new math
 (equivalence + impossibility). Program:
-[b4-a-admission-tail-spin-floor.chem.py](b4-a-admission-tail-spin-floor.chem.py)
-(`uv run chemlean` passes: 17 theorems, resting 3 on `sorry` and 8 on `assumptions`).
+[b4-a-admission-tail-spin-floor.totum.py](b4-a-admission-tail-spin-floor.totum.py)
+(`uv run totum` passes: 17 theorems, resting 3 on `sorry` and 8 on `assumptions`).
 
 This is a second pass. The first pass reduced M0 admission to NOHIT **on the bound-pair class**,
 leaving `the_pair_energy_is_nonpositive_on_the_tail` open. This pass removes that sorry: the
@@ -66,7 +66,7 @@ Sources and read status.
 
 | Source | Status |
 | --- | --- |
-| `m0-tail-spin-floor.md`, `m0-tail-spin-floor.chem.py` (`the_open_core`) | read |
+| `m0-tail-spin-floor.md`, `m0-tail-spin-floor.totum.py` (`the_open_core`) | read |
 | `CORE-c5-s2tail.md` | read |
 | `b4-a-admission-tail-spin-boundary.md` (predecessor), `m0-pair-floor-from-spin.md` | read |
 | `m0-confinement-bound.md` (the size bound `R <= S1`) | read |
@@ -308,7 +308,7 @@ an impossibility of one natural certificate class is proved.
 
 ## 10. What the program shows, and the sorries
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-tail-spin-floor.chem.py` runs **17 theorems**,
+`uv run totum three_bodies/leaves/b4-a-admission-tail-spin-floor.totum.py` runs **17 theorems**,
 resting 3 on `sorry` and 8 on `assumptions`. Shown by exact algebra (`given`/`show`), exact finite
 check, or exact arithmetic:
 

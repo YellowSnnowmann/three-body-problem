@@ -2,8 +2,8 @@
 
 Round 3 leaf, k4-cnew. Kind: computation. Serves hand step R1 (i) to (iii) of the
 [source ledger](r2-g5-source-ledger.md), section 6.
-Program: [r3-k4-cnew-section-shift.chem.py](r3-k4-cnew-section-shift.chem.py).
-`uv run chemlean` on it says "not finished (19 theorems; resting 5 on sorry)". `--sorries` lists
+Program: [r3-k4-cnew-section-shift.totum.py](r3-k4-cnew-section-shift.totum.py).
+`uv run totum` on it says "not finished (19 theorems; resting 5 on sorry)". `--sorries` lists
 S-torque, S-ripple, S-other, S-spin, S-cross, and nothing else.
 
 ## Joins made by reading, and sources
@@ -206,6 +206,6 @@ Does this close R1 (i) to (iii)? (i) and (ii): yes as hand arguments, with the j
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r3-k4-cnew-section-shift.chem.py`: 19 theorems, 5 `sorry`. `--sorries`
-lists exactly those five. Ruff, the test suite and `--sorries` on `general_theorem.chem.py` were not run, as instructed:
+`uv run totum three_bodies/leaves/r3-k4-cnew-section-shift.totum.py`: 19 theorems, 5 `sorry`. `--sorries`
+lists exactly those five. Ruff, the test suite and `--sorries` on `general_theorem.totum.py` were not run, as instructed:
 this leaf edits no file that is imported.

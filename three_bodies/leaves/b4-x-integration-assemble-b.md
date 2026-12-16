@@ -7,7 +7,7 @@ initial state meets the certificate), S (keep the distance floor at every time; 
 a last outward leg with no return) and M (keep a common positive margin on all turns; M0 & M1 & M2).
 Kind: **integration**.
 
-Program: [`b4-x-integration-assemble-b.chem.py`](b4-x-integration-assemble-b.chem.py)
+Program: [`b4-x-integration-assemble-b.totum.py`](b4-x-integration-assemble-b.totum.py)
 (19 theorems; `--sorries` lists 5 named steps; `ruff check` and `ruff format --check` pass).
 
 **Status: proved-conditional. `strict_closed = false`.** This is a **second pass** on the lemma, not
@@ -62,9 +62,9 @@ Sources, and whether read:
 | `b4-x-integration-spine.md`, `b4-x-integration-fix-s1-s2-drift.md` | **read in full.** The nine implications; the S1 launch margin `J`, J-peri. |
 | `t1-hypothesis-ledger.md` (rows R, M, K) | **read.** R.NO_LAST_LEG, R.TRIP open; class K. |
 | `CORE-c1-drift.md`, `CORE-c2-m1.md` (heads, section 1-2) | **read.** c1 is bounded-diameter certification on M1; c2 is M1's magnitude. |
-| `three_bodies/general_theorem.chem.py` lines 300-347; `fact_what_is_left.chem.py` | **read.** The parent `sorry` `what_is_left_is_open`. |
-| `chemlean/docs/specs/language.md`; `every-case.md`; `cases.md` | **read.** |
-| `the_end_state.chem.py`, `m2-turn-margin-formula.md`, `c5-s2tail-B5`, notes 89/108/132/178/182 | **quoted only**, through K3 / c2-m1-a1 / assemble-m. Nothing rests on their wording. |
+| `three_bodies/general_theorem.totum.py` lines 300-347; `fact_what_is_left.totum.py` | **read.** The parent `sorry` `what_is_left_is_open`. |
+| `totum/docs/specs/language.md`; `every-case.md`; `cases.md` | **read.** |
+| `the_end_state.totum.py`, `m2-turn-margin-formula.md`, `c5-s2tail-B5`, notes 89/108/132/178/182 | **quoted only**, through K3 / c2-m1-a1 / assemble-m. Nothing rests on their wording. |
 | GMPS, Chazy, Herman | **quoted, not read.** Orientation only. |
 
 ## 1. B is three clauses, and each is charged to a child
@@ -312,20 +312,20 @@ arithmetic, i.e. the joins J2-J4, J7-J8): `the_sandwich_constants_are_one_positi
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-x-integration-assemble-b.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-assemble-b.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-assemble-b.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-b.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-assemble-b.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-assemble-b.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-assemble-b.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-b.totum.py
 ```
 
 Exact results:
 
-* `uv run chemlean`: `not finished (19 theorems; resting 6 on sorry, 13 on assumptions)`. Every
+* `uv run totum`: `not finished (19 theorems; resting 6 on sorry, 13 on assumptions)`. Every
   theorem is `True`; `not finished` is the expected report while `sorry` steps remain.
 * `--sorries` lists exactly the five steps of section 8.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
 
 No float literal appears in the program and no float run is used as proof. Full `pytest` and
-`--sorries` on `general_theorem.chem.py` belong to the final judge: no file there was changed. This
-leaf writes only its own two files; it edits no other leaf, does not touch chemlean, and adds no proof
+`--sorries` on `general_theorem.totum.py` belong to the final judge: no file there was changed. This
+leaf writes only its own two files; it edits no other leaf, does not touch totum, and adds no proof
 rule.

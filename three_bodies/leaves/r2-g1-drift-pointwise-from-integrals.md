@@ -5,7 +5,7 @@ Serves node `g1-drift` (S1). Kind: computation.
 **Status: proved-conditional.** DR is derived in full from three inputs that are quoted from
 the spin leaf, not shown here: H1/H2 (the tide bounds), Lemma I (the outer integral) and
 Theorem A (the energy drift). All scalar steps after them are checked in
-`r2-g1-drift-pointwise-from-integrals.chem.py`. `--sorries` lists exactly those three.
+`r2-g1-drift-pointwise-from-integrals.totum.py`. `--sorries` lists exactly those three.
 No averaging is used. The statement is true as given, with the small corrections in section 5.
 
 ## Joins made by reading, and sources
@@ -14,7 +14,7 @@ No averaging is used. The statement is true as given, with the small corrections
 | --- | --- |
 | `s1-escape-and-return-endpoint-hypotheses.md` s.1, s.3, s.6 item 2 | read in full |
 | `s1-spin-and-energy-drift-whole-excursion.md` s.1 to s.4 (H1 to H3, Lemma I, Theorems A, B) | read in full |
-| `s1-spin-and-energy-drift-whole-excursion.chem.py` (scalar theorems for I2, I3, Theorem A) | read; run, 9 theorems, 2 sorries (not the ones used here) |
+| `s1-spin-and-energy-drift-whole-excursion.totum.py` (scalar theorems for I2, I3, Theorem A) | read; run, 9 theorems, 2 sorries (not the ones used here) |
 | `notes/87-b-grazing.md` s.2 (source of H1, H2: `|s'| <= 48/R^3`, `|eps'| <= 240/R^3`, tidal potential) | **quoted, not re-read**. Everything rests on it through the spin leaf. |
 | `LEAF_B.md` | read |
 
@@ -171,5 +171,5 @@ It is not a new open problem. Nothing in it needs the inner phase to average out
 
 ## Files
 
-* `three_bodies/leaves/r2-g1-drift-pointwise-from-integrals.chem.py`. Runs: 10 theorems, 4 resting
+* `three_bodies/leaves/r2-g1-drift-pointwise-from-integrals.totum.py`. Runs: 10 theorems, 4 resting
   on sorry (the 3 named and the combined `drift_pointwise`), 7 on assumptions.

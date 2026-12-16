@@ -1,7 +1,7 @@
 # r2-g6c H64. The no-crossing exclusion without a bare compactness step
 
 Leaf of H64 in [LEAF_B.md](../../LEAF_B.md), round 2. Kind: new-math.
-Program: [r2-g6c-h64-no-crossing-exclusion.chem.py](r2-g6c-h64-no-crossing-exclusion.chem.py)
+Program: [r2-g6c-h64-no-crossing-exclusion.totum.py](r2-g6c-h64-no-crossing-exclusion.totum.py)
 (six theorems, three named `sorry` in the last one, none else).
 
 **Status: reduced.** Not proved. The statement is well posed and not false as far
@@ -61,7 +61,7 @@ Reading it as a statement about prefixes of length at least 40 (note 185
 section 1) is what H65 already does. I keep that reading.
 
 **All hypotheses are monotone.** If H64 holds with `(a, d0, eta, p0)`, it holds
-with any smaller `d0, eta, p0` (and the same `a`). Chemlean:
+with any smaller `d0, eta, p0` (and the same `a`). Totum:
 `hypotheses_are_monotone_so_thresholds_may_be_shrunk`. This matters because a
 proof may take a minimum of finitely many thresholds, each from one step.
 The number `a` is monotone the other way: `h* = exp(-a/p^3)` grows as `a` falls, so
@@ -109,7 +109,7 @@ modulus if one exists, and what is missing.
 * Correction to note 184 section 1. It says `|b| <= C d p^2`. With
   `E + 1/2 = o(p^2)` the inner action is `I = I_inf + p^2 t` with
   `I_inf = 1 + p^2 iota`, `|iota| <= eta`. So `|I - 1|/p^2 <= eta + 6 d0`
-  (chemlean: `binding_scale_uses_eta_and_d`). The honest bound is
+  (totum: `binding_scale_uses_eta_and_d`). The honest bound is
   `|b| <= C (eta + d) p^2`, not `C d p^2`. For H64 only `b/p^2 -> 0` is used, and
   that is what note 185 section 5 writes. So the argument is not affected.
   But with `h* <= d` one has `d` much smaller than `eta` possible, and the
@@ -127,7 +127,7 @@ sine of the angle between `k` and the line of `A` and `|c| <= d_k`. This **is** 
 explicit modulus. Here `S` is the sup of the scaled torque residual over the window.
 In the orbit `S <= mu' + Ce p`, where `mu'` bounds `u = b/p^2` through the fast
 rows of note 183 (2) and `Ce` is the rate-error constant.
-Chemlean: `alignment_modulus_with_error_budget`. With `r = sqrt(kappa)`,
+Totum: `alignment_modulus_with_error_budget`. With `r = sqrt(kappa)`,
 `mu', Ce p <= delta r / 2` imply `d_k <= delta`.
 So the thresholds are `p <= delta r / (2 Ce)` and `eta + 6 d0 <= (delta r / 2 C_u)`.
 The limit that note 184 takes ("`|c| -> 0`", "`k` approaches the line of `A`")
@@ -155,7 +155,7 @@ section 5 leaves as "slightly smaller buffers":
 > If `beta = b0 - a > 0` and `p <= beta^4 / (48 Cs Cw)`, then the window moves
 > `j` by at most `1/2`.
 
-Chemlean: `buffer_threshold_from_the_exponential` (`exp(y) >= y^4/24` as
+Totum: `buffer_threshold_from_the_exponential` (`exp(y) >= y^4/24` as
 hypothesis) and `window_stays_inside_the_buffer`. The sorry for the series is
 named in the last theorem.
 

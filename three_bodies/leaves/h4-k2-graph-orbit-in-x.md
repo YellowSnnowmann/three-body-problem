@@ -4,7 +4,7 @@ Round 4 leaf, kind reduction, third pass. It serves
 [r3-k2-graph-nf-chart-bounds-uniform-in-d](r3-k2-graph-nf-chart-bounds-uniform-in-d.md),
 section 6 (`ORBIT-IN-X`), and the two S4 consumers U1 and U2 of
 [r3-k2-graph-hyperbolic-m-ends-d-range-check](r3-k2-graph-hyperbolic-m-ends-d-range-check.md),
-section 2. Program: [h4-k2-graph-orbit-in-x.chem.py](h4-k2-graph-orbit-in-x.chem.py).
+section 2. Program: [h4-k2-graph-orbit-in-x.totum.py](h4-k2-graph-orbit-in-x.totum.py).
 
 **Verdict: proved-conditional on one named object, CH-lie (the d-free full-polydisc symplectic
 tube), together with the clock identification P-HAM and the exact zero action drift E2; strict
@@ -378,13 +378,13 @@ float is used as proof.
 ## 8. Checks
 
 ```
-uv run chemlean three_bodies/leaves/h4-k2-graph-orbit-in-x.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-orbit-in-x.chem.py
-uv run ruff check three_bodies/leaves/h4-k2-graph-orbit-in-x.chem.py
-uv run ruff format --check three_bodies/leaves/h4-k2-graph-orbit-in-x.chem.py
+uv run totum three_bodies/leaves/h4-k2-graph-orbit-in-x.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k2-graph-orbit-in-x.totum.py
+uv run ruff check three_bodies/leaves/h4-k2-graph-orbit-in-x.totum.py
+uv run ruff format --check three_bodies/leaves/h4-k2-graph-orbit-in-x.totum.py
 ```
 
-Exact results: `chemlean` prints
+Exact results: `totum` prints
 
     the containment criterion is the autonomous excursion; a nonzero d-free action row
     can still be contained; the raw crude estimate is at the band scale; CH-lie, P-HAM and E2

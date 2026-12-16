@@ -1,7 +1,7 @@
 # b4-r-return-tail-calculus: the complete tail calculus on a zero-speed departure
 
 Serves node R of `LEAF_B.md` (residual `r-return-r8`). Kind: textbook estimate, proved here.
-Program: [b4-r-return-tail-calculus.chem.py](b4-r-return-tail-calculus.chem.py).
+Program: [b4-r-return-tail-calculus.totum.py](b4-r-return-tail-calculus.totum.py).
 
 **Status: proved.** Every step of the calculus below is shown. The exact algebra is checked by
 the program (identities, the constant `6`, all the arithmetic of the constants). The program
@@ -311,7 +311,7 @@ argument of note 132).
 
 ## 10. What the program checks, and its sorries
 
-`uv run chemlean three_bodies/leaves/b4-r-return-tail-calculus.chem.py` checks the exact algebra:
+`uv run totum three_bodies/leaves/b4-r-return-tail-calculus.totum.py` checks the exact algebra:
 the Lagrange identity, the Laplace identities (`A.q = s^2 - kappa r`, `|A|^2 = kappa^2 + 2 eps s^2`),
 the cancellation of the Kepler part of `A'` (both planar components), the `r r''` identity, the
 Jacobi splittings of kinetic energy and angular momentum, the dipole cancellation and `f K = m m3`,

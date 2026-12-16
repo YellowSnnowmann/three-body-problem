@@ -1,7 +1,7 @@
 # h7-shared-1-h-i-close-to-one-a2: both actions are `1 + O(p^2)` and within `1/20` of one
 
 Shared join **H-I-close-to-one**, independent Sonnet attempt **2 of 3**. Type **J-source
-(asymptotic)**. Program: [h7-shared-1-h-i-close-to-one-a2.chem.py](h7-shared-1-h-i-close-to-one-a2.chem.py).
+(asymptotic)**. Program: [h7-shared-1-h-i-close-to-one-a2.totum.py](h7-shared-1-h-i-close-to-one-a2.totum.py).
 
 The exact statement under test, verbatim:
 
@@ -325,9 +325,9 @@ own `E-identity`, `J-far`, `J-traverse` and `J-conj` sorries are separate and ar
   `U = -<Psi> + O(p^12 xi^3)`, `F = O(exp(-b0/p^3) xi^3)` (section 2); the compact-band bounds
   `r, |s| = O(1)`, `R >= const p^-2`, `xi = 1/(p^2R)`.
 * [h4-k4-cnew-traverse-end-energy-tests](h4-k4-cnew-traverse-end-energy-tests.md) and its
-  program `h4-k4-cnew-traverse-end-energy-tests.chem.py`. **Read in full.** See section J.
+  program `h4-k4-cnew-traverse-end-energy-tests.totum.py`. **Read in full.** See section J.
 * [H-CLOSURE](H-CLOSURE.md). **Read**, for the strict-closure and second-agent rules.
-* Chemlean's `docs/specs/language.md` and `docs/specs/every-case.md`. **Read**, before writing
+* Totum's `docs/specs/language.md` and `docs/specs/every-case.md`. **Read**, before writing
   the program.
 * [Note 52](../notes/52-b-averaging.md). **Not read.** Note 183 cites it for the averaging
   recursion behind (1); nothing here rests on it, and it is marked unread.
@@ -359,25 +359,25 @@ own `E-identity`, `J-far`, `J-traverse` and `J-conj` sorries are separate and ar
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.chem.py
-    uv run ruff check three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.chem.py
-    uv run ruff format --check three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.chem.py
+    uv run totum three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.totum.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.totum.py
+    uv run ruff check three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.totum.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.totum.py
 
 Exact outputs:
 
     both actions are 1 + O(p^2) and within 1/20 of one for small p
-    three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.chem.py: ok (15 theorems; resting 14 on assumptions)
+    three_bodies/leaves/h7-shared-1-h-i-close-to-one-a2.totum.py: ok (15 theorems; resting 14 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists
+The first two lines are `totum` and `totum --sorries`; both exit `0`, and `--sorries` lists
 no sorry. The 14 "resting on assumptions" are the `with given(...)` antecedents: the five
 one-sided bounds, the reciprocal identities, the scalar hypotheses, and the example anchors. No
 theorem is vacuous and none checks an `0 == 0` identity. The program uses exact rationals only;
 no float literal appears. Markdown is under 500 lines.
 
-`--sorries` on `general_theorem.chem.py` was **not** run: this leaf edits no file that program
+`--sorries` on `general_theorem.totum.py` was **not** run: this leaf edits no file that program
 imports, and the full-repo check belongs to the final judge. Only `h7-shared-1-h-i-close-to-one-a2.md`
-and its `.chem.py` were written; no other file was edited, no commit was made, and chemlean was
+and its `.totum.py` were written; no other file was edited, no commit was made, and totum was
 not touched.

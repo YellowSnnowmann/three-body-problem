@@ -1,7 +1,7 @@
 # c4-t3-s3-l5. Heuristic count of rational starts in the KAM region (evidence only)
 
 Serves core problem c4-t3 (T3), strategy S3 (coincidence route), lemma l5.
-Program: `c4-t3-s3-l5-heuristic-count-evidence.chem.py`. `uv run chemlean FILE` reports
+Program: `c4-t3-s3-l5-heuristic-count-evidence.totum.py`. `uv run totum FILE` reports
 "not finished (26 theorems; resting 10 on sorry)". The 16 others are exact and pass. No false claim.
 
 **Status: reduced, with a corrected statement. Not proved, not refuted.**
@@ -353,8 +353,8 @@ of the dynamics at rational data, which no count and no shape argument can suppl
 ## 10. Run and check
 
 ```sh
-uv run chemlean three_bodies/leaves/c4-t3-s3-l5-heuristic-count-evidence.chem.py
-uv run chemlean --sorries three_bodies/leaves/c4-t3-s3-l5-heuristic-count-evidence.chem.py
+uv run totum three_bodies/leaves/c4-t3-s3-l5-heuristic-count-evidence.totum.py
+uv run totum --sorries three_bodies/leaves/c4-t3-s3-l5-heuristic-count-evidence.totum.py
 ```
 
 "not finished (26 theorems; resting 10 on sorry)". The `--sorries` list: portmanteau window (J-P),

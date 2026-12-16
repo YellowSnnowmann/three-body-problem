@@ -14,7 +14,7 @@ I read [notes 82](82-b-quarter-turn.md),
 [85](85-b-shape-variance.md), [86](86-b-planar-rate.md),
 [118](118-b-rate-planes.md), [167](167-b-signed-tilt.md)
 and [168](168-b-tilt-angle.md). No external sources are
-used. [Chemlean](../b_tilt_shift.chem.py) checks scalar
+used. [Totum](../b_tilt_shift.totum.py) checks scalar
 polynomial identities. The dynamical extension, matrix
 reduction, field argument and height estimate are by hand.
 

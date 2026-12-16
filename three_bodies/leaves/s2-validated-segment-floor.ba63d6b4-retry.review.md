@@ -3,10 +3,10 @@
 Date: 2026-12-14. Reviewer: independent of the retry author.
 
 **candidate=false.** This is not a strict proof and is not promoted. The useful next step is a
-chemlean follow-up PR for the missing validated-numerics rules, followed by a new proof attempt.
+totum follow-up PR for the missing validated-numerics rules, followed by a new proof attempt.
 No such follow-up can make the present file strict retroactively.
 
-The editable chemlean checkout was freshly confirmed at
+The editable totum checkout was freshly confirmed at
 `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`, "Merge pull request #129 from
 tinyhumansai/gap-vectors").
 
@@ -15,22 +15,22 @@ tinyhumansai/gap-vectors").
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-validated-segment-floor.chem.py
-three_bodies/leaves/s2-validated-segment-floor.chem.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
+$ uv run totum three_bodies/leaves/s2-validated-segment-floor.totum.py
+three_bodies/leaves/s2-validated-segment-floor.totum.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-validated-segment-floor.chem.py
-three_bodies/leaves/s2-validated-segment-floor.chem.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
-  three_bodies/leaves/s2-validated-segment-floor.chem.py:122: theorem 'validated_enclosure_width_tends_to_zero'
+$ uv run totum --sorries three_bodies/leaves/s2-validated-segment-floor.totum.py
+three_bodies/leaves/s2-validated-segment-floor.totum.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
+  three_bodies/leaves/s2-validated-segment-floor.totum.py:122: theorem 'validated_enclosure_width_tends_to_zero'
     to show: validated_enclosure_width_tends_to_zero
-  three_bodies/leaves/s2-validated-segment-floor.chem.py:128: theorem 'exit_time_enclosure_by_interval_newton'
+  three_bodies/leaves/s2-validated-segment-floor.totum.py:128: theorem 'exit_time_enclosure_by_interval_newton'
     to show: exit_time_enclosure_by_interval_newton
-  three_bodies/leaves/s2-validated-segment-floor.chem.py:134: theorem 'spatial_ks_equations_with_third_body'
+  three_bodies/leaves/s2-validated-segment-floor.totum.py:134: theorem 'spatial_ks_equations_with_third_body'
     to show: spatial_ks_equations_with_third_body
 exit=0
 
-$ uv run chemlean --proofs /tmp/s2-validated-segment-floor-ba63-review-proofs.json three_bodies/leaves/s2-validated-segment-floor.chem.py
-three_bodies/leaves/s2-validated-segment-floor.chem.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
+$ uv run totum --proofs /tmp/s2-validated-segment-floor-ba63-review-proofs.json three_bodies/leaves/s2-validated-segment-floor.totum.py
+three_bodies/leaves/s2-validated-segment-floor.totum.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
 /tmp/s2-validated-segment-floor-ba63-review-proofs.json: ok (7 theorems about every case, checked again)
 exit=0
 ```
@@ -57,7 +57,7 @@ three open theorems and supplies no new strict obligation.
 
 ## Scope and claim audit
 
-`git diff -- three_bodies/leaves/s2-validated-segment-floor.chem.py
+`git diff -- three_bodies/leaves/s2-validated-segment-floor.totum.py
 three_bodies/leaves/s2-validated-segment-floor.md` is empty. Before this review file, status for
 the target pair and retry showed only the untracked retry markdown. Thus the retry did not alter a
 statement, replace a general claim by a numeric example, drop a spatial case, or change counts.
@@ -104,5 +104,5 @@ target certificate confirms that distinction.
 
 The author result is confirmed. There is no proof diff to approve and no basis for `candidate=true`.
 Keep all three sorries and the existing assumptions accounting unchanged. Any future strict
-candidate must land the necessary chemlean proof rules and certificates through the required
+candidate must land the necessary totum proof rules and certificates through the required
 follow-up PR process, then prove the unweakened target claims and pass independent review again.

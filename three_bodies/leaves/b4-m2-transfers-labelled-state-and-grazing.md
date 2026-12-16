@@ -2,7 +2,7 @@
 
 Group m2-transfers, residual `m2-transfers-r28`. Serves node M2 (changes of the nearest pair)
 and node S2. Kind: new-math (tractability 2/5). Program:
-`b4-m2-transfers-labelled-state-and-grazing.chem.py` (13 theorems, no `sorry`, `--sorries` lists none).
+`b4-m2-transfers-labelled-state-and-grazing.totum.py` (13 theorems, no `sorry`, `--sorries` lists none).
 
 **Status: reduced.** Three things are settled and three are not. Settled: the hybrid Liouville
 statement is **proved**; the physical (unlabelled) orbit closure is **proved** forward invariant; the
@@ -23,9 +23,9 @@ it says exactly which part of each is a new theorem and which part is the open c
 | `leaves/s2-compact-tail-omega-limit.md` | read in full. `Omega` nonempty/compact/invariant when `inf g > 0`; Theorem R (a robust certificate gives an open set); the Liouville null-set argument. |
 | `leaves/CORE-c5-s2tail.md` | read in full. T = `spin_floor_for_all_time`; Q_II; the B4/B5 dichotomy; the two-sided pinch `u_n R_n ~ const`. |
 | `leaves/m2-turn-margin-formula.md` | read in full. `u = U - T` at a turn; the sandwich; the two named calculus `sorry`s (not used here). |
-| `leaves/b4-m2-transfers-uniform-turn-sandwich.chem.py` | read. The pinch constants `c = 275/686`, `C = 345/343`, `c B_min <= u_n R_n <= C B_max`. |
+| `leaves/b4-m2-transfers-uniform-turn-sandwich.totum.py` | read. The pinch constants `c = 275/686`, `C = 345/343`, `c B_min <= u_n R_n <= C B_max`. |
 | `leaves/s2-jacobi-change-map.md`, `m2-band-transfer.md`, `m2-frozen-reduces-to-M1.md` | headers / status rows only (quoted). Nothing rests on them. |
-| `three_bodies/the_end_state.chem.py`, `what_staying_rests_on.chem.py` | **not read here.** The Liouville and histogram remarks of `r2-g3-s2` are used as that leaf states them. |
+| `three_bodies/the_end_state.totum.py`, `what_staying_rests_on.totum.py` | **not read here.** The Liouville and histogram remarks of `r2-g3-s2` are used as that leaf states them. |
 | Any outside paper | none read and none used. |
 
 Hand joins (no program checks these; each is textbook or elementary):
@@ -168,7 +168,7 @@ to J-liou (textbook) and local finiteness (already proved in `s2-hysteresis-dwel
 **Corollary (no one-way wall; `Omega` is a union of whole orbits).** If a compact `Omega` is forward
 invariant and `mu(Omega) > 0`, then `mu(Omega \ Phi_t Omega) = 0`, so `Omega` is invariant up to null
 sets and its interior is a union of whole orbits — the statement `r2-g3-s2` quotes from
-`the_end_state.chem.py`. This is the same argument as `s2-compact-tail-omega-limit` Theorem R. □
+`the_end_state.totum.py`. This is the same argument as `s2-compact-tail-omega-limit` Theorem R. □
 
 ## 3. The `u = 0` state: what is decidable, and the label dependence
 
@@ -301,8 +301,8 @@ existence of `Omega` with a floor are **not** readers' joins; they are open.
 ## 7. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-labelled-state-and-grazing.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-labelled-state-and-grazing.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-labelled-state-and-grazing.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-labelled-state-and-grazing.totum.py
 ```
 
 Both report `ok (13 theorems; resting 5 on assumptions)`; `--sorries` lists **none**. The five

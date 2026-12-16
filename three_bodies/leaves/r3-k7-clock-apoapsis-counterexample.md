@@ -6,8 +6,8 @@ with a = 1, e = 1/2, with the third body at R of order 1/p^2, and the prefix [0,
 number is checked by a program. Three steps are hand proofs written out below (a Gronwall step,
 an outer-distance bootstrap, and the Jacobi form of the equations). Float runs agree and are marked
 as evidence.
-Program: [r3-k7-clock-apoapsis-counterexample.chem.py](r3-k7-clock-apoapsis-counterexample.chem.py).
-`uv run chemlean` says "not finished (20 theorems; resting 3 on sorry, 16 on assumptions)".
+Program: [r3-k7-clock-apoapsis-counterexample.totum.py](r3-k7-clock-apoapsis-counterexample.totum.py).
+`uv run totum` says "not finished (20 theorems; resting 3 on sorry, 16 on assumptions)".
 `--sorries` lists exactly the three hand steps of section 8.
 
 Two things in the sketch of r2-g6a-inner-floor-from-periapsis section 5 are corrected here.
@@ -241,7 +241,7 @@ which the table shows at R >= 1e3. R p^2 -> kappa = 4.775 (check: 1e6 * 0.002184
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k7-clock-apoapsis-counterexample.chem.py`: "not finished (20
+`uv run totum three_bodies/leaves/r3-k7-clock-apoapsis-counterexample.totum.py`: "not finished (20
 theorems; resting 3 on sorry, 16 on assumptions)". `--sorries` lists the three steps of section 8.
 Negative control (a copy in the scratch folder): replacing 1.0299 by 1.0310 in the Kepler margin
 theorem is rejected (it fails for sn = 31/500). The full suite and ruff were not run, by instruction.

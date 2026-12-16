@@ -17,7 +17,7 @@ no numeric value, so U and LS decide no exact rational start and supply no numer
 this conditional. Strict closure is **not** claimed.
 
 The arithmetic of the extraction is checked in
-`b4-x-integration-gmps-sources.chem.py` (14 theorems; `--sorries` lists 5). The
+`b4-x-integration-gmps-sources.totum.py` (14 theorems; `--sorries` lists 5). The
 five named `sorry`s are the analytic joins into GMPS plus the two gaps; the nine
 other theorems check the exact algebra.
 
@@ -253,9 +253,9 @@ Sorries (the five `sorry`s `--sorries` lists, in order):
 
 ## 9. Checks
 
-    $ uv run chemlean --sorries three_bodies/leaves/b4-x-integration-gmps-sources.chem.py
+    $ uv run totum --sorries three_bodies/leaves/b4-x-integration-gmps-sources.totum.py
     done
-    three_bodies/leaves/b4-x-integration-gmps-sources.chem.py: not finished
+    three_bodies/leaves/b4-x-integration-gmps-sources.totum.py: not finished
       (14 theorems; resting 5 on sorry, 9 on assumptions)
       ... theorem 'U_uniform_control_for_all_time_and_all_symbols' ...
       ... theorem 'LS_a_large_symbol_means_a_far_excursion' ...
@@ -264,7 +264,7 @@ Sorries (the five `sorry`s `--sorries` lists, in order):
       ... theorem 'the_equal_mass_T4_interface_needs_m0_ne_m1' ...
 
 The nine remaining theorems check the exact algebra and rest only on their `given`
-hypotheses (the standard chemlean "assumptions" status): the Cartesian dictionary,
+hypotheses (the standard totum "assumptions" status): the Cartesian dictionary,
 the normal form at the section, the annulus bounds, the far-body ratio, the `N2`
 and `N3` signs, and the uniform Lipschitz strip bound. `ruff check` and
 `ruff format --check` pass.

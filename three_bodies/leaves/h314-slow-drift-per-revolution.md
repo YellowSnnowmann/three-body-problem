@@ -10,7 +10,7 @@ section 1, eq (1). It serves H32 and H33.
 written `p^(N-3)` and is `p^(3-N)` outer periods; `Omega_d` now states the safe-prefix and
 near-circular conditions that the proof used.) The claim is true
 once its two quantities are named correctly (section 1). Every step of
-the argument is shown, by hand or by chemlean, except the analytic
+the argument is shown, by hand or by totum, except the analytic
 estimates listed as J2 and J3 to J9 below. Those are read or by hand,
 and no program checks them. `sorry` names each. The correction:
 
@@ -77,7 +77,7 @@ and no program checks them. `sorry` names each. The correction:
   M_a were not rechecked.
 - [Note 95](../notes/95-b-forced-pair.md), section 1: read.
 - [Leaf h313](h313-traverse-extraction.md) and
-  [h21](h21-equivariant-normal-form.chem.py): read. h21 checks, on a toy,
+  [h21](h21-equivariant-normal-form.totum.py): read. h21 checks, on a toy,
   the finer count in note 183 (first mean correction at weight 12). This
   leaf does not need that count (section 9).
 - Arnold-style averaging and Nekhoroshev theory: not read, not used. No
@@ -133,7 +133,7 @@ On `Omega_d`, `f >= d` and `rho B = -f p^2`.
   `|zeta|^2 <= 8K`.
 - `p^2 R >= 1/4` is J8.
 
-chemlean checks all four as `outer_ellipse_stays_off_the_parabola` and
+totum checks all four as `outer_ellipse_stays_off_the_parabola` and
 `scaled_outer_radius_and_speed_are_bounded`. So the scaled outer
 position stays in a fixed annulus, the speed is bounded, and `|A|` is
 bounded away from 1 by an amount that depends on d. The set `Kd` is the
@@ -200,7 +200,7 @@ Take `S >= 1` steps. Spend the width as note 52 section 3 does: loss
 
 So **each step gains exactly three powers**, the weight after S steps
 is `6 + 3S`, and the number of steps for weight at least n is
-`S = ceil((n - 6)/3)`. chemlean checks the count for each n from 9 to
+`S = ceil((n - 6)/3)`. totum checks the count for each n from 9 to
 200 (`weight_count_of_the_iteration`), the factor at most 1/2 and the
 flow condition (`step_condition_is_met_for_small_p`), and by induction
 that a remainder shrinking by a factor `theta <= 1/2` at each step
@@ -300,7 +300,7 @@ with `|Y + s q| >= R/2` for `r <= R/2` and
 section 2 `|V|^2 <= 8 K p^2`. Then by Cauchy-Schwarz
 `|dB/dtime|^2 <= |V|^2 |dPsi/dY|^2/rho^2 <= C p^2 (p^8)^2 = C p^18`, and
 `df/dtime = -rho (dB/dtime)/p^2` gives `|df/dtime|^2 <= C p^14`.
-That is `|df/dtime| <= C p^7`: (e). chemlean checks the arithmetic with
+That is `|df/dtime| <= C p^7`: (e). totum checks the arithmetic with
 explicit constants (`binding_rate_is_p_to_the_seventh`), given the two
 bounds on `V^2` and `dPsi/dY`.
 
@@ -327,7 +327,7 @@ number of outer periods the band `2d <= t <= 5d` is frozen.
 f from `6d` to `d` has, by (f) with `E + 1/2 = o(p^2)`, `t'` crossing a
 set of width at least `3d - C p^2 - o(1)`: the central portion needs at
 least `d/(C p^N)` time units, i.e. at least `d p^(3-N)/C` outer periods (time `d p^-N/C`, outer period of order `p^-3`)
-(chemlean: `crossing_a_band_in_t_takes_a_long_time`,
+(totum: `crossing_a_band_in_t_takes_a_long_time`,
 `band_in_f_and_band_in_t_differ_by_a_small_constant`). Since N is
 arbitrary, this exceeds any fixed power of `1/p`. That is the "angular
 buffer on both sides longer than any of the polynomial windows" of note
@@ -384,7 +384,7 @@ that estimate for our compact set `Kd` were not rechecked.
 
 ## 10. What is checked
 
-`uv run chemlean three_bodies/leaves/h314-slow-drift-per-revolution.chem.py`
+`uv run totum three_bodies/leaves/h314-slow-drift-per-revolution.totum.py`
 says `not finished`. It shows the scalar parts: the compact set (two
 theorems), the exponent count, the step condition, the induction, the
 rate `p^7` with constants, the crossing time and the band comparison.

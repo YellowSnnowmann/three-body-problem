@@ -1,9 +1,9 @@
 # K7-I06a: the derivative and full-turn integral of `int_0^{2 pi} (1 - e cos t) dt = 2 pi`
 
-Program: `three_bodies/leaves/h5-mech-k7-i06a.chem.py`.
+Program: `three_bodies/leaves/h5-mech-k7-i06a.totum.py`.
 
 Source obligation: K7-I06 in `K7-MICRO-LEDGER.md`, the named sorry
-`sorry_integral_of_u_over_a_turn` at `h4-k7-clock-lifted-hit.chem.py` line 236.
+`sorry_integral_of_u_over_a_turn` at `h4-k7-clock-lifted-hit.totum.py` line 236.
 
 ## The claim
 
@@ -23,7 +23,7 @@ Setting `k = 1` is the parent claim
 
   `int_0^{2 pi} (1 - e cos t) dt = 2 pi`.
 
-The merged chemlean at `0269143d` supplies the two rules this leaf used to lack:
+The merged totum at `0269143d` supplies the two rules this leaf used to lack:
 `integral` as FTC part 2 (ADR 33), and exact symbolic `sin`/`cos` with the exact
 whole-turn endpoint values `sin = 0`, `cos = 1` (ADR 34), composed into the
 integral on the wave-aware path (ADR 35). So the integral is checked, not reduced.
@@ -60,7 +60,7 @@ Ten `@theorem`s run exactly; all pass. Four rest on a `given`, and each such
 
 8. `endpoint_sine_is_zero_at_whole_turns`. For a symbolic `k = integer("k")`,
    `sin(whole_turn(k)) == 0 and cos(whole_turn(k)) == 1`, exactly. `whole_turn(k)`
-   is chemlean's exact `2 pi k`; the endpoint value is checked, not assumed.
+   is totum's exact `2 pi k`; the endpoint value is checked, not assumed.
 
 9. `integral_of_u_over_a_turn`. The exact semantic integral
 
@@ -74,13 +74,13 @@ Ten `@theorem`s run exactly; all pass. Four rest on a `given`, and each such
 
         integral(t - e*sin(t), [(t, 1)], by=t, start=0, end=whole_turn(1)) == whole_turn(1),
 
-    where `whole_turn(1)` is chemlean's exact `2 pi`.
+    where `whole_turn(1)` is totum's exact `2 pi`.
 
 Check output (exact):
 
 ```
 h5-mech-k7-i06a: derivative identity and full-turn integral checked
-h5-mech-k7-i06a.chem.py: ok (10 theorems; resting 4 on assumptions)
+h5-mech-k7-i06a.totum.py: ok (10 theorems; resting 4 on assumptions)
 ```
 
 `--sorries` lists nothing and `--no-sorry` passes: this leaf carries no `sorry`.
@@ -118,10 +118,10 @@ and its general whole-turn form.
 
 - `three_bodies/leaves/K7-MICRO-LEDGER.md` row K7-I06 and its A05/A06/A15
   dependencies (read).
-- `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py` lines 229-236 (read).
-- `chemlean/docs/specs/language.md`, `chemlean/docs/specs/integrals.md` (read).
-- `chemlean/docs/adr/0033-definite-integrals-and-ftc.md`,
-  `chemlean/docs/adr/0035-wave-aware-ftc-composition.md` (read). ADR 34 is the
+- `three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py` lines 229-236 (read).
+- `totum/docs/specs/language.md`, `totum/docs/specs/integrals.md` (read).
+- `totum/docs/adr/0033-definite-integrals-and-ftc.md`,
+  `totum/docs/adr/0035-wave-aware-ftc-composition.md` (read). ADR 34 is the
   exact-wave rule cited by ADR 35 and by the merged A15 work; it is referenced,
   not separately read here.
 - The parent `h5-mech-k7-i01a` was consulted for the same wave-aware integral

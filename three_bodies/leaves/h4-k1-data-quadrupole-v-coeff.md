@@ -1,7 +1,7 @@
 # H4 K1: the quadrupole's leading v-displacement is p^4, not p^6, on the arc
 
 Lemma `h4-k1-data-quadrupole-v-coeff`. Kind: computation. Program:
-[h4-k1-data-quadrupole-v-coeff.chem.py](h4-k1-data-quadrupole-v-coeff.chem.py).
+[h4-k1-data-quadrupole-v-coeff.totum.py](h4-k1-data-quadrupole-v-coeff.totum.py).
 It serves S4a of [r2-g2-corrected-interface-contract](r2-g2-corrected-interface-contract.md) and is
 the "Strategy C" continuation of [h4-k1-data-cart-s4a](h4-k1-data-cart-s4a.md) and
 [h4-k1-data-angle-s4a](h4-k1-data-angle-s4a.md).
@@ -464,8 +464,8 @@ analytic Cauchy/Lie estimates (J4 to J6), is **not** used.
 
 ## 10. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-quadrupole-v-coeff.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-quadrupole-v-coeff.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-quadrupole-v-coeff.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-quadrupole-v-coeff.totum.py
 
 The first reports `not finished (14 theorems; resting 1 on sorry)`. Thirteen theorems pass on exact
 rationals: the Newtonian expansion's second-order coefficient is the quadrupole (four points); the

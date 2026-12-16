@@ -4,8 +4,8 @@ Group o-oscillatory, lemma **b4-o-oscillatory-cycle-rational-entry**. It serves 
 O1, O2, O3 of `LEAF_B.md` (the "exact start and infinite itinerary" step of the O
 group). Status: **reduced**, with the assembly proved and one sub-claim refuted. The
 lemma as stated is **not** proved and **not** refuted; the one open core is named in
-section 6. The program `b4-o-oscillatory-cycle-rational-entry.chem.py` holds the exact
-arithmetic of sections 3, 4 and 2. `uv run chemlean` on it reports
+section 6. The program `b4-o-oscillatory-cycle-rational-entry.totum.py` holds the exact
+arithmetic of sections 3, 4 and 2. `uv run totum` on it reports
 `ok (7 theorems; resting 7 on assumptions)` and `--sorries` prints nothing: the program
 holds no `sorry`. It proves no dynamics.
 
@@ -248,7 +248,7 @@ Not shown:
 * Existence of `N` for a given `x0`, even lower-dimensional. Open.
 
 `--sorries` on the program lists nothing (no `sorry`). `--sorries` on
-`general_theorem.chem.py` is unchanged and was not run here (the task defers full checks).
+`general_theorem.totum.py` is unchanged and was not run here (the task defers full checks).
 
 ## 8. Status
 

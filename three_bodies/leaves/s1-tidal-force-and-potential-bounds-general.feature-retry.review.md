@@ -5,15 +5,15 @@ Date: 2026-12-14.
 **candidate: false**
 
 The whole child remains non-strict. The retry removed no `sorry`, added no checked proof step,
-and did not change the target `.chem.py`. There is no scalar Taylor/MVT micro-obligation newly
-discharged by this attempt, so there is nothing to mark as a candidate pending a chemlean PR.
+and did not change the target `.totum.py`. There is no scalar Taylor/MVT micro-obligation newly
+discharged by this attempt, so there is nothing to mark as a candidate pending a totum PR.
 
 ## Version and preservation of the claim
 
-The editable chemlean checkout is at
+The editable totum checkout is at
 `6f04e153299ade20f6e562c101820d66d7e436f7` (`6f04e153`).
 
-`git diff -- three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py` is empty.
+`git diff -- three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py` is empty.
 Its seven theorem statements, hypotheses, bounds, and the named `sorry` are therefore unchanged.
 The target `.md` differs only by the five-line retry pointer at the end; the theorem statement,
 constants, cases, and hand-proof joins are unchanged. No claim was weakened.
@@ -23,18 +23,18 @@ constants, cases, and hand-proof joins are unchanged. No claim was weakened.
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-$ uv run chemlean three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+$ uv run totum three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
-  three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py:89: theorem 'taylor_remainder_and_segment_steps'
+$ uv run totum --sorries three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+  three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py:89: theorem 'taylor_remainder_and_segment_steps'
     to show: Taylor with integral remainder for F(z)=z/|z|^3 along the segment, with the norms 2, 6, 24
 exit=0
 
-$ uv run chemlean --proofs /tmp/s1-tidal-force-and-potential-bounds-general-feature-review-proofs.json three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+$ uv run totum --proofs /tmp/s1-tidal-force-and-potential-bounds-general-feature-review-proofs.json three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
 /tmp/s1-tidal-force-and-potential-bounds-general-feature-review-proofs.json: ok (5 theorems about every case, checked again)
 exit=0
 ```
@@ -55,9 +55,9 @@ the vector-valued map `F(z)=z/|z|^3` along a segment, including the associated v
 The existing scalar certificates check the second- and third-derivative polynomial bounds; they
 do not prove the analytic Taylor theorem, identify the hand-derived derivative formulas with the
 map, or discharge the segment/potential joins. Those hand arguments and read joins do not count
-as new chemlean-checked steps.
+as new totum-checked steps.
 
 Accordingly, the retry report's blocked conclusion is correct. No newly claimed analytic step is
-wholly chemlean-checked, no scalar surrogate may replace the original claim, and no strict or
+wholly totum-checked, no scalar surrogate may replace the original claim, and no strict or
 candidate-strict status is justified. A follow-up would need the actual vector/analytic
 obligation, not merely the already-checked scalar polynomial ingredients.

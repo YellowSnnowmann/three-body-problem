@@ -5,7 +5,7 @@ outward launch) and **m2-transfers-r36** (`A5'`, the corrected compact-passage i
 node M2 of [LEAF_B.md](../../LEAF_B.md), the interface of
 [r2-g2-m1-assembly-with-s2-interface](r2-g2-m1-assembly-with-s2-interface.md) section 9 and
 [r2-g4-ledger-L4-reentry-pair-identity-handoff](r2-g4-ledger-L4-reentry-pair-identity-handoff.md).
-Program: [b4-m2-transfers-next-launch-and-a5-prime.chem.py](b4-m2-transfers-next-launch-and-a5-prime.chem.py).
+Program: [b4-m2-transfers-next-launch-and-a5-prime.totum.py](b4-m2-transfers-next-launch-and-a5-prime.totum.py).
 
 **Status: proved-conditional. `strict_closed = false`.** The lemma is split into the three parts
 the task names. Part 1 (the next-launch decision) is proved as a *routing* theorem: sound for
@@ -39,14 +39,14 @@ Sources, with read status:
 
 | Source | Status |
 | --- | --- |
-| `r2-g4-ledger-L4-reentry-pair-identity-handoff.md` (+ `.chem.py`) | **read in full** |
-| `r2-g2-m1-assembly-with-s2-interface.md` (+ `.chem.py`) | **read in full** |
+| `r2-g4-ledger-L4-reentry-pair-identity-handoff.md` (+ `.totum.py`) | **read in full** |
+| `r2-g2-m1-assembly-with-s2-interface.md` (+ `.totum.py`) | **read in full** |
 | `b4-m2-transfers-dwell-and-reentry-interface.md` (Part B, the inbound box `B_in`) | **read in full** |
 | `b4-m2-transfers-continuous-validated-sections.md` | **read in full** |
 | `b4-m2-transfers-exact-compact-switch-carry.md`, `...-switch-density-and-accumulated-exchange.md` | **read in full** |
 | `CORE-c2-m1.md`, `CORE-c5-s2tail.md` | **read** (sections 1-3, 6) |
 | `LEAF_B.md`, `leaves/README.md`, `README.md`, `CONTINUE.md` | **read** |
-| chemlean `docs/specs/language.md`, `sorry.md`, `every-case.md` | **read** |
+| totum `docs/specs/language.md`, `sorry.md`, `every-case.md` | **read** |
 | `three_bodies/leaves/b4-m2-transfers-orbit-level-carry.md` | read (head) |
 | Pöschel, Hurewicz-Wallman, Moser, Xia, GMPS | **quoted from the leaves above, not read here.** Nothing below rests on them except through J-TOP2, which is named. |
 | note 107 | **not read.** Used only through J-gate. |
@@ -295,15 +295,15 @@ Given `rho < 1`, Part 1 case 4 and `A5'` (i) close. Nothing here proves or assum
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-next-launch-and-a5-prime.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-next-launch-and-a5-prime.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-next-launch-and-a5-prime.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-next-launch-and-a5-prime.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-next-launch-and-a5-prime.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-next-launch-and-a5-prime.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-next-launch-and-a5-prime.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-next-launch-and-a5-prime.totum.py
 ```
 
 Results:
 
-* `chemlean`: `not finished (25 theorems; resting 8 on sorry, 6 on assumptions)`, exit 0.
+* `totum`: `not finished (25 theorems; resting 8 on sorry, 6 on assumptions)`, exit 0.
 * `--sorries`: lists exactly the eight named `sorry`s of section 6.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
 

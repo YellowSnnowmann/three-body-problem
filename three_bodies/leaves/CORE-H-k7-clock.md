@@ -5,7 +5,7 @@ This is the strict Sonnet judge for the original core **k7-clock / G6a-note89** 
 H1 of [LEAF_B.md](../../LEAF_B.md); the clock lemma of
 [note 89](../notes/89-b-binary-clock.md), its consumer
 [h12-nearest-pair-trapped](h12-nearest-pair-trapped.md) parts (i)/(ii)/(b'), and the
-inner floor of the H-ROUND3 k7 chain). I read the actual `.md` and `.chem.py` files and
+inner floor of the H-ROUND3 k7 chain). I read the actual `.md` and `.totum.py` files and
 the cited r2/r3/note dependencies; the JSON verdicts were not trusted.
 
 **VERDICT: closed = false.** The core is **true** and now has a complete **hand proof** in
@@ -19,7 +19,7 @@ join of the old chain is re-derived inside the family, and the programs carry **
 `sorry`**. But the core is **not strictly closed**: (1) the whole chain rests on a named,
 unshown one-variable-analysis base (FTC, chain/product rule, MVT/mean-value inequality,
 IVT, inverse function theorem, Fubini, Duhamel's uniqueness/energy identity, the polar
-angle, `pi < 3.1416`) that chemlean provably cannot carry; (2) no **independent second
+angle, `pi < 3.1416`) that totum provably cannot carry; (2) no **independent second
 agent** has checked the six direct leaves — each states so itself, and they were not in
 this run's audited set; (3) one of the two `(3*)` proofs has a circular write-up of
 `T* > 2 pi`. No open *mathematical* input remains beyond the analysis base.
@@ -61,7 +61,7 @@ Obligations: (a) respect the **apoapsis counterexample** — the unconditional
 
 Read in this worktree: note 89 (all five sections); note 95 section 1; LEAF_B.md H/H6/H7;
 H-README.md; H-ROUND3.md section k7; the six direct leaves in full; and the k7 h4/r3
-siblings named below. Programs run with `uv run chemlean` (all exit 0; `ok` = no `sorry`):
+siblings named below. Programs run with `uv run totum` (all exit 0; `ok` = no `sorry`):
 
 | Program | Result |
 |---|---|
@@ -74,7 +74,7 @@ siblings named below. Programs run with `uv run chemlean` (all exit 0; `ok` = no
 
 Every direct program has `--sorries` empty; none contains a `sorry` (the only hits are
 docstring words). Not run here (final judge's job): full `pytest`, repo-wide `ruff`,
-`--sorries` on `general_theorem.chem.py`.
+`--sorries` on `general_theorem.totum.py`.
 
 ## 3. Strategy 1 (Sundman-clock closure): the winning route
 
@@ -145,10 +145,10 @@ into the same `theta`; its Binet timing is open; the core does not use it.
 ## 5. Strategy 3 (obstruction and separation): scope and the tool boundary
 
 - [no-integral-rule](h4-k7-clock-no-integral-rule.md): **proved-conditional (metatheorem).**
-  Every chemlean formula is a field-and-sqrt expression of finitely many atoms
+  Every totum formula is a field-and-sqrt expression of finitely many atoms
   (`unknown/root/inverse`); no rule introduces a derivative or integral. So the calculus
   layer (Duhamel, the turn integrals, the Binet elimination, the lifted angle) is not a
-  derivable chemlean theorem. This is why every k7 program that touches analysis carries a
+  derivable totum theorem. This is why every k7 program that touches analysis carries a
   named `sorry` in the r3 chain — and why the direct leaves' analysis lives in prose.
 - [calculus-base](h4-k7-clock-calculus-base.md): **refuted** as literally stated (the list
   `L` omits the integral order laws, angle addition, periodicity, `pi`, Fubini, the
@@ -200,7 +200,7 @@ into the same `theta`; its Binet timing is open; the core does not use it.
 - **The element tube** `|s-s0| <= 29 lambda`, `|e-e0| <= 29 lambda` (element-tube, second-
   agent verified) — Strategy 2, not needed for the core.
 - **The one-place base** `B1..B9` suffices for the clock layer (calculus-base-one-place).
-- **The metatheorem** that chemlean cannot state or derive the calculus layer
+- **The metatheorem** that totum cannot state or derive the calculus layer
   (no-integral-rule).
 - **Scope**: note 89 (2)/section 3/section 5 are not premises of the core
   (section3-section5-separation).
@@ -214,7 +214,7 @@ into the same `theta`; its Binet timing is open; the core does not use it.
    "zero derivative on an interval is constant"; the inverse function theorem; Fubini; the
    Duhamel uniqueness/energy identity `(w')^2 + w^2` const; the existence of the polar angle
    of a nonvanishing planar vector; and `pi < 3.1416`. No leaf re-derives these from a
-   source and chemlean cannot express them (blocker 1 of
+   source and totum cannot express them (blocker 1 of
    [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md)). Under the strict rule
    ("no `sorry`, no hand join that is only read, no open reduction, no missing case") this is
    an unresolved condition on every leaf of the chain.
@@ -259,7 +259,7 @@ quantifiers and constants match the leaves.
 **closed = false.** The original core `(I)+(II)+(III)` is true and is now a complete hand
 proof in the six-leaf direct family, with every read join discharged inside the family and
 no program `sorry`. It is not strictly closed: the proof rests on the unshown one-variable
-analysis base that chemlean provably cannot carry, no independent second agent has checked
+analysis base that totum provably cannot carry, no independent second agent has checked
 the direct chain, and one of the two `(3*)` write-ups (`T* > 2 pi`) is circular as written.
 No genuine open *mathematical* input remains beyond the analysis base — this is the nearest
 core in the whole H subtree.
@@ -273,6 +273,6 @@ analysis base `B1..B9` of
 [h4-k7-clock-calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md) once as the
 accepted ambient input. That is the only remaining condition between the current
 "proved but unaudited" state and strict closure; if strict closure is read to forbid any
-unshown analytic step, then no program can meet it and closure would require a chemlean PR
+unshown analytic step, then no program can meet it and closure would require a totum PR
 adding derivative and integral rules (the obstruction of
 [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md)).

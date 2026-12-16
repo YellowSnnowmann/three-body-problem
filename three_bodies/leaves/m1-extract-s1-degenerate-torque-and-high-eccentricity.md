@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `s1-degenerate-torque-and-high-eccentricity` of parent `S1` (`LEAF_B.md` row `S1`). It is
 read-only: no existing leaf, program or ledger is edited, and no proof program is written. It
-extracts only elementary obligations that current chemlean could check as exact algebra, order,
+extracts only elementary obligations that current totum could check as exact algebra, order,
 substitution, or quotient/remainder steps. Nothing here closes `S1`, and no row is a declared
 strict closure.
 
@@ -140,7 +140,7 @@ This ledger is a mechanical decomposition, not a proof of `S1` or of the child. 
 that any finite expansion decides a sign, that the octupole term decides a launch, or that a
 margin reaches node M. Those attach the scalar rows to the flow through the read joins DD-01 to
 DD-05 and the cited note 87. Every eligible row is a single exact implication checkable by
-existing chemlean patterns; every piece needing a cited source, a read-only join, external
+existing totum patterns; every piece needing a cited source, a read-only join, external
 analysis, float evidence, or `A06`/`A15`/wave-integral composition is named in DROPPED.
-`--sorries` on `general_theorem.chem.py` is untouched by this extract: the sole parent `sorry`
+`--sorries` on `general_theorem.totum.py` is untouched by this extract: the sole parent `sorry`
 remains `what_is_left_is_open`.

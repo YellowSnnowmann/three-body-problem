@@ -3,7 +3,7 @@
 Group `m2-transfers`, residual id **m2-transfers-r1** (the M2 node). Serves node M2 of
 [`LEAF_B.md`](../../LEAF_B.md) in its **parent-trichotomy form**. Kind: new math (a verdict, up to
 named hand joins). Program:
-[b4-m2-transfers-m2-bounded-or-oscillatory-verdict.chem.py](b4-m2-transfers-m2-bounded-or-oscillatory-verdict.chem.py).
+[b4-m2-transfers-m2-bounded-or-oscillatory-verdict.totum.py](b4-m2-transfers-m2-bounded-or-oscillatory-verdict.totum.py).
 
 **Status: proved-conditional. `strict_closed = false`.** The verdict is a theorem given the per-turn
 turn-sandwich (a named `sorry` resting on two calculus lemmas) and the Jacobi split (a hand join). It
@@ -262,7 +262,7 @@ M1/O/R interfaces). This is conditional progress, not closure.
 | [`b4-m2-transfers-uniform-turn-sandwich.md`](b4-m2-transfers-uniform-turn-sandwich.md) | **read in full**. E1, E2; the two calculus `sorry`s; the sequence step. |
 | [`b4-m2-transfers-section-and-kink-repair.md`](b4-m2-transfers-section-and-kink-repair.md) | **read in full**. Section `S`, far-set lemmas, the (2/21) pinch. |
 | [`b4-m2-transfers-exact-compact-switch-carry.md`](b4-m2-transfers-exact-compact-switch-carry.md) | **read in full**. The refuted data-`c`; the signed carry; routing. |
-| `b4-m2-transfers-orbit-level-carry.chem.py` | **read in full**. T1-T7; sorries S1-S4. |
+| `b4-m2-transfers-orbit-level-carry.totum.py` | **read in full**. T1-T7; sorries S1-S4. |
 | [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md), group 7 | **read**. Fixes residual id r1 = "M2 node". |
 | `notes/107-b-handover-gate.md` | **quoted only** (through the leaves above). The verdict does **not** use the gate; nothing rests on it. |
 | `notes/183`, `notes/184` (subtree H) | **not read, not touched**. |
@@ -278,16 +278,16 @@ No outside paper is used. No float is used in any claim; the program is exact ra
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-m2-bounded-or-oscillatory-verdict.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-m2-bounded-or-oscillatory-verdict.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-m2-bounded-or-oscillatory-verdict.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-m2-bounded-or-oscillatory-verdict.totum.py
 ```
 
 Both report:
 
-    three_bodies/leaves/b4-m2-transfers-m2-bounded-or-oscillatory-verdict.chem.py: not finished
+    three_bodies/leaves/b4-m2-transfers-m2-bounded-or-oscillatory-verdict.totum.py: not finished
     (12 theorems; resting 5 on sorry, 6 on assumptions)
 
 The five `sorry`s are `S_turn_the_per_turn_sandwich`, `S_jac_the_jacobi_split_and_turn_identity`,
 `S_turn_exists_turns_occur_or_the_tail_is_compact`, `S_O_the_oscillatory_itinerary_certificate`,
 `S_M1_the_fixed_pair_result`. No false claim is reported. Full checks (ruff, pytest, `--sorries` on
-`general_theorem.chem.py`) were not run: no file there changed.
+`general_theorem.totum.py`) were not run: no file there changed.

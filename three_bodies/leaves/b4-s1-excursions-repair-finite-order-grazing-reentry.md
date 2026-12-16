@@ -11,7 +11,7 @@ plus new-math. It repairs, in one place, the five residuals grouped here:
 - **r23** the C^k launch-to-re-entry map, with the exponential Gronwall bound replaced by a
   Kepler-shear (linear in `t`) bound.
 
-Program: [`b4-s1-excursions-repair-finite-order-grazing-reentry.chem.py`](b4-s1-excursions-repair-finite-order-grazing-reentry.chem.py).
+Program: [`b4-s1-excursions-repair-finite-order-grazing-reentry.totum.py`](b4-s1-excursions-repair-finite-order-grazing-reentry.totum.py).
 
 This is the **second pass**. The first pass ended with three named `sorry`s. This pass
 **removes all three**:
@@ -32,7 +32,7 @@ the shear bound in part (iv) are **proved**; the equality decision (r14) and the
 (r11) are **reduced** to named open interfaces. `strict_closed = false`: there remains one
 reading join (R-a), three reading joins to note 87 / `m1o` / `c1-a4`, the averaging hand join
 (Lemma AV), the textbook shear joins, and two open reductions. No claim is joined into
-`general_theorem.chem.py`.
+`general_theorem.totum.py`.
 
 ## 0. Joins by reading, and sources
 
@@ -59,7 +59,7 @@ Sources, with what was actually read in this task:
   `-b4-cert-launch-reentry-map-ck.md`: **read in full**, with their programs run. This leaf
   assembles them, computes the octupole mean, and corrects the direction-expansion step.
 - `CORE-c1-drift.md`, `CORE-c3-p2.md`, `B-NONH-AUDIT.md` section 3, `LEAF_B.md`, `README.md`,
-  `ROUND2.md`: **read**. chemlean `docs/specs/language.md`: **read**.
+  `ROUND2.md`: **read**. totum `docs/specs/language.md`: **read**.
 - `notes/183`, `notes/184`, `notes/105`, `notes/108`, `notes/18` (partly): **not read.** The polar
   band belongs to subtree H. This leaf touches it only through the bounded angular functions
   `F, F1, F2, Ffb` and the Kepler mean `G3`, both now defined and computed for **every**
@@ -436,15 +436,15 @@ reading: note 87 (all), `m1o` Theorem A and Lemma AV, `c1-a4`, the compact leaf.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-s1-excursions-repair-finite-order-grazing-reentry.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-repair-finite-order-grazing-reentry.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-finite-order-grazing-reentry.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-finite-order-grazing-reentry.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-repair-finite-order-grazing-reentry.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-repair-finite-order-grazing-reentry.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-finite-order-grazing-reentry.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-finite-order-grazing-reentry.totum.py
 ```
 
 Results:
 
-- `chemlean`: prints `b4-s1-excursions-repair-finite-order-grazing-reentry scalar algebra checked`,
+- `totum`: prints `b4-s1-excursions-repair-finite-order-grazing-reentry scalar algebra checked`,
   then `ok (29 theorems; resting 13 on assumptions)`. No `sorry`. The 13 "on assumptions" are the
   conditional scalar theorems that take their hypotheses as `given` (the floor derivatives, the
   launch-margin factorisation, the band, the order-six domination, the truncation soundness, the
@@ -452,7 +452,7 @@ Results:
   transversality steps, the spin-slack coefficient). No false theorem.
 - `--sorries`: prints **no** `sorry` (the three first-pass sorries are discharged).
 - `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-- `--sorries` on `general_theorem.chem.py` was **not** run: no chemlean file and no old leaf was
+- `--sorries` on `general_theorem.totum.py` was **not** run: no totum file and no old leaf was
   edited, and the full suite belongs to the final judge. No float run was used in any proof; the
   one float comparison in section 3.2 is labelled evidence only.
 

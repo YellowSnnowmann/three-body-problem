@@ -1,8 +1,8 @@
 # r2-g4-ledger-L4: pair identity at re-entry and the handoff
 
 Serves g4-ledger. Kind: reduction. Program:
-[r2-g4-ledger-L4-reentry-pair-identity-handoff.chem.py](r2-g4-ledger-L4-reentry-pair-identity-handoff.chem.py)
-(`uv run chemlean`: 8 assertions, 33 theorems, 1 named `sorry`, about 20 s).
+[r2-g4-ledger-L4-reentry-pair-identity-handoff.totum.py](r2-g4-ledger-L4-reentry-pair-identity-handoff.totum.py)
+(`uv run totum`: 8 assertions, 33 theorems, 1 named `sorry`, about 20 s).
 
 **Status: reduced.** One part of the lemma is ill-posed (section 1). The corrected
 pieces are proved, relative to the hand joins listed below. One piece is not shown:
@@ -56,12 +56,12 @@ Sources:
 | `m2-gate-exact-decision.md` | read (sections 1 and the join list) |
 | `s2-jacobi-change-map.md` | read (norm statements) |
 | the previous version of this leaf | read in full; sections 1, 4 and 8 are kept from it |
-| chemlean `language.md`, `orbits.md` | read |
+| totum `language.md`, `orbits.md` | read |
 | `LEAF_B.md`, `leaves/README.md` | read |
 | Notes 105, 107, 108 | **not read.** Nothing here rests on them. |
 
 No outside paper. No float run. The one integration is `reaches`, which writes a
-certificate that chemlean's checker accepts. That is a proof, not a float guess.
+certificate that totum's checker accepts. That is a proof, not a float guess.
 
 ## 1. What is wrong with the statement
 

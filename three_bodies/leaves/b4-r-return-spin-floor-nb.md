@@ -2,7 +2,7 @@
 
 Serves nodes **R** and **M0** of [LEAF_B.md](../../LEAF_B.md), residual **r-return-r11**
 (`NB(d, S1)` on the compact tail). Kind: new math. Program:
-[`b4-r-return-spin-floor-nb.chem.py`](b4-r-return-spin-floor-nb.chem.py) (`uv run chemlean FILE`,
+[`b4-r-return-spin-floor-nb.totum.py`](b4-r-return-spin-floor-nb.totum.py) (`uv run totum FILE`,
 then `--sorries`; 14 theorems, 2 named `sorry`, 4 resting on their `given(...)` hypotheses, no
 error).
 
@@ -54,7 +54,7 @@ subtree H is stated, not assumed.
 
 ## 0. Joins made by reading, and sources
 
-No program checks these; the `.chem.py` checks the exact algebra of Theorem L and of the cited
+No program checks these; the `.totum.py` checks the exact algebra of Theorem L and of the cited
 threshold, at explicit rational data, and nothing more.
 
 | Join | Statement | Status |
@@ -328,12 +328,12 @@ dependency is left entirely to the H fleet.
 
 ## 7. Program and checks
 
-`uv run chemlean three_bodies/leaves/b4-r-return-spin-floor-nb.chem.py` and `--sorries` both report,
+`uv run totum three_bodies/leaves/b4-r-return-spin-floor-nb.totum.py` and `--sorries` both report,
 exactly:
 
 ```
 b4-r-return-spin-floor-nb checked
-three_bodies/leaves/b4-r-return-spin-floor-nb.chem.py: not finished (14 theorems; resting 2 on sorry, 4 on assumptions)
+three_bodies/leaves/b4-r-return-spin-floor-nb.totum.py: not finished (14 theorems; resting 2 on sorry, 4 on assumptions)
   ...:262: theorem 'the_all_time_spin_floor_on_the_compact_tail'
     to show: the all-time spin floor of the nearest pair on an M0 compact tail; equivalently the gap floor NB(d, S1); the c5/M1 hard core, not proved
   ...:278: theorem 'the_isolated_pair_robustness_estimate_at_large_R'
@@ -343,7 +343,7 @@ three_bodies/leaves/b4-r-return-spin-floor-nb.chem.py: not finished (14 theorems
 The 2 `sorry`s are `spin_floor_for_all_time` (§6, cited open core) and the new R1 (§4.3). The 4
 "assumptions" are the `given(...)` hypotheses of the Theorem L chain, the large-`L` floor, the
 boundary, and the reduction step. No theorem is false. `ruff check` and `ruff format --check` pass
-on the program. Full checks (`pytest`, `--sorries` on `general_theorem.chem.py`) belong to the final
+on the program. Full checks (`pytest`, `--sorries` on `general_theorem.totum.py`) belong to the final
 judge and were not run: no file there was changed.
 
 ## 8. Verdict

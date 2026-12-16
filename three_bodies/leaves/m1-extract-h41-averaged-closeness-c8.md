@@ -9,7 +9,7 @@ it names every piece that is not eligible and why. It claims no strict closure.
 ## Sources read
 
 - [`h41-averaged-closeness-c8.md`](h41-averaged-closeness-c8.md), the whole child, and
-  [`h41-averaged-closeness-c8.chem.py`](h41-averaged-closeness-c8.chem.py), the whole program.
+  [`h41-averaged-closeness-c8.totum.py`](h41-averaged-closeness-c8.totum.py), the whole program.
 - [`h21-return-map-differentiated.md`](h21-return-map-differentiated.md), header, verdict and the
   join list J1 to J7. This is the directly linked dependency: it owns the same normal-form and
   remainder premises (its N1, N2) that this child imports as R1, R2, and it is where the `C^8`
@@ -98,7 +98,7 @@ the statement, not hypotheses of the conclusion. `N` denotes the closeness expon
 `M` denotes the graph-norm exponent of section 7.
 
 `CHECKED` means the exact statement is already a theorem in
-`h41-averaged-closeness-c8.chem.py` and rests only on its `given`s. `RULE` means the same
+`h41-averaged-closeness-c8.totum.py` and rests only on its `given`s. `RULE` means the same
 `show`/`given` constructs can state it by one arithmetic step, but no program for that row was
 written in this pass.
 
@@ -122,7 +122,7 @@ written in this pass.
 Rows H41C-04 to H41C-08 are the Claim's own budget at `N = 4`, and H41C-05, H41C-06 repeat the
 lambda-row instance at `N = 8, 12`. H41C-09 and H41C-12 are the budget of section 7 at
 `M = 10, 20`. No row uses `M`, `N` or `kappa` as a symbolic exponent; those appear only as fixed
-whole numbers, because current chemlean takes exponents as numbers (see D-EXP-SCHEMA).
+whole numbers, because current totum takes exponents as numbers (see D-EXP-SCHEMA).
 
 ## What the rows give and do not give
 
@@ -169,7 +169,7 @@ whole numbers, because current chemlean takes exponents as numbers (see D-EXP-SC
   bounds (`lambda` row `<= C p^-3`, `w` rows `<= C`). Reason: flow properties and R1; external
   analysis. Ineligible.
 - **D-DUHAMEL (s.4).** The variation-of-constants formula (4.1) and its four-line derivation.
-  Reason: it is a definite-integral identity (the role of A06, which chemlean lacks) plus external
+  Reason: it is a definite-integral identity (the role of A06, which totum lacks) plus external
   analysis. It is not routed through A06 in any eligible row. Ineligible.
 - **D-LEMMA-A (s.5).** Existence of the exact flow in `W1` and the induction
   `|D^j w_eps| <= C`, `|D^j lambda_eps| <= C p^-3` for `1 <= j <= 8`, via Faa di Bruno and linear
@@ -214,7 +214,7 @@ whole numbers, because current chemlean takes exponents as numbers (see D-EXP-SC
   unproved read-only join and an asymptotic limit; explicitly not part of this lemma. Ineligible.
 - **D-EXP-SCHEMA.** The universal statement "for every `N`, take `n = N + kappa + 27`" and the
   general symbolic identity `p^(N+kappa+27) / p^kappa / p^27 = p^N` for a variable `N`. Reason:
-  current chemlean takes exponents as whole numbers, so only numeric instances (H41C-04 to 12)
+  current totum takes exponents as whole numbers, so only numeric instances (H41C-04 to 12)
   are checkable; the general statement is a schema over instances, not one self-contained
   elementary implication. It is recorded so no reader mistakes the instances for the universal
   claim. This matches the D-EXP-SCHEMA convention in

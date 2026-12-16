@@ -6,14 +6,14 @@ assembly), **r10** (the explicit sequence `M_k`), **r13** (rational lower bounds
 infinity), **r16** (durations at least `(pi/2) M_k^(3/2) - 2 C0`), **r17** (infinitely many
 returns to `R = S`), **r18** (the return times going to infinity), **r22** (the selected
 binding/contraction step). Kind: new-math assembly on the matched-limit route.
-Program: [b4-o-oscillatory-real-peak-assembly.chem.py](b4-o-oscillatory-real-peak-assembly.chem.py)
+Program: [b4-o-oscillatory-real-peak-assembly.totum.py](b4-o-oscillatory-real-peak-assembly.totum.py)
 (16 theorems; resting 5 on `sorry`, 10 on stated assumptions).
 
 Status: **proved-conditional.** The O1/O2/O3 assembly is shown from the note 143
 matched-limit hypotheses together with the o6 peak identity and the o2 visit bound, with the
 binding bounds *chosen geometrically* so that the peaks, their rational lower bounds, the
 durations and the return times are explicit. It rests on the read joins J-orbit, J-clear, J-o2,
-J-flow (below) and on the o6/o2 inputs, none of them a chemlean theorem here. Two things are
+J-flow (below) and on the o6/o2 inputs, none of them a totum theorem here. Two things are
 **not** closed and are stated exactly: (a) the note 143 hypotheses themselves (existence of the
 matched edge sequence, strict clearance, the sign test) are open; (b) the *dynamical*
 contraction `beta(Fy) <= beta(y)/mu`, `mu > 4/3` on an invariant real rule set is **not** a
@@ -64,7 +64,7 @@ Joins made by reading, checked by no program (each is a named `sorry` where the 
 - **J-visit.** On a visit `M >= S`, `j <= H^2`, `S > 2 H^2` (note 41 section 1). (o6 J2.)
 - **J-orbit.** Note 143 sections 3, 4 and 7: one real orbit makes the trips with bindings in the
   prescribed closed intervals `I_i` inside `(0, b_i)` and returns to `R = S` (the diagonal
-  fixed-point construction). Not a chemlean step.
+  fixed-point construction). Not a totum step.
 - **J-o2.** The o2 leaf item 2: a visit of peak `M` lasts `2 c1 M^(3/2) - 2 C0 <= D <= pi M^(3/2)`,
   with `c1 = pi/4`, `C0 = (pi sqrt2 / 2) S^(3/2)`. (o2 `a_trip_lasts_at_least_the_o2_lower_bound`.)
 - **J-clear.** The clearance input: note 143 section 1 (per-leg strict clearance including the
@@ -294,8 +294,8 @@ inputs; the note 143 hypotheses and the dynamical contraction stay open. `strict
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-real-peak-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-real-peak-assembly.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-real-peak-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-real-peak-assembly.totum.py
 ```
 
 First command: runs, prints the four `@main` lines above, and ends
@@ -303,5 +303,5 @@ First command: runs, prints the four `@main` lines above, and ends
 Second command lists exactly five named sorries: `the_binding_at_the_peak` (J-bind),
 `the_visit_hypotheses` (J-visit), `a_trip_lasts_at_least_the_o2_lower_bound` (J-o2),
 `the_matched_limit_orbit` (J-orbit), `the_flow_and_group_law` (J-flow). `ruff check` passes on
-the file. No float run is used. `general_theorem.chem.py` was not touched, so its `--sorries` is
+the file. No float run is used. `general_theorem.totum.py` was not touched, so its `--sorries` is
 unchanged and was not run; full checks belong to the final judge.

@@ -6,7 +6,7 @@ singular Kepler action out of the circuit action **exactly**, prove the exact Ke
 the return time `T` and the turns `omega` off the same object so that the `p^4` error is a scalar
 correction with no derivative of `1/W`.
 
-Checks: [h4-k3-twist-kepler-factoring.chem.py](h4-k3-twist-kepler-factoring.chem.py).
+Checks: [h4-k3-twist-kepler-factoring.totum.py](h4-k3-twist-kepler-factoring.totum.py).
 
 **Status: proved-conditional, with the literal headline refuted and corrected.** All the algebra
 and calculus is shown here (and, where scalar, chemchecked): the exact inner Kepler action and its
@@ -426,19 +426,19 @@ below the twist-relative `p^4`. **This is the read FORCED**, quoted from note 18
 
 | Item | Status |
 |---|---|
-| (K1) inner Kepler action `2 pi I` exact, period `2 pi I^3` | proved (exact; chemlean) |
-| (K2) `Dlam = T/I^3 + dlam`, `T = 2 pi I^3 omega - I^3 dlam` | proved (exact; chemlean) |
+| (K1) inner Kepler action `2 pi I` exact, period `2 pi I^3` | proved (exact; totum) |
+| (K2) `Dlam = T/I^3 + dlam`, `T = 2 pi I^3 omega - I^3 dlam` | proved (exact; totum) |
 | (K2') tidal part `O(p^4)` relative | proved given §5/U-CK/CHART |
 | (K3) `mean(1/W^2) = (1-e^2)^(-3/2)`, base mean | proved by hand (two routes); polynomial/substitution part chemchecked |
-| (K4) outer action `Phi_K`, `T_K = dPhi_K/deps`, `p^3 T_K = 2 pi K(rho/(2D))^(3/2)` | proved (exact; chemlean) given KEPLER-CLOSED |
-| (D1) mixing: monopole and dipole cancel, quadrupole `nu` survives | **proved** (exact; chemlean) |
-| (D1) `Psi = p^6 xi^3(lam nu r^2 P2 + O(p^2 xi))`; `U = p^6 xi^3 u`; no `xi^(-1)` in the coupling | **proved** (exact powers; chemlean) given note 185 (1) |
+| (K4) outer action `Phi_K`, `T_K = dPhi_K/deps`, `p^3 T_K = 2 pi K(rho/(2D))^(3/2)` | proved (exact; totum) given KEPLER-CLOSED |
+| (D1) mixing: monopole and dipole cancel, quadrupole `nu` survives | **proved** (exact; totum) |
+| (D1) `Psi = p^6 xi^3(lam nu r^2 P2 + O(p^2 xi))`; `U = p^6 xi^3 u`; no `xi^(-1)` in the coupling | **proved** (exact powers; totum) given note 185 (1) |
 | (D1) leading tidal coefficient bounded, `C^9(t,z)`, `d`-free | proved given the standard inner-flow uniformity (J-INNER) |
-| (K5) exact split `W = I Dlam + 2 pi J + Wred` | proved (exact; chemlean) |
+| (K5) exact split `W = I Dlam + 2 pi J + Wred` | proved (exact; totum) |
 | (K5,C1) literal "`W = 2 pi I + R_K`, `R_K = O(p^4)` relative" | **REFUTED** here and in the S2 siblings |
-| (K5) `Wred` is `O(p^4)` relative to the full Kepler action | proved (exact order count; chemlean) |
-| (§7a) no-`1/W` `W^3 W^(-2) = W` (action integrand) | proved (exact; chemlean) given §5/U-CK |
-| (§7b) the `1/W` counter-model mechanism `O(p^4/d)` | proved (exact exponent; chemlean) |
+| (K5) `Wred` is `O(p^4)` relative to the full Kepler action | proved (exact order count; totum) |
+| (§7a) no-`1/W` `W^3 W^(-2) = W` (action integrand) | proved (exact; totum) given §5/U-CK |
+| (§7b) the `1/W` counter-model mechanism `O(p^4/d)` | proved (exact exponent; totum) |
 | (§8) `psi`-clock factoring through `W_f^(-2)`; F1-F4 pole-free; reciprocal bound | proved (exact) given N185-3/CHART/U-CK |
 | (K6) `p^3 T`, `p^3 omega` prefactors and the `O(p^4)` differentiated error | proved given §5/U-CK/CHART/N185-3 |
 | (C2) literal `I^3` in the `T` prefactor | **REFUTED** (the `I^3` cancels in `T`) |
@@ -468,14 +468,14 @@ H node and supplies neither S, T2 nor T3.
 
 ## 13. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k3-twist-kepler-factoring.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k3-twist-kepler-factoring.totum.py` prints
 
     not finished (29 theorems; resting 1 on sorry, 23 on assumptions)
 
-and exits 0. `uv run chemlean --sorries` on the same file lists exactly `U-CK`, `CHART`, `N185-3`,
+and exits 0. `uv run totum --sorries` on the same file lists exactly `U-CK`, `CHART`, `N185-3`,
 `KEPLER-CLOSED`, `JACOBI-HJ`, `FORCED`. `uv run ruff check` -> `All checks passed!`;
 `uv run ruff format --check` -> `1 file already formatted`. The program checks scalar, polynomial
 and geometric-power identities and bounds only; it proves no dynamics and no integral. No float run
-was made. The full-repo checks (`ruff`, `pytest`, `--sorries general_theorem.chem.py`) belong to the
+was made. The full-repo checks (`ruff`, `pytest`, `--sorries general_theorem.totum.py`) belong to the
 final judge. Only this file and its program were written; no round-1/2/3 leaf, no note and no
-chemlean source was edited; no commit was made.
+totum source was edited; no commit was made.

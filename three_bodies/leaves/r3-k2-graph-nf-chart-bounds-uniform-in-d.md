@@ -1,7 +1,7 @@
 # r3-k2-graph-nf-chart-bounds-uniform-in-d. Is b0 free of d?
 
 Round 3 leaf, kind new-math. It serves `r3-k2-graph-exp-small-drift-in-nf-chart`.
-Program: [r3-k2-graph-nf-chart-bounds-uniform-in-d.chem.py](r3-k2-graph-nf-chart-bounds-uniform-in-d.chem.py).
+Program: [r3-k2-graph-nf-chart-bounds-uniform-in-d.totum.py](r3-k2-graph-nf-chart-bounds-uniform-in-d.totum.py).
 
 **Status: proved-conditional, after one correction to the statement (section 1).**
 Given one named hypothesis on the data (CH-lambda, section 2), the averaging chart
@@ -300,5 +300,5 @@ bounds is NF-ham.
 3. *ORBIT-IN-X:* the real orbit over a circuit stays in the real band of the chart.
 4. *NF-ham:* a symplectic chart with the same bounds.
 
-Run `uv run chemlean three_bodies/leaves/r3-k2-graph-nf-chart-bounds-uniform-in-d.chem.py`
+Run `uv run totum three_bodies/leaves/r3-k2-graph-nf-chart-bounds-uniform-in-d.totum.py`
 and `--sorries` (it lists the four above). No test suite and no ruff were run, as instructed.

@@ -2,7 +2,7 @@
 
 Serves node R and M0 (`LEAF_B.md`) as the arithmetic layer only. Covers residual ID
 `r-return-r5`. Files: this note and
-[`b4-r-return-elementary-height-table.chem.py`](b4-r-return-elementary-height-table.chem.py).
+[`b4-r-return-elementary-height-table.totum.py`](b4-r-return-elementary-height-table.totum.py).
 
 Status: **proved-conditional.** Facts 1, 2 and 4 are shown in full (modulo the floor axiom
 J1, which is the existence of the floor function itself). Fact 3 is reduced to its definition
@@ -20,7 +20,7 @@ hypotheses are ever met, and it does not close R or M0.
 
 ## 0. What is asked, and the headline
 
-The five obligations, all `sorry` steps of `r3-grid-approximation.chem.py`:
+The five obligations, all `sorry` steps of `r3-grid-approximation.totum.py`:
 
 1. `nearest_integer_exists` — a nearest integer within `1/2` exists (the floor).
 2. `product_difference` — the triangle-inequality bound on a product difference.
@@ -65,7 +65,7 @@ foundational; no source is quoted. They are not provable in this language becaus
 the existence of the floor function itself. The program's scan over `M <= 40`, `|N| <= 120`
 (`floor_half_on_many_rationals`) is evidence, not proof.
 
-This is exactly the statement of `r3-grid-approximation.chem.py`'s `nearest_integer_exists`.
+This is exactly the statement of `r3-grid-approximation.totum.py`'s `nearest_integer_exists`.
 It is needed by the grid argument, whose real case (as `r2-g10-textbook-floor-half` records)
 uses the real form.
 
@@ -81,7 +81,7 @@ each bound into two one-sided inequalities (`product_difference_upper`, `..._low
 `product_difference`), each from two products of nonnegative givens. No `sorry`.
 
 With `a = q1, a' = q1', b = u2, b' = u2'`, `B` the box bound and `d = delta` the grid error,
-this is the `product_difference` of `r3-grid-approximation.chem.py`.
+this is the `product_difference` of `r3-grid-approximation.totum.py`.
 
 ## 4. Fact 3: weil_sum_product_inverse_root (reduced; two unread items)
 
@@ -262,7 +262,7 @@ Joins made by reading (not checked by any program):
 - **J3.** The physics of note 132 section 2 (that `V2`, `Xi`, `V1` are as displayed). Note
   132's claim, not checked here.
 
-Named `sorry`s (`uv run chemlean --sorries`, two):
+Named `sorry`s (`uv run totum --sorries`, two):
 
 - `product_formula` — J2a, textbook, unread.
 - `mahler_form_of_the_height` — J2b, textbook, unread.
@@ -282,7 +282,7 @@ because the product formula and the Mahler form are read-only joins of an unread
 
 ## Checks run
 
-- `uv run chemlean three_bodies/leaves/b4-r-return-elementary-height-table.chem.py`:
+- `uv run totum three_bodies/leaves/b4-r-return-elementary-height-table.totum.py`:
   `not finished (33 theorems; resting 5 on sorry, 12 on assumptions)`.
-- `uv run chemlean --sorries ...`: lists `product_formula` and `mahler_form_of_the_height`.
+- `uv run totum --sorries ...`: lists `product_formula` and `mahler_form_of_the_height`.
 - No float run, no full test suite, no `ruff`, by instruction.

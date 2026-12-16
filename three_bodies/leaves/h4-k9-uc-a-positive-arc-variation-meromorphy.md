@@ -1,8 +1,8 @@
 # h4: the `a > 0` rows and the arc variations at a zero of `G` (second pass)
 
 Lemma `h4-k9-uc-a-positive-arc-variation-meromorphy` (serves k9-uc, the `U_b` case).
-Program: [h4-k9-uc-a-positive-arc-variation-meromorphy.chem.py](h4-k9-uc-a-positive-arc-variation-meromorphy.chem.py)
-(24 theorems, 3 named `sorry` steps; `uv run chemlean` says "not finished (24 theorems; resting 4 on
+Program: [h4-k9-uc-a-positive-arc-variation-meromorphy.totum.py](h4-k9-uc-a-positive-arc-variation-meromorphy.totum.py)
+(24 theorems, 3 named `sorry` steps; `uv run totum` says "not finished (24 theorems; resting 4 on
 sorry, 18 on assumptions)" — the 4 are the three `sorry` steps plus the result that uses them — and
 `--sorries` lists the three names; the 18 "assumptions" are the `given` blocks: the `U_b` hypotheses,
 the nonzero denominators, the explicit examples. Both commands were run on this file only. `ruff check`
@@ -62,7 +62,7 @@ order five at `u = i`, with `ell_i(H_+) = Dbar nl/4 != 0` (`ell_i_of_h_plus_is_d
 
 The first pass's reads S3 (the arc variation is a data derivative of the Kepler flow) and S4 (its
 valuation) are replaced by `(V5)` alone; its analysis read `S1` and its `a > 0` taxonomy read `S2`
-remain. Strict closure is **no**: `S1` is analysis chemlean cannot carry, `S2` and `(V5)` are reads from
+remain. Strict closure is **no**: `S1` is analysis totum cannot carry, `S2` and `(V5)` are reads from
 note 129 sec 7 and note 130 sec 2, and no second agent has checked the whole argument.
 
 ## Joins made by reading or by hand (no program checks them)
@@ -330,7 +330,7 @@ owned here — plus `S1` (section 3) and the two reads `S2`, `(V5)`.
   of a rational with a simple pole is `rho log + analytic`; a rational has zero monodromy; `exp(p ell) =
   1 + p ell mod p^2`; `ell` of a `k`-fold convolution is `rho0 (T(u)-T(u0))^(k-1)/(k-1)!`, entire.
   Proved in prose;
-  chemlean has no derivatives, integrals or logarithms, so it is `analysis_sorry`.
+  totum has no derivatives, integrals or logarithms, so it is `analysis_sorry`.
 * **S2 (read).** The `a > 0` second-digit log-coefficients are the shapes `R/G_sigma`, `1/G_sigma`,
   `R^2/G_sigma^2`, `A_a`, `B_a` (notes 129 sec 7, 130 sec 2). Read;
   `a_positive_log_coefficient_taxonomy_sorry`.
@@ -354,14 +354,14 @@ owned here — plus `S1` (section 3) and the two reads `S2`, `(V5)`.
 ## 11. Checks
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-a-positive-arc-variation-meromorphy.chem.py
+$ uv run totum three_bodies/leaves/h4-k9-uc-a-positive-arc-variation-meromorphy.totum.py
 a > 0 rows and arc variations: killed at u0 at both digits for every a (no census); R-conv resolved
 (nested convolutions give entire germs); the dangerous R^-5 germ is exhibited and pinned to V5;
 the boundary n^2 = 1/2 is not a branch
 three_bodies/...: not finished (24 theorems; resting 4 on sorry, 18 on assumptions)
 [exit 0]
 
-$ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-a-positive-arc-variation-meromorphy.chem.py
+$ uv run totum --sorries three_bodies/leaves/h4-k9-uc-a-positive-arc-variation-meromorphy.totum.py
   ...:528: theorem 'analysis_sorry'                          (S1, analysis, hand)
   ...:543: theorem 'a_positive_log_coefficient_taxonomy_sorry'  (S2, read)
   ...:560: theorem 'arc_variation_valuation_sorry'            (V5, read)

@@ -2,12 +2,12 @@
 
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md), residual ids **m2-transfers-r12** (orbit carry) and
 **m2-transfers-r13** (level-uniform psi). Kind: new math (orbit-level reduction). Program:
-[b4-m2-transfers-orbit-level-carry.chem.py](b4-m2-transfers-orbit-level-carry.chem.py)
+[b4-m2-transfers-orbit-level-carry.totum.py](b4-m2-transfers-orbit-level-carry.totum.py)
 (11 theorems, 4 named `sorry`s, 6 resting on `given` assumptions; `--sorries` lists the four).
 
 **Status: proved-conditional.** The orbit-level reduction is proved, in exact arithmetic, from the
 pointwise turn sandwich of
-[b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.chem.py) (E1, E2). It
+[b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.totum.py) (E1, E2). It
 rests on that leaf's two named calculus `sorry`s and on the turn hypotheses `R >= 8 r`,
 `R >= 2 h^2/(G M)` beyond S1. Two further steps are hand: the signed-exchange identity and the
 absence of a summable per-switch loss. The one genuinely open input is the **uniform radius ceiling
@@ -30,7 +30,7 @@ Three things are shown.
 Joins that no program checks:
 
 * **J-sand.** At every turn beyond S1: `(275/686) B_k <= u_n R_n <= (345/343) B_k`. This is E1 and E2
-  of [b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.chem.py). That
+  of [b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.totum.py). That
   leaf checks the algebra and leaves two named calculus `sorry`s (the Taylor remainder `C1`, the
   mean-value inequality `C2`). Named here as `S3`. Not re-proved.
 * **J-hyp.** `R >= 8 r` and `R >= 2 h^2/(G M)` at every turn beyond S1. Quoted from
@@ -50,15 +50,15 @@ Sources:
 | Source | Status |
 | --- | --- |
 | [m2-band-transfer.md](m2-band-transfer.md) | read in full (the state identity (X), the state refutation, the C3/C4 reduction) |
-| [b4-m2-transfers-uniform-turn-sandwich.chem.py](b4-m2-transfers-uniform-turn-sandwich.chem.py) | read in full (A1 to G, E1, E2, F1, F2) |
-| [b4-m2-transfers-section-and-kink-repair.chem.py](b4-m2-transfers-section-and-kink-repair.chem.py) | read in full (the section S, the far set, the per-pair constants) |
+| [b4-m2-transfers-uniform-turn-sandwich.totum.py](b4-m2-transfers-uniform-turn-sandwich.totum.py) | read in full (A1 to G, E1, E2, F1, F2) |
+| [b4-m2-transfers-section-and-kink-repair.totum.py](b4-m2-transfers-section-and-kink-repair.totum.py) | read in full (the section S, the far set, the per-pair constants) |
 | [m2-turn-margin-formula.md](m2-turn-margin-formula.md) | read in full (the exact formula (F), the sandwich (S), section 4) |
 | [m2-frozen-reduces-to-M1.md](m2-frozen-reduces-to-M1.md) | read in full (the pair-energy rate `e' = q'.tau`, section 5) |
 | [m2-gate-exact-decision.md](m2-gate-exact-decision.md) | read in full (the gate test, the 183 open starts) |
 | [CORE-c2-m1.md](CORE-c2-m1.md) | read in full (the per-start trichotomy, (P) and (N)) |
 | [LEAF_B.md](../../LEAF_B.md), [CONTINUE.md](../../CONTINUE.md), [B-NONH-AUDIT.md](B-NONH-AUDIT.md) | read (node M2, the residual index) |
 | [README.md](README.md), [ROUND2.md](ROUND2.md) | read in part (the M2 rows) |
-| chemlean `docs/specs/language.md` | read in full |
+| totum `docs/specs/language.md` | read in full |
 
 Quoted, not read: notes 107, 108, 92, 180, 41, 37; GMPS (arXiv:2207.14351); Herman's theorem. The
 sandwich leaf quotes the first two; nothing here rests on any of them beyond what that leaf states.
@@ -212,7 +212,7 @@ level. This matches `m2-band-transfer` section 4 and the per-start trichotomy of
 
 ## 9. What is hand and what is checked
 
-* **Checked exactly by chemlean** (linear arithmetic from the pointwise sandwich): T1 the `B_k` are
+* **Checked exactly by totum** (linear arithmetic from the pointwise sandwich): T1 the `B_k` are
   positive; T2 the pointwise sandwich is label-independent; T3 the radius ceiling gives the margin
   floor; T4 the margin floor gives the radius ceiling (T3 and T4 are the two halves of the
   equivalence); T5 the constants are ordered `0 < 275/686 < 1 < 345/343`; T6 a large radius forces a

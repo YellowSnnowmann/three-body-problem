@@ -5,7 +5,7 @@ strict clearance, and node R's parabolic asymptotics. Covers inventory residuals
 `f-foundations-r42` (P3 limit binary), `f-foundations-r43` (strict limit clearance) and
 `f-foundations-r46` (parabolic asymptotics) of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 1. Program:
-[b4-f-foundations-limit-binary-and-asymptotics.chem.py](b4-f-foundations-limit-binary-and-asymptotics.chem.py).
+[b4-f-foundations-limit-binary-and-asymptotics.totum.py](b4-f-foundations-limit-binary-and-asymptotics.totum.py).
 
 **Status: proved-conditional.** Parts (a) and (c) are proved by hand from the hypotheses H1 to H5,
 with the analytic hand joins J1 to J3, the osculating-element join J5, the textbook existence input
@@ -361,11 +361,11 @@ matching lower bound, i.e. sharpness of `R^(-3/2)`) is open.
 
 ## 7. Program, and exact run results
 
-    $ uv run chemlean three_bodies/leaves/b4-f-foundations-limit-binary-and-asymptotics.chem.py
-    three_bodies/leaves/b4-f-foundations-limit-binary-and-asymptotics.chem.py: not finished
+    $ uv run totum three_bodies/leaves/b4-f-foundations-limit-binary-and-asymptotics.totum.py
+    three_bodies/leaves/b4-f-foundations-limit-binary-and-asymptotics.totum.py: not finished
     (35 theorems; resting 4 on sorry, 28 on assumptions)
 
-    $ uv run chemlean --sorries <same file>
+    $ uv run totum --sorries <same file>
     ... :392: theorem 'the_classical_solution_exists_on_the_tail'
         to show: H5: classical solution on [t0, infinity), textbook continuation
       waiting for it: theorem 'the_limit_binary_exists'

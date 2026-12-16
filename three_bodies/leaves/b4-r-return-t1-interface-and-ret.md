@@ -4,7 +4,7 @@ Lemma `b4-r-return-t1-interface-and-ret`. Serves node R and node M0 of
 [LEAF_B.md](../../LEAF_B.md) and the join from R and M0 into the t1 induction and into O.
 Kind: integration. Residual IDs **r-return-r22** (the t1 induction interface) and
 **r-return-r23** (Ret(S1)). Program:
-[b4-r-return-t1-interface-and-ret.chem.py](b4-r-return-t1-interface-and-ret.chem.py)
+[b4-r-return-t1-interface-and-ret.totum.py](b4-r-return-t1-interface-and-ret.totum.py)
 (18 theorems, runs; 5 named `sorry`, see section 10).
 
 **Status: reduced.** Four things are shown by hand with every step, no open reduction, and
@@ -48,7 +48,7 @@ Sources, read in this worktree unless marked otherwise:
 | [LEAF_B.md](../../LEAF_B.md) (nodes R, M0, S, M; the "B to the encounter problems" table) | read |
 | [CONTINUE.md](../../CONTINUE.md), [leaves/README.md](README.md) | read |
 | [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 5 (the r-return residual index r21-r28) | read |
-| [t1-invariant-set-induction.md](t1-invariant-set-induction.md) and its `.chem.py` | **read in full**; the template (Theorem A, B, (a)-(d), D1-D4, the Zeno example) |
+| [t1-invariant-set-induction.md](t1-invariant-set-induction.md) and its `.totum.py` | **read in full**; the template (Theorem A, B, (a)-(d), D1-D4, the Zeno example) |
 | [o1-rational-peak-obstruction.md](o1-rational-peak-obstruction.md) (the O2 leaf) | **read in full**; Claim 1, Theorem A trichotomy (B)/(E)/(W), Lemma B, `Ret(S)` |
 | [m0-dichotomy-last-trip.md](m0-dichotomy-last-trip.md) | **read in full**; the trip/turn split F1-F4, the opening leg, J1-J7 |
 | [b4-r-return-bounded-diameter-equivalence.md](b4-r-return-bounded-diameter-equivalence.md) | **read in full**; `bounded diameter <=> (RETURN and inf_n u_n > 0)`, the obstruction family |
@@ -58,8 +58,8 @@ Sources, read in this worktree unless marked otherwise:
 | [r2-hypotheses-at-later-crossings.md](r2-hypotheses-at-later-crossings.md) | **read in full in this worktree** (second repair round); section 8's remarks match it. It is itself `proved-conditional` on notes 41, 132, 178, 179, 182, which were read by that leaf and **not here** |
 | [CORE-c5-s2tail.md](CORE-c5-s2tail.md) | read: the `Pi_1` statement `NB(d, S1)` and its open status; the rest not used |
 | [o2-visit-peak-time-lower-bound.md](o2-visit-peak-time-lower-bound.md) | not opened here; read only as summarised in r2-g8. Nothing rests on it |
-| `fact_what_is_left.chem.py`, `the_end_state.chem.py`, `general_theorem.chem.py` | **not opened here**; reached through m0-dichotomy and the leaves above |
-| chemlean `docs/specs/language.md`, `sorry.md`, `every-case.md` | read; the arithmetic is written in this language |
+| `fact_what_is_left.totum.py`, `the_end_state.totum.py`, `general_theorem.totum.py` | **not opened here**; reached through m0-dichotomy and the leaves above |
+| totum `docs/specs/language.md`, `sorry.md`, `every-case.md` | read; the arithmetic is written in this language |
 | notes 41/132/178/179/180/181/182; GMPS, Chazy, McGehee, Herman, KAM, Pila-Wilkie | **quoted through the leaves above, not read here.** Nothing here rests on them |
 
 Hand joins (no program checks them), each also a named `sorry` in the program:
@@ -332,12 +332,12 @@ Not shown:
 
 No rational start is decided, and no node is closed.
 
-## 10. chemlean
+## 10. totum
 
-`uv run chemlean three_bodies/leaves/b4-r-return-t1-interface-and-ret.chem.py` prints
+`uv run totum three_bodies/leaves/b4-r-return-t1-interface-and-ret.totum.py` prints
 
     b4-r-return-t1-interface-and-ret: checked
-    three_bodies/leaves/b4-r-return-t1-interface-and-ret.chem.py: not finished (18 theorems;
+    three_bodies/leaves/b4-r-return-t1-interface-and-ret.totum.py: not finished (18 theorems;
     resting 8 on sorry, 10 on assumptions)
 
 `--sorries` lists the five named steps, each with what it shows and who waits for it:
@@ -362,7 +362,7 @@ rest on a step rest on the named `sorry` above (the other "on assumptions" are `
 hypotheses, exactly the interface).
 
 `uv run ruff check` and `uv run ruff format --check` on the program both pass.
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` was **not** run: this leaf
+`uv run totum --sorries three_bodies/general_theorem.totum.py` was **not** run: this leaf
 touches no repository theorem, and the full `--sorries` check belongs to the final judge.
 
 `status=reduced`, `strict_closed=false`.

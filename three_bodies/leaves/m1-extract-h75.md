@@ -3,7 +3,7 @@
 Read-only extraction. This file writes no proof program and edits no existing file. It splits the
 exact remaining claim of child **H75** (note 186, section 6) under parent **H7** (note 186,
 section 1) into elementary obligations with one proof step each, and names every piece that is
-not eligible and why. It claims no strict closure. No row below has been run through chemlean;
+not eligible and why. It claims no strict closure. No row below has been run through totum;
 the last column names the shape of a proposed check, not a result.
 
 ## Sources read
@@ -23,7 +23,7 @@ the last column names the shape of a proposed check, not a result.
   read only to identify which H75 premises are hand estimates. Nothing rests on it here.
 - [`100-b-polar-alignment.md`](../notes/100-b-polar-alignment.md), section 3, the alignment
   conclusion only.
-- [`general_theorem.chem.py`](../../three_bodies/general_theorem.chem.py), part 3 prose, the
+- [`general_theorem.totum.py`](../../three_bodies/general_theorem.totum.py), part 3 prose, the
   search whose termination H75 asserts.
 
 No leaf-level dependency ledger is linked from H75. The inventory row is
@@ -76,7 +76,7 @@ are collected first; the dropped pieces, one per clause, follow.
 Every row is a self-contained implication over the reals (or over rationals where it says so).
 Hypotheses are exact scalar or component antecedents; no row assumes its own conclusion, a limit,
 a height bound, an averaging identity, or a dynamical fact. `supplies` names the part of the
-claim the row feeds. The last column is the proposed chemlean check shape, not a run.
+claim the row feeds. The last column is the proposed totum check shape, not a run.
 
 | id | exact hypotheses | exact conclusion | one proof step | supplies |
 |---|---|---|---|---|
@@ -164,7 +164,7 @@ external analysis.
 sequence (`p→0`); external analysis. H75-23 is only the final order contradiction.
 
 **D-III1 the search in part 3 of the general theorem.** Reason: cited theorem and read-only join
-about its output (`general_theorem.chem.py` part 3).
+about its output (`general_theorem.totum.py` part 3).
 
 **D-III2 sections 2 to 4 exclude (3).** Reason: quoted hand result of notes 186 and 185; not
 reproved here.

@@ -9,9 +9,9 @@ The child leaf is
 and its program. Read: that leaf and program in full; [LEAF_B.md](../../LEAF_B.md) rows P, P1, P2,
 P3; the header and joins section of [r2-g5-p2](r2-g5-p2-open-searches-halt-off-sigma.md) (the S1
 dependency); the header of [c3-p2-s2-l1](c3-p2-s2-l1-decidable-iff-computable-separation.md) (the
-superseded sibling); and chemlean `docs/specs/language.md` / `every-case.md`. **Note 16 (H16) was
+superseded sibling); and totum `docs/specs/language.md` / `every-case.md`. **Note 16 (H16) was
 not read.** No program was written or edited. The existing child program was run read-only
-(`uv run chemlean` and `--sorries`): exit 0, "29 theorems; resting 5 on sorry, 22 on assumptions",
+(`uv run totum` and `--sorries`): exit 0, "29 theorems; resting 5 on sorry, 22 on assumptions",
 `--sorries` lists exactly the three named inputs below.
 
 **What P2's leaf claims.** A reduction, not a decision: on the rational section domain `D_sec`,
@@ -23,7 +23,7 @@ outside it. **No self-declared strict closure.** The eligible rows are condition
 algebra only; by themselves they do **not** close P2.
 
 **Method.** Every eligible row is a self-contained implication over scalars with exact hypotheses
-and one proof step, of the kind chemlean's `unknown` + `given` + `show` already checks in the child
+and one proof step, of the kind totum's `unknown` + `given` + `show` already checks in the child
 program (each row names the theorem that checks it). No new or lax rule is proposed. A row is
 **dropped** when it needs one of: A06 (an integral / FTC), A15 (trigonometric derivative at a
 symbolic angle), wave-integral composition, a cited mathematical source, an unproved read-only
@@ -77,7 +77,7 @@ computable analysis of a rational scalar cut, so no dropped row rests on them.
 | P2-20 | `u > 0`, `u < r`, `f > 0`, `f <= 1/2` | `u * f < r` | `u*f <= u/2 < u < r` | `the_diagonal_beats_the_separation_value` |
 
 All twenty rows are exact rational/order implications; each is already checked by the child program
-(`uv run chemlean ...chem.py` exit 0). They are the *only* mechanical content of the child's claim.
+(`uv run totum ...totum.py` exit 0). They are the *only* mechanical content of the child's claim.
 
 ## Dropped pieces, and why each is ineligible
 
@@ -113,7 +113,7 @@ that excludes it.
 ## What this reduces to
 
 The mechanical part of P2 is exactly P2-01..P2-20: conditional rational algebra, already checked by
-current chemlean. They do **not** close P2 and do **not** certify equality at the escape threshold.
+current totum. They do **not** close P2 and do **not** certify equality at the escape threshold.
 What remains, and blocks the parent P, is non-mechanical: S1 (the open searches and the graph
 `Sigma`, H16 unreviewed), and, for the global form, S2 and S3. The reduction is tight in the sense
 of Theorem O, but Theorem O is a cited-source recursion-theory result and is dropped here. Hence

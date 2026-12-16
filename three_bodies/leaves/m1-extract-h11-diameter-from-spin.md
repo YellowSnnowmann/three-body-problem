@@ -3,7 +3,7 @@
 This is a read-only extraction, not a proof and not a closure. It breaks the exact
 remaining claim of the child **h11-diameter-from-spin** under parent **H1** into
 one-step elementary obligations. It keeps only self-contained implications that
-current chemlean can check, and it names every excluded piece with the reason it is
+current totum can check, and it names every excluded piece with the reason it is
 ineligible. **h11 stays OPEN and parent H1 stays OPEN.** No node or leaf is closed,
 no `sorry` is discharged, and no proof program is written or edited. This file is new.
 
@@ -11,7 +11,7 @@ no `sorry` is discharged, and no proof program is written or edited. This file i
 
 - [`h11-diameter-from-spin.md`](h11-diameter-from-spin.md): the statement, the four
   items, the three hand joins J1 to J3, and the constants. Read in full.
-- [`h11-diameter-from-spin.chem.py`](h11-diameter-from-spin.chem.py): read in full. It
+- [`h11-diameter-from-spin.totum.py`](h11-diameter-from-spin.totum.py): read in full. It
   has five scalar theorems and one `sorry` function holding J1, J2 and J3 by name.
 - [`note 184`](../notes/184-b-polar-band.md) section 1 and
   [`note 95`](../notes/95-b-forced-pair.md) section 1: read for the claim and for the
@@ -70,7 +70,7 @@ one division by a positive quantity, one product of nonnegative factors, or one
 expansion. A row may cite an earlier row in its step. A geometric or scalar
 antecedent that is itself a hand join appears only as an explicit hypothesis of a
 self-contained implication and is listed in the dropped section. No row states as a
-hypothesis the conclusion it is meant to prove. The chemlean route is
+hypothesis the conclusion it is meant to prove. The totum route is
 `unknown(..., above=0)` with `with given(...): return show(...)`. The rows use only
 polynomial and rational order arithmetic; no square root appears in a row. The
 positive constants `C1`, `B`, `c` and `k` are fixed by their squares, and the
@@ -265,7 +265,7 @@ the statement.
 
 - It isolates the mechanical part of h11: the positivity of the named constants,
   the speed chain, the nearest-gap chain, the squared diameter chain, and the tie
-  contradiction. These are one-step implications that current chemlean can check
+  contradiction. These are one-step implications that current totum can check
   once their scalar antecedents are given.
 - It does **not** prove J1, J2 or J3. It does not prove the persistence of the
   nearest-pair identity, the energy and spin identities, the cross-product bounds,

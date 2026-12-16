@@ -3,8 +3,8 @@
 Group **f-foundations**, residuals **f-foundations-r24**, **f-foundations-r25**, **f-foundations-r26**.
 Serves node F3 of [`LEAF_B.md`](../../LEAF_B.md) and the F3 part of the D-to-Q interface.
 
-Program: [`b4-f-foundations-cp-structure-and-pair-tails.chem.py`](b4-f-foundations-cp-structure-and-pair-tails.chem.py).
-`uv run chemlean` prints `not finished (17 theorems; resting 2 on sorry, 8 on assumptions)`.
+Program: [`b4-f-foundations-cp-structure-and-pair-tails.totum.py`](b4-f-foundations-cp-structure-and-pair-tails.totum.py).
+`uv run totum` prints `not finished (17 theorems; resting 2 on sorry, 8 on assumptions)`.
 `--sorries` lists exactly the two named `sorry`s of section 9.
 
 **Status: proved-conditional.** Parts (a), (b), (c) below are the corrected statements of r24,
@@ -136,7 +136,7 @@ two signs of `nu`; a CP motion has `nu -> nu* > 0`, so only `nu* > 0` matters.
 
 At a rest point `(s*,0,nu*)`, `(s,w)` are coordinates on `X` near it. The linear flow is
 `sigma-dot = w`, `w-dot = -(nu*/2) w + Q sigma`, where `Q` is the Riemannian Hessian of `U` on the
-shape sphere, self-adjoint (J3; the checked algebra is in `f3-cp-structure.chem.py`, re-run here:
+shape sphere, self-adjoint (J3; the checked algebra is in `f3-cp-structure.totum.py`, re-run here:
 `ok (11 theorems)`). It splits into 2-dimensional blocks, one per eigenvalue `h` of `Q`:
 `lam^2 + (nu*/2) lam - h = 0`.
 
@@ -148,7 +148,7 @@ shape sphere, self-adjoint (J3; the checked algebra is in `f3-cp-structure.chem.
 
 The eigenvalue table is J3: at Lagrange both shape directions have `h > 0`; at Euler one has
 `h > 0` (along the line) and one `h < 0` (bending). The values were checked in
-`f3-cp-structure.chem.py` (`euler_gap_is_positive`, `euler_middle_eigenvalue`,
+`f3-cp-structure.totum.py` (`euler_gap_is_positive`, `euler_middle_eigenvalue`,
 `lagrange_hessian_is_positive`, `euler_line_hessian_is_positive`); only the implication from the
 sign to the root is checked here. So the only zero eigenvalues of the linearisation are tangent to
 `N`, and `N` is **normally hyperbolic**. It is compact (a rotation orbit crossed with `nu = nu*`).
@@ -391,7 +391,7 @@ No program checks the following; each is flagged where used.
   `fact_what_is_left`. Statements and programs read; all four run `ok` here.
 * **J2.** The reduced flow of section 3.1, by hand; the radial law is checked.
 * **J3.** The Hessian signs and the block form of section 3.2: hand linear algebra; the checked
-  algebra is `f3-cp-structure.chem.py`, read and re-run.
+  algebra is `f3-cp-structure.totum.py`, read and re-run.
 * **J4a.** The CC classification, used for the count of pieces. Not read.
 * **J-CP-set.** The identification CP `=` union of `W^s(N) x (0,infinity)`, combining J1, section
   3.4, and H1 (two-line argument, not a program check).
@@ -441,21 +441,21 @@ the value of `c_inf` for a given orbit.
 
 ## 11. Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-f-foundations-cp-structure-and-pair-tails.chem.py`:
+* `uv run totum three_bodies/leaves/b4-f-foundations-cp-structure-and-pair-tails.totum.py`:
   `not finished (17 theorems; resting 2 on sorry, 8 on assumptions)`.
-* `uv run chemlean --sorries` on it: lists exactly the two `sorry`s of section 9 (H1, J4a).
-* `uv run chemlean --evidence` on it: `no_uniform_positive_spin_floor` and
+* `uv run totum --sorries` on it: lists exactly the two `sorry`s of section 9 (H1, J4a).
+* `uv run totum --evidence` on it: `no_uniform_positive_spin_floor` and
   `the_energy_tail_has_an_explicit_finite_constant` (among others) rest on nothing but their own
   numbers; `the_clearing_set_has_a_spin_floor` rests on its `given` hypotheses.
 * **Prover soundness spot-check.** Changing `201/10000` to `201/9999` in
-  `no_uniform_positive_spin_floor` makes chemlean report `theorem ... is false`, so the passing
+  `no_uniform_positive_spin_floor` makes totum report `theorem ... is false`, so the passing
   refutation is not vacuous.
 * `uv run ruff check` and `uv run ruff format --check` on the program: pass.
 * Dependency programs, `--sorries`: `fact_zero_push` `ok (14 theorems)`;
   `fact_zero_all_part` `ok (9 theorems)`; `fact_zero_one_leaves` `ok (14 theorems)`;
   `fact_what_is_left` `ok (45 theorems)`. None lists a `sorry`.
-* `f3-cp-structure.chem.py` `ok (11 theorems; resting 2 on assumptions)`.
-* Full tests, ruff on the whole tree, and `--sorries` on `general_theorem.chem.py` were not run;
+* `f3-cp-structure.totum.py` `ok (11 theorems; resting 2 on assumptions)`.
+* Full tests, ruff on the whole tree, and `--sorries` on `general_theorem.totum.py` were not run;
   those belong to the final judge.
 
 ## 12. Verdict

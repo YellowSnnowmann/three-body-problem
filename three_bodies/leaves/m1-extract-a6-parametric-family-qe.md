@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `a6-parametric-family-qe` of parent `A` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: no
 existing leaf, program or ledger is edited, and no proof program is written. It extracts only
-elementary obligations that current chemlean could check as exact algebra, order, substitution
+elementary obligations that current totum could check as exact algebra, order, substitution
 or quotient/remainder steps. Nothing here closes `a6`, `A` or `M1`, and no row is a
 self-declared strict closure.
 
@@ -116,10 +116,10 @@ core or a DROPPED entry with the exact blocker.
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
 | D01 | Theorem T (Tarski-Seidenberg quantifier elimination with effectiveness) and CAD; Step 1 of the leaf | cited textbook theorem (Tarski 1951, Collins 1975, Bochnak-Coste-Roy), unread, named `sorry` `tarski_seidenberg`. This is the essential step; without it the claim is not proved |
-| D02 | `a1` sqrt independence and its zero test: `sum a_i sqrt(x_i)=0` iff merged coefficients vanish | field degree and tower law, cited standard facts, named `sorry`; no chemlean field theory. Needed for the case-2 zero decision |
-| D03 | squarefree-part existence and uniqueness, merging coefficients `c_s`, integer factoring of numerators and denominators | unique factorization and number theory, not a chemlean step; external |
+| D02 | `a1` sqrt independence and its zero test: `sum a_i sqrt(x_i)=0` iff merged coefficients vanish | field degree and tower law, cited standard facts, named `sorry`; no totum field theory. Needed for the case-2 zero decision |
+| D03 | squarefree-part existence and uniqueness, merging coefficients `c_s`, integer factoring of numerators and denominators | unique factorization and number theory, not a totum step; external |
 | D04 | Case 3 construction: minimal polynomial, primitive element theorem, `[K:Q]`, gcd/divisibility zero test, rational root isolation by bisection, sign of the minimal polynomial at rational endpoints | field theory and cited algorithms; bisection halting is real analysis. Only the interval containment A6-13/A6-14 and the sign A6-11 survive |
-| D05 | "every real algebraic point must be given exactly"; the three encodings as a total input format; "a float near a point decides nothing" | specification and reading, not algebra; no exact-encoding type in chemlean |
+| D05 | "every real algebraic point must be given exactly"; the three encodings as a total input format; "a float near a point decides nothing" | specification and reading, not algebra; no exact-encoding type in totum |
 | D06 | Section 2 Jacobi-frame remark: adjoin radii `r` with `r*r=sum of squares`, `r>0`, clear denominators so gap, energy, angular momentum and spin become polynomial formulas over `Q`; rational or algebraic masses | read join (J4) and a reading of the dynamics; not a mechanical identity |
 | D07 | Hypothesis (J4) that a given M1 or H4 certificate family has the form `exists c, phi(x,c)` | unproved read-only join; the leaf states it as a hypothesis, not a result |
 | D08 | Joins J1 and J3: that the whole argument is a hand proof and that sign in the tower is decided by `a1` plus interval arithmetic (not re-run) | unproved read-only joins |
@@ -137,7 +137,7 @@ core or a DROPPED entry with the exact blocker.
 | D20 | Step 2's premise that `psi` is a finite Boolean combination of atoms, and that deciding each sign then evaluating suffices; the finiteness of the atom list | the finite `psi` and its atom list are the output of Theorem T (D01); only the Boolean evaluation A6-01/A6-02 is eligible |
 | D21 | Case-2 merged-coefficient zero test and case-3 "`p(x)=0` iff the minimal polynomial divides it" | zero decisions resting on D02/D04; no eligible row decides equality, only the nonzero branch sign |
 | D22 | The conclusion "a terminating program returns yes or no, and the answer is right" | depends on D01 (QE), D02/D04 (zero tests) and a finite assembly; not an eligible row and no self-declared closure |
-| D23 | The toy's identification with "one common margin `eps>0` and a radius" (`.chem.py` J2) and the reading that it stands for the M1 family | reading, not checked; the toy is not the M1 family |
+| D23 | The toy's identification with "one common margin `eps>0` and a radius" (`.totum.py` J2) and the reading that it stands for the M1 family | reading, not checked; the toy is not the M1 family |
 | D24 | Section 6 claim that node A is decidable for every exact start once the invariant set is polynomial | read join to H4/M1 and the open existence step; not mechanical |
 
 ## Boundary
@@ -147,5 +147,5 @@ question, because the quantifier elimination (D01) and the zero tests (D02, D04)
 and it does not close `a6`, `A` or `M1`. Every eligible row is a single exact implication over
 scalars or finite rational intervals; every piece that needs quantifier elimination, field
 theory, a cited source, a read join, external analysis, `A06`/`A15`/wave-integral composition,
-or numerical evidence is named in DROPPED. `--sorries` on `general_theorem.chem.py` is
+or numerical evidence is named in DROPPED. `--sorries` on `general_theorem.totum.py` is
 unchanged; the sole parent `sorry` remains `what_is_left_is_open`.

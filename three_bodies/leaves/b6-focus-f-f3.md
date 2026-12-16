@@ -8,7 +8,7 @@ This is the judge's synthesis of the three independent attempts
 > **f3.** On rational zero-energy starts that the parent has not resolved as a hit or as a
 > positive-speed escape, decide clearance.
 
-Program: [b6-focus-f-f3.chem.py](b6-focus-f-f3.chem.py) (21 theorems; `--sorries` lists exactly the
+Program: [b6-focus-f-f3.totum.py](b6-focus-f-f3.totum.py) (21 theorems; `--sorries` lists exactly the
 one open per-start decision; 12 rest on `given` hypotheses). This file writes only the two canonical
 files and edits nothing else.
 
@@ -25,9 +25,9 @@ half proved, and two are supplied with their read join made explicit.
 | Source | Read? | Used for |
 | --- | --- | --- |
 | `LEAF_B.md` (F, F3, D-to-Q) | read | the child obligation |
-| `general_theorem.chem.py` (top, hit convention, `what_is_left_is_open`) | read | the parent, the `d` convention |
-| `fact_what_is_left.chem.py` (F-a, F-b, F-c, `at_zero_energy_the_push_on_the_size_is_T_and_U`) | read | classification, boundedness, `I'' = U` convention |
-| `fact_zero_all_part.chem.py` (top, `if_P_is_bounded_all_three_part`) | read (top, statement) | the `d`-free first case of F-b |
+| `general_theorem.totum.py` (top, hit convention, `what_is_left_is_open`) | read | the parent, the `d` convention |
+| `fact_what_is_left.totum.py` (F-a, F-b, F-c, `at_zero_energy_the_push_on_the_size_is_T_and_U`) | read | classification, boundedness, `I'' = U` convention |
+| `fact_zero_all_part.totum.py` (top, `if_P_is_bounded_all_three_part`) | read (top, statement) | the `d`-free first case of F-b |
 | `b4-f-foundations-f3-clearance-of-parabolic-orbits.md` | read | Theorem P, Theorem R, the residual reduction |
 | `b4-f-foundations-rational-cp-and-pericentre.md` (2c-2g, 3a-3f, 4) | read | Lemma S, Theorem T, Lemma M, r37, r38/O1 |
 | `b4-x-integration-f3-node.md`, `b4-x-integration-fix-f3-node.md` | read | the node assembly, Claim 7, the corrections |
@@ -42,7 +42,7 @@ No float is used as proof. Every number in the program is exact.
 ## 1. The child taken: per-start, not vacuous
 
 Fix exact rational masses, `G = 1`, rational places and velocities, `E = T - U = 0`, and the exact
-rational hit distance `d > 0` of `general_theorem.chem.py`. Write `r_ij(t)` for the pair gaps and
+rational hit distance `d > 0` of `general_theorem.totum.py`. Write `r_ij(t)` for the pair gaps and
 
     g(t) = min_{i<j} r_ij(t),    m(x) = inf_{t >= 0} g(t).
 
@@ -92,7 +92,7 @@ infinity`, and `m(x)` is attained at a finite time with `m(x) > 0`.
 min_{[0,T]} g`, so the infimum is `min_{[0,T]} g`, attained on the compact interval. It is `> 0`
 because every gap is. QED. (Same as Theorem P of
 [b4-f-foundations-f3-clearance-of-parabolic-orbits](b4-f-foundations-f3-clearance-of-parabolic-orbits.md)
-and Lemma M of the rational-cp leaf. Chemlean has no topology; this is hand.)
+and Lemma M of the rational-cp leaf. Totum has no topology; this is hand.)
 
 **Lemma V (verdict, checked).** On a CP start, `CLEAR(d) <=> m(x) > d`.
 
@@ -241,7 +241,7 @@ Details of the two supplied residuals:
   (`at_zero_energy_all_three_part_and_the_speeds_tend_to_0`) gives the speeds. Both have no
   `sorry`; the program calls them (`the_zero_energy_report_is_checked`). The report's prose names
   NOHIT, ESC, ALLPART, speeds and size are F-b/F-c's own — a definitional model-to-code join that no
-  chemlean program can check, the same boundary as
+  totum program can check, the same boundary as
   [b4-f-foundations-three-kinds-and-search-joins](b4-f-foundations-three-kinds-and-search-joins.md)
   section 6. The `not ESC` hypothesis is genuinely needed: at `E = 0` a body leaving a bound pair is
   exactly the case F-b excludes, and F-c's docstring omits it.
@@ -263,7 +263,7 @@ No program checks the following. Each is named where used.
 
 - **J1 (model-to-code).** That the report's `NOHIT`, `ESC`, `ALLPART`, speeds and size are the
   hypotheses of F-b/F-c/F-a, and that the Python solver passes the same objects, is a statement
-  about code. Chemlean has no theory of Python programs, so it cannot be a theorem, for the same
+  about code. Totum has no theory of Python programs, so it cannot be a theorem, for the same
   reason as [b4-f-foundations-three-kinds-and-search-joins](b4-f-foundations-three-kinds-and-search-joins.md)
   section 6. The mathematical implication is checked; only this reading remains.
 - **J2 (Lemma M).** The attainment of `m` on a CP start is continuity plus compactness on `[0,T]`;
@@ -295,15 +295,15 @@ No program checks the following. Each is named where used.
 ## 8. Checks run
 
 ```sh
-uv run chemlean           three_bodies/leaves/b6-focus-f-f3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f3.chem.py
-uv run ruff check         three_bodies/leaves/b6-focus-f-f3.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f3.chem.py
+uv run totum           three_bodies/leaves/b6-focus-f-f3.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f3.totum.py
+uv run ruff check         three_bodies/leaves/b6-focus-f-f3.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f3.totum.py
 ```
 
 Recorded exactly (in `worktrees/leaf-b-leaves`):
 
-- `chemlean`: prints `child f3 verdict: per-start verdict and homothetic slice checked; HIT is not
+- `totum`: prints `child f3 verdict: per-start verdict and homothetic slice checked; HIT is not
   a collision; apsis bounds and threshold checked; 3D rational Lagrange config checked;
   F-a/F-b/F-c called; one open per-start clearance decision carried`, then
   `not finished (21 theorems; resting 1 on sorry, 12 on assumptions)`.
@@ -312,7 +312,7 @@ Recorded exactly (in `worktrees/leaf-b-leaves`):
 - `ruff check`: All checks passed. `ruff format --check`: 1 file already formatted.
 
 Not run here (they belong to the final judge of the parent): `pytest`, and `--sorries` on
-`general_theorem.chem.py`. Only the two owned files were written; no existing proof, chemlean file,
+`general_theorem.totum.py`. Only the two owned files were written; no existing proof, totum file,
 or H file was edited; nothing was committed.
 
 ## 9. Verdict

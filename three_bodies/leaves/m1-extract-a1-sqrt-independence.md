@@ -8,12 +8,12 @@ It claims no strict closure.
 ## Sources read
 
 - [`a1-sqrt-independence.md`](a1-sqrt-independence.md) and
-  [`a1-sqrt-independence.chem.py`](a1-sqrt-independence.chem.py), the whole child.
+  [`a1-sqrt-independence.totum.py`](a1-sqrt-independence.totum.py), the whole child.
 - [`LEAF_B.md`](../../LEAF_B.md), the row for A and the D-to-Q prose that cites the
   square-free radical argument.
 - [`m1-micro-inventory.md`](m1-micro-inventory.md), which records the child's status:
   admission leaf, non-strict, under blocked parent A.
-- chemlean's `docs/specs/every-case.md` and `src/chemlean/prover.py`, only to decide
+- totum's `docs/specs/every-case.md` and `src/totum/prover.py`, only to decide
   which steps the current prover can show.
 
 No leaf-level dependency ledger is linked from a1. The child names `b_radical_sign.py`,
@@ -46,10 +46,10 @@ the finite examples are DROPPED, unweakened, in the last section.
 
 Every row is a self-contained implication over the reals. Hypotheses are exact scalar
 antecedents; no row assumes independence, irrationality, field membership, or its own
-conclusion. The route names a proposed chemlean theorem; the same claims were checked with
+conclusion. The route names a proposed totum theorem; the same claims were checked with
 the current prover (all shown). `supplies` says which part of the claim the row feeds.
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | A1-01 | `u>0`, `v>0` | `u/v = (u*v)/v^2` | multiply top and bottom by `v`; `v^2 != 0` | Section 2, `p=u/v` rewritten | `the_positive_rational_has_the_denominator_square_form` |
 | A1-02 | `p>0`, `s>0`, `m>0`, `p = s*m^2` | `sqrt(p) = m*sqrt(s)` | substitute `p`; `sqrt(s*m^2)=sqrt(s)*sqrt(m^2)=m*sqrt(s)` (A1-06, A1-07) | Section 2, square factor out | `the_square_factor_comes_out_of_the_root` |
@@ -112,7 +112,7 @@ left unaccounted for.
 
 **D-NT1 existence of the square-free decomposition.** `uv = s*k^2` with `s` square-free, as
 the product of primes with odd exponent. Reason: it needs unique prime factorization and a
-square-free predicate. chemlean has no integers, divisibility, primes, or finite
+square-free predicate. totum has no integers, divisibility, primes, or finite
 factorization rule, so this is an unproved read-only join (J2) and external number theory.
 A1-03 assumes the decomposition exists; it does not produce it.
 
@@ -123,12 +123,12 @@ the square-free parts agree".
 
 **D-NT3 the clean field in Section 5.** A product of distinct primes is a square-free integer
 above 1, hence not a square. Reason: unique factorization and the square-free predicate, an
-unproved read-only join, not a chemlean statement.
+unproved read-only join, not a totum statement.
 
 **D-TRANSFER independence is the same after multiplying by `m_i`.** The finite
 linear-algebra argument over `Q` that turns independence of `sqrt(s_i)` into independence of
 `m_i sqrt(s_i)`, `m_i != 0`. Reason: it quantifies over all coefficient vectors and uses the
-independence predicate, which chemlean cannot state. A1-19 only merges two fixed terms.
+independence predicate, which totum cannot state. A1-19 only merges two fixed terms.
 
 **D-BASE base case `N(0)` and `B(0)`.** `F` is `Q`; a positive rational that is not a rational
 square has an irrational root. Reason: irrationality of `sqrt` needs the number theory of
@@ -136,7 +136,7 @@ D-NT2, and `F=Q` is a field-degree statement. External, not elementary real alge
 
 **D-PROD finite-product bookkeeping.** `r_n*r_I = r_{I∪{n}}` for every finite subset `I`, and
 the check that clean `R` gives the hypothesis of N(n-1) at `s:=r_n`. Reason: a statement over
-all finite subsets is not expressible in chemlean's language; only fixed finite products are.
+all finite subsets is not expressible in totum's language; only fixed finite products are.
 
 **D-FIELD1 `t` is not in `F'` and `1,t` are independent over `F'`.** Part (a) of the step.
 Reason: it applies N(n-1) (D-INDUCT) and uses vector-space independence over a subfield, an
@@ -153,7 +153,7 @@ read-only join (J3). A1-06, A1-20 and A1-05 keep only the symbolic products.
 
 **D-INDUCT the induction and its applications.** The induction principle on `n`, and each
 application of `N(n-1)` to `R'` with `s:=r_n`, `s`, or `s*r_n`. Reason: a proof schema plus
-field membership, outside chemlean's exact algebra.
+field membership, outside totum's exact algebra.
 
 **D-CLOSE the final contradiction.** `sqrt(s)` not in `F(R)` from the failure of both
 subcases, and `sqrt(s)` not in `F'` contradicting `sqrt(s)=x`. Reason: field membership and
@@ -164,7 +164,7 @@ logical assembly over the field, not a scalar identity.
 theory of D-FIELD3.
 
 **D-GENSUM the general zero test.** `sum_{i=1}^m a_i sqrt(p_i) = sum_s c_s sqrt(s)` for
-arbitrary finite `m`, and `c_s = sum_{s_i=s} a_i m_i`. Reason: chemlean has no general finite
+arbitrary finite `m`, and `c_s = sum_{s_i=s} a_i m_i`. Reason: totum has no general finite
 sum or product over an index set. A1-18 and A1-19 cover only one and two terms.
 
 **D-INDEP the forward zero test.** A zero sum forces every merged coefficient `c_s` to be
@@ -196,4 +196,4 @@ no symbolic trigonometry or `pi` (A15), and no wave-integral composition or phas
 This file isolates 20 eligible elementary obligations. It does not prove a1, does not prove
 N(n) or B(n), and does not claim strict closure. The number theory, field theory, induction,
 general finite sums and analytic sign test remain in DROPPED, unweakened and unproved. No
-existing file was edited and no chemlean program was written for this extraction.
+existing file was edited and no totum program was written for this extraction.

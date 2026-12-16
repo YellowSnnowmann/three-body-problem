@@ -1,8 +1,8 @@
-# CHEMLEAN-GAP-MAP: which missing chemlean features block the 143 open children
+# CHEMLEAN-GAP-MAP: which missing totum features block the 143 open children
 
-Date: 2026-12-14. Read-only mapping. No proof, program or chemlean file was changed. Nothing is committed.
+Date: 2026-12-14. Read-only mapping. No proof, program or totum file was changed. Nothing is committed.
 
-## Retry correction at chemlean 6f04e153
+## Retry correction at totum 6f04e153
 
 The completed `wf_d78bdf41-092` retry supersedes the optimistic "completable" labels below for the
 newly available features. Independent reviews closed **zero** of the eleven attempted children.
@@ -15,7 +15,7 @@ not as instructions to repeat the same probes.
 ## How this was made, and its limits
 
 - Children are the 143 non-strict children of the 24 blocked parents in `m1-micro-inventory.md`.
-- Evidence is each leaf's own words: its named `sorry` strings in the `.chem.py`, its "Joins by reading"
+- Evidence is each leaf's own words: its named `sorry` strings in the `.totum.py`, its "Joins by reading"
   section and status line in the `.md`. Leaf `.md` files are the same in the main checkout and in
   `worktrees/h-polar-leaves` and `worktrees/leaf-b-leaves`; only `H-README.md` differs, and it is not a leaf.
 - **One reader, not a fleet.** The request said to put Sonnet agents on all children. This run had no
@@ -23,7 +23,7 @@ not as instructions to repeat the same probes.
   proof body. Treat a tag as a first pass; a Sonnet pass per leaf could still move some tags.
 - A gap "blocks" a child if a named sorry or hand join of the child needs that feature to be a machine
   step. A child can have several gaps. Tags are about what is missing, not whether the maths is true.
-- Two non-chemlean labels: `source-join` (a cited paper or note not read; reading would fix it) and
+- Two non-totum labels: `source-join` (a cited paper or note not read; reading would fix it) and
   `math-open` (the leaf says the step is open, false or only a hand proposal). A third label, `other`,
   marks needs outside your list: quantifier elimination, Jordan-Schoenflies and Stokes topology,
   Bezout, rational-function and mod-p algebra, measure theory.
@@ -35,7 +35,7 @@ not as instructions to repeat the same probes.
 
 ## Ranked summary (121 leaf-bearing or note-only children)
 
-| Rank | Gap | Children blocked | Only chemlean gap (no MO, no SJ) |
+| Rank | Gap | Children blocked | Only totum gap (no MO, no SJ) |
 |---:|---|---:|---:|
 | 1 | series | 38 | 1 |
 | 2 | ode-flow | 28 | 0 |
@@ -47,15 +47,15 @@ not as instructions to repeat the same probes.
 | 8 | exp-log | 13 | 0 |
 | 9 | program-formula | 11 | 1 |
 | 10 | finite-sets | 7 | 0 |
-| - | source-join (not chemlean) | 56 | - |
-| - | math-open (not chemlean) | 55 | - |
+| - | source-join (not totum) | 56 | - |
+| - | math-open (not totum) | 55 | - |
 | - | other (outside the list) | 8 | - |
 
 Key facts:
 
-- **25 of 121** children need only chemlean gaps. **59** need only chemlean gaps plus reading a source.
-  The other 62 carry `math-open` or `other`; a chemlean feature cannot finish them alone.
-- **55** children name an open or hand-proposal step, and **56** rest on a note or paper not read or not re-derived. Neither is a chemlean gap.
+- **25 of 121** children need only totum gaps. **59** need only totum gaps plus reading a source.
+  The other 62 carry `math-open` or `other`; a totum feature cannot finish them alone.
+- **55** children name an open or hand-proposal step, and **56** rest on a note or paper not read or not re-derived. Neither is a totum gap.
 - `series`, `ode-flow`, `events-happen` and `integrals-ext` lead, but each mostly appears inside leaves that also
   have `math-open`. Their value is as parts of the H-band estimate chains (note 183/184 error bounds).
 - The mechanical tally (`m2-blocker-tally.md`) ranks integers first and finite sets second, counting small
@@ -65,65 +65,65 @@ Key facts:
 ## Per gap: what filling it would make completable
 
 "Completable" means: if the gap were filled and the leaf's other steps were proved, the leaf has no other
-chemlean, math or source gap. "Alone" = this gap is the only one. "+reading" = also needs a source read.
+totum, math or source gap. "Alone" = this gap is the only one. "+reading" = also needs a source read.
 
 ### series (38 children)
 - Alone: h23-outer-eccentricity-drift.
-- With other chemlean gaps only: s2-validated-segment-floor (ode-flow+taylor-mvt+events-happen+vectors), r6-forced-eccentricity (integrals-ext+ode-flow), m1o-equal-mass-octupole-vanishing (integrals-ext+vectors), h773-fifth-pole-determinant-independence (integers+vectors+finite-sets).
+- With other totum gaps only: s2-validated-segment-floor (ode-flow+taylor-mvt+events-happen+vectors), r6-forced-eccentricity (integrals-ext+ode-flow), m1o-equal-mass-octupole-vanishing (integrals-ext+vectors), h773-fifth-pole-determinant-independence (integers+vectors+finite-sets).
 - +reading: r1-parabolic-asymptotics, h21-equivariant-normal-form, h22-inner-averaged-rates, h22-spin-rate-and-frame-lock, h24-slow-row-correction-terms, h314-slow-drift-per-revolution, h322-limit-secular-equations, h332-section-rates, h41-graph-transform-gap, h774-apsidal-angle-contradiction.
 - Still blocked by `math-open`/`other` even if filled: 23 (P1, P3, O2, s1-degenerate-torque-and-high-eccentricity, s2-compact-tail-omega-limit, r2-g6-r-statement-p, r2-g6-r-sorry-c, m1o-no-summable-shortcut, m1o-trip-map-normal-form, b4-m1-margin-a2-margin-iff-bounded-diameter, h41-section-chart-uniform, h43-herman-hypotheses-and-separation, H61, H62, ...).
 
 ### ode-flow (28 children)
 - Alone: none.
-- With other chemlean gaps only: s2-validated-segment-floor (taylor-mvt+events-happen+series+vectors), s2-compact-spin-bootstrap (events-happen+vectors), r6-forced-eccentricity (integrals-ext+series), m1o-quadrupole-secular-classification (integrals-ext+program-formula).
+- With other totum gaps only: s2-validated-segment-floor (taylor-mvt+events-happen+series+vectors), s2-compact-spin-bootstrap (events-happen+vectors), r6-forced-eccentricity (integrals-ext+series), m1o-quadrupole-secular-classification (integrals-ext+program-formula).
 - +reading: h12-nearest-pair-trapped, h14-inner-eccentricity-band, h21-return-map-differentiated, h314-slow-drift-per-revolution, h322-limit-secular-equations, h41-averaged-closeness-c8, h5-hyperbolic-max-step.
 - Still blocked by `math-open`/`other` even if filled: 17 (F1, P1, P2, T3, a7-section-propagation, s2-compact-tail-omega-limit, s2-tail-sufficient-invariant, b4-r-return-boundary-families, m0-recurrence-excludes-nothing, m0-tail-spin-floor, m1o-reentry-same-pair-gap-floor, b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes, m2-frozen-reduces-to-M1, m2-band-transfer, ...).
 
 ### events-happen (22 children)
 - Alone: h15-traverse-selection, h313-traverse-extraction.
-- With other chemlean gaps only: F2 (program-formula+integers), s2-validated-segment-floor (ode-flow+taylor-mvt+series+vectors), s2-compact-spin-bootstrap (ode-flow+vectors), m0-dichotomy-last-trip (taylor-mvt), h11-diameter-from-spin (vectors), h312-closest-pair-trap (vectors).
+- With other totum gaps only: F2 (program-formula+integers), s2-validated-segment-floor (ode-flow+taylor-mvt+series+vectors), s2-compact-spin-bootstrap (ode-flow+vectors), m0-dichotomy-last-trip (taylor-mvt), h11-diameter-from-spin (vectors), h312-closest-pair-trap (vectors).
 - +reading: h311-floor-small-eccentricity.
 - Still blocked by `math-open`/`other` even if filled: 13 (F1, P1, P2, O1, a7-section-propagation, s2-transversal-exit-section, b4-s2-tail-b4-analytic-total-s2-and-parent-assembly, b4-m1-margin-a2-margin-iff-bounded-diameter, m2-band-transfer, h5-graph-crossing-contradiction, H71, H74, H75).
 
 ### taylor-mvt (22 children)
 - Alone: h323-diagonal-neighborhood.
-- With other chemlean gaps only: s1-tidal-force-and-potential-bounds-general (vectors), s2-validated-segment-floor (ode-flow+events-happen+series+vectors), s2-exit-margin-lipschitz (vectors), m0-dichotomy-last-trip (events-happen), m2-turn-margin-formula (vectors).
+- With other totum gaps only: s1-tidal-force-and-potential-bounds-general (vectors), s2-validated-segment-floor (ode-flow+events-happen+series+vectors), s2-exit-margin-lipschitz (vectors), m0-dichotomy-last-trip (events-happen), m2-turn-margin-formula (vectors).
 - +reading: s2-hysteresis-dwell-time, h311-floor-small-eccentricity, h23-torque-integration-by-parts, h314-slow-drift-per-revolution, h321-secular-alignment-algebra, h41-averaged-closeness-c8, h41-graph-transform-gap, h43-herman-normal-form, h44-tube-entry-growth.
 - Still blocked by `math-open`/`other` even if filled: 7 (F1, F3, P2, a7-section-propagation, s1-degenerate-torque-and-high-eccentricity, h44-shadow-and-crossing, H65).
 
 ### integrals-ext (21 children)
 - Alone: none.
-- With other chemlean gaps only: r6-forced-eccentricity (ode-flow+series), m1o-quadrupole-secular-classification (program-formula+ode-flow), m1o-equal-mass-octupole-vanishing (series+vectors).
+- With other totum gaps only: r6-forced-eccentricity (ode-flow+series), m1o-quadrupole-secular-classification (program-formula+ode-flow), m1o-equal-mass-octupole-vanishing (series+vectors).
 - +reading: s1-spin-and-energy-drift-whole-excursion, s1-averaging-remainder-many-revolutions, r1-parabolic-asymptotics, m1o-trip-net-signed-invariant, h22-inner-averaged-rates, h23-torque-integration-by-parts, h322-limit-secular-equations, h332-section-rates.
 - Still blocked by `math-open`/`other` even if filled: 10 (P3, s2-tail-sufficient-invariant, r2-g6-r-statement-p, m1o-trip-map-normal-form, b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes, h42-area-density-and-crossing, h43-herman-hypotheses-and-separation, h44-shadow-and-crossing, H61, H63).
 
 ### vectors (17 children)
 - Alone: s1-far-gaps-and-pair-identity, s2-jacobi-change-map.
-- With other chemlean gaps only: s1-tidal-force-and-potential-bounds-general (taylor-mvt), s2-validated-segment-floor (ode-flow+taylor-mvt+events-happen+series), s2-exit-margin-lipschitz (taylor-mvt), s2-compact-spin-bootstrap (ode-flow+events-happen), m0-pair-floor-from-spin (program-formula), m1o-equal-mass-octupole-vanishing (series+integrals-ext), m2-turn-margin-formula (taylor-mvt), h11-diameter-from-spin (events-happen), h312-closest-pair-trap (events-happen), h773-fifth-pole-determinant-independence (integers+series+finite-sets).
+- With other totum gaps only: s1-tidal-force-and-potential-bounds-general (taylor-mvt), s2-validated-segment-floor (ode-flow+taylor-mvt+events-happen+series), s2-exit-margin-lipschitz (taylor-mvt), s2-compact-spin-bootstrap (ode-flow+events-happen), m0-pair-floor-from-spin (program-formula), m1o-equal-mass-octupole-vanishing (series+integrals-ext), m2-turn-margin-formula (taylor-mvt), h11-diameter-from-spin (events-happen), h312-closest-pair-trap (events-happen), h773-fifth-pole-determinant-independence (integers+series+finite-sets).
 - +reading: h24-lambda-assembly-and-saddle.
 - Still blocked by `math-open`/`other` even if filled: 4 (m2-frozen-reduces-to-M1, m2-infinite-switches-time, m2-band-transfer, H73).
 
 ### integers (14 children)
 - Alone: none.
-- With other chemlean gaps only: F2 (program-formula+events-happen), a1-sqrt-independence (finite-sets), a2-radical-sign-sound (finite-sets), a3-multiquad-reduction (finite-sets), r3-grid-approximation (exp-log), h773-fifth-pole-determinant-independence (vectors+series+finite-sets).
+- With other totum gaps only: F2 (program-formula+events-happen), a1-sqrt-independence (finite-sets), a2-radical-sign-sound (finite-sets), a3-multiquad-reduction (finite-sets), r3-grid-approximation (exp-log), h773-fifth-pole-determinant-independence (vectors+series+finite-sets).
 - +reading: a4-sign-tower, m1o-equal-mass-circular-launch.
 - Still blocked by `math-open`/`other` even if filled: 6 (O1, b4-a-admission-assembled-predicate, b4-s2-tail-b4-analytic-total-s2-and-parent-assembly, h42-area-density-and-crossing, H73, h7-effective-threshold-or-impossibility).
 
 ### exp-log (13 children)
 - Alone: none.
-- With other chemlean gaps only: r3-grid-approximation (integers).
+- With other totum gaps only: r3-grid-approximation (integers).
 - +reading: m1o-trip-net-signed-invariant, h44-tube-entry-growth, h5-hyperbolic-max-step, h5-two-sided-zero-threshold-decay.
 - Still blocked by `math-open`/`other` even if filled: 8 (m1o-reentry-same-pair-gap-floor, b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes, h5-graph-crossing-contradiction, H61, H64, H65, H66, h7-effective-threshold-or-impossibility).
 
 ### program-formula (11 children)
 - Alone: m0-confinement-bound.
-- With other chemlean gaps only: F2 (integers+events-happen), m0-pair-floor-from-spin (vectors), m1o-quadrupole-secular-classification (integrals-ext+ode-flow).
+- With other totum gaps only: F2 (integers+events-happen), m0-pair-floor-from-spin (vectors), m1o-quadrupole-secular-classification (integrals-ext+ode-flow).
 - +reading: T2, r2-hypotheses-at-later-crossings.
 - Still blocked by `math-open`/`other` even if filled: 5 (F1, T1, T3, b4-s2-tail-b4-analytic-total-s2-and-parent-assembly, H75).
 
 ### finite-sets (7 children)
 - Alone: none.
-- With other chemlean gaps only: a1-sqrt-independence (integers), a2-radical-sign-sound (integers), a3-multiquad-reduction (integers), h773-fifth-pole-determinant-independence (integers+vectors+series).
+- With other totum gaps only: a1-sqrt-independence (integers), a2-radical-sign-sound (integers), a3-multiquad-reduction (integers), h773-fifth-pole-determinant-independence (integers+vectors+series).
 - +reading: none.
 - Still blocked by `math-open`/`other` even if filled: 3 (b4-a-admission-assembled-predicate, b4-s2-tail-b4-analytic-total-s2-and-parent-assembly, b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes).
 
@@ -146,7 +146,7 @@ Gap codes follow the list. SJ = source-join, MO = math-open, OT = other. Quotes 
 | Parent | Child | Gaps | Evidence (leaf's words) |
 |---|---|---|---|
 | F | `F1` | TM OD EH PF SJ MO | "J4 mean value theorem (textbook, quoted not read)"; "J1 Picard-Lindelof ... J5 intermediate value theorem"; "J7 ... Z_Q open"; inventory: "validated-prefix open" |
-| F | `F2` | PF IN EH | inventory: "model-to-code open"; "No chemlean theorem about two files' variable names is possible"; floored quotient/remainder identity |
+| F | `F2` | PF IN EH | inventory: "model-to-code open"; "No totum theorem about two files' variable names is possible"; floored quotient/remainder identity |
 | F | `F3` | TM MO | "attains a positive minimum (compactness); shown in the .md, not in the prover"; "open: decide m(x) > d for every exact rational E = 0 start" |
 | P | `P1` | EH OD SE MO | inventory: "locate last outward leg; certified prefix open"; "open by continuous dependence (textbook)"; cone estimate is "new-math" |
 | P | `P2` | EH OD TM MO | "the two open searches are computable and halt exactly on (0, v*)"; "uniform computability of the k-th crossing state"; "a computable Lipschitz constant for v*"; "no exact certificate" at equality |
@@ -194,7 +194,7 @@ Gap codes follow the list. SJ = source-join, MO = math-open, OT = other. Quotes 
 | R | `r2-g6-r-sorry-c` | SE MO | "O is the subpower-gate first-leg transfer off the exact degeneracy set, and P2 equality on it" |
 | R | `b4-r-return-boundary-families` | OD SJ MO | "chain rule on y(t) = lam q(lam^(-3/2) t) ... plus uniqueness of solutions for the collision-free field"; "textbook two-body problem ... not read"; status "reduced" |
 | M0 | `m0-confinement-bound` | PF | "proved (textbook) ... the joins below are by reading"; "the program checks the arithmetic only, on the stated givens" |
-| M0 | `m0-pair-floor-from-spin` | VE PF | "J1. Lagrange identity ... (chemlean has no vectors here)"; "J2 ... note 41 ... Read"; "Textbook Kepler problem: not read" |
+| M0 | `m0-pair-floor-from-spin` | VE PF | "J1. Lagrange identity ... (totum has no vectors here)"; "J2 ... note 41 ... Read"; "Textbook Kepler problem: not read" |
 | M0 | `m0-dichotomy-last-trip` | TM EH | "Rolle, strict concavity from R'' < 0, and that R is continuous across R = S1: hand joins, not checked" |
 | M0 | `m0-recurrence-excludes-nothing` | OD SJ MO | "Poincare recurrence is textbook and not read in repo form"; "open: an exact rational start near the Euler start that leaves R <= S1" |
 | M0 | `m0-tail-spin-floor` | OD SJ MO | "Liouville ... Painleve 1897 ... textbook, not read"; "OPEN: lower bound, from exact data, for the spin of the close pair at every near-encounter" |
@@ -240,7 +240,7 @@ Gap codes follow the list. SJ = source-join, MO = math-open, OT = other. Quotes 
 | H4 | `h41-averaged-closeness-c8` | TM OD SJ | "calculus: chain rule, Faa di Bruno, Gronwall on the triangular variational system"; "derivative bounds of the remainder of note 183 (1)" |
 | H4 | `h41-graph-transform-gap` | TM SE SJ | "J1: Faa di Bruno count ... C^6"; "J2: derivatives of phi = f_h^{-1} up to order 6"; "J4: C^6-bounded sequence converging in C^0 has a C^5 limit (Arzela-Ascoli)" |
 | H4 | `h42-exact-reduced-return` | OD OT | "Cartan's formula ... textbook, cited and not re-proved"; "a continuous path in R/2piZ ... has a unique continuous real lift (covering spaces)"; closed form is exact (forms and homotopy) |
-| H4 | `h42-area-density-and-crossing` | IN IX OT | "an integer k with |k| < 1 is 0; chemlean has no integers as a type"; "Jordan-Schoenflies on the sphere with two punctures"; "Stokes on a compact surface" |
+| H4 | `h42-area-density-and-crossing` | IN IX OT | "an integer k with |k| < 1 is 0; totum has no integers as a type"; "Jordan-Schoenflies on the sphere with two punctures"; "Stokes on a compact surface" |
 | H4 | `h43-herman-normal-form` | TM SJ | "C^5 bound for the inverse of t -> W(lam, t) ... (implicit function theorem with parameter lam; Faa di Bruno)"; "R1-R3 (notes 184 sec 3, 185 (5))" |
 | H4 | `h43-herman-hypotheses-and-separation` | SE IX SJ OT | "Banach fixed point: id + b is a bijection of R^2 when Lip(b) < 1"; "Stokes on [the annulus]"; "Herman, Asterisque 103-104 (1983)"; Jordan-curve facts |
 | H4 | `h44-tube-entry-growth` | EL TM SJ | "J3: ln(1+x) >= x - x^2/2 on (0,1], and the mean value inequality on the convex ball"; "L = ceil( ln(rho p^-M) / ln(1 + a/2) )"; "J1, J2 (note 184 section 3)" |
@@ -262,17 +262,17 @@ Gap codes follow the list. SJ = source-join, MO = math-open, OT = other. Quotes 
 | H7 | `H76` | SE MO | LEAF_B: "Bound all later excursions by a power of the launch radius"; "H76 combines the launch height bound with H64"; no leaf |
 | H7 | `H77` | SE MO | LEAF_B: "Handle exact outer apsides for separated spin projections"; H-README "H77 | not closed | Reduced only" |
 | H7 | `h771-pole-order-table` | SJ OT | "Join 1 (the exact form of g_s) is read from note 129"; pole orders of rational functions by hand; "Note 181 ... quoted" |
-| H7 | `h773-fifth-pole-determinant-independence` | IN VE SE FS | "a nonzero (r+1)-minor exists, and it stays nonzero modulo all but finitely many primes; chemlean has no rational-function or reduction-mod-p step" |
+| H7 | `h773-fifth-pole-determinant-independence` | IN VE SE FS | "a nonzero (r+1)-minor exists, and it stays nonzero modulo all but finitely many primes; totum has no rational-function or reduction-mod-p step" |
 | H7 | `h774-apsidal-angle-contradiction` | SE SJ | "note 100 ss.2-3: from P -> oo, E + 1/2 = o(1/P), |A| -> 1 ... the limiting equation ... holds on the window" (hand) |
 | H7 | `h77-degenerate-apsidal-cases` | SJ MO | "Nothing here proves the orbit claims"; "Everything depends on notes 185 to 187, which are themselves hand proposals" |
-| H7 | `h7-effective-threshold-or-impossibility` | EL IN SE OT MO | "|a| >= exp(-D h(a)) with h the absolute log height"; "Bezout ... not in chemlean"; "explicit exponential cutoff in note 185 section 3"; "D1 to D3" open |
+| H7 | `h7-effective-threshold-or-impossibility` | EL IN SE OT MO | "|a| >= exp(-D h(a)) with h the absolute log height"; "Bezout ... not in totum"; "explicit exponential cutoff in note 185 section 3"; "D1 to D3" open |
 
 ## Structural children (no own leaf; inherit from sub-children)
 
 - `F` (child of D): inherits program-formula, taylor-mvt, integers, events-happen, ode-flow; also source-join, math-open.
 - `Q` (child of D): inherits exp-log, program-formula, taylor-mvt, integers, finite-sets, events-happen, vectors, ode-flow, series, integrals-ext; also source-join, math-open, other.
 - `T` (child of D): inherits program-formula, ode-flow; also source-join, math-open.
-- `what_is_left_is_open` (child of D): the one sorry of `general_theorem.chem.py` line 328; MO. Not a chemlean gap.
+- `what_is_left_is_open` (child of D): the one sorry of `general_theorem.totum.py` line 328; MO. Not a totum gap.
 - `B` (child of Q): inherits exp-log, program-formula, taylor-mvt, integers, finite-sets, events-happen, vectors, ode-flow, series, integrals-ext; also source-join, math-open, other.
 - `P` (child of Q): inherits taylor-mvt, events-happen, ode-flow, series, integrals-ext; also math-open.
 - `O` (child of Q): inherits integers, events-happen, series; also source-join, math-open.
@@ -300,10 +300,10 @@ Higher parents (D, Q, B, S, M, H) inherit the union below them; each has `math-o
    taylor-mvt with vectors. These finish whole leaves with no other open step.
 2. **events-happen** is a small second tier: IVT and first-hit statements for H1 (h15, h313, h11, h312).
 3. **series, ode-flow, integrals-ext** are large but appear inside the H2 to H4 error-bound chains, which also
-   rest on note 183/184 reading. Reading those notes in full is a cheaper first step than a chemlean rule.
+   rest on note 183/184 reading. Reading those notes in full is a cheaper first step than a totum rule.
 4. **exp-log** appears in 13 children, mostly the H5 and H6 hyperbolic and decay chain (`ln(1+x) >= x/2`).
    It finishes none alone, so it should wait for taylor-mvt and ode-flow.
 5. **program-formula** blocks the model-to-code joins (F2, T1, T2, r2-hypotheses) and cannot be skipped
    if D is ever closed, but no leaf is finished by it alone except `m0-confinement-bound`.
 6. No feature unblocks a parent: each of the 24 has at least one child with `math-open`. The checks in
-   `CLAUDE.md` (`--sorries` on `general_theorem.chem.py`) still list only `what_is_left_is_open`.
+   `CLAUDE.md` (`--sorries` on `general_theorem.totum.py`) still list only `what_is_left_is_open`.

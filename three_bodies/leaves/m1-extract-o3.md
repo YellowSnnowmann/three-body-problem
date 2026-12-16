@@ -5,10 +5,10 @@ Parent **O** = "the oscillatory route: an exact start and a proposed infinite it
 encounters**" ("Validate all compact transitions including changes of pair", `LEAF_B.md` row
 O3). The child leaf is
 [b4-o-oscillatory-b8-gate-pairchange.md](b4-o-oscillatory-b8-gate-pairchange.md) and its
-program `b4-o-oscillatory-b8-gate-pairchange.chem.py`. This is a read-only extraction: it
+program `b4-o-oscillatory-b8-gate-pairchange.totum.py`. This is a read-only extraction: it
 writes no proof program and edits no existing file. It splits the child's exact remaining
 claim into one-step obligations, returns only the ones that are self-contained elementary
-implications current chemlean can check, and records every excluded piece with the category
+implications current totum can check, and records every excluded piece with the category
 that excludes it. **No self-declared strict closure.** The eligible rows are conditional
 rational algebra and order. By themselves they do **not** close O3 or O, and O3's own header
 already says `strict_closed = false`.
@@ -23,7 +23,7 @@ joins section of the directly linked dependency
 J-exit, J-cross/J-sign); and the format of the existing extracts
 [m1-extract-p2](m1-extract-p2.md), [m1-extract-what-is-left-is-open](m1-extract-what-is-left-is-open.md).
 
-The child program was run read-only: `uv run chemlean ...` reports
+The child program was run read-only: `uv run totum ...` reports
 "not finished (44 theorems; resting 2 on sorry, 34 on assumptions)", and `--sorries` lists
 exactly one, `the_real_symmetric_passage_is_not_a_wrong_side_maximum` at line 605 (the
 assembly waits on it). Every eligible row below is an `@theorem` the current prover checks
@@ -97,7 +97,7 @@ O3's claim has five stated parts plus the section-4 statewise-floor correction:
 | O3-35 | `p>0` | `p^3 > 0` | `p^3 = p*p^2` with `p>0` and `p^2>0` | `a_degenerate_odd_zero_is_positive_on_one_side` |
 
 All thirty-five rows are exact rational/order implications already checked by the child program
-(`uv run chemlean ...chem.py` exit 0 for each; the only unproved theorem is the r36 occurrence).
+(`uv run totum ...totum.py` exit 0 for each; the only unproved theorem is the r36 occurrence).
 They are the *only* mechanical content of the child's claim.
 
 **Note on O3-20.** The checked bound is `s <= 3`, not the leaf's `sigma_1 < 2`. The literal
@@ -136,7 +136,7 @@ the finite-mesh evidence — each tagged D1-D17 with the category that excludes 
 ## What this reduces to
 
 The mechanical part of O3 is exactly O3-01..O3-35: conditional rational algebra and order,
-already checked by current chemlean. It covers the gate chain's algebra (with J-inertia as an
+already checked by current totum. It covers the gate chain's algebra (with J-inertia as an
 explicit hypothesis), the band maximum, the gated-tie arithmetic, the Jacobi isometry algebra
 and factor arithmetic, the routing arithmetic and the exhibited rational start, and the
 all-phase scalar sign facts behind the section-7 test. It does **not** prove the gate

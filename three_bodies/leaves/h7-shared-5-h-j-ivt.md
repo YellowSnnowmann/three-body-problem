@@ -8,9 +8,9 @@ gives it:
     A is continuous in e, and an advance spread of length >= c0/p^3 >= 2 pi > pi > 0
     contains a value pi/2 + k pi, so A mod pi attains a quarter turn.
 
-Program: [h7-shared-5-h-j-ivt.chem.py](h7-shared-5-h-j-ivt.chem.py).
-`uv run chemlean` on it: `ok (10 theorems; resting 7 on assumptions)`, exit 0.
-`uv run chemlean --sorries`: the same line, no sorry listed, exit 0.
+Program: [h7-shared-5-h-j-ivt.totum.py](h7-shared-5-h-j-ivt.totum.py).
+`uv run totum` on it: `ok (10 theorems; resting 7 on assumptions)`, exit 0.
+`uv run totum --sorries`: the same line, no sorry listed, exit 0.
 `uv run ruff check` and `uv run ruff format --check`: both clean, exit 0.
 
 **Status: proved-conditional; `strict_closed = false`.** The rule is proved in full in section
@@ -21,7 +21,7 @@ integer `k`; it has no `sorry`, no missing case and **no read join**. Its only n
 input is the completeness of the reals (B0), from which the sign-change step is derived; B1
 (ceiling) and B2 (sequential continuity) are the rest. These are the standard-analysis base,
 not readings of any note or leaf. Strict closure is barred for three precise reasons given in
-section 9: chemlean cannot state the completeness input (the tree's own proof is
+section 9: totum cannot state the completeness input (the tree's own proof is
 [b4-p-parabolic-a2](b4-p-parabolic-a2-validated-prefix-soundness.md) sections 5 and 8); the
 consumer's instance discharges the rule's two hypotheses through the read joins J-CONT,
 J-KEPLER and the open J-ATTAIN; and no independent second agent has checked this file, which
@@ -138,10 +138,10 @@ implication.
   `A = X f + Y1 g`, `phi = arg(X + i Y1)`, and the slow field (5).
 * [b4-p-parabolic-a2](b4-p-parabolic-a2-validated-prefix-soundness.md), sections 5 and 8:
   **read**, the tree's own derivation of the IVT from completeness and its proof that IVT is
-  not statable in chemlean and fails over the rationals. The non-expressibility claim is
-  cited from that leaf; I did not re-read chemlean's prover source.
+  not statable in totum and fails over the rationals. The non-expressibility claim is
+  cited from that leaf; I did not re-read totum's prover source.
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule and the second-agent requirement.
-* Chemlean's [language.md](../../../chemlean/docs/specs/language.md): **read** before writing
+* Totum's [language.md](../../../totum/docs/specs/language.md): **read** before writing
   the program. No outside paper or textbook. No float run.
 
 ## 4. Adversarial pass, before proving
@@ -256,7 +256,7 @@ float:
   `the_endpoint_bases_at_the_exact_sample_d_equals_a_quarter`: `0 < d(2-d) < 1 - d^2 < 1`
   and the exact sample `d = 1/4` with `7/16 < 15/16`.
 
-Chemlean cannot check the ceiling step's existence, the supremum, or continuity. The program
+Totum cannot check the ceiling step's existence, the supremum, or continuity. The program
 checks only the scalar arithmetic the hand proof feeds to those steps, and claims nothing it
 cannot check.
 
@@ -373,9 +373,9 @@ join, no `sorry`, no open reduction and no missing case.
 
 **Blockers to `strict_closed = true`.**
 
-1. **Completeness of the reals is not a chemlean claim.** IVT is existential; chemlean's
+1. **Completeness of the reals is not a totum claim.** IVT is existential; totum's
    `show` proves a quantifier-free universal comparison, and the statement fails over `Q`
-   (`t^2 - 2` on `[1,2]` has no rational root). Removing this needs a new chemlean proof rule,
+   (`t^2 - 2` on `[1,2]` has no rational root). Removing this needs a new totum proof rule,
    with its own tests and ADR, which is outside this leaf and forbidden here. The tree proves
    this in [b4-p-parabolic-a2](b4-p-parabolic-a2-validated-prefix-soundness.md) sections 5
    and 8.
@@ -396,17 +396,17 @@ No claim is weakened to avoid these bars. The honest status is `proved-condition
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h7-shared-5-h-j-ivt.chem.py
+uv run totum three_bodies/leaves/h7-shared-5-h-j-ivt.totum.py
 #   ok (10 theorems; resting 7 on assumptions), exit 0
-uv run chemlean --sorries three_bodies/leaves/h7-shared-5-h-j-ivt.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-5-h-j-ivt.totum.py
 #   ok (10 theorems; resting 7 on assumptions), exit 0; no sorry listed
-uv run ruff check three_bodies/leaves/h7-shared-5-h-j-ivt.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-5-h-j-ivt.totum.py
 #   All checks passed!, exit 0
-uv run ruff format --check three_bodies/leaves/h7-shared-5-h-j-ivt.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-5-h-j-ivt.totum.py
 #   1 file already formatted, exit 0
 ```
 
 The seven "resting on assumptions" are the `with given` implications; none is a `sorry`, and no
 theorem rests on a sorry. This leaf imports no other program and edits no file the general
-theorem uses. Only the two owned files were written; no other file was edited, chemlean was not
+theorem uses. Only the two owned files were written; no other file was edited, totum was not
 touched, and nothing was committed.

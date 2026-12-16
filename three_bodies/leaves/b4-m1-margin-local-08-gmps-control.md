@@ -2,7 +2,7 @@
 
 Node M1 outside H (the margin for every trip; same inner pair on consecutive trips). Covers the
 residual ids m1-margin-r10, r11, r14, r15, r16. Program:
-[b4-m1-margin-local-08-gmps-control.chem.py](b4-m1-margin-local-08-gmps-control.chem.py).
+[b4-m1-margin-local-08-gmps-control.totum.py](b4-m1-margin-local-08-gmps-control.totum.py).
 
 The task of this leaf was: read the proofs in GMPS sections 5, 7, 9-12 and Appendices A-B, and
 either prove (U), (LS), (J-top), (J-WIN/J-LS+) and SEC, or locate the first failure of each;
@@ -240,8 +240,8 @@ bound, the circle-test algebra, the SEC algebra, and monotonicity of the regime 
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-local-08-gmps-control.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-local-08-gmps-control.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-local-08-gmps-control.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-local-08-gmps-control.totum.py
 ```
 
 Both print the five-line summary of section 5, then "not finished (20 theorems; resting 9 on sorry,

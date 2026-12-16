@@ -16,7 +16,7 @@ named `sorry`: the constants of the s1 theorems are proved only for the range
 | Source | Status |
 | --- | --- |
 | `s1-spin-and-energy-drift-whole-excursion.md`, sections 0 to 3 (range, H1 to H3, Lemma I, bootstrap) | **read** |
-| `s1-spin-and-energy-drift-whole-excursion.chem.py`, the head and the `sorry`s | read |
+| `s1-spin-and-energy-drift-whole-excursion.totum.py`, the head and the `sorry`s | read |
 | `s1-escape-and-return-endpoint-hypotheses.md`, lines on the S1 radius convention and the iteration item | read in part (grep and the iteration item). Not re-checked. |
 | `LEAF_B.md` nodes S1, S2, R, M1 | read |
 | `r2-hypotheses-at-later-crossings.md`, sections 1 to 4 | read. Not used in a step. |
@@ -41,7 +41,7 @@ Joins made by reading, not checked by any program:
   the inner pair bound (`eps < 0`) with osculating `a` in `[a_lo, a_hi]`. This is the
   admission of the task. I take it as given, and it must be what S2 hands over.
 
-The program `r2-g1-drift-h-and-outer-bound-uniform.chem.py` checks scalar and
+The program `r2-g1-drift-h-and-outer-bound-uniform.totum.py` checks scalar and
 component identities only. It does not see vectors, flows or integrals. It has
 14 theorems, 1 `sorry`, and 10 theorems resting on their stated assumptions.
 No float run was made. Nothing here is a numerical claim.

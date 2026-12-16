@@ -5,7 +5,7 @@ full 4D section, with the compact-phase jump), **m1-margin-r32** (the dressed-ma
 `I - g` and its summation), **m1-margin-r33** (sublemma 1, the averaging/AV for the third moment,
 and the octupole `S^-5/2` term). Serves node M1 of [LEAF_B.md](../../LEAF_B.md) outside H, planar
 and equal-inner-mass cases. Program:
-[b4-m1-margin-c4-corrected-planar-reduction.chem.py](b4-m1-margin-c4-corrected-planar-reduction.chem.py).
+[b4-m1-margin-c4-corrected-planar-reduction.totum.py](b4-m1-margin-c4-corrected-planar-reduction.totum.py).
 
 **Status: reduced. `strict_closed = false`.** The three source leaves named in the task are
 refuted or reduced as posed (`r2-g2-m1-planar-slow-reduction` refuted on the dimension and the
@@ -343,16 +343,16 @@ the leg-remainder effect (`S-remexp`); and Poincare-Bruns (quoted, not read).
 ## 8. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-c4-corrected-planar-reduction.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-c4-corrected-planar-reduction.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-c4-corrected-planar-reduction.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-c4-corrected-planar-reduction.totum.py
 ```
 
 Results (exact):
 
 ```
-uv run chemlean ...chem.py
+uv run totum ...totum.py
   -> ... not finished (32 theorems; resting 13 on sorry, 5 on assumptions), exit 0
-uv run chemlean --sorries ...chem.py
+uv run totum --sorries ...totum.py
   -> 13 named sorries: J-OC, J-Mey, J-Poi, J-SEC, J-REV, J-E, A6,
      higher_order_averaging_residual_boundary_difference, sublemma 1 (AV third moment),
      the compact-phase map C, the leg residual bound (J-LEG), the leg-remainder pair exponent,
@@ -371,6 +371,6 @@ of `r_n`, the flow-extension of `L~`, the exponent `S-remexp` and J-SEC9 are han
 machine-checked. No float is used in any claim; every number is an exact `Fraction`.
 `uv run ruff format --check` on the program is clean; `uv run ruff check` reports 10 `E501` on long
 prose lines inside the docstring and the print message, and no other code — the same class as every
-sibling `*.chem.py` leaf. `pytest` and `--sorries` on `general_theorem.chem.py` are deferred to the
-final judge. Only the two owned files were written; no other file, worktree or chemlean file was
+sibling `*.totum.py` leaf. `pytest` and `--sorries` on `general_theorem.totum.py` are deferred to the
+final judge. Only the two owned files were written; no other file, worktree or totum file was
 touched; nothing is committed.

@@ -10,7 +10,7 @@ two osculating elements `s = q x u` (specific angular momentum) and `b = u x s -
 
 **Status: proved.** Every analytic step is shown below. The scalar arithmetic and the polynomial
 vector identities behind the element rates are checked by
-[h4-k7-clock-element-tube.chem.py](h4-k7-clock-element-tube.chem.py) (`--sorries` lists nothing).
+[h4-k7-clock-element-tube.totum.py](h4-k7-clock-element-tube.totum.py) (`--sorries` lists nothing).
 There is **no join made only by reading**: no note, paper or sibling leaf is a premise. The only
 non-derived ingredients are foundational real-analysis facts (the fundamental theorem of calculus,
 the product and chain rules, the triangle inequality for a vector integral, continuity,
@@ -405,7 +405,7 @@ applied to functions explicitly shown to be `C^1` or `C^2`:
 * the vector triple-product identity `a x (b x c) = (a·c) b - (a·b) c` (machine-checked in its
   three instances `q x (q x u)`, `u x (q x u)`, `u x (q x T)`).
 
-chemlean has no derivative or integral of a function, so it cannot carry these steps; they are the
+totum has no derivative or integral of a function, so it cannot carry these steps; they are the
 prose proof above, not a gap. **No `sorry` is used.** No note, paper or sibling leaf is a premise.
 The check recorded in section 10 is the authoring pass's own re-read, **not** the independent
 second-agent check that strict closure requires. The named analysis base is the only input that is
@@ -467,7 +467,7 @@ each step from scratch rather than reusing the prose. What it checked:
 9. **Reversed interval.** Found and repaired one precision defect: section 7 used `q(-s)` for
    `s > 0`, which requires the original solution on `[-7,0]`. Hypothesis `(H3')` now states it;
    with it the time-reversal transfer is correct. No other missing case was found.
-10. **Programs.** Re-ran `uv run chemlean` and `--sorries`: the same line, listing no `sorry`;
+10. **Programs.** Re-ran `uv run totum` and `--sorries`: the same line, listing no `sorry`;
     `ruff check` and `ruff format --check` pass.
 
 After the section-7 repair the argument carries no `sorry`, no join made only by reading, no open
@@ -478,9 +478,9 @@ strictly closed** under the H-README rule.
 
 ## 11. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-element-tube.chem.py`:
+`uv run totum three_bodies/leaves/h4-k7-clock-element-tube.totum.py`:
 `ok (27 theorems; resting 12 on assumptions)`.
-`uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-element-tube.chem.py`: the same line;
+`uv run totum --sorries three_bodies/leaves/h4-k7-clock-element-tube.totum.py`: the same line;
 it lists no `sorry`. The "assumptions" are the `given` hypotheses of the scalar implications (for
 example `rho > 0`, `R(0) - 2.04 c > D`), which are discharged in the prose proof. `uv run ruff
 check` and `uv run ruff format --check` pass on the program.

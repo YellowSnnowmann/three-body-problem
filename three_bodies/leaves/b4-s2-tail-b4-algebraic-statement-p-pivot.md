@@ -1,8 +1,8 @@
 # b4-s2-tail-b4-algebraic-statement-p-pivot: the T2/T3 pivot
 
 Node b4-s2-tail, group s2-tail (S2 compact encounters and infinite tails). Covers residual
-`s2-tail-r57`. Program: `b4-s2-tail-b4-algebraic-statement-p-pivot.chem.py`
-(`uv run chemlean`, then `--sorries`). Supersedes nothing; it is the missing bookkeeping
+`s2-tail-r57`. Program: `b4-s2-tail-b4-algebraic-statement-p-pivot.totum.py`
+(`uv run totum`, then `--sorries`). Supersedes nothing; it is the missing bookkeeping
 reduction that `CORE-c5-s2tail.md` section 5 asks for.
 
 **Status: proved-conditional.** The equivalence is proved from C3\* and the classical joins
@@ -270,8 +270,8 @@ it. The prior interface (three sorries T, Q_II, Sw) is replaced by the single so
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-algebraic-statement-p-pivot.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-algebraic-statement-p-pivot.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-algebraic-statement-p-pivot.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-algebraic-statement-p-pivot.totum.py
 ```
 
 The first prints
@@ -286,5 +286,5 @@ No step is false; the file is "not finished" only because theorems rest on the n
 second lists 10 named steps: J6 (used by the exact homographic test), C3\*, J1-J5, J7, the
 `L0 = 0` join, and **P**. P is the one open statement of S2(b); C3\* is the strategy's named
 structural hypothesis; J1-J7 and the `L0 = 0` join are the classical/reused joins of
-`c5-s2tail-C4`. Not run: pytest, ruff, `--sorries` on `general_theorem.chem.py` (as instructed
+`c5-s2tail-C4`. Not run: pytest, ruff, `--sorries` on `general_theorem.totum.py` (as instructed
 for this fleet). No float is used. Nothing was committed; no other file edited.

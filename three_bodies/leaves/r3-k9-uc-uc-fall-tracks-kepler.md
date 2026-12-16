@@ -2,12 +2,12 @@
 
 Leaf `r3-k9-uc-uc-fall-tracks-kepler` (serves k9-uc, kind new-math). It is
 sorry 1 of [r2-g6b-low-spin-plunge-Uc](r2-g6b-low-spin-plunge-Uc.md).
-Program: [r3-k9-uc-uc-fall-tracks-kepler.chem.py](r3-k9-uc-uc-fall-tracks-kepler.chem.py)
+Program: [r3-k9-uc-uc-fall-tracks-kepler.totum.py](r3-k9-uc-uc-fall-tracks-kepler.totum.py)
 (20 theorems, 3 `sorry`, listed in sec 9).
 
 **Status: proved-conditional, for a corrected statement.** The statement as
 given is partly ill-posed (sec 0). The corrected one (sec 2) has a complete
-hand proof (sec 3 to 7). Its numbers are checked in chemlean. The hand joins
+hand proof (sec 3 to 7). Its numbers are checked in totum. The hand joins
 are in the next list. The explicit constants are crude and not optimised.
 
 ## Joins made by reading (no program checks them)
@@ -285,7 +285,7 @@ is not O(P^-2) relative to |B0|.** This is what makes the osculating-a claim fai
 
 ## 9. What is not shown
 
-`uv run chemlean --sorries` lists three (nothing hidden):
+`uv run totum --sorries` lists three (nothing hidden):
 
 1. `taylor_bounds_on_force_and_potential`: (1.1) and (1.3), constants 12 and 8
    (join 2, calculus).

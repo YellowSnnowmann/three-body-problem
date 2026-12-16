@@ -13,10 +13,10 @@ hypothesis, not closed here. What this leaf supplies is the substitution `X = e 
 algebra.
 
 **Status: proved.** The program
-[h5-mech-k3-k7-d09-rem.chem.py](h5-mech-k3-k7-d09-rem.chem.py) checks 5 theorems with no
+[h5-mech-k3-k7-d09-rem.totum.py](h5-mech-k3-k7-d09-rem.totum.py) checks 5 theorems with no
 `sorry`; `--sorries` lists nothing. Every statement is an exact rational identity or exact
 inequality. No float is used, no claim is strengthened or weakened, and no new rule of proof
-is added to chemlean.
+is added to totum.
 
 ## Statement
 
@@ -40,7 +40,7 @@ substitution to the checked circle identity. That is stated below rather than hi
 ## Dependencies
 
 - **K7-D09 numerator identity** — `d09_angle_numerator_identity` in
-  [h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py).
+  [h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py).
   It gives `X Z' - Z X' = l e^2/r + X l B + X l' y + Z rho' r`, whence
   `theta' = l/r + N/e^2` with `N` as above (source section 4(c)). The numerator identity is
   checked; the passage from it to the rate is the hand step of the source's section 4(c) /
@@ -49,7 +49,7 @@ substitution to the checked circle identity. That is stated below rather than hi
   and the angle-time change of variables). None of those is used here, and the rate is
   consumed as a hypothesis, so no closure of it is claimed. Read, not re-derived here.
 - **Circle identity** — `circle_identity` in
-  [h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py):
+  [h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py):
   `X^2 + Z^2 = e^2`. Read. The theorem `rem_xy_on_the_circle` re-checks the piece the
   substitution supplies, `X = e c`, `Z = e s`, `c^2 + s^2 = 1 => X^2 + Z^2 = e^2`.
 - **Source proof** — [h4-k7-clock-lifted-hit.md](h4-k7-clock-lifted-hit.md) sections 4 and 5,
@@ -107,7 +107,7 @@ throwaway copies outside the worktree:
 ## What is joined by reading
 
 - **The rate `theta' = l/r + N/e^2` is K7-D09.** Its numerator identity is checked in
-  `h5-k7-direct-derivative-identities.chem.py`; the passage from that numerator to the rate
+  `h5-k7-direct-derivative-identities.totum.py`; the passage from that numerator to the rate
   is the source leaf's section 4(c), a hand step in a file that still rests 11 theorems on
   named sorries. This leaf consumes the rate as a hypothesis and does not re-derive it, so it
   is conditional on that step and does not claim the source's sorries are closed.
@@ -124,15 +124,15 @@ throwaway copies outside the worktree:
 Run from `worktrees/h-polar-leaves`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/h5-mech-k3-k7-d09-rem.chem.py
-three_bodies/leaves/h5-mech-k3-k7-d09-rem.chem.py: ok (5 theorems; resting 5 on assumptions)
-$ uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-k7-d09-rem.chem.py
-three_bodies/leaves/h5-mech-k3-k7-d09-rem.chem.py: ok (5 theorems; resting 5 on assumptions)
-$ uv run ruff check three_bodies/leaves/h5-mech-k3-k7-d09-rem.chem.py
+$ uv run totum three_bodies/leaves/h5-mech-k3-k7-d09-rem.totum.py
+three_bodies/leaves/h5-mech-k3-k7-d09-rem.totum.py: ok (5 theorems; resting 5 on assumptions)
+$ uv run totum --sorries three_bodies/leaves/h5-mech-k3-k7-d09-rem.totum.py
+three_bodies/leaves/h5-mech-k3-k7-d09-rem.totum.py: ok (5 theorems; resting 5 on assumptions)
+$ uv run ruff check three_bodies/leaves/h5-mech-k3-k7-d09-rem.totum.py
 All checks passed!
-$ uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-d09-rem.chem.py
+$ uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-d09-rem.totum.py
 1 file already formatted
 ```
 
-"Resting on assumptions" is chemlean's count of theorems that use their `given` hypotheses;
+"Resting on assumptions" is totum's count of theorems that use their `given` hypotheses;
 here the assumptions are exactly the hypotheses stated above. `--sorries` lists nothing.

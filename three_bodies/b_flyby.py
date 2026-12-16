@@ -3,7 +3,7 @@
 The reference solutions, symmetry in time, tail integrals and joins from the
 force to the derivatives are by hand in note 24. Only the limiting integrals
 are enclosed here. No assumption about a finite mass threshold is checked.
-The only elementary functions beyond integer square root are chemlean's
+The only elementary functions beyond integer square root are totum's
 bounded sine and cosine at exact midpoints.
 """
 
@@ -12,7 +12,7 @@ from fractions import Fraction as F
 from functools import cache
 from math import ceil, floor, isqrt
 
-from chemlean import cos, quantity, sin
+from totum import cos, quantity, sin
 
 _UNIT = 1 << 64
 _H = F(8, 5)

@@ -8,7 +8,7 @@ comparison) closing into K8 (topology), kind reduction. It serves
 [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md)
 section 5(ii) to (iv), and [h44-shadow-and-crossing](h44-shadow-and-crossing.md)
 section 5. Program:
-[h4-k8-topology-global-barrier-endpoint.chem.py](h4-k8-topology-global-barrier-endpoint.chem.py)
+[h4-k8-topology-global-barrier-endpoint.totum.py](h4-k8-topology-global-barrier-endpoint.totum.py)
 (6 theorems; 2 rest on a named `sorry`, 4 on stated assumptions).
 
 **Verdict: proved-conditional.** The barrier lemma of section 1 is proved
@@ -274,7 +274,7 @@ excluded.
 
 ## 9. Sorries, joins and checks
 
-- `uv run chemlean three_bodies/leaves/h4-k8-topology-global-barrier-endpoint.chem.py`
+- `uv run totum three_bodies/leaves/h4-k8-topology-global-barrier-endpoint.totum.py`
   prints the two summary lines and reports "not finished (6 theorems; resting 2
   on sorry, 4 on assumptions)". `--sorries` lists exactly two:
 
@@ -291,9 +291,9 @@ excluded.
   r3-k8-topology-audit-global-extension.md (section 3 in full),
   r3-k8-topology-graph-separation.md (in full),
   r3-k8-topology-local-barrier.md, h44-shadow-and-crossing.md, h41 and h43 by
-  their statements as quoted in those leaves, and chemlean's
+  their statements as quoted in those leaves, and totum's
   `docs/specs/language.md`. I did not read Herman's paper or any textbook, and
   nothing here needs them.
 - No float run is used. No number in this file is a float result.
-- `general_theorem.chem.py` was not run for `--sorries`: this leaf touches no
+- `general_theorem.totum.py` was not run for `--sorries`: this leaf touches no
   file it uses.

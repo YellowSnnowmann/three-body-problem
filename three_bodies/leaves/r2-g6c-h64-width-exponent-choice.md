@@ -3,7 +3,7 @@
 Lemma `r2-g6c-h64-width-exponent-choice`. Round 2, serves H64 of
 [LEAF_B.md](../../LEAF_B.md), kind reduction. Source: section 5 of
 [note 185](../notes/185-b-shrinking-band.md).
-Checks: [r2-g6c-h64-width-exponent-choice.chem.py](r2-g6c-h64-width-exponent-choice.chem.py).
+Checks: [r2-g6c-h64-width-exponent-choice.totum.py](r2-g6c-h64-width-exponent-choice.totum.py).
 
 **Status: proved-conditional.** The bookkeeping is shown. It rests on seven
 inputs I1 to I7 (section 2), taken from notes 183 to 185 and not derived
@@ -244,4 +244,4 @@ The program lists seven `sorry` (I1 to I7). The ranked ones:
 Checked by program (14 theorems, one carrying the seven sorries): the powers
 of `eps`, the gap against the shear for `a3` in `{0,1}`, the geometric sum
 step, `eps^J <= eps^n`, the unscaling by 12, the exponential choice and the
-drift. Run `uv run chemlean` and `--sorries` on the file.
+drift. Run `uv run totum` and `--sorries` on the file.

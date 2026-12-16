@@ -1,7 +1,7 @@
 # r2-g3-s2: the margin as a state function
 
 Serves node S2 (infinite compact tail, with M2). Kind: new-math. Program:
-`r2-g3-s2-margin-as-state-function.chem.py` (16 theorems, 3 named sorries, `--sorries` lists them).
+`r2-g3-s2-margin-as-state-function.totum.py` (16 theorems, 3 named sorries, `--sorries` lists them).
 
 **Status: reduced. The claim as stated is ill-posed.** In one reading it is empty, in the
 other it is only half true. What is true is shown below: the margin is an exact state function,
@@ -15,7 +15,7 @@ No state in the closure with u = 0 is joined to an orbit that stays compact (nam
 | --- | --- |
 | `leaves/s2-switch-certificate-carry.md` section 4 | read in full. Source of the additive-loss picture. |
 | `leaves/m1o-no-summable-shortcut.md` | read (sections 1 to 3). Its impossibility is relative to an abstract class, which the state-function view leaves. |
-| `three_bodies/the_end_state.chem.py`, docstring | read in full. Used: the margin u, and the Liouville remark that no J is a funnel (quoted by reading, section 5). |
+| `three_bodies/the_end_state.totum.py`, docstring | read in full. Used: the margin u, and the Liouville remark that no J is a funnel (quoted by reading, section 5). |
 | `leaves/m2-turn-margin-formula.md` section 1 | read. Source of the exact split u = U - T. |
 | `leaves/s2-hysteresis-dwell-time.md` | read via `s2-switch-certificate-carry.md`. The rule is taken as there. |
 | Any outside paper | none used. |
@@ -134,7 +134,7 @@ the Pythagorean 3-4-5 start up to t = 40, had u > 0 at all sampled times (minima
 So u >= eps at all times is not impossible on a periodic orbit, and is not automatic.
 
 **Consequence for the statement.** The claim takes inf over all of Omega. The mathematics needs u
-only at *turns beyond S1* (`the_end_state.chem.py`: STAY iff margin at every turn). Positivity
+only at *turns beyond S1* (`the_end_state.totum.py`: STAY iff margin at every turn). Positivity
 at all times in Omega is stronger than needed, and the state above shows it is not free. The
 right set is the **launch section** Sigma = {states at a turn with R' = 0 beyond S1} inside Omega,
 and the right claim is inf over Sigma, not over Omega. Restricting to Sigma loses nothing that
@@ -151,7 +151,7 @@ Two compact invariant sets with u constant and positive (so (1) gives no loss at
   bodies at -1, 0, 1 rotating rigidly, omega^2 = 5/4, E = -5/4, E_P = -11/16, u = 9/16 at every
   time. Gaps 1, 1, 2 are constant, no switch.
 
-Both are the families of the third row of `the_end_state.chem.py` (Lagrange triangle and Euler
+Both are the families of the third row of `the_end_state.totum.py` (Lagrange triangle and Euler
 line). Hand join: that these rigid rotations exist (textbook; the chem file checks the
 centripetal balance as numbers). They show that the claim "inf_Omega u > 0 for some invariant
 compact Omega" has instances. They give no Omega through an exact start with no symmetry.
@@ -183,7 +183,7 @@ which flips the sign of (5). So {u >= eps} **alone** is not forward invariant: O
 another kept quantity or phase constraint (the spin of the pair, or a KAM-type invariant). This is a hand
 remark, not a chem theorem.
 
-**Liouville obstruction (quoted).** `the_end_state.chem.py` ("What J has to be like", read) says
+**Liouville obstruction (quoted).** `the_end_state.totum.py` ("What J has to be like", read) says
 the motion keeps volume, so a bounded closed set that is never left is never entered either, and
 its edge is made of whole motions. For Omega of positive volume: mu(phi_t Omega) = mu(Omega) and
 phi_t Omega inside Omega give mu(Omega minus phi_t Omega) = 0, so Omega is invariant up to null
@@ -223,4 +223,4 @@ Named sorries (not shown):
   floor, which would be a theorem about the tail. Nothing here points that way: the float
   evidence of section 3 is for a transient.
 
-Not done: full tests, ruff, `--sorries` on `general_theorem.chem.py` (by instruction).
+Not done: full tests, ruff, `--sorries` on `general_theorem.totum.py` (by instruction).

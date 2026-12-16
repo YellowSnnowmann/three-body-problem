@@ -6,7 +6,7 @@ thrown out with speed to spare?
 **Short answer.**
 
 - **Yes for an ideal method** (below), which may take as many steps and digits as it needs. The proof is
-  here, and [`for_ever_escapes.chem.py`](../for_ever_escapes.chem.py) shows its steps in Python.
+  here, and [`for_ever_escapes.totum.py`](../for_ever_escapes.totum.py) shows its steps in Python.
 - **Yes for the code with no limit on steps and bits, with one true exception**: its test
   is worked out with at most 3000 digits, and there are escapes that need more.
   [Section 6](#6-the-code-as-it-is) has an example.
@@ -18,7 +18,7 @@ thrown out with speed to spare?
 | Lemma 1 | `the_pair_ends_up_bound`, `the_test_holds_from_some_time_on`, and `the_leaver_stands_out` in `for_ever_escapes` |
 | Lemma 3 | `the_test_passes_on_tight_bounds` there, one theorem for each operation |
 | Lemma 4 | `a_step_has_a_least_length` there |
-| Lemmas 5 and 6 | [`for_ever_rules.chem.py`](../for_ever_rules.chem.py), which also shows that the code follows the rules |
+| Lemmas 5 and 6 | [`for_ever_rules.totum.py`](../for_ever_rules.totum.py), which also shows that the code follows the rules |
 | Lemma 7 | `every_run_of_an_escape_ends` in `for_ever_escapes` |
 | Section 5 | `a_step_has_a_greatest_length` and `more_bits_reach_any_time` there |
 
@@ -253,7 +253,7 @@ is to lift the limit of `digits`, or to work out the test in the whole numbers o
   there is a try within 8 steps after any time T. With `steps=None`, the other condition is never in the way.
 - `loner` picks the body to test. `the_leaver_stands_out` shows that it picks the right one in the end.
 
-`the_program_follows_the_rules` in [`for_ever_rules.chem.py`](../for_ever_rules.chem.py) shows that the bounds in
+`the_program_follows_the_rules` in [`for_ever_rules.totum.py`](../for_ever_rules.totum.py) shows that the bounds in
 `_dot`, `_first`, `_later`, `_series`, and `_shorten` are at most what the rules of Lemma 5 say, that each check
 that raises `_Lost` passes for enough bits while the distances have a floor, and that coefficient k falls as 4^-k.
 It rests on one fact from a textbook, about power series.

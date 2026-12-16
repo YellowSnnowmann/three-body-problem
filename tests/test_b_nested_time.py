@@ -18,7 +18,7 @@ from what_could_be_kept_map import energy  # noqa: E402
 
 def test_nested_identities():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_nested_time.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_nested_time.totum.py"],
         cwd=HERE,
         check=True,
     )

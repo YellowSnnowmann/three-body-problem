@@ -1,6 +1,6 @@
 # 12. Leaf B without a symmetry: what a closed motion gives, and what it does not
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) asks, for a start
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) asks, for a start
 with E < 0 and no symmetry, for a set J of states with the start in it, that the motion carries
 from turn to turn, and on which the three stay near and no two hit. It is closed for mirrors, for
 the shapes of Lagrange and Euler, and nearly for one mirror start by KAM. **It is open for every
@@ -71,8 +71,8 @@ makes such a zero a fraction, apart from the shapes of Lagrange and Euler, which
 
 ## 2. What is proved
 
-[`leaf_b_without_symmetry.chem.py`](../leaf_b_without_symmetry.chem.py) (15 s) and
-[`leaf_b_three_alike.chem.py`](../leaf_b_three_alike.chem.py) (about 4 minutes). G is 1, and
+[`leaf_b_without_symmetry.totum.py`](../leaf_b_without_symmetry.totum.py) (15 s) and
+[`leaf_b_three_alike.totum.py`](../leaf_b_three_alike.totum.py) (about 4 minutes). G is 1, and
 lengths are in units of the gap of bodies 1 and 2 at the start.
 
 | | near Lagrange's triangle | three alike | three alike, with no symmetry |

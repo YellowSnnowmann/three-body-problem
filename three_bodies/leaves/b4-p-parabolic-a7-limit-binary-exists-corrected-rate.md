@@ -3,7 +3,7 @@
 Serves node **P3** of [LEAF_B.md](../../../LEAF_B.md) (the departure and its tail). Covers
 inventory residuals **r28** (the P3 limit binary), **r29** (the `R^-3` rate correction) and
 **r30** (`H_phase` and the note-132 route). Program:
-[b4-p-parabolic-a7-limit-binary-exists-corrected-rate.chem.py](b4-p-parabolic-a7-limit-binary-exists-corrected-rate.chem.py).
+[b4-p-parabolic-a7-limit-binary-exists-corrected-rate.totum.py](b4-p-parabolic-a7-limit-binary-exists-corrected-rate.totum.py).
 
 **Status: proved-conditional**, and the condition is exactly H1 to H5, the P3 departure's own
 hypotheses, together with textbook conservation (J3). Every step of the tail analysis is shown
@@ -53,7 +53,7 @@ Sources, with read status:
 - The **previous version** of this leaf (same stem): **read in full, superseded by this file.** Its
   upper bounds (a) to (f) are kept; its Section 4 (leading-order sharpness) is replaced by the
   proofs here.
-- `p3-limit-binary-exists.md` and `.chem.py`: **read in full.** This leaf is its corrected and
+- `p3-limit-binary-exists.md` and `.totum.py`: **read in full.** This leaf is its corrected and
   completed form; it discharges that file's one `sorry`.
 - `p3-limit-binary-rational-condition.md`: **read in full.** Its Propositions A and B (Section 5
   here) and its refutation of the note-132 route (Section 6 here) are re-proved and tightened.
@@ -68,7 +68,7 @@ Sources, with read status:
   (its join J-A).
 - `CORE-c3-p2.md`, `LEAF_B.md` (nodes P1 to P3), `leaves/README.md`, `CONTINUE.md`,
   `B-NONH-AUDIT.md` (Section 8, residuals r28 to r36): **read** the relevant sections.
-- `docs/specs/language.md` of chemlean: **read** for the proof language. Notes 132 (sections 1 to
+- `docs/specs/language.md` of totum: **read** for the proof language. Notes 132 (sections 1 to
   4), 41, 108, 61, 16: **not read here**; used only as quoted inside the leaves above, and nothing
   rests on them.
 - No external paper. No float run is used as proof.
@@ -449,7 +449,7 @@ statement (residual r30).
 
 ## 8. Checks
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-a7-limit-binary-exists-corrected-rate.chem.py`
+`uv run totum three_bodies/leaves/b4-p-parabolic-a7-limit-binary-exists-corrected-rate.totum.py`
 gives `ok (22 theorems; resting 9 on assumptions)`. `--sorries` gives the same line and lists
 nothing. `uv run ruff check` and `ruff format --check` pass. The 9 assumptions are the `given`
 hypotheses of the `show` steps (positivity, `eps < 0`, `E < 0`, `w^2 = 2K`), not sorries. Checked exactly: the Runge-Lenz derivative identity

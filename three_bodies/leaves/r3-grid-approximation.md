@@ -5,9 +5,10 @@ The height bound for the reconstruction is proved by hand from standard facts on
 which are quoted and not read. Parts of the statement as given are corrected below.
 The use in node R rests on a hypothesis that note 132 does not settle: `C(H) < H` for some `H`.
 
-Files: this note and `r3-grid-approximation.chem.py`
-(`uv run chemlean --sorries` lists 4 named sorries: the floor, two quoted
-Weil-height facts, and the by-hand height table of section 4. The table is not a quoted fact.)
+Files: this note and `r3-grid-approximation.totum.py`
+(`uv run totum --sorries` lists 3 named sorries: the floor and two quoted
+Weil-height facts. The sums of the height table of section 4 are checked by the program, from
+the quoted facts used term by term; that each line uses the facts for its own term is read, J8.)
 
 ## Joins made by reading, and sources
 
@@ -30,6 +31,13 @@ Weil-height facts, and the by-hand height table of section 4. The table is not a
   and is not kept in the repository.
 - J7. The Lipschitz constants use `|q| >= q0 > 0` on the family, a box `|entries| <= B`, and a
   positive lower bound on the true radicand. These come from note 132 sections 1 and 2. Read.
+- J8. The table of section 4 is section 6 of the program (its joins J4 and J5): one unknown `h of X` for the height of
+  each term X, and one `given` for each use of facts 1 to 4 or for the bound of an atom. The
+  program checks the sums. Read, and checked by no program: that each `given` is the fact for the
+  term it names, in the formulas above (a difference uses `h(-b) = h(b)`; the bracket of four
+  terms uses `+ log 4 = 2 log 2`, which the program shows; `h(1/a) = h(a)` only for a term that is
+  not 0, as (D) gives); and that the givens of `the_V1_rows` on rows 2, 4, 5 and 7 are what the
+  other four theorems of section 6 show (they are split so that each proof is quick).
 
 ## What the statement says, and what is wrong with it
 
@@ -67,7 +75,7 @@ Let `x` be in `[-B,B]^k`, `Q >= 1` an integer. For each i let `p_i` be an intege
 
     |x_i - p_i/Q| <= 1/(2Q).
 
-The chemlean file shows the step from `|Q e| <= 1/2` to `2Q e` in `[-1, 1]` (theorem
+The totum file shows the step from `|Q e| <= 1/2` to `2Q e` in `[-1, 1]` (theorem
 `grid_error_from_rounding`) and checks an exact example (`exact_grid_example`). That an integer
 within `1/2` exists is the named sorry `nearest_integer_exists`. It is the definition of the floor.
 
@@ -259,7 +267,7 @@ the first reads `Q > Lambda R/(2 K')`, which holds for `Q = ceil(R^C)` and `C > 
 
 ## What is shown, and what is not
 
-Shown (by hand, with the pieces above checked in chemlean):
+Shown (by hand, with the pieces above checked in totum):
 rounding, height of the grid point, the contradiction step given (H132) and (CH), the heights
 of the reconstruction and the error constants.
 
@@ -267,7 +275,8 @@ Named hand joins and sorries:
 
 - `nearest_integer_exists`: definition of the floor.
 - `weil_sum_product_inverse_root` and `naive_height_from_weil`: standard height facts, quoted.
-- `r3_reconstruction_height`: the table of section 4, by hand.
+- `r3_reconstruction_height`: the table of section 4. Its sums are checked by the program; the
+  quoted facts and the reading J8 are what it rests on.
 - **(CH): `C(H) < H` for some H.** Not shown, and not visible from note 132. Without it, section 3
   does not prove a contradiction. It is the hypothesis `r4` must supply.
 - (H132): note 132's own conclusion, itself conditional on first-leg results (note 132's text).

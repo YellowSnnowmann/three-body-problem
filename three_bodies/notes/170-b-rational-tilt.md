@@ -11,7 +11,7 @@ I read notes [86](86-b-planar-rate.md),
 [167](167-b-signed-tilt.md), [168](168-b-tilt-angle.md)
 and 169. No external sources are used. The quarter turn,
 launch construction and asymptotics are by hand.
-[Chemlean](../b_tilt_floor.chem.py) checks the squared
+[Totum](../b_tilt_floor.totum.py) checks the squared
 length identities. The [fixture](../../tests/tilt_launch.py)
 implements the construction with rational arithmetic.
 

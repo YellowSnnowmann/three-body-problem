@@ -3,13 +3,13 @@
 Date: 2026-12-14. Independent adversarial review of
 [`f1-strict-assembly.md`](f1-strict-assembly.md) for canonical parent F, child F1, in the
 `h-polar-leaves` worktree. I read the exact child statement, the assembly report, the child
-source `b4-f-foundations-validated-tracking.md` and `.chem.py`, the claimed dependencies, and
-the chemlean composition rules. I re-ran every check the report cites. No proof, program,
+source `b4-f-foundations-validated-tracking.md` and `.totum.py`, the claimed dependencies, and
+the totum composition rules. I re-ran every check the report cites. No proof, program,
 ledger or report was edited; only this review file was written. Nothing was committed.
 
 **Verdict: `strict_closed = false`, classification `math-open` — confirmed.** The report's
 conclusion and its list of blockers are correct. One supporting reason in the report is
-factually wrong (section 4.1 / section 8: chemlean *does* compose separate programs), but
+factually wrong (section 4.1 / section 8: totum *does* compose separate programs), but
 correcting it does not change the verdict, because no strict theorem states either half of
 F1 and importing the non-strict theorems carries their sorries.
 
@@ -39,7 +39,7 @@ carries (hit or positive-speed escape search) is correctly not attributed to F1.
 
 All numbers reproduce the report exactly.
 
-- `uv run chemlean --sorries b4-f-foundations-validated-tracking.chem.py` -> `not finished
+- `uv run totum --sorries b4-f-foundations-validated-tracking.totum.py` -> `not finished
   (28 theorems; resting 7 on sorry, 14 on assumptions)`, listing exactly J1..J7:
   `picard_lindelof_local_existence_and_uniqueness`,
   `the_interval_value_contains_the_range`, `taylor_remainder_with_integral_form`,
@@ -47,16 +47,16 @@ All numbers reproduce the report exactly.
   `intermediate_value_theorem_for_a_continuous_crossing`,
   `levi_civita_and_ks_regularize_a_binary_collision`,
   `no_enclosure_rule_decides_a_transcendental_boundary_equality`.
-- `b4-f-foundations-kepler-table-complete.chem.py` -> `not finished (19 theorems; resting 1
+- `b4-f-foundations-kepler-table-complete.totum.py` -> `not finished (19 theorems; resting 1
   on sorry, 9 on assumptions)`, sorry `the_critical_speed_equality_is_the_open_p2_separation_core`.
-- `b4-f-foundations-multiquadratic-independence-and-sign.chem.py` -> `ok (12 theorems;
+- `b4-f-foundations-multiquadratic-independence-and-sign.totum.py` -> `ok (12 theorems;
   resting 1 on assumptions)`, no sorry.
-- `b4-f-foundations-sign-versus-critical-speed.chem.py` -> `ok (16 theorems)`, no sorry.
-- `b4-f-foundations-span-basis-and-tower.chem.py` -> `ok (15 theorems; resting 2 on
+- `b4-f-foundations-sign-versus-critical-speed.totum.py` -> `ok (16 theorems)`, no sorry.
+- `b4-f-foundations-span-basis-and-tower.totum.py` -> `ok (15 theorems; resting 2 on
   assumptions)`, no sorry.
 - eight a7 programs `m2-g0490/g0491/g0820/g0952/g1209/g1341/g1860/g2391` -> all exit 0, no
   sorry, theorem counts 11/8/4/8/7/10/8/7.
-- `three_bodies/general_theorem.chem.py` -> `not finished (10 theorems; resting 1 on sorry,
+- `three_bodies/general_theorem.totum.py` -> `not finished (10 theorems; resting 1 on sorry,
   9 on assumptions)`, one sorry `what_is_left_is_open`; unchanged.
 - `uv run ruff check` on the five F1 programs -> `All checks passed!`;
   `uv run ruff format --check` -> `5 files already formatted`.
@@ -77,9 +77,9 @@ All numbers reproduce the report exactly.
   bookkeeping. Conjoining them does not entail Clause A or B. Confirmed.
 - **Clause A's obstruction is machine-checked.** `real_coefficients_break_independence`
   (program line 372) proves `(-sqrt2) + 1*sqrt2 = 0` with nonzero real coefficients, so
-  "distinct square-free radicals are Q-independent" is false over the reals chemlean
+  "distinct square-free radicals are Q-independent" is false over the reals totum
   quantifies over; the multiquadratic leaf says closure needs a rational/integer type plus
-  field theory (a new chemlean rule, separate PR). Confirmed.
+  field theory (a new totum rule, separate PR). Confirmed.
 - **Clause B is non-strict.** Seven named sorries (J1..J7) and six hand joins H1..H6 are
   listed in the leaf; J4/J5 are now explicit, not hidden. Confirmed.
 - **Gap map.** `CHEMLEAN-GAP-MAP.md` tags F1 `TM OD EH PF SJ MO` and lists it under "still
@@ -92,19 +92,19 @@ All numbers reproduce the report exactly.
 
 ## 4. Correction: the composition argument is wrong
 
-The report's section 4 point 1 and its StructuredOutput summary say: "Chemlean does not
+The report's section 4 point 1 and its StructuredOutput summary say: "Totum does not
 compose separate programs... `using=` is a hint, `theorem.where()` instantiates a theorem
-defined in the same file... there is no import of another `.chem.py`... a new F1 file could
+defined in the same file... there is no import of another `.totum.py`... a new F1 file could
 only restate the needed theorems, not reuse the strict leaves' proofs." **This is false.**
 
-- Chemlean has `use(name)`: "Check another program and return what it defines"
-  (`chemlean/src/chemlean/library.py:59`; `docs/specs/language.md:213`). `public` is every
+- Totum has `use(name)`: "Check another program and return what it defines"
+  (`totum/src/totum/library.py:59`; `docs/specs/language.md:213`). `public` is every
   top-level name not starting with `_` (`checker.py:55`), which includes theorems.
-- The repository already composes across files. `settled_by_proof.chem.py` does
+- The repository already composes across files. `settled_by_proof.totum.py` does
   `_motion = use("fact_the_motion_goes_on")` and then
   `return _motion.the_motion_goes_on_while_it_stays_apart()` inside its own theorem;
   likewise `_sooner = use("tree_escapes_sooner")` and `_sooner.a_yes_of_leaves_sooner_lasts()`.
-  `for_ever_staying.chem.py` uses six other programs.
+  `for_ever_staying.totum.py` uses six other programs.
 - Importing a theorem *does* propagate its unfinished steps: `_used` calls
   `use_theorem(..., assumed=False)` and `rest_on` adds `other.sorry` to the caller's evidence
   (`evidence.py:205,230`); `Result.unproved` includes "every step missing here, or in a
@@ -123,7 +123,7 @@ the validated-tracking program. That does not rescue F1, for two independent rea
 
 The report's *conclusion* — no strict consumer exists, `strict_closed = false` — is therefore
 correct, and its `used_micro_leaves = []` is right. But the stated reason is wrong, and this
-matters: a future assembler that trusts "chemlean can't compose files" could wrongly abandon a
+matters: a future assembler that trusts "totum can't compose files" could wrongly abandon a
 leaf that genuinely is composed across files. This review replaces section 4.1's claim with
 the two reasons above.
 
@@ -131,15 +131,15 @@ the two reasons above.
 
 `strict_closed = false` is certain: two clauses, neither stated by any strict micro-leaf; the
 tracking half has seven named sorries and six read joins; the exact-sign half has hand-only
-field theory that chemlean cannot state. No program was written, and no fake consumer is
+field theory that totum cannot state. No program was written, and no fake consumer is
 offered.
 
-The label `math-open` (rather than `missing-chemlean-feature`) is confirmed by the project's
+The label `math-open` (rather than `missing-totum-feature`) is confirmed by the project's
 own gap map, which lists F1 under "still blocked by `math-open`/`other` even if filled" in all
 four feature sections, and by the open `Z_Q` (p2 N4) carried by Clause C. A caveat worth
 recording: if one reads the child as the *literal* words "exact sign and finite tracking"
 only, with Clause C excluded, then Clause A looks feature-plus-hand-join and Clause B looks
-textbook-plus-hand-join, which alone could be argued as `missing-chemlean-feature`. The label
+textbook-plus-hand-join, which alone could be argued as `missing-totum-feature`. The label
 `math-open` is nonetheless correct on the project's canonical reading because (a) the gap map
 puts F1 beyond the named feature fills, (b) `m1-micro-inventory.md` records the
 "validated-prefix open" status, and (c) the assigned derivation includes the open `Z_Q`. The
@@ -148,7 +148,7 @@ report's own hedging of Clause C is the right way to present this.
 ## 6. Residual findings for the parent
 
 - **Fixed in this review, not in the proof:** section 4.1 / section 8 of the report overstate
-  chemlean's isolation; see section 4 above. The proof content is unaffected.
+  totum's isolation; see section 4 above. The proof content is unaffected.
 - **The report is otherwise faithful.** All commands reproduce; all sourries, joins, and
   classifications it names are present; the `math-open` label matches the gap map; no claim
   was weakened to pass.

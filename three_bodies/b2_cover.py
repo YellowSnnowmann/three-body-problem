@@ -10,7 +10,7 @@ from math import ceil, isqrt
 
 import kam_b2_fence as fence
 import kam_b2_taylor as tm
-from chemlean import cos, digits, pi, quantity, sin
+from totum import cos, digits, pi, quantity, sin
 
 _BITS = 32
 _ONE = 1 << _BITS

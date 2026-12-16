@@ -3,11 +3,11 @@
 Date: 2026-12-14. Extract step of the mechanical micro-ledger round for child
 `h42-area-density-and-crossing` under parent `H4` of [`LEAF_B.md`](../LEAF_B.md). Sources read: the
 child leaf [`h42-area-density-and-crossing.md`](h42-area-density-and-crossing.md), its program
-[`h42-area-density-and-crossing.chem.py`](h42-area-density-and-crossing.chem.py), and the one
+[`h42-area-density-and-crossing.totum.py`](h42-area-density-and-crossing.totum.py), and the one
 directly linked dependency needed to understand the blockers,
 [`h42-exact-reduced-return.md`](h42-exact-reduced-return.md) (its J3 is the child's J3). This file
 is read-only over every existing leaf and program: no existing file is edited and no proof program
-is written. It extracts only obligations that current chemlean could check as exact algebra, order,
+is written. It extracts only obligations that current totum could check as exact algebra, order,
 substitution, or quotient/remainder steps. Nothing here closes `H42`, `H4` or `H`; no row is a
 self-declared strict closure.
 
@@ -32,7 +32,7 @@ whole statement, then drops every piece an elementary rule cannot reach.
 
 A piece is eligible only if it is one self-contained implication whose antecedents are explicit
 scalar or geometric hypotheses and whose one step is finite algebra, order, substitution, or
-quotient/remainder, provable by current chemlean (`show`, `given`, `exact`). No row imports A06
+quotient/remainder, provable by current totum (`show`, `given`, `exact`). No row imports A06
 (FTC/integrals), A15 (symbolic trigonometry), wave-integral composition, a cited source, a
 read-only join, external analysis, or numerical evidence. No row assumes its own conclusion as a
 hypothesis; a bound that appears as an antecedent is the child's own declared structure or
@@ -83,7 +83,7 @@ null-homologous.
 
 ## 2. Eligible obligations
 
-Each row is one self-contained implication. `Route` names the child's chemlean theorem when it
+Each row is one self-contained implication. `Route` names the child's totum theorem when it
 already exists; otherwise the row is a new elementary implication of the same kind.
 
 | id | exact hypotheses | exact conclusion | one proof step | route |
@@ -106,7 +106,7 @@ already exists; otherwise the row is a new elementary implication of the same ki
 
 ## 3. Already machine-checked, not open obligations
 
-The child's `.chem.py` already closes H42-E01, H42-E03, H42-E04, H42-E05, H42-E06 and H42-E07 as
+The child's `.totum.py` already closes H42-E01, H42-E03, H42-E04, H42-E05, H42-E06 and H42-E07 as
 the theorems `inner_pairing_of_d_t_and_d_lambda`, `graph_pairing_expands_by_bilinearity`,
 `a_small_error_keeps_the_density_positive`,
 `an_error_of_order_p_to_the_four_is_a_small_fraction_of_p_squared`,
@@ -150,7 +150,7 @@ annulus_is_zero_by_stokes_and_positive_by_density` (D17, D18; it also calls E01)
   are the actual bounds on `omega(E_t,E_l)`; they follow from J1, J2, J4, J5 together with the
   implicit differentiation (D02, D04) and the exponent budget (D08). External and read. Ineligible.
 - **D10. `integer_of_size_below_one_is_zero`.** An integer `k` with `|k| < 1` is `0`. Needs an
-  integer type and an integrality principle; chemlean has no integers, so the child names it
+  integer type and an integrality principle; totum has no integers, so the child names it
   `sorry`. Not finite rational algebra. Ineligible.
 - **D11. Injectivity assembly `f(x) = f(y) => x = y`.** Uses E06, E07 and the integer step D10 in
   one chain. The chain cannot close without D10, so the whole injectivity is ineligible even though
@@ -166,7 +166,7 @@ annulus_is_zero_by_stokes_and_positive_by_density` (D17, D18; it also calls E01)
   well posed; they are not scalar implications and produce no obligation. Recorded, not eligible.
 - **D15. Jordan-Schoenflies and the cobounding annulus.** `essential_curves_that_do_not_meet_
   cobound_an_annulus`: two disjoint smooth simple essential curves in the punctured sphere bound a
-  compact annulus with boundary `+-(gamma - delta)`. Cited textbook topology; chemlean has no
+  compact annulus with boundary `+-(gamma - delta)`. Cited textbook topology; totum has no
   curves. Ineligible.
 - **D16. The boundary chain is null and equals `(eps_1 + eps_2) k`.** That the boundary of `A` is
   `eps_1 gamma + eps_2 delta` and is null in `H_1(Sigma_2)` is a homology computation. The pure

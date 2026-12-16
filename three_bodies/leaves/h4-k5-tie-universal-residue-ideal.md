@@ -2,7 +2,7 @@
 
 Serves the repair of note 187 (the G6b tie sign and the degenerate launches). Kind:
 computation. Program:
-[h4-k5-tie-universal-residue-ideal.chem.py](h4-k5-tie-universal-residue-ideal.chem.py).
+[h4-k5-tie-universal-residue-ideal.totum.py](h4-k5-tie-universal-residue-ideal.totum.py).
 
 **Status: reduced.** The construction is written and the five consequences the task asks for
 are read off one object. The algebraic core is checked by the program (22 theorems, no sorry
@@ -272,18 +272,18 @@ used anywhere.
 
 ## 8. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k5-tie-universal-residue-ideal.chem.py
+    uv run totum three_bodies/leaves/h4-k5-tie-universal-residue-ideal.totum.py
 
 prints
 
     the universal frequency-p residue ideal: 22 theorems checked, 7 read joins open
     ...: not finished (22 theorems; resting 1 on sorry, 14 on assumptions)
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-universal-residue-ideal.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k5-tie-universal-residue-ideal.totum.py
 
 lists exactly NF, OR, ID, AR, W0, H1 and the tie statement. `ruff check` and `ruff format
 --check` pass on the program. The 14 assumptions are the `given(...)` witnesses of the
-nonzero denominators. I did not run `--sorries` on `general_theorem.chem.py`, the full test
+nonzero denominators. I did not run `--sorries` on `general_theorem.totum.py`, the full test
 suite, or the whole-repo ruff; those belong to the final judge.
 
 ## 9. What is open

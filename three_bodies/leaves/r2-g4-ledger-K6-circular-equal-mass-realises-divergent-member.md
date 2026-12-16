@@ -1,7 +1,7 @@
 # r2-g4-ledger-K6: does the equal-mass circular launch realise a divergent member?
 
 Serves `g4-ledger`, kind computation. Program:
-`r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.chem.py`.
+`r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.totum.py`.
 
 **Status: proved-conditional, after a correction.** The leaf as posed asks for form (i) or form (ii).
 Neither is the answer, and the question rests on a decoupling that the true orbit does not have.
@@ -39,10 +39,10 @@ Neither is the answer, and the question rests on a decoupling that the true orbi
 | Legendre generating function, `|P_k| <= 1` on `[-1, 1]`; norm of a symmetric multilinear form equals its sup on the diagonal (Banach 1938) | textbook, recalled, not read. Held as the `sorry` `tide_acceleration_bound`. |
 | python-flint 0.9.0 (arb) | used as software. Its soundness is trusted, not checked (J-val). |
 
-Joins that no chemlean program checks:
+Joins that no totum program checks:
 
 1. **J-val.** The ball enclosures of section 5 come from a Python ball-arithmetic program, stored as text in
-   the `.chem.py`. chemlean does not run it. The method is in section 5.
+   the `.totum.py`. totum does not run it. The method is in section 5.
 2. **J-eq.** The Jacobi form of the equations of motion (section 4).
 3. **J-def.** The margin `u` and the turn come from `LEAF_B.md` and `m2-turn-margin-formula`. A turn
    here is an **apocentre**: `R' = 0` and `R'' <= 0`.
@@ -308,13 +308,13 @@ Consequences for the ledger.
 
 ## 10. Rerun
 
-The `.chem.py` holds `VALIDATED_INTEGRATOR_SOURCE` and `DRIVER_SOURCE` as text. Save them as `val_clean.py`
+The `.totum.py` holds `VALIDATED_INTEGRATOR_SOURCE` and `DRIVER_SOURCE` as text. Save them as `val_clean.py`
 and `drive_r.py` in one folder and run `python3 drive_r.py 17 32 1 8
 40.921480,144.149396,247.377761,350.605909,453.834052` with python-flint 0.9.0. The five turn times are DOP853
 floats, used only to place the brackets. It prints the balls of section 5 and the four signs. It took about
 6 minutes (360 s) on this machine.
 
-`uv run chemlean three_bodies/leaves/r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.chem.py`
+`uv run totum three_bodies/leaves/r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.totum.py`
 reports "not finished (27 theorems; resting 15 on sorry, 10 on assumptions)". `--sorries` lists five:
 `jacobi_split_of_m2`, `tide_bound_T1_of_m2`, `tide_acceleration_bound` (textbook, section 2),
 `the_ball_arithmetic_run_is_sound` (J-val) and `the_far_apocentre_radii_of_one_orbit_stay_bounded` (the open core).

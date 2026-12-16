@@ -4,7 +4,7 @@ Leaf `h4-k9-uc-full-monodromy-module` (serves k9-uc, part of U_b; the
 precise replacement for the r3 leaf's K4, its `arc_variations_are_meromorphic`
 sorry, and its two omitted cases `a > 0` and the arc variations).
 
-Program: [h4-k9-uc-full-monodromy-module.chem.py](h4-k9-uc-full-monodromy-module.chem.py)
+Program: [h4-k9-uc-full-monodromy-module.totum.py](h4-k9-uc-full-monodromy-module.totum.py)
 (exact rational algebra; the analytic joins are named `sorry`s).
 
 **Status: proved-conditional.** The vector space of generating functions at the
@@ -337,10 +337,10 @@ Residuals R1, R2 are not `sorry`s but open cases stated above.
 Run on this file only, on branch `h-polar-leaves`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-full-monodromy-module.chem.py
+$ uv run totum three_bodies/leaves/h4-k9-uc-full-monodromy-module.totum.py
 ... not finished (18 theorems; resting 3 on sorry, 9 on assumptions)   [exit 0]
 
-$ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-full-monodromy-module.chem.py
+$ uv run totum --sorries three_bodies/leaves/h4-k9-uc-full-monodromy-module.totum.py
   ...: second_digit_levels_and_term_list   (S1, K5 lift, read)
   ...: a_positive_rows_are_the_noted_shapes (S2, K4 classification, read)
   ...: fixed_logarithm_is_not_in_the_unknown_span  (rests on the two above)
@@ -350,5 +350,5 @@ $ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-full-monodromy-module.c
 The `9 on assumptions` are the `given` blocks, which are the `U_b` relations
 `(Ub1)`-`(Ub4)`; they are the hypotheses of the exact theorems, not hidden steps.
 Ruff was not required by the task; the program was formatted. No file outside this
-leaf's `.md` and `.chem.py` was written; no round-1/2/3 leaf or note was edited;
+leaf's `.md` and `.totum.py` was written; no round-1/2/3 leaf or note was edited;
 nothing was committed.

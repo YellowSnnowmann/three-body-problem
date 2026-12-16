@@ -9,7 +9,7 @@ three different positive masses. The far body stays the same.
 I read the relevant parts of notes [15](15-b-excursion.md),
 [16](16-b-radial-graph.md), [18](18-b-kepler-mean.md) and 21.
 No paper is used. This is a hand proof for review. The ODE, differentiability,
-volume and limiting arguments are by hand. [b_flight_time](../b_flight_time.chem.py)
+volume and limiting arguments are by hand. [b_flight_time](../b_flight_time.totum.py)
 checks scalar steps for the independent time estimate in section 7.
 It does not check the first variations. All smallness thresholds below
 are existential.

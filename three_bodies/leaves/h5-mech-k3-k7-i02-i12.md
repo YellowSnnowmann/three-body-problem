@@ -1,17 +1,17 @@
 # h5-mech-k3-k7-i02-i12: the |sin| period integral, its subinterval bound, and `u = tau - z`
 
 Serves the two K7-MICRO-LEDGER rows **K7-I02** and **K7-I12**, and the old gap at
-[h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) line 254 — the named sorry
+[h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) line 254 — the named sorry
 `sorry_integral_of_abs_sin_over_a_period` — together with the hand substitution of section 8 of
 [h4-k7-clock-direct-sundman-oscillator](h4-k7-clock-direct-sundman-oscillator.md). The parent use
 is the turn-integral bound `|delta| <= 156.8 lambda` and the integrated-twice bound of that
 section.
 
 **Status: stuck at the machine level; the obligation stays open.** The three claims cannot be
-written as formulas of chemlean at all: the language has no definite-integral term former, no
+written as formulas of totum at all: the language has no definite-integral term former, no
 FTC2, additive-interval, monotonicity or change-of-variables certificate, and no exact sine of a
 variable. The companion program
-[h5-mech-k3-k7-i02-i12.chem.py](h5-mech-k3-k7-i02-i12.chem.py) checks every exact fact the
+[h5-mech-k3-k7-i02-i12.totum.py](h5-mech-k3-k7-i02-i12.totum.py) checks every exact fact the
 language can state (18 theorems; **2** carried as named sorries, 7 conditional on their stated
 `given` hypotheses, 9 resting on nothing but their own numbers; no float). The two unproved
 steps are carried as named sorries with the task's exact statements; the K7-MICRO-LEDGER row
@@ -35,7 +35,7 @@ real numbers. No value is a float, and no decimal approximation is used anywhere
 The K7-MICRO-LEDGER row writes `tau <= 2 pi`, which also admits `tau < 0`; there
 `int_0^tau |sin t| dt = -int_tau^0 |sin t| dt <= 0 <= 4` by J-MONO, so the wider bound holds
 too, but it is not one of the three obligations of this leaf. The old sorry at
-[h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) line 254 states the period
+[h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) line 254 states the period
 integral and, in addition, the bound over *any* interval of length at most `2 pi`; that extra
 clause is a separate statement and is not claimed here. Nothing is dropped silently.
 
@@ -55,7 +55,7 @@ the route.
   form, when `phi` is monotone, `int_a^b f(phi(z)) |phi'(z)| dz = int_{alpha}^{beta} f(u) du`
   over `alpha = min(phi(a), phi(b))`, `beta = max(phi(a), phi(b))`. This is K7-A05.
 * **J-CIRC** — the exact circular values `cos 0 = 1`, `cos pi = -1`, `cos 2 pi = 1`. The first
-  is exact in chemlean; the other two are inexact error balls, so in the program they enter only
+  is exact in totum; the other two are inexact error balls, so in the program they enter only
   as `given`.
 * **J-TRIG** — `sin` and `cos` are continuous on `R`, with `(sin)' = cos` and `(cos)' = -sin`.
 * **J-C1** — `phi(z) = tau - z` is affine, hence `C^1`, with `phi'(z) = -1`.
@@ -63,7 +63,7 @@ the route.
 The mathematical content of the missing certificates is exactly the joins J-FTC2, J-ADD, J-MONO
 and J-COV above, together with the exact circular values of J-CIRC. What is missing is the
 prover's ability to carry those facts, which is not something this leaf may assume as proved;
-section 6 states the certificate that would let chemlean carry them.
+section 6 states the certificate that would let totum carry them.
 
 ## 2. Part (I02a): `int_0^{2 pi} |sin t| dt = 4`
 
@@ -163,7 +163,7 @@ This proves (I12), conditional on J-COV, J-TRIG and J-C1.
 
 ## 5. What the companion program checks
 
-[h5-mech-k3-k7-i02-i12.chem.py](h5-mech-k3-k7-i02-i12.chem.py) reports
+[h5-mech-k3-k7-i02-i12.totum.py](h5-mech-k3-k7-i02-i12.totum.py) reports
 `not finished (18 theorems; resting 2 on sorry, 7 on assumptions)`.
 
 | theorem | what it shows | rests on |
@@ -193,7 +193,7 @@ The three claims are not formulas of the language. The program witnesses each bo
 certificate that would close them has five parts, and all are needed.
 
 1. **A definite-integral term former `int_a^b f`.** An atom is `{"name": ...}`, `{"root": P}` or
-   `{"inverse": P}` (chemlean `certificates.py`, `_read_atoms`); a formula is a polynomial in
+   `{"inverse": P}` (totum `certificates.py`, `_read_atoms`); a formula is a polynomial in
    those. No atom, formula, claim, step or rule introduces an integral. An `integral` atom is
    refused with *"nothing is known of atoms of the kind integral"*. This is K7-A05.
 2. **An FTC2 certificate step.** The step taking `d/dt F = f` on `[a, b]` to
@@ -218,7 +218,7 @@ certificate that would close them has five parts, and all are needed.
 
 The smallest missing rule is thus: an integral atom `int_a^b f`, with certificate steps for
 FTC2, additivity, nonnegative monotonicity, and change of variables, plus exact circle values at
-rational multiples of `pi` and an exact sine of a variable. That is a change to chemlean, with
+rational multiples of `pi` and an exact sine of a variable. That is a change to totum, with
 its part in `certificates.py`, its tests and an ADR, and it must go there as a pull request;
 this leaf may not assume it. Until then K7-I02 and K7-I12 stay open, carried as the two named
 sorries.
@@ -235,6 +235,6 @@ sorries.
 [h4-k7-clock-direct-sundman-oscillator.md](h4-k7-clock-direct-sundman-oscillator.md) (the
 statement, the turn-integral route and the `u = tau - z` substitution) and rows K7-I02 and
 K7-I12 of [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md). Also read:
-[h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) line 254, the old sorry.
+[h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) line 254, the old sorry.
 The classical real-analysis facts of section 1 are standard and are not read from a paper;
 nothing rests on a quotation.

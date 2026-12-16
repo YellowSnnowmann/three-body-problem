@@ -2,7 +2,7 @@
 
 Node b4-s2-tail, group s2-tail (S2 compact encounters and infinite tails). Covers residuals
 s2-tail-r16, r17, r28, r32, r33, r39, r61. Program:
-`b4-s2-tail-b4-finite-turn-margin-no-carry.chem.py` (runs; 17 theorems; `--sorries` lists 6).
+`b4-s2-tail-b4-finite-turn-margin-no-carry.totum.py` (runs; 17 theorems; `--sorries` lists 6).
 
 **Status: reduced.** The lemma is a decision plus an interface, and it is a re-packaging of the
 B4/B5 dichotomy with the switch removed from every consumer. Three things are shown, and one is not.
@@ -245,13 +245,13 @@ sorries, because nothing here depends on it.
 ## 12. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-finite-turn-margin-no-carry.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-finite-turn-margin-no-carry.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-finite-turn-margin-no-carry.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-finite-turn-margin-no-carry.totum.py
 ```
 
 Result: `not finished (17 theorems; resting 6 on sorry, 10 on assumptions)`, no false step.
 `--sorries` lists the six named above. All numbers are exact (`Fraction`); no float is used.
-No test suite and no ruff were run, by instruction. `general_theorem.chem.py` was not touched.
+No test suite and no ruff were run, by instruction. `general_theorem.totum.py` was not touched.
 
 ## 13. Summary
 

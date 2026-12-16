@@ -12,7 +12,7 @@ open reduction, and no missing case. No dynamical assertion is used: the frame a
 explicit functions of the slow variables, and the claim is their regularity. The proof rests on the
 standard real-analysis base of section E -- the Euclidean norm and normalization are `C^9` away
 from zero, `sqrt` is `C^9` on `(0, infinity)`, and a composition of `C^9` maps is `C^9` with the
-chain-rule bound -- which chemlean cannot check (chemlean has no derivatives or limits). By
+chain-rule bound -- which totum cannot check (totum has no derivatives or limits). By
 [H-CLOSURE](H-CLOSURE.md) an unshown analysis base bars strict closure, exactly as it does for the
 other shared joins (5, 13, 14) and for the consumer's own CHART read. The join itself is no longer
 a read join: it is a theorem with a written proof.
@@ -374,7 +374,7 @@ a source of this tree.
   constant. Used only in A.3.
 
 E1 is proved in Lemma B.1; E3 is the chain rule used in B.4; E2 and E4 are standard.
-Chemlean cannot check derivatives, limits or analyticity, so this base is not machine-checked. It is
+Totum cannot check derivatives, limits or analyticity, so this base is not machine-checked. It is
 the same base the consumer's own CHART read and its section 5 regularity already rest on.
 
 ## F. What is proved, and the exact blocker to strict closure
@@ -392,12 +392,12 @@ the same base the consumer's own CHART read and its section 5 regularity already
   dynamical estimate is a premise. The old CHART read join is replaced by a proof; the tree inputs
   that remain are the consumer's own chart inputs, not a new join.
 * **No open reduction:** nothing is reduced to another open obligation.
-* **The exact blocker to `strict_closed`:** E1-E4 are analytic and are not checked by chemlean.
+* **The exact blocker to `strict_closed`:** E1-E4 are analytic and are not checked by totum.
   This is the same analysis-base bar [H-CLOSURE](H-CLOSURE.md) applies to the other shared joins
-  and to the consumer's own chart regularity. No chemlean rule can remove it: the prover works
+  and to the consumer's own chart regularity. No totum rule can remove it: the prover works
   with exact real arithmetic and order, and cannot quantify over analytic functions, derivatives,
   chains of composition, or a limit of a binomial series. Therefore this file does not propose a
-  chemlean PR, a `certificates.py` entry, a test, or an ADR. The right status is `proved` with
+  totum PR, a `certificates.py` entry, a test, or an ADR. The right status is `proved` with
   `strict_closed = false`; the residual is E1-E4, plus the absent independent second-agent check.
 
 A reviewer's remaining questions are exactly two, and neither is a gap in the proof: whether the
@@ -407,8 +407,8 @@ No claim is weakened, no case is dropped, and no consumer is dropped.
 
 ## G. Checks
 
-The companion program [h6-shared-join-2-h-chart-smoothness.chem.py]
-(h6-shared-join-2-h-chart-smoothness.chem.py) checks only finite exact algebra:
+The companion program [h6-shared-join-2-h-chart-smoothness.totum.py]
+(h6-shared-join-2-h-chart-smoothness.totum.py) checks only finite exact algebra:
 
 * the spin-triangle quadratic (A.1) and the positive root (A.2);
 * `q0 = 1 + O(p^2)` written exactly as `(r + p^2 d)^2/r^2 = 1 + (2 p^2 d r + p^4 d^2)/r^2`;
@@ -424,9 +424,9 @@ A to C) on the base E1-E4. No float run is made.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-2-h-chart-smoothness.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-2-h-chart-smoothness.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-2-h-chart-smoothness.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-2-h-chart-smoothness.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-2-h-chart-smoothness.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-2-h-chart-smoothness.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-2-h-chart-smoothness.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-2-h-chart-smoothness.totum.py
 
 Results are reported in the final message. No other file was edited.

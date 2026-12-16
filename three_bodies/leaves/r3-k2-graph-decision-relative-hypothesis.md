@@ -2,7 +2,7 @@
 
 Round 3 leaf, kind reduction. It serves k2-graph. This is the second pass. It replaces the first
 pass, whose findings are kept in section 1. Program:
-[r3-k2-graph-decision-relative-hypothesis.chem.py](r3-k2-graph-decision-relative-hypothesis.chem.py)
+[r3-k2-graph-decision-relative-hypothesis.totum.py](r3-k2-graph-decision-relative-hypothesis.totum.py)
 (24 theorems, 5 `sorry`, all joins about the real map or open statements).
 
 **Verdict: reduced. The lemma as posed is ill-posed. The missing idea is area preservation plus zero
@@ -278,5 +278,5 @@ constant drift (its model is not area preserving), and section 8's (A3') should 
 plus the absolute bound of Lemma C. The sibling exp-small-drift leaf can drop the factor `M` from
 its target `M ||e2|| <= 1/12` once J-area and J-flux are granted.
 
-Run: `uv run chemlean three_bodies/leaves/r3-k2-graph-decision-relative-hypothesis.chem.py` prints
+Run: `uv run totum three_bodies/leaves/r3-k2-graph-decision-relative-hypothesis.totum.py` prints
 "not finished (24 theorems; resting 5 on sorry, 15 on assumptions)". No test suite was run.

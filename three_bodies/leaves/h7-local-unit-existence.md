@@ -9,7 +9,7 @@ Thus B1 remains the obstruction to an unconditional B2-L, and B2, NS, and H7
 remain open.
 
 **Micro-obligation B2-L, `strict_closed = false`:** this is a conditional hand
-proof, not a strict closure. No chemlean program checks the implication or the
+proof, not a strict closure. No totum program checks the implication or the
 commutative algebra below.
 
 ## Joins made by reading (no program checks these)
@@ -19,7 +19,7 @@ commutative algebra below.
    are quoted, not reproved here.
 2. Zariski's lemma, the finite-type dimension formula, faithful flatness of the
    completion of a Noetherian local ring, and the convergent Puiseux theorem
-   are standard external mathematics. No chemlean implementation is assumed.
+   are standard external mathematics. No totum implementation is assumed.
 3. The assertion that each proposed `W` contains all reciprocal coordinates
    needed by its no-arc calculation is a presentation join. It must be checked
    separately for each series variant. Section 6 checks the algebraic transport

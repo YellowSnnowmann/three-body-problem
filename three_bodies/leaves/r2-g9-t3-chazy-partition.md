@@ -4,7 +4,7 @@ Node g9-t3, kind textbook. Status: **proved**, by hand, with Chazy's
 classification **not used**. The statement is true as written, with the
 readings fixed in Section 1. Two textbook steps are named `sorry`s in the
 program. One block of far-body bounds is taken from
-`fact_what_is_left.chem.py` by reading.
+`fact_what_is_left.totum.py` by reading.
 
 ## Joins made by reading, and sources
 
@@ -23,7 +23,7 @@ program. One block of far-body bounds is taken from
   are collisions (Painleve). So "no collision at any t >= 0" means the
   solution exists on [0, infinity). Not used by a program, and not read.
 - J-F. Hand join. The far-body facts of Section 4 are statements of
-  `fact_what_is_left.chem.py`: `the_far_body_is_pulled_between_two_bounds_
+  `fact_what_is_left.totum.py`: `the_far_body_is_pulled_between_two_bounds_
   beyond_an_explicit_size`, `the_far_body_is_pulled_as_by_one_mass`,
   `the_spin_of_the_far_body_is_bounded`, `a_far_body_goes_out_or_turns_back`.
   They are proved there with no `sorry` (I read their statements and
@@ -44,7 +44,7 @@ Sources and whether they were read:
   lands on.
 - `notes/5-is-there-a-method-for-every-start.md`, section 4 (the unique
   close pair argument, a = P / e): read.
-- `three_bodies/general_theorem.chem.py`, `fact_what_is_left.chem.py`
+- `three_bodies/general_theorem.totum.py`, `fact_what_is_left.totum.py`
   (docstrings and the statements named above): read.
 - `r1-parabolic-asymptotics.md`: only its README line was read.
 
@@ -65,7 +65,7 @@ Readings that the statement needs (without them it is vague, not false):
    two stay at bounded distance from each other, and the speed of body k
    relative to the centre of the other two has a limit l > 0. The promise
    X excludes this. This is the reading of "speed to spare" in
-   `general_theorem.chem.py`.
+   `general_theorem.totum.py`.
 3. **Bound pair.** The pair energy E_pair(t) = (mu/2)|r'|^2 - G m_i m_j / r_ij
    is below a negative number from some time on. (It is not constant: the
    far body disturbs the pair.)
@@ -266,7 +266,7 @@ parabolic-elliptic (PE). None of this is used above, and I did not read it.
 Whether Chazy's list is complete (every orbit is in one of the seven) is
 not used. Our (a) is a tautology, and (b) is proved from the equations
 directly. So the repo does not depend on that theorem here, as
-`general_theorem.chem.py` already says: its three kinds rest on no
+`general_theorem.totum.py` already says: its three kinds rest on no
 `sorry`.
 
 ## 8. What this does and does not give the t3 leaf
@@ -284,8 +284,8 @@ directly. So the repo does not depend on that theorem here, as
 
 ## 9. Check
 
-    uv run chemlean three_bodies/leaves/r2-g9-t3-chazy-partition.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r2-g9-t3-chazy-partition.chem.py
+    uv run totum three_bodies/leaves/r2-g9-t3-chazy-partition.totum.py
+    uv run totum --sorries three_bodies/leaves/r2-g9-t3-chazy-partition.totum.py
 
 The program is "not finished": two `sorry`s (J-B and J-C), each a
 textbook step. The inequalities of Steps 4 and 6 and the case split of

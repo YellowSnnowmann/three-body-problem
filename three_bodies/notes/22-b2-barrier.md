@@ -17,10 +17,10 @@ consulted for this argument. Its theorem and the old program's
 `sorry` are not premises here.
 
 The joins to Newtonian motion, the analytic estimates, convergence and
-the separation argument are by hand. [Section](../b2_section.chem.py),
-[iteration](../b2_iteration.chem.py) and [inside](../b2_inside.chem.py)
+the separation argument are by hand. [Section](../b2_section.totum.py),
+[iteration](../b2_iteration.totum.py) and [inside](../b2_inside.totum.py)
 check scalar parts. The numerical enclosures rely on Python integer
-arithmetic, chemlean's elementary function bounds and the implementations
+arithmetic, totum's elementary function bounds and the implementations
 described below. There is no independent proof checker for the whole
 argument. This deals only with mirror motion.
 
@@ -44,7 +44,7 @@ radians as clock, denoting differentiation by a prime. Put
     V_X(W) = W² − 2W − (2/5) W/D.
 
 In V, D² = 1/4 + X²W². The equations in
-[for_ever_fence](../for_ever_fence.chem.py) are
+[for_ever_fence](../for_ever_fence.totum.py) are
 
     W'' = 1 + 1/(20 D³) − W = −∂_W V_X/2,
     y'' = −y + y(1 − D⁻³)/W.
@@ -440,7 +440,7 @@ From the root run
 
 The first command recomputes 20 complex discs, checks all stored fields
 except timing, follows 401 real samples and 62 twist probes, and checks
-the strip estimates. The tests include the three chemlean files.
+the strip estimates. The tests include the three totum files.
 Without `--replay` the script uses the stored discs and takes the
 sample and twist bounds as inputs. It checks input hashes to detect a
 different trial curve or model file. A hash does not validate the math.

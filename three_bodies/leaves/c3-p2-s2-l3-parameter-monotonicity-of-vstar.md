@@ -13,7 +13,7 @@ ill-posed in two other places (section 1). Of the corrected statement (section 2
 - (C) C^1 in eps with slope -(Phi(S)/v*)(1 + O(S^-2)): still conditional on one named
   sorry, C1-eps (section 6). The barrier does not need (C) (section 7).
 
-Program: [the program](c3-p2-s2-l3-parameter-monotonicity-of-vstar.chem.py),
+Program: [the program](c3-p2-s2-l3-parameter-monotonicity-of-vstar.totum.py),
 18 theorems, 1 resting on sorry, 9 under `given` assumptions. `--sorries` lists only
 `the_bootstrap_of_p2_sections_5_and_6_carries_the_extra_parameter_eps` (C1-eps).
 
@@ -328,4 +328,4 @@ So the barrier now needs no smoothness in eps at all. Its input from this lemma 
    push enters. Everything in (A) and (B) rests on them, as P2 does.
 4. H16 (f) for the pushed field (note 16 section 9, not read). Not used here.
 
-Not run, as instructed: ruff, pytest, `general_theorem.chem.py --sorries`.
+Not run, as instructed: ruff, pytest, `general_theorem.totum.py --sorries`.

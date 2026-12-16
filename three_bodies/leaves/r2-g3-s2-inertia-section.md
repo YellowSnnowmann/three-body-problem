@@ -1,7 +1,7 @@
 # Leaf r2-g3-s2-inertia-section: a label-free analytic exit section
 
 Serves node S2 of `LEAF_B.md` (goal g3-s2). Kind: textbook calculus.
-Program: `r2-g3-s2-inertia-section.chem.py` (algebra checked, four named `sorry`s).
+Program: `r2-g3-s2-inertia-section.totum.py` (algebra checked, four named `sorry`s).
 
 **Status (checked adversarially: one error in section 6 corrected, the rest sound): proved in parts (a), (b), (c), (d) up to the textbook joins below, with one
 false side claim corrected and one hand join left open.**
@@ -35,7 +35,7 @@ Joins checked by no program (hand joins):
 
 Sources read: `s2-transversal-exit-section.md` (read in full). `s2-hysteresis-dwell-time.md`
 (header only, read here; its section 3 was not needed). `LEAF_B.md` and
-`leaves/README.md` (read). `the_end_state.chem.py` and `fact_what_is_left.chem.py`
+`leaves/README.md` (read). `the_end_state.totum.py` and `fact_what_is_left.totum.py`
 (grep for S1 only, not read in full). No paper was used. Nothing here is a float run.
 
 ## Setting

@@ -7,7 +7,7 @@ arithmetic lemma; prove the exact non-circular statement with all cases."
 
 This leaf judges the three attempts [a1](b6-focus-r-claim-w-a1.md),
 [a2](b6-focus-r-claim-w-a2.md), [a3](b6-focus-r-claim-w-a3.md) and keeps the strongest sound
-route. Program: [the checks](b6-focus-r-claim-w.chem.py), 29 exact theorems, no `sorry`, no
+route. Program: [the checks](b6-focus-r-claim-w.totum.py), 29 exact theorems, no `sorry`, no
 float, ruff and format clean.
 
 **Status: Claim W is open. Node R is not closed. `strict_closed = false`.** There is no proof
@@ -242,7 +242,7 @@ exactly what the exclusion forbids. That is why the child is the route target.
 
 ## 4. What the canonical program checks
 
-`uv run chemlean three_bodies/leaves/b6-focus-r-claim-w.chem.py`:
+`uv run totum three_bodies/leaves/b6-focus-r-claim-w.totum.py`:
 
 ```text
 b6-focus-r-claim-w: exact scalar and exponent arithmetic only; the verdict is by hand.  Claim W
@@ -251,7 +251,7 @@ C(H,D) and under its hypotheses, the child's approximant is incompatible with th
 tail; without that exclusion W is a Diophantine condition on tau, generically false at degree
 one, undecided at degree >= 2.  This program checks no orbit and no note 132, and does not
 refute W.  No sorry.
-three_bodies/leaves/b6-focus-r-claim-w.chem.py: ok (29 theorems; resting 21 on assumptions)
+three_bodies/leaves/b6-focus-r-claim-w.totum.py: ok (29 theorems; resting 21 on assumptions)
 ```
 
 `--sorries` prints the same line and lists **no** `sorry`: the program has no dynamical claim
@@ -260,7 +260,7 @@ scalar arithmetic, not gaps in W. The program checks only the exponent and scala
 above; it does not encode the record, note 132, or the departure, and it is **not** a formal
 refutation of W. `ruff check` says `All checks passed!`; `ruff format --check` says already
 formatted. No float is used: concrete numbers are exact `Fraction`s and every other claim is
-linear exponent arithmetic on unknowns. `general_theorem.chem.py --sorries` was not run: no file
+linear exponent arithmetic on unknowns. `general_theorem.totum.py --sorries` was not run: no file
 it depends on changed.
 
 ## 5. Sources, read status, joins
@@ -316,6 +316,6 @@ Joins made by reading, not checked by any program:
   hand joins B4 (note 132), J7 (the tail quantifier), B5 (existence), B6 (circular case P).
   `strict_closed = false`.
 
-No other leaf or proof was edited; no chemlean source was changed; only this leaf's two files
+No other leaf or proof was edited; no totum source was changed; only this leaf's two files
 were committed, on branch `leaf-b-leaves`. The exact claim is unchanged: nothing below widens a
 bound, drops a case, or moves W to an easier exponent to make it pass.

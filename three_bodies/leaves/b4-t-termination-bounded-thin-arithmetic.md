@@ -2,7 +2,7 @@
 
 Serves node **T3** of [LEAF_B.md](../../LEAF_B.md) ("coverage of every remaining rational
 input": the bounded class and the arithmetic of thin sets). Kind: new math. Program:
-[b4-t-termination-bounded-thin-arithmetic.chem.py](b4-t-termination-bounded-thin-arithmetic.chem.py).
+[b4-t-termination-bounded-thin-arithmetic.totum.py](b4-t-termination-bounded-thin-arithmetic.totum.py).
 
 Inventory residuals covered: **t-termination-r25** (S3 to S6, the bounded-class and hardness
 alternatives), **t-termination-r26** (the corrected zero-measure / thin-set sentence),
@@ -296,13 +296,13 @@ decided.**
 
 ## 9. Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-t-termination-bounded-thin-arithmetic.chem.py`:
+* `uv run totum three_bodies/leaves/b4-t-termination-bounded-thin-arithmetic.totum.py`:
   `not finished (32 theorems; resting 18 on sorry)`, exit 0, no theorem reported false. The 14
   non-`sorry` theorems are exact: the closure-system model of R1 (3), the grid lemma and the
   open-region Zariski instance (2), the quarter turn (1), the Euler start (3), the constant-slab
   and escaping-family facts (2), the ternary obstruction and the four-squares instance (2), the
   single-cycle model (1).
-* `uv run chemlean --sorries` on the same file lists the 18: the 6 joins (`J1` to `J6`) and the
+* `uv run totum --sorries` on the same file lists the 18: the 6 joins (`J1` to `J6`) and the
   11 open pieces (`s3i_exact_slice_box_equality`, `s3ii_compact_darboux_core`,
   `s4_B_hard_relative_to_X`, `s5_rational_b_start_outside_interior`,
   `s6_interior_rationals_recursively_enumerable`, `k1_k2_k3_k5_uniform_bound_and_core`,
@@ -311,5 +311,5 @@ decided.**
   `the_bounded_and_thin_cluster_is_open` that waits on all 11.
 * `uv run ruff check` and `uv run ruff format --check` on the program: both pass.
 * Not run here (deferred to the final judge): repo-wide `ruff` and `pytest`, and `--sorries` on
-  `general_theorem.chem.py`. This leaf writes only its own two files, so the general theorem's
+  `general_theorem.totum.py`. This leaf writes only its own two files, so the general theorem's
   sorry list is unchanged.

@@ -33,7 +33,7 @@ I read the averaging and orbit arguments of
 [notes 52](52-b-averaging.md), [53](53-b-nested-time.md),
 [55](55-b-resonant-drift.md) and 57. No external paper is used.
 [b_velocity_curve](../b_velocity_curve.py) generates rational
-inputs. [Its chemlean companion](../b_velocity_curve.chem.py)
+inputs. [Its totum companion](../b_velocity_curve.totum.py)
 checks scalar identities and strict comparisons. The joins to
 the physical equations, analytic changes, differentiated
 limits, measure estimate and rational count are by hand.
@@ -245,6 +245,6 @@ finite test for fractions to an infinite one. A given fraction
 can be among the exceptions at every larger Q.
 
 ~~~sh
-uv run chemlean --evidence three_bodies/b_velocity_curve.chem.py
+uv run totum --evidence three_bodies/b_velocity_curve.totum.py
 uv run pytest tests/test_b_velocity_curve.py
 ~~~

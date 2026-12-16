@@ -2,7 +2,7 @@
 
 Leaf `h4-k9-uc-arithmetic-descent-carry` (serves k9-uc and H774). Kind:
 reduction/assembly. Program:
-[h4-k9-uc-arithmetic-descent-carry.chem.py](h4-k9-uc-arithmetic-descent-carry.chem.py)
+[h4-k9-uc-arithmetic-descent-carry.totum.py](h4-k9-uc-arithmetic-descent-carry.totum.py)
 (20 theorems, no false claim; three named `sorry` inside one assembly theorem;
 the new first-digit theorems are pure polynomial identities, mutation-checked).
 
@@ -418,31 +418,31 @@ Residuals outside the lemma:
 Checks run (branch `h-polar-leaves`):
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.chem.py
+$ uv run totum three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.totum.py
 First-digit identity forces exact U_b (equal weights and n^2 = l^2); U_b
 closed-range algebra, apsidal degeneracy and the conditional zero-loss
 bookkeeping checked
-three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.chem.py: not finished
+three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.totum.py: not finished
 (20 theorems; resting 1 on sorry, 17 on assumptions)   [exit 0]
 
-$ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.chem.py
+$ uv run totum --sorries three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.totum.py
 <same line> and exactly three "to show:" entries: S1, S2, S3, all on theorem
 'arithmetic_descent_carry'.
 
-$ uv run ruff check three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.chem.py
+$ uv run ruff check three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.totum.py
 All checks passed!
-$ uv run ruff format --check three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.chem.py
+$ uv run ruff format --check three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.totum.py
 1 file already formatted
 ```
 
 Mutation checks: flipping the odd-part sign to `(alpha_+ + alpha_-)`, changing the
 collapse correction `8` to `4`, changing Proposition 3's conclusion to
 `alpha_+ = -alpha_-`, and changing Proposition 4's conclusion to `l^2 = 2n^2` are
-each rejected by `chemlean` with a counterexample. So the new first-digit theorems
+each rejected by `totum` with a counterexample. So the new first-digit theorems
 are genuinely checked. The `17 on assumptions` are the `given` blocks (the `U_b`
 relations, the family floors, the const-condition evaluations and the reciprocal
 bounds), not hidden steps. I did not run pytest or `--sorries` on
-`general_theorem.chem.py`; those belong to the final judge. I wrote only the two
+`general_theorem.totum.py`; those belong to the final judge. I wrote only the two
 files of this leaf; no round-1/2/3 leaf, no note and no other worktree was edited.
 Nothing was committed.
 

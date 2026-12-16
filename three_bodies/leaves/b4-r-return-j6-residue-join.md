@@ -21,7 +21,7 @@ Section 8 gives the precise obstruction to closing it here. **No step here
 decides a rational start, and none closes node R or M0.** This is an asymptotic
 arithmetic exclusion, not RETURN and not a radius bound.
 
-Files: this note and `b4-r-return-j6-residue-join.chem.py` (31 theorems;
+Files: this note and `b4-r-return-j6-residue-join.totum.py` (31 theorems;
 `--sorries` lists the seven gaps of section 8).
 
 ## 0. Joins by reading, and sources
@@ -338,12 +338,12 @@ constant point `mod p`. Read; the sign/reflection count is by hand.
 
 ## 7. Program results, exactly
 
-Command: `uv run chemlean three_bodies/leaves/b4-r-return-j6-residue-join.chem.py`.
+Command: `uv run totum three_bodies/leaves/b4-r-return-j6-residue-join.totum.py`.
 
-    b4-r-return-j6-residue-join.chem.py: not finished
+    b4-r-return-j6-residue-join.totum.py: not finished
       (31 theorems; resting 11 on sorry, 5 on assumptions)
 
-`uv run chemlean --sorries` on the same file lists seven named gaps:
+`uv run totum --sorries` on the same file lists seven named gaps:
 
 1. `bounded_denominators_of_the_directing_data` (J6a, note 74 section 6, read);
 2. `the_residue_formula_holds_for_every_prime_above_the_bound` (S5 = J6's real
@@ -373,12 +373,12 @@ including the sign correction of section 4. The count, the matrix and norm steps
 and the polynomial layer of the residue derivation are checked.
 
 **What is read, and why `strict_closed` fails.** J6's mathematical content is
-exactly the two named inputs, and neither is fully machine-checkable in chemlean:
+exactly the two named inputs, and neither is fully machine-checkable in totum:
 
 - **S5** is a derivation in the Poisson algebra of formal series (the normal
-  form of notes 122-128). chemlean proves scalar and polynomial identities and
+  form of notes 122-128). totum proves scalar and polynomial identities and
   finite arithmetic; it cannot express the split/primitive/bracket recursion that
-  produces the residue, so S5 cannot be re-derived in a `*.chem.py`. What the
+  produces the residue, so S5 cannot be re-derived in a `*.totum.py`. What the
   program *does* check is S5's uniformity core — the order count of section 3.3,
   which is the part whose proof could in principle depend on `p` — and its
   polynomial ingredients, at many primes. That is strong support for S5 but not
@@ -400,10 +400,10 @@ identities, re-checked here at many primes, and the Frobenius power
 that is not a general identity is the order count together with the
 identification of the Lie/Darboux series with it. The count is machine-checked;
 what blocks strict closure is precisely (i) that identification (a normal-form
-computation outside chemlean's language) and (ii) the unread deep theorems
-S1-S3. No `*.chem.py` here can close J6 — the status stays
+computation outside totum's language) and (ii) the unread deep theorems
+S1-S3. No `*.totum.py` here can close J6 — the status stays
 `proved-conditional` until either S5 is formalised as a new proof rule in
-chemlean (a separate PR) or the residue route is replaced.
+totum (a separate PR) or the residue route is replaced.
 
 **Consequences for R and M0.** The residue theorem is cofinite, hence
 density-one, which is what the trace argument needs. But this is an asymptotic
@@ -416,7 +416,7 @@ which is open in space; J6 does not alter that.
 
 ## 9. Smaller statements left
 
-1. Formalise S5 (the normal form) as a chemlean proof rule, so the residue
+1. Formalise S5 (the normal form) as a totum proof rule, so the residue
    identity is machine-checked rather than re-checked ingredient by ingredient.
 2. Prove S1, S2, S3 (quoted; nothing rests on their proofs except their
    statements).

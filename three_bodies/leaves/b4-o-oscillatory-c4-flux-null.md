@@ -2,7 +2,7 @@
 
 Serves the o-oscillatory group (O1, O2, O3) of [LEAF_B.md](../../LEAF_B.md); residual ID
 `o-oscillatory-r14` ("flux measure; o1/o2 hand joins"). Kind: measure bookkeeping (textbook).
-Files: this note and [`b4-o-oscillatory-c4-flux-null.chem.py`](b4-o-oscillatory-c4-flux-null.chem.py).
+Files: this note and [`b4-o-oscillatory-c4-flux-null.totum.py`](b4-o-oscillatory-c4-flux-null.totum.py).
 
 Status: **proved-conditional**, and it stays `proved-conditional` (see section 10 for why this is
 forced). The three measure facts that [r2-g8-o-rational-start-in-N](r2-g8-o-rational-start-in-N.md)
@@ -36,7 +36,7 @@ pass does not restate that; it makes four changes and one verdict.
   **backward** image of `N`, not the forward image, and the proof is stated for the correct direction.
 - **Verdict.** The lemma cannot be strictly closed in this repository. The two primitive inputs are
   theorems of real analysis (a symplectic flux measure on a C^1 manifold; C^1 dependence of an ODE
-  flow) and chemlean has no formalization of manifolds, differential forms, or measure
+  flow) and totum has no formalization of manifolds, differential forms, or measure
   (`docs/specs/language.md`: it decides exact arithmetic and its own algebra). Section 10 states the
   obstruction exactly and says which side it blocks.
 
@@ -143,7 +143,7 @@ So `mu(V_B) = 0` for all `B` and `mu(N) = mu(union_B V_B) = 0`. A set with an in
 positive `mu` wherever `mu` charges open sets, so `N` has none. `square`
 
 Lemma A is a hand theorem, proved in full here. The program checks its three arithmetic steps
-(section 3 of the `.chem.py`).
+(section 3 of the `.totum.py`).
 
 ## 4. Injectivity of the first-return map (INJ; proved in full)
 
@@ -163,7 +163,7 @@ whose orbit returns to `{M <= 2}` infinitely often, so Lemma A's disjointness st
 ## 5. The two primitive inputs
 
 Everything in sections 6 and 7 other than Lemma A and Lemma B rests on exactly two facts, both
-standard analysis, neither expressible in chemlean.
+standard analysis, neither expressible in totum.
 
 - **[Flux] (a finite invariant flux measure on the section).** On the reduced shell `S` the
   restricted symplectic form `sigma` has kernel `span(X)`; on the transverse section `Sigma` the
@@ -301,7 +301,7 @@ analysis:
   form on a relatively compact set.
 - [Reg] asserts C^1 dependence of the solution of a smooth ODE on the initial condition.
 
-chemlean decides exact arithmetic and the algebra of its own primitives (`docs/specs/language.md`); it
+totum decides exact arithmetic and the algebra of its own primitives (`docs/specs/language.md`); it
 has no theory of manifolds, differential forms, or measure. **No program in this repository can check
 [Flux] or [Reg]**, so every step that uses them is a join by reading, and the "no read-only join"
 clause of strict closure fails. The same ceiling applies to the sibling `b4-o-oscillatory-arithmetic-
@@ -311,8 +311,8 @@ The obstruction is on the formalization side, not on the mathematical side: Theo
 theorem, and its combinatorial core (Lemma A, Lemma B, Corollaries E, F, Theorem G) is proved in full.
 Strict closure would need one of
 
-- (a) an in-repo derivation of [Flux] and [Reg] from chemlean's primitives — none exists, and building
-  a measure/flow theory in chemlean is a new proof rule, i.e. a separate chemlean PR, out of scope
+- (a) an in-repo derivation of [Flux] and [Reg] from totum's primitives — none exists, and building
+  a measure/flow theory in totum is a new proof rule, i.e. a separate totum PR, out of scope
   here (`CLAUDE.md`); or
 - (b) a proof of Theorem C that avoids measures and manifolds entirely, using only exact arithmetic.
   The recurrence argument in Lemma A is measure-theoretic at its heart (a finite invariant measure is
@@ -355,9 +355,9 @@ Consistency check, not used in the proof: the classical statement that the oscil
 Lebesgue measure zero (Alekseev, Sitnikov, Chazy). I did **not** read those sources; the argument is
 self-contained given Lemma A, Lemma B, [Flux], [Reg] and does not rest on the recollection.
 
-Checks run (exact; see the `.chem.py` header for what each covers):
+Checks run (exact; see the `.totum.py` header for what each covers):
 
-- `uv run chemlean three_bodies/leaves/b4-o-oscillatory-c4-flux-null.chem.py` -> `ok`.
-- `uv run chemlean --sorries ...` -> same line; **no `sorry`**.
+- `uv run totum three_bodies/leaves/b4-o-oscillatory-c4-flux-null.totum.py` -> `ok`.
+- `uv run totum --sorries ...` -> same line; **no `sorry`**.
 - `uv run ruff check` and `uv run ruff format --check` on the program -> clean.
-- `general_theorem.chem.py` untouched; its one `sorry` `what_is_left_is_open` is unchanged.
+- `general_theorem.totum.py` untouched; its one `sorry` `what_is_left_is_open` is unchanged.

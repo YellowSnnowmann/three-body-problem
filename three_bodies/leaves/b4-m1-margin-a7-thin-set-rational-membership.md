@@ -4,8 +4,8 @@ Group `m1-margin`; inventory residuals **m1-margin-r7** ("rational points of `T_
 **m1-margin-r45** ("non-open invariant set") of `B-NONH-AUDIT.md` section 6. Serves node M1 of
 [LEAF_B.md](../../LEAF_B.md) outside subtree H and the parent `what_is_left_is_open` through node D.
 Kind: new-mathematics. Program:
-[b4-m1-margin-a7-thin-set-rational-membership.chem.py](b4-m1-margin-a7-thin-set-rational-membership.chem.py)
-(`uv run chemlean FILE`: 18 theorems, 6 resting on a named `sorry`, 12 exact and passing;
+[b4-m1-margin-a7-thin-set-rational-membership.totum.py](b4-m1-margin-a7-thin-set-rational-membership.totum.py)
+(`uv run totum FILE`: 18 theorems, 6 resting on a named `sorry`, 12 exact and passing;
 `--sorries` lists the six).
 
 **Status: reduced, with four new exact theorems and a sharpened obstruction.** Round 1 separated
@@ -56,7 +56,7 @@ open statements they are. `strict_closed = false`.
 | [b4-m1-margin-positive-03-tail-pivot.md](b4-m1-margin-positive-03-tail-pivot.md) | **read in full.** The pivot P (`R(d,S1) ∩ Q^8 ⊆ H`); Theorem 1 (homographic floor is a finite exact test); the Cantor remark. |
 | [b4-m1-margin-positive-09-tangency-mod.md](b4-m1-margin-positive-09-tangency-mod.md) | **read in full.** TD-1/TD-2 (rational `T_d` points), TD-3 (rigid, no excursion), TD-4 (the reduction). |
 | [b4-m1-margin-positive-01-compact-trichotomy.md](b4-m1-margin-positive-01-compact-trichotomy.md), [b4-m1-margin-positive-10-polar-interface.md](b4-m1-margin-positive-10-polar-interface.md), [c1-b4](c1-b4-isosceles-section-map-and-twist-near-escape.md), [c1-b6](c1-b6-isosceles-coverage-limits.md) | **read** (header, verdict, cited sections). |
-| `three_bodies/general_theorem.chem.py` | **read** (header and the "no two bodies come within d" wording). |
+| `three_bodies/general_theorem.totum.py` | **read** (header and the "no two bodies come within d" wording). |
 | Guardia, Martin, Paradela, Seara, arXiv:2207.14351 (GMPS); Figueras, Haro, Luque, arXiv:1601.00084 (FHL); Moeckel; Bruns/Poincare; Herman | **quoted, not read.** Named only where the open items live. Nothing rests on them. |
 | Wintner/Saari (central configurations); Picard-Lindeloef; Weierstrass; Bolzano-Weierstrass; Heine-Borel | textbook, **recalled, not read from a text.** |
 
@@ -310,12 +310,12 @@ committed.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run ruff check three_bodies/leaves/b4-m1-margin-a7-thin-set-rational-membership.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-a7-thin-set-rational-membership.chem.py
-uv run chemlean three_bodies/leaves/b4-m1-margin-a7-thin-set-rational-membership.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-a7-thin-set-rational-membership.chem.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-a7-thin-set-rational-membership.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-a7-thin-set-rational-membership.totum.py
+uv run totum three_bodies/leaves/b4-m1-margin-a7-thin-set-rational-membership.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-a7-thin-set-rational-membership.totum.py
 ```
 
-Results: `ruff` clean; `format --check` clean. `chemlean` prints the `@main` line and
+Results: `ruff` clean; `format --check` clean. `totum` prints the `@main` line and
 `not finished (18 theorems; resting 6 on sorry)`. `--sorries` lists exactly the six named inputs
-above. `general_theorem.chem.py` was not touched, so its sorry list is unchanged (not re-run here).
+above. `general_theorem.totum.py` was not touched, so its sorry list is unchanged (not re-run here).

@@ -3,8 +3,8 @@
 Lemma of k9-uc (serves U_b under H7 and note 187). Kind: computation plus hand
 argument.
 
-Program: [h4-k9-uc-finite-pole-obstruction.chem.py](h4-k9-uc-finite-pole-obstruction.chem.py).
-`uv run chemlean` says "not finished (3 assertions, 14 theorems; resting 5 on
+Program: [h4-k9-uc-finite-pole-obstruction.totum.py](h4-k9-uc-finite-pole-obstruction.totum.py).
+`uv run totum` says "not finished (3 assertions, 14 theorems; resting 5 on
 sorry, 3 on assumptions)". `--sorries` lists exactly the five named steps of
 section 7. Exact arithmetic only. No float run.
 
@@ -284,9 +284,9 @@ example values in the positivity steps, and the level identity), matching the
 ## 8. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k9-uc-finite-pole-obstruction.chem.py
+uv run totum three_bodies/leaves/h4-k9-uc-finite-pole-obstruction.totum.py
   => not finished (3 assertions, 14 theorems; resting 5 on sorry, 3 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-finite-pole-obstruction.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k9-uc-finite-pole-obstruction.totum.py
   => lists exactly the five sorries 1 to 5 above.
 ```
 
@@ -295,13 +295,13 @@ coefficient `-105 N1 n^4` and `105 c M_(p+4) n^4 N1`; the U_b bounds
 `n^2 <= 1/2`, `N1^2 >= 1/2`; the mass-moment reduction on examples; the free
 column's pole 3; the exhaustive `Delta <= 10` enumeration (ranked as in the
 cited leaf); and the level identity `N(j)+4 = N(j+1)+1`. Full-repo checks
-(ruff, pytest, `--sorries` on `general_theorem.chem.py`) belong to the final
+(ruff, pytest, `--sorries` on `general_theorem.totum.py`) belong to the final
 judge and were not run.
 
 ## 9. Files and non-edits
 
-Wrote only this file and its `.chem.py`. Did not edit any round-1, round-2 or
-round-3 leaf, the notes, chemlean, or `general_theorem.chem.py`. The parent
+Wrote only this file and its `.totum.py`. Did not edit any round-1, round-2 or
+round-3 leaf, the notes, totum, or `general_theorem.totum.py`. The parent
 `r2-g6b-ub-seventh-pole-nonvanishing` still carries its stale "V4 is a sorry"
 line and lacks O7; `r2-g6b-order-seven-row` lacks O7 and the Delta-9 rows.
 Those corrections belong to those files' owners, not to this leaf.

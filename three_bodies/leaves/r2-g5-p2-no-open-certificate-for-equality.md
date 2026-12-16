@@ -6,7 +6,7 @@ rests on H16 (d), (e) and on Theorem A of
 [p2-equality-is-stable-manifold](p2-equality-is-stable-manifold.md), which rest on
 note 16 (hand proof, needs review). One clause of the statement as given is ill-posed
 for the global reading and is corrected in section 0.
-Exact toy checks: [the program](r2-g5-p2-no-open-certificate-for-equality.chem.py)
+Exact toy checks: [the program](r2-g5-p2-no-open-certificate-for-equality.totum.py)
 (7 theorems, 4 checked, 3 named sorries).
 
 ## Joins by reading, and sources

@@ -5,8 +5,8 @@ and 4) is proved by hand and rests on nothing cited. The dynamical facts in sect
 cited, not read, and nothing in the impossibility claim rests on them. Two parts of the
 statement as given are wrong or too strong; section 1 says which.
 
-Files: this note and `r7-soft-exclusion-impossible.chem.py`
-(`uv run chemlean --sorries` lists 3 named sorries: one standard fact, two cited facts).
+Files: this note and `r7-soft-exclusion-impossible.totum.py`
+(`uv run totum --sorries` lists 3 named sorries: one standard fact, two cited facts).
 
 ## Joins by reading, and sources
 

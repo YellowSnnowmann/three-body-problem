@@ -26,7 +26,7 @@ This is a proposed hand proof. I read the one-form calculation
 of [note 20](20-b-passage.md), the averaging and elliptic
 estimates of [notes 52](52-b-averaging.md) and 53, and use
 the local lemma of [note 56](56-b-resonance.md).
-No external paper is used. [b_resonant_drift](../b_resonant_drift.chem.py)
+No external paper is used. [b_resonant_drift](../b_resonant_drift.totum.py)
 checks scalar identities. The analytic coordinates, reductions,
 estimates, geometry and joins to the local lemma and physical
 trajectories are by hand. Constants are existential. No
@@ -108,7 +108,7 @@ Solve for w = Z(L,P,U) by the same argument. Then
     F(L,P,Z,g) = U + O(ε²),
     Z = (p+q U²)/|C|³ + 3ε U(p+q U²)/(C |C|³) + O(ε²).      (2)
 
-Use the coefficient identity in the chemlean file with
+Use the coefficient identity in the totum file with
 y = |C| and signed input sign(C) U. The term through order
 ε has no g dependence, so
 both inversions differ by O(ε²) from the inversions using
@@ -224,7 +224,7 @@ gradient bound imply
 
 Expand to third order along v with remainder O(t⁴).
 The three-by-three matrix with rows (i,i²/2,i³/6) is
-invertible by the difference identities in the chemlean
+invertible by the difference identities in the totum
 file. Thus for j = 1,2,3,
 
     |∂ᵥʲ H₀(p)| ≤ C₃ (Q⁻¹⁰⁰+t⁴)/tʲ ≤ C₄ Q⁻¹².

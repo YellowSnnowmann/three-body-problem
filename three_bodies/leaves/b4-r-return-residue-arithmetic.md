@@ -14,7 +14,7 @@ three analytic steps (note 127 general `p`, note 128 sections 4-5, note 177
 the excess-one half) that are read or hand-argued but not machine-checked.
 **No step here decides a rational start, and none closes node R or M0.**
 
-Files: this note and `b4-r-return-residue-arithmetic.chem.py` (22 theorems;
+Files: this note and `b4-r-return-residue-arithmetic.totum.py` (22 theorems;
 `--sorries` lists the six gaps of section 8).
 
 ## 0. Joins by reading, and sources
@@ -240,9 +240,9 @@ constant point mod `p`. Read; the sign/reflection count is by hand (gap `S6`).
 
 ## 8. Program results, exactly
 
-Command: `uv run chemlean three_bodies/leaves/b4-r-return-residue-arithmetic.chem.py`.
+Command: `uv run totum three_bodies/leaves/b4-r-return-residue-arithmetic.totum.py`.
 
-    b4-r-return-residue-arithmetic.chem.py: not finished
+    b4-r-return-residue-arithmetic.totum.py: not finished
       (22 theorems; resting 9 on sorry, 5 on assumptions)
 
 `--sorries` lists six named gaps, `sorries` in this note's numbering:

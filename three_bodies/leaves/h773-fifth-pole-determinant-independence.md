@@ -4,7 +4,7 @@ Serves H771 to H773. Kind: computation. Result: **proved, given the joins
 below** (reviewed; joins 4 and 5 added). The determinant step is shown by a program. The span step and the
 transfer to Taylor data at u = 0 and to large primes are shown by hand, below,
 and are standard linear algebra. Program:
-[the chemlean file](h773-fifth-pole-determinant-independence.chem.py).
+[the totum file](h773-fifth-pole-determinant-independence.totum.py).
 
 ## Joins made by reading (no program checks these)
 
@@ -37,7 +37,7 @@ and are standard linear algebra. Program:
 | Source | Status |
 | --- | --- |
 | Note 187 section 4 and section 2 | read |
-| `b_apsidal_reflection.chem.py` (determinant theorems) | read, not run; its two determinant theorems are redone here |
+| `b_apsidal_reflection.totum.py` (determinant theorems) | read, not run; its two determinant theorems are redone here |
 | Notes 129 (4) and 130 | not read, cited by 187; nothing here rests on them beyond join 1 |
 | Cramer's rule, finite bad primes | textbook, used as stated in section 5 |
 
@@ -78,7 +78,7 @@ equations (A = a1+i·a2, C = c1+i·c2):
 **Claim D.** If nl ≠ 0 and n² ≠ l², then Q_i = Q_−i = 0 forces A = C = 0.
 Hence, as A, C are not both zero, **at least one** of Q_i, Q_−i is nonzero.
 (This is a little stronger than 187 needs: A ≠ 0 and C ≠ 0 separately are not
-used. Complex numbers are not a chemlean type, so the program works with the
+used. Complex numbers are not a totum type, so the program works with the
 real and imaginary parts. This is a join of presentation, not of substance.)
 
 Scope of the program. It treats n, l (so x, y) as real, since it splits A, C
@@ -174,11 +174,11 @@ sufficiently large selected prime.
 
 ## 7. What is not shown by a program
 
-The chemlean file has one `sorry`, named
+The totum file has one `sorry`, named
 `taylor_functionals_separate_span_from_F6`. It stands for sections 4 to 6
-above. Those are shown here by hand, without gaps, but chemlean has no
+above. Those are shown here by hand, without gaps, but totum has no
 rational-function or reduction-mod-p step. `--sorries` on this file lists
-only that one. I did not run `--sorries` on `general_theorem.chem.py`, since I
+only that one. I did not run `--sorries` on `general_theorem.totum.py`, since I
 changed no file it uses.
 
 ## 8. Corrections and limits
@@ -197,7 +197,7 @@ changed no file it uses.
 
 ## 9. Feature retry: vectors, integers, series and explicit finite sets
 
-At chemlean `ba63d6b4` I retried the file against vectors and small matrices (ADR 42), whole
+At totum `ba63d6b4` I retried the file against vectors and small matrices (ADR 42), whole
 numbers (ADR 39), series bounds and explicit finite sets (ADRs 40 and 44). Probes and exact
 outputs are in
 [h773-fifth-pole-determinant-independence.ba63d6b4-retry.md](h773-fifth-pole-determinant-independence.ba63d6b4-retry.md).
@@ -218,7 +218,7 @@ outputs are in
 * **Finite sets are written out.** `least`/`greatest` take one list whose length is a Python
   integer. There is no set type, no indexed family of symbolic length, no `forall i < r`.
 
-So the span and mod-`p` step still has no chemlean vocabulary: rational functions, pole orders at
+So the span and mod-`p` step still has no totum vocabulary: rational functions, pole orders at
 `i`, a basis of symbolic length, the Taylor matrix, and prime reduction are all outside the
 language. The `sorry` `taylor_functionals_separate_span_from_F6` stays, and its three joins and
 the analytic and prime-reduction blockers are unchanged. No closure is claimed.

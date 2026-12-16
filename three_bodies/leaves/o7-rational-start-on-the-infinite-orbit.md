@@ -2,8 +2,8 @@
 
 Lemma o7-rational-start-on-the-infinite-orbit. Serves node O3 of `LEAF_B.md` (kind: new-math).
 Status: **reduced, and the statement is corrected.** Not proved, not refuted. The open core is
-named in section 6. The program `o7-rational-start-on-the-infinite-orbit.chem.py` holds only the
-arithmetic piece of section 5. `uv run chemlean` on it reports "not finished" with one named
+named in section 6. The program `o7-rational-start-on-the-infinite-orbit.totum.py` holds only the
+arithmetic piece of section 5. `uv run totum` on it reports "not finished" with one named
 sorry (integrality of a whole number). It is not a proof of anything about the orbit.
 
 ## Joins made by reading, and sources
@@ -204,4 +204,4 @@ Liouville test with its denominator bound (Lemma 4, Corollary 5).
 Not shown: that Omega(P) is null, that it is a single point per integer sequence, that any
 rational start lies in it or in Osc, that the hypotheses of note 143 persist off the level.
 Sorries listed by `--sorries` on the program: `nonzero_integer_is_at_least_one` (textbook).
-`--sorries` on `general_theorem.chem.py` was not run (deferred by the task).
+`--sorries` on `general_theorem.totum.py` was not run (deferred by the task).

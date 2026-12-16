@@ -1,7 +1,7 @@
 # r3-k8-topology-two-curves-three-components: two disjoint essential curves cut the cylinder in three
 
 Round 3 leaf of k8-topology. Kind: textbook. Program:
-[r3-k8-topology-two-curves-three-components.chem.py](r3-k8-topology-two-curves-three-components.chem.py).
+[r3-k8-topology-two-curves-three-components.totum.py](r3-k8-topology-two-curves-three-components.totum.py).
 It serves the "region between two curves is connected and compact" step of
 h42 `Claim` step 1, r2-g3-annulus-embedding-extends step 4, and h43 / G4
 (r2-g4-annulus-topology, "missing idea").
@@ -154,7 +154,7 @@ in the closure of U_hi and delta in that of U_lo.)
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r3-k8-topology-two-curves-three-components.chem.py`
+`uv run totum three_bodies/leaves/r3-k8-topology-two-curves-three-components.totum.py`
 prints "not finished (5 theorems; resting 2 on sorry, 3 on assumptions)".
 `--sorries` lists two named sorries:
 
@@ -164,7 +164,7 @@ prints "not finished (5 theorems; resting 2 on sorry, 3 on assumptions)".
 
 The three scalar theorems check only counts (c - 1 = 2 gives c = 3, and 3 - 2 =
 1). The topology is in the words above. `--sorries` on
-`general_theorem.chem.py` was not run; no other file was edited.
+`general_theorem.totum.py` was not run; no other file was edited.
 
 ## What this gives to the other leaves
 

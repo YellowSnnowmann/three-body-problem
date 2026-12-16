@@ -1,9 +1,9 @@
 # CORE-H-k3-twist: the strict judge's verdict on the differentiated twist error
 
 Judge's report on the round-2 core `k3-twist` (the sorry I2), after reading the
-actual h4 and r3/r2 files and running chemlean on every program. Nothing here
+actual h4 and r3/r2 files and running totum on every program. Nothing here
 trusts the workflow JSON; every statement below was checked against the file text
-and the chemlean output.
+and the totum output.
 
 **Repair update, 2026-12-13.** The exact weight-class obligation in
 `h4-k3-twist-ext-poisson-weight-class` is now independently **strict**:
@@ -40,7 +40,7 @@ Five deliverables: (1) the differentiated error of `p^3 omega` and `p^3 T`;
 (2) the decision `O(p^4+p^2 d)` vs `O(p^4/d)`; (3) contract C0 and REM_C8;
 (4) p0-ledger (i) and (ii-b); (5) H64's width exponent and the p0 ledger.
 
-## 2. What is unconditionally established (chemlean-checked algebra + standard hand identities)
+## 2. What is unconditionally established (totum-checked algebra + standard hand identities)
 
 These do **not** rest on a read of a note. They are the honest, reusable core.
 
@@ -206,11 +206,11 @@ a genuine second-agent check of the whole chain; those are separate passes.
 
 ## 7. Checks run
 
-* `uv run chemlean` on all fifteen `h4-k3-twist-*.chem.py` and the eight
-  `r3-k3-twist-*.chem.py`: every program reports `ok` or `not finished
+* `uv run totum` on all fifteen `h4-k3-twist-*.totum.py` and the eight
+  `r3-k3-twist-*.totum.py`: every program reports `ok` or `not finished
   (N theorems; resting M on sorry, K on assumptions)`. **No theorem fails; no
-  chemlean counterexample exists.**
-* `uv run chemlean --sorries` confirms the sorry sets quoted above (e.g.
+  totum counterexample exists.**
+* `uv run totum --sorries` confirms the sorry sets quoted above (e.g.
   `h4-k3-twist-centred-twist-c8` -> `CHART, SIZE-ROWS, AVG-52, KEP-mean, G6`;
   `h4-k3-twist-band-dichotomy` -> `N185-1, CHG, POS, SLOW, N185-4, ETA-SMOOTH, G6`;
   `h4-k3-twist-parent-rebasing` -> 13 sorries including `SHARP-P4`, `PARENT-WRITE`,
@@ -224,5 +224,5 @@ a genuine second-agent check of the whole chain; those are separate passes.
   status/summary sections of the remaining ten h4-k3 leaves and
   `r2-g2-corrected-interface-contract.md`.
 * Not run (belongs to the final judge): full `pytest`, `ruff .`, and `--sorries` on
-  `three_bodies/general_theorem.chem.py`. No float run used as proof. Only this file
+  `three_bodies/general_theorem.totum.py`. No float run used as proof. Only this file
   was written.

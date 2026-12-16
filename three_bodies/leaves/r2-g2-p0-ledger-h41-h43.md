@@ -1,7 +1,7 @@
 # r2: one ledger p0(d) for the smallness conditions in H41 to H43
 
 Lemma `r2-g2-p0-ledger-h41-h43` (serves G2-H41chart, kind computation). Round 2, second attack.
-Program: [r2-g2-p0-ledger-h41-h43.chem.py](r2-g2-p0-ledger-h41-h43.chem.py).
+Program: [r2-g2-p0-ledger-h41-h43.totum.py](r2-g2-p0-ledger-h41-h43.totum.py).
 
 **Status: reduced.** This is sharper than the first attempt. Every exponent that can be shown is at
 most `1/4`. The ledger gives `p0(d) = c d^(1/4)`, given five named sorries. Each sorry is an
@@ -305,12 +305,12 @@ recoverable". This count recovers them, as a derivation (L3) and not a quotation
 
 ## 9. Checks run
 
-    uv run chemlean three_bodies/leaves/r2-g2-p0-ledger-h41-h43.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r2-g2-p0-ledger-h41-h43.chem.py
+    uv run totum three_bodies/leaves/r2-g2-p0-ledger-h41-h43.totum.py
+    uv run totum --sorries three_bodies/leaves/r2-g2-p0-ledger-h41-h43.totum.py
 
 The first prints "not finished (31 theorems; resting 6 on sorry, 26 on assumptions)". No claim fails.
 The six are the five named sorries and the aggregate theorem. The second lists S-cart, CL-fixed,
 TWIST-ERR, K-unif and P-free.
 
-I did not run ruff, the test suite, or `--sorries` on `general_theorem.chem.py`, as the task said. No
+I did not run ruff, the test suite, or `--sorries` on `general_theorem.totum.py`, as the task said. No
 other file was touched. No float run was used. Every number here is exact arithmetic or a read join.

@@ -1,18 +1,22 @@
 # s1: tidal force and potential bounds, for all masses
 
 Node S1, kind computation. Status: **proved by hand, in full, with explicit constants.**
-The program `s1-tidal-force-and-potential-bounds-general.chem.py` checks the scalar algebra
+The program `s1-tidal-force-and-potential-bounds-general.totum.py` checks the scalar algebra
 (polynomial inequalities, mass-fraction facts, constants at theta = 1/2) and, with the vectors
-of chemlean `ba63d6b4`, the two derivative-norm identities as vector computations. The analysis
-is one named sorry there (`taylor_remainder_and_segment_steps`) and is shown here, by hand.
+of totum `ba63d6b4`, the two derivative-norm identities as vector computations. Since
+2026-12-16 it also checks the segment bound of section 3 and `grad_q Phi = T` of section 5. The
+rest of the analysis is two named sorries there, under `taylor_remainder_and_segment_steps`
+(section 8), and is shown here, by hand.
 
 ## Joins made by reading, and sources
 
-- J1. The whole analytic argument (sections 2 to 6) is a hand proof. The sorry stands for it.
-- J2. The `.chem.py` checks `45c^4-18c^2+9 <= 36` and `C3^2+2cC3C2+C2^2 <= 16` on `|c| <= 1`.
+- J1. The analytic argument (sections 2 to 6) is a hand proof. Its two sorries stand for the
+  Taylor remainders (A), (B) and for items 1 to 6; the segment bound and `grad_q Phi = T` are
+  checked (section 8).
+- J2. The `.totum.py` checks `45c^4-18c^2+9 <= 36` and `C3^2+2cC3C2+C2^2 <= 16` on `|c| <= 1`.
   It also writes the vector formulas `d2 = -6c h + (15c^2-3) z` and `d3 = C3 z + C2 h` and checks
   `norm_squared(d2) = 45c^4-18c^2+9` and `norm_squared(d3) = C3^2+2cC3C2+C2^2`. That is a check of
-  the algebra of sections 2 and 3 in chemlean, not a sympy check outside it.
+  the algebra of sections 2 and 3 in totum, not a sympy check outside it.
 - J2b. The vector identities are checked at the representative unit pair `z = e1`,
   `h = (c, sqrt(1-c^2), 0)`, which has `z.h = c`. Two reads remain: that the written `d2`, `d3` are
   `D^2F[h,h]` and `D^3F[h,h,h]/6` (the differentiation and the Gegenbauer expansion, J3 below), and
@@ -20,7 +24,7 @@ is one named sorry there (`taylor_remainder_and_segment_steps`) and is shown her
   rotation invariant. Neither read is machine-checked; the vector identity itself is.
 - J3. The Gegenbauer coefficients `C2 = (15c^2-3)/2`, `C3 = (15c-35c^3)/2` of
   `(1+2ct+t^2)^(-3/2)` (here the argument is `-c`, so signs differ from `C_n^(3/2)(x)`). Standard
-  generating function. A sympy series expansion agreed. Not a chemlean check.
+  generating function. A sympy series expansion agreed. Not a totum check.
 - J4. Taylor's theorem with integral remainder for a smooth map of a real variable.
 - J4b. `r <= a(1+e) < 2 a_hi` is the instantaneous Kepler inequality for the osculating elliptic
   elements of the inner pair (note 87). It is a read join, used only to pick `S0 = 2 a_hi/theta`.
@@ -76,7 +80,7 @@ and `R >= S0`. Write `s = 1 - theta`. Then
    `|Psi* - Psi0| <= (C2/3) r^3/R^4`, `Psi0 = m3 (3 (q.N)^2 - r^2)/(2 R^3)`.
 
 At theta = 1/2: `C1 = 16 m3`, `C2 = 48 m3`, `C2' = 128 m3`, `C3 <= 12 m_tot`, `C4 = 8 m3`,
-`C5 = 48 m3`. (Checked in the `.chem.py`.) All constants are symmetric under relabelling of
+`C5 = 48 m3`. (Checked in the `.totum.py`.) All constants are symmetric under relabelling of
 bodies 1 and 2 (which sends `q -> -q`, `delta -> -delta`). C1 is sharp as theta -> 0: if
 `q || N`, `T0 = 2 m3 q/R^3`.
 
@@ -98,7 +102,7 @@ rho^3. So `||DF(z)|| = 2/rho^3`.
     |D^2F[h,h]|^2 = (9c^2-3)^2 + 36 c^2 (1-c^2) = 45 c^4 - 18 c^2 + 9.
 
 Also `36 - (45c^4 - 18c^2 + 9) = 9 (1-c^2)(5c^2+3) >= 0` for `|c| <= 1`. (Both facts are
-checked in the `.chem.py`. The first is now a vector check: with `z = e1` and
+checked in the `.totum.py`. The first is now a vector check: with `z = e1` and
 `h = (c, sqrt(1-c^2), 0)`, the program forms `d2 = -6c h + (15c^2-3) z` and shows
 `norm_squared(d2) = 45c^4-18c^2+9`.) So `|D^2F(z)[h,h]| <= 6 |h|^2/rho^4`, equality for h || z.
 
@@ -110,7 +114,7 @@ norm over 36 is `C3^2 + 2c C3 C2 + C2^2`, and
 
     16 - (C3^2 + 2c C3 C2 + C2^2) = (5/4)(1-c^2)(35c^4 + 2c^2 + 11) >= 0.
 
-The `.chem.py` now forms `d3 = C3 z + C2 h` at the same representative unit pair and shows
+The `.totum.py` now forms `d3 = C3 z + C2 h` at the same representative unit pair and shows
 `norm_squared(d3) = C3^2 + 2c C3 C2 + C2^2` by `show`, so this norm identity is machine-checked
 too. So `|D^3F(z)[h,h,h]| <= 24 |h|^3/rho^5`. Equality for h || z (`t^-2` has third derivative `-24 t^-5`).
 
@@ -205,22 +209,36 @@ and `psi''(s) = -D^2F(Y + s q)[q,q]`, of norm at most `6 r^2/(sR)^4`. So
 ## 8. Status
 
 Proved (hand), explicit closed-form constants, no restriction on masses or kappa. Machine part:
-the scalar algebra and, since chemlean `ba63d6b4`, the two vector derivative-norm identities at
-the representative unit pair. One named sorry in the `.chem.py`, `taylor_remainder_and_segment_steps`.
+the scalar algebra and, since totum `ba63d6b4`, the two vector derivative-norm identities at
+the representative unit pair. Since 2026-12-16 also the segment bound of section 3 and
+`grad_q Phi = T` of section 5 (below). `taylor_remainder_and_segment_steps` is now the conjunction
+of four pieces, and two named sorries are left in the `.totum.py`.
+
+**Split of `taylor_remainder_and_segment_steps` (2026-12-16).** The four pieces cover the old
+sorry (the Taylor remainders, the segment bound, the potential, the gradient estimate):
+
+| Piece | What | Status |
+| --- | --- | --- |
+| `the_segment_stays_beyond_one_minus_theta_of_R` | `s^2 <= 1`, `|q|^2 <= theta^2 |Y|^2`, `0 < theta < 1` give `|Y + s q| >= (1-theta)|Y|`, for every vector and every such s | checked (totum 0.4.0 and main), from the triangle inequality put in by `where` |
+| `the_tide_is_the_q_gradient_of_the_potential` | for every direction `dq`, the rate of `Phi` as q moves at `dq` is `T.dq` (l1, l2 > 0, both points off the origin) | checked (totum 0.4.0 and main), by `change` |
+| `taylor_remainders_A_and_B_along_the_segment` | (A) and (B) of section 3, with the norms 6 and 24 of section 2 at every point and for every z, h | named sorry |
+| `the_bounds_one_to_six_from_the_remainders` | items 1 to 6 (section 4: item 1 by the integral of `DF` with norm 2, items 2, 2', 3 from (A), (B); section 5: `Psi* = Phi(q,Y) - Phi(0,Y)` and items 4, 6; section 6: item 5) | named sorry |
+
+That the four together give the analytic part is joined by reading (J2 of the program).
 
 **Remaining blocker, non-polynomial and analytic.** The sorry stands for Taylor's theorem with
 integral remainder for the vector-valued map `F(z) = z/|z|^3` on the segment `Y + t h`, the segment
 geometry `|Y + s q| >= (1-theta) R`, the potential `Phi`, and the gradient estimate for `Psi*`.
 `F` is rational and vector-valued, not a polynomial in one unknown, so the `taylor_bound` /
-`mean_value` words cannot express it, and chemlean has no vector-valued Taylor remainder rule or
+`mean_value` words cannot express it, and totum has no vector-valued Taylor remainder rule or
 vector integral. The vectors of `ba63d6b4` check the squared-norm algebra (J2) but not this
 analytic step. See `s1-tidal-force-and-potential-bounds-general.ba63d6b4-retry.md`.
 
-A vectors retry (2026-12-14, chemlean `ba63d6b4`) rewrote the two derivative-norm theorems to
+A vectors retry (2026-12-14, totum `ba63d6b4`) rewrote the two derivative-norm theorems to
 form `d2` and `d3` with `vector` and check their `norm_squared` by `show`. Nothing was removed:
 the theorem count, every hypothesis and every conclusion are unchanged, and the sorry remains.
 
-A taylor-mvt feature retry (2026-12-14, chemlean `6f04e153`) changed nothing. The new feature is
+A taylor-mvt feature retry (2026-12-14, totum `6f04e153`) changed nothing. The new feature is
 for a polynomial in one unknown; the named sorry is the vector-valued Taylor remainder, so the
 feature cannot reach it. See `s1-tidal-force-and-potential-bounds-general.feature-retry.md` for
 the exact command output and the missing pieces.

@@ -1,4 +1,4 @@
-"""Count how many starts of some simple families end at each leaf of the tree in `the_tree.chem.py`.
+"""Count how many starts of some simple families end at each leaf of the tree in `the_tree.totum.py`.
 
 Four families, all of masses and gravity that are exact numbers, each on a grid of cell middles
 (so each start stands for the same area). `n` is the number of cells along each side:
@@ -15,7 +15,7 @@ Four families, all of masses and gravity that are exact numbers, each on a grid 
   which is almost a circle, and a third body of mass 1 at (d, 0) with velocity (0, u). The distance
   d is between 2 and 18, and u is between 0 and 1. Question 9 is about this case.
 
-Every start goes down `the_tree.chem.py` with `walk`. Question 6 runs `fate` for `--steps` steps,
+Every start goes down `the_tree.totum.py` with `walk`. Question 6 runs `fate` for `--steps` steps,
 and gives up on a start after `--seconds` seconds, which is counted apart as "open, out of time".
 What is counted is the leaf, and so what a leaf means is only as good as its theorem: "open" says
 nothing about the start. Run it from the root of the repository:
@@ -44,13 +44,13 @@ LOADED = {}  # What the tree defines. Set before the pool forks, so every proces
 
 def load():
     """Check `three_body_fates` once, and load the other two without running their theorems."""
-    import chemlean.checker as checker
-    from chemlean.library import check_once
+    import totum.checker as checker
+    from totum.library import check_once
 
-    fates = check_once(HERE / "three_body_fates.chem.py")
+    fates = check_once(HERE / "three_body_fates.totum.py")
     if fates.problems:
         raise SystemExit(f"three_body_fates has problems: {fates.problems}")
-    shapes = check_once(HERE / "tree_shapes_that_stay.chem.py")
+    shapes = check_once(HERE / "tree_shapes_that_stay.totum.py")
     if shapes.problems:
         raise SystemExit(f"tree_shapes_that_stay has problems: {shapes.problems}")
     names = {
@@ -58,7 +58,7 @@ def load():
         "tree_shapes_that_stay": SimpleNamespace(**shapes.names),
     }
     for name in ("three_body_ellipsoid", "the_tree"):
-        path = HERE / f"{name}.chem.py"
+        path = HERE / f"{name}.totum.py"
         result = checker.check(path.read_text().split(CUT)[0], str(path))
         if result.problems:
             raise SystemExit(f"{path} has problems: {result.problems}")

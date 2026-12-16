@@ -1,11 +1,11 @@
 # 14. Leaf B for starts that are two nested Kepler ellipses
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) is open for every start
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) is open for every start
 without a symmetry. This note cuts it for one case, the one where hierarchy gives a small number:
 a tight pair i, j, and a far body k going round the pair's middle, the two Kepler ellipses not
 crossing. 65 of the 195 starts that are left are of this kind (`class nested` in
 [`data/kam_for_the_195.csv`](../data/kam_for_the_195.csv), note 9). The program is
-[`b_nested.chem.py`](../b_nested.chem.py), with [`b_nested.py`](../b_nested.py) for the numbers.
+[`b_nested.totum.py`](../b_nested.totum.py), with [`b_nested.py`](../b_nested.py) for the numbers.
 
 **Verdict.**
 
@@ -34,7 +34,7 @@ Tags as in notes 7 to 9: **proved** (by a program here, up to what it says it re
 
 ## 1. The 65
 
-`b_nested.chem.py` prints the table. In short, by `alpha` (the ratio of the sizes of the two
+`b_nested.totum.py` prints the table. In short, by `alpha` (the ratio of the sizes of the two
 ellipses at t = 0, an upper bound):
 
 | | count | of which open (not `leaves` or `hit` in `data/any_start_longer.csv`) |
@@ -200,7 +200,7 @@ excluded is only "not nested now" (130 of the 195, note 9) and the 20 settled st
 ## 7. Which starts look best for a computer-assisted attack
 
 Not a proof of anything: a ranking that uses what B would have to control. The open starts in a
-plane, by kappa (section 2), from `b_nested.chem.py`:
+plane, by kappa (section 2), from `b_nested.totum.py`:
 
 | start | alpha | q | e in | e out | kappa | note |
 | --- | --- | --- | --- | --- | --- | --- |

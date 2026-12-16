@@ -1,7 +1,7 @@
 # Leaf c2-m1-b3: an eccentric binary has a first mean-anomaly harmonic
 
 **Status: proved-conditional, and the statement is corrected (section 1).** Program:
-`c2-m1-b3-eccentric-binary-first-mean-anomaly-harmonic.chem.py` (15 theorems pass; `--sorries`
+`c2-m1-b3-eccentric-binary-first-mean-anomaly-harmonic.totum.py` (15 theorems pass; `--sorries`
 lists 3, named in section 8). Float runs: one scratch run (section 6), marked as evidence. It is
 not in the program.
 

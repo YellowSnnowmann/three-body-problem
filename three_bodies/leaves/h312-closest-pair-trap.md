@@ -6,7 +6,7 @@ into an inequality chain with explicit constants.
 
 **Status: conditional, partly mechanized.** The scalar
 inequalities and the vector inequalities are checked by
-chemlean in [the program](h312-closest-pair-trap.chem.py).
+totum in [the program](h312-closest-pair-trap.totum.py).
 The vector part of J1 (the Jacobi split of the kinetic energy,
 the angular-momentum bound, the centre offset) and J2 (the
 three gap triangle inequalities) are mechanized. Two named
@@ -14,7 +14,7 @@ three gap triangle inequalities) are mechanized. Two named
 formulas with the physical energy and spin, a source join by
 reading; and J3, the persistence of the closest-pair label,
 which needs connectedness and the intermediate value theorem
-and cannot be stated in chemlean. Run `--sorries` to list
+and cannot be stated in totum. Run `--sorries` to list
 them. The prose below is exposition and does not count as a
 machine proof. The lemma is exact (no asymptotics) and needs
 no outside paper.
@@ -36,7 +36,7 @@ no outside paper.
   Mechanized by `gap_triangle`, with the third side the vector
   sum of the other two.
 * J3. Continuity of gaps in time makes the closest-pair label
-  constant. The prose argument is section 5, but chemlean has
+  constant. The prose argument is section 5, but totum has
   no continuity or intermediate-value rule, so this stays a
   named `sorry`. Section 5 records the exact blocker.
 * Units and the definitions of E, L, rho, K, lambda are those of
@@ -224,7 +224,7 @@ An interval is connected, so S = [0,t1]. Pair 12 is closest at
 every time and (iv) applies with r = r12 = g1.
 
 This argument uses that the gaps are continuous and that the
-prefix is connected, so S is both open and closed. chemlean
+prefix is connected, so S is both open and closed. totum
 has no rule for continuity, connectedness, or the intermediate
 value theorem. The feature `hits` proves only that a level
 starting below zero reaches zero at a fixed positive rate
@@ -255,14 +255,14 @@ Those remain in note 184, sections 1 and 2.
 
 ## Checks
 
-    uv run chemlean three_bodies/leaves/h312-closest-pair-trap.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h312-closest-pair-trap.chem.py
-    uv run chemlean --proofs /tmp/h312-closest-pair-trap-ba63-proofs.json three_bodies/leaves/h312-closest-pair-trap.chem.py
+    uv run totum three_bodies/leaves/h312-closest-pair-trap.totum.py
+    uv run totum --sorries three_bodies/leaves/h312-closest-pair-trap.totum.py
+    uv run totum --proofs /tmp/h312-closest-pair-trap-ba63-proofs.json three_bodies/leaves/h312-closest-pair-trap.totum.py
 
 The first reports no false claim: `not finished (20 theorems;
 resting 1 on sorry, 17 on assumptions)`. The second lists the
 two remaining sorries J1a and J3. `--proofs` writes 19
 theorems about every case and checks them again:
 `ok (19 theorems about every case, checked again)`. The
-editable chemlean checkout is `ba63d6b4`. The exact outputs
+editable totum checkout is `ba63d6b4`. The exact outputs
 are in the [retry note](h312-closest-pair-trap.ba63d6b4-retry.md).

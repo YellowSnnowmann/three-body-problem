@@ -1,10 +1,10 @@
-# K7-I01a recheck against chemlean 6f04e153
+# K7-I01a recheck against totum 6f04e153
 
 Date: 2026-12-14. Independent recheck of
-[`h5-mech-k7-i01a.chem.py`](h5-mech-k7-i01a.chem.py), blob
+[`h5-mech-k7-i01a.totum.py`](h5-mech-k7-i01a.totum.py), blob
 `3bb08a76868284320a1e7cffd5ac1c1289aea4cc`. The proof was read and not edited.
 
-The editable dependency resolves to `/home/ubuntu/work/chemlean/src/chemlean`. Its checkout is at
+The editable dependency resolves to `/home/ubuntu/work/totum/src/totum`. Its checkout is at
 `6f04e153299ade20f6e562c101820d66d7e436f7`. The prior
 [strict review](h5-mech-k7-i01a.strict-review.md) and ledger row K7-I01 were read.
 
@@ -13,19 +13,19 @@ The editable dependency resolves to `/home/ubuntu/work/chemlean/src/chemlean`. I
 All three commands ran on the exact file above and exited successfully.
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i01a.totum.py
   h5-mech-k7-i01a: exact full-turn linear-combination integral checked
-  three_bodies/leaves/h5-mech-k7-i01a.chem.py: ok (4 theorems; resting 2 on assumptions)
+  three_bodies/leaves/h5-mech-k7-i01a.totum.py: ok (4 theorems; resting 2 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i01a.totum.py
   h5-mech-k7-i01a: exact full-turn linear-combination integral checked
-  three_bodies/leaves/h5-mech-k7-i01a.chem.py: ok (4 theorems; resting 2 on assumptions)
+  three_bodies/leaves/h5-mech-k7-i01a.totum.py: ok (4 theorems; resting 2 on assumptions)
   No sorry is listed.
 
-uv run chemlean --proofs /tmp/h5-mech-k7-i01a-6f04e153-proofs.json \
-  three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum --proofs /tmp/h5-mech-k7-i01a-6f04e153-proofs.json \
+  three_bodies/leaves/h5-mech-k7-i01a.totum.py
   h5-mech-k7-i01a: exact full-turn linear-combination integral checked
-  three_bodies/leaves/h5-mech-k7-i01a.chem.py: ok (4 theorems; resting 2 on assumptions)
+  three_bodies/leaves/h5-mech-k7-i01a.totum.py: ok (4 theorems; resting 2 on assumptions)
   /tmp/h5-mech-k7-i01a-6f04e153-proofs.json: ok (4 theorems about every case, checked again)
 ```
 

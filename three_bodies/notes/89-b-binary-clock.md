@@ -13,7 +13,7 @@ the spin test in [note 13](13-j-nohit.md), the geometry in
 in [what_could_be_kept_map](../what_could_be_kept_map.py).
 No outside source is used. The Newtonian equations, clock
 change, estimates, continuation and joins between
-[the scalar checks](../b_binary_clock.chem.py) and the
+[the scalar checks](../b_binary_clock.totum.py) and the
 [interval test](../b_binary_clock.py) are by hand.
 The test takes the enclosure of a state as input.
 

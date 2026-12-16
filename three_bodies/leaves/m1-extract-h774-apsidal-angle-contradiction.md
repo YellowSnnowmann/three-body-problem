@@ -3,14 +3,14 @@
 **Scope.** Child **h774-apsidal-angle-contradiction** (leaf of H774 under H77, inside parent **H7**
 "Exclude that interval on a family of rational inputs"), with its statement in
 [h774-apsidal-angle-contradiction.md](h774-apsidal-angle-contradiction.md) and its algebra in
-[h774-apsidal-angle-contradiction.chem.py](h774-apsidal-angle-contradiction.chem.py). This is a
-ledger, not a proof: it writes no chemlean program, edits no existing file, and closes no node.
+[h774-apsidal-angle-contradiction.totum.py](h774-apsidal-angle-contradiction.totum.py). This is a
+ledger, not a proof: it writes no totum program, edits no existing file, and closes no node.
 h774 stays **proved-conditional** on its two open joins. Nothing here declares a strict closure.
 
 **Sources, and read status.**
 
 - Read in full: `three_bodies/leaves/h774-apsidal-angle-contradiction.md` (324 lines) and
-  `three_bodies/leaves/h774-apsidal-angle-contradiction.chem.py` (457 lines).
+  `three_bodies/leaves/h774-apsidal-angle-contradiction.totum.py` (457 lines).
 - Read as the directly linked dependency for the blockers: `three_bodies/notes/100-b-polar-alignment.md`
   section 1 and the start of section 2 (the statement of (1) and the small-eccentricity
   maintenance), plus its section 3 (the limiting bracket and the case split quoted by h774). These
@@ -29,7 +29,7 @@ admitted only as the exact antecedent of the implication, never as a desired con
 compactness, recurrence, or trigonometric-parametrisation step is admitted. No new or lax proof
 rule is proposed.
 
-**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current chemlean can
+**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current totum can
 check and that needs none of the excluded inputs. DROPPED = needs A06 (FTC2/integrals), A15
 (symbolic trigonometry), wave-integral composition, a cited source, an unproved read-only join,
 external analysis (limits, compactness, recurrence), or numerical evidence, or is the open
@@ -393,12 +393,12 @@ clauses only).
 
 ## 3. Already machine-checked, not open obligations
 
-The program h774-apsidal-angle-contradiction.chem.py already closes E02 to E06, E08, E10 to E12,
+The program h774-apsidal-angle-contradiction.totum.py already closes E02 to E06, E08, E10 to E12,
 E19 to E21, E24 to E27, E29 to E41, and the arithmetic clauses of E42, as the theorems named in
 the rows. It runs to `not finished (37 theorems; resting 2 on sorry, 30 on assumptions)`. E01,
 E07, E09, E13 to E18, E22, E23, E28 and E42 are the same kind of finite step and are not yet
 written as separate program theorems; none is a dynamical claim. Every row is an implication
-between explicit finite expressions, so each is ready for a chemlean `show` in its own program.
+between explicit finite expressions, so each is ready for a totum `show` in its own program.
 
 ## 4. Dropped pieces, with reasons
 

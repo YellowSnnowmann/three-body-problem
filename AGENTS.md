@@ -2,21 +2,21 @@
 
 This file is the guide for humans and coding agents. `CLAUDE.md` is a symlink to it.
 
-**What this is.** Research on the three-body problem, in chemlean programs (`*.chem.py`) and plain
-Python scripts that run them, all in `three_bodies/`. chemlean is a library here: its source is
+**What this is.** Research on the three-body problem, in totum programs (`*.totum.py`) and plain
+Python scripts that run them, all in `three_bodies/`. totum is a library here: its source is
 the editable checkout that `pyproject.toml` names. Read its `docs/specs/language.md` before using
 a word of the language.
 
 ## Rules
 
-- **Proofs stay in Python,** with chemlean's own prover. No Lean.
-- **Do not trust the prover.** A new rule of proof belongs in chemlean, with its part in
+- **Proofs stay in Python,** with totum's own prover. No Lean.
+- **Do not trust the prover.** A new rule of proof belongs in totum, with its part in
   `certificates.py`, its tests, and an ADR, and goes there as a pull request. Never make the
   checker laxer so that a proof passes.
 - **Never bend a claim until it passes.** Do not weaken a theorem, widen a bound, or drop a case
   because it is false. Find out what is wrong.
 - **`sorry` marks a step that is not shown,** and names what it stands for. Never replace one with
-  a few cases if it stands for every case. Run `--sorries` on `general_theorem.chem.py` after a
+  a few cases if it stands for every case. Run `--sorries` on `general_theorem.totum.py` after a
   change, and say what it lists.
 - **Say what is joined by reading.** Each file lists, at its top, the joins that no program checks.
 - **Name sources, and say if they were read.** A paper that was only quoted is marked so, and
@@ -80,7 +80,7 @@ blocks a parent claim.
    with the exact claim, the first attempt, and the missing step. Use the strongest available
    model for gaps that still block the parent after that pass or need a new proof strategy.
 4. **Check each claimed proof or refutation.** Use a different agent to look for missing cases,
-   unjustified hypotheses, and gaps between lemmas. Run chemlean and `--sorries` on each new
+   unjustified hypotheses, and gaps between lemmas. Run totum and `--sorries` on each new
    proof file. Keep each unproved dependency open as a named `sorry`, and wire the new lemmas
    into the tree: the leaf they split becomes a node that calls them.
 5. **Put the proof back together.** Check that each lemma gives the next step what it needs.
@@ -93,7 +93,7 @@ blocks a parent claim.
 ```sh
 uv run ruff check . && uv run ruff format --check .
 uv run pytest
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
+uv run totum --sorries three_bodies/general_theorem.totum.py
 uv run python three_bodies/tree/frontier.py
 ```
 

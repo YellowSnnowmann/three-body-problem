@@ -2,7 +2,7 @@
 
 Group `m1-margin`. Covers residuals **m1-margin-r2** (J-peri) and **m1-margin-r20** (the
 next-launch / re-entry handoff) of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 6. Program:
-[b4-m1-margin-local-06-periapsis-reentry.chem.py](b4-m1-margin-local-06-periapsis-reentry.chem.py).
+[b4-m1-margin-local-06-periapsis-reentry.totum.py](b4-m1-margin-local-06-periapsis-reentry.totum.py).
 
 ## Status
 
@@ -44,20 +44,20 @@ No program checks these; the program checks scalar statements about the named qu
   ([c1-a2](c1-a2-uniform-margin-iff-bounded-with-strict-floor.md) join 2). Used only for labels.
 * **J-val.** The constants `DI`, `De`, `H_B` are m1o's; the program re-checks their arithmetic, not
   their derivation.
-* **J-link.** chemlean does not link the unknowns of different theorems; the assemblies join with
+* **J-link.** totum does not link the unknowns of different theorems; the assemblies join with
   `and`.
 
 | Source | Read status |
 | --- | --- |
-| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` and `.chem.py` | read in full |
-| `m1o-reentry-same-pair-gap-floor.md` and `.chem.py` | read in full (setting, Theorem A, sections 7, 8, 9) |
+| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` and `.totum.py` | read in full |
+| `m1o-reentry-same-pair-gap-floor.md` and `.totum.py` | read in full (setting, Theorem A, sections 7, 8, 9) |
 | `r2-g4-ledger-L4-reentry-pair-identity-handoff.md` | read in full (the pair-at-re-entry decision, the next-launch `sorry`) |
 | `c2-m1-a1-margin-iff-bounded-apocentres.md` section 3 | read (Jacobi split, energy form) |
 | `b4-s1-excursions-jperi-and-launch.md` | read in full (a sibling's J-peri, sharper position comparison) |
 | `b4-m2-transfers-b5-interface-completion.md` sections 5, 6 | read (the `NB`/`ID` placement) |
-| `b4-m1-margin-local-03-geometry-symmetry.chem.py` | read (format, interface) |
+| `b4-m1-margin-local-03-geometry-symmetry.totum.py` | read (format, interface) |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md`, `CORE-c1-drift.md`, `CORE-c2-m1.md`, `B-NONH-AUDIT.md` section 6 | read |
-| chemlean `docs/specs/language.md`, `orbits.md` | read |
+| totum `docs/specs/language.md`, `orbits.md` | read |
 | GMPS 2207.14351, Chazy, Herman, KAM, note 108 | quoted by the sources, **not read**; nothing here rests on them |
 | Textbook Kepler identities, Volterra/Gronwall comparison, mean value inequality | recalled; the analytic steps are named `sorry`s below |
 
@@ -304,17 +304,17 @@ of sections 3.2 and 4.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-local-06-periapsis-reentry.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-local-06-periapsis-reentry.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-local-06-periapsis-reentry.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-local-06-periapsis-reentry.totum.py
 ```
 
 Result, recorded exactly:
 
-* `uv run chemlean`: `not finished (20 theorems; resting 4 on sorry, 8 on assumptions)`. No false
+* `uv run totum`: `not finished (20 theorems; resting 4 on sorry, 8 on assumptions)`. No false
   claim. The 8 "resting on assumptions" rest on their `given` hypotheses, not on `sorry`.
 * `--sorries` lists exactly the four named steps of section 6; no other step rests on one.
 * `uv run ruff check` and `uv run ruff format --check`: pass on this file.
-* No float run. `--sorries three_bodies/general_theorem.chem.py` was **not** run: no file there was
+* No float run. `--sorries three_bodies/general_theorem.totum.py` was **not** run: no file there was
   changed. No node closes; **`strict_closed = false`**.
 
 ## 8. What this does not do
@@ -323,6 +323,6 @@ Result, recorded exactly:
   pair identity. J-peri is proved **conditional** on the passage lemma and the cited m1o drift.
 * It does not decide any rational start, close node M1, prove the compact-phase floor, or bound the
   infinite compact tail.
-* It adds no rule to chemlean and does not make the checker laxer. It edits only its two owned
+* It adds no rule to totum and does not make the checker laxer. It edits only its two owned
   files. It does not edit `h-*`, `r3-*`, `h4-*` or `CORE-H-*`, and does not touch the main
-  checkout, other worktrees, or chemlean.
+  checkout, other worktrees, or totum.

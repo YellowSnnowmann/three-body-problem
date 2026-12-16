@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `m0-recurrence-excludes-nothing` of parent `M0` in [`LEAF_B.md`](../LEAF_B.md). It is read-only:
 no existing leaf, program or ledger is edited, and no proof program is written. It extracts only
-elementary obligations that current chemlean could check as exact algebra, order, substitution or
+elementary obligations that current totum could check as exact algebra, order, substitution or
 quotient/remainder steps. Nothing here closes `M0`, and no row is a self-declared strict closure.
 
 ## The exact remaining claim of the child
@@ -114,7 +114,7 @@ survives the rule; every other part appears in DROPPED with its reason.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D1 | Reason 1's measure step: rational starts are countable, a countable set is null for every atomless measure, so the Poincare exceptional set may contain every rational start | measure theory; chemlean has no measure term (the child's section 6.3 says the step "can be moved into chemlean once chemlean has a measure term"); hand join 1; not finite algebra. Only the set-instantiation core M0R-27 is kept |
+| D1 | Reason 1's measure step: rational starts are countable, a countable set is null for every atomless measure, so the Poincare exceptional set may contain every rational start | measure theory; totum has no measure term (the child's section 6.3 says the step "can be moved into totum once totum has a measure term"); hand join 1; not finite algebra. Only the set-instantiation core M0R-27 is kept |
 | D2 | Poincare recurrence theorem itself; finite invariant Liouville measure; completeness of the flow; invariance and non-compactness of `{E=e}` | cited textbook (not read); measure theory and dynamical systems; named `sorry` `recurrence_needs_a_finite_invariant_measure_that_is_not_shown` |
 | D3 | "The Euler start is a rigid rotation for all time, so confined for all time": rotation-equivariance of the force plus ODE uniqueness; the program checks only the `t=0` acceleration | hand join 1; external ODE analysis. Only the kinematic norm-preserving bound M0R-16 is kept; the dynamical antecedent is dropped, so "M0 is not empty" is NOT concluded here |
 | D4 | Derivation of `I' = 2 sum m x.v` and `I'' = 2 sum m|v|^2 + 2 sum m x.a` (product rule on an abstract trajectory), and `S = sum m x.a = -U` (Euler homogeneity of the degree-`-1` potential) | hand join 2; calculus and a homogeneity/chain-rule step, external analysis. Only the algebraic substitution M0R-17 to M0R-20, conditional on `S = -U`, is kept |
@@ -125,14 +125,14 @@ survives the rule; every other part appears in DROPPED with its reason.
 | D9 | "A barrier `p(x,v) <= 0` is carried only if `p` is kept or trapping with `p' <= 0` on its level set" | requires differentiating along the flow on a level set, external dynamical analysis; not finite algebra |
 | D10 | The rotated confined starts "come arbitrarily near" and are "dense in a continuum" | limit and topology (Archimedean choice of `n`, continuum density); only the exact gap formula and strict decrease M0R-13 to M0R-15 are kept |
 | D11 | Section 3.1 line "`I'' > 4E` with `E < 0`, so `I` is not even convex" | not a valid implication as stated: `I'' > 4E` with `4E < 0` does not force `I'' < 0`. Replaced by the exact order row M0R-23 and the exact witnesses M0R-31, which show `I'' < 0` is attainable and `I'' > 0` is attainable at `E = -1/4` |
-| D12 | Reason 2's physical excursion, and reason 4 (recurrence is the wrong object; no `J` of whole motions with a margin at each turn) | the physical realization needs an orbit existence statement (external dynamics); the `J`-object mismatch is a read join on `the_end_state.chem.py`. Only the predicate independence M0R-29 is kept |
+| D12 | Reason 2's physical excursion, and reason 4 (recurrence is the wrong object; no `J` of whole motions with a margin at each turn) | the physical realization needs an orbit existence statement (external dynamics); the `J`-object mismatch is a read join on `the_end_state.totum.py`. Only the predicate independence M0R-29 is kept |
 | D13 | The named `sorry` `a_rational_start_that_is_not_confined_exists_next_to_a_confined_one`: a rational start near the Euler start that provably leaves `R <= S1` | open; needs an instability result for the Euler orbit (literature, not read) and an exact rational unstable direction; nothing is exhibited and nothing is refuted |
 | D14 | "Every rational start recurs / some rational start does not recur" | open; beyond a finite-measure argument and beyond exact algebra |
 | D15 | Cited sources: Poincare recurrence, Lagrange-Jacobi textbook form, Chazy/Alekseev `E<0` ejection, Euler-orbit instability, Bruns | cited mathematical sources, not read in repo form; nothing may rest on them |
-| D16 | Euler starts are collinear equal-mass (symmetric), so they "do not serve as an instance of M0 for the open leaf" | a read join about `the_end_state.chem.py` (needs no symmetry); conceptual, not a mathematical obligation |
+| D16 | Euler starts are collinear equal-mass (symmetric), so they "do not serve as an instance of M0 for the open leaf" | a read join about `the_end_state.totum.py` (needs no symmetry); conceptual, not a mathematical obligation |
 | D17 | The chem-file samples: 200 exact random states for the LJ identity, three exact gaps for the tight-pair check, five Pythagorean rotations | exact-sample checks, not proofs of the general identities; numerical/sample evidence, not elementary obligations. (There is no float run in this file; all numbers are Fractions) |
 | D18 | `A06` (FTC2), `A15` (symbolic trigonometry), wave-integral composition and any integral or trig atom | explicitly ineligible by the round rule. The rotation rows use polynomial identities `c^2+s^2=1` and norm preservation, not `A15`; no route may import `A06` or wave-integral composition |
-| D19 | The three named sorries of the chem file: `recurrence_needs_a_finite_invariant_measure_that_is_not_shown`, `every_rational_start_is_in_a_null_set`, `a_rational_start_that_is_not_confined_exists_next_to_a_confined_one` | the first two rest on a measure/set-theoretic join not in chemlean (D1, D2); the third is the open statement of D13 |
+| D19 | The three named sorries of the chem file: `recurrence_needs_a_finite_invariant_measure_that_is_not_shown`, `every_rational_start_is_in_a_null_set`, `a_rational_start_that_is_not_confined_exists_next_to_a_confined_one` | the first two rest on a measure/set-theoretic join not in totum (D1, D2); the third is the open statement of D13 |
 | D20 | The child's headline "M0 is not empty" as a completed claim | depends on D3 (the all-time rigid rotation). Only the conditional kinematic bound M0R-16 is kept; no row asserts nonemptiness |
 | D21 | Hand joins 1-6 listed at the top of the child `.md` (countable null, LJ proof, all-time confinement, corrected "nearby" statement, exclusion of `I,I',U`, collinear-only LJ sample) | unproved read-only joins; ineligible by the rule |
 
@@ -143,4 +143,4 @@ This ledger is a mechanical decomposition, not a proof of `m0-recurrence-exclude
 exclusion. Every eligible row is a single exact implication; every piece that needs measure
 theory, a cited source, a read join, external ODE/analysis, integration, a limit, `A06`/`A15`/
 wave-integral composition, or sample evidence is named in DROPPED. `--sorries` on
-`general_theorem.chem.py` is unchanged, and no row is a self-declared strict closure.
+`general_theorem.totum.py` is unchanged, and no row is a self-declared strict closure.

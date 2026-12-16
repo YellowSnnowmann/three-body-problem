@@ -5,7 +5,7 @@ Round 2 leaf. It serves Z4 of
 (the extension `G~`; h5 F3) and supplies the hypothesis that
 [r2-g3-barrier-from-extension](r2-g3-barrier-from-extension.md) takes as
 given. Kind: textbook. Program:
-[r2-g3-annulus-embedding-extends.chem.py](r2-g3-annulus-embedding-extends.chem.py).
+[r2-g3-annulus-embedding-extends.totum.py](r2-g3-annulus-embedding-extends.totum.py).
 
 **Verdict: proved-conditional.** The statement is true as written, and it
 is simpler than the outline. Every step is shown in words from four classical
@@ -169,10 +169,10 @@ with `\bar D_b` and `{j >= -J}`. This is (3). QED.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r2-g3-annulus-embedding-extends.chem.py`
+`uv run totum three_bodies/leaves/r2-g3-annulus-embedding-extends.totum.py`
 runs the three scalar theorems and ends "not finished" with three `sorry`:
 Jordan and Schoenflies, invariance of domain, connectivity of `R`. Each is
-quoted from J1 to J3 above. `--sorries` on `general_theorem.chem.py` was not
+quoted from J1 to J3 above. `--sorries` on `general_theorem.totum.py` was not
 re-run; no other file was edited.
 
 Round 2 adversarial check: the three scalar theorems are near-tautologies. The

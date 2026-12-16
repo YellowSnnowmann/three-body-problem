@@ -5,7 +5,7 @@ Group p-parabolic (node P, node P2, core c3-p2, strategy C part (iv)). Kind: new
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 8: **p-parabolic-r78** (finite-S analyticity),
 **r79** (K semialgebraic, Sigma equivariant), **r80** (the quotient map, corrected to
 two-sheeted), **r81** (the height count h^72), **r82** (the spatial SO(3) case). Files: this
-note and [`b4-p-parabolic-c7-rational-quotient.chem.py`](b4-p-parabolic-c7-rational-quotient.chem.py)
+note and [`b4-p-parabolic-c7-rational-quotient.totum.py`](b4-p-parabolic-c7-rational-quotient.totum.py)
 (39 theorems; 2 named sorries, 12 resting on stated assumptions).
 
 **Status: proved-conditional.** This is the second pass. Against the first pass the changes
@@ -54,7 +54,7 @@ nothing; it re-derives, sharpens and corrects). The corrections are in section 1
 
 ## 0. Joins by reading, and sources
 
-Read in full this session: `c3-p2-s3-l2-symmetry-reduction-over-Q` (`.md` and `.chem.py`);
+Read in full this session: `c3-p2-s3-l2-symmetry-reduction-over-Q` (`.md` and `.totum.py`);
 `c3-p2-s3-l1-sigma-real-analytic` (`.md` and its sorries);
 [CORE-c3-p2.md](CORE-c3-p2.md); [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 8;
 [LEAF_B.md](../../LEAF_B.md); [CONTINUE.md](../../CONTINUE.md). Read in part:
@@ -375,10 +375,10 @@ read-only join and no open reduction; that is false here and is reported false.
 ## 13. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-c7-rational-quotient.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-c7-rational-quotient.totum.py
 ```
 reports `not finished (39 theorems; resting 2 on sorry, 12 on assumptions)`, exit 0.
-`uv run chemlean --sorries` lists exactly: `sigma_is_real_analytic_at_finite_S` (AN = C6) and
+`uv run totum --sorries` lists exactly: `sigma_is_real_analytic_at_finite_S` (AN = C6) and
 `the_spatial_orbit_separation_is_the_named_input` (the cited spatial separation). `uv run ruff
 check` and `uv run ruff format --check` pass. Only this note and its program were written; no
-old leaf, chemlean file, main checkout or other worktree was edited, and nothing was committed.
+old leaf, totum file, main checkout or other worktree was edited, and nothing was committed.

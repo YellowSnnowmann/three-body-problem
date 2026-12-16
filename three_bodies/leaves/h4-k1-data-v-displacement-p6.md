@@ -1,7 +1,7 @@
 # H4 K1: the `p^6` v-displacement claim is false, and the `p^4` displacement is unremovable
 
 Lemma `h4-k1-data-v-displacement-p6`. Program:
-[h4-k1-data-v-displacement-p6.chem.py](h4-k1-data-v-displacement-p6.chem.py).
+[h4-k1-data-v-displacement-p6.totum.py](h4-k1-data-v-displacement-p6.totum.py).
 
 **Status: refuted, now as a precise obstruction.** The lemma claims the first nonzero
 displacement of the contract action `v` under the near-identity map `Phi_n` is `O(p^6)`, because
@@ -314,8 +314,8 @@ by this leaf.
 
 ## 8. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-v-displacement-p6.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-v-displacement-p6.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-v-displacement-p6.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-v-displacement-p6.totum.py
 
 The first reports `not finished (17 theorems; resting 2 on sorry)` and prints
 

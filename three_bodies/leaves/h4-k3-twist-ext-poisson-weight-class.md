@@ -1,9 +1,9 @@
 # h4-k3-twist-ext-poisson-weight-class: the exterior Poisson tensor, the weighted class, and the derivative completion
 
 Lemma `h4-k3-twist-ext-poisson-weight-class` (serves `k3-twist`, kind new-math, tractability 3/5).
-Checks: [h4-k3-twist-ext-poisson-weight-class.chem.py](h4-k3-twist-ext-poisson-weight-class.chem.py).
+Checks: [h4-k3-twist-ext-poisson-weight-class.totum.py](h4-k3-twist-ext-poisson-weight-class.totum.py).
 
-**Status: reviewed hand proof; `strict_closed=false` under the chemlean-only strict rule.**
+**Status: reviewed hand proof; `strict_closed=false` under the totum-only strict rule.**
 The program checks scalar parts, but the analytic weight-class, flow, Cauchy and reciprocal steps
 are hand arguments. The exterior Poisson
 tensor of the shrinking-band chart is *derived below from the canonical pair*; it has *fixed weights
@@ -483,14 +483,14 @@ clock is derived in §10, and note 52 sections 2-3 are re-derived in §8.
 
 ## 15. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k3-twist-ext-poisson-weight-class.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-ext-poisson-weight-class.chem.py
-    uv run ruff check three_bodies/leaves/h4-k3-twist-ext-poisson-weight-class.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k3-twist-ext-poisson-weight-class.chem.py
+    uv run totum three_bodies/leaves/h4-k3-twist-ext-poisson-weight-class.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k3-twist-ext-poisson-weight-class.totum.py
+    uv run ruff check three_bodies/leaves/h4-k3-twist-ext-poisson-weight-class.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k3-twist-ext-poisson-weight-class.totum.py
 
 Exact results (no `sorry` in either), with the program named in the block above:
-    chemlean           -> ok (30 theorems; resting 6 on assumptions)
-    chemlean --sorries -> ok (30 theorems; resting 6 on assumptions); no `sorry` is listed
+    totum           -> ok (30 theorems; resting 6 on assumptions)
+    totum --sorries -> ok (30 theorems; resting 6 on assumptions); no `sorry` is listed
     ruff check         -> All checks passed!
     ruff format --check -> 1 file already formatted
 
@@ -498,5 +498,5 @@ The six "resting on assumptions" theorems have genuine `given` hypotheses (`ef <
 `alpha + beta = 1`), not unproven steps. This round replaced two integer tautologies with genuine
 polynomial checks (`the_field_of_a_xi3_function_has_total_weight_xi4_in_the_outer_rows`,
 `the_field_of_chi_has_weights_five_four_four_three`) and added the derived-clock identity
-`the_clock_rate_is_the_outer_polar_rate`. No full pytest and no `general_theorem.chem.py --sorries`
+`the_clock_rate_is_the_outer_polar_rate`. No full pytest and no `general_theorem.totum.py --sorries`
 run here (they belong to the final judge); no floats, no external paper, only this leaf's two files.

@@ -3,7 +3,7 @@
 Judge of the core **k2-graph** of node H of [LEAF_B.md](../../LEAF_B.md), the chart
 input `S4` of H64 (which feeds H64 and, through it, H76). This file reads the round-4
 `h4-k2-graph-*` leaves, their round-3 and round-2 dependencies, and the notes they
-cite; it runs the relevant `chemlean` checks; and it decides whether the conjunction
+cite; it runs the relevant `totum` checks; and it decides whether the conjunction
 of the leaves closes the core under the strict rule. It does not trust the workflow
 JSON. It writes only itself.
 
@@ -213,17 +213,17 @@ rest are shared inputs of both halves.
 
 In `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-- `uv run chemlean` on all 28 `h4-k2-graph-*.chem.py`. 24 exit 0. **Four exit 1:**
-  - `h4-k2-graph-graph-transform.chem.py:127` — cannot show `p^65 - p^65 d^65 >= 0`
-    (true for `0<d<1`; a chemlean step the program omits). This is the graph-half
+- `uv run totum` on all 28 `h4-k2-graph-*.totum.py`. 24 exit 0. **Four exit 1:**
+  - `h4-k2-graph-graph-transform.totum.py:127` — cannot show `p^65 - p^65 d^65 >= 0`
+    (true for `0<d<1`; a totum step the program omits). This is the graph-half
     construction program.
-  - `h4-k2-graph-centered-twist.chem.py:463` — theorem
+  - `h4-k2-graph-centered-twist.totum.py:463` — theorem
     `the_two_fast_divided_rows_have_rates_two_three_and_the_octupole_shift` is **false**;
     and `:603` — the four slow circle means check fails. This is the graph-half
     normal-form-data program.
-  - `h4-k2-graph-lambda-tube.chem.py:193` — `TypeError: dict ** int`. This is the
+  - `h4-k2-graph-lambda-tube.totum.py:193` — `TypeError: dict ** int`. This is the
     CH-lambda program.
-  - `h4-k2-graph-return-comparison.chem.py:61` — cannot take `exp` of a symbolic
+  - `h4-k2-graph-return-comparison.totum.py:61` — cannot take `exp` of a symbolic
     quantity. This is the E3 comparison program.
 - `--sorries` on the assembly programs confirms their named open inputs:
   `chart-flux-assembly` (FLUX, AREA, ERR, C4F, TW), `absolute-assembly` (GRAPH, ERR,
@@ -246,12 +246,12 @@ Why this step: ROWS is the **sole physical input** of the graph half (`centered-
 J1, `exact-twist-ratio` ND/ROWS, `uniformity-decision` J-ROWS) and of the twist input
 `TW` of the chart half; it is a **finite, explicit, checkable** computation (not an
 analytic-continuation problem); and it is currently only "read" from note 183, with
-the program meant to check it (`centered-twist.chem.py`) **failing**. Doing it removes
+the program meant to check it (`centered-twist.totum.py`) **failing**. Doing it removes
 the largest read join in the node and, together with `CH-lambda` (blocker 2), decides
 `S4(EXCL)` — the graph half (I) — which is the one place the floor genuinely matters.
 
 Concretely: (1) re-derive the rows and the slow coefficient `Lambda` from the explicit
-potential and inner means; (2) repair `centered-twist.chem.py` so its theorems pass
+potential and inner means; (2) repair `centered-twist.totum.py` so its theorems pass
 (the false theorem at line 463 and the arithmetic at line 603), or record precisely
 which row identity is wrong; (3) then settle whether the direct `C^6` contraction of
 `graph-transform` section 3 (on general, lambda-dependent graphs) is valid — repairing

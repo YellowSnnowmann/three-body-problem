@@ -3,7 +3,7 @@
 Leaf of core k6-herman (parent H4/H43). Kind: textbook. It completes
 [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md), whose six
 named `sorry` were AP, PER, ANN, WIND, J-reg and the assembly. Program:
-[h4-k6-herman-intersection-topology-complete.chem.py](h4-k6-herman-intersection-topology-complete.chem.py).
+[h4-k6-herman-intersection-topology-complete.totum.py](h4-k6-herman-intersection-topology-complete.totum.py).
 
 **Verdict: proved-conditional.** The implication "(R), (F), (i), (ii), (iii) imply that every
 essential simple closed `C` in `A_1` meets `F(C)`" is shown. It rests on **four** named classical
@@ -51,7 +51,7 @@ claim is not vacuous and (ii) is not removable. No counterexample to the claim w
 
 Strict closure is **not** claimed and is not reachable in this framework: SEP (a Jordan theorem),
 Green (a Stokes theorem), smooth (a mollifier argument) and COLLAR (a tubular neighbourhood) are not
-statements chemlean can express, and they are not re-derived here. The programme
+statements totum can express, and they are not re-derived here. The programme
 marks them, and section 1 with the program's `--sorries` output is the honest record of the residue. A
 second-agent check of the whole argument is also not recorded.
 
@@ -345,8 +345,8 @@ supply a different argument; it cannot be downgraded to the graph case.
 
 **Checks run.**
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-intersection-topology-complete.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-intersection-topology-complete.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-intersection-topology-complete.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-intersection-topology-complete.totum.py
 
 Result: `not finished (23 theorems; resting 4 on sorry, 20 on assumptions)`, no error and no false theorem.
 `--sorries` lists exactly the three residue items of section 1 (`jordan_curve_separates_the_cylinder`,

@@ -15,7 +15,7 @@ canonical map and any Hamiltonian flow. The shear is one instance, not the theor
 
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step is shown
 below. There is no `sorry`, no join made only by reading, no open reduction, and no missing case.
-The base is the standard smooth-ODE and symplectic algebra of section B, stated precisely. Chemlean
+The base is the standard smooth-ODE and symplectic algebra of section B, stated precisely. Totum
 cannot check that base (it is differential geometry, not finite exact algebra), so by
 [H-CLOSURE](H-CLOSURE.md) the node is barred from strict closure exactly as the consumer already is
 for its hand proof. The join itself is no longer a read join: it is a theorem with a written proof.
@@ -59,7 +59,7 @@ Only one consumer is listed in the task.
 
 * **h4-k3-twist-fixed-tube-majorant** (h4-k3-twist-fixed-tube-majorant.md), section 8, Lemma 8.1,
   lines 358-362, used in section 11 and in the companion program
-  (h4-k3-twist-fixed-tube-majorant.chem.py, `the_pullback_field_is_the_inverse_jacobian`). Its
+  (h4-k3-twist-fixed-tube-majorant.totum.py, `the_pullback_field_is_the_inverse_jacobian`). Its
   instance: `M` is the complex tube `T` in `C^{2n}` (`n = 2` or `3`) with the standard complex
   symplectic form; `F = G` and `chi = chi_D` are holomorphic on `T`; `Phi^chi_v` is their
   Hamiltonian flow; `P_v G = G o Phi^chi_v`. Section C checks each hypothesis of SP, LC and INT
@@ -79,7 +79,7 @@ restate that convention.
   (Lemma 8.1, where the identity is displayed and used) and its continuation, sections 10 (the
   analysis base) and 11 (status), **read**. The earlier sections 1-7 were skimmed for notation; the
   identity does not depend on them.
-* Its program h4-k3-twist-fixed-tube-majorant.chem.py, the section-8 checks
+* Its program h4-k3-twist-fixed-tube-majorant.totum.py, the section-8 checks
   (`the_pullback_field_is_the_inverse_jacobian` and neighbours), **read**.
 * [h4-k3-twist-umean-chg-table](h4-k3-twist-umean-chg-table.md) lines 400-430 and
   [h4-k3-twist-centred-twist-c8](h4-k3-twist-centred-twist-c8.md) lines 255-275, **read**, as the
@@ -224,7 +224,7 @@ this tree.
 
 B1-B2 are the theory of ordinary differential equations, B3 is the calculus of differential forms,
 B4 is one-variable calculus, and B5 is the definition of a symplectic form. None is a claim about
-the three-body problem. The options of a chemlean rule are irrelevant here: these are statements
+the three-body problem. The options of a totum rule are irrelevant here: these are statements
 about smooth maps, limits and integration, which the exact-arithmetic prover does not express.
 
 ## C. The consumer's instance, checked
@@ -277,8 +277,8 @@ Take the setting of [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-maj
 
 ## E. The companion program
 
-[h6-shared-join-13-h-symplectic-pullback-field.chem.py]
-(h6-shared-join-13-h-symplectic-pullback-field.chem.py) checks only finite polynomial identities
+[h6-shared-join-13-h-symplectic-pullback-field.totum.py]
+(h6-shared-join-13-h-symplectic-pullback-field.totum.py) checks only finite polynomial identities
 with the exact prover, in the plane with `X_F = (F_y, -F_x)` and `{F,G} = F_x G_y - F_y G_x`:
 
 * unit determinant for the shear and for `[[1,1],[1,2]]`, determinant two for `diag(2,1)`;
@@ -293,10 +293,10 @@ It checks no limit, flow existence, integration or manifold statement; those are
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.totum.py
 
 Results are recorded in section G.
 
@@ -311,11 +311,11 @@ Results are recorded in section G.
 * **No join made by reading:** no leaf or note is a premise. B1-B5 are standard, stated.
 * **No open reduction:** the proof reduces to no other open obligation.
 * **The exact blocker to `strict_closed`:** B1-B5, the smooth-ODE and differential-form base, are not
-  checked by chemlean. This is the same "bar from an unshown analysis base" that
+  checked by totum. This is the same "bar from an unshown analysis base" that
   [H-CLOSURE](H-CLOSURE.md) applies to the k7 clock family and that the consumer already records
-  for its own hand proof. No chemlean rule can remove it: chemlean's prover works with exact real
+  for its own hand proof. No totum rule can remove it: totum's prover works with exact real
   arithmetic and polynomial identities, and cannot quantify over a flow, a limit `v -> 0`, or a
-  vector-valued integral. There is therefore no chemlean PR, `certificates.py` entry, test, or ADR
+  vector-valued integral. There is therefore no totum PR, `certificates.py` entry, test, or ADR
   to propose here; adding one would not express the statement. The right verdict is `proved` with
   `strict_closed = false`, and the residual is B1-B5.
 
@@ -325,8 +325,8 @@ standard fact.
 
 ## G. Run results
 
-    three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.chem.py: ok (6 theorems)
-    three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.chem.py: ok (6 theorems)   [--sorries]
+    three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.totum.py: ok (6 theorems)
+    three_bodies/leaves/h6-shared-join-13-h-symplectic-pullback-field.totum.py: ok (6 theorems)   [--sorries]
     ruff check: All checks passed!
     ruff format --check: 1 file already formatted
 

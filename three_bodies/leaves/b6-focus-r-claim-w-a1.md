@@ -5,7 +5,7 @@ departure arithmetic approximant at the exclusion exponent. Assigned residuals: 
 at the exclusion exponent in the non-circular case, with every case. This file is an independent
 attempt; it edits no existing proof.
 
-Program: [b6-focus-r-claim-w-a1.chem.py](b6-focus-r-claim-w-a1.chem.py). It proves **18 exact
+Program: [b6-focus-r-claim-w-a1.totum.py](b6-focus-r-claim-w-a1.totum.py). It proves **18 exact
 theorems with no `sorry`** and no float; run results in section 7.
 
 **Status: stuck, with a precise blocker. `strict_closed = false`.** Claim (W) is not proved and
@@ -206,7 +206,7 @@ constant, but a two-sided gap (unknown fine-scale distance; unknown `tau`).
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md` row R and the B-row equivalence; `CONTINUE.md` | **read** |
-| [b4-x-integration-r-node](b4-x-integration-r-node.md) and `.chem.py` | **read in full** (the parent node, the corrected exponent dichotomy, the route circularity, the three remaining sorries) |
+| [b4-x-integration-r-node](b4-x-integration-r-node.md) and `.totum.py` | **read in full** (the parent node, the corrected exponent dichotomy, the route circularity, the three remaining sorries) |
 | [b4-r-return-record-arithmetic](b4-r-return-record-arithmetic.md) | **read in full** (the lemma, `Ex`/`App`, Theorem A, the record-coordinate form of (W)) |
 | [r2-g6-r-ch-use-of-degree-and-height-tradeoff](r2-g6-r-ch-use-of-degree-and-height-tradeoff.md) | **read in full** (record expansion, `tau`, the model count and its threshold) |
 | [r2-g6-r-ch-exponent-chain](r2-g6-r-ch-exponent-chain.md) | **read** sections 1-3 and the status; used for `C > 2H+5` / `> 2H+6` and no effective upper bound |
@@ -233,20 +233,20 @@ Joins made by reading, not checked by a program:
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run ruff check        three_bodies/leaves/b6-focus-r-claim-w-a1.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-claim-w-a1.chem.py
-uv run chemlean          three_bodies/leaves/b6-focus-r-claim-w-a1.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-claim-w-a1.chem.py
+uv run ruff check        three_bodies/leaves/b6-focus-r-claim-w-a1.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-claim-w-a1.totum.py
+uv run totum          three_bodies/leaves/b6-focus-r-claim-w-a1.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-claim-w-a1.totum.py
 ```
 
 Recorded exactly:
 
 * `ruff check`: `All checks passed!`; `ruff format --check`: already formatted.
-* `chemlean`: `ok (18 theorems; resting 14 on assumptions)`, prints
+* `totum`: `ok (18 theorems; resting 14 on assumptions)`, prints
   `child Claim W attempt 1: boundary and exponent arithmetic checked; every known bound is
   coarser than the exclusion; degree one generically false; large degree undecided; the child is
   an arithmetic condition on tau and is carried open, no sorry`.
-* `chemlean --sorries`: same `ok (18 theorems; resting 14 on assumptions)`, no `to show:` line.
+* `totum --sorries`: same `ok (18 theorems; resting 14 on assumptions)`, no `to show:` line.
   The 14 "on assumptions" are the `given(...)` hypotheses of the conditional arithmetic, not
   gaps. No `sorry`, no float.
 

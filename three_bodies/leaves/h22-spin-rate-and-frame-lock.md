@@ -1,10 +1,10 @@
 # H22. The spin rate and the orientation lock
 
 Leaf of H22 in [LEAF_B.md](../../LEAF_B.md). Kind: computation.
-Program: [h22-spin-rate-and-frame-lock.chem.py](h22-spin-rate-and-frame-lock.chem.py).
+Program: [h22-spin-rate-and-frame-lock.totum.py](h22-spin-rate-and-frame-lock.totum.py).
 
 **Status: proved-conditional.** Every algebraic and kinematic step is
-shown, and the polynomial identities are checked by chemlean. The size
+shown, and the polynomial identities are checked by totum. The size
 estimates (which terms are relatively O(p^2) or smaller) are hand
 arguments, listed as J1 to J6 below. Two corrections to the text of
 note 183 come out of the proof (section 8).
@@ -278,7 +278,7 @@ Note 100 itself needs only `|A| = 1` and its own error.
 
 ## 9. What is checked by program
 
-`uv run chemlean h22-spin-rate-and-frame-lock.chem.py` checks:
+`uv run totum h22-spin-rate-and-frame-lock.totum.py` checks:
 
 * the in-plane rate `W^3 (F_I, G_I)` and zero vertical part, from
   `[F x h + V x (Y x F)]/K` with `V` from (E2) and `Y = N/W`;

@@ -355,18 +355,18 @@ with no extra hypothesis, and the "periapsis exists" step (T) is trivial there (
 
 ## 10. What the program checks, and the checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-binet-periapsis.chem.py` says:
+`uv run totum three_bodies/leaves/h4-k7-clock-binet-periapsis.totum.py` says:
 
     h4-k7-clock-binet-periapsis: scalar Binet checks pass (1 sorry: the timing step T)
     ...: not finished (19 theorems; resting 1 on sorry, 10 on assumptions)
 
-`uv run chemlean --sorries` on the same program lists exactly one step:
+`uv run totum --sorries` on the same program lists exactly one step:
 
     theorem 'sorry_timing_a_periapsis_occurs_by_time_6_53'
       to show: timing: the Binet comparison reaches C lambda with C of order 46-110 > 39.25
 
 The program checks the real-number algebra and the one polynomial identity of the Binet
-derivation; chemlean has no derivative or integral, so the calculus (the chain rule in
+derivation; totum has no derivative or integral, so the calculus (the chain rule in
 section 4, the polar decomposition, the time-of-one-turn integral (6.1)) is by hand above.
 It checks: `471/1000 > 0` and the tube arithmetic; the Lagrange identity; the forced Binet
 elimination (the `h'` term and `T_r`); the unperturbed `u'' + u = 1/h^2`; `a = 1`; the

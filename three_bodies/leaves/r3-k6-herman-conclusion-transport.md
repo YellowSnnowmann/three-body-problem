@@ -1,7 +1,7 @@
 # r3-k6-herman-conclusion-transport: Herman's circle carried back to the section
 
 Round 3 leaf, serves k6-herman, kind reduction. Program:
-[r3-k6-herman-conclusion-transport.chem.py](r3-k6-herman-conclusion-transport.chem.py)
+[r3-k6-herman-conclusion-transport.totum.py](r3-k6-herman-conclusion-transport.totum.py)
 (13 theorems, none false, 4 named sorries, 7 theorems resting on `given` assumptions).
 
 **Verdict: reduced.** Every step that is ours is shown, by hand below or as a scalar step in the
@@ -300,7 +300,7 @@ is the business of H44, not of this leaf.
 - The topological facts of section 2 by name, textbook.
 - Nothing is a float. Every number is a rational or a proved inequality.
 
-`uv run chemlean three_bodies/leaves/r3-k6-herman-conclusion-transport.chem.py`: not finished, 13
+`uv run totum three_bodies/leaves/r3-k6-herman-conclusion-transport.totum.py`: not finished, 13
 theorems, 5 resting on a sorry (the four sorries and the lemma), 7 resting on `given`, none false.
 `--sorries` lists four: `herman_theorem_a2_pair`, `chart_facts_r1_to_r3`,
 `true_map_in_scaled_eigen_coordinates_on_band`, `graph_solves_the_fixed_point_equations`. Each

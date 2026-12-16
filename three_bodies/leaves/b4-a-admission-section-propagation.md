@@ -3,7 +3,7 @@
 Serves node A of `LEAF_B.md`. Residual `a-admission-r7` (a7 section
 propagation: its three conditional steps and the boundary join). Kind:
 reduction, with a corrected positive part. Program:
-`b4-a-admission-section-propagation.chem.py` (17 theorems; `--sorries`
+`b4-a-admission-section-propagation.totum.py` (17 theorems; `--sorries`
 lists 3).
 
 **Status: proved-conditional.** Kept and proved: the integral saturation
@@ -331,8 +331,8 @@ start; any decision of a rational start.
 
 ## 9. Run
 
-    uv run chemlean three_bodies/leaves/b4-a-admission-section-propagation.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-a-admission-section-propagation.chem.py
+    uv run totum three_bodies/leaves/b4-a-admission-section-propagation.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-a-admission-section-propagation.totum.py
 
 The first: `not finished (17 theorems; resting 3 on sorry, 11 on
 assumptions)`. The 11 on assumptions are the `given` hypotheses of the

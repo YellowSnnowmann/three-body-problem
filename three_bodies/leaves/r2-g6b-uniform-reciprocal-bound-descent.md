@@ -1,7 +1,7 @@
 # Reciprocal bounds in the descent (round 2, G6b-apsidal, U_a and U_b)
 
 Leaf `r2-g6b-uniform-reciprocal-bound-descent` (kind new-math).
-Program: [r2-g6b-uniform-reciprocal-bound-descent.chem.py](r2-g6b-uniform-reciprocal-bound-descent.chem.py)
+Program: [r2-g6b-uniform-reciprocal-bound-descent.totum.py](r2-g6b-uniform-reciprocal-bound-descent.totum.py)
 (5 theorems, no `sorry`; the exponent bookkeeping and the toy of sec 4 only).
 
 **Status: reduced.** The question as put is half ill-posed. The corrected
@@ -103,7 +103,7 @@ one order of s. Product:
 
     (m eps) (kappa / m) = eps kappa.
 
-This is the chemlean theorem
+This is the totum theorem
 `rescaling_the_parameter_leaves_the_growth_ratio_unchanged`. The net exponent
 per step is 1 - eps kappa
 (`net_exponent_per_division_step_is_one_minus_the_ratio`). So whether the

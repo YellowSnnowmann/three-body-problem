@@ -4,7 +4,7 @@ Serves the remaining source joins of `h7-clock-residues.md`, hence
 C-RES1/C-RES2/C-RES3. **Result: the normal-form, degree, recurrence, cost and
 small-input classifications have non-strict hand proofs below.** No false source
 step was found in these inputs. No finite-prime calculation is used.
-`strict_closed=false`: there is no chemlean certificate, and the bracket residues
+`strict_closed=false`: there is no totum certificate, and the bracket residues
 are not recomputed here. Independent review found four precision repairs, now
 included below; the verdict remains sound-with-fixes hand mathematics.
 

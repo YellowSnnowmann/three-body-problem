@@ -1,6 +1,6 @@
 # 14. Leaf B for starts that are not two nested ellipses
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) asks, for a start with
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) asks, for a start with
 E < 0 and no hit, for a set J that the motion carries from one turn of the far body to the next, on
 which the pair keeps back a fixed share of the energy. It is open for every start without a symmetry.
 This note takes the 130 of the 195 starts that are **not two nested Kepler ellipses**
@@ -9,8 +9,8 @@ This note takes the 130 of the 195 starts that are **not two nested Kepler ellip
 no small number, as the ratio of the two sizes is for the nested ones. What can still be said?
 
 ```sh
-uv run chemlean examples/three_bodies/b_comparable.chem.py    # about 10 s
-uv run chemlean --sorries examples/three_bodies/b_comparable.chem.py
+uv run totum examples/three_bodies/b_comparable.totum.py    # about 10 s
+uv run totum --sorries examples/three_bodies/b_comparable.totum.py
 ```
 
 [`b_comparable_map.py`](../b_comparable_map.py) made the tables `b_comparable_s1.csv` (exact) and
@@ -75,7 +75,7 @@ Q  E < 0, no symmetry, not nested (130): STAY and NOHIT?
    `- B4.2 a closed set of whole motions, no hit, for each of the 44     SORRY
 ```
 
-10 proved, 1 refuted, 1 assumed, 5 measured, 4 sorry. `b_comparable.chem.py` prints it, with the
+10 proved, 1 refuted, 1 assumed, 5 measured, 4 sorry. `b_comparable.totum.py` prints it, with the
 counts below, and checks that each leaf names a theorem that exists.
 
 ## 0. What is proved, and why it matters

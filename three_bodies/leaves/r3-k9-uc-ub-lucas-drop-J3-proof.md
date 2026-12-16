@@ -1,7 +1,7 @@
 # Join J3 for every odd prime: the Legendre drop and the Lucas congruence
 
 Lemma `r3-k9-uc-ub-lucas-drop-J3-proof` (serves k9-uc). Kind: textbook.
-Program: [r3-k9-uc-ub-lucas-drop-J3-proof.chem.py](r3-k9-uc-ub-lucas-drop-J3-proof.chem.py).
+Program: [r3-k9-uc-ub-lucas-drop-J3-proof.totum.py](r3-k9-uc-ub-lucas-drop-J3-proof.totum.py).
 
 **Status: proved, by hand, for every odd prime p.** Every step is written below. The program
 checks the same statements only for primes up to 61 (drop) and 47 (Lucas), plus one algebraic
@@ -182,8 +182,8 @@ used for L = p+4 in the leaf is m = 4 (needs p > 4, so p >= 5).
 
 ## 6. Checks run
 
-    uv run chemlean three_bodies/leaves/r3-k9-uc-ub-lucas-drop-J3-proof.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r3-k9-uc-ub-lucas-drop-J3-proof.chem.py
+    uv run totum three_bodies/leaves/r3-k9-uc-ub-lucas-drop-J3-proof.totum.py
+    uv run totum --sorries three_bodies/leaves/r3-k9-uc-ub-lucas-drop-J3-proof.totum.py
 
 The first reports "not finished (9 theorems; resting 1 on sorry)", and no false claim. The second lists the one sorry, `drop_for_every_odd_prime`, whose text says that the
 all-p step is the hand proof in sections 2 and 3.

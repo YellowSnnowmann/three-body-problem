@@ -2,7 +2,7 @@
 
 Lemma `b4-m2-transfers-independent-gate-census`, group m2-transfers, serving node M2 of
 [LEAF_B.md](../../LEAF_B.md). Kind: computation. Program:
-[b4-m2-transfers-independent-gate-census.chem.py](b4-m2-transfers-independent-gate-census.chem.py)
+[b4-m2-transfers-independent-gate-census.totum.py](b4-m2-transfers-independent-gate-census.totum.py)
 (15 theorems, no `sorry`; `--sorries` lists nothing).
 
 **Status: proved-conditional.** The census itself is proved, exactly, with no `sorry` and no
@@ -40,9 +40,9 @@ Joins no program checks:
 | Source | Status |
 | --- | --- |
 | `notes/107-b-handover-gate.md` | read in full |
-| `b_handover_gate.py`, `b_handover_gate.chem.py` | read |
-| `m2-gate-exact-decision.md` / `.chem.py` | read; its table and its copied `draw` are recomputed here, not quoted |
-| `s2-switch-gate-all-levels.md` / `.chem.py` | read; its 26/12/183 counts are recomputed here |
+| `b_handover_gate.py`, `b_handover_gate.totum.py` | read |
+| `m2-gate-exact-decision.md` / `.totum.py` | read; its table and its copied `draw` are recomputed here, not quoted |
+| `s2-switch-gate-all-levels.md` / `.totum.py` | read; its 26/12/183 counts are recomputed here |
 | `r2-g3-s2-switch-state-margin-decision.md` | read; its witness program is not used |
 | `data/any_start_longer.csv`, `data/what_staying_needs.csv`, `any_start_map.draw` | read in use |
 | Any outside paper | none |
@@ -55,7 +55,7 @@ printout only.
 
 Shown, exactly, with no `sorry`:
 
-1. The copied `draw` of `m2-gate-exact-decision.chem.py`, executed from its own source text, gives
+1. The copied `draw` of `m2-gate-exact-decision.totum.py`, executed from its own source text, gives
    for every one of the 195 start numbers exactly the rows of `any_start_map.draw` — mass, place,
    velocity and dimension equal.
 2. The two tables `any_start_longer.csv` and `what_staying_needs.csv` list the same 195 numbers.
@@ -211,11 +211,11 @@ So the 183 are certified failures of *this* gate, and there are two honest readi
 
 Run from the worktree root:
 
-    uv run chemlean three_bodies/leaves/b4-m2-transfers-independent-gate-census.chem.py
+    uv run totum three_bodies/leaves/b4-m2-transfers-independent-gate-census.totum.py
       -> ok (15 theorems); the last line prints
          "counts h=1: gate 26 on 12 starts (7 full, 5 part), neither 559, ungated 183, frozen 0"
-    uv run chemlean --sorries ... -> lists no theorem (no `sorry`)
-    uv run chemlean --evidence ... -> every theorem "rests on nothing but its own numbers"
+    uv run totum --sorries ... -> lists no theorem (no `sorry`)
+    uv run totum --evidence ... -> every theorem "rests on nothing but its own numbers"
 
 `ruff check` and `ruff format --check` pass on the file. Full tests and the general theorem's
 `--sorries` are left to the final judge, by instruction.

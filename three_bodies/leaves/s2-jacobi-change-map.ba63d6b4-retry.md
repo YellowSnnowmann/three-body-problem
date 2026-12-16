@@ -1,20 +1,20 @@
-# s2-jacobi-change-map retry at chemlean ba63d6b4
+# s2-jacobi-change-map retry at totum ba63d6b4
 
-Historical status at `ba63d6b4`: **CANDIDATE STRICT pending the chemlean follow-up PR.**
+Historical status at `ba63d6b4`: **CANDIDATE STRICT pending the totum follow-up PR.**
 The follow-up has now merged. The same scoped package passes fresh program, `--sorries`, and
 certificate checks at `50ac9f02`; see `s2-jacobi-change-map.50ac9f02-recheck.md`. This admits
 only the reviewed exact-algebra/vector-matrix micro-package, not S2 or a parent.
 The full stated vector and matrix obligations of the Jacobi change map are now mechanized with
-chemlean's fixed-size vectors and small matrices (ADR 42), not only their scalar components. The
+totum's fixed-size vectors and small matrices (ADR 42), not only their scalar components. The
 eleven original theorems are kept unchanged. Thirteen vector/matrix theorems are added. No
 `sorry` was present and none was removed; the program still has no `sorry`.
 
 - Worktree: `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`
-- chemlean main: `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`)
-- Target: `three_bodies/leaves/s2-jacobi-change-map.chem.py` and `.md`
+- totum main: `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`)
+- Target: `three_bodies/leaves/s2-jacobi-change-map.totum.py` and `.md`
 - Features used: `vector`, `matrix`, `dot`, `cross`, `det`, `transpose`, `@`, and vector/matrix
   `==` at this commit (ADR 42, merged as "gap-vectors").
-- Counts, parents, chemlean, and config were not changed.
+- Counts, parents, totum, and config were not changed.
 
 ## What was done
 
@@ -60,14 +60,14 @@ same claims; no claim changed.
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-jacobi-change-map.chem.py
-three_bodies/leaves/s2-jacobi-change-map.chem.py: ok (24 theorems; resting 18 on assumptions)
+$ uv run totum three_bodies/leaves/s2-jacobi-change-map.totum.py
+three_bodies/leaves/s2-jacobi-change-map.totum.py: ok (24 theorems; resting 18 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-jacobi-change-map.chem.py
-three_bodies/leaves/s2-jacobi-change-map.chem.py: ok (24 theorems; resting 18 on assumptions)
+$ uv run totum --sorries three_bodies/leaves/s2-jacobi-change-map.totum.py
+three_bodies/leaves/s2-jacobi-change-map.totum.py: ok (24 theorems; resting 18 on assumptions)
 
-$ uv run chemlean --proofs /tmp/s2-jacobi-change-map-ba63-proofs.json three_bodies/leaves/s2-jacobi-change-map.chem.py
-three_bodies/leaves/s2-jacobi-change-map.chem.py: ok (24 theorems; resting 18 on assumptions)
+$ uv run totum --proofs /tmp/s2-jacobi-change-map-ba63-proofs.json three_bodies/leaves/s2-jacobi-change-map.totum.py
+three_bodies/leaves/s2-jacobi-change-map.totum.py: ok (24 theorems; resting 18 on assumptions)
 /tmp/s2-jacobi-change-map-ba63-proofs.json: ok (24 theorems about every case, checked again)
 ```
 
@@ -79,7 +79,7 @@ needs no assumption. The second checker accepts all 24 certificates.
 ## Remaining joins and blockers, named
 
 - **Vector/matrix compilation join (ADR 42, by reading).** `dot`, `cross`, `det`, `@`, and
-  `transpose` are compiled to scalar formulas in chemlean's `vectors.py`; the checker reads only
+  `transpose` are compiled to scalar formulas in totum's `vectors.py`; the checker reads only
   the scalar claim. ADR 42 records the tests that pin the compilations down. This is a source-level
   reading of the feature, not proved in this leaf.
 - **Physical reading (by hand).** The program checks the exact algebra relating `q`, `Y`, `L`, and
@@ -104,7 +104,7 @@ needs no assumption. The second checker accepts all 24 certificates.
 ## What would promote this
 
 The remaining blockers are not gaps in the stated exact algebra: they are the vector/matrix
-compilation join (already tested in chemlean under ADR 42), the physical reading, and the
-non-polynomial analytic steps. Promotion to strict needs the chemlean follow-up PR for the vectors
+compilation join (already tested in totum under ADR 42), the physical reading, and the
+non-polynomial analytic steps. Promotion to strict needs the totum follow-up PR for the vectors
 and small matrices feature and an independent review of this mechanization. Until then this is
 **CANDIDATE STRICT**, not promoted strict. `S2` stays open.

@@ -8,7 +8,7 @@ claims no strict closure.
 ## Sources read
 
 - [`h771-pole-order-table.md`](h771-pole-order-table.md) and
-  [`h771-pole-order-table.chem.py`](h771-pole-order-table.chem.py), the whole child.
+  [`h771-pole-order-table.totum.py`](h771-pole-order-table.totum.py), the whole child.
 - [`H-README.md`](H-README.md) and [`H-CLOSURE.md`](H-CLOSURE.md), which record the leaf status
   `proved` and the two blockers: join 1 (the Fourier normalisation) is by hand, and `c+ - c-`
   is open. They also record that the F-row sign is convention-dependent and that the CAS script
@@ -18,9 +18,9 @@ claims no strict closure.
 - [`m1-micro-inventory.md`](m1-micro-inventory.md), which records the child as an H7 leaf,
   non-strict.
 
-The child names note 187, note 129, note 181 and `b_apsidal_reflection.chem.py` as read sources.
+The child names note 187, note 129, note 181 and `b_apsidal_reflection.totum.py` as read sources.
 All four are read-only joins or cited sources; none is a program-checked dependency. They are
-therefore not opened here and are DROPPED below. chemlean's `docs/specs/language.md` and
+therefore not opened here and are DROPPED below. totum's `docs/specs/language.md` and
 `every-case.md` were inspected only to decide which steps the current prover can show.
 
 ## The exact remaining claim of h771
@@ -60,11 +60,11 @@ row beyond the hypothesis it writes.
 Every row is a self-contained implication over the reals. Hypotheses are exact scalar antecedents;
 no row assumes S1 to S5, the Fourier identification, or its own conclusion. The `supplies` column
 says which clause the row feeds. In the route column, `shown` means the exact theorem is in
-`h771-pole-order-table.chem.py` (17 theorems), and `rule` means the row composes the same order,
+`h771-pole-order-table.totum.py` (17 theorems), and `rule` means the row composes the same order,
 substitution and product rules; `rule` rows were not separately run, since this extraction writes
 no program.
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | H771-01 | `n1^2+p1^2+m1^2 = 1`, `n2^2+p2^2+m2^2 = 1` | `(n1^2-n2^2+p1^2-p2^2)/4 = (m2^2-m1^2)/4` | subtract the two equalities and divide by 4 | S1, real part | shown · `the_discriminant_sum_has_modulus_n2_plus_l2_over_four` |
 | H771-02 | H771-01 and `n1 n2+p1 p2+m1 m2 = 0` | `-(n1 n2+p1 p2)/2 = m1 m2/2` | move `m1 m2` across and divide by `-2` | S1, imaginary part | shown · same theorem |
@@ -140,7 +140,7 @@ unaccounted for.
 **D-J1 (join 1, Fourier vectors).** `g_s = (1, -s i, 0)/2`, so `A = (N1-iN2)/2`, `J = (P1-iP2)/2`,
 `C = conj(A)`, `D = conj(J)`, `n = N3`, `l = P3`, and hence `C = conj(A)`, `D = conj(J)` and
 `|A|^2 = (N1^2+N2^2)/4 = (1-n^2)/4`. Reason: the child lists this as a join made by reading from
-note 129, and no program checks it. It needs the complex unit `i`, which chemlean does not have.
+note 129, and no program checks it. It needs the complex unit `i`, which totum does not have.
 It is an unproved read-only join and a cited source. H771-01 to H771-09 keep only the real
 polynomial shadows under explicit orthogonality hypotheses.
 
@@ -150,7 +150,7 @@ unproved read-only join. H771-04, H771-10 to H771-21 are real identities only; t
 is dropped.
 
 **D-J3 (join 3, evaluation at `i`).** `f(i)f(-i)` is the even polynomial `E(s)` at `s = -1`, so
-`E(-1) != 0` gives `f(i) != 0` and `f(-i) != 0`. Reason: chemlean has no `i`; the substitution
+`E(-1) != 0` gives `f(i) != 0` and `f(-i) != 0`. Reason: totum has no `i`; the substitution
 `s = -1` into a real polynomial is eligible (H771-16), but the conclusion about values at `+-i`
 is a read-only join. It carries the conclusions `G(+-i) != 0`, `F(+-i) != 0`, `Q(+-i) != 0`,
 `R(+-i) = 0` and every "at `u = +-i`" table entry. All are dropped here.
@@ -208,7 +208,7 @@ as open, resting on the series of notes 130 and 181, which are read-only and not
 neither in the table nor proved here. H771-38 keeps only the coefficient identity.
 
 **D-SOURCES.** Note 187 sections 2 and 3, note 129 line 225, note 181 section 5 (quoted through
-187), and `b_apsidal_reflection.chem.py` (read, not run). Reason: cited sources and read-only
+187), and `b_apsidal_reflection.totum.py` (read, not run). Reason: cited sources and read-only
 joins. Nothing here rests on them; the tilt claim they support is re-derived in the child from
 the frame identities, whose real algebra is H771-01 to H771-09.
 
@@ -231,5 +231,5 @@ identity shadows the child's program checks or composes from the same `show`/`gi
 table. The Fourier identification, the real-to-complex transfer, evaluation at `i`, the pole-order
 convention, the quotient and chart rules, the orthogonal-frame derivation, the 25 table entries,
 the nonzero-discriminant transfer, the F-row sign, `c+ - c- != 0`, the cited sources and the CAS
-run remain in DROPPED, unweakened and unproved. No existing file was edited and no chemlean
+run remain in DROPPED, unweakened and unproved. No existing file was edited and no totum
 program was written. This is not a strict closure.

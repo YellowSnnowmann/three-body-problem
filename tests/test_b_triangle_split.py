@@ -84,9 +84,9 @@ def test_triangle_split_certificate_evidence():
     here = Path(__file__).resolve().parents[1] / "three_bodies"
     result = subprocess.run(
         [
-            str(Path(sys.executable).parent / "chemlean"),
+            str(Path(sys.executable).parent / "totum"),
             "--evidence",
-            "b_triangle_split.chem.py",
+            "b_triangle_split.totum.py",
         ],
         cwd=here,
         check=True,

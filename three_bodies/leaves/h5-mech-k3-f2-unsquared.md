@@ -4,16 +4,16 @@ Leaf of [LEAF_B.md](../../LEAF_B.md), mechanical pass on K3 of
 [K3-K4-MICRO-LEDGER.md](K3-K4-MICRO-LEDGER.md). It closes the unsquared half of obligation
 **K3-03** (K3 (F2)): the distance extraction that
 [h5-mech-k3-f2-lower.md](h5-mech-k3-f2-lower.md) and
-[h5-k3-turn-margin.chem.py](h5-k3-turn-margin.chem.py) both left as a hand step.
+[h5-k3-turn-margin.totum.py](h5-k3-turn-margin.totum.py) both left as a hand step.
 
 Companion program:
-[h5-mech-k3-f2-unsquared.chem.py](h5-mech-k3-f2-unsquared.chem.py). Source:
+[h5-mech-k3-f2-unsquared.totum.py](h5-mech-k3-f2-unsquared.totum.py). Source:
 [r2-g4-ledger-K3-margin-from-diameter-bound.md](r2-g4-ledger-K3-margin-from-diameter-bound.md)
 section 1, (F2).
 
-**Note on a file name.** The task named `h5-mech-k3-turn-margin.chem.py`. That file does not
+**Note on a file name.** The task named `h5-mech-k3-turn-margin.totum.py`. That file does not
 exist. The upper squared theorem is `f2_distance_upper_squared` in
-[h5-k3-turn-margin.chem.py](h5-k3-turn-margin.chem.py), which was read in full and is the one
+[h5-k3-turn-margin.totum.py](h5-k3-turn-margin.totum.py), which was read in full and is the one
 mirrored here.
 
 ## 1. The obligation, with exact quantifiers
@@ -35,7 +35,7 @@ show both
 
 This is pointwise in time. No confinement, no turn, no hypothesis H, and no other leaf is used.
 `|Y.q| <= R r` is Cauchy-Schwarz and is an input, checked as `t02_lagrange_identity_plane` in
-[h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py)
+[h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py)
 (row K3-04).
 
 ## 2. Statement of what is proved
@@ -117,12 +117,12 @@ the prover refuses when an essential hypothesis is removed (section 5).
 | Item | Status |
 | --- | --- |
 | (F2) in `r2-g4-ledger-K3-margin-from-diameter-bound.md` s.1 | read in full |
-| `h5-mech-k3-f2-lower.md` and `.chem.py` | read in full; the lower squared identity is mirrored |
-| `h5-k3-turn-margin.chem.py` `f2_distance_upper_squared` | read in full; the upper squared side is mirrored |
-| `chemlean` `docs/specs/language.md` and `cases.md` | read in full |
+| `h5-mech-k3-f2-lower.md` and `.totum.py` | read in full; the lower squared identity is mirrored |
+| `h5-k3-turn-margin.totum.py` `f2_distance_upper_squared` | read in full; the upper squared side is mirrored |
+| `totum` `docs/specs/language.md` and `cases.md` | read in full |
 | Cauchy-Schwarz `|Y.q| <= R r` | **input**, not re-derived; checked as K3-04 in the K7 file |
 | `d = |Y + alpha q|` as the Euclidean norm | **join**, below |
-| `h5-mech-k3-turn-margin.chem.py` named by the task | **does not exist**; used `h5-k3-turn-margin.chem.py` |
+| `h5-mech-k3-turn-margin.totum.py` named by the task | **does not exist**; used `h5-k3-turn-margin.totum.py` |
 
 The joins that no program checks:
 
@@ -173,13 +173,13 @@ possible setting, only that these proofs no longer close.
 ## 6. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k3-f2-unsquared.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-f2-unsquared.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k3-f2-unsquared.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k3-f2-unsquared.chem.py
+uv run totum three_bodies/leaves/h5-mech-k3-f2-unsquared.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k3-f2-unsquared.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k3-f2-unsquared.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k3-f2-unsquared.totum.py
 ```
 
-All four pass. `chemlean` reports `1 theorems; resting 1 on assumptions` (the `given`
+All four pass. `totum` reports `1 theorems; resting 1 on assumptions` (the `given`
 hypotheses of section 1, nothing else) and prints the program's line. `--sorries` lists none.
 `--evidence` shows the two paths `a >= 0` and `-a > 0`, each shown.
 

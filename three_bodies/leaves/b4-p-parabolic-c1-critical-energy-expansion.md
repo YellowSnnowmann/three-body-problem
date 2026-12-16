@@ -5,7 +5,7 @@ threshold). Kind: new mathematics. Residual IDs: `p-parabolic-r40` (NF_N), `p-pa
 (CHART), `p-parabolic-r42` (the corrected critical-energy expansion).
 
 Files: this note and
-[`b4-p-parabolic-c1-critical-energy-expansion.chem.py`](b4-p-parabolic-c1-critical-energy-expansion.chem.py)
+[`b4-p-parabolic-c1-critical-energy-expansion.totum.py`](b4-p-parabolic-c1-critical-energy-expansion.totum.py)
 (32 theorems, **one** named sorry).
 
 **Status: proved-conditional.** This revision attacks the lemma itself and moves both of its
@@ -42,19 +42,19 @@ elsewhere) are open. Nothing here weakens a theorem, widens a bound or drops a c
 ## Joins by reading, and sources
 
 - [b4-p-parabolic-c3-first-rung-explicit-remainder](b4-p-parabolic-c3-first-rung-explicit-remainder.md)
-  and `.chem.py`: **read in full** this session. Its AD-1 is the same statement as NF_1 here; the
+  and `.totum.py`: **read in full** this session. Its AD-1 is the same statement as NF_1 here; the
   proof of section 2 is a self-contained re-derivation, and the two agree in statement and in
   exponent `S^(-9/2)`. The constants are not identical: `C_ad` here adds the outer-primitive term
   `(2/9) C_H' C_e`, so it is a larger but harmless bound (same exponent), not the same number. Its
   FR1 and D4 are re-derived in section 3.
-- [c3-p2-s1-l1-critical-energy-expansion](c3-p2-s1-l1-critical-energy-expansion.md) and `.chem.py`:
+- [c3-p2-s1-l1-critical-energy-expansion](c3-p2-s1-l1-critical-energy-expansion.md) and `.totum.py`:
   **read in full.** The corrections of its section 0, the closed form of `d_4`, `d_5 = 0`, the phase
   order, `no log S`, and the two sorries NF_N and CHART.
 - [c3-p2-s1-l2-coefficients-are-small-height-algebraic](c3-p2-s1-l2-coefficients-are-small-height-algebraic.md)
-  and `.chem.py`: **read in full.** Its section 4 (regularize before averaging) and section 5 (why
+  and `.totum.py`: **read in full.** Its section 4 (regularize before averaging) and section 5 (why
   CHART dissolves in the regularized chart) are the engine of section 5 here; its J-REC is the one
   hand input section 5 shares.
-- [b4-x-integration-p2-equality](b4-x-integration-p2-equality.md) and `.chem.py`: **read in full.**
+- [b4-x-integration-p2-equality](b4-x-integration-p2-equality.md) and `.totum.py`: **read in full.**
   Its FR1/D4 and its `(K1')`/`(A-mean)` joins are the same as NF_1 here; this leaf removes its NF_1
   sorry.
 - [CORE-c3-p2](CORE-c3-p2.md): **read in full.** Section 6 proposes the first rung; section 3 lists
@@ -351,7 +351,7 @@ is proved rather than hidden. The all-orders estimate stays the one open analyti
 
 ## 8. Checks run
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-c1-critical-energy-expansion.chem.py` prints:
+`uv run totum three_bodies/leaves/b4-p-parabolic-c1-critical-energy-expansion.totum.py` prints:
 
     critical-energy expansion: NF_1 proved (A - W0 + <W> = O(S^-9/2)); FR1 |Phi - d_4 S^-2| <=
     C_5 S^-3 with no averaging sorry; CHART proved in the regularized chart; d_4 = 9/16 in S F
@@ -359,7 +359,7 @@ is proved rather than hidden. The all-orders estimate stays the one open analyti
     named sorry.
     ... : not finished (32 theorems; resting 2 on sorry, 10 on assumptions)
 
-`uv run chemlean --sorries ...` lists exactly **one** sorry,
+`uv run totum --sorries ...` lists exactly **one** sorry,
 `the_Nth_order_regularized_remainder` (NF-N-residual), waiting for
 `the_corrected_critical_energy_expansion`. The ten theorems resting on assumptions rest only on
 `given` hypotheses: the two definitions (`w^2 = 2K`, `g0 = W0 - <W>`), the three Levi-Civita descent
@@ -373,7 +373,7 @@ decomposition and the `R`-power integrals (`(2/9) S^-9/2`); the first-order rema
 Levi-Civita descent identities; the derivation `L0` and its degree-1 and degree-2 minimal
 polynomials with invertible constant term; the first-rung assembly and the linear threshold. No float
 is used. `uv run ruff check` and `uv run ruff format --check` on the program are clean ("All checks
-passed!", "1 file already formatted"). Not run: pytest and `general_theorem.chem.py --sorries` (the
+passed!", "1 file already formatted"). Not run: pytest and `general_theorem.totum.py --sorries` (the
 full suite is the final judge's).
 
 `status = proved-conditional`, `strict_closed = false`. No theorem is weakened and no case is dropped.

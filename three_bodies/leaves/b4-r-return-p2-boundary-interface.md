@@ -3,7 +3,7 @@
 Serves node **R** (the circular-limit branch) and the interface to node **P2**, residual
 `r-return-r24` ("circular P2 boundary", `B-NONH-AUDIT.md` section 5). Kind: **integration**.
 Files: this note and
-[`b4-r-return-p2-boundary-interface.chem.py`](b4-r-return-p2-boundary-interface.chem.py).
+[`b4-r-return-p2-boundary-interface.totum.py`](b4-r-return-p2-boundary-interface.totum.py).
 
 **Status: proved-conditional, and no `sorry`.** The interface asked for is stated exactly. Both
 certificates read **one functional** — the limit `B_inf` of the outer energy — and R's **exact**
@@ -344,15 +344,15 @@ point; that node R or node P2 closes.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-r-return-p2-boundary-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-p2-boundary-interface.chem.py
-uv run ruff check three_bodies/leaves/b4-r-return-p2-boundary-interface.chem.py
-uv run ruff format --check three_bodies/leaves/b4-r-return-p2-boundary-interface.chem.py
+uv run totum three_bodies/leaves/b4-r-return-p2-boundary-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-p2-boundary-interface.totum.py
+uv run ruff check three_bodies/leaves/b4-r-return-p2-boundary-interface.totum.py
+uv run ruff format --check three_bodies/leaves/b4-r-return-p2-boundary-interface.totum.py
 ```
 
-Recorded exactly. `chemlean` prints the `@main` line then
+Recorded exactly. `totum` prints the `@main` line then
 
-    three_bodies/leaves/b4-r-return-p2-boundary-interface.chem.py: ok (12 theorems; resting 8 on assumptions)
+    three_bodies/leaves/b4-r-return-p2-boundary-interface.totum.py: ok (12 theorems; resting 8 on assumptions)
 
 `--sorries` prints the same `ok (...)` line and lists **nothing** (no named sorry). The 8
 "assumptions" are the `given` hypotheses of the eight conditional-exact theorems. `ruff check`

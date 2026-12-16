@@ -311,7 +311,7 @@ positive-speed escape branch (hn_inf > 0), and assume H_lim, H_pass, H_tail.
 
 ## 7. Check of the program
 
-`uv run chemlean three_bodies/leaves/r2-g7-f3-pair-pericentre-knife-edge.chem.py`
+`uv run totum three_bodies/leaves/r2-g7-f3-pair-pericentre-knife-edge.totum.py`
 runs with no failed theorem. The prover shows the factoring (F), both directions
 of Lemma 1, Corollary 2, the line (T) identities, the scaling identities.
 `--sorries` lists six: H_lim, H_pass, H_tail, the scaling symmetry, the

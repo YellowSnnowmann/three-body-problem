@@ -31,10 +31,10 @@ join, the antecedent itself is in **DROPPED**, not smuggled into a hypothesis.
 ## P1. Locate the last outward leg (section admissibility, r11 to r14)
 
 Constants: `Bp = G m_k (m_i+m_j)`, `W = -n eps0/2 > 0`, `a = 2A/W`, `w0 = W/(2n)`. Route strings
-name the existing check in `b4-p-parabolic-a5-...chem.py`; `given`/`show` are chemlean's
+name the existing check in `b4-p-parabolic-a5-...totum.py`; `given`/`show` are totum's
 hypothesis and exact-order forms.
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | totum route |
 |---|---|---|---|---|
 | P1-01 | `B>0`, `W>0`, `a>=0`, `R>=S`, `r<=a`, `a+2B/W<=S` | `B/(R-r) <= W/2` | `R-r >= S-a >= 2B/W`, so `B/(R-r) <= B/(2B/W)=W/2` | `the_far_potential_drops_below_half_the_floor`: `given(...)` then `show(...)` |
 | P1-02 | `E<=-W`, `K_out>=0`, `U_far>=-W/2`, `W>0` | `E-K_out-U_far <= -W/2` | add `E<=-W`, `-K_out<=0`, `-U_far<=W/2` | `the_pair_energy_stays_below_the_margin`: linear order |
@@ -60,7 +60,7 @@ hypothesis and exact-order forms.
 separation value. These are the exact-arithmetic cores of Steps A to C and of Theorem O; the
 computability/recursion theory that frames them is DROPPED.
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | totum route |
 |---|---|---|---|---|
 | P2-01 | `p<v*<q`, `q-p<=e/2`, `e>0` | `|v*-(p+q)/2| <= e` | `|v*-(p+q)/2| <= (q-p)/2 <= e` | `the_midpoint_of_a_half_width_bracket_has_the_wanted_error` |
 | P2-02 | `p<q` | `p < (p+q)/2 < q` | average of two distinct reals | `the_bracket_midpoint_is_strictly_inside` |
@@ -82,7 +82,7 @@ Hypotheses follow the a7 leaf: `m=m1+m2`, `K=m+m3`, `M_in=m1m2/m`, `M_out=m m3/K
 `a_max=m1m2/|E|`, `H=(|L|+2M_in sqrt(m a_max))/M_out`, `eps<0`, `E<0`. The exact rates are DROPPED;
 the following are their exact algebraic cores and the limit-element substitutions.
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | totum route |
 |---|---|---|---|---|
 | P3-01 | none | `2*(4/3)^3 = 128/27 <= 19/4` | `16/27*... ` reduce: `2*64/27=128/27`, `128/27<=19/4` | `the_constant_arithmetic_of_the_bounds` |
 | P3-02 | none | `(3*256)/(4*81) = 64/27 <= 12/5` | rational arithmetic | same theorem |
@@ -130,13 +130,13 @@ each is named with its reason.
 **D-INT definite integrals / FTC / antiderivatives (A06).** `int_1^inf (128/27)x^-3 sqrt(x)dx =
 256/81`; `int_t^inf R^-3 dt = (2/(3 sqrt K))R^-3/2`; `int_t^inf R^-2 dt`; `int_t^inf |s'|`,
 `|A'|`; `theta = -2 int_R^inf R''`; `R'^2/2 = -int_R^inf R''`; the speed-drop `int_0^T r''`; the
-Jacobian/Fubini and change-of-variable steps of the P3 tail. Reason: each needs chemlean's absent
+Jacobian/Fubini and change-of-variable steps of the P3 tail. Reason: each needs totum's absent
 definite-integral / FTC2 term former (K7-A05, K7-A06), so no `change` or `show` argument reaches
 it. Only the closed-form *arithmetic* of these integrals survives, as P1-13, P3-12.
 
 **D-A15 symbolic trigonometry / pi.** The polar angle of `Y`, the unit-vector parametrization
 `(cos θ, sin θ)`, `(cos)'=-sin`, `(sin)'=cos`, angle addition, and any `pi` comparison. Reason:
-chemlean's `sin,cos,pi` are inexact error balls and `turn` is exact only at rational shares
+totum's `sin,cos,pi` are inexact error balls and `turn` is exact only at rational shares
 (K7-A15). Node P does not otherwise need a symbolic angle: the direction drift is an integral
 (D-INT) and a norm comparison (D-GEO).
 
@@ -170,7 +170,7 @@ cosines and the Jensen convexity step `mean(t^-2)>=1/mean(t^2)`; `||Dg||=2/|x|^3
 `eps_inf,s_inf,A_inf`; `o(1)` sharpness of the exact rates; the Archimedean step `(forall n,
 |y_n|<=2^-n) => y=0`; real-analyticity and continuity of `v*`; compactness and the extreme-value
 theorem; monotone rational-power thresholds. Reason: one-variable analysis and limits outside
-chemlean's exact algebra, and outside the eligible antecedent class.
+totum's exact algebra, and outside the eligible antecedent class.
 
 **D-COMP computability / recursion theory.** Theorem L1 (`Z_sec` decidable iff a computable
 separation exists), Lemma A (existence of the dovetailing bracket), Lemma P (Post's dovetail),
@@ -192,4 +192,4 @@ P2/P3, not obligations that split into elementary steps.
 This file isolates 50 eligible elementary obligations. It does not prove P, does not close P1, P2
 or P3, and does not claim strict closure. The genuine analytic, computable, cited and
 join-dependent content of P is in DROPPED, unweakened and unproved. No existing file was edited
-and no chemlean program was written or run for this extraction.
+and no totum program was written or run for this extraction.

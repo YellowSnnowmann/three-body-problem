@@ -5,8 +5,8 @@ corrections to the statement as posed (section 1). Three joins are
 `sorry` in the program. Each is a statement read from note 183, not
 derived here.
 
-Program: [r2-g5-torque-weight-rule.chem.py](r2-g5-torque-weight-rule.chem.py).
-`uv run chemlean` on it says "not finished (21 theorems; resting 3 on
+Program: [r2-g5-torque-weight-rule.totum.py](r2-g5-torque-weight-rule.totum.py).
+`uv run totum` on it says "not finished (21 theorems; resting 3 on
 sorry, 6 on assumptions)". The 6 are the `given(...)` positivity side
 conditions. `--sorries` lists J1, J2, J3 below and nothing else.
 

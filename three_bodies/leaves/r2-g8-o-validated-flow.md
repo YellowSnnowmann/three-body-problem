@@ -8,8 +8,8 @@ that are quoted and not read (J1 to J5 below), and the coordinate change J6, whi
 ## Joins made by reading, and sources
 
 - **Sources read.** `three_bodies/leaves/o4-derivative-or-sign-test-checkable.md` (sections 1 to 3, the
-  exact form of T1 to T4) and its `.chem.py` (the sorry). `LEAF_B.md` and `leaves/README.md`.
-  chemlean `docs/specs/language.md` and `docs/specs/sorry.md` (the part on `sorry`).
+  exact form of T1 to T4) and its `.totum.py` (the sorry). `LEAF_B.md` and `leaves/README.md`.
+  totum `docs/specs/language.md` and `docs/specs/sorry.md` (the part on `sorry`).
 - **Sources not read (quoted from memory of the standard statements, nothing opened).** Moore, *Interval
   Analysis*; Lohner (enclosure of ODE solutions); Makino and Berz (Taylor models); Tucker (validated
   numerics); and any ODE textbook for J1 to J3 (Hartman, or Coddington and Levinson, or Hirsch and Smale).
@@ -31,7 +31,7 @@ that are quoted and not read (J1 to J5 below), and the coordinate change J6, whi
     linear change by the masses. Soundness is invariant under an invertible linear change of
     coordinates when boxes are mapped to boxes of the new coordinates. A box maps to a larger box.
     Not written out.
-- **The program.** `r2-g8-o-validated-flow.chem.py` runs the check of sections 3 to 6 on one real
+- **The program.** `r2-g8-o-validated-flow.totum.py` runs the check of sections 3 to 6 on one real
   instance, in exact fractions. It is a test that the check is well formed and can pass. It is not part of the
   proof. It does not show that its own `field` and `jacobian` are correct. A one-off float finite-difference
   run (not a proof, evidence only) found the true `DP` of that instance inside the printed box.
@@ -271,7 +271,7 @@ and a proof that a given program computes these formulas (J6 and the remark in t
 
 ## 8. What the program shows
 
-`uv run chemlean r2-g8-o-validated-flow.chem.py` passes with 12 theorems, 5 of them resting on `sorry`
+`uv run totum r2-g8-o-validated-flow.totum.py` passes with 12 theorems, 5 of them resting on `sorry`
 (J1 to J5). The 7 others are exact checks on one instance. Planar field, masses `1,1,1`, `G = 1`,
 start `r = (0,0), (2,0), (0,2)`, `v = 0, (0,1), (1,0)` (a point), step `h = 1/200`, ten Picard steps, hit distance `d = 1/2`,
 section `s = x_3 - 119/2500` (the x coordinate of body 3).

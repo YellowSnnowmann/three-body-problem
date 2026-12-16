@@ -1,7 +1,7 @@
 # r2-g2-m1-circular-launch-j4-order-audit: audit of J4 by an exact normal form
 
 Serves g2-m1, kind computation. Program:
-`r2-g2-m1-circular-launch-j4-order-audit.chem.py` (about 40 s; 18 theorems, 4 rest on `sorry`).
+`r2-g2-m1-circular-launch-j4-order-audit.totum.py` (about 40 s; 18 theorems, 4 rest on `sorry`).
 
 **Status: refuted (J4 as stated), with a corrected statement. Nothing about Lemma L is proved.**
 Rule B of `m1o-equal-mass-circular-launch.md` is false for the series J at p = 7 and p = 11.
@@ -218,5 +218,5 @@ Each is precise. The first is computed; the others are `sorry`.
 No float run is used as proof. Outside the program: a float finite-difference test that the Poincare map
 is canonical, a float test of the tide series against the exact potential, and the runs for p = 13,
 j = 2 at order 36, tides with l = 4, and c = 5, 3/2, 10. Their results are reported above as evidence,
-not as theorems. Per the instructions, ruff, pytest and `--sorries` on `general_theorem.chem.py` were not
+not as theorems. Per the instructions, ruff, pytest and `--sorries` on `general_theorem.totum.py` were not
 run.

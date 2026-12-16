@@ -21,8 +21,8 @@ motion makes unbounded returns.
 This is a proposed computer-assisted argument for review. I read
 the relevant parts of [notes 18](18-b-kepler-mean.md),
 [21](21-b-circuit.md), [37](37-b-transit.md) and 41. No external
-paper is used. [b_pass_moments](../b_pass_moments.chem.py)
-checks the polynomial identities and [b_pass_bounds](../b_pass_bounds.chem.py)
+paper is used. [b_pass_moments](../b_pass_moments.totum.py)
+checks the polynomial identities and [b_pass_bounds](../b_pass_bounds.totum.py)
 checks rational estimates. The mechanics, norms, continuity,
 integrations and two-parameter shooting are joined by reading.
 [b_match_level](../b_match_level.py) checks the hypotheses
@@ -424,7 +424,7 @@ Run at the repository root.
 
 ~~~sh
 uv run python three_bodies/b_match_level.py
-uv run chemlean --evidence three_bodies/b_pass_moments.chem.py three_bodies/b_pass_bounds.chem.py
+uv run totum --evidence three_bodies/b_pass_moments.totum.py three_bodies/b_pass_bounds.totum.py
 uv run pytest tests/test_b_match_level.py tests/test_b_pass_moments.py
 ~~~
 

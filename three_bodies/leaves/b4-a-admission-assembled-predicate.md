@@ -3,7 +3,7 @@
 Node A of [`LEAF_B.md`](../LEAF_B.md), residual **a-admission-r8** ("no leaf assembles a1-a7
 with the node leaves; each family test has a different input class; several component tests are
 open or refuted"). Program:
-[`b4-a-admission-assembled-predicate.chem.py`](b4-a-admission-assembled-predicate.chem.py).
+[`b4-a-admission-assembled-predicate.totum.py`](b4-a-admission-assembled-predicate.totum.py).
 
 **Status: proved-conditional for the assembled predicate. The coverage conjunct of the lemma is
 NOT proved; it is false under the acceptance reading and vacuous under the definedness reading, and
@@ -47,7 +47,7 @@ with a proof about the accept-sets that needs no model.
 
 ## Joins made by reading, and sources
 
-No program checks the following. The `.chem.py` checks the finite bookkeeping of Sections 2 to 5
+No program checks the following. The `.totum.py` checks the finite bookkeeping of Sections 2 to 5
 and the sample evidence of Section 6 (evidence, not proof of the prose).
 
 - **J1 (component statements and their term tables).** The seven family leaves are taken as their
@@ -334,13 +334,13 @@ return branch of the implemented tests but does not run the leaves' own programs
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-assembled-predicate.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-assembled-predicate.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-assembled-predicate.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-assembled-predicate.totum.py
 ```
 
 Results, recorded exactly:
 
-- `uv run chemlean ...` → exit 0, `not finished (15 theorems; resting 2 on sorry)`, no false claim.
+- `uv run totum ...` → exit 0, `not finished (15 theorems; resting 2 on sorry)`, no false claim.
   It prints `D starts sampled: 2`; `KEPLER_CRITICAL: {... 'Kepler': 'accept' ...} route F1`;
   `GENERIC: {... all reject/open ...} in D: True route None`;
   `coverage: definedness holds True | acceptance fails True`.
@@ -348,5 +348,5 @@ Results, recorded exactly:
 - `uv run ruff check` and `uv run ruff format --check`: clean.
 
 No float run is used. No file outside the two owned files was edited; the superseded r8 leaves are
-superseded, not modified. `--sorries three_bodies/general_theorem.chem.py` was not run: nothing
+superseded, not modified. `--sorries three_bodies/general_theorem.totum.py` was not run: nothing
 there changed. **No node closes. `strict_closed = false`.**

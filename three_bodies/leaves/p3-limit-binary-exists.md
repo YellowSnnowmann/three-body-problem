@@ -2,7 +2,7 @@
 
 Status: **proved-conditional** (upper bounds under H1 to H5), with the statement corrected in four
 places (section 1). The refutation of `R^(-3)` is leading-order only and is not a proof.
-Every step is a hand proof. The chemlean file checks identities and constants only. It carries one
+Every step is a hand proof. The totum file checks identities and constants only. It carries one
 named sorry that stands for the hand proof in sections 3 to 5.
 
 ## Joins by reading, and sources

@@ -7,8 +7,8 @@ This closes the **multipole part** of the h24 `sorry` (join 2 of
 [h24](h24-slow-row-correction-terms.md)). It does not close the rest of that join
 (items (a) to (d) of h24 section 4).
 
-Program: [r2-g5-multipole-parity-table.chem.py](r2-g5-multipole-parity-table.chem.py).
-`uv run chemlean` on it passes, and `--sorries` lists two items, H1 and H2 below.
+Program: [r2-g5-multipole-parity-table.totum.py](r2-g5-multipole-parity-table.totum.py).
+`uv run totum` on it passes, and `--sorries` lists two items, H1 and H2 below.
 
 ## Sources, and joins made by reading
 

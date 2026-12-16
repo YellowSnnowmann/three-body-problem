@@ -11,10 +11,10 @@ constants, yes, s1-tidal-force-and-potential-bounds-general (one Taylor sorry)".
 covered here is the all-masses version, `s1-tidal-force-and-potential-bounds-general`.
 
 Read for this extraction: `three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.md`
-in full; `three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py` in full; and
-`three_bodies/leaves/r2-g10-textbook-taylor-remainder-force.chem.py`, the sibling program that
-already checks the same scalar polynomials, to judge what current chemlean proves. The prover
-header `src/chemlean/prover.py` was read for what `show` accepts (rational functions,
+in full; `three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py` in full; and
+`three_bodies/leaves/r2-g10-textbook-taylor-remainder-force.totum.py`, the sibling program that
+already checks the same scalar polynomials, to judge what current totum proves. The prover
+header `src/totum/prover.py` was read for what `show` accepts (rational functions,
 polynomial inequalities by nonnegative sums, `given`, `exact`, `sorry`). No other leaf or
 source was read. The notes named in the child (87 section 2, 41 section 1) were not reread
 here and nothing below rests on them.
@@ -45,7 +45,7 @@ with the analytic steps still to be supplied. The binders are
 ## Method and drop rule
 
 A row is **eligible** only when it is a self-contained elementary implication that current
-chemlean can check: a finite polynomial identity, an order step, a substitution, or a
+totum can check: a finite polynomial identity, an order step, a substitution, or a
 quotient/remainder step, with exact rational or symbolic hypotheses. Explicit scalar hypotheses
 are used only as the exact antecedents of that one step; no desired conclusion is written as a
 hypothesis. A row is **dropped** if it needs A06 (definite integral or FTC), A15 (symbolic
@@ -79,7 +79,7 @@ integral; none is imported by the child.
 
 Notation: vectors are in `R^3`; `c = z.h`; `C2 = (15c^2-3)/2` and `C3 = (15c-35c^3)/2` in
 rows about the third derivative; `s = 1-theta`. Route names in parentheses are the kind of
-chemlean step, not a proof file.
+totum step, not a proof file.
 
 ### A. Scalar derivative algebra
 
@@ -209,14 +209,14 @@ piece here needs A15 or the wave-integral composition.
 | S1T-D04 | The Gegenbauer generating function of `(1+2ct+t^2)^{-3/2}` and uniqueness of its series. | Cited standard generating function plus analytic uniqueness. S and E. The finite truncation check is S1T-M09. |
 | S1T-D05 | Bound 2: `F(Y-l2q) - F(Y+l1q) = -DF(Y)q + E` with `|E| <= 3(l1^2+l2^2) r^2/(sR)^4`. | Uses S1T-D02 (Taylor remainder) and S1T-D03. A06, E, J. The coefficient addition is S1T-M28. |
 | S1T-D06 | Bound 2': the order-two Taylor form (B) and `|remainder| <= 4(l1^3+l2^3) r^3/(sR)^5`. | Uses S1T-D02 and S1T-D03. A06, E, J. The coefficient addition is S1T-M29. |
-| S1T-D07 | Bound 2': the absolute-value norm combination `|T-T0| <= 3m3|delta| r^2/R^4 + C2' r^3/R^5`. | Needs the triangle inequality for `R^3` norms and absolute values of vector quantities; chemlean has no vector term former or norm rule, so this is an unproved read-only join about norms, not a scalar polynomial step. J. The scalar multiplication is S1T-M30. |
+| S1T-D07 | Bound 2': the absolute-value norm combination `|T-T0| <= 3m3|delta| r^2/R^4 + C2' r^3/R^5`. | Needs the triangle inequality for `R^3` norms and absolute values of vector quantities; totum has no vector term former or norm rule, so this is an unproved read-only join about norms, not a scalar polynomial step. J. The scalar multiplication is S1T-M30. |
 | S1T-D08 | `||DF(z)|| = 2/rho^3` and `|D^kF| <= 2,6,24` at general `rho`; hence bound 1's `m3 * 2r/(sR)^3`. | Operator norm (spectral) and homogeneity (S1T-D03), then S1T-D01. E and J. The scalar squared-norm bounds at unit vectors are S1T-M01 to S1T-M08. |
 | S1T-D09 | The equation for `Y''`, the cancellation `l2 l1 DF q - l1 l2 DF q = 0`, and bound 3's Taylor remainder. | Derivation from Newton's equations (hand/read join) plus S1T-D02. J and A06. The finite cancellation factor is S1T-M14 and the constant bound is S1T-M21. |
 | S1T-D10 | Bound 4: `|Psi*| <= int_0^1 C1 t r^2/R^3 dt = (C1/2) r^2/R^3`. | Definite integral of `t`. A06. The arithmetic `C4 = C1/2` is S1T-M22. |
 | S1T-D11 | Bound 6: `Phi`, `grad phi = -F`, `grad_q Phi = T`, and `grad_q Psi* = T` by the fundamental theorem. | Differentiation (chain and product rules) and FTC. A06 and E. |
 | S1T-D12 | Bound 6: `Psi0 = m3(3(q.N)^2-r^2)/(2R^3)` and `|Psi* - Psi0| <= (C2/3) r^3/R^4`. | `int_0^1 t dt = 1/2` and `int_0^1 t^2 dt = 1/3`. A06. The constant `C2/3` is S1T-M23. |
 | S1T-D13 | Bound 5: the formula for `grad_Y Psi*`, the cancellation of `psi'(0)`, and Taylor's remainder for `psi`. | Differentiation under the integral and Taylor remainder. A06 and E. The scalar composition is S1T-M26. |
-| S1T-D14 | The reverse triangle inequality `|Y+s q| >= R - |s| r` and the segment bound `|Y+s q| >= (1-theta)R` as a vector statement. | Vector norm axiom with no chemlean term former. J. Its scalar consequence, given `rho >= R - |s|r`, is S1T-M32; the parameter bound is S1T-M33. |
+| S1T-D14 | The reverse triangle inequality `|Y+s q| >= R - |s| r` and the segment bound `|Y+s q| >= (1-theta)R` as a vector statement. | Vector norm axiom with no totum term former. J. Its scalar consequence, given `rho >= R - |s|r`, is S1T-M32; the parameter bound is S1T-M33. |
 | S1T-D15 | The Kepler inequality `r <= a(1+e) < 2 a_hi` and the choice `S0 = 2 a_hi/theta` (J4b). | Unproved read-only join about osculating elements. J. The theorem needs only the explicit hypothesis `r <= theta R`. |
 | S1T-D16 | Float evidence J5: 200000 random draws with ratio at most 0.9995. | Numerical evidence. N. |
 | S1T-D17 | Sharpness of `C1` as `theta -> 0`, with `q || N` giving `T0 = 2m3 q/R^3`. | A limit `theta -> 0` and the identification of `T0`. E. |

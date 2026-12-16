@@ -13,7 +13,7 @@ Status: proved for the arithmetic; the derivations behind it are not re-proved h
 - J3. That each inequality below is the one the sentence of note 89 needs is read by hand
   (the "Reading" column).
 - No float is used in the proof. A small float run was used once as a sanity look only.
-- Program: r2-g6a-constants-rational-check.chem.py. `chemlean` says ok (14 theorems).
+- Program: r2-g6a-constants-rational-check.totum.py. `totum` says ok (14 theorems).
   `--sorries` lists none. "Resting on 2 assumptions" are the two theorems with `given`
   (r > 0, rho > 0; a > 0, R > 0), which are the stated hypotheses. A negative control
   (changing 157 to 156) was rejected, so the checker does look at these constants.

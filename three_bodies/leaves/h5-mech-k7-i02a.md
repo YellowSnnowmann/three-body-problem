@@ -2,11 +2,11 @@
 
 Serves K7-I02 of [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md), the |sin| turn integral behind the
 lifted-hit correlation bound and the `sorry_integral_of_abs_sin_over_a_period` gap at
-[h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) line 254.
+[h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) line 254.
 
 Status: **stuck, and the whole obligation stays open.** The derivative and arithmetic halves are
 machine-checked exactly, for every case, with no float. The claim itself — `int_0^{2 pi} |sin t| dt = 4`
-and `int_0^tau |sin u| du <= 4` on `0 <= tau <= 2 pi` — cannot be written in chemlean at all: the
+and `int_0^tau |sin u| du <= 4` on `0 <= tau <= 2 pi` — cannot be written in totum at all: the
 language has no term former for a definite integral. The program therefore carries the ledger's exact
 statement as one named `sorry`, and this leaf names the missing certificate. It does not reduce the
 claim to something weaker and does not add an assumption.
@@ -26,7 +26,7 @@ the integral give (b).
 
 ## What the program checks
 
-[h5-mech-k7-i02a.chem.py](h5-mech-k7-i02a.chem.py) reports
+[h5-mech-k7-i02a.totum.py](h5-mech-k7-i02a.totum.py) reports
 `not finished (7 theorems; resting 1 on sorry, 4 on assumptions)`. The seven theorems:
 
 | theorem | what it shows | how |
@@ -40,7 +40,7 @@ the integral give (b).
 | `sorry_integral_of_abs_sin_over_a_period` | the whole of K7-I02 | named `sorry` |
 
 The two derivative theorems are the proposed route's sign pieces and they pass. `change` is
-chemlean's exact chain rule along declared rates, so each is a rational identity, not an analytic
+totum's exact chain rule along declared rates, so each is a rational identity, not an analytic
 one. `abs` is native to the language (see `docs/specs/cases.md`), so `|st|` needs no encoding. The
 two `with given(...)` theorems rest only on their own assumptions.
 
@@ -51,7 +51,7 @@ the language, and one analytic fact that the route uses but neither machine-chec
 them.
 
 1. **No definite-integral term former.** An atom is `{"name": ...}`, `{"root": P}` or
-   `{"inverse": P}` (chemlean `certificates.py`, `_read_atoms`); a formula is a polynomial in those.
+   `{"inverse": P}` (totum `certificates.py`, `_read_atoms`); a formula is a polynomial in those.
    No atom, formula, claim, step or rule introduces `int_a^b f`. So the comparison
    `int_0^{2 pi} |sin t| dt = 4` is not a formula of the language and cannot be the conclusion of
    any theorem. This is measured in [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md)
@@ -71,17 +71,17 @@ them.
 5. **The sign of `sin` on the half-periods.** The route uses `s(t) >= 0` on `[0, pi]` and
    `s(t) <= 0` on `[pi, 2 pi]` to decide which derivative piece applies on each half. This is a
    reading fact, not a machine-checked one: `sin` of a symbolic variable is not a formula of
-   chemlean (boundary B-T). The two derivative theorems take `st >= 0` and `st <= 0` as givens, so
+   totum (boundary B-T). The two derivative theorems take `st >= 0` and `st <= 0` as givens, so
    the program does not overclaim it, but the sign fact is a fifth missing piece alongside the four
    constructs. It is blocked by the same B-T as item 4.
 
 The smallest missing rule is therefore: an integral atom `int_a^b f` with an FTC2 certificate step
 `int_a^b F' = F(b) - F(a)`, an additive-interval step, and exact circular endpoint values at
-rational multiples of `pi`. Adding it is a change to chemlean, with its part in `certificates.py`,
+rational multiples of `pi`. Adding it is a change to totum, with its part in `certificates.py`,
 its tests and an ADR, as a pull request; it is not something this leaf may assume. Until then K7-I02
 is a named `sorry`, the same statement the ledger records. The half-period sign of `sin` (item 5)
 is a further join that this pull request would not by itself supply: it rests on the analytic
-behaviour of `sin` across the interval, which chemlean cannot express at all (boundary B-T).
+behaviour of `sin` across the interval, which totum cannot express at all (boundary B-T).
 
 ## The derivation by reading, and what it rests on
 
@@ -108,26 +108,26 @@ The two derivative identities are the program's first two theorems; the arithmet
 * The rates `c' = -s`, `s' = c` are the trig derivative K7-A15, assumed as the motion's rates, not
   derived from a definition. K7-A15 is open.
 * `c(pi) = -1` and `c(2 pi) = 1` are givens in
-  `the_two_sign_pieces_give_the_endpoint_difference`, not proved: `cos(pi)` is inexact in chemlean.
+  `the_two_sign_pieces_give_the_endpoint_difference`, not proved: `cos(pi)` is inexact in totum.
 * The sign of `sin` on each half-period (`s(t) >= 0` on `[0, pi]`, `s(t) <= 0` on `[pi, 2 pi]`) is
   used in the derivation by reading but is neither machine-checked nor expressible; it is boundary
   B-T, and the derivative theorems take it as a given rather than proving it.
 * FTC2 (K7-A06), additivity at `pi`, and integral monotonicity (K7-I05) are the named missing
   certificate; the ledger records all three as `BLOCKER`.
-* The comparison claim `int_0^{2 pi} |sin t| dt = 4` is not a chemlean formula, so no machine output
+* The comparison claim `int_0^{2 pi} |sin t| dt = 4` is not a totum formula, so no machine output
   in this leaf can confirm or refute it.
 
 ## Sources
 
-Read: `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py` (the `sorry_integral_of_abs_sin_over_a_period`
+Read: `three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py` (the `sorry_integral_of_abs_sin_over_a_period`
 gap and the surrounding constants), `K7-MICRO-LEDGER.md` (rows K7-I02, K7-I05, K7-A06, K7-A15),
-`h4-k7-clock-no-integral-rule.md` (boundaries B-I and B-T), and chemlean
+`h4-k7-clock-no-integral-rule.md` (boundaries B-I and B-T), and totum
 `docs/specs/language.md`, `every-case.md`, `cases.md`, `certificates.md`, `sorry.md`. The source
 paper is not read here and nothing rests on it.
 
 ## What would close it
 
-A chemlean pull request adding the integral term former and the FTC2 certificate (plus the additive
+A totum pull request adding the integral term former and the FTC2 certificate (plus the additive
 interval step and exact circular endpoint values), then a program that states K7-I02 as a formula and
 proves it with the two derivative theorems above as its input. This leaf is not that program and does
 not claim to be.

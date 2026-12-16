@@ -2,7 +2,7 @@
 
 Serves node M1 outside H (group m1-margin) and the inventory residual ids **m1-margin-r32**
 (planar twist / radial mirror) and **m1-margin-r38** (the mirror defect). Kind: new-math.
-Program: `b4-m1-margin-positive-05-mirror-defect.chem.py` (14 theorems, 3 named `sorry`).
+Program: `b4-m1-margin-positive-05-mirror-defect.totum.py` (14 theorems, 3 named `sorry`).
 
 **Status: proved-conditional.** Two statements are proved outright with all steps shown: the
 **telescoping equivalence** (the leg residual sums to a uniformly bounded amount over all trips if
@@ -30,7 +30,7 @@ over all trips, and is the compact phase a radial mirror giving a pendulum bound
 | `r2-g2-m1-leg-is-secular-flow.md` (header, C1, C3) | **read** |
 | `b4-m1-margin-local-05-uniform-dr.md` (Prop H, C, A, DR, S, Z) | **read** |
 | `LEAF_B.md` top, `leaves/README.md`, `leaves/ROUND2.md`, `CORE-c1-drift.md`, `CORE-c2-m1.md`, `B-NONH-AUDIT.md` section 6 | **read** |
-| `chemlean/docs/specs/language.md`, `sorry.md` | **read** |
+| `totum/docs/specs/language.md`, `sorry.md` | **read** |
 | GMPS, FHL, Herman, Kozai, Lidov, Meyer-Marsden-Hall, Neishtadt | **not read.** Nothing here rests on them. |
 
 Hand joins, none checked by a program:
@@ -259,10 +259,10 @@ checked exactly; the flow statements are J-eq).
 ## 9. Program results
 
 ```
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-05-mirror-defect.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-05-mirror-defect.totum.py
   coboundary, telescoping equivalence, J conservation and pendulum arithmetic checked
   not finished (14 theorems; resting 3 on sorry, 1 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-05-mirror-defect.chem.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-05-mirror-defect.totum.py
   S1_order_two_dressing_exists
   S2_compact_phase_is_a_radial_mirror_up_to_small_errors
   S3_reduced_pendulum_lifts_to_the_true_return_map

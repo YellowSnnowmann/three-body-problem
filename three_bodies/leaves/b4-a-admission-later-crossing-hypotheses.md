@@ -3,8 +3,8 @@
 Node A (admission) and node R. Residual **a-admission-r15** (the later-crossing
 hypotheses of notes 132 / 178 / 179 / 182). Kind: reduction, with the exact
 arithmetic cores mechanised. Program:
-[b4-a-admission-later-crossing-hypotheses.chem.py](b4-a-admission-later-crossing-hypotheses.chem.py)
-(`uv run chemlean`: `ok (22 theorems; resting 13 on assumptions)`; `--sorries`: the
+[b4-a-admission-later-crossing-hypotheses.totum.py](b4-a-admission-later-crossing-hypotheses.totum.py)
+(`uv run totum`: `ok (22 theorems; resting 13 on assumptions)`; `--sorries`: the
 same, **no `sorry`**). Second pass.
 
 This is the admission-side continuation of
@@ -54,7 +54,7 @@ false.
 
 ## Joins made by reading, and sources
 
-No program checks the following. The `.chem.py` checks exact rational and
+No program checks the following. The `.totum.py` checks exact rational and
 multiquadratic arithmetic, finite sign/root tests, and the Part-B osculating identity
 by unknowns; the thirteen `given(...)` are analytic or dynamical steps stated as
 hypotheses.
@@ -104,7 +104,7 @@ Sources, with read status ("read" = read in this worktree, by me).
 | notes 125, 126, 177, 180, 181 | **not read.** Used only as quoted inside 132/178/179/182. |
 | [r4-exponent-comparison](r4-exponent-comparison.md) | **not read.** Its Theorem B is quoted through the sibling `b4-r-return-later-crossing-joins` §2. |
 | Sutherland (Hasse, torsion, Chebotarev), Banach | quoted, **not read**; named inside note 179 and the audit leaves. |
-| `three_bodies/settled_by.chem.py`, `three_bodies/any_start.chem.py` | header and the hit/`_advance` functions read |
+| `three_bodies/settled_by.totum.py`, `three_bodies/any_start.totum.py` | header and the hit/`_advance` functions read |
 
 No float run is used as proof.
 
@@ -403,16 +403,16 @@ and not rational), `L` rational (plane) or a rational vector with `|L|^2` ration
 ## Checks
 
 ```sh
-uv run ruff check three_bodies/leaves/b4-a-admission-later-crossing-hypotheses.chem.py
-uv run ruff format --check three_bodies/leaves/b4-a-admission-later-crossing-hypotheses.chem.py
-uv run chemlean three_bodies/leaves/b4-a-admission-later-crossing-hypotheses.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-later-crossing-hypotheses.chem.py
+uv run ruff check three_bodies/leaves/b4-a-admission-later-crossing-hypotheses.totum.py
+uv run ruff format --check three_bodies/leaves/b4-a-admission-later-crossing-hypotheses.totum.py
+uv run totum three_bodies/leaves/b4-a-admission-later-crossing-hypotheses.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-later-crossing-hypotheses.totum.py
 ```
 
 Recorded exactly: ruff `All checks passed!`; `1 file already formatted`;
-`ok (22 theorems; resting 13 on assumptions)` for both chemlean runs, **no `sorry`**.
+`ok (22 theorems; resting 13 on assumptions)` for both totum runs, **no `sorry`**.
 The 13 "assumptions" are the `given(...)` hypotheses of the conditional theorems. The
-general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no
+general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no
 file there was changed. No float run was used.
 
 ## Open items

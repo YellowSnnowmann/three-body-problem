@@ -41,7 +41,7 @@ Hand joins (no program checks them):
 - **J4** The exact flow is continuous in the launch data, and `min_t J` over a fixed
   excursion window is continuous in `d`. Used in part 2. Not proved here.
 
-Program: `s1-degenerate-torque-and-high-eccentricity.chem.py`. `uv run chemlean` says: not
+Program: `s1-degenerate-torque-and-high-eccentricity.totum.py`. `uv run totum` says: not
 finished, 8 theorems, 3 resting on sorry. `--sorries` lists three, named in part 6. No float
 run was made.
 

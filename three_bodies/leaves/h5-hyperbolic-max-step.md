@@ -2,10 +2,10 @@
 
 Lemma `h5-hyperbolic-max-step`. It serves H5 of the [proof tree](../../LEAF_B.md)
 and is the first paragraph of section 5 of [note 184](../notes/184-b-polar-band.md).
-Checks: [h5-hyperbolic-max-step.chem.py](h5-hyperbolic-max-step.chem.py).
+Checks: [h5-hyperbolic-max-step.totum.py](h5-hyperbolic-max-step.totum.py).
 
 **Status: proved, conditional on two joins (J1, J2).** The discrete lemma
-(section 2) is shown in full by hand. The chemlean file checks every
+(section 2) is shown in full by hand. The totum file checks every
 inequality in it and lists the unshown steps as named `sorry`. What is not
 shown is the dynamics: that the exact return map has the row form of
 hypothesis (F), and that a traverse stays in the neighbourhood.
@@ -23,7 +23,7 @@ Sources, with what I did with each:
 * [Note 185](../notes/185-b-shrinking-band.md) sections 4 and 5. **Read for
   the scales only** (the p^5 gap, the loss of powers). Nothing here uses its
   results.
-* The scalar skeleton in `b_polar_shadow.chem.py` was **listed, not run**.
+* The scalar skeleton in `b_polar_shadow.totum.py` was **listed, not run**.
   I wrote the checks fresh. A neighbouring leaf, `h44-tube-entry-growth`,
   checks a similar one-step claim. I did not rely on it.
 * Hyperbolic shadowing (Katok-Hasselblatt, Palis-Takens). **Not read.**
@@ -40,7 +40,8 @@ Joins that no program checks:
 * **J2.** Every node of the traverse lies in the tube M <= r0 (H3, note 184
   section 2). The lemma is false without it, since growth is only
   controlled while the form (F) holds.
-* **J3.** ln(1+x) >= x/2 on (0,1]. Calculus. Named `sorry`.
+* **J3.** ln(1+x) >= x/2 on (0,1]. Calculus. Now shown in the totum file from the rate
+  (`increases` on `ln(1+u) - u/2` from 0 to x, totum 0.4.0); no longer a `sorry`.
 
 ## 1. Statement
 
@@ -230,17 +231,17 @@ does not use any smallness of M beyond (N).
 
 ## 5. Checks
 
-`uv run chemlean three_bodies/leaves/h5-hyperbolic-max-step.chem.py`
-reports 11 theorems, 7 on assumptions only and 4 on `sorry`. The 7 check:
-Step 0 (both row types), Step 1, (0'), Step 2, Step 3, and the node count
-algebra. The 4 `sorry` are: the chain induction (Step 4), ln(1+x) >= x/2,
-and the joins J1 and J2. No float was used. The whole file is inequalities
+`uv run totum three_bodies/leaves/h5-hyperbolic-max-step.totum.py`
+reports 11 theorems, 8 on assumptions only and 3 on `sorry` (totum 0.4.0 and
+main, 2026-12-16). The 8 check: Step 0 (both row types), Step 1, (0'), Step 2,
+Step 3, the node count algebra, and ln(1+x) >= x/2 (J3, from the rate). The 3
+`sorry` are: the chain induction (Step 4), and the joins J1 and J2. No float was used. The whole file is inequalities
 in exact fractions. The lemma, not the file, is the proof of the chain
 induction.
 
-## 6. Retry at chemlean ba63d6b4 (exp/log and encloses)
+## 6. Retry at totum ba63d6b4 (exp/log and encloses)
 
-The log step was retried against the exp/log feature merged at chemlean
+The log step was retried against the exp/log feature merged at totum
 `ba63d6b4`. It stays a `sorry`. The feature gives `log P <= P - 1` and
 monotonicity between two log atoms, but no lower bound on a log: no
 `log P >= 1 - 1/P`, no `log(1/P) = -log P`, and no comparison with
@@ -253,5 +254,13 @@ step-size bound reduces to `ln(1+gamma/2) >= gamma/4` and
 missing ones. J1 and J2 remain open, as before. See
 [h5-hyperbolic-max-step.ba63d6b4-retry](h5-hyperbolic-max-step.ba63d6b4-retry.md)
 for the probes, outputs and the named follow-up: a sound companion lower
-bound `log P >= 1 - 1/P` belongs in chemlean as its own PR, with tests and
+bound `log P >= 1 - 1/P` belongs in totum as its own PR, with tests and
 an ADR, and was not added here.
+
+## 7. Closed at totum 0.4.0 (2026-12-16)
+
+Section 6 is superseded. totum 0.4.0 has `increases` with `log` (ADR 58), the
+mean value step that section 6 lacked. The file now shows `ln(1+x) >= x/2` for
+every `x` in `(0,1]` from the rate of `ln(1+u) - u/2`, which is 0 at `u = 0` and
+has the rate `1/(1+u) - 1/2 >= 0` on `[0, 1]`. totum 0.4.0 and main both accept
+it, and `--proofs` checks it again from the written file. No checker was changed.

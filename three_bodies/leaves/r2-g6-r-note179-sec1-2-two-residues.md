@@ -6,7 +6,7 @@ repairs (below). Its proof is complete except for three quoted theorems
 Section 2 is correct where I could check it by hand; it rests on notes 127,
 128, 177 (read only for the lines used) and on one join that note 124 does not
 state (section 6 below). Files: this note and
-`r2-g6-r-note179-sec1-2-two-residues.chem.py`.
+`r2-g6-r-note179-sec1-2-two-residues.totum.py`.
 
 ## Joins by reading, and sources
 
@@ -290,7 +290,7 @@ values, so no constant integer, as the theorem says. Test file
 `tests/test_b_axis_trace.py` already did the F_p part; the new data are the point
 counts by squares table and the recovery formula (R).
 
-Run: `uv run chemlean` on the program passes with 19 theorems; `--sorries`
+Run: `uv run totum` on the program passes with 19 theorems; `--sorries`
 lists six named gaps (seven theorems rest on them, counting the main one): Hasse; Frobenius on torsion; Chebotarev;
 the dyadic count; reduction at every degree-one prime; and note 128 sections
 4 and 5 (the last also hand-argued above).

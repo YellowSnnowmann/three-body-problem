@@ -5,8 +5,8 @@ Node T (T1, T2, T3) of [LEAF_B.md](../../LEAF_B.md), the O half of the
 lemmas of that strategy. It attacks the lemma itself.
 
 Program:
-[b4-t-termination-b4-exact-oscillatory-infinite-itinerary.chem.py](b4-t-termination-b4-exact-oscillatory-infinite-itinerary.chem.py).
-`uv run chemlean FILE` prints `not finished (21 theorems; resting 9 on sorry, 10 on
+[b4-t-termination-b4-exact-oscillatory-infinite-itinerary.totum.py](b4-t-termination-b4-exact-oscillatory-infinite-itinerary.totum.py).
+`uv run totum FILE` prints `not finished (21 theorems; resting 9 on sorry, 10 on
 assumptions)`; `--sorries` lists the 8 named sorries below. Ruff and pytest are the
 final judge's.
 
@@ -247,12 +247,12 @@ the three cores; the prescribed-rational-start question is exactly
 ## I. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-b4-exact-oscillatory-infinite-itinerary.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-b4-exact-oscillatory-infinite-itinerary.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-b4-exact-oscillatory-infinite-itinerary.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-b4-exact-oscillatory-infinite-itinerary.totum.py
 ```
 
 First command: ok, 21 theorems (10 resting on stated assumptions; 8 on sorry; the 9th
 "on sorry" is the assembly, which uses them). Second command lists the eight sorries
-above. Ruff, pytest and `--sorries` on `general_theorem.chem.py` were not run (final
-judge). No float run is used. No step is a new rule of proof, so no chemlean change is
+above. Ruff, pytest and `--sorries` on `general_theorem.totum.py` were not run (final
+judge). No float run is used. No step is a new rule of proof, so no totum change is
 needed.

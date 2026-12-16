@@ -1,7 +1,7 @@
 # h323-diagonal-neighborhood: taylor-mvt feature retry
 
 Date: 2026-12-14. Feature: **taylor-mvt** (`increases`, `mean_value`, `taylor_bound`, ADR 38).
-Target: `three_bodies/leaves/h323-diagonal-neighborhood.chem.py` and its `.md`.
+Target: `three_bodies/leaves/h323-diagonal-neighborhood.totum.py` and its `.md`.
 Scope: only the original sine-chord and diagonal-neighborhood obligations, unchanged. No claim is
 weakened, no antecedent is added, and no universal statement is replaced by sample angles.
 Worktree: `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, branch `h-polar-leaves`,
@@ -9,35 +9,35 @@ head `03a4f4f35f07d81e6885abdfe2b7008b543e1565`.
 
 ## Result
 
-**Blocked.** The feature cannot remove the leaf's one sorry, the sine chord. The `.chem.py` and
+**Blocked.** The feature cannot remove the leaf's one sorry, the sine chord. The `.totum.py` and
 `.md` are unchanged: same 12 theorems, same 1 sorry, same assumptions. Nothing is promoted, not
-even as a candidate strict result. The 11 theorems that chemlean already checks are unchanged and
+even as a candidate strict result. The 11 theorems that totum already checks are unchanged and
 still pass; they are scalar arithmetic and do not need the new rules.
 
-## Chemlean version and exact outputs
+## Totum version and exact outputs
 
-The task names editable chemlean `6f04e153`. That is the checkout used:
+The task names editable totum `6f04e153`. That is the checkout used:
 
 ```
-$ git -C /home/ubuntu/work/chemlean rev-parse HEAD
+$ git -C /home/ubuntu/work/totum rev-parse HEAD
 6f04e153299ade20f6e562c101820d66d7e436f7
 ```
 
 Commands run from the worktree, exact output:
 
 ```
-$ uv run chemlean three_bodies/leaves/h323-diagonal-neighborhood.chem.py
-three_bodies/leaves/h323-diagonal-neighborhood.chem.py: not finished (12 theorems; resting 1 on sorry, 11 on assumptions)
+$ uv run totum three_bodies/leaves/h323-diagonal-neighborhood.totum.py
+three_bodies/leaves/h323-diagonal-neighborhood.totum.py: not finished (12 theorems; resting 1 on sorry, 11 on assumptions)
 EXIT:0
 
-$ uv run chemlean --sorries three_bodies/leaves/h323-diagonal-neighborhood.chem.py
-three_bodies/leaves/h323-diagonal-neighborhood.chem.py: not finished (12 theorems; resting 1 on sorry, 11 on assumptions)
-  three_bodies/leaves/h323-diagonal-neighborhood.chem.py:124: theorem 'the_sine_inequality_is_by_hand'
+$ uv run totum --sorries three_bodies/leaves/h323-diagonal-neighborhood.totum.py
+three_bodies/leaves/h323-diagonal-neighborhood.totum.py: not finished (12 theorems; resting 1 on sorry, 11 on assumptions)
+  three_bodies/leaves/h323-diagonal-neighborhood.totum.py:124: theorem 'the_sine_inequality_is_by_hand'
     to show: sin concave on [0, pi/2] with equal values at 0 and pi/2 chord: elementary, not run here
 EXIT:0
 
-$ uv run chemlean --proofs /tmp/h323-diagonal-neighborhood-feature-proofs.json three_bodies/leaves/h323-diagonal-neighborhood.chem.py
-three_bodies/leaves/h323-diagonal-neighborhood.chem.py: not finished (12 theorems; resting 1 on sorry, 11 on assumptions)
+$ uv run totum --proofs /tmp/h323-diagonal-neighborhood-feature-proofs.json three_bodies/leaves/h323-diagonal-neighborhood.totum.py
+three_bodies/leaves/h323-diagonal-neighborhood.totum.py: not finished (12 theorems; resting 1 on sorry, 11 on assumptions)
 /tmp/h323-diagonal-neighborhood-feature-proofs.json: ok (11 theorems about every case, checked again)
 EXIT:0
 ```
@@ -47,7 +47,7 @@ the same state as before the retry.
 
 ## The exact sorry
 
-`three_bodies/leaves/h323-diagonal-neighborhood.chem.py:124`:
+`three_bodies/leaves/h323-diagonal-neighborhood.totum.py:124`:
 
 ```python
 return sorry("sin concave on [0, pi/2] with equal values at 0 and pi/2 chord: elementary, not run here")
@@ -59,15 +59,15 @@ It stands for Jordan's inequality `sin(e) >= (2/pi) e` on `0 <= e <= pi/2`, whic
 
 ## What was read
 
-Read in the chemlean checkout at `6f04e153`:
+Read in the totum checkout at `6f04e153`:
 
 - `docs/specs/intervals.md`, `docs/specs/language.md` (rules table and the limits list),
   `docs/specs/certificates.md` (the `increases` step), and `docs/adr/0038-intervals-and-taylor-bounds.md`.
 - `docs/adr/0034-exact-waves-at-a-symbolic-angle.md`, for what the exact `sin`/`cos` atoms give.
-- `src/chemlean/intervals.py` (`increases`, `mean_value`, `taylor_bound`) and
-  `src/chemlean/prover.py` (`_is_plain`, `_is_wave_polynomial`, `_runner`).
+- `src/totum/intervals.py` (`increases`, `mean_value`, `taylor_bound`) and
+  `src/totum/prover.py` (`_is_plain`, `_is_wave_polynomial`, `_runner`).
 
-Read here: the target `.chem.py` and `.md` in full. The three-body sources behind the joins J1 to
+Read here: the target `.totum.py` and `.md` in full. The three-body sources behind the joins J1 to
 J9 were not re-read for this retry.
 
 ## Why the feature cannot reach the sorry
@@ -81,8 +81,8 @@ proof is attempted.
 The chord is statable with the exact symbolic wave from ADR 34, but not provable:
 
 ```
-$ uv run chemlean /tmp/h323scratch/p5.chem.py
-/tmp/h323scratch/p5.chem.py:8: error: cannot show '(pi sin(e) - 2 e) / (pi) >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
+$ uv run totum /tmp/h323scratch/p5.totum.py
+/tmp/h323scratch/p5.totum.py:8: error: cannot show '(pi sin(e) - 2 e) / (pi) >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
 EXIT:1
 ```
 
@@ -97,8 +97,8 @@ with given(pi_angle > 0, e >= 0, e <= pi_angle / 2):
 The exact wave reaches the two ends of the chord but no point in between:
 
 ```
-$ uv run chemlean /tmp/h323scratch/p4.chem.py
-/tmp/h323scratch/p4.chem.py: ok (1 theorems)
+$ uv run totum /tmp/h323scratch/p4.totum.py
+/tmp/h323scratch/p4.totum.py: ok (1 theorems)
 EXIT:0
 ```
 
@@ -108,16 +108,16 @@ offered as the obligation.
 The three new words each refuse a wave directly:
 
 ```
-$ uv run chemlean /tmp/h323scratch/t4.chem.py
-/tmp/h323scratch/t4.chem.py:8: error: the function has to be a polynomial in unknowns
+$ uv run totum /tmp/h323scratch/t4.totum.py
+/tmp/h323scratch/t4.totum.py:8: error: the function has to be a polynomial in unknowns
 EXIT:1        # taylor_bound(sin(u), by=u, at=0, end=1, order=3, bound=2)
 
-$ uv run chemlean /tmp/h323scratch/p3.chem.py
-/tmp/h323scratch/p3.chem.py:8: error: the function has to be a polynomial in unknowns
+$ uv run totum /tmp/h323scratch/p3.totum.py
+/tmp/h323scratch/p3.totum.py:8: error: the function has to be a polynomial in unknowns
 EXIT:1        # mean_value(sin(e), by=e, start=0, end=1, lower=0)
 
-$ uv run chemlean /tmp/h323scratch/p2.chem.py
-/tmp/h323scratch/p2.chem.py:8: error: the antiderivative has to be a polynomial in unknowns
+$ uv run totum /tmp/h323scratch/p2.totum.py
+/tmp/h323scratch/p2.totum.py:8: error: the antiderivative has to be a polynomial in unknowns
 EXIT:1        # increases(sin(e) + e, by=e, start=0, end=1)
 ```
 
@@ -126,8 +126,8 @@ refuses `pi_symbol`, and the chord's line `2e/pi` contains it. The `pi` in the l
 inexact, so it cannot appear in a theorem at all:
 
 ```
-$ uv run chemlean /tmp/h323scratch/p6.chem.py
-/tmp/h323scratch/p6.chem.py:7: error: 1.570796327 ± 2.1e-10 is not exact, so nothing can be proved for every case with it
+$ uv run totum /tmp/h323scratch/p6.totum.py
+/tmp/h323scratch/p6.totum.py:7: error: 1.570796327 ± 2.1e-10 is not exact, so nothing can be proved for every case with it
 EXIT:1
 ```
 
@@ -138,12 +138,12 @@ the rates `s -> c` and `c -> -s` by the chain rule. It gives no order between an
 wave. Two probes:
 
 ```
-$ uv run chemlean /tmp/h323scratch/p7.chem.py
-/tmp/h323scratch/p7.chem.py: ok (1 theorems)
+$ uv run totum /tmp/h323scratch/p7.totum.py
+/tmp/h323scratch/p7.totum.py: ok (1 theorems)
 EXIT:0        # show(sin(e)**2 <= 1)
 
-$ uv run chemlean /tmp/h323scratch/p1.chem.py
-/tmp/h323scratch/p1.chem.py:8: error: cannot show 'sin(e) >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
+$ uv run totum /tmp/h323scratch/p1.totum.py
+/tmp/h323scratch/p1.totum.py:8: error: cannot show 'sin(e) >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
 EXIT:1        # with given(e >= 0, e <= pi_angle / 2): show(sin(e) >= 0)
 ```
 
@@ -182,12 +182,12 @@ dropped. `--proofs` re-checks all 11 as theorems about every case.
   certified derivative bound would need: differentiability of `sin`/`cos` on an interval, a rule
   for a **signed** Taylor remainder (the present `|remainder|` is not enough for a chord that
   touches at both ends), and `pi`/`trig` atoms admitted in the statement.
-- Until one of those lands in chemlean with its own checker step, tests, and ADR, the chord stays
+- Until one of those lands in totum with its own checker step, tests, and ADR, the chord stays
   a hand proof, and the sorry at line 124 is the honest state.
 
 ## Status
 
-- `the_sine_inequality_is_by_hand` at `three_bodies/leaves/h323-diagonal-neighborhood.chem.py:124`:
+- `the_sine_inequality_is_by_hand` at `three_bodies/leaves/h323-diagonal-neighborhood.totum.py:124`:
   open, still `sorry`.
-- Classification: not strict, not candidate strict, even pending a chemlean follow-up PR.
-- Files changed: only this retry file. The `.chem.py` and `.md` are unchanged.
+- Classification: not strict, not candidate strict, even pending a totum follow-up PR.
+- Files changed: only this retry file. The `.totum.py` and `.md` are unchanged.

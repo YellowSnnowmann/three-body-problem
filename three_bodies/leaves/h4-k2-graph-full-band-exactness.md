@@ -3,7 +3,7 @@
 Leaf of **k2-graph** in [LEAF_B.md](../../LEAF_B.md). Kind: new-math.
 It supplies the zero-flux input `J-flux` of
 [r3-k2-graph-decision-relative-hypothesis](r3-k2-graph-decision-relative-hypothesis.md).
-Program: [h4-k2-graph-full-band-exactness.chem.py](h4-k2-graph-full-band-exactness.chem.py).
+Program: [h4-k2-graph-full-band-exactness.totum.py](h4-k2-graph-full-band-exactness.totum.py).
 
 **Verdict: proved-conditional. Strict closure: no.** The exact reduced
 return has a single-valued exact primitive difference on a neighbourhood
@@ -12,7 +12,7 @@ of the enlarged strip `|r| <= 2+1/240`, and every chart circle meeting
 band, slice and averaging joins. The full exponential range is retained.
 
 This pass closes the old program `sorry`: section 5 gives an explicit
-exponential threshold, checked exactly by chemlean. It also corrects two
+exponential threshold, checked exactly by totum. It also corrects two
 points in the preceding hand account.
 
 1. **Normal-tube containment needs the sup graph error, not just graph
@@ -295,11 +295,11 @@ Conditional progress is not strict closure.
 
 ## 11. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-full-band-exactness.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-full-band-exactness.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-full-band-exactness.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-full-band-exactness.totum.py
 
 Both report `ok (18 theorems; resting 14 on assumptions)`. The
 `--sorries` output lists no theorem. The assumptions are the explicit
 scalar hypotheses, including the exponential-series lower bound. No
-float is used. Full-repo tests and `general_theorem.chem.py --sorries`
+float is used. Full-repo tests and `general_theorem.totum.py --sorries`
 were not run; they belong to the final judge.

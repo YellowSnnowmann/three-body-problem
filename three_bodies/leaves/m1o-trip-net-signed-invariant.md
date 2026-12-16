@@ -3,7 +3,7 @@
 Status: **reduced, and the statement as given is corrected.** Alternative (A) is false for the
 osculating quantity and (B) is true. Both are proved in the circular coplanar model at first
 order in the outer mass. The claim for the normalized (mean) action is not proved and is split
-into smaller statements (section 6). Checks: `m1o-trip-net-signed-invariant.chem.py`.
+into smaller statements (section 6). Checks: `m1o-trip-net-signed-invariant.totum.py`.
 
 ## Joins made by reading, and sources
 
@@ -70,7 +70,7 @@ Consequences, all proved from this formula:
 1. **Zero mean.** The mean over phi0 of Delta eps is zero.
 2. **Both signs.** If `Z != 0`, Delta eps equals `-K |Z| sin(2 phi0 + arg Z)`, positive on half of
    the phases and negative on the other half. If `Z = 0` it vanishes for every phase.
-   (Chemlean `a_sign_change_needs_only_Z_nonzero`, exact: the linear form takes `+(X^2+Y^2)` and
+   (Totum `a_sign_change_needs_only_Z_nonzero`, exact: the linear form takes `+(X^2+Y^2)` and
    `-(X^2+Y^2)` at `(Y, X)` and `(-Y, -X)`.)
 3. **sqrt a.** `eps = -m/(2a)` gives `d sqrt a = a^(3/2) d eps / m` (checked), so Delta sqrt a has
    the sign of Delta eps.
@@ -175,6 +175,6 @@ statement (ii) is the next target.
 
 ## 7. Check
 
-`uv run chemlean three_bodies/leaves/m1o-trip-net-signed-invariant.chem.py` passes with two
+`uv run totum three_bodies/leaves/m1o-trip-net-signed-invariant.totum.py` passes with two
 sorries: `boundary_term_dominates` and
 `normalised_action_net_change_is_exponentially_small`.

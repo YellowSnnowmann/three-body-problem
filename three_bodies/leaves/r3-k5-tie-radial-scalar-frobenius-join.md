@@ -4,9 +4,9 @@ Serves N1 = 0 and the Wieferich cases of note 187. Kind: computation. Discharges
 `radial_scalar_is_frobenius_of_first_component` of leaf `r2-g6b-cplus-minus-nonzero-A-a-B1`,
 down to five read joins (NF, OR, ID, AR, W0 below). Second attempt. It replaces the first.
 
-Program: [the chemlean file](r3-k5-tie-radial-scalar-frobenius-join.chem.py). It runs: 29
+Program: [the totum file](r3-k5-tie-radial-scalar-frobenius-join.totum.py). It runs: 29
 theorems, 5 sorries, 7 theorems resting on them. I ran `--sorries` on this file only. It lists
-exactly NF, OR, ID, AR and W0. I did not run it on `general_theorem.chem.py`, and I ran neither
+exactly NF, OR, ID, AR and W0. I did not run it on `general_theorem.totum.py`, and I ran neither
 the test suite nor ruff, as the task says.
 
 **Status: proved given five read joins.** This time formula (3) of note 129 is rederived. Its

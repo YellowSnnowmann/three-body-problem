@@ -23,7 +23,7 @@ NOT read, nothing rests on them: Moser (1973) Ch. 3, Alekseev (1968-69), McGehee
 `r2-g8-o-sitnikov-statement`, which quotes secondary texts. Notes 38, 39, 41, 92, 142 are used only as
 quoted by the leaves above. I did not open them.
 
-Joins that no program checks (each is a named sorry in the `.chem.py`, or a hand argument below):
+Joins that no program checks (each is a named sorry in the `.totum.py`, or a hand argument below):
 
 - **J-dur.** The duration law of an excursion and the peak law (section 3). Hand, from notes 38, 39.
 - **J-loop.** A passage loop with gaps at least d whose base point is fixed (section 5). Open.
@@ -245,6 +245,6 @@ need 3 to 5. 3 to 5 are needed only to state Theorem R with its peak law.
   non-injectivity point, the symbol drift (hand), and the reading that C1 and C2 follow from note 143
   under H-loop and H-N alone. Open: the five items of section 6.
 
-Tests: `uv run chemlean three_bodies/leaves/r2-g8-o-autonomous-shift.chem.py` runs 9 theorems, 4 checked
+Tests: `uv run totum three_bodies/leaves/r2-g8-o-autonomous-shift.totum.py` runs 9 theorems, 4 checked
 and 5 named sorries (`duration_law`, `homoclinic_loop`, `phase_derivative`, `window_covering`,
-`base_hyperbolic`). `--sorries` on `general_theorem.chem.py`, the test suite and ruff were not run.
+`base_hyperbolic`). `--sorries` on `general_theorem.totum.py`, the test suite and ruff were not run.

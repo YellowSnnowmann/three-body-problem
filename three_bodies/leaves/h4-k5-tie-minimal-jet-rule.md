@@ -5,7 +5,7 @@ Kind: reduction (bookkeeping plus local algebra). Parent: node H7 through the
 apsidal-reflection argument of [note 187](../notes/187-b-apsidal-reflection.md),
 cores k5 and k9 of [H-ROUND3.md](H-ROUND3.md).
 
-Program: [h4-k5-tie-minimal-jet-rule.chem.py](h4-k5-tie-minimal-jet-rule.chem.py).
+Program: [h4-k5-tie-minimal-jet-rule.totum.py](h4-k5-tie-minimal-jet-rule.totum.py).
 
 **Status: reduced.** The four transitions MT-a to MT-d at a minimal jet are proved as
 arithmetic statements given the named reads below and the two divisibility facts borrowed
@@ -353,7 +353,7 @@ valid minimal-counterexample induction can be run wherever IH holds.
 
 ## 6. Program and checks
 
-`h4-k5-tie-minimal-jet-rule.chem.py` checks the arithmetic that the transitions and the
+`h4-k5-tie-minimal-jet-rule.totum.py` checks the arithmetic that the transitions and the
 order rely on:
 
 * the Frobenius shape: h(t^p) = sum_k a_k t^{pk} has no term at degree m with 0 < m < p;
@@ -369,5 +369,5 @@ order rely on:
 The by-hand parts (the pole comparison PC, the difference table OR, the level argument LV,
 the divisibility DIV, the radial shape RS) are the named joins above; the program does not
 re-check them. It carries exactly two named `sorry` steps: the open independence
-IH above the leading set, and the transfer of the pole comparison to F_p. `chemlean --sorries`
+IH above the leading set, and the transfer of the pole comparison to F_p. `totum --sorries`
 lists exactly these two. Float runs are not used.

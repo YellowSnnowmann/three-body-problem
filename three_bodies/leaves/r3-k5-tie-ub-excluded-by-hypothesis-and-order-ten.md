@@ -1,7 +1,7 @@
 # r3: U_b is outside note 187, and the strip needs order ten
 
-Program: [r3-k5-tie-ub-excluded-by-hypothesis-and-order-ten.chem.py](r3-k5-tie-ub-excluded-by-hypothesis-and-order-ten.chem.py)
-(10 theorems, one `sorry`; `uv run chemlean` and `--sorries` run on this file only).
+Program: [r3-k5-tie-ub-excluded-by-hypothesis-and-order-ten.totum.py](r3-k5-tie-ub-excluded-by-hypothesis-and-order-ten.totum.py)
+(10 theorems, one `sorry`; `uv run totum` and `--sorries` run on this file only).
 
 **Status: part (a) proved. Part (b) reduced.** The order-ten pole is *not* shown to be an
 obstruction. The weakest exclusion that 187 needs is stated in section 4.
@@ -90,7 +90,7 @@ if max|P+-| < t^2/2 then max|Q10+-| >= 3 t^3/2; so
     max(|P+|, |P-|, |Q10+|, |Q10-|) >= min(t^2/2, 3 t^3/2),
 
 and on U_b, Q10+ = Q10- = -4 n^4 N1 != 0 (`order_ten_pole_pair_on_u_b`), with n^2 >= t. This
-re-proves the bound of the seventh-pole leaf with each step in chemlean. The constant depends
+re-proves the bound of the seventh-pole leaf with each step in totum. The constant depends
 only on t.
 
 **Not shown: that Q10 is an obstruction.** This is the sorry
@@ -128,7 +128,7 @@ must also handle such launches, they are a separate case that waits on the sorry
 
 ## 6. Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k5-tie-ub-excluded-by-hypothesis-and-order-ten.chem.py`
+`uv run totum three_bodies/leaves/r3-k5-tie-ub-excluded-by-hypothesis-and-order-ten.totum.py`
 reports: not finished (10 theorems; 1 resting on the sorry). `--sorries` lists exactly
 `order_ten_row_is_an_obstruction_near_u_b`. I did not run `--sorries` on
-`general_theorem.chem.py`, the test suite or ruff. No other file was edited.
+`general_theorem.totum.py`, the test suite or ruff. No other file was edited.

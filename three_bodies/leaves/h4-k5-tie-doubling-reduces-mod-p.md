@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-doubling-reduces-mod-p`, under node k5 (tie sign, note 187) of
 [H-ROUND3.md](H-ROUND3.md). Kind: computation. Program:
-[h4-k5-tie-doubling-reduces-mod-p.chem.py](h4-k5-tie-doubling-reduces-mod-p.chem.py).
+[h4-k5-tie-doubling-reduces-mod-p.totum.py](h4-k5-tie-doubling-reduces-mod-p.totum.py).
 
 Parent: the tie leaves [h4-k5-tie-clock-t-even-intrinsic](h4-k5-tie-clock-t-even-intrinsic.md),
 [h4-k5-tie-frequency-swap](h4-k5-tie-frequency-swap.md) and
@@ -353,11 +353,11 @@ and the reduction is stated there.
 
 ## 11. Program and checks
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-doubling-reduces-mod-p.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k5-tie-doubling-reduces-mod-p.totum.py` prints
 
-    h4-k5-tie-doubling-reduces-mod-p.chem.py: not finished (29 theorems; resting 6 on sorry)
+    h4-k5-tie-doubling-reduces-mod-p.totum.py: not finished (29 theorems; resting 6 on sorry)
 
-`uv run chemlean --sorries` on the same file lists exactly two named sorries: CLOCK-p
+`uv run totum --sorries` on the same file lists exactly two named sorries: CLOCK-p
 (`the_frequency_p_part_is_p_integral_one_sided`) and ARC
 (`the_descent_arc_lies_in_sigma_with_p_integral_coefficients`); the other four of the "resting 6" are
 the assembly theorems that consume them. **The checks are on models, not on the full clock.** The
@@ -377,7 +377,7 @@ excludes the frequency prime for `p > 6` and includes the small primes**; a reco
 span finite-set model; and the infinitude of selected primes.
 `uv run ruff check` prints `All checks passed!` and `ruff format --check` reports the file already
 formatted. I ran the program and `--sorries` on this file only; the test suite, repo-wide ruff, and
-`--sorries` on `general_theorem.chem.py` belong to the final judge. No float run is used as proof.
+`--sorries` on `general_theorem.totum.py` belong to the final judge. No float run is used as proof.
 
 ## 12. What is closed, and the obstruction
 
@@ -402,6 +402,6 @@ stay open.
 ## 13. Files
 
 Wrote only `three_bodies/leaves/h4-k5-tie-doubling-reduces-mod-p.md` and
-`three_bodies/leaves/h4-k5-tie-doubling-reduces-mod-p.chem.py`. No round-1/2/3 leaf, note, the main
-checkout, another worktree, `/home/ubuntu/work/three-body-polar`, or chemlean was touched. I did not
+`three_bodies/leaves/h4-k5-tie-doubling-reduces-mod-p.totum.py`. No round-1/2/3 leaf, note, the main
+checkout, another worktree, `/home/ubuntu/work/three-body-polar`, or totum was touched. I did not
 commit.

@@ -21,7 +21,7 @@ The previous `N2`, `N3` used `m0 + m1 + m2`, and its "N2, N3 are multiples of th
 weights" checks then reduced to algebraic tautologies that tested nothing about the mass factor.
 Section 1 re-does the link with the correct mass, and the program's theorem is now non-vacuous.
 
-Program: [b4-m1-margin-b6-gmps-n3-harmonics.chem.py](b4-m1-margin-b6-gmps-n3-harmonics.chem.py).
+Program: [b4-m1-margin-b6-gmps-n3-harmonics.totum.py](b4-m1-margin-b6-gmps-n3-harmonics.totum.py).
 It proves 11 theorems and rests 1 on a named `sorry` (section 8). Every number in it is an exact
 `Fraction`. No float run is used. No file other than this pair was written.
 
@@ -338,18 +338,18 @@ Appendix C, Lemma C.2.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-b6-gmps-n3-harmonics.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-b6-gmps-n3-harmonics.totum.py
 # not finished (11 theorems; resting 1 on sorry)
 
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b6-gmps-n3-harmonics.chem.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-b6-gmps-n3-harmonics.totum.py
 # not finished (11 theorems; resting 1 on sorry)
 #   ... theorem 'the_second_order_passage_is_still_open'
 #       to show: passage from the Melnikov potential's q = 2 coefficient to the true splitting at
 #       order e^{-2a}: GMPS's error floors (40) and (41) are exponentially above e^{-2a} in every
 #       component; the second-order splitting estimate (H6b) is required
 
-uv run ruff check three_bodies/leaves/b4-m1-margin-b6-gmps-n3-harmonics.chem.py   # All checks passed
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-b6-gmps-n3-harmonics.chem.py  # formatted
+uv run ruff check three_bodies/leaves/b4-m1-margin-b6-gmps-n3-harmonics.totum.py   # All checks passed
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-b6-gmps-n3-harmonics.totum.py  # formatted
 ```
 
 The 11 theorems:
@@ -368,5 +368,5 @@ The 11 theorems:
 | `the_second_harmonic_is_below_the_ring_scale` | `Theta^{-9/2}` relative to `b r*` |
 | `the_second_order_passage_is_still_open` | the one `sorry` |
 
-`--sorries` on `general_theorem.chem.py` was not run: this leaf edits no shared file and does not
+`--sorries` on `general_theorem.totum.py` was not run: this leaf edits no shared file and does not
 touch `what_is_left_is_open`. No float run was used; the only numbers above are exact.

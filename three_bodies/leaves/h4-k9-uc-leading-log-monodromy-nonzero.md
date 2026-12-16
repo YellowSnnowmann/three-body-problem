@@ -3,7 +3,7 @@
 Leaf `h4-k9-uc-leading-log-monodromy-nonzero` (serves k9-uc, the `U_b` part; the
 characteristic-zero replacement for the second-digit obstruction of the
 arithmetic route).
-Program: [h4-k9-uc-leading-log-monodromy-nonzero.chem.py](h4-k9-uc-leading-log-monodromy-nonzero.chem.py)
+Program: [h4-k9-uc-leading-log-monodromy-nonzero.totum.py](h4-k9-uc-leading-log-monodromy-nonzero.totum.py)
 (exact rational algebra; three named `sorry`s, all for the corollary, none for the lemma).
 
 **Status: proved-conditional.** The result splits cleanly in two, and this pass
@@ -56,12 +56,12 @@ note [187](../notes/187-b-apsidal-reflection.md) sec 1 to 2; note
 (all full), [H-README.md](H-README.md), and the k9 section of
 [H-ROUND3.md](H-ROUND3.md). Parts of [H-ROUND2.md](H-ROUND2.md),
 [CORE-H-k9-uc.md](CORE-H-k9-uc.md), [LEAF_B.md](../../LEAF_B.md), and the
-chemlean language spec.
+totum language spec.
 
 **Not opened directly:** notes 126, 124, 125, 127, 74, 181, 186 are quoted
 through 129, 128 and 187. No outside paper is used, so nothing rests on a paper I
 did not read. No float run: every program theorem is exact rational algebra; the
-one identity that is not chemlean (the mod `p^2` Bell expansion) belongs to the
+one identity that is not totum (the mod `p^2` Bell expansion) belongs to the
 r3 leaf.
 
 ## Joins made by reading (no program checks them)
@@ -144,7 +144,7 @@ the apsis gives `N.P = 0` and the normalization gives `|N| = |P| = 1`. Define
     Y(u) = (1-u^2) N + 2u P,   R(u) = 1+u^2,   V(u) = (2a/R)(-u, 1),
     aT = u + u^3/3,            a^2 = K/2.                            (1.1)
 
-Direct differentiation of (1.1) (hand calculus; chemlean has no derivative
+Direct differentiation of (1.1) (hand calculus; totum has no derivative
 operator) gives `dY/dT = (2a/R)(-u,1) = V` and `dV/du = (2a/R^2)(u^2-1,-2u)`,
 using `du/dT = a/R` from `aT = u+u^3/3`; the program then checks the resulting
 polynomial identities, with `R = 1+u^2`:
@@ -422,7 +422,7 @@ the derived chart.**
 
 ## 11. Status, sorries and residuals
 
-Shown in full (exact algebra in chemlean, plus the hand analytic step of Section
+Shown in full (exact algebra in totum, plus the hand analytic step of Section
 6 and the hand pole-order argument of Section 7(iii)):
 
 * the chart and its Kepler verification, and the reflection (Section 1);
@@ -473,7 +473,7 @@ leaf is conditional progress, not closure.
 Exact runs on this file, on branch `h-polar-leaves`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-leading-log-monodromy-nonzero.chem.py
+$ uv run totum three_bodies/leaves/h4-k9-uc-leading-log-monodromy-nonzero.totum.py
 chart: R = 1+u^2, V = 2aR^-1(-u,1), d^2Y/dT^2 = -(2a^2/R^3)Y, K = 2a^2
 minus branch is F(u), not F(-u): F(-u) - F(u) = 4Du
 disjoint zeros: C G - A F = 2u(CJ + AD), AD + JC = -nl/2
@@ -482,7 +482,7 @@ residue: rho(H_+) = Dbar nl/4 != 0;  rho(every a>0 shape) = 0
 leading log nilpotent part: 2 pi i kappa_+ H_+, nonzero (local lemma, no sorry)
 ...: not finished (38 theorems; resting 4 on sorry, 22 on assumptions)   [exit 0]
 
-$ uv run chemlean --sorries <same file>
+$ uv run totum --sorries <same file>
 ...: not finished (38 theorems; resting 4 on sorry, 22 on assumptions)   [exit 0]
   ...: theorem 'residue_identification_is_the_read_row_calculus'      (J2, read)
   ...: theorem 'other_terms_are_killed_by_rho'                        (J3, read)
@@ -496,5 +496,5 @@ algebra. The `22 on assumptions` are the `given` blocks (the apsis and `U_b`
 relations and exact side conditions), the hypotheses of the exact theorems, not
 hidden steps. `ruff format --check` is clean; `ruff check` reports only `E741`
 (the mathematical variable `l`, repo-wide in the leaf programs). No file outside
-this leaf's `.md` and `.chem.py` was written; no round-1/2/3 leaf or note was
+this leaf's `.md` and `.totum.py` was written; no round-1/2/3 leaf or note was
 edited; nothing was committed.

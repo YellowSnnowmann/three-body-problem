@@ -11,15 +11,15 @@ while the docstring named the linear consequence `a c + b s >= -e0`, and the clo
 those two claims, exactly, with no new hypothesis and no `sorry`.
 
 **Status: proved.** All four claims are machine-checked for every case by
-[h5-mech-k3-k7-n08-linear.chem.py](h5-mech-k3-k7-n08-linear.chem.py); `--sorries` lists
+[h5-mech-k3-k7-n08-linear.totum.py](h5-mech-k3-k7-n08-linear.totum.py); `--sorries` lists
 nothing. There is no hand join, no float, and no reduction. The hypotheses below are the
 obligation's own hypotheses; the square bound is in addition re-derived from the two
 sum-of-squares identities, so this leaf does not even need the earlier square check as an
 input.
 
-**Joins by reading: none.** Every symbol is a real number; every inference is chemlean's own
+**Joins by reading: none.** Every symbol is a real number; every inference is totum's own
 arithmetic or its `if` sign case, whose trust is the certificate rule of
-[the cases spec](../../../chemlean/docs/specs/cases.md) and not a hand step.
+[the cases spec](../../../totum/docs/specs/cases.md) and not a hand step.
 
 ## 1. Statement
 
@@ -56,7 +56,7 @@ which is the square the search must complete.
 
 The passage from `x^2 <= e0^2` to `x >= -e0` needs `e0 > 0`; without it the claim is false
 (`e0 = 0`, `x = 0` is still fine, but `e0 < 0`, `x = 0` has `x^2 <= e0^2` and `x < -e0`).
-The proof takes the sign of `x`, as [cases](../../../chemlean/docs/specs/cases.md) describes.
+The proof takes the sign of `x`, as [cases](../../../totum/docs/specs/cases.md) describes.
 The claim is written before the `if`, so the same claim is shown on both paths and kept with
 neither side assumed.
 
@@ -110,28 +110,28 @@ depend on the earlier theorem being instantiated. On the `x >= 0` path the stron
 
 * [h4-k7-clock-direct-sundman-oscillator.md](h4-k7-clock-direct-sundman-oscillator.md):
   **read**, sections 0 through 14. Section 10 is the gap; section 9 uses `k >= 0`.
-* [h4-k7-clock-direct-sundman-oscillator.chem.py](h4-k7-clock-direct-sundman-oscillator.chem.py):
+* [h4-k7-clock-direct-sundman-oscillator.totum.py](h4-k7-clock-direct-sundman-oscillator.totum.py):
   **read**, its header and the section-5 theorems `amplitude_lower_bound_is_minus_e0` and
   `minimum_of_the_gap_is_attained`, which check only the square and the equality at the
   opposite phase.
-* chemlean [docs/specs/language.md](../../../chemlean/docs/specs/language.md) and
-  [docs/specs/cases.md](../../../chemlean/docs/specs/cases.md): **read**. They define
+* totum [docs/specs/language.md](../../../totum/docs/specs/language.md) and
+  [docs/specs/cases.md](../../../totum/docs/specs/cases.md): **read**. They define
   `unknown`, `given`, `show`, `using`, and the `if` that takes cases.
 * No paper, note, or sibling leaf is used as a premise. No float run is used. Every number is
   exact.
 
 ## 7. Checks run
 
-    uv run chemlean three_bodies/leaves/h5-mech-k3-k7-n08-linear.chem.py
+    uv run totum three_bodies/leaves/h5-mech-k3-k7-n08-linear.totum.py
       ok (4 theorems; resting 4 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-k7-n08-linear.chem.py
+    uv run totum --sorries three_bodies/leaves/h5-mech-k3-k7-n08-linear.totum.py
       ok (4 theorems; resting 4 on assumptions)     -- lists no sorry
-    uv run chemlean --evidence three_bodies/leaves/h5-mech-k3-k7-n08-linear.chem.py
+    uv run totum --evidence three_bodies/leaves/h5-mech-k3-k7-n08-linear.totum.py
       four theorems; amplitude_linear_lower_bound and k_lower_bound each list
       both paths 'a c + b s >= 0' and '- a c - b s > 0', both shown
-    uv run ruff check three_bodies/leaves/h5-mech-k3-k7-n08-linear.chem.py
+    uv run ruff check three_bodies/leaves/h5-mech-k3-k7-n08-linear.totum.py
       All checks passed!
-    uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-n08-linear.chem.py
+    uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-n08-linear.totum.py
       1 file already formatted
 
 The "resting on assumptions" count is the four hypotheses `e0 > 0`, `a^2 + b^2 = e0^2`,

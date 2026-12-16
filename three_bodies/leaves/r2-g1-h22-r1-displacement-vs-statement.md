@@ -2,7 +2,7 @@
 
 Lemma `r2-g1-h22-r1-displacement-vs-statement`. It serves G1-H21 of
 [Leaf B](../../LEAF_B.md). Program:
-[`r2-g1-h22-r1-displacement-vs-statement.chem.py`](r2-g1-h22-r1-displacement-vs-statement.chem.py).
+[`r2-g1-h22-r1-displacement-vs-statement.totum.py`](r2-g1-h22-r1-displacement-vs-statement.totum.py).
 
 **Verdict: proved-conditional, and R1 is corrected.** The size p^6 in R1 is
 right, and it is sharp. But three things in the statement are off or unclear.
@@ -261,7 +261,7 @@ Not shown (one `sorry`):
 - the relative `O(p^2)` of J3 (mean motion and `a`);
 - J5, `P/R <= 2`, taken from note 98 section 3 as read.
 
-`chemlean --sorries` lists exactly that one `sorry` and the summary theorem
+`totum --sorries` lists exactly that one `sorry` and the summary theorem
 that rests on it.
 
 ## 8. The corrected statement
@@ -283,7 +283,7 @@ that rests on it.
 
 ## Checks
 
-    uv run chemlean three_bodies/leaves/r2-g1-h22-r1-displacement-vs-statement.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r2-g1-h22-r1-displacement-vs-statement.chem.py
+    uv run totum three_bodies/leaves/r2-g1-h22-r1-displacement-vs-statement.totum.py
+    uv run totum --sorries three_bodies/leaves/r2-g1-h22-r1-displacement-vs-statement.totum.py
 
 The first reports 10 theorems, 2 of them resting on the one `sorry`.

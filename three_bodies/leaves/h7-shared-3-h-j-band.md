@@ -9,9 +9,9 @@ three independent attempts a1, a2, a3 and the prior h6 review leaves
 carries in its header (lines 27 to 29) and in section 4: on the band the outer eccentricity
 `e = |A_ecc|` lies in the fixed interval `[d, 1-d]` with `0 < d < 1/2`.
 
-Program: [h7-shared-3-h-j-band.chem.py](h7-shared-3-h-j-band.chem.py).
-`uv run chemlean` on it: `ok (15 theorems; resting 10 on assumptions)`, exit 0.
-`uv run chemlean --sorries`: the same line, no sorry listed, exit 0.
+Program: [h7-shared-3-h-j-band.totum.py](h7-shared-3-h-j-band.totum.py).
+`uv run totum` on it: `ok (15 theorems; resting 10 on assumptions)`, exit 0.
+`uv run totum --sorries`: the same line, no sorry listed, exit 0.
 `uv run ruff check` and `uv run ruff format --check`: both clean.
 
 **Status: proved-conditional; not strictly closed.** The exact statement — containment of `e`
@@ -129,7 +129,7 @@ This is a genuine derivation, and it shows the window is consistent with note 18
 band rather than imposed on it. It is nevertheless **conditional on reads**: the Kepler
 identity (3.2), the asymptotic `H = sqrt(K)/p + O(1)`, the normal-form remainder absorbed in
 `eps`, the threshold `p0`, and the existence of `d` from `L, U`. None is a `sorry`; none is
-machine-checked by chemlean. Section 6 lists them. The program checks the exact ordered-field
+machine-checked by totum. Section 6 lists them. The program checks the exact ordered-field
 steps: the margins, the correction budget, the Kepler-invariant window, the passage from
 squared bounds to containment, and that the strict ends are load-bearing.
 
@@ -269,7 +269,7 @@ precise open premise rather than hiding it in the word "definition".
 * [h6-shared-join-24-h-start-energy-band](h6-shared-join-24-h-start-energy-band.md): **read**
   for the J-source precedent.
 * [H-CLOSURE](H-CLOSURE.md): **read** for the strict-closure rule.
-* Chemlean's `docs/specs/language.md` (editable checkout at `/home/ubuntu/work/chemlean`):
+* Totum's `docs/specs/language.md` (editable checkout at `/home/ubuntu/work/totum`):
   **read** before writing the program.
 * No outside paper or textbook. No float run.
 
@@ -293,21 +293,21 @@ constraint, and constraint is not attainment.
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-3-h-j-band.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-3-h-j-band.chem.py
-    uv run ruff check three_bodies/leaves/h7-shared-3-h-j-band.chem.py
-    uv run ruff format --check three_bodies/leaves/h7-shared-3-h-j-band.chem.py
+    uv run totum three_bodies/leaves/h7-shared-3-h-j-band.totum.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-3-h-j-band.totum.py
+    uv run ruff check three_bodies/leaves/h7-shared-3-h-j-band.totum.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-3-h-j-band.totum.py
 
 Exact outputs:
 
-    h7-shared-3-h-j-band.chem.py: ok (15 theorems; resting 10 on assumptions)
-    h7-shared-3-h-j-band.chem.py: ok (15 theorems; resting 10 on assumptions)
+    h7-shared-3-h-j-band.totum.py: ok (15 theorems; resting 10 on assumptions)
+    h7-shared-3-h-j-band.totum.py: ok (15 theorems; resting 10 on assumptions)
     All checks passed!
     1 file already formatted
 
-Both chemlean lines exit 0 and `--sorries` lists no sorry. The ten "resting on assumptions" are
+Both totum lines exit 0 and `--sorries` lists no sorry. The ten "resting on assumptions" are
 the `with given(...)` antecedents of the implication theorems (the window or band hypotheses
 are the antecedent of each); the five exact-evaluation theorems rest on nothing. `pytest` and
-`--sorries` on `general_theorem.chem.py` were not run: this leaf imports nothing and edits no
+`--sorries` on `general_theorem.totum.py` were not run: this leaf imports nothing and edits no
 file that program uses. Only the two owned files were written; no other file was edited;
-chemlean was not touched; nothing was committed.
+totum was not touched; nothing was committed.

@@ -32,11 +32,11 @@ This proposed obstruction uses the all-degree hand proof of
 [note 47](47-b-repulsive.md) and the invariant volume argument of
 [note 36](36-b-any-degree.md). I read those arguments, the
 hand proof in [b_departure](../b_departure.py), the step checks
-in [settled_by](../settled_by.chem.py) and the replay description
+in [settled_by](../settled_by.totum.py) and the replay description
 in [note 37](37-b-transit.md). No external paper is used. The
 volume estimate, flow argument and joins to the integration
 and departure checks are by hand.
-[b_survivor_volume](../b_survivor_volume.chem.py) checks scalar
+[b_survivor_volume](../b_survivor_volume.totum.py) checks scalar
 identities in sections 1 and 2. [b_past](../b_past.py) uses the original fractions, with velocities
 negated only to run **backward**. The initial choice of fractions
 uses floats. All inequalities for the certificates are exact.

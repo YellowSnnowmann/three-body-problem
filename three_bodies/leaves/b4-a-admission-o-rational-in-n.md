@@ -3,7 +3,7 @@
 Node A (admission), group `a-admission`, lemma **b4-a-admission-o-rational-in-n**.
 Covers the inventory residual **a-admission-r22** ("r2-g8-o rational start in N",
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 2, row r21-r25).
-Program: [b4-a-admission-o-rational-in-n.chem.py](b4-a-admission-o-rational-in-n.chem.py).
+Program: [b4-a-admission-o-rational-in-n.totum.py](b4-a-admission-o-rational-in-n.totum.py).
 
 ## Status
 
@@ -425,14 +425,14 @@ halting reduction would be needed to supply one.
 **Checks run.**
 
 ```sh
-uv run chemlean        three_bodies/leaves/b4-a-admission-o-rational-in-n.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-o-rational-in-n.chem.py
-uv run ruff check      three_bodies/leaves/b4-a-admission-o-rational-in-n.chem.py
-uv run ruff format --check three_bodies/leaves/b4-a-admission-o-rational-in-n.chem.py
+uv run totum        three_bodies/leaves/b4-a-admission-o-rational-in-n.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-o-rational-in-n.totum.py
+uv run ruff check      three_bodies/leaves/b4-a-admission-o-rational-in-n.totum.py
+uv run ruff format --check three_bodies/leaves/b4-a-admission-o-rational-in-n.totum.py
 ```
 
-`general_theorem.chem.py` was not touched and its `--sorries` was not run (the final judge's job).
-Results: `uv run chemlean` and `--sorries` both print
+`general_theorem.totum.py` was not touched and its `--sorries` was not run (the final judge's job).
+Results: `uv run totum` and `--sorries` both print
 `ok (6 assertions, 13 theorems; resting 5 on assumptions)` and list **no** `sorry`; ruff reports
 `All checks passed!` and `1 file already formatted`. The program machine-checks the recurrence
 arithmetic (`a_grown_peak_clears_the_bound`, `one_step_of_the_bernoulli_bound`,

@@ -6,7 +6,7 @@ free of the band width `d`. Hence `<Psi>/p^2` carries `p^4 xi^3`.
 Serves core **k4-cnew**, the H4 "mean tide" step. Parent: `r3-k4-cnew-h4-pullback`, section 4
 (the `J-tide` step), where `<Psi>/p^2` is the largest error in the energy identity (2.1).
 Consumed by `h4-k4-cnew-traverse-end-energy-tests`. Program:
-[h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py).
+[h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py).
 
 Status: **proved-conditional**, `strict_closed = false`. The route below is complete and the
 algebra is machine-checked; four steps are joins that no program checks (G-geom, G-series,
@@ -207,7 +207,7 @@ re-derives it.
 
 ## 10. What is machine-checked
 
-Program `h4-k4-cnew-mean-tide-bound.chem.py`, 19 theorems. Checked:
+Program `h4-k4-cnew-mean-tide-bound.totum.py`, 19 theorems. Checked:
 `pair_centre_positions`, `unit_vectors_give_the_cosine_bound`, `the_squared_distance_expands`,
 `the_dipole_cancels_and_the_weights_add`, `the_quadrupole_angular_factor_is_bounded`,
 `the_quadrupole_term_is_bounded`, `the_multipole_ratio_is_at_most_a_half`,
@@ -222,9 +222,9 @@ consumed: the sharp lower side of `tide_low` uses `body_correction_is_nonnegativ
 Runs:
 
 ```
-uv run chemlean            h4-k4-cnew-mean-tide-bound.chem.py
+uv run totum            h4-k4-cnew-mean-tide-bound.totum.py
   -> not finished (19 theorems; resting 3 on sorry, 16 on assumptions)
-uv run chemlean --sorries  h4-k4-cnew-mean-tide-bound.chem.py
+uv run totum --sorries  h4-k4-cnew-mean-tide-bound.totum.py
   -> same, listing the 3 named sorries above
 ```
 

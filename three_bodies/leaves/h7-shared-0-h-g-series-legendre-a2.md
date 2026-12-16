@@ -1,22 +1,22 @@
 # h7-shared-0-h-g-series-legendre-a2: the Legendre bound, geometric tail and mass factor, by the ODE identity
 
 Shared join **H-G-series-legendre** (join **G-series** of the H cluster). It is an analytic
-statement, not a chemlean rule: it supplies the three facts that
+statement, not a totum rule: it supplies the three facts that
 [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md) records as its sorry
 `the_multipole_series_is_by_hand` (sections 4 and 9), and the multipole tail those facts give.
 
 **Status: proved, `strict_closed = false`.** The proof below is complete: no `sorry`, no join
 made only by reading, no open reduction, no missing case. It uses classical real analysis (the
 generating function, its differentiation, the Legendre ODE, the monotonicity of a continuous
-function, and a convergent series), which chemlean does not check. By the strict-closure rule of
+function, and a convergent series), which totum does not check. By the strict-closure rule of
 [H-CLOSURE](H-CLOSURE.md) that analysis base bars strict closure, exactly as it does for
 [h6-shared-join-29-h-g-series-legendre](h6-shared-join-29-h-g-series-legendre.md) and
 [h6-shared-join-5-h-cauchy-estimate](h6-shared-join-5-h-cauchy-estimate.md). The route here is
 **not** the Laplace-integral route of h6-shared-join-29: the Legendre bound is proved from the
 ODE identity `A_n' = 2 x (P_n')^2`, a different argument. The exact polynomial content that
-chemlean can check, including the mass factor and the finite **weighted** multipole tail for
+totum can check, including the mass factor and the finite **weighted** multipole tail for
 every order, is machine-checked in
-[h7-shared-0-h-g-series-legendre-a2.chem.py](h7-shared-0-h-g-series-legendre-a2.chem.py).
+[h7-shared-0-h-g-series-legendre-a2.totum.py](h7-shared-0-h-g-series-legendre-a2.totum.py).
 
 ## The shared statement
 
@@ -225,8 +225,8 @@ inequality is `0 <= 0`. No parity relation for `P_n` is needed in this step: eac
 
 ## 5. What the companion program machine-checks
 
-[h7-shared-0-h-g-series-legendre-a2.chem.py](h7-shared-0-h-g-series-legendre-a2.chem.py) checks,
-with chemlean, for every order and with no sorry and no float:
+[h7-shared-0-h-g-series-legendre-a2.totum.py](h7-shared-0-h-g-series-legendre-a2.totum.py) checks,
+with totum, for every order and with no sorry and no float:
 
 * `mass_shares_are_in_the_unit_interval`: `0 < alpha, beta < 1`, `alpha + beta = 1`,
   `mu = m1 beta = m2 alpha`.
@@ -248,7 +248,7 @@ with chemlean, for every order and with no sorry and no float:
 
 What the program cannot check is the analysis base: the all-order Legendre bound (item 1), the
 closed form of the infinite geometric sum (item 2), and the step from finite partial sums to the
-infinite tail (item 4). Those are proved in sections 1-4, not by chemlean.
+infinite tail (item 4). Those are proved in sections 1-4, not by totum.
 
 ## 6. Consumers, and what this join does not close
 
@@ -270,9 +270,9 @@ join G-geom, mean join H-mean and read `r-plus` remain. This leaf supplies only 
 ## 7. What is not claimed
 
 * No claim of strict closure. The Legendre bound, the infinite geometric limit, and the tail
-  limit rest on classical real analysis that chemlean cannot check; this is the tree's stated bar,
+  limit rest on classical real analysis that totum cannot check; this is the tree's stated bar,
   not a gap in the argument. A second agent's independent check is also still owed.
-* No new chemlean rule is proposed (project rule: a new proof rule goes to chemlean with its
+* No new totum rule is proposed (project rule: a new proof rule goes to totum with its
   `certificates.py` part, tests and an ADR, through a pull request). The program uses only the
   existing `repeats`, `given`, `show`.
 * The finite route of the consumer, G-geom, H-mean and `r-plus` are not proved here.
@@ -282,7 +282,7 @@ join G-geom, mean join H-mean and read `r-plus` remain. This leaf supplies only 
 
 * [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md): **read in full**, including
   section 4 (the multipole reading), section 8 (sources) and section 9 (the joins).
-* [h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py): the module docstring,
+* [h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py): the module docstring,
   `the_quadrupole_angular_factor_is_bounded`, `the_quadrupole_term_is_bounded`,
   `the_multipole_ratio_is_at_most_a_half`, `the_multipole_tail_stays_below_two`, and the sorry
   `the_multipole_series_is_by_hand`, **read**; the remaining body-theorems skimmed (they are the
@@ -291,10 +291,10 @@ join G-geom, mean join H-mean and read `r-plus` remain. This leaf supplies only 
   full**. It is the previous proof of this join, by Laplace's integral representation. Its
   statement agrees with SS; this leaf proves item 1 by a different argument (the ODE identity).
   No error was found in it, and nothing here corrects it.
-* [h7-shared-0-h-g-series-legendre-a1.chem.py](h7-shared-0-h-g-series-legendre-a1.chem.py):
+* [h7-shared-0-h-g-series-legendre-a1.totum.py](h7-shared-0-h-g-series-legendre-a1.totum.py):
   **read in full**, and run: 7 theorems, no sorry. It checks the mass factor and finite tails.
   This leaf's program is independent and adds the weight-carrying finite tail.
-* [h7-shared-0-h-g-series-legendre-a3.chem.py](h7-shared-0-h-g-series-legendre-a3.chem.py):
+* [h7-shared-0-h-g-series-legendre-a3.totum.py](h7-shared-0-h-g-series-legendre-a3.totum.py):
   **read in full**, and run: its `mass_factor_identity_for_every_n` is refused (`no step was
   found that meets all claims of keeps and each`). No claim here rests on it; its failing
   induction is not repeated (the equality here is carried with the sums `t, u` rebuilt each step,
@@ -308,16 +308,16 @@ join G-geom, mean join H-mean and read `r-plus` remain. This leaf supplies only 
 
 ## 9. Checks
 
-    uv run chemlean            three_bodies/leaves/h7-shared-0-h-g-series-legendre-a2.chem.py
+    uv run totum            three_bodies/leaves/h7-shared-0-h-g-series-legendre-a2.totum.py
     # ok (6 theorems; resting 6 on assumptions), exit 0
 
-    uv run chemlean --sorries  three_bodies/leaves/h7-shared-0-h-g-series-legendre-a2.chem.py
+    uv run totum --sorries  three_bodies/leaves/h7-shared-0-h-g-series-legendre-a2.totum.py
     # same; no sorry listed, exit 0
 
-    uv run ruff check          three_bodies/leaves/h7-shared-0-h-g-series-legendre-a2.chem.py
+    uv run ruff check          three_bodies/leaves/h7-shared-0-h-g-series-legendre-a2.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h7-shared-0-h-g-series-legendre-a2.chem.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-0-h-g-series-legendre-a2.totum.py
     # 1 file already formatted, exit 0
 
 The exact adversarial checks of section 0 were run separately in transient Python (fractions and

@@ -4,7 +4,7 @@ Leaf of H4/K8 in [LEAF_B.md](../../LEAF_B.md), kind new-math. It completes
 **Lemma G** of [r3-k8-topology-audit-global-extension](r3-k8-topology-audit-global-extension.md)
 section 4 and closes the flux step that removes the arbitrary Jordan curve, the
 smoothing, the region between two curves and Stokes from the preferred G4 route.
-Program: [h4-k8-topology-graph-flux-zero-translation.chem.py](h4-k8-topology-graph-flux-zero-translation.chem.py).
+Program: [h4-k8-topology-graph-flux-zero-translation.totum.py](h4-k8-topology-graph-flux-zero-translation.totum.py).
 
 **Verdict: proved-conditional.** The graph-flux package is a complete hand proof
 from calculus alone: differentiation under the integral sign, the fundamental
@@ -316,15 +316,15 @@ sorries below.
 
 Run:
 
-    uv run chemlean three_bodies/leaves/h4-k8-topology-graph-flux-zero-translation.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-graph-flux-zero-translation.chem.py
+    uv run totum three_bodies/leaves/h4-k8-topology-graph-flux-zero-translation.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k8-topology-graph-flux-zero-translation.totum.py
 
 The first prints the two summary lines and reports "not finished (16 theorems;
 resting 6 on sorry, 10 on assumptions)"; the 6 are the five named below plus the
 aggregate that depends on them. `--sorries` lists:
 
 1. `the_graph_flux_formula`: the calculus of section 2 (Leibniz, (2.2) to (2.5),
-   FTC, Fubini). Proved by hand here; chemlean cannot state integrals.
+   FTC, Fubini). Proved by hand here; totum cannot state integrals.
 2. `the_image_loop_has_the_same_integral_as_the_shifted_graph`: the substitution
    rule of section 3. Proved by hand here.
 3. `exactness_of_the_return_on_graph_loops` (join E): h42-exact-reduced-return,
@@ -337,6 +337,6 @@ What the program **checks** with no sorry: the pointwise identity (2.2), the
 coefficient identity (2.5), the mean sign (2.6), the four sign cases of the flux
 difference, the "nonzero apart from zero" form, the threshold arithmetic
 `C2 c1 Gamma < 84/400` with `sqrt 210 > 14`, and the margins (4.1). No float run
-is used. ruff, the full test suite, and `--sorries` on `general_theorem.chem.py`
+is used. ruff, the full test suite, and `--sorries` on `general_theorem.totum.py`
 were not run in this pass; this leaf is not linked from it and no file it uses was
 touched.

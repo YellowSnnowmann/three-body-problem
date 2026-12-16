@@ -6,7 +6,7 @@ exact-invariant / normalised-action route to a margin common to all trips.
 Residuals covered: **m1-margin-r21** (normalised action), **m1-margin-r22** (far-leg normal
 form), **m1-margin-r23** (divergent-class realisability), **m1-margin-r25** (sign coupling).
 
-Program: `b4-m1-margin-c3-exact-invariant-attempt.chem.py`. `uv run chemlean FILE` prints
+Program: `b4-m1-margin-c3-exact-invariant-attempt.totum.py`. `uv run totum FILE` prints
 `ok` and `not finished (26 theorems; resting 5 on sorry, 7 on assumptions)`; ruff check and
 ruff format check pass. `--sorries` lists exactly the five of section 8. No float is used.
 
@@ -45,7 +45,7 @@ cites a1's sorry-free sandwich (section 5) instead of K6's three-sorry route.
 
 | Source | Status |
 |---|---|
-| `b4-m1-margin-a1-turn-sandwich-jacobi-split.md` / `.chem.py` | **read.** Proves the sandwich `(275/686) B/R <= u <= (345/343) B/R` sorry-free, and its corollary `u_n > 0` at every far apocentre (with the pair-change extension). r23 cites it |
+| `b4-m1-margin-a1-turn-sandwich-jacobi-split.md` / `.totum.py` | **read.** Proves the sandwich `(275/686) B/R <= u <= (345/343) B/R` sorry-free, and its corollary `u_n > 0` at every far apocentre (with the pair-change extension). r23 cites it |
 | `CORE-c2-m1.md` | **read** (later check). The node judge; it records a1's constant `275/686` and that K6's `2325/4802` "still rests on its own sorries" |
 | Neishtadt, analytic adiabatic theorem (exponentially small invariant) | **quoted, not read.** Used only for section 4c; held as a named sorry, so nothing rests on it by reading alone |
 | Bruns' theorem (only algebraic first integrals are `E`, angular momentum, centre of mass); Poincaré non-integrability | **quoted, not read.** Used only to say no new exact integral exists; named sorry |
@@ -328,13 +328,13 @@ then (H-free) is met on that band. Left open.
 ## 10. Checks run
 
 ```sh
-uv run ruff check three_bodies/leaves/b4-m1-margin-c3-exact-invariant-attempt.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-c3-exact-invariant-attempt.chem.py
-uv run chemlean three_bodies/leaves/b4-m1-margin-c3-exact-invariant-attempt.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-c3-exact-invariant-attempt.chem.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-c3-exact-invariant-attempt.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-c3-exact-invariant-attempt.totum.py
+uv run totum three_bodies/leaves/b4-m1-margin-c3-exact-invariant-attempt.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-c3-exact-invariant-attempt.totum.py
 ```
 
 The first two pass. The third prints `ok` and `not finished (26 theorems; resting 5 on sorry,
 7 on assumptions)`. The fourth lists the five sorries of section 8. No float is used. The full
-checks (`ruff`, `pytest`, `--sorries` on `general_theorem.chem.py`) belong to the final judge and
+checks (`ruff`, `pytest`, `--sorries` on `general_theorem.totum.py`) belong to the final judge and
 were not run here.

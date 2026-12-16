@@ -10,7 +10,7 @@ takes as hypotheses in `the_factor_is_within_a_quarter_of_one`:
     On the near-binary-circle regime  I = 1 + O(p^2)  and  I_inf = 1 + O(p^2);
     in particular  |I - 1|, |I_inf - 1| <= 1/20.
 
-Program: [h7-shared-1-h-i-close-to-one.chem.py](h7-shared-1-h-i-close-to-one.chem.py).
+Program: [h7-shared-1-h-i-close-to-one.totum.py](h7-shared-1-h-i-close-to-one.totum.py).
 
 **Joins made by reading (no program checks these).**
 
@@ -274,7 +274,7 @@ makes no claim. The scalar step was also checked adversarially: its worst case i
 Only one consumer is listed.
 
 * **h4-k4-cnew-traverse-end-energy-tests** ([markdown](h4-k4-cnew-traverse-end-energy-tests.md),
-  [program](h4-k4-cnew-traverse-end-energy-tests.chem.py)). **Read in full** this pass. Its
+  [program](h4-k4-cnew-traverse-end-energy-tests.totum.py)). **Read in full** this pass. Its
   section 1 states: "For `|I - 1|, |I_inf - 1| <= 1/20`, `g` lies in `[3/4, 5/4]`
   (`the_factor_is_within_a_quarter_of_one`) ... `I = 1 + O(p^2)` by note 183 (read)." Its program
   `centred_D_is_t_times_g` uses `t = (I - I_inf)/P` and `E = -1/(2 I_inf^2)`, and
@@ -313,7 +313,7 @@ Only one consumer is listed.
 * [Note 52](../notes/52-b-averaging.md). **Not read this pass.** Note 183 cites it for the
   averaging recursion behind (1); nothing here rests on it, because (1) is taken as the explicit
   hypothesis `(N3)`.
-* Chemlean's `docs/specs/language.md` and `docs/specs/every-case.md`. **Read**, before writing the
+* Totum's `docs/specs/language.md` and `docs/specs/every-case.md`. **Read**, before writing the
   program.
 
 No outside paper. No float run.
@@ -346,26 +346,26 @@ No outside paper. No float run.
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-1-h-i-close-to-one.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-1-h-i-close-to-one.chem.py
-    uv run ruff check three_bodies/leaves/h7-shared-1-h-i-close-to-one.chem.py
-    uv run ruff format --check three_bodies/leaves/h7-shared-1-h-i-close-to-one.chem.py
+    uv run totum three_bodies/leaves/h7-shared-1-h-i-close-to-one.totum.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-1-h-i-close-to-one.totum.py
+    uv run ruff check three_bodies/leaves/h7-shared-1-h-i-close-to-one.totum.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-1-h-i-close-to-one.totum.py
 
 Exact outputs:
 
     both actions are 1 + O(p^2) and within 1/20 of one for small p
-    three_bodies/leaves/h7-shared-1-h-i-close-to-one.chem.py: ok (13 theorems; resting 13 on assumptions)
+    three_bodies/leaves/h7-shared-1-h-i-close-to-one.totum.py: ok (13 theorems; resting 13 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first line is printed by both `chemlean` and `chemlean --sorries`, each exit `0`; `--sorries`
+The first line is printed by both `totum` and `totum --sorries`, each exit `0`; `--sorries`
 lists no sorry. The 13 "resting on assumptions" are the `with given(...)` antecedents: the exact
 energy identities, the tide cancellation and inverse-distance inequalities, the normal-form
 remainder bounds, the two reciprocal bounds, the scalar hypotheses, the threshold, and the
 infinity identities. No theorem is vacuous and none checks an `0 == 0` identity. The program uses
 exact rationals only; no float appears.
 
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` was **not** run: this leaf edits
+`uv run totum --sorries three_bodies/general_theorem.totum.py` was **not** run: this leaf edits
 no file that program imports, and the full-repo check belongs to the final judge. Only this
-markdown and its program were written; no other file was edited, no commit was made, and chemlean
+markdown and its program were written; no other file was edited, no commit was made, and totum
 was not touched.

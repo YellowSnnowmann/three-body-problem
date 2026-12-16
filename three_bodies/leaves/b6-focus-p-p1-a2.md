@@ -13,13 +13,13 @@ and no join from the present pieces, and its strict-floor completeness is **bloc
 the closed floor of NOHIT. The obstruction is proved below and is exact. `strict_closed
 = false`.
 
-Program: [`b6-focus-p-p1-a2.chem.py`](b6-focus-p-p1-a2.chem.py). It checks 17 exact
+Program: [`b6-focus-p-p1-a2.totum.py`](b6-focus-p-p1-a2.totum.py). It checks 17 exact
 scalar theorems and carries no `sorry`. It proves no dynamical statement.
 
 ## Joins made by reading (no program checks these)
 
 - **J1. The two floors are different.** `NOHIT(x0, d)` is `r_ij >= d` for all
-  `t >= 0` (`the_end_state.chem.py` line 11, `negative_energy_tree.chem.py` line 9).
+  `t >= 0` (`the_end_state.totum.py` line 11, `negative_energy_tree.totum.py` line 9).
   The floor a `CERT` prefix proves is `r_ij > d` (`p1-certified-prefix.md`, result
   1). The `>=` / `>` gap is the obstruction of section 3.
 - **J2. Acceptance by a validated enclosure is open in the start.** It is the existence
@@ -51,9 +51,9 @@ scalar theorems and carries no `sorry`. It proves no dynamical statement.
 | `p1-certified-prefix.md`, `p1-effective-section.md`, `p1-zero-speed-iff-gap-zero.md` | read in full |
 | `b4-x-integration-p-node.md`, `b4-x-integration-fix-poq-assembly.md` | read in full |
 | `b4-a-admission-p2-separation-certificate.md`, `b4-a-admission-p3-limit-clearance-total.md` | read in full |
-| `LEAF_B.md` (P rows), `B-NONH-AUDIT.md` (section 8), `the_end_state.chem.py` (header), `general_theorem.chem.py` | read |
-| `b6-focus-p-p2-a1.chem.py` (the sibling P2 attempt) | read |
-| chemlean `docs/specs/language.md` | read |
+| `LEAF_B.md` (P rows), `B-NONH-AUDIT.md` (section 8), `the_end_state.totum.py` (header), `general_theorem.totum.py` | read |
+| `b6-focus-p-p2-a1.totum.py` (the sibling P2 attempt) | read |
+| totum `docs/specs/language.md` | read |
 | notes 15, 16, 101, 132 | **not read**; their content enters only as H16 and the named dependency |
 | McGehee, BFM, GMPS, Pazy, Moore, Lohner, Pila-Wilkie | **quoted, not read**; nothing rests on them |
 
@@ -157,7 +157,7 @@ certificate language. Completeness over `{NOHIT(d)}` needs the closed predicate
 phenomenon as P2's `Delta = 0` (`c3-p2-s2-l1`; p-node Theorem Ds). A non-robust exact
 rule could accept special algebraic touchings (for example a circular pair at radius
 `d`), but no rule covers a generic transcendental touching, and adding a rule of proof
-belongs in chemlean as a pull request, not here.
+belongs in totum as a pull request, not here.
 
 This does not weaken the child. It says the child as written is not reachable by the
 stated method, and names the added rule it would need.
@@ -240,9 +240,9 @@ is `-k/r^2 + k/(4r^2) + k/(4a^2) <= -k/(2a^2)`. The dynamical step (if the spin 
 | shot existence | H16 (note 16 section 2) by connectedness; not proved |
 | spin floor | scalar chain checked; the dynamical argument is note 16 section 6 |
 
-The first four are textbook analytic theorems. chemlean checks scalar algebra, not
+The first four are textbook analytic theorems. totum checks scalar algebra, not
 analysis; adding them as axioms is forbidden by the project rules, and proving them
-inside chemlean is out of scope. The Taylor/Gronwall row contains a genuine gap even on
+inside totum is out of scope. The Taylor/Gronwall row contains a genuine gap even on
 the analysis side: the leaf proves a bound on the true flow, not on the enclosure the
 algorithm computes. That is a research gap, not a missing citation.
 
@@ -265,7 +265,7 @@ silently assumed.
 1. **B1 (fatal, new).** The strict-floor completeness is blocked on the closed floor of
    NOHIT (`r >= d` versus `r > d`). No sound open certificate accepts a start whose
    minimum gap is `d`. Closing it needs a new rule of proof for closed inequalities
-   (exact boundary algebra), which must go into chemlean as a pull request.
+   (exact boundary algebra), which must go into totum as a pull request.
 2. **B2 (procedure).** The `CERT` crossing test fails on a tangential crossing of the
    section. A higher-order tangency test fixes it; this is not in the residual list.
 3. **B3 (effectivity).** An explicit `S0(data)` needs the explicit tail rates
@@ -280,10 +280,10 @@ review.
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b6-focus-p-p1-a2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-p-p1-a2.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-p-p1-a2.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-p-p1-a2.chem.py
+uv run totum three_bodies/leaves/b6-focus-p-p1-a2.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-p-p1-a2.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-p-p1-a2.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-p-p1-a2.totum.py
 ```
 
 Results on 2026-12-13:
@@ -291,13 +291,13 @@ Results on 2026-12-13:
 ```text
 b6-focus-p-p1-a2: P1 reduced; strict-floor completeness blocked by the closed NOHIT
 boundary; conditional repair checked.  No sorry.
-three_bodies/leaves/b6-focus-p-p1-a2.chem.py: ok (17 theorems; resting 14 on assumptions)
+three_bodies/leaves/b6-focus-p-p1-a2.totum.py: ok (17 theorems; resting 14 on assumptions)
 ```
 
 `--sorries` lists no `sorry`. `ruff check` passes; `ruff format --check` reports the
 file already formatted. The 14 "on assumptions" are the `given(...)` hypotheses of the
 scalar lemmas. No float is used; every checked number is an exact fraction. The other
-checks of the project (`ruff check .`, `pytest`, `general_theorem.chem.py --sorries`)
+checks of the project (`ruff check .`, `pytest`, `general_theorem.totum.py --sorries`)
 belong to the final judge; no existing file was edited here.
 
 ## 10. What is shown, and what is not
@@ -306,7 +306,7 @@ belong to the final judge; no existing file was edited here.
 corollaries); the conditional positive theorem under a margin with its scalar steps;
 the `eps0` dependence of the section threshold and its uniform repair from the tail
 energy; the spin-floor chain; the speed bracket; the zero-test; the tangency derivative
-gap. All in `b6-focus-p-p1-a2.chem.py`, no `sorry`.
+gap. All in `b6-focus-p-p1-a2.totum.py`, no `sorry`.
 
 **Not shown, and not claimed:** that the child holds with no `sorry`, no join and no
 open reduction; that a kind-P start with a gap exactly `d` exists (it would settle the

@@ -1,7 +1,7 @@
 # r3: the order-six pole of note 187 when N1 = 0 (audit)
 
 Status: **proved-conditional** (kind: reduction). Every algebraic step is shown and
-[the program](r3-k5-tie-n1-zero-order-six-audit.chem.py) checks the scalar and polynomial parts
+[the program](r3-k5-tie-n1-zero-order-six-audit.totum.py) checks the scalar and polynomial parts
 (11 theorems, 3 named `sorry`). What remains are the read joins J1 to J5 and three
 named `sorry`. The statement is well posed. One sharpening is made in section 6: the
 claim holds for every value of the radial scalar, and also for the other sign reading of the tie.
@@ -208,5 +208,5 @@ Not shown: the list J1 (the order-six functions); the functional S2 and its redu
 `p`; the nonzero leading scalars of `A_a` and `B_1` (S3, J4; see the note in J4: the `A_a` scalar is known to be unprovable and is not needed); that `T` really is the order-six
 function in note 129 (4); dynamics. No float run was used.
 
-Checks: `uv run chemlean three_bodies/leaves/r3-k5-tie-n1-zero-order-six-audit.chem.py` and
+Checks: `uv run totum three_bodies/leaves/r3-k5-tie-n1-zero-order-six-audit.totum.py` and
 with `--sorries`: 11 theorems, three named `sorry` (J1, S2, S3).

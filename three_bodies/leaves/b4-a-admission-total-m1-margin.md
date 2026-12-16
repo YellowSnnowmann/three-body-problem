@@ -2,8 +2,8 @@
 
 Serves node A admission, residual **a-admission-r17** (the c1-c4 margin procedure). Kind: reduction,
 with three corrected sub-claims and one refuted sub-claim. Program:
-[b4-a-admission-total-m1-margin.chem.py](b4-a-admission-total-m1-margin.chem.py)
-(`uv run chemlean FILE`: 22 theorems, 10 resting on `sorry`; `--sorries` lists the 9 named steps,
+[b4-a-admission-total-m1-margin.totum.py](b4-a-admission-total-m1-margin.totum.py)
+(`uv run totum FILE`: 22 theorems, 10 resting on `sorry`; `--sorries` lists the 9 named steps,
 the other 12 are exact finite checks of the logic and arithmetic).
 
 ## Status
@@ -266,11 +266,11 @@ exactly the Turing-embedding question **UM** of r2-g9, which is open. Nothing he
 ## 8. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-total-m1-margin.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-total-m1-margin.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-total-m1-margin.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-total-m1-margin.totum.py
 ```
 
 Both report: `not finished (22 theorems; resting 10 on sorry)`; `--sorries` lists the nine named
-steps, J-a2, J-r2g9, J-a4, J-closed, J-eq, J-PO, J-hit, J-class, J-halt. `general_theorem.chem.py` was not touched,
+steps, J-a2, J-r2g9, J-a4, J-closed, J-eq, J-PO, J-hit, J-class, J-halt. `general_theorem.totum.py` was not touched,
 so its `--sorries` list is unchanged (not re-run; the task defers full checks).
 `ruff` and `pytest` were not run (deferred to the final judge).

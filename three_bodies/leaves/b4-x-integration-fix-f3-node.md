@@ -4,8 +4,8 @@ Node **F3** of [LEAF_B.md](../../LEAF_B.md) (zero-energy classification and clea
 x-integration residuals **r24 to r28**: F3 clearance; the Euler clearance law; the spin floor;
 U1/U2 near Euler; and the F3 verdict.
 
-Program: [`b4-x-integration-fix-f3-node.chem.py`](b4-x-integration-fix-f3-node.chem.py) (44 theorems,
-9 named sorries, chemlean passes; `--sorries` lists the 9 below).
+Program: [`b4-x-integration-fix-f3-node.totum.py`](b4-x-integration-fix-f3-node.totum.py) (44 theorems,
+9 named sorries, totum passes; `--sorries` lists the 9 below).
 
 This revision **supersedes** the earlier leaf of the same name. It keeps its negative layer (a
 timeout is not clearance) and its reads, and makes four corrections:
@@ -17,7 +17,7 @@ timeout is not clearance) and its reads, and makes four corrections:
 2. **The Euler clearance law no longer rests on an IVT `sorry`.** The earlier leaf spliced the Euler
    central-configuration existence through a textbook intermediate-value `sorry`. The fleet's
    [b4-f-foundations-euler-cc-and-homothetic-clearance](b4-f-foundations-euler-cc-and-homothetic-clearance.md)
-   replaced it by chemlean's own `happens` crossing (no `sorry`), so that step is now a **read**
+   replaced it by totum's own `happens` crossing (no `sorry`), so that step is now a **read**
    no-`sorry` result (item 9 below).
 3. **The residual-verdict theorem (Theorem R) is stated with the correct case split.** The fleet's
    proof of Theorem R splits on `noCOLL` / collision and, inside `noCOLL`, invokes F-b — but F-b's
@@ -56,7 +56,7 @@ Fix an exact valid start `x`: masses `m_i > 0`, `G = 1`, rational places and spe
 at rest, `E = 0`. Let `r_ij` be the pair gaps, and `m(x) = inf_{t>=0} min_{ij} r_ij(t)`.
 
 - **HIT(d)**: some gap is at most `d` at a finite time (the repository's convention, "two bodies
-  within `d`", `general_theorem.chem.py` top). **CLEAR(d)** is its negation: every gap `> d` at
+  within `d`", `general_theorem.totum.py` top). **CLEAR(d)** is its negation: every gap `> d` at
   every finite time. **NOHIT(d)** = CLEAR(d). A collision is `d = 0`.
 - **noCOLL**: every gap stays `> 0` for all time. (Stronger than existence; note `noCOLL` is
   **weaker** than NOHIT(d).)
@@ -64,7 +64,7 @@ at rest, `E = 0`. Let `r_ij` be the pair gaps, and `m(x) = inf_{t>=0} min_{ij} r
 - **ALLPART** (= **CP**): NOHIT and every gap tends to infinity.
 - **STAY**: the motion exists for all time and every gap stays below a fixed size.
 
-The repository facts, all `.chem.py` theorems with **no `sorry`** ([fact_what_is_left.chem.py](../fact_what_is_left.chem.py),
+The repository facts, all `.totum.py` theorems with **no `sorry`** ([fact_what_is_left.totum.py](../fact_what_is_left.totum.py),
 read):
 
 - **F-a** `at_zero_energy_the_size_grows_for_ever`: `E = 0` and NOHIT give SIZE (unbounded).
@@ -240,7 +240,7 @@ Proof. Dot the CC equation with `m_i a_i` and sum: the pair identity gives `-U_1
 **The `a_is_a_central_configuration` sorry, discharged for Euler (read no-`sorry`).** The Euler
 collinear configuration exists for every mass triple: the central-configuration equation clears to
 the Moulton quintic `Q(rho) = 0`, whose `Q(1,rho)/rho^3` is strictly increasing, so there is exactly
-one positive root — and the root's existence is chemlean's own `happens` crossing, **not** a declared
+one positive root — and the root's existence is totum's own `happens` crossing, **not** a declared
 `IVT` `sorry`. This is [b4-f-foundations-euler-cc-and-homothetic-clearance](b4-f-foundations-euler-cc-and-homothetic-clearance.md)
 (read; its `--sorries` is empty). So `a_is_a_central_configuration` is discharged for the Euler data
 (the program's `euler_cc_exists_and_is_exact` is this read join). The **exact instance** is checked
@@ -296,7 +296,7 @@ F3 is **reduced**, not closed; no rational R0 start is decided either way.
 
 **Read in this session (repo).** `LEAF_B.md` (F3, T1); `CONTINUE.md`;
 [README.md](README.md); [ROUND2.md](ROUND2.md) (the g7-f3 table); [B-NONH-AUDIT.md](B-NONH-AUDIT.md)
-section 1; [fact_what_is_left.chem.py](../fact_what_is_left.chem.py) (F-a, F-b, F-c and their
+section 1; [fact_what_is_left.totum.py](../fact_what_is_left.totum.py) (F-a, F-b, F-c and their
 docstrings); [f3-verdict-semantics-cp](f3-verdict-semantics-cp.md);
 [f3-no-open-clearance-near-euler-cp](f3-no-open-clearance-near-euler-cp.md);
 [f3-exact-homothetic-clearance](f3-exact-homothetic-clearance.md);
@@ -311,9 +311,9 @@ and the fleet siblings
 [b4-f-foundations-e0-gate-and-u2](b4-f-foundations-e0-gate-and-u2.md),
 [b4-f-foundations-f3-clearance-of-parabolic-orbits](b4-f-foundations-f3-clearance-of-parabolic-orbits.md).
 
-**Read only through the leaves that quote them (not opened).** `fact_zero_one_leaves.chem.py`,
-`fact_zero_all_part.chem.py`, `fact_zero_push.chem.py`; `for_ever_parting.chem.py` (the test table);
-`general_theorem.chem.py` (top, the parent `sorry`); [f3-cp-structure](f3-cp-structure.md),
+**Read only through the leaves that quote them (not opened).** `fact_zero_one_leaves.totum.py`,
+`fact_zero_all_part.totum.py`, `fact_zero_push.totum.py`; `for_ever_parting.totum.py` (the test table);
+`general_theorem.totum.py` (top, the parent `sorry`); [f3-cp-structure](f3-cp-structure.md),
 [f3-pair-tail-integrals](f3-pair-tail-integrals.md),
 [f3-no-rational-lagrange-cp](f3-no-rational-lagrange-cp.md), [CORE-c3-p2](CORE-c3-p2.md),
 [CORE-c5-s2tail](CORE-c5-s2tail.md).
@@ -339,14 +339,14 @@ solutions); Danby (the Kepler pericentre). No float is used; every printed numbe
 
 ## Program results (exact)
 
-    $ uv run chemlean three_bodies/leaves/b4-x-integration-fix-f3-node.chem.py
+    $ uv run totum three_bodies/leaves/b4-x-integration-fix-f3-node.totum.py
     -> prints the @main line, then: not finished (44 theorems; resting 9 on sorry, 18 on assumptions)
-    $ uv run chemlean --sorries ...   -> lists exactly the 9 steps:
+    $ uv run totum --sorries ...   -> lists exactly the 9 steps:
       conditional_report_is_sound, no_bounded_orbit_at_zero_energy, euler_cc_exists_and_is_exact,
       the_parabolic_minimum_gap_is_attained, clearance_on_the_residual_branch_is_the_gap_comparison,
       effective_clearance_on_the_residual_branch, zero_energy_spin_floor_c_inf_positive,
       planar_euler_stable_set_has_empty_interior, u2b_reaches_a_bound_pair
-    $ uv run chemlean --evidence ...  -> the pure-arithmetic theorems rest on nothing but their own
+    $ uv run totum --evidence ...  -> the pure-arithmetic theorems rest on nothing but their own
       numbers (the three Euler pulls, the Euler constants, the two radial identities, the two
       clearance-criterion steps, the timeout-witness and scaling checks, the exact-criterion example,
       the U2c refutation, the three collinear U1 sign checks, the collinear-no-clearance check). The
@@ -354,8 +354,8 @@ solutions); Danby (the Kepler pericentre). No float is used; every printed numbe
     $ uv run ruff check ...   -> All checks passed!
     $ uv run ruff format --check ... -> 1 file already formatted
 
-Not run here (left to the final judge): `pytest`, and `--sorries` on `general_theorem.chem.py`. I
-edited no chemlean file and no other leaf.
+Not run here (left to the final judge): `pytest`, and `--sorries` on `general_theorem.totum.py`. I
+edited no totum file and no other leaf.
 
 ## Summary
 

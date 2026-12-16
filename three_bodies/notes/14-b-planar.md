@@ -1,14 +1,14 @@
 # 14. Leaf B for planar starts: a tree, and what is left
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) is open for every
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) is open for every
 start with E < 0 and no symmetry. Take the planar ones: all three places and velocities in one
 plane, which the motion keeps. 30 of the 195 are planar. Break B for them into claims that are
 proved, refuted, assumed, or open, and name the one that is left.
-[`b_planar.chem.py`](../b_planar.chem.py) holds the tree and the proofs,
+[`b_planar.totum.py`](../b_planar.totum.py) holds the tree and the proofs,
 [`b_planar_map.py`](../b_planar_map.py) follows the open starts, and `data/b_planar/` has the rows.
 
 ```sh
-uv run chemlean examples/three_bodies/b_planar.chem.py        # about 4 minutes
+uv run totum examples/three_bodies/b_planar.totum.py        # about 4 minutes
 nice uv run python examples/three_bodies/b_planar_map.py --start 1772 --seconds 3000
 ```
 
@@ -31,7 +31,7 @@ nice uv run python examples/three_bodies/b_planar_map.py --start 1772 --seconds 
   6 *hit*, 13 *late*, and 4 *waiting*. So 13 are refuted and 17 are open. (Note 12 says 18; its
   count was taken before start 1561 was settled as a hit.)
 
-Tags as in notes 7 to 12: **proved** (by `b_planar.chem.py`, up to what it says it rests on),
+Tags as in notes 7 to 12: **proved** (by `b_planar.totum.py`, up to what it says it rests on),
 **assumed** (a textbook fact, named and not shown), **mine**, **float** (a guess). A source marked
 *from memory* was not read in this work.
 
@@ -346,4 +346,4 @@ the pair's spin (one scalar), and the hit (a wall at s = 0), and none of these g
 - Three sources (Hurewicz and Wallman, Bruns, Li et al.) and the theorems of de la Llave et al.
   and of Niederman are named *from memory*. Check before use.
 - One more `sorry` sits in `leaf_p3_the_margin_and_the_spin_floor_hold_on_every_trip`, which
-  names the core. `uv run chemlean --sorries examples/three_bodies/b_planar.chem.py` lists it.
+  names the core. `uv run totum --sorries examples/three_bodies/b_planar.totum.py` lists it.

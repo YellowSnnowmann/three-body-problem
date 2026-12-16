@@ -2,7 +2,7 @@
 
 Lemma `h4-k1-data-angle-data-transfer`, kind reduction (new-math). Serves G1-H21,
 G2-H41chart and H6. Program:
-[h4-k1-data-angle-data-transfer.chem.py](h4-k1-data-angle-data-transfer.chem.py).
+[h4-k1-data-angle-data-transfer.totum.py](h4-k1-data-angle-data-transfer.totum.py).
 
 **Status: proved-conditional.** The two open atlas statements of the previous version are
 now proved, rather than cited. The Kepler position and velocity are written in closed form in
@@ -386,8 +386,8 @@ not presented as proofs of those general statements.
 
 Commands:
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-angle-data-transfer.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-angle-data-transfer.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-angle-data-transfer.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-angle-data-transfer.totum.py
 
 Both commands exit 0. The first prints
 

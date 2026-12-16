@@ -10,7 +10,7 @@ computable diameter bound) and **m1-margin-r26** (margin iff diameter) of
 [b4-m1-margin-local-06](b4-m1-margin-local-06-periapsis-reentry.md) (J-peri),
 [b4-m1-margin-positive-09](b4-m1-margin-positive-09-tangency-mod.md) (MOD) and
 [b4-m1-margin-a3](b4-m1-margin-a3-per-start-trichotomy.md) (the per-start trichotomy). It edits
-nothing else. Program: [b4-m1-margin-a2-margin-iff-bounded-diameter.chem.py](b4-m1-margin-a2-margin-iff-bounded-diameter.chem.py).
+nothing else. Program: [b4-m1-margin-a2-margin-iff-bounded-diameter.totum.py](b4-m1-margin-a2-margin-iff-bounded-diameter.totum.py).
 
 **Status: proved-conditional, with the statement corrected in section 1.** The equivalence
 `(i)_S <=> (ii)` is proved in both directions under `START(S)`, `RET(S)`, `S >= S_0(j_*)`. It splits
@@ -36,7 +36,7 @@ no computable bound. The polar H subcase is excluded; the H interface is stated 
 
 | Source | Read status |
 | --- | --- |
-| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` and `.chem.py` | read in full. The corrected equivalence, `START(S)`, `RET(S)`, the failure set O/P/T_d. |
+| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` and `.totum.py` | read in full. The corrected equivalence, `START(S)`, `RET(S)`, the failure set O/P/T_d. |
 | `c1-a3-failure-set-is-O-P-or-tangency.md` | read in full. Its Fact 2.1 (no-last-leg iff not P), Fact 2.2 (turn margin in B, so on `T_d`), Fact 2.5 (the strict floor); UM' is its (b) plus (c), not the launch margin `J`. |
 | `c2-m1-a1-margin-iff-bounded-apocentres.md` | read in full. The turn sandwich `(275/686) B <= u R <= (345/343) B` at every far apocentre, and its three textbook sorries. |
 | `r2-g4-ledger-K3-margin-from-diameter-bound.md` | read in full. F2 to F5 (pointwise facts), Claim A, Claim B. |
@@ -272,27 +272,27 @@ are its own sorries); J-split (F1); J-turn (the largest `R` on a trip is at its 
 excludes the kink/pair-switch maximum of the M2 case, flagged as r2-g4-K3 join 3);
 `kepler_ellipse_attains_its_pericentre_within_one_period` (existence of the pericentre time `t*`,
 which the program then uses); the `S_0` assembly; and the instantiation
-of the generic chemlean theorems at the named quantities (chemlean does not link unknowns across
+of the generic totum theorems at the named quantities (totum does not link unknowns across
 theorems; the assembly joins them with `and`).
 
 ## 9. Checks
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-a2-margin-iff-bounded-diameter.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-a2-margin-iff-bounded-diameter.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-a2-margin-iff-bounded-diameter.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-a2-margin-iff-bounded-diameter.totum.py
 ```
 
 Recorded results, exactly:
 
-* `uv run chemlean` -> `not finished (4 assertions, 22 theorems; resting 2 on sorry, 15 on
+* `uv run totum` -> `not finished (4 assertions, 22 theorems; resting 2 on sorry, 15 on
   assumptions)`. No false claim. The 15 "on assumptions" rest on their `given` hypotheses, not on a
   `sorry`.
-* `uv run chemlean --sorries` lists exactly two named steps: `DR_uniform_in_B` (line 289) and
+* `uv run totum --sorries` lists exactly two named steps: `DR_uniform_in_B` (line 289) and
   `one_period_osculating_proximity` (line 303). No other theorem rests on one.
 * `uv run ruff check` and `uv run ruff format --check`: pass on the program.
 
 No float run; every number is an exact fraction. No node closes; `strict_closed = false`. This file
 edits only its own two files, and touches no `h-*`, `r3-*`, `h4-*`, `CORE-H-*`, the main checkout, or
-another worktree, and does not modify chemlean. `--sorries three_bodies/general_theorem.chem.py` was
+another worktree, and does not modify totum. `--sorries three_bodies/general_theorem.totum.py` was
 not run: no file there was changed.

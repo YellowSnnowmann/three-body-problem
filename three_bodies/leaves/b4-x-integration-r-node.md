@@ -4,8 +4,8 @@ Serves node R of [`LEAF_B.md`](../../LEAF_B.md) (group **x-integration**). Resid
 covered: **x-integration-r44** (grid route dead), **r45** (r5/r6), **r46** (Claim W),
 **r47** (r7 soft). The later-crossing interface **r43** is cited, not re-proved.
 
-Files: this note and [b4-x-integration-r-node.chem.py](b4-x-integration-r-node.chem.py)
-(`uv run chemlean FILE` prints `not finished (26 theorems; resting 3 on sorry, 16 on
+Files: this note and [b4-x-integration-r-node.totum.py](b4-x-integration-r-node.totum.py)
+(`uv run totum FILE` prints `not finished (26 theorems; resting 3 on sorry, 16 on
 assumptions)`; `--sorries` lists the three of section 9).
 
 **Status: reduced.** Node R is **not closed** and no rational start is decided. This is
@@ -289,12 +289,12 @@ are null, so the classes null / measure zero / Hausdorff dimension `<= d` / firs
 are closed under countable change. The finite model `Z = empty`, `Q = {1,2,3}` shows the
 shape (`insensitivity_is_the_finite_model_of_the_impossibility`).
 
-**Theorem 7.2 (r7, by hand; the meta-step is not a chemlean claim).** Let `Q_data` be the
+**Theorem 7.2 (r7, by hand; the meta-step is not a totum claim).** Let `Q_data` be the
 countable set of rational starts and `Z` the bad set of node R. If a proof of
 `Z cap Q_data = empty` used about `Z` only that `Z` is null (or any class closed under
 countable change), the same proof gives `Z' cap Q_data = empty` for `Z' = Z union
 Q_data`. But `Z'` is null (7.1) and `Z' cap Q_data = Q_data`, which is **nonempty**. So no
-such proof exists. Chemlean cannot quantify over proofs, so this stays a hand theorem
+such proof exists. Totum cannot quantify over proofs, so this stays a hand theorem
 ([r7-soft-exclusion-impossible](r7-soft-exclusion-impossible.md) sections 2 and 4, proved
 there); it is **not** a `sorry`, because its mathematical content is 7.1.
 
@@ -329,7 +329,7 @@ H is neither used nor renamed here.
 
 ## 9. What is shown, what is not, and the three sorries
 
-**Shown by hand and checked in chemlean** (the program prints 26 theorems):
+**Shown by hand and checked in totum** (the program prints 26 theorems):
 
 * the per-start framing and the zero-speed case split (Part A);
 * the corrected exponent dichotomy `App(A) ∧ Ex(C)` contradictory iff `A >= C`, the
@@ -364,13 +364,13 @@ it edits neither.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run ruff check three_bodies/leaves/b4-x-integration-r-node.chem.py        # All checks passed!
-uv run ruff format --check three_bodies/leaves/b4-x-integration-r-node.chem.py  # already formatted
-uv run chemlean three_bodies/leaves/b4-x-integration-r-node.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-r-node.chem.py
+uv run ruff check three_bodies/leaves/b4-x-integration-r-node.totum.py        # All checks passed!
+uv run ruff format --check three_bodies/leaves/b4-x-integration-r-node.totum.py  # already formatted
+uv run totum three_bodies/leaves/b4-x-integration-r-node.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-r-node.totum.py
 ```
 
-Recorded exactly: `uv run chemlean` prints `not finished (26 theorems; resting 3 on
+Recorded exactly: `uv run totum` prints `not finished (26 theorems; resting 3 on
 sorry, 16 on assumptions)`, no error; `--sorries` lists exactly the three named above
-(lines 306, 324, 340). `--sorries three_bodies/general_theorem.chem.py` was not run: no
+(lines 306, 324, 340). `--sorries three_bodies/general_theorem.totum.py` was not run: no
 file there changed (the final judge owns it). No node closes.

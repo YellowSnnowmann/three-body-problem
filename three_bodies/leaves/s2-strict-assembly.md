@@ -4,7 +4,7 @@ Canonical parent **S**, child **S2** ("Compact encounters and transfers"). Assem
 sole. Date: 2026-12-14. Branch `h-polar-leaves`.
 
 **Classification: `math-open`.** S2 cannot be made strict by composing existing strict results.
-No consumer program `s2-strict-assembly.chem.py` is written, because a consumer would have to
+No consumer program `s2-strict-assembly.totum.py` is written, because a consumer would have to
 invent a direct theorem for a structural node or disguise open premises as composition. S2 has
 no leaf of its own; it is the structural node over its 11 canonical children, and its descendant
 assembly leaf is itself reduced and open.
@@ -26,7 +26,7 @@ that must not be mistaken for composition are these.
 - **J-micro.** The 43 strict micro-obligations under S2 are single scalar implications. Their own
   leaves say they check one row and claim no closure of the consumer. Names such as D-SUM,
   D-MULT, D-N93, NB(d,S1), H_I and Q_II stand for the dropped analysis and sources.
-- **J-reuse.** chemlean's `use(name)` can import public theorems from another program and carries
+- **J-reuse.** totum's `use(name)` can import public theorems from another program and carries
   their unfinished steps into the consumer. Here no importable micro-row states an orbit, gap,
   flow or certificate conclusion, so importing the scalar facts would still leave all the named
   analysis and source joins. No consumer may hide those by restating them as givens.
@@ -52,7 +52,7 @@ It splits into four obligations.
 
 All 11 are non-strict. This is the authoritative graph in `m1-micro-inventory.md` section S2 and
 the per-child status in `M2-STRICT-REGISTRY.md`/`M2-PARENT-INVENTORY.md`. Fresh
-`uv run chemlean --sorries` on each program confirms the named `sorry` list below.
+`uv run totum --sorries` on each program confirms the named `sorry` list below.
 
 | Child | Fresh `--sorries` | Whole statement still blocked by |
 |---|---|---|
@@ -117,14 +117,14 @@ traceability; no consumer proof consumes them.
 | Transversal exit section | **false as written** | Claim A and Part B fail at a label switch. Needs restatement before any proof. |
 | Validated segment floor | conditional; 3 named `sorry` | Interval enclosure convergence, interval Newton exit time, spatial KS equations. |
 
-## Needed chemlean features
+## Needed totum features
 
 These are real gaps in the library, but they are not decisive here. Even with all of them, S2
 stays open. Listed for the record, from `CHEMLEAN-GAP-MAP.md` (structural row S2):
 `program-formula`, `taylor-mvt`, `integers`, `finite-sets`, `events-happen`, `vectors`,
 `ode-flow`, `series`, `integrals-ext`.
 
-## Needed math and sources (not chemlean features)
+## Needed math and sources (not totum features)
 
 - The spin floor / `NB(d, S1)` for rational non-homographic starts (Pi_1; open).
 - `Q_II`, the pivot P, and the kind-O question.
@@ -150,7 +150,7 @@ correct action is to leave S2 open and keep the children and premises open, whic
 
 ## What would change the classification
 
-S2 would become `missing-chemlean-feature` only if every remaining step were a machine step once
+S2 would become `missing-totum-feature` only if every remaining step were a machine step once
 the features exist, and S2 would become `strict` only after that plus independent review of every
 child. Neither holds. Concretely, the classification changes only when:
 
@@ -163,19 +163,19 @@ child. Neither holds. Concretely, the classification changes only when:
 
 ## Checks run in this worktree
 
-- Fresh `uv run chemlean --sorries` on all 10 S2 child programs plus the total assembly program.
+- Fresh `uv run totum --sorries` on all 10 S2 child programs plus the total assembly program.
   Results are the table above. `s2-transversal-exit-section` has no program.
-- Fresh `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: not finished, 10
+- Fresh `uv run totum --sorries three_bodies/general_theorem.totum.py`: not finished, 10
   theorems, 1 on `sorry`. The only `sorry` is `what_is_left_is_open` at line 328. That is the
-  expected `general_theorem.chem.py` state, unchanged.
-- No new `.chem.py` is added, so there is no new program for Ruff/format. `uv run ruff check .`
+  expected `general_theorem.totum.py` state, unchanged.
+- No new `.totum.py` is added, so there is no new program for Ruff/format. `uv run ruff check .`
   and `uv run ruff format --check .` fail on pre-existing files in this worktree (for example
-  `three_bodies/leaves/s2-jacobi-change-map.chem.py:98`, SIM300, an unmodified file). Those
+  `three_bodies/leaves/s2-jacobi-change-map.totum.py:98`, SIM300, an unmodified file). Those
   failures are not introduced here.
 - Nothing is committed. No existing proof is edited.
 
 ## Files
 
 - This file: `three_bodies/leaves/s2-strict-assembly.md`.
-- No `three_bodies/leaves/s2-strict-assembly.chem.py`.
-- No chemlean change, no new rule, no use of the integral+wave K7 rules (litmas#122 unmerged).
+- No `three_bodies/leaves/s2-strict-assembly.totum.py`.
+- No totum change, no new rule, no use of the integral+wave K7 rules (litmas#122 unmerged).

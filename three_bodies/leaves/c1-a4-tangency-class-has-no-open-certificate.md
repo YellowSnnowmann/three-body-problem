@@ -4,14 +4,14 @@ Serves c1 (drift and a common margin), strategy A, reduction step "pin down the 
 Kind: impossibility, with a corrected statement. Status: **proved-conditional.** Every step is shown
 by hand. The only things not shown are textbook: uniqueness and continuity of the finite-time flow,
 and the Kepler problem. The statement as posed is replaced by a stronger and simpler one (section 1).
-Program: [the checks](c1-a4-tangency-class-has-no-open-certificate.chem.py)
+Program: [the checks](c1-a4-tangency-class-has-no-open-certificate.totum.py)
 (8 theorems, 5 checked, 3 named sorries).
 
 ## Joins by reading, and sources
 
 - **Sources read.** `LEAF_B.md`; `r2-g5-p2-no-open-certificate-for-equality.md` and its program (the
-  template); the opening of `r2-g8-o-validated-flow.md`; `general_theorem.chem.py` (how a hit is worded).
-  chemlean `docs/specs/language.md` (the lines on `sorry`).
+  template); the opening of `r2-g8-o-validated-flow.md`; `general_theorem.totum.py` (how a hit is worded).
+  totum `docs/specs/language.md` (the lines on `sorry`).
 - **Sources not read.** The ROUND2 note r2-g7-f3-pair-pericentre-knife-edge was only looked up by title
   in the index, not opened. Any ODE text (continuous dependence, uniqueness): used by name.
   Any text on the Kepler problem: used by name. Chenciner and Montgomery (the figure eight, Annals 2000):

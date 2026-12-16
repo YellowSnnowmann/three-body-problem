@@ -4,7 +4,7 @@ Serves `g3-s2`. Status: **proved on the textbook joins below, for a
 corrected statement.** Two parts of the statement as given are changed:
 the endpoint values must be excluded from S (which also removes the
 need for a per-box T), and nothing is said about what happens after the
-window. The program is `r2-g3-s2-finite-cover-good-S.chem.py`.
+window. The program is `r2-g3-s2-finite-cover-good-S.totum.py`.
 
 ## Joins made by reading, and sources
 

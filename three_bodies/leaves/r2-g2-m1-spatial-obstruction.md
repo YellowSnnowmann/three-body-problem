@@ -4,7 +4,7 @@ Status: **reduced.** The statement is partly ill-posed (section 1). What is prov
 identity, a finite-horizon bound and a model that shows the two natural second integrals are different
 (sections 2 to 5). Whether the real 4D map is integrable, or has Arnold diffusion, is **not decided**
 and cannot be by the methods here (section 6). The weaker conclusion that is available is in section 7.
-Checks: `r2-g2-m1-spatial-obstruction.chem.py` (16 theorems, 4 named `sorry`).
+Checks: `r2-g2-m1-spatial-obstruction.totum.py` (16 theorems, 4 named `sorry`).
 
 ## Joins made by reading, and sources
 
@@ -29,7 +29,7 @@ Sources.
 | `r2-g2-m1-moser-trapping-planar.md` (sections 1, 4, 7, 8, 9) | **read.** Lemma A, Lemma A', question Q2. |
 | `r2-g2-m1-leg-is-secular-flow.md` (sections 0 to 2) | **read.** Turning angle `psi = O(h/sqrt(gamma S))`, `Q_out`, `F6`. |
 | `m1o-quadrupole-secular-classification.md` (header, sections 1, 2) | **read.** `H = j.N` conserved, polar plane. |
-| `LEAF_B.md`, `leaves/README.md`, chemlean `language.md`, `sorry.md` | **read.** |
+| `LEAF_B.md`, `leaves/README.md`, totum `language.md`, `sorry.md` | **read.** |
 | Arnold diffusion (Arnold 1964, Bernard-Kaloshin-Zhang) | recalled, **NOT read.** Not used for any proof. |
 | Nekhoroshev, Poeschel 1993 | recalled, **NOT read.** The exponent below is a recollection. |
 | KAM / Moser twist theorem; Bruns, Poincare non-integrability | recalled, **NOT read.** Named `sorry`. |
@@ -213,6 +213,6 @@ integral or a mechanism that is not perturbative, as the task suspected. I found
 
 ## Not done here
 
-No other file was edited. Full tests, ruff, and `--sorries` on `general_theorem.chem.py` were not run.
+No other file was edited. Full tests, ruff, and `--sorries` on `general_theorem.totum.py` were not run.
 `--sorries` was run on this leaf's chem file: it lists four `sorry`s (no-separation, Nekhoroshev for maps,
 Arnold diffusion not excluded, J-LEG).

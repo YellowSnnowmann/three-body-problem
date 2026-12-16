@@ -3,7 +3,7 @@
 Round 2 leaf serving H63 in [LEAF_B.md](../../LEAF_B.md), kind computation.
 It makes precise the second half of [note 185](../notes/185-b-shrinking-band.md)
 section 4, equation (6). Program:
-[r2-g6c-h63-F-perturbation-C8-bound.chem.py](r2-g6c-h63-F-perturbation-C8-bound.chem.py).
+[r2-g6c-h63-F-perturbation-C8-bound.totum.py](r2-g6c-h63-F-perturbation-C8-bound.totum.py).
 
 ## Sources and joins
 
@@ -312,5 +312,5 @@ markdown). The key risk is P1. If a reader finds a power of 1/eps in
 the slow rows C^9 norm, S is false as stated and the corrected
 statement has exp(C eps^-a) in place of the power.
 
-Command: `uv run chemlean three_bodies/leaves/r2-g6c-h63-F-perturbation-C8-bound.chem.py`
+Command: `uv run totum three_bodies/leaves/r2-g6c-h63-F-perturbation-C8-bound.totum.py`
 runs clean: 11 theorems, 4 on `sorry`, 6 resting on assumptions only.

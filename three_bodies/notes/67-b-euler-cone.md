@@ -30,7 +30,7 @@ I read notes 65 and 66 and the initial error and step tests
 in [b_branch_box](../b_branch_box.py). The rational test is
 [b_euler_cone](../b_euler_cone.py) with
 [b_critical_energy](../b_critical_energy.py).
-[b_euler_energy](../b_euler_energy.chem.py) checks scalar
+[b_euler_energy](../b_euler_energy.totum.py) checks scalar
 identities. The reduction, proof of exit, convergence, arithmetic
 and joins to the two boxes of note 66 are by hand. The only
 external result used below is Meyer's theorem in the last
@@ -340,5 +340,5 @@ rows and check that the classifier applies.
 ~~~sh
 uv run pytest tests/test_b_euler_twins.py
 uv run pytest tests/test_b_critical_energy.py tests/test_b_euler_cone.py tests/test_b_euler_energy.py
-uv run chemlean --evidence three_bodies/b_euler_energy.chem.py
+uv run totum --evidence three_bodies/b_euler_energy.totum.py
 ~~~

@@ -6,7 +6,7 @@ second-pass reconciliations of cores k1 to k9. They read the leaves, ran their p
 This file uses those audits and spot checks the headers of the named leaves. I did not rerun every program; full checks belong
 to the final judge.
 
-**Status words.** *Proved* means the hand proof in the `.md` is complete. It does not mean the `.chem.py` has no `sorry`.
+**Status words.** *Proved* means the hand proof in the `.md` is complete. It does not mean the `.totum.py` has no `sorry`.
 *Proved-conditional* means named `sorry` steps or joins made only by reading. *Reduced* means only cut into smaller open
 statements. *Refuted* means the claim is false. *Gap* means a checker found the argument missing.
 
@@ -340,7 +340,7 @@ refutations of "`tau1 = 40`" and of "`min(0,w0)` covers the reversed window" sta
 unsettled and not needed. Note 89 statement (2), section 3 (small-floor lifted-angle clock) and section 5's general `a`-bound
 are untouched by round 3.
 
-**Strict closure: no, but this is the nearest core.** The calculus hand proofs are complete as mathematics, but chemlean has no
+**Strict closure: no, but this is the nearest core.** The calculus hand proofs are complete as mathematics, but totum has no
 integrals or derivatives, so every program carries named sorries. The hit-test and continuation layers are reductions. S3 is
 unaudited. A1 and A2 are unproved. By the strict rule this is not closure.
 
@@ -492,8 +492,8 @@ reduced, `h7` is reduced, and `h772` has no leaf. The thresholds in H6 and H7 ar
 10. Apply the stale-text corrections and obtain independent checks; no core is closed before that.
 ## Files read and checks
 This synthesis used the nine audits named in the task. Each audit reports which leaves it read and which programs it ran with
-`uv run chemlean` and `--sorries`. I inspected [LEAF_B.md](../../LEAF_B.md) sections H/H6/H7, [H-README.md](H-README.md),
+`uv run totum` and `--sorries`. I inspected [LEAF_B.md](../../LEAF_B.md) sections H/H6/H7, [H-README.md](H-README.md),
 [H-ROUND2.md](H-ROUND2.md), [ROUND3.md](ROUND3.md), and the headers of the key leaves cited above. I did not rerun the full test
-suite, `ruff`, or `--sorries` on `general_theorem.chem.py`; those belong to the final judge. A float run is evidence, not
+suite, `ruff`, or `--sorries` on `general_theorem.totum.py`; those belong to the final judge. A float run is evidence, not
 proof. No claim above is unconditional on a paper that was only quoted; every such source is named as a join. Only this file was
 written by this synthesis. No other file was edited, and no round-1, round-2 or round-3 leaf was changed.

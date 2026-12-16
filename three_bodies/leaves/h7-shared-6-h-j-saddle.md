@@ -9,7 +9,7 @@ gives it and as the consumer uses it:
 > At the saddle `phi in pi Z`, `v = 0`, the slow field `phi' = v`, `v' = Lambda X Y1` has a fixed
 > point, so the per-circuit drift of the slow variable is `D0 v_* = O(p^3)`.
 
-Program: [h7-shared-6-h-j-saddle.chem.py](h7-shared-6-h-j-saddle.chem.py). `uv run chemlean` on it:
+Program: [h7-shared-6-h-j-saddle.totum.py](h7-shared-6-h-j-saddle.totum.py). `uv run totum` on it:
 `ok (13 theorems; resting 11 on assumptions)`. Two theorems (the sine spot checks and the assembled
 polynomial identity) rest on no assumption at all; the eleven "assumptions" are the `with given(...)`
 antecedents of implication-shaped theorems, not gaps. `--sorries` lists nothing. `uv run ruff check`
@@ -96,7 +96,7 @@ Only one consumer is listed.
   `T(0, -w Y1/8, X, Y1) = Lambda X Y1`, the identity `D0 v = D0 C/p^2`, the domain `B(d, V)`, the
   verdict, and the joins `J-S`, `J-row12`, `J-row3`, `J-kappa`. This is the source of `(R)`.
 * [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md) and
-  [its program](h4-k4-cnew-physical-per-circuit-impossible.chem.py): **read** the header, the
+  [its program](h4-k4-cnew-physical-per-circuit-impossible.totum.py): **read** the header, the
   Sources/joins list, section 5 parts (ii) and (iii), and the program's `S-ROWS` and saddle
   theorem. This is the consumer and the form of `(R)` used here.
 * [h6-shared-join-36-h-j-saddle](h6-shared-join-36-h-j-saddle.md) and its program: **read in
@@ -111,7 +111,7 @@ Only one consumer is listed.
   strict-closure rule. Used for the verdict only, not as a mathematical premise.
 * [h4-k4-cnew-covariance-and-sign](h4-k4-cnew-covariance-and-sign.md) section 5: **read**, as a
   cross-check that its `Hypothesis (R)` at `s = 0` is the present conclusion. No premise is taken.
-* chemlean `docs/specs/language.md`: **read**, the entries for `@theorem`, `unknown`, `given`,
+* totum `docs/specs/language.md`: **read**, the entries for `@theorem`, `unknown`, `given`,
   `show`, `turn`, before writing the program.
 
 No outside paper is quoted. No float run is used as evidence.
@@ -304,15 +304,15 @@ the same and is recorded honestly.
 In `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h7-shared-6-h-j-saddle.chem.py
+uv run totum three_bodies/leaves/h7-shared-6-h-j-saddle.totum.py
 #   ok (13 theorems; resting 11 on assumptions), exit 0
-uv run chemlean --sorries three_bodies/leaves/h7-shared-6-h-j-saddle.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-6-h-j-saddle.totum.py
 #   ok (13 theorems; resting 11 on assumptions), exit 0; no sorry listed
-uv run ruff check three_bodies/leaves/h7-shared-6-h-j-saddle.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-6-h-j-saddle.totum.py
 #   All checks passed!, exit 0
-uv run ruff format --check three_bodies/leaves/h7-shared-6-h-j-saddle.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-6-h-j-saddle.totum.py
 #   1 file already formatted, exit 0
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
+uv run totum --sorries three_bodies/general_theorem.totum.py
 #   not finished (10 theorems; resting 1 on sorry, 9 on assumptions), exit 0;
 #   lists only what_is_left_is_open at line 328, unchanged
 uv run pytest -q
@@ -323,7 +323,7 @@ The eleven "assumptions" are the `with given(...)` antecedents of implication-sh
 alignment, a product vanishing, a nonzero `X`, graph coordinates, `T = 0`, a field component
 vanishing, two row-remainder forms, a Lipschitz modulus, and the two counterexample hypotheses);
 none is a `sorry`, and no theorem rests on a sorry. Only the two owned files were written; no other
-file was edited, chemlean was not touched, and nothing was committed.
+file was edited, totum was not touched, and nothing was committed.
 
 The repository-wide `uv run ruff check .` is not clean in this worktree, but every error is in
 untracked `scratch-hj/`, `scratch-h4/` and batch-generated `three_bodies/leaves/` files produced by

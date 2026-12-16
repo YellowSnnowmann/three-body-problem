@@ -10,7 +10,7 @@ does not close B1, B2, NS, or H7.
 I read `h7-local-unit-existence.md`, `h7-node-search.md`, and note 125 in full.
 I also checked note 186 section 4 and note 181 section 1 against the reciprocal
 and order transport in section 6 of the leaf. The standard external algebra and
-convergent Puiseux theorem remain read joins, not chemlean-checked facts.
+convergent Puiseux theorem remain read joins, not totum-checked facts.
 
 ## 1. Completed local structure
 

@@ -101,10 +101,10 @@ This proves 4, and 2.
   `a_nonzero_sum_halts_and_zero_returns_zero`.
 - Running time. The bound on b is log2(2D / m); m can be tiny (root separation), so the
   loop may need many doublings. Nothing claims a bound. Termination only.
-- The numbers the chemlean file checks are grids and named cases (see below). They are
+- The numbers the totum file checks are grids and named cases (see below). They are
   evidence and do not substitute for the proof above.
 
-## Regression cases (in `a2-radical-sign-sound.chem.py`, all pass)
+## Regression cases (in `a2-radical-sign-sound.totum.py`, all pass)
 
 - sqrt 2 + sqrt 8 - 3 sqrt 2 = 0; sqrt 12 - 2 sqrt 3 = 0; sqrt(1/2) - sqrt(2)/2 = 0.
 - 3 + sqrt 5 - 5 > 0 (sqrt 5 > 2).
@@ -119,10 +119,10 @@ This proves 4, and 2.
   The first is a second string expression and does nothing. Proposed fix, no other
   change: delete the line `"""Compare a sum of rational multiples of nonnegative square roots with zero."""`
   and keep `"""Sign of a sum of coefficients times positive square roots."""`.
-- **pytest file.** The cases above live in the chem file, which `uv run chemlean` runs.
+- **pytest file.** The cases above live in the chem file, which `uv run totum` runs.
   If a `tests/test_b_radical_sign.py` is wanted, copy the same lists. Not added.
 
-Commands run: `uv run chemlean three_bodies/leaves/a2-radical-sign-sound.chem.py` (exit 0, no
+Commands run: `uv run totum three_bodies/leaves/a2-radical-sign-sound.totum.py` (exit 0, no
 theorem fails; it reports "not finished" because one theorem rests on the a1 sorry) and the same
 with `--sorries` (one sorry, a1). In the chem file `F` is fluorine in
-chemlean, so Fraction is imported as `Q`.
+totum, so Fraction is imported as `Q`.

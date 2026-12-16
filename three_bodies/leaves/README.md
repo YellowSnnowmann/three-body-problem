@@ -1,11 +1,11 @@
 # Leaf B leaves (all nodes except H)
 
 Index of the leaf lemmas for the open `sorry` `what_is_left_is_open`
-in `three_bodies/general_theorem.chem.py`. The tree is in `LEAF_B.md`.
+in `three_bodies/general_theorem.totum.py`. The tree is in `LEAF_B.md`.
 Subtree H (polar band, notes 183 and 184) is owned elsewhere and is
 not here.
 
-Each leaf is one `.md` (the hand proof) and, for most, one `.chem.py`.
+Each leaf is one `.md` (the hand proof) and, for most, one `.totum.py`.
 Every link below is the `.md`; the program has the same stem.
 
 ## Status words
@@ -188,5 +188,5 @@ tables of s2-switch-gate-all-levels. None of them closes a node.
 
 ## Not done here
 
-Full tests, ruff, and `--sorries` on `general_theorem.chem.py` were
+Full tests, ruff, and `--sorries` on `general_theorem.totum.py` were
 deferred. `LEAF_B.md` was not edited.

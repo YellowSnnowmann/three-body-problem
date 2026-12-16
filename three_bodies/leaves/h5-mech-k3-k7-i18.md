@@ -6,11 +6,11 @@ Serves **k7-clock**, ledger row **K7-I18**. This is the turn integral **J3** of
 gap was the whole row; the proposed route was NONE.
 
 **Status: open (tool boundary).** The obligation is not proved here, and it cannot be stated
-in chemlean's proof fragment. This leaf does not reduce the claim and does not state a
+in totum's proof fragment. This leaf does not reduce the claim and does not state a
 weaker version. It states the obligation exactly, gives the classical proof so a reader can
 see the identity is true, shows why no existing construct reaches it, and names the
 certificate that would be needed. That certificate does not exist, so the row stays open.
-[h5-mech-k3-k7-i18.chem.py](h5-mech-k3-k7-i18.chem.py) runs with one `sorry`, and
+[h5-mech-k3-k7-i18.totum.py](h5-mech-k3-k7-i18.totum.py) runs with one `sorry`, and
 `--sorries` lists it.
 
 ## 1. The obligation, exactly
@@ -41,14 +41,14 @@ On `[0, pi]`, `sin u >= 0`, so `int_0^{pi} |sin u| du = int_0^{pi} sin u du = [-
 Equivalently, `|sin(2 tau - a)|` has period `pi / 2` in `tau`; the interval `[0, 2 pi]` holds
 four of them, and each has integral `(1/2) * 2 = 1`.
 
-This is a correct hand proof of a true identity. It is **not** a chemlean proof: every step
+This is a correct hand proof of a true identity. It is **not** a totum proof: every step
 in it (the substitution, the periodic shift, the antiderivative of `sin`, and the exact
 ridge value `2`) is outside the proof fragment, as sections 3 and 4 show.
 
-## 3. What chemlean can say
+## 3. What totum can say
 
-The proof fragment is the editable chemlean checkout named in `pyproject.toml`: the language
-spec `docs/specs/language.md` and the certificate checker `src/chemlean/certificates.py`. It
+The proof fragment is the editable totum checkout named in `pyproject.toml`: the language
+spec `docs/specs/language.md` and the certificate checker `src/totum/certificates.py`. It
 has:
 
 * atoms of exactly three kinds: `unknown`, `root`, `inverse` (`_read_atoms` refuses any other
@@ -82,13 +82,13 @@ All routes below were tried and rejected.
    returns only the declared rate. Whether that rate is `F'` is the obligation itself, and
    declaring it is the antiderivative step the proof needs. Using it as a rate assumes the
    conclusion: a lax step, forbidden by the repository rules.
-2. **Use the library `integral`.** `src/lib/foundations/calculus.chem.py` has
+2. **Use the library `integral`.** `src/lib/foundations/calculus.totum.py` has
    `integral(f, start, end)`, which sums a Taylor series of a Python callable piece by piece
    and returns a quantity with an error bound; `fundamental_theorem` then checks it with
    `agrees`. That is a numerical bound check, not an exact identity. It cannot quantify over
    every real `a`, cannot form a function of `tau`, gives no substitution or periodicity
    rule, and `agrees` is strictly weaker than equality. A run of it is a guess, not a proof.
-3. **Use the `Series`/Taylor layer.** `src/lib/foundations/calculus.chem.py` defines a
+3. **Use the `Series`/Taylor layer.** `src/lib/foundations/calculus.totum.py` defines a
    `Series` type with `variables`, `sine`, `cosine`, `derivative`, `integral`, and
    `fundamental_theorem`. It cannot state the obligation either. A series is a truncated
    expansion around a numeric centre, not an exact wave of a bound variable, so the integrand
@@ -102,7 +102,7 @@ All routes below were tried and rejected.
    claim.
 5. **Mark it `sorry` and continue.** That is what this leaf does. A `sorry` is not a proof; it
    names the missing step. This is the honest result for the current fragment.
-6. **Add the rule to chemlean.** This is the only repair. It is a chemlean pull request, since
+6. **Add the rule to totum.** This is the only repair. It is a totum pull request, since
    `CLAUDE.md` forbids making the checker laxer. Its shape is below.
 
 ## 5. The precise missing certificate
@@ -159,7 +159,7 @@ Soundness rests on the periodic-shift count and the exact ridge evaluation.
 The touched parts would be `certificates.py` (reader, writer, `_change`, `_STEPS`, and a
 `_check_integral` rule), the specs `docs/specs/language.md` and `docs/specs/certificates.md`,
 the tests, and an ADR. It cannot be an axiom: each rule needs its soundness argument, its part
-in `certificates.py`, and its tests. Until that lands, no chemlean program can state K7-I18,
+in `certificates.py`, and its tests. Until that lands, no totum program can state K7-I18,
 so `--sorries` can never clear it and `--no-sorry` can never either.
 
 ## 6. What is open
@@ -187,11 +187,11 @@ No paper was read and nothing rests on one. No float is used.
 In `worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k3-k7-i18.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-k7-i18.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k3-k7-i18.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-i18.chem.py
+uv run totum three_bodies/leaves/h5-mech-k3-k7-i18.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k3-k7-i18.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k3-k7-i18.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-i18.totum.py
 ```
 
-`chemlean`: `not finished (15 theorems; resting 1 on sorry)`, exit 0. `--sorries`: the same
+`totum`: `not finished (15 theorems; resting 1 on sorry)`, exit 0. `--sorries`: the same
 line, naming `sorry_turn_integral_abs_cos` and its statement. `ruff` and format: pass.

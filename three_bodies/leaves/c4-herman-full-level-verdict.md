@@ -4,7 +4,7 @@ Serves the existence question of `CORE-c4-t3.md` section 6 (proposed lemma
 `c4-t3-s2-l7`). It judges the two routes tested in
 `c4-herman-full-level-analysis.md` and the sources read in
 `c4-herman-full-level-search.md`. Program:
-`c4-herman-full-level-analysis.chem.py` (12 theorems, no sorries).
+`c4-herman-full-level-analysis.totum.py` (12 theorems, no sorries).
 
 ## Verdict
 
@@ -68,7 +68,7 @@ and infinitely many invariant curves in no invariant surface).
 
 ## What was checked exactly for the example
 
-From `c4-herman-full-level-analysis.chem.py`, by exact `Fraction` arithmetic:
+From `c4-herman-full-level-analysis.totum.py`, by exact `Fraction` arithmetic:
 
 - `D(H) = 0` and `D(J) = 0` on the full 15-variable lift.
 - `s_ij^2 r_ij^2 = 1`, `s_ij > 0`, distances `3, 4, 5`, centre of mass and momentum zero.
@@ -106,9 +106,9 @@ These are necessary conditions. They do not imply `(D)`.
 
 ## Checks
 
-- `uv run chemlean three_bodies/leaves/c4-herman-full-level-analysis.chem.py`: ok (12 theorems).
-- `uv run chemlean --sorries` on the same program: no sorries.
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: not finished (10 theorems; 1
+- `uv run totum three_bodies/leaves/c4-herman-full-level-analysis.totum.py`: ok (12 theorems).
+- `uv run totum --sorries` on the same program: no sorries.
+- `uv run totum --sorries three_bodies/general_theorem.totum.py`: not finished (10 theorems; 1
   sorry, 9 assumptions). The sorry is line 328, theorem `what_is_left_is_open`. This note changes
   no file that program reads; its list is unchanged.
 - No file was committed. Only this verdict, the analysis note, its program, and a second-pass

@@ -1,7 +1,7 @@
 # m2-band-transfer: carrying the margin across a change of binary
 
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: new math. Program:
-[m2-band-transfer.chem.py](m2-band-transfer.chem.py) (16 theorems, 5 named `sorry`s, 3 resting on
+[m2-band-transfer.totum.py](m2-band-transfer.totum.py) (16 theorems, 5 named `sorry`s, 3 resting on
 `given` assumptions; `--sorries` lists the five).
 
 **Status: reduced, and the statement as written is ill-posed.** Three things are shown.
@@ -236,7 +236,7 @@ changing from ij to ik between turn n and turn n+1.
   `J >= j0 > 0` and `J(next turn) >= J(this turn)` over a change of binary, or a rule that its
   decrease is summable. M1 has the same open wish. [m1o-no-summable-shortcut](m1o-no-summable-shortcut.md)
   says error control alone cannot give it, and
-  [r2-g4-ledger-K6](r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.chem.py) shows
+  [r2-g4-ledger-K6](r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.totum.py) shows
   a margin that oscillates for the first five turns in the same-pair case. Section 3 adds that,
   across a change, even the sign is not fixed by the state.
 

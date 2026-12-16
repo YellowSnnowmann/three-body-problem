@@ -25,7 +25,7 @@ products (note 18, line 47); with the plain outer product the *matrix* identity 
 The projected identity, and hence every bound, is unaffected.
 
 **Status: `proved`, `strict_closed=false`.** Every scalar step is machine-checked
-(`b4-s1-excursions-b4-drift-force-mean-recompute.chem.py`: `ok (45 theorems; resting 27 on
+(`b4-s1-excursions-b4-drift-force-mean-recompute.totum.py`: `ok (45 theorems; resting 27 on
 assumptions)`, no `sorry`). The two remaining joins are standard analysis and are not machine-checked
 (§9); this is the obstruction, not a defect in the derivation.
 
@@ -243,7 +243,7 @@ The `|s0|`-free vector form at `e0 = 0` needs no division by `e0`. This is the H
 
 ## 8. Independent sound check (second agent)
 
-Float runs, evidence only. A plain-Python script (not chemlean) sampled random configurations in the
+Float runs, evidence only. A plain-Python script (not totum) sampled random configurations in the
 hypotheses and tested the claims directly:
 
 * **Force bounds.** 20000 random states (`a ∈ [0.5,2]`, `e ∈ [0,0.95]`, `R ≥ 4 a_hi`) gave zero
@@ -286,7 +286,7 @@ bridge, and the constant arithmetic.
   and the *value* of `Mbar` also follows by the algebraic periapse evaluation of §5.
 
 **Precise obstruction.** These two facts are standard, and neither is a defect in the derivation.
-But chemlean's prover decides *polynomial and semialgebraic claims over unknowns* (SOS /
+But totum's prover decides *polynomial and semialgebraic claims over unknowns* (SOS /
 coefficient comparison); it has **no rule** for Taylor's theorem, and the direct algebraic
 reformulation of the remainder bound — `|F(Y+h)-F(Y)-DF(Y)h|² ≤ 9 r'⁴/Rr⁸` under `Y·Y ≥ Rr²`,
 `(Y+h)·(Y+h) ≥ Rr²`, `h·h ≤ r'²` — is a quantified real-algebraic problem in six variables with a
@@ -294,7 +294,7 @@ parameter that the prover does **not** settle (a probe ran past the wall-clock b
 **J-kep** is a statement about the *global* two-body flow (that the orbit is a closed smooth ellipse
 with a periapse), an ODE existence/completeness fact that the prover, which works with one motion's
 rates at a time, does not establish. So no leaf with this content can meet the workflow's strict rule
-(*no join made only by reading*) **without adding real-analysis rules to chemlean** — a separate PR
+(*no join made only by reading*) **without adding real-analysis rules to totum** — a separate PR
 with its part in `certificates.py`, its tests and an ADR — which this task forbids. That is the
 precise, tool-level obstruction, not a mathematical gap. `status = proved`, `strict_closed = false`.
 
@@ -318,7 +318,7 @@ Herman, KAM) are **not** used here. Nothing rests on a source only quoted.
 
 ## Files
 
-`three_bodies/leaves/b4-s1-excursions-b4-drift-force-mean-recompute.chem.py`: `uv run chemlean` →
+`three_bodies/leaves/b4-s1-excursions-b4-drift-force-mean-recompute.totum.py`: `uv run totum` →
 `ok (45 theorems; resting 27 on assumptions)`; `--sorries` → the same, **no `sorry`**; `ruff check`
 and `ruff format --check` clean. Sibling (same residuals, independent route):
 `b4-s1-excursions-tidal-source-audit.{md,chem.py}`.

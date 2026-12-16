@@ -1,7 +1,7 @@
 # c1-c4: a margin procedure on M1 decides B with a strict floor
 
 Serves core problem c1 (drift and a common margin), strategy C. Kind: reduction, with a corrected
-statement. Program: [c1-c4-margin-procedure-decides-B-on-M1.chem.py](c1-c4-margin-procedure-decides-B-on-M1.chem.py)
+statement. Program: [c1-c4-margin-procedure-decides-B-on-M1.totum.py](c1-c4-margin-procedure-decides-B-on-M1.totum.py)
 (24 theorems; 10 rest on named sorries, listed by `--sorries`; the other 14 are exact finite checks).
 
 ## Status
@@ -38,7 +38,7 @@ Hand joins (no program checks them):
   boundedness, the sign of E and the inner pair at each turn. By hand in c1-a4 section 2. For a
   rational start it stays rational when lam is the square of a rational. Sorry `dilation_law_in_the_flow`.
 * **J-hit.** The set of starts with a gap below d at some time is r.e. From the F2 part of
-  `general_theorem.chem.py`; I did not re-read that file. Sorry `hit_search_is_semidecision`.
+  `general_theorem.totum.py`; I did not re-read that file. Sorry `hit_search_is_semidecision`.
 * **J-class.** The class M1+ (section 0) is closed under dilation by rational squares. By hand,
   one line. Sorry `m1plus_closed_under_dilation`.
 * **J-const.** The launch constants S*(delta) and eta are explicit (r2-g1 bootstrap). Named by
@@ -54,7 +54,7 @@ Sources and read status:
 
 | Source | Status |
 | --- | --- |
-| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.chem.py` | read in full. |
+| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.totum.py` | read in full. |
 | `c1-a2-...md` (appeared while I worked) | header, joins, sections 1 and 2 read (the corrected Lemma). Sections 3 onward **not read**. |
 | `c1-a3-failure-set-is-O-P-or-tangency.md` | header, joins, summary table and section 1 start read. Its theorems are used only through that table (Remark 4c). **Quoted, not re-checked.** |
 | `c1-c2-...horseshoe.md`, `c1-c3-...4D-section.md`, `c1-c5-...local-herman....md` (sibling leaves) | **headers and status lines only.** Named in section 8 as where the strategy-C impossibility claims live. Nothing here rests on them. |
@@ -380,4 +380,4 @@ the flow that Theorems 1 to 4 and the dovetail use.
 4. MOD and TD, open.
 5. The two models in the program (starts as pairs, Dec as an oracle) are not the flow.
 6. J-halt and J-table (section 9).
-7. `general_theorem.chem.py` is not touched. Its `--sorries` run was started but not waited for.
+7. `general_theorem.totum.py` is not touched. Its `--sorries` run was started but not waited for.

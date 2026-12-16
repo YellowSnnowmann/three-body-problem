@@ -9,7 +9,7 @@ rate in Theorem 4 was stated with the original-field constant; corrected
 below to say it is not derived for the augmented field.
 Soundness (a success is never a false enclosure) and termination are shown
 by hand from textbook facts that are named below. The algebra under them is
-checked by `r2-g4-ledger-L1-validated-return-enclosure.chem.py`. The claim
+checked by `r2-g4-ledger-L1-validated-return-enclosure.totum.py`. The claim
 "uniformly for any T" is **false for success** and true only for soundness.
 Completeness is reduced to one named sorry. See "Problems with the statement".
 
@@ -39,7 +39,7 @@ Completeness is reduced to one named sorry. See "Problems with the statement".
   the headers were read, plus the program of the first. The augmented field
   of Part A is the same idea as in them. This leaf does not call them.
 - Float runs: none made. No number here is a float result.
-- chemlean sorries: `picard_a_priori_enclosure_gives_existence_and_inclusion`,
+- totum sorries: `picard_a_priori_enclosure_gives_existence_and_inclusion`,
   `lagrange_remainder_encloses_the_taylor_step`,
   `validated enclosure convergence` (the textbook sorry the task names).
 
@@ -259,7 +259,7 @@ So `|da|_inf <= Lambda |dx|_inf`.
 (d) For two solutions, the difference satisfies `dz' = A(t) dz` with `A` the
 integral of the Jacobians, `||A||_L <= L`. So `||dz||_L` is differentiable
 a.e. with derivative at most `L ||dz||_L`. Gronwall gives the factor
-`e^{L s}`. (Named hand join. The scalar case of Gronwall is in chemlean;
+`e^{L s}`. (Named hand join. The scalar case of Gronwall is in totum;
 the vector flow is not run in the program.) QED
 
 So the explicit rate is `L = 2 sqrt(M - m_min) d^(-3/2)`, scaled by `sqrt(G)`
@@ -363,8 +363,8 @@ the semi-major axis shear linearly in `T`. This is the mean anomaly
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/r2-g4-ledger-L1-validated-return-enclosure.chem.py
-uv run chemlean --sorries three_bodies/leaves/r2-g4-ledger-L1-validated-return-enclosure.chem.py
+uv run totum three_bodies/leaves/r2-g4-ledger-L1-validated-return-enclosure.totum.py
+uv run totum --sorries three_bodies/leaves/r2-g4-ledger-L1-validated-return-enclosure.totum.py
 ```
 
 The first reports 13 theorems with three resting on `sorry` (the three

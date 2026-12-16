@@ -7,13 +7,13 @@ bounded inner semimajor axis. The main term depends on the **whole**
 inner ellipse. This gives examples at exactly the point-mass escape speed
 where the next turn is decided just by changing the outgoing direction.
 
-This is a hand proof. [b_kepler_mean](../b_kepler_mean.chem.py) checks
-the polynomial primitive and [b_mean_error](../b_mean_error.chem.py)
+This is a hand proof. [b_kepler_mean](../b_kepler_mean.totum.py) checks
+the polynomial primitive and [b_mean_error](../b_mean_error.totum.py)
 checks the error constants. The Jacobi equations, vector identities,
 norm estimates, integration by parts, and joins to the interval code are
 by reading. I read the relevant parts of notes 15, [16](16-b-radial-graph.md)
-and [17](17-b-diameter.md), [j_trip](../j_trip.chem.py) and
-[b_shot_bounds](../b_shot_bounds.chem.py). No external paper is used.
+and [17](17-b-diameter.md), [j_trip](../j_trip.totum.py) and
+[b_shot_bounds](../b_shot_bounds.totum.py). No external paper is used.
 
 ## 1. The bound
 
@@ -226,6 +226,6 @@ later outward crossing returns with a uniform margin.
 Run from the repository root.
 
 ```sh
-uv run chemlean --sorries three_bodies/b_{kepler_mean,mean_error}.chem.py
+uv run totum --sorries three_bodies/b_{kepler_mean,mean_error}.totum.py
 uv run pytest tests/test_b_kepler_mean.py
 ```

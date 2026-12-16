@@ -88,7 +88,7 @@ The five primary categories partition the 74. Overlap is preserved in the second
 
 | Rank | Primary category | Count | Gids |
 |---:|---|---:|---|
-| 1 | Missing chemlean feature | **34** | see feature families below |
+| 1 | Missing totum feature | **34** | see feature families below |
 | 2 | Model/code or definitional join | **26** | `g0137 g0138 g0931 g0935 g0986 g1065 g1222 g1494 g1606 g1739 g1859 g1992 g2021 g2133 g2134 g2249 g2390 g2499 g2796 g2798 g2844 g3070 g3202 g3568 g3856 g3919` |
 | 3 | Intrinsic micro-proof blocker | **8** | `g0006 g2291 g2292 g2536 g2538 g2675 g3567 g3614` |
 | 4 | Actual falsehood / missing antecedent | **5** | `g0477 g1594 g2290 g2845 g3892` |
@@ -97,7 +97,7 @@ The five primary categories partition the 74. Overlap is preserved in the second
 
 Concise evidence for the primary categories:
 
-- **Missing chemlean feature (34).** The exact statement cannot be written, or the missing step
+- **Missing totum feature (34).** The exact statement cannot be written, or the missing step
   needs a new rule, in the current language. Examples: symbolic exponents (`g1171`, `g1452`,
   `g2507`, `g2927`), floor/integer/divisibility (`g0600`, `g0648`, `g1380`, `g1626`, `g3947`),
   finite sums (`g1891`, `g2032`, `g2861`), finite sets/cardinality (`g2540`, `g2659`, `g3802`),
@@ -118,7 +118,7 @@ Concise evidence for the primary categories:
 - **Actual falsehood / missing antecedent (5).** `g2845` and `g3892` are `refuted` by exact
   counterexamples. `g0477`, `g1594` and `g2290` are literal rows that are false because a
   load-bearing hypothesis is missing; the repaired theorem adds it, but the row still omits it.
-- **Missing proof / ledger-provenance loss (1).** `g0118` has no `.md` and no `.chem.py` in the
+- **Missing proof / ledger-provenance loss (1).** `g0118` has no `.md` and no `.totum.py` in the
   worktree, HEAD, branches, history, dangling objects, or origin. Its review exists; the proof
   does not.
 
@@ -205,12 +205,12 @@ block specific rows.
 4. Read `shard-{0,1,2,3}.json` and compare each queue with the load-agent result in the journal.
    The differences are the 290 never-attempted gids.
 5. Open each residual's `m2-<gid>.md` and `m2-<gid>.review.md`; classify by the blocker text.
-   `g0118` has no `.md` or `.chem.py`; only its `.review.md` exists.
+   `g0118` has no `.md` or `.totum.py`; only its `.review.md` exists.
 6. Aggregate with overlap: each of the 74 has one primary category; secondary tags are counted
    independently.
 
 A compact re-run of steps 1–3 is possible with a short Python script over the journal paths
-above. No chemlean proof was re-run for this tally; the evidence is the returned independent
+above. No totum proof was re-run for this tally; the evidence is the returned independent
 review plus its fresh-check transcript, and the task forbade editing proofs or launching agents.
 
 ## Limitations
@@ -227,7 +227,7 @@ review plus its fresh-check transcript, and the task forbade editing proofs or l
   join" is the reviewer's own language. The primary partition is reproducible from the blocker
   text, but a different reader could move a few gids between categories 2 and 3.
 - **Reviews were not re-executed here.** Each blocker is the independent reviewer's recorded
-  verdict and checks. This tally does not independently re-run chemlean; it does verify that
+  verdict and checks. This tally does not independently re-run totum; it does verify that
   each cited leaf and review file exists and that the review text matches the journal verdict.
 - **Load truncation is the first defect to fix.** No feature choice repairs 290 unattempted
   obligations, the missing `g0118` proof, the `g2992` sign row, or the row-text omissions in

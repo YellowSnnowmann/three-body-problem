@@ -10,7 +10,9 @@ task is not proved by this argument (it is not shown false either). A corrected 
   `note_107_gate` in the chem file.
 - J2. The chain rule |d r_ab/dt| <= |v_ab| almost everywhere, and the choice of disjoint
   intervals in section 3. Analysis by hand, no program checks it.
-- J3. The Jacobi split of the kinetic energy (section 1). Textbook. The sorry `jacobi_split`.
+- J3. The Jacobi split of the kinetic energy (section 1). The split, and `mu_ab |v_ab|^2 <= 2T`,
+  are proved by the theorem `jacobi_split` for all masses and velocities with zero total
+  momentum. That its T is the kinetic energy in the centre frame is the join.
 - J4. That the arithmetic in the chem file is the arithmetic used in sections 2 to 4.
 - J5. Nothing here checks that any sampled level of note 13 satisfies GATE. Note 107 section 3
   gives the numbers; they are quoted, not recomputed.
@@ -21,10 +23,10 @@ Sources:
 | --- | --- |
 | [note 107](../notes/107-b-handover-gate.md) sections 1 to 3 | read in full |
 | [note 41](../notes/41-b-matched-limits.md) | read, but only for the idea of a speed bound; V below is derived in section 1 |
-| [the end state](../the_end_state.chem.py) | read in part (turns and S1) |
+| [the end state](../the_end_state.totum.py) | read in part (turns and S1) |
 
 What the chem file checks: the six small inequalities listed in section 6, with the prover.
-`uv run chemlean --sorries` lists three sorries: `jacobi_split`, `note_107_gate`,
+`uv run totum --sorries` lists two sorries: `note_107_gate` and
 `switches_versus_turns_beyond_S1`.
 
 ## 0. Setting
@@ -266,8 +268,8 @@ diameter bound of M0, or the opposite. That is a named sorry in the chem file
 ## 8. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/m2-infinite-switches-time.chem.py
-uv run chemlean --sorries three_bodies/leaves/m2-infinite-switches-time.chem.py
+uv run totum three_bodies/leaves/m2-infinite-switches-time.totum.py
+uv run totum --sorries three_bodies/leaves/m2-infinite-switches-time.totum.py
 ~~~
 
 Evidence class: everything above is a hand proof or a prover-checked inequality. No float run is

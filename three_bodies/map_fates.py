@@ -9,7 +9,7 @@ For each start there are two answers:
 
 - the *proposal* is from an ordinary method with rounded numbers (Dormand and Prince, 1980), which
   proves nothing. It also guesses how many steps `fate` would need;
-- the *answer* is from `fate` in `three_body_fates.chem.py`, which comes with a proof.
+- the *answer* is from `fate` in `three_body_fates.totum.py`, which comes with a proof.
 
 Run it from the root of the repository. It first gives every start the same number of steps:
 
@@ -39,7 +39,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
-PROGRAM = HERE / "three_body_fates.chem.py"
+PROGRAM = HERE / "three_body_fates.totum.py"
 TABLE = HERE / "data" / "fates_of_equal_masses.csv"
 COLUMNS = (
     "a",
@@ -182,9 +182,9 @@ _LOADED = {}
 
 
 def _program():
-    """What `three_body_fates.chem.py` defines, without running its theorems."""
+    """What `three_body_fates.totum.py` defines, without running its theorems."""
     if not _LOADED:
-        import chemlean.checker as checker
+        import totum.checker as checker
 
         source = PROGRAM.read_text().split("# --- What was checked. ---")[0]
         result = checker.check(source, str(PROGRAM))
@@ -230,7 +230,7 @@ class NoHelp(Exception):
 
 def certify(rows, steps):
     """Ask `fate` about three bodies of mass 1, given as places and velocities."""
-    from chemlean import quantity
+    from totum import quantity
 
     body, (fate, runs) = _program()["body"], _watched()
     length, speed, mass = quantity("1 m"), quantity("1 m/s"), quantity("1 kg")

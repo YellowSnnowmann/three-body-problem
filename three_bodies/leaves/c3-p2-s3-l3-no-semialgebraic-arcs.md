@@ -1,7 +1,7 @@
 # c3-p2-s3-l3: no semialgebraic arcs in the reduced stable set
 
 Serves node P2 of `LEAF_B.md`, strategy S3 (Pila-Wilkie). Program:
-`c3-p2-s3-l3-no-semialgebraic-arcs.chem.py` (`uv run chemlean FILE`, then `--sorries`).
+`c3-p2-s3-l3-no-semialgebraic-arcs.totum.py` (`uv run totum FILE`, then `--sorries`).
 
 **Status: reduced.** The statement as posed is ill-posed in four places (section 1), and the
 proposed proof's main input is false in the first-order model (section 4). Proved by hand:
@@ -279,7 +279,7 @@ restricted to where S1 needs it.
 
 ## 9. Program
 
-`uv run chemlean three_bodies/leaves/c3-p2-s3-l3-no-semialgebraic-arcs.chem.py`: 11 theorems,
+`uv run totum three_bodies/leaves/c3-p2-s3-l3-no-semialgebraic-arcs.totum.py`: 11 theorems,
 5 resting on sorry, 6 on assumptions. `--sorries` lists exactly: AN, TRANSPORT, TRANSVERSE_CONE, DIV,
 DEF_INF. Checked without sorry: the rotation arc, the scaling of E, the completed square of 3.3, the
 two-body parabola as a rational phase curve with zero energy, the Kepler part of v*^2 on an arc S = 1/s,

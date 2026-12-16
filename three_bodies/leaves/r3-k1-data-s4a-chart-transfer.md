@@ -2,7 +2,7 @@
 
 Lemma `r3-k1-data-s4a-chart-transfer`. Kind: reduction. It serves S4a of
 [r2-g2-corrected-interface-contract](r2-g2-corrected-interface-contract.md) (sections 4, 7, 8).
-Program: [r3-k1-data-s4a-chart-transfer.chem.py](r3-k1-data-s4a-chart-transfer.chem.py).
+Program: [r3-k1-data-s4a-chart-transfer.totum.py](r3-k1-data-s4a-chart-transfer.totum.py).
 
 **Status: proved-conditional.** This is the second attack. The answer is sharper than the statement:
 
@@ -304,12 +304,12 @@ source of the `d^-9`.
 
 ## 9. Checks
 
-    uv run chemlean three_bodies/leaves/r3-k1-data-s4a-chart-transfer.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r3-k1-data-s4a-chart-transfer.chem.py
+    uv run totum three_bodies/leaves/r3-k1-data-s4a-chart-transfer.totum.py
+    uv run totum --sorries three_bodies/leaves/r3-k1-data-s4a-chart-transfer.totum.py
 
 The first prints "not finished (9 theorems; resting 1 on sorry)". Eight theorems pass on exact rationals.
 They cover the row exponents, the clock cancellation, the pointwise product against the product of sups,
 the clock identity, the relative Cauchy count, the geometric displacement sum, `1 - e >= (1 - e^2)/2`, and the
 ledger. The ninth lists the seven joins of section 8. I did not run `--sorries` on
-`general_theorem.chem.py`: this leaf is not used by it, and no file it reads changed. No file other than
+`general_theorem.totum.py`: this leaf is not used by it, and no file it reads changed. No file other than
 these two was edited.

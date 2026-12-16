@@ -4,9 +4,9 @@ Child **F1** of parent **F** of [LEAF_B.md](../../LEAF_B.md): *decide the exact 
 sign and perform certified finite tracking for each exact start*. Canonical judgement
 over three independent attempts:
 
-- [a1](b6-focus-f-f1-a1.md) and [a1.chem.py](b6-focus-f-f1-a1.chem.py) — proved-conditional;
-- [a2](b6-focus-f-f1-a2.md) and [a2.chem.py](b6-focus-f-f1-a2.chem.py) — proved-conditional;
-- [a3](b6-focus-f-f1-a3.md) and [a3.chem.py](b6-focus-f-f1-a3.chem.py) — claims `proved`,
+- [a1](b6-focus-f-f1-a1.md) and [a1.totum.py](b6-focus-f-f1-a1.totum.py) — proved-conditional;
+- [a2](b6-focus-f-f1-a2.md) and [a2.totum.py](b6-focus-f-f1-a2.totum.py) — proved-conditional;
+- [a3](b6-focus-f-f1-a3.md) and [a3.totum.py](b6-focus-f-f1-a3.totum.py) — claims `proved`,
   `strict_closed = true`.
 
 **Status: proved-conditional. `strict_closed = false`.** The exact-sign half (S) is
@@ -14,7 +14,7 @@ proved and machine-checked. The Kepler joins and the enclosure interface are clo
 exact algebra. The tracking half (T) is sound per certificate and instantiated on the
 figure-eight start, but its *totality* for every exact start is not proved: it is K4 of
 [the validated-flow leaf](b4-x-integration-validated-flow.md), which a3 reproves by hand
-with real analysis that chemlean cannot check, and which in any case is effective only
+with real analysis that totum cannot check, and which in any case is effective only
 from a rational gap floor `d` that is not produced from the exact start. The exact
 blockers are named in section 6. No statement is weakened, no bound widened, no case
 dropped, and no axiom added.
@@ -133,15 +133,15 @@ the four scalar interface facts.
 
 ## 5. (T) tracking: sound per certificate, one checked instance
 
-**The rule.** Chemlean's `reaches` rule writes a tube-and-error certificate; the independent
-checker `chemlean/certificates.py` accepts only if no motion from the start box leaves a
+**The rule.** Totum's `reaches` rule writes a tube-and-error certificate; the independent
+checker `totum/certificates.py` accepts only if no motion from the start box leaves a
 tube and the goal holds at the end. An accepted certificate is a proof about every motion in
 the box, including a point box at one exact start (`docs/specs/orbits.md`,
 `docs/specs/certificates.md`, read). Its soundness is part of the prover's certificate
 machinery, not an added axiom.
 
 **The instance.** a1 and a2 each machine-check the exact figure-eight start (masses `1,1,1`,
-the decimals of `examples/follow_an_orbit.chem.py` read as exact fractions) tracked to
+the decimals of `examples/follow_an_orbit.totum.py` read as exact fractions) tracked to
 `t = 1/2` by `reaches` with a clock (`the_figure_eight_start_is_tracked_to_one_half`).
 a1 re-read the written certificate with the independent checker, which printed the exact
 start and `at some later moment: t - 1/2 == 0`. This is genuine certified tracking of one
@@ -155,8 +155,8 @@ below `eps`. The b4 leaf records this as proved-conditional on textbook inputs J
 (`the_field_is_real_analytic_off_collisions`,
 `picard_inclusion_gives_existence_and_containment`,
 `interval_extension_encloses_the_range`, `lohner_preconditioned_step_shrinks_the_enclosure`)
-and a5's continuation. Chemlean has no real analysis, so K4's existence half is not a
-chemlean theorem.
+and a5's continuation. Totum has no real analysis, so K4's existence half is not a
+totum theorem.
 
 ## 6. Judging a3, and the exact blockers
 
@@ -167,12 +167,12 @@ is the strongest *route* on offer and is mathematically the right idea: exact Eu
 plus an a priori error bound converging as `h -> 0`, entirely in the depth-at-most-4 tower.
 But it does not close the child, for five reasons.
 
-1. **It is not a chemlean proof.** The tracking theorem is not in a3's program; only the
+1. **It is not a totum proof.** The tracking theorem is not in a3's program; only the
    trivial linear recurrence and a linear-flow arithmetic check are machine-checked. The
    proof is hand analysis resting on the completeness of `C([0,h])`, the Banach fixed point
    theorem, and — quoted, not proved — the fundamental theorem of calculus and integration
-   by parts. The repository rule is that proofs stay in Python with chemlean's prover, and
-   that a new rule of proof belongs in chemlean with its `certificates.py` part, tests and
+   by parts. The repository rule is that proofs stay in Python with totum's prover, and
+   that a new rule of proof belongs in totum with its `certificates.py` part, tests and
    an ADR. a3's Euler-enclosure rule is exactly such a new rule; a3 itself says it "would
    be a separate pull request". So the tracking half is a hand join (a proposed proof to
    audit), not a checked theorem. This is the same reason a1 and a2 stop at
@@ -201,7 +201,7 @@ But it does not close the child, for five reasons.
 
 **Exact blockers, for the parent.**
 
-- **K4 existence for every exact start and collision-free horizon**, checked in chemlean,
+- **K4 existence for every exact start and collision-free horizon**, checked in totum,
   or a hand proof audited and accepted under the repository's hand-join rules. This is the
   analytic core (ODE existence, Taylor with remainder, interval range containment, a width
   recursion). Either route is a separate PR: a validated-flow/tube rule with its
@@ -222,9 +222,9 @@ of every `reaches` certificate, with one fully checked instance (section 5).
 All three programs pass ruff and format:
 
 ```sh
-uv run ruff check       three_bodies/leaves/b6-focus-f-f1-a{1,2,3}.chem.py  # All checks passed!
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f1-a{1,2,3}.chem.py  # 3 files already formatted
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f1-a3.chem.py
+uv run ruff check       three_bodies/leaves/b6-focus-f-f1-a{1,2,3}.totum.py  # All checks passed!
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f1-a{1,2,3}.totum.py  # 3 files already formatted
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f1-a3.totum.py
 #   energy tower vs oracle: -1 -1
 #   ok (17 theorems; resting 9 on assumptions)   -- no `to show:` line, no sorry
 ```
@@ -249,7 +249,7 @@ Read: the three attempts and their programs; `LEAF_B.md` (F1 wording); `CONTINUE
 [b4-f-foundations-f3-clearance-of-parabolic-orbits](b4-f-foundations-f3-clearance-of-parabolic-orbits.md),
 [b4-f-foundations-three-kinds-and-search-joins](b4-f-foundations-three-kinds-and-search-joins.md),
 [b4-x-integration-effective-f1](b4-x-integration-effective-f1.md),
-[b4-x-integration-f3-node](b4-x-integration-f3-node.md); `a4-sign-tower`; and chemlean's
+[b4-x-integration-f3-node](b4-x-integration-f3-node.md); `a4-sign-tower`; and totum's
 `docs/specs/language.md`, `cases.md`, `every-case.md`, `orbits.md`, `certificates.md`.
 
 Quoted, **not** read: Picard-Lindelof (Coddington-Levinson, Hartman); Banach fixed point;

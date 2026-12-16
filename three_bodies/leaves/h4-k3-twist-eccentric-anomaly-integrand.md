@@ -1,7 +1,7 @@
 # h4-k3-twist-eccentric-anomaly-integrand: the exact density, the pole criterion, and its sharpness
 
 Leaf `h4-k3-twist-eccentric-anomaly-integrand` (serves k3-twist, kind new-math). Third pass.
-Checks: [h4-k3-twist-eccentric-anomaly-integrand.chem.py](h4-k3-twist-eccentric-anomaly-integrand.chem.py).
+Checks: [h4-k3-twist-eccentric-anomaly-integrand.totum.py](h4-k3-twist-eccentric-anomaly-integrand.totum.py).
 
 **Status: the stated formula is refuted; the corrected core is proved-conditional, and the pivot is
 reduced to `U-A` (not decided independently).** The second pass refuted the stated prefactor and left
@@ -291,14 +291,14 @@ This is a strictly smaller read than "note 185 section 3" and is named `U-A` bel
 
 ## 8. What was checked, and what is not shown
 
-**By chemlean.** `uv run chemlean three_bodies/leaves/h4-k3-twist-eccentric-anomaly-integrand.chem.py`
+**By totum.** `uv run totum three_bodies/leaves/h4-k3-twist-eccentric-anomaly-integrand.totum.py`
 prints `not finished (14 theorems; resting 1 on sorry, 12 on assumptions)`, exit 0. `--sorries` lists
 exactly `U-A` and `N185-3`. The 12 on assumptions are the conditional statements (each `given` its
 relations and one consistency example); `the_apocentre_error_is_the_shift_over_the_width` rests on
 nothing but its own numbers. The program checks scalar and polynomial algebra only; it proves no
 dynamics.
 
-**By ruff.** `uv run ruff check three_bodies/leaves/h4-k3-twist-eccentric-anomaly-integrand.chem.py`
+**By ruff.** `uv run ruff check three_bodies/leaves/h4-k3-twist-eccentric-anomaly-integrand.totum.py`
 -> `All checks passed!`, and `uv run ruff format --check` on the same file is clean. This pass fixed
 the file's 11 earlier `E501`/`SIM300` findings (line lengths and yoda conditions only; no proof
 changed). The rest of the repository has a large pre-existing ruff baseline, which is not this leaf's
@@ -326,5 +326,5 @@ bar.
 smoothness through `W = 0`, and the `C^8` differencing are hand arguments, resting on the reads above and
 on the standard Kepler relations.
 
-**Not run:** the test suite and `general_theorem.chem.py --sorries` (reserved for the final judge).
+**Not run:** the test suite and `general_theorem.totum.py --sorries` (reserved for the final judge).
 No float run was made and none is used as proof. No round-1/2/3 leaf was edited; only these two files.

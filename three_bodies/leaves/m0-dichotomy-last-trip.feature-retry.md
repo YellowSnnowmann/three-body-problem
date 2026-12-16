@@ -1,8 +1,8 @@
 # Feature retry: m0-dichotomy-last-trip, with taylor-mvt and hits
 
-Date: 2026-12-14. Target: `m0-dichotomy-last-trip.chem.py` and `m0-dichotomy-last-trip.md`.
+Date: 2026-12-14. Target: `m0-dichotomy-last-trip.totum.py` and `m0-dichotomy-last-trip.md`.
 Feature under test: the merged `increases` / `mean_value` / `taylor_bound` rules (ADR 38) and the
-`hits` rule (ADR 41). Editable chemlean checkout: `/home/ubuntu/work/chemlean`, main at
+`hits` rule (ADR 41). Editable totum checkout: `/home/ubuntu/work/totum`, main at
 `6f04e153299ade20f6e562c101820d66d7e436f7` (PR #125 `gap-taylor-mvt`, PR #127 `gap-finite-sets`).
 This retry was run inside `worktrees/h-polar-leaves`.
 
@@ -13,7 +13,7 @@ program is unchanged and still rests on `the_trip_facts`. There is no candidate 
 ## What the original sorry stands for
 
 The leaf's only sorry is `the_trip_facts` at
-`three_bodies/leaves/m0-dichotomy-last-trip.chem.py:47`. Its text is:
+`three_bodies/leaves/m0-dichotomy-last-trip.totum.py:47`. Its text is:
 
 > Rolle, strict concavity from R'' < 0, and that R is continuous across R = S1 (the nearest pair is
 > unique for R >= S1 / 2): hand joins, not checked by a program here
@@ -25,11 +25,11 @@ and the opening leg (F4). `the_last_trip_dichotomy` waits on it.
 
 ## What was read
 
-- Read here: chemlean `docs/specs/intervals.md`, `docs/specs/first-hits.md`,
+- Read here: totum `docs/specs/intervals.md`, `docs/specs/first-hits.md`,
   `docs/adr/0038-intervals-and-taylor-bounds.md`, `docs/adr/0041-first-hits.md`,
   `docs/specs/language.md` (the rules table and the every-case page), and the implementations
-  `src/chemlean/intervals.py` (`increases`, `mean_value`, `taylor_bound`),
-  `src/chemlean/prover.py` (`hits`, lines 3620 to 3755), `src/chemlean/certificates.py`
+  `src/totum/intervals.py` (`increases`, `mean_value`, `taylor_bound`),
+  `src/totum/prover.py` (`hits`, lines 3620 to 3755), `src/totum/certificates.py`
   (`_check_hits`, lines 1709 to 1790).
 - The leaf's own markdown and program, in full. Its three-body sources were not re-read for this
   retry; nothing here rests on them.
@@ -48,15 +48,15 @@ by the motion. The language has no function-valued unknown, so these rules can o
 constant in the runner. Two probes in `/tmp` (not part of the leaf) show the boundary:
 
 ```text
-$ uv run chemlean /tmp/interval_probe2.chem.py
-/tmp/interval_probe2.chem.py:11: error: theorem 'mean_value_cannot_say_the_distance_Rose' is false
+$ uv run totum /tmp/interval_probe2.totum.py
+/tmp/interval_probe2.totum.py:11: error: theorem 'mean_value_cannot_say_the_distance_Rose' is false
 EXIT=1
 ```
 
 That probe asks `mean_value(R, by=u, start=a, end=b, lower=m)` with `m > 0` and `b > a`, i.e. that
 `R` rose across the interval. It is false because `R` does not mention `u`, so the rule computes
-`R(b) - R(a) = 0`. Setting `lower=0` instead makes a vacuous `0 <= 0` claim, which chemlean
-accepts (`/tmp/interval_probe.chem.py: ok`), but it says nothing about a changing `R`. In short,
+`R(b) - R(a) = 0`. Setting `lower=0` instead makes a vacuous `0 <= 0` claim, which totum
+accepts (`/tmp/interval_probe.totum.py: ok`), but it says nothing about a changing `R`. In short,
 the new interval rules cannot express "`R` is C^2 and `R'' < 0` on the trip", so they cannot supply
 either strict concavity or Rolle.
 
@@ -69,8 +69,8 @@ least `rising_by`, and ADR 41 states: "It says nothing about what happens after 
 One genuinely checked statement is available, and it was tried and accepted in `/tmp`:
 
 ```text
-$ uv run chemlean /tmp/hit_proto.chem.py
-/tmp/hit_proto.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/hit_proto.totum.py
+/tmp/hit_proto.totum.py: ok (1 theorems; resting 1 on assumptions)
 EXIT=0
 ```
 
@@ -101,18 +101,18 @@ a decreasing function, so "at most one turn" stays out of reach.
 
 ## The exact open step, unchanged
 
-`three_bodies/leaves/m0-dichotomy-last-trip.chem.py:47`, theorem `the_trip_facts`, still a
+`three_bodies/leaves/m0-dichotomy-last-trip.totum.py:47`, theorem `the_trip_facts`, still a
 `sorry`, still waiting for `the_last_trip_dichotomy`. Its statement and the leaf's hypotheses are
-untouched. No count, parent, other leaf, chemlean file, or config was changed.
+untouched. No count, parent, other leaf, totum file, or config was changed.
 
 ## What is missing, as a feature and as mathematics
 
-1. **A calculus layer for an implicitly defined function.** chemlean has no function-valued
+1. **A calculus layer for an implicitly defined function.** totum has no function-valued
    unknown and no rule that a `C^2` function with `f'' < 0` on an interval is strictly concave,
    or that `f(a) = f(b)` with continuity gives a `c` with `f'(c) = 0`. The new interval rules are
    for an explicit polynomial in a free runner and give no point. Rolle and strict concavity for
    the physical `R(t)` need such a rule, with its part in `certificates.py`, its tests, and an ADR,
-   as a chemlean PR.
+   as a totum PR.
 2. **Monotone-zero counting.** A rule that a function with derivative bounded below by zero, or a
    strictly falling derivative, has at most one zero, and that says what happens after a hit.
    `hits` gives existence of a first zero and stops there; ADR 41 lists this as not done.
@@ -129,19 +129,19 @@ done here, because it would add antecedents to a universal claim.
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/m0-dichotomy-last-trip.chem.py
-three_bodies/leaves/m0-dichotomy-last-trip.chem.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
+$ uv run totum three_bodies/leaves/m0-dichotomy-last-trip.totum.py
+three_bodies/leaves/m0-dichotomy-last-trip.totum.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
 EXIT=0
 
-$ uv run chemlean --sorries three_bodies/leaves/m0-dichotomy-last-trip.chem.py
-three_bodies/leaves/m0-dichotomy-last-trip.chem.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
-  three_bodies/leaves/m0-dichotomy-last-trip.chem.py:47: theorem 'the_trip_facts'
+$ uv run totum --sorries three_bodies/leaves/m0-dichotomy-last-trip.totum.py
+three_bodies/leaves/m0-dichotomy-last-trip.totum.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
+  three_bodies/leaves/m0-dichotomy-last-trip.totum.py:47: theorem 'the_trip_facts'
     to show: Rolle, strict concavity from R'' < 0, and that R is continuous across R = S1 (the nearest pair is unique for R >= S1 / 2): hand joins, not checked by a program here
     waiting for it: theorem 'the_last_trip_dichotomy'
 EXIT=0
 
-$ uv run chemlean --proofs /tmp/m0-dichotomy-last-trip-feature-proofs.json three_bodies/leaves/m0-dichotomy-last-trip.chem.py
-three_bodies/leaves/m0-dichotomy-last-trip.chem.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
+$ uv run totum --proofs /tmp/m0-dichotomy-last-trip-feature-proofs.json three_bodies/leaves/m0-dichotomy-last-trip.totum.py
+three_bodies/leaves/m0-dichotomy-last-trip.totum.py: not finished (3 theorems; resting 2 on sorry, 2 on assumptions)
 /tmp/m0-dichotomy-last-trip-feature-proofs.json: ok (1 theorems about every case, checked again)
 EXIT=0
 ```

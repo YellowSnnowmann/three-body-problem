@@ -2,7 +2,7 @@
 
 Round 4 leaf, serves **k6-herman** of subtree H of [LEAF_B.md](../../LEAF_B.md) (H4, H6, the
 invariant-circle route). Kind: **reduction**. Program:
-[h4-k6-herman-uniform-exact-transport.chem.py](h4-k6-herman-uniform-exact-transport.chem.py).
+[h4-k6-herman-uniform-exact-transport.totum.py](h4-k6-herman-uniform-exact-transport.totum.py).
 
 **Verdict: reduced. Strictly closed: no.** This leaf upgrades
 [r3-k6-herman-conclusion-transport](r3-k6-herman-conclusion-transport.md) from `O_d` constants to
@@ -326,8 +326,8 @@ note 185 sections 4 and 5 (read in part); Herman's proof and LMS section 3.6 sta
 
 ## 9. Program and checks
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-uniform-exact-transport.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-uniform-exact-transport.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-uniform-exact-transport.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-uniform-exact-transport.totum.py
 
 The program checks the scalar steps: the scaled inverse-chart identity `d_r T^ = nu/W^_x`; the
 `d`-free scaled twist profile and its minimum `m^ = (3/2)G5^{-5/2}`; the identity
@@ -335,7 +335,7 @@ The program checks the scalar steps: the scaled inverse-chart identity `d_r T^ =
 rotation number `n + gamma0 = gamma0 (mod 1)`; the golden-ratio bound; and the Kepler identity
 `lam = Fph - k sin Fph + h cos Fph`. Everything else is a named sorry above.
 
-Result (run): `chemlean` reports **not finished (22 theorems; resting 9 on sorry, 12 on
+Result (run): `totum` reports **not finished (22 theorems; resting 9 on sorry, 12 on
 assumptions)**, exit 0. `--sorries` lists eight: `herman_theorem_licensed_pair`,
 `scale_covariance_of_the_chart_facts`, `exponential_remainder_is_d_free`,
 `the_normal_form_return_map_has_no_drift`, `comparison_loses_only_a_power_of_d`,

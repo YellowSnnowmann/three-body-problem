@@ -1,7 +1,7 @@
 # H332. The two section rates, with sources for each error
 
 Leaf of H33 in [LEAF_B.md](../../LEAF_B.md). Kind: computation.
-Program: [h332-section-rates.chem.py](h332-section-rates.chem.py).
+Program: [h332-section-rates.totum.py](h332-section-rates.totum.py).
 
 **Status: proved-conditional.** The exact algebra, the two circle-mean
 identities and the size bookkeeping are shown and checked. The
@@ -9,7 +9,7 @@ dynamical size estimates are five joins by reading (J1 to J5). Two
 points of note 183 and note 184 are corrected (section 7). The claim
 that the constants do not depend on `d` was **dropped** in review: it
 contradicts J6 of h22 (constants blow up as `|A| -> 1`), see section 1.
-Nothing else was weakened. The chemlean file runs clean; `--sorries` lists exactly
+Nothing else was weakened. The totum file runs clean; `--sorries` lists exactly
 J1 to J5.
 
 ## Joins made by reading (no program checks these)
@@ -39,7 +39,7 @@ J1 to J5.
 Sources, all in this repository and **read** (not only quoted): note 183
 sections 1 to 3; note 184 sections 1 to 3; leaves h22, h23 and h331
 (statements and proofs). The scripts `b_polar_averages.py` and
-`b_polar_torque.chem.py` were **not run** by me; I did not use them. The
+`b_polar_torque.totum.py` were **not run** by me; I did not use them. The
 identity (4), `5 nu X Y1/16`, is not needed for this lemma and is
 covered by [h23](h23-torque-integration-by-parts.md) (itself
 proved-conditional). No outside source. No float run.
@@ -258,7 +258,7 @@ of choice: fix `M`, then `d` with `eps(d)` and `C(d)`, then `p0(d)`. This is the
 
 ## 8. What is checked, what is a join
 
-Checked by chemlean (`uv run chemlean h332-section-rates.chem.py`,
+Checked by totum (`uv run totum h332-section-rates.totum.py`,
 13 theorems, runs clean):
 
 * `dC/dH = -(rho + C/H)`; `C = c S + (S^2 - 1)/(2 rho H)`; the

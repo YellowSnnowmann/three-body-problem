@@ -10,7 +10,7 @@ from functools import cache
 
 import any_start_map
 from b_shoot import analytic_bracket, bracket_threshold
-from chemlean import quantity
+from totum import quantity
 
 
 @cache

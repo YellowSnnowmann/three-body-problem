@@ -3,7 +3,7 @@
 Node **T3** of [LEAF_B.md](../../LEAF_B.md) ("coverage of every remaining rational input"), group
 `t-termination`. Inventory residual IDs covered: **t-termination-r23** (hardness / lower bounds of B,
 P, O rel X) and **t-termination-r61** (the c2 fixed-pair M1 Sigma_2-hardness on computable starts).
-Program: [b4-t-termination-lower-bounds.chem.py](b4-t-termination-lower-bounds.chem.py) (18 theorems;
+Program: [b4-t-termination-lower-bounds.totum.py](b4-t-termination-lower-bounds.totum.py) (18 theorems;
 7 checked outright, 10 named `sorry`s, the assembly resting on those).
 
 This is the **second pass**. It supersedes the hardness halves of
@@ -265,7 +265,7 @@ three surviving hardnesses are the named `sorry`s; none is decided here.
 
 ## 7. The program, exactly
 
-`uv run chemlean` on the program checks (exact arithmetic, no float):
+`uv run totum` on the program checks (exact arithmetic, no float):
 
 * **A** a finite many-one degree model (`cap_scan`): on every picture with `sig`, `pi` incomparable and
   the kinds below their upper class, no degree below `sig` is pi-hard and none below `pi` is sig-hard;
@@ -284,13 +284,13 @@ three surviving hardnesses are the named `sorry`s; none is decided here.
 Run in `worktrees/leaf-b-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-lower-bounds.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-lower-bounds.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-lower-bounds.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-lower-bounds.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-lower-bounds.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-lower-bounds.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-lower-bounds.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-lower-bounds.totum.py
 ```
 
-`chemlean` exits 0 and reports `not finished (6 assertions, 18 theorems; resting 11 on sorry)`.
+`totum` exits 0 and reports `not finished (6 assertions, 18 theorems; resting 11 on sorry)`.
 `--sorries` exits 0 and lists exactly **10** named sorries, each naming a source or an open step:
 
 * `size_is_computable_so_b_is_sigma2_rel_x` (J1),
@@ -308,7 +308,7 @@ uv run ruff format --check three_bodies/leaves/b4-t-termination-lower-bounds.che
 checked with no `sorry`** and rest on nothing: the cap model, both-extremes consistency, the transfer
 lemma, the necessary condition, the cylinder obstruction, the counter, and the faithful-reduction
 model. No `sorry` stands for a step shown elsewhere in this file; each names a step that is not shown.
-Nothing outside this leaf changed; the sorry list of `general_theorem.chem.py` is unchanged. No pytest
+Nothing outside this leaf changed; the sorry list of `general_theorem.totum.py` is unchanged. No pytest
 or `general_theorem` run was made (the final judge's).
 
 ## 9. Verdict

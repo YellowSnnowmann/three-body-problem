@@ -1,7 +1,7 @@
 # H4 k1. Fixed weighted data, saturated nesting, and a finite one-flow majorant
 
 Lemma `h4-k1-data-majorant-data`, kind computation. Serves G1-H21, G2-N0 and
-H6-S4. Program: [h4-k1-data-majorant-data.chem.py](h4-k1-data-majorant-data.chem.py).
+H6-S4. Program: [h4-k1-data-majorant-data.totum.py](h4-k1-data-majorant-data.totum.py).
 
 **Status: proved-conditional.** This pass changes the previous reduction in four ways.
 First, D1 and its all-orders estimates are derived from the explicit interaction, rather
@@ -413,9 +413,9 @@ budget (4.2). The `p`-radius is fixed once, and no infinite shrinking sequence o
 
 ## 8. Checks, sorries, and verdict
 
-`uv run chemlean three_bodies/leaves/h4-k1-data-majorant-data.chem.py` exits 0 and
+`uv run totum three_bodies/leaves/h4-k1-data-majorant-data.totum.py` exits 0 and
 prints `not finished (15 theorems; resting 1 on sorry)`. The other 14 theorems pass in
-exact rational arithmetic. `uv run chemlean --sorries ...` lists the four gaps below.
+exact rational arithmetic. `uv run totum --sorries ...` lists the four gaps below.
 The checks cover the branch constant `882`, Cauchy exponents and
 `p`-disc radii, d-free bracket constants, the corrected nonempty point with nonzero
 outer angular momentum, the explicit margins `c_1,c_E`, multinomial counts, fixed-point

@@ -1,10 +1,10 @@
 # h4-k7-i01-consumer.review: independent review of the K7-I01 consumer wiring
 
 Date: 2026-12-14. Independent adversarial review of the new K7-I01 wiring only, in
-[`h4-k7-clock-direct-sundman-oscillator.chem.py`](h4-k7-clock-direct-sundman-oscillator.chem.py)
+[`h4-k7-clock-direct-sundman-oscillator.totum.py`](h4-k7-clock-direct-sundman-oscillator.totum.py)
 (blob `159db47`, committed in `2308fc3` "Wire strict K7 integrals into consumers"), against the
-independently strict leaf [`h5-mech-k7-i01a.chem.py`](h5-mech-k7-i01a.chem.py) and its
-[strict review](h5-mech-k7-i01a.strict-review.md). Worktree `h-polar-leaves`; merged chemlean
+independently strict leaf [`h5-mech-k7-i01a.totum.py`](h5-mech-k7-i01a.totum.py) and its
+[strict review](h5-mech-k7-i01a.strict-review.md). Worktree `h-polar-leaves`; merged totum
 `0269143d` (the editable checkout named by `pyproject.toml`). Nothing else in the leaf was
 reviewed, no proof was edited, and nothing was committed by this review.
 
@@ -16,7 +16,7 @@ foundational analysis remain hand steps, as the consumer docstring and its markd
 
 ## 1. What changed
 
-The pre-wiring file (commit `41e569d`, `.chem.py` line 221) proved only endpoint arithmetic:
+The pre-wiring file (commit `41e569d`, `.totum.py` line 221) proved only endpoint arithmetic:
 
 ```python
 with given(s2 == 0, s0 == 0, c2 == 1, c0 == 1, ...):
@@ -45,7 +45,7 @@ integral and leaves the absolute-sine and `(1-cos)` bounds as hand proofs. The t
 
 ## 2. The strict theorem it wires
 
-`h5-mech-k7-i01a.chem.py` lines 129-151 states, with no `given`:
+`h5-mech-k7-i01a.totum.py` lines 129-151 states, with no `given`:
 
 ```python
 u = angle("u")
@@ -65,7 +65,7 @@ leaf records the same certificate and the disclosed representation limit for the
 
 ## 3. No hidden assumption and no read join
 
-`use("h5-mech-k7-i01a")` is not a read join: `chemlean/library.py::use` calls `check_once`, which
+`use("h5-mech-k7-i01a")` is not a read join: `totum/library.py::use` calls `check_once`, which
 checks the sibling program from source in the same run and raises if it has any problem. The
 sibling theorem is therefore machine-checked, not quoted from prose. Fresh `--evidence` on the
 consumer reports:
@@ -112,25 +112,25 @@ strict review accepted, not a hidden join.
 All from the worktree, this session:
 
 ```text
-uv run chemlean three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.chem.py
+uv run totum three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.totum.py
   -> ok (5 assertions, 14 theorems; resting 12 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.totum.py
   -> ok (5 assertions, 14 theorems; resting 12 on assumptions); no missing step listed
-uv run chemlean --no-sorry three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.chem.py
+uv run totum --no-sorry three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.totum.py
   -> ok (5 assertions, 14 theorems; resting 12 on assumptions)
-uv run chemlean --reductions three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.chem.py
+uv run totum --reductions three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.totum.py
   -> ok (5 assertions, 14 theorems; resting 12 on assumptions); no reduction reported
-uv run chemlean --proofs /tmp/k7-i01-consumer-review/h4-k7-clock-direct-sundman-oscillator.proofs.json \
-    three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.chem.py
+uv run totum --proofs /tmp/k7-i01-consumer-review/h4-k7-clock-direct-sundman-oscillator.proofs.json \
+    three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.totum.py
   -> /tmp/k7-i01-consumer-review/h4-k7-clock-direct-sundman-oscillator.proofs.json:
      ok (13 theorems about every case, checked again)
-uv run chemlean --proofs /tmp/k7-i01-consumer-review/h5-mech-k7-i01a.proofs.json \
-    three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum --proofs /tmp/k7-i01-consumer-review/h5-mech-k7-i01a.proofs.json \
+    three_bodies/leaves/h5-mech-k7-i01a.totum.py
   -> /tmp/k7-i01-consumer-review/h5-mech-k7-i01a.proofs.json:
      ok (4 theorems about every case, checked again)
-uv run ruff check three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.chem.py
+uv run ruff check three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.totum.py
   -> All checks passed!
-uv run ruff format --check three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.chem.py
+uv run ruff format --check three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.totum.py
   -> 1 file already formatted
 ```
 
@@ -155,7 +155,7 @@ conditional endpoint theorem accounts for the one fewer. Repo-wide `uv run ruff 
   program-level import is now a declared, machine-checked dependency.
 - The K7-MICRO-LEDGER row K7-I01 (line 83) still ends `STRICT LEAF; parent call not yet wired`,
   although this commit wires that call. The ledger row needs a follow-up update.
-- These record inconsistencies are outside the `.chem.py` wiring that this review covers. They
+- These record inconsistencies are outside the `.totum.py` wiring that this review covers. They
   do not change the I01 verdict and should be fixed before the parent leaf is promoted.
 
 ## 7. Verdict

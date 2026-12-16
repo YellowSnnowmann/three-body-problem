@@ -8,8 +8,8 @@ its reason.
 ## Sources, and read status
 
 - **Read in full:** [`r6-forced-eccentricity.md`](r6-forced-eccentricity.md) (323 lines) and
-  [`r6-forced-eccentricity.chem.py`](r6-forced-eccentricity.chem.py) (480 lines).
-- **Ran, read-only:** `uv run chemlean --sorries three_bodies/leaves/r6-forced-eccentricity.chem.py`
+  [`r6-forced-eccentricity.totum.py`](r6-forced-eccentricity.totum.py) (480 lines).
+- **Ran, read-only:** `uv run totum --sorries three_bodies/leaves/r6-forced-eccentricity.totum.py`
   prints `not finished (20 theorems; resting 3 on sorry, 1 on assumptions)`. The three `sorry`
   theorems are `averaging_remainder_is_small`, `outer_orbit_corrections_are_relatively_small`,
   `the_equal_mass_case_is_circular_to_all_orders_in_the_mean`. The other seventeen are exact
@@ -33,7 +33,7 @@ composition, a cited mathematical source, an unproved read-only join, external a
 (integration, integration by parts, limits, Gronwall, compactness), or numerical evidence.
 
 Tags. **CHECKED** = the carrying program proves exactly this row (theorem named). **CHECKABLE** =
-follows by the one named step from the stated antecedents using a current chemlean construct
+follows by the one named step from the stated antecedents using a current totum construct
 (`show`, `exact`, `unknown`/`given`, `sqrt`); not a new program and not executed here. No row uses
 a float. `z = exp(i phi)`, `w = exp(i theta)` are formal symbols only in the algebraic rows; the
 reading that they are phases is a dropped join (R6FE-D4, -D6, -D18).

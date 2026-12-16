@@ -1,7 +1,7 @@
 # r2-g4-threshold-float-sanity: is the Herman threshold absurd?
 
 Round 2 leaf, serves [h43 hypotheses and separation](h43-herman-hypotheses-and-separation.md).
-Kind: computation. Program: [r2-g4-threshold-float-sanity.chem.py](r2-g4-threshold-float-sanity.chem.py)
+Kind: computation. Program: [r2-g4-threshold-float-sanity.totum.py](r2-g4-threshold-float-sanity.totum.py)
 (10 theorems, all pass; 1 `sorry`).
 
 **Everything numeric marked "float" is a float run: a guess, not a proof.** The exact steps
@@ -241,7 +241,7 @@ value, and the float run says first order is accurate to 0.1 percent there.)
 
 ## Sorry listing
 
-`uv run chemlean --sorries` on the program lists one:
+`uv run totum --sorries` on the program lists one:
 `any_valid_c2_for_golden_gamma_is_at_least_0_023`, "psi_k = k psi1 + O(k^2) in W^{3,2} for the
 golden circle of the test family". It stands for the first-order expansion for every small k.
 No other claim of this leaf rests on it.

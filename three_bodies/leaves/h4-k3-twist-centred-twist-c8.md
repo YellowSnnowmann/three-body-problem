@@ -1,7 +1,7 @@
 # h4-k3-twist-centred-twist-c8: the pivot, the averaging step, and the centred C^8 twist and return time
 
 Lemma `h4-k3-twist-centred-twist-c8`. Serves core `k3-twist` (kind: new-math).
-Checks: [h4-k3-twist-centred-twist-c8.chem.py](h4-k3-twist-centred-twist-c8.chem.py)
+Checks: [h4-k3-twist-centred-twist-c8.totum.py](h4-k3-twist-centred-twist-c8.totum.py)
 (53 theorems; 2 rest on a named `sorry`, 30 on stated assumptions; no theorem is false).
 
 **Status: proved-conditional (`strict_closed = false`).** This pass attacks the lemma itself and
@@ -481,17 +481,17 @@ absence of a second-agent check. Strict closure is not claimed.
 ## 13. What was checked
 
 * By hand: sections 2 to 11, on the joins listed at the top.
-* By chemlean: `uv run chemlean three_bodies/leaves/h4-k3-twist-centred-twist-c8.chem.py` gives
+* By totum: `uv run totum three_bodies/leaves/h4-k3-twist-centred-twist-c8.totum.py` gives
   "not finished (53 theorems; resting 2 on sorry, 30 on assumptions)". No theorem failed.
   `--sorries` lists exactly SIZE-ROWS, AVG-52.
 * `uv run ruff check` -> "All checks passed!"; `uv run ruff format --check` -> "1 file already
   formatted".
-* Not run: the full test suite and `--sorries` on `general_theorem.chem.py` (the final judge). No
+* Not run: the full test suite and `--sorries` on `general_theorem.totum.py` (the final judge). No
   float run. No paper used. Only these two files were written.
 
 ## Run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-centred-twist-c8.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-centred-twist-c8.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-centred-twist-c8.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-centred-twist-c8.totum.py
 ```

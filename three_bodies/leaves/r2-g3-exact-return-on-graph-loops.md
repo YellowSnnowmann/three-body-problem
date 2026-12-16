@@ -3,7 +3,7 @@
 Round 2 leaf. It serves J3 of
 [h42-area-density-and-crossing](h42-area-density-and-crossing.md). Kind:
 reduction. Program:
-[r2-g3-exact-return-on-graph-loops.chem.py](r2-g3-exact-return-on-graph-loops.chem.py).
+[r2-g3-exact-return-on-graph-loops.totum.py](r2-g3-exact-return-on-graph-loops.totum.py).
 
 **Verdict: proved-conditional, and the statement is corrected in three
 places (section 1).** J3 of the area-density leaf is a consequence of the
@@ -114,7 +114,7 @@ is the sum over i of the integral over gamma_i of (Phi*theta - theta),
 which is the sum of integral over gamma_i of dF. On each piece this is
 F(gamma(t_{i+1})) - F(gamma(t_i)) (fundamental theorem of calculus, F is C^1
 on U and gamma_i is C^1). The sum telescopes to F(gamma(1)) - F(gamma(0)) = 0.
-(chemlean checks the telescoping for three pieces:
+(totum checks the telescoping for three pieces:
 `a_closed_loop_of_three_pieces_has_zero_period_of_an_exact_form`.) QED
 
 The only thing used about the loop is that it lies in the **domain U of F**. F
@@ -146,7 +146,7 @@ exterior derivative commutes with pull back, so
 d theta = d(iota* alpha) = iota*(d alpha) = iota* omega. That is
 omega restricted to S. Restrict further to M inside S: d(theta|M) = omega|M.
 (`the_differential_of_the_restricted_primitive_is_the_restricted_form`, a
-named `sorry`: naturality of d is a textbook fact chemlean cannot state.)
+named `sorry`: naturality of d is a textbook fact totum cannot state.)
 This is the "Step 3" identity of the area-density leaf, section 5.
 
 In the averaged chart the same holds for alpha', and omega is the same form
@@ -272,11 +272,11 @@ J5, J7 of the exact leaf.
 
 ## 8. Checks run
 
-    uv run chemlean three_bodies/leaves/r2-g3-exact-return-on-graph-loops.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r2-g3-exact-return-on-graph-loops.chem.py
+    uv run totum three_bodies/leaves/r2-g3-exact-return-on-graph-loops.totum.py
+    uv run totum --sorries three_bodies/leaves/r2-g3-exact-return-on-graph-loops.totum.py
 
 Result: no false claim; "not finished (6 theorems; resting 3 on sorry, 2 on
 assumptions)". The three `sorry` are: the chain rule plus fundamental
 theorem of calculus on a piecewise C^1 loop (section 2), naturality of d
 (section 3), Stokes and Schoenflies on a disc (section 4). Not run: ruff,
-the test suite, `--sorries` on `general_theorem.chem.py` (not linked from it).
+the test suite, `--sorries` on `general_theorem.totum.py` (not linked from it).

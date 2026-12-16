@@ -2,7 +2,7 @@
 
 Leaf under `k6-herman`, in the route "independent finite-smoothness twist engine". Kind: reduction,
 with a sharpness result. Program:
-[h4-k6-herman-essential-graph-output.chem.py](h4-k6-herman-essential-graph-output.chem.py).
+[h4-k6-herman-essential-graph-output.totum.py](h4-k6-herman-essential-graph-output.totum.py).
 
 This is the assigned lemma: **from the engine's output (a translated or essential graph) prove
 `C_psi` is an essential `F`-invariant `C^2` graph, `F(C_psi) = C_psi`, via the translated-to-invariant
@@ -286,10 +286,10 @@ numerical table is used: only `C1 C2 <= 1`, `gamma <= delta`, and the positivity
 
 ## 9. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-essential-graph-output.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-essential-graph-output.totum.py
     -> not finished (21 theorems; resting 7 on sorry, 13 on assumptions), exit 0, no false theorem.
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-essential-graph-output.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-essential-graph-output.totum.py
     -> lists exactly four sorries, at lines 73, 84, 93, 105:
          engine_translated_graph_output (line 73),
          exactness_of_the_reduced_return (line 84),
@@ -318,6 +318,6 @@ rewrite, so nothing remained to change. The claim, the bounds and every case are
 The assembled lemma theorem rests only on `(S)` and `(J)` (the assigned route); the exactness route is
 checked as an independent theorem. The flux identity, the positivity step, the zero-flux step, the
 invariance step, and all five toy/obstruction theorems are exact arithmetic, no `sorry`. Full-repo
-`ruff`, `pytest`, and `--sorries` on `general_theorem.chem.py` belong to the final judge. No other
-file was edited; no round-1/2/3 leaf, chemlean, other worktree or the main checkout was touched;
+`ruff`, `pytest`, and `--sorries` on `general_theorem.totum.py` belong to the final judge. No other
+file was edited; no round-1/2/3 leaf, totum, other worktree or the main checkout was touched;
 nothing was committed.

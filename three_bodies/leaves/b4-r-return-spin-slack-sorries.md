@@ -1,7 +1,7 @@
 # b4-r-return-spin-slack-sorries: the two named sorries of r2-g6-r, discharged
 
 Serves node R of `LEAF_B.md` (residual `r-return-r8`). Kind: textbook estimate, proved here.
-Program: [b4-r-return-spin-slack-sorries.chem.py](b4-r-return-spin-slack-sorries.chem.py).
+Program: [b4-r-return-spin-slack-sorries.totum.py](b4-r-return-spin-slack-sorries.totum.py).
 
 ## Status
 
@@ -30,7 +30,7 @@ a triangle, and finite-interval substitution stated and not proved. Those are op
 dependencies, not merely missing machine certificates. A complete hand proof is allowed; an
 unproved reduction to another theorem is not strict closure. The second-agent `strict_closed=true`
 verdict overlooked this distinction. Close this leaf only after those base theorems are proved or
-replaced by sound chemlean certificates with their required side conditions.
+replaced by sound totum certificates with their required side conditions.
 
 This file overlaps and supersedes sections 2, 3 and 7 of the concurrent
 [b4-r-return-tail-calculus](b4-r-return-tail-calculus.md), which proves the same facts inside a
@@ -362,10 +362,10 @@ dynamical decision.
 ## 9. The program
 
 ```
-uv run chemlean three_bodies/leaves/b4-r-return-spin-slack-sorries.chem.py
+uv run totum three_bodies/leaves/b4-r-return-spin-slack-sorries.totum.py
 ```
 reports `ok (27 theorems; resting 21 on assumptions)`; the 21 use their `given` hypotheses, as
-expected. `uv run chemlean --sorries` on the same file lists nothing (`ok`, no `sorry`). The 27
+expected. `uv run totum --sorries` on the same file lists nothing (`ok`, no `sorry`). The 27
 theorems check:
 
 1. the Hessian norm `|3n(n.z)-z|^2 = |z|^2+3(n.z)^2 <= 4|z|^2` (so `||DF|| <= 2/|x|^3`);
@@ -407,7 +407,7 @@ finite-interval substitution without proving them. Those are open dependencies. 
 leaf therefore remains conditional on these analytic facts as well as its own remaining hand joins
 (`J-3d`, `J-note126`, `J-leg`) and its `e_inf > 0` hypothesis.
 
-The five analytic facts of section 7 also cannot be expressed in chemlean's current algebraic
+The five analytic facts of section 7 also cannot be expressed in totum's current algebraic
 language. Sound certificates could close the machine side, but strict closure additionally requires
 their mathematical dependencies to be discharged rather than merely named.
 
@@ -415,8 +415,8 @@ their mathematical dependencies to be discharged rather than merely named.
 
 The proof was re-derived from scratch by a second agent, separate from the author of the first pass,
 without reusing the first pass's structure: each of sections 2 to 6 was re-established on its own
-and matched. The program was re-run; at that check, before the section-0 addition, `uv run chemlean`
-reported `ok (20 theorems; resting 15 on assumptions)` and `uv run chemlean --sorries` listed
+and matched. The program was re-run; at that check, before the section-0 addition, `uv run totum`
+reported `ok (20 theorems; resting 15 on assumptions)` and `uv run totum --sorries` listed
 nothing. The one substantive change that check produced is step 6 of section 9 (the tidal-amplitude
 assembly `g^2+h^2 <= 36`), which had been left to prose and is now machine-checked. All constants
 were re-derived, including `||DF|| <= 2/|x|^3`, `||D^2 F|| <= 6/|x|^4`,

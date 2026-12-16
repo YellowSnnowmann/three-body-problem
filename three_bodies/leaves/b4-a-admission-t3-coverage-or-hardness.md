@@ -3,7 +3,7 @@
 Serves node A (admission) residual `a-admission-r35`, and node T3 of
 [LEAF_B.md](../../LEAF_B.md) through the kind-reduction chain. Kind: reduction, with the
 recursion-theoretic spine proved. Program:
-[b4-a-admission-t3-coverage-or-hardness.chem.py](b4-a-admission-t3-coverage-or-hardness.chem.py)
+[b4-a-admission-t3-coverage-or-hardness.totum.py](b4-a-admission-t3-coverage-or-hardness.totum.py)
 (17 theorems; 7 checked outright, 10 resting on a named `sorry`; `--sorries` lists those 10).
 
 ## Status
@@ -299,11 +299,11 @@ reached on X. Neither is available, and per `CLAUDE.md` no `sorry` here is disch
 
 ## 10. The program and the sorries
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-t3-coverage-or-hardness.chem.py` prints:
+`uv run totum three_bodies/leaves/b4-a-admission-t3-coverage-or-hardness.totum.py` prints:
 
     not finished (17 theorems; resting 10 on sorry)
 
-`uv run chemlean --sorries ...` lists, in order:
+`uv run totum --sorries ...` lists, in order:
 
 1. `textbook_recursion_theory` — J3 (Post's theorem, decidability of `H`, `Sigma_1 = ` r.e.).
 2. `T3_coverage_on_X` — the positive half; not proved, not refuted.
@@ -323,8 +323,8 @@ flow.
 
 ## 11. Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-a-admission-t3-coverage-or-hardness.chem.py`:
+* `uv run totum three_bodies/leaves/b4-a-admission-t3-coverage-or-hardness.totum.py`:
   not finished; 17 theorems; 10 on `sorry`; no theorem false; the 7 finite models pass.
-* `uv run chemlean --sorries ...`: the ten names above.
-* Not run here: ruff, pytest, `general_theorem.chem.py --sorries`. No file outside this leaf
-  changed; the sorry list of `general_theorem.chem.py` is unchanged.
+* `uv run totum --sorries ...`: the ten names above.
+* Not run here: ruff, pytest, `general_theorem.totum.py --sorries`. No file outside this leaf
+  changed; the sorry list of `general_theorem.totum.py` is unchanged.

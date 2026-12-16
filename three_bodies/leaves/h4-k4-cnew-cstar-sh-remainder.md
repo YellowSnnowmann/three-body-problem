@@ -7,8 +7,8 @@ This leaf proves **S-H**, the Lie remainder for the single scalar `H`, and with 
 two load-bearing `sorry` of [r3-k4-cnew-definition](r3-k4-cnew-definition.md) (its section 9). It
 also re-derives the bound `||R||_{k,D_k} <= K_R p^12` that the whole k4 reconciliation needs.
 
-Program: [h4-k4-cnew-cstar-sh-remainder.chem.py](h4-k4-cnew-cstar-sh-remainder.chem.py).
-`uv run chemlean` on it says "not finished (21 theorems; resting 7 on sorry, 3 on assumptions)".
+Program: [h4-k4-cnew-cstar-sh-remainder.totum.py](h4-k4-cnew-cstar-sh-remainder.totum.py).
+`uv run totum` on it says "not finished (21 theorems; resting 7 on sorry, 3 on assumptions)".
 `--sorries` lists T-Taylor, T-Leibniz, T-flows, J-chart, J-multipole, S-nf and S-H, and nothing
 else. The three "on assumptions" are the `given` side conditions of the exact identities.
 
@@ -402,8 +402,8 @@ J-bracket and J-hbracket are now proved (sections 2, 3); J-weight is now derived
 **The obstruction.** Strict closure of this leaf is not attainable inside the repository, and the
 obstruction is precise, not a lack of effort:
 
-1. **T-Taylor, T-Leibniz, T-flows cannot be program-checked.** chemlean has no integrals and no
-   derivatives (its language is exact arithmetic), so no `*.chem.py` can carry Taylor's formula
+1. **T-Taylor, T-Leibniz, T-flows cannot be program-checked.** totum has no integrals and no
+   derivatives (its language is exact arithmetic), so no `*.totum.py` can carry Taylor's formula
    with integral remainder, the Leibniz product bound, or Liouville's theorem. They are textbook
    facts and the hand argument is the proof; the program names them. Any leaf of this project that
    needs a limit or an integral has the same obstacle (see H-ROUND3, k7, for the same point).
@@ -424,7 +424,7 @@ textbook and three cited. Nothing inside S-H is an open reduction, and no case o
 
 ## 10. The program, and the named steps
 
-Checked by chemlean (exact, no floats; 21 theorems, 14 without `sorry`):
+Checked by totum (exact, no floats; 21 theorems, 14 without `sorry`):
 
 - (8.3) for every `M, h1` and `rho, H, H+t > 0`; the exact expansion and derivative of `C*`
   (`the_exact_remainder_R_for_any_bracket_h1`,
@@ -452,8 +452,8 @@ the joins above. J-hbracket and the bracket weight rule are **not** `sorry`: the
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-cstar-sh-remainder.chem.py`: 21 theorems, 7 resting
+`uv run totum three_bodies/leaves/h4-k4-cnew-cstar-sh-remainder.totum.py`: 21 theorems, 7 resting
 on `sorry`, 3 on `given` assumptions; every other theorem passes, no false theorem. `--sorries`
 lists exactly T-Taylor, T-Leibniz, T-flows, J-chart, J-multipole, S-nf and S-H. `ruff check` and
-`ruff format --check` pass on this file. `--sorries` on `general_theorem.chem.py` was **not run**:
+`ruff format --check` pass on this file. `--sorries` on `general_theorem.totum.py` was **not run**:
 this leaf edits no file that program imports. A float run was not used.

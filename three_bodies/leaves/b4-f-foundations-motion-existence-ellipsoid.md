@@ -1,10 +1,10 @@
 # b4-f-foundations-motion-existence-ellipsoid
 
 Serves node F of [LEAF_B.md](../../LEAF_B.md) through the residual **f-foundations-r12** (the two
-dependency `sorry`s of `settled_by.chem.py`; audit `B-NONH-AUDIT.md` section 1, "r11-r14").
-Program: [b4-f-foundations-motion-existence-ellipsoid.chem.py](b4-f-foundations-motion-existence-ellipsoid.chem.py).
+dependency `sorry`s of `settled_by.totum.py`; audit `B-NONH-AUDIT.md` section 1, "r11-r14").
+Program: [b4-f-foundations-motion-existence-ellipsoid.totum.py](b4-f-foundations-motion-existence-ellipsoid.totum.py).
 
-`uv run chemlean FILE` exits 0 and says
+`uv run totum FILE` exits 0 and says
 `not finished (4 theorems; resting 1 on sorry, 3 on assumptions)`. `--sorries` lists **one** named
 `sorry`: `the_ellipsoid_bounds_hold_the_true_state_over_four_directions`, and the file marks it
 out of the parent's scope. The in-scope assembly,
@@ -20,17 +20,17 @@ The first pass reduced both `sorry`s to the conjunction of a three-direction the
 four-direction `sorry`, and called the four-direction true-state bound the one open step. That
 treats the four-direction clause as an obligation. It is not one.
 
-The parent chain the two `sorry`s feed is `general_theorem.chem.py` through
-`settled_by_proof.chem.py` and `any_start.chem.py`. **That chain is scoped to starts in up to three
+The parent chain the two `sorry`s feed is `general_theorem.totum.py` through
+`settled_by_proof.totum.py` and `any_start.totum.py`. **That chain is scoped to starts in up to three
 directions**, and the scope is written into the programs:
 
-* `any_start.chem.py:86` refuses any other start:
+* `any_start.totum.py:86` refuses any other start:
   `if len(start.places[0]) > 3: raise ChemError("a place has one, two, or three directions")`.
-* `settled_by_proof.chem.py:8`: "Take any exact start of three bodies, **in up to three
+* `settled_by_proof.totum.py:8`: "Take any exact start of three bodies, **in up to three
   directions**". Line 111 to 112: "**B** needs the state in up to three directions, as
   `for_ever_after` does. Starts in four directions can get A and C here, and **B is not shown for
   them**." The second `sorry` feeds exactly B.
-* `general_theorem.chem.py:3`: "any places apart from each other, and any velocities, **in up to
+* `general_theorem.totum.py:3`: "any places apart from each other, and any velocities, **in up to
   three directions**".
 
 So the four-direction clause is not an obligation of node F or of D. In the scope that matters, both
@@ -51,13 +51,13 @@ So the four-direction clause is not an obligation of node F or of D. In the scop
    and is the one `sorry` this leaf names.
 
 The isolation is even sharper than the scope statement. The parent's correctness file
-`settled_by_proof.chem.py` does **not** `use` `settled_by.chem.py` at all: it restates the small
+`settled_by_proof.totum.py` does **not** `use` `settled_by.totum.py` at all: it restates the small
 lemma it needs and `use`s only `tree_escapes_sooner`, `fact_the_motion_goes_on`, and
 `for_ever_cases`. So the two `settled_by` `sorry`s are not a logical dependency of the parent; they
 are referenced only by name, in docstrings, and run only as tests by `any_start`. And the theorem
 that would supply the true-state bound for three directions,
 `for_ever_step.one_step_keeps_the_bounds`, was called by **one** pre-existing file,
-`for_ever.chem.py:35`, which is loaded by no file (`grep -rn 'use("for_ever")'` finds none); this
+`for_ever.totum.py:35`, which is loaded by no file (`grep -rn 'use("for_ever")'` finds none); this
 leaf calls it too. The parent's files join to
 `for_ever_step` only in words, in their docstrings (`settled_by_proof:91`). So no other program on
 the path to D rests on the true-state bound theorem at all, let alone its four-direction form.
@@ -97,12 +97,12 @@ discharged in the parent's scope, by source theorems each of which `--sorries` r
 ## Run results, exactly
 
 ```
-$ uv run chemlean three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.chem.py
-three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.chem.py: not finished
+$ uv run totum three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.totum.py
+three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.totum.py: not finished
   (4 theorems; resting 1 on sorry, 3 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.chem.py
-three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.chem.py: not finished
+$ uv run totum --sorries three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.totum.py
+three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.totum.py: not finished
   (4 theorems; resting 1 on sorry, 3 on assumptions)
   ...:131: theorem 'the_ellipsoid_bounds_hold_the_true_state_over_four_directions'
     to show: out of the parent's scope: for starts in four directions or more, that the bounds of
@@ -115,14 +115,14 @@ The only `sorry` is the four-direction bound; the in-scope assembly is not liste
 The source programs, run for this leaf:
 
 ```
-fact_the_motion_goes_on.chem.py:          ok (3 theorems; resting 3 on assumptions)   no sorry
-fact_a_motion_in_four_directions.chem.py: ok (18 theorems; resting 15 on assumptions) no sorry
-for_ever_step.chem.py:                    ok (44 theorems; resting 39 on assumptions) no sorry
-tree_escapes_sooner.chem.py:              ok (13 theorems; resting 1 on agreement, 8 on assumptions)
+fact_the_motion_goes_on.totum.py:          ok (3 theorems; resting 3 on assumptions)   no sorry
+fact_a_motion_in_four_directions.totum.py: ok (18 theorems; resting 15 on assumptions) no sorry
+for_ever_step.totum.py:                    ok (44 theorems; resting 39 on assumptions) no sorry
+tree_escapes_sooner.totum.py:              ok (13 theorems; resting 1 on agreement, 8 on assumptions)
 ```
 
-`settled_by_proof.chem.py` (the file the parent actually uses): `ok (24 theorems; resting 21 on
-assumptions)` — no `sorry`. `fact_what_settled_by_rests_on.chem.py`: `not finished (2 theorems;
+`settled_by_proof.totum.py` (the file the parent actually uses): `ok (24 theorems; resting 21 on
+assumptions)` — no `sorry`. `fact_what_settled_by_rests_on.totum.py`: `not finished (2 theorems;
 resting 1 on sorry, 2 on assumptions)`, its only `sorry` being the four-direction true-state bound.
 That file is loaded by no file; it is a summary.
 
@@ -143,8 +143,8 @@ That file is loaded by no file; it is a summary.
 * **J5.** The `d`, `G`, `m_i`, and `V` of the source theorems are the numbers `settled_by` uses.
   The prover refuses a wrong unit but cannot see through a private unknown of another file.
 * **J6.** That the parent's scope is up to three directions. Read, not a theorem: the guard in
-  `any_start.chem.py:86`, the top of `settled_by_proof.chem.py`, the top of
-  `general_theorem.chem.py`, and `settled_by_proof:111` ("B is not shown for them"). This is the
+  `any_start.totum.py:86`, the top of `settled_by_proof.totum.py`, the top of
+  `general_theorem.totum.py`, and `settled_by_proof:111` ("B is not shown for them"). This is the
   join the first pass missed.
 * **J7.** That `for_ever_step.one_step_keeps_the_bounds` is the step of the `repeats` induction. No
   program connects them: `repeats` proves its claim about the free unknown `outside` on its own,
@@ -163,22 +163,22 @@ own header. They are why even the `sorry`-free parts are not strict closure.
 
 | Source | Status |
 | --- | --- |
-| `settled_by.chem.py` (header; the two `sorry`s, lines 623 to 670) | **read** |
-| `settled_by_proof.chem.py` (header and lines 75 to 113, 835; run) | **read** |
-| `any_start.chem.py` (header and the dimension guard, lines 79 to 90) | **read** |
-| `general_theorem.chem.py` (header; `what_is_left_is_open`; run) | **read** |
-| `fact_what_settled_by_rests_on.chem.py` (all) | **read** |
-| `fact_the_motion_goes_on.chem.py` (all) | **read** |
-| `fact_a_motion_in_four_directions.chem.py` (header and theorem list) | **read** |
-| `fact_a_leaver_in_four_directions.chem.py` (header, lines 1 to 30, theorem list) | **read** |
-| `for_ever_step.chem.py` (header, `one_step_keeps_the_bounds`, dimension remarks) | **read** |
-| `proof_of_the_ellipsoid.chem.py` (header, lines 1 to 14) | **read** |
-| `for_ever.chem.py` (header; `the_bounds_hold_after_any_number_of_steps`; users) | **read** |
-| `for_ever_time.chem.py` (header; `a_motion_ends_only_in_a_collision`; uses) | **read** |
-| `tree_escapes_sooner.chem.py` (`a_yes_of_leaves_sooner_lasts`; run) | **read** |
-| `three_body_ellipsoid.chem.py` (header; `_Run.__init__`, `_weigh`, `_sizes`; the 8-direction test) | **read** |
+| `settled_by.totum.py` (header; the two `sorry`s, lines 623 to 670) | **read** |
+| `settled_by_proof.totum.py` (header and lines 75 to 113, 835; run) | **read** |
+| `any_start.totum.py` (header and the dimension guard, lines 79 to 90) | **read** |
+| `general_theorem.totum.py` (header; `what_is_left_is_open`; run) | **read** |
+| `fact_what_settled_by_rests_on.totum.py` (all) | **read** |
+| `fact_the_motion_goes_on.totum.py` (all) | **read** |
+| `fact_a_motion_in_four_directions.totum.py` (header and theorem list) | **read** |
+| `fact_a_leaver_in_four_directions.totum.py` (header, lines 1 to 30, theorem list) | **read** |
+| `for_ever_step.totum.py` (header, `one_step_keeps_the_bounds`, dimension remarks) | **read** |
+| `proof_of_the_ellipsoid.totum.py` (header, lines 1 to 14) | **read** |
+| `for_ever.totum.py` (header; `the_bounds_hold_after_any_number_of_steps`; users) | **read** |
+| `for_ever_time.totum.py` (header; `a_motion_ends_only_in_a_collision`; uses) | **read** |
+| `tree_escapes_sooner.totum.py` (`a_yes_of_leaves_sooner_lasts`; run) | **read** |
+| `three_body_ellipsoid.totum.py` (header; `_Run.__init__`, `_weigh`, `_sizes`; the 8-direction test) | **read** |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/B-NONH-AUDIT.md` | **read** |
-| `docs/specs/language.md` (chemlean) | **read** |
+| `docs/specs/language.md` (totum) | **read** |
 | Picard-Lindelöf / Cauchy-Lipschitz | **quoted, not read.** The motion half does not use it: `fact_a_motion_exists` proves the one-step existence by Euler polygons and `settles`. The bound half does: `for_ever_step` takes "the motion goes on" for true and names this theorem, and this leaf uses `for_ever_step`. So the leaf rests on it as an assumption, through `for_ever_step`, not on a read source. |
 | Euler (1768), the polygon method | **quoted, from the header of `fact_a_motion_exists`, not read.** The proof is elementary. |
 | Painlevé (1895), the least-distance fact | **quoted, not read.** It is the `sorry` of `for_ever_time` (a different residual, r11), not of this leaf. |
@@ -191,7 +191,7 @@ Strict closure needs every step shown, no `sorry`, no join made only by reading,
 reduction. This leaf fails on:
 
 1. The four-direction true-state bound is a named `sorry`. It is out of the parent's scope, so it is
-   not an open reduction of the parent, but it is an unshown step of `settled_by.chem.py` as
+   not an open reduction of the parent, but it is an unshown step of `settled_by.totum.py` as
    written, and it is named rather than hidden. Closing it means writing a four-part analogue of
    `for_ever_step` and `proof_of_the_ellipsoid`; the constants are dimension-generic in content (the
    solver parameterises `directions`; `self.unit` carries a factor `directions`; there is an
@@ -209,7 +209,7 @@ states.
 
 ## Relation to the other leaves and to the parent
 
-* The parent `general_theorem.chem.py` is unchanged. This leaf adds no theorem to it and decides no
+* The parent `general_theorem.totum.py` is unchanged. This leaf adds no theorem to it and decides no
   rational start.
 * `fact_what_settled_by_rests_on` is not superseded; it is re-derived where it can be, and its one
   `sorry` is confirmed to be the four-direction true-state bound. Its

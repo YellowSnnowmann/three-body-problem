@@ -1,7 +1,7 @@
 # r3-k5: the tie sign from one convention
 
 Status: **proved-conditional** (kind: computation). Every algebraic step is shown and checked
-by [the program](r3-k5-tie-single-convention-derivation.chem.py) (14 theorems, no sorry).
+by [the program](r3-k5-tie-single-convention-derivation.totum.py) (14 theorems, no sorry).
 What is left are read joins (J1 to J4 below). The two readings that disagreed in round 2 are
 shown to be one sign counted from two sides, once the count n = k of J3 is granted. Without
 J3 the first-principles series (section 2) has n = k + 1 and the rows would cancel (section 5). With the formulas of notes 129 (3), (4) and
@@ -186,5 +186,5 @@ row-2 parity checks.
 
 Joins by reading: J1 to J4. Not shown: that the notes' rows really have `n = k` (J3), the
 `h` and `E` exponents (note 127), the Fourier coefficients' evenness beyond `S_+` real on
-Sigma. `chemlean --sorries` on this file lists nothing. I did not run it on
-`general_theorem.chem.py`, the full tests, or ruff, as instructed.
+Sigma. `totum --sorries` on this file lists nothing. I did not run it on
+`general_theorem.totum.py`, the full tests, or ruff, as instructed.

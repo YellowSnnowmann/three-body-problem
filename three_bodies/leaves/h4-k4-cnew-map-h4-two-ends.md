@@ -1,8 +1,8 @@
 # h4-k4-cnew-map-h4-two-ends
 
 Round 3 leaf, serves core k4-cnew. Kind: reduction (H4's transport role). First attempt by this agent.
-Program: [h4-k4-cnew-map-h4-two-ends.chem.py](h4-k4-cnew-map-h4-two-ends.chem.py).
-`uv run chemlean` on it says "not finished (27 theorems; resting 9 on sorry, 11 on assumptions)".
+Program: [h4-k4-cnew-map-h4-two-ends.totum.py](h4-k4-cnew-map-h4-two-ends.totum.py).
+`uv run totum` on it says "not finished (27 theorems; resting 9 on sorry, 11 on assumptions)".
 `--sorries` lists J-xi, J-multipole, J-conj, J-far, NF_SIZES, R1, CLASSIFICATION, IVT and Jordan,
 and nothing else.
 
@@ -295,8 +295,8 @@ be identified with `C*` a posteriori by uniqueness. This leaf reduces the pullba
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-map-h4-two-ends.chem.py`: 27 theorems, 9 `sorry`
+`uv run totum three_bodies/leaves/h4-k4-cnew-map-h4-two-ends.totum.py`: 27 theorems, 9 `sorry`
 (J-xi, J-multipole, J-conj, J-far, NF_SIZES, R1, CLASSIFICATION, IVT, Jordan). `--sorries` lists exactly
-these nine and nothing else. `general_theorem.chem.py --sorries` was not run: this leaf edits no file
+these nine and nothing else. `general_theorem.totum.py --sorries` was not run: this leaf edits no file
 that program imports. Ruff and the test suite were not run, as instructed. No float run is used; every
 number here is exact rational arithmetic in the program or a bound in the prose.

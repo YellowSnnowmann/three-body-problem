@@ -7,7 +7,7 @@ limiting-spin estimates, the certified prefix, the degenerate coefficients and d
 circular forced eccentricity, and computable separation on the equality face.
 
 **Status: reduced. Not closed.** `strict_closed = false`. This attempt does two things that
-the first attempt ([b6-focus-p-p3-a1](b6-focus-p-p3-a1.chem.py), read) did not:
+the first attempt ([b6-focus-p-p3-a1](b6-focus-p-p3-a1.totum.py), read) did not:
 
 1. **It reduces the whole floor to one scalar comparison.** With `a = a_inf`, `e = e_inf`,
    `S = |s_inf|^2` and `Sstar = m d (2 - d/a)`, the periapse `rho = a(1-e)` is at least `d`
@@ -22,7 +22,7 @@ the first attempt ([b6-focus-p-p3-a1](b6-focus-p-p3-a1.chem.py), read) did not:
    certificate problem, not a consistency problem), but it is not a consequence of the
    departure data alone.
 
-Program: [b6-focus-p-p3-a2.chem.py](b6-focus-p-p3-a2.chem.py). It proves 21 exact theorems
+Program: [b6-focus-p-p3-a2.totum.py](b6-focus-p-p3-a2.totum.py). It proves 21 exact theorems
 with **zero `sorry`**, `ok (21 theorems; resting 20 on assumptions)`. It proves no dynamical
 statement. The analytic inputs are named as blockers here, not hidden as steps.
 
@@ -54,10 +54,10 @@ statement. The analytic inputs are named as blockers here, not hidden as steps.
 | `b4-x-integration-p-node.md`, `b4-x-integration-fix-poq-assembly.md` | read in full |
 | `b4-a-admission-p2-separation-certificate.md`, `b4-a-admission-p3-limit-clearance-total.md` | read in full |
 | `p3-limit-binary-exists.md`, `p3-strict-limit-clearance.md`, `p3-limit-periapse-equality.md` | read in full |
-| `b6-focus-p-p3-a1.chem.py`, `b6-focus-p-p2-a1.md` | read |
+| `b6-focus-p-p3-a1.totum.py`, `b6-focus-p-p2-a1.md` | read |
 | `p1-certified-prefix.md` | header, status and sections 0 to 1 read |
 | `LEAF_B.md` (P and P3 rows), `CONTINUE.md` | read |
-| chemlean `docs/specs/language.md`, `every-case.md` | read |
+| totum `docs/specs/language.md`, `every-case.md` | read |
 | notes 15, 16, 101, 108, 132 | **not read**; enter only as the named hypotheses |
 | McGehee, BFM, GMPS, Pila-Wilkie, Post | **quoted, not read**; nothing rests on them |
 
@@ -217,16 +217,16 @@ genuine open content at the face.
 ## 5. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b6-focus-p-p3-a2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-p-p3-a2.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-p-p3-a2.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-p-p3-a2.chem.py
+uv run totum three_bodies/leaves/b6-focus-p-p3-a2.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-p-p3-a2.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-p-p3-a2.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-p-p3-a2.totum.py
 ```
 
 Results on 2026-12-13:
 
 ```text
-three_bodies/leaves/b6-focus-p-p3-a2.chem.py: ok (21 theorems; resting 20 on assumptions)
+three_bodies/leaves/b6-focus-p-p3-a2.totum.py: ok (21 theorems; resting 20 on assumptions)
 --sorries: no sorry
 ruff check: All checks passed!
 ruff format --check: 1 file already formatted
@@ -234,8 +234,8 @@ ruff format --check: 1 file already formatted
 
 The 20 "on assumptions" are the `given` hypotheses of the scalar theorems. One theorem
 (`the_next_coefficient_can_be_nonzero_when_the_leading_one_vanishes`) rests on nothing. Every
-checked number is an exact fraction; no float is used. No existing proof, no chemlean source
-and no `general_theorem.chem.py` was edited. `general_theorem.chem.py --sorries` was not run:
+checked number is an exact fraction; no float is used. No existing proof, no totum source
+and no `general_theorem.totum.py` was edited. `general_theorem.totum.py --sorries` was not run:
 it was not changed, and its sole `sorry` `what_is_left_is_open` is untouched.
 
 ## 6. What is shown, and what is not

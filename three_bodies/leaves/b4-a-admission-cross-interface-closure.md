@@ -6,7 +6,7 @@ dependency-checked ledger, with the refuted node statements corrected.
 
 **Status: reduced, and the ledger is complete.** This is an integration obligation, not a new
 hard core, and it is not finished. Every interface row is either (i) shown exactly in
-[b4-a-admission-cross-interface-closure.chem.py](b4-a-admission-cross-interface-closure.chem.py),
+[b4-a-admission-cross-interface-closure.totum.py](b4-a-admission-cross-interface-closure.totum.py),
 (ii) reduced to a named open leaf, or (iii) recorded as a refuted statement with its true
 replacement and the parent consequence (or a valid impossibility result). No node closes. No
 step below is a proof of the parent theorem `what_is_left_is_open`.
@@ -39,11 +39,11 @@ quantities of the named leaves. No program checks the joins:
 | `B-NONH-AUDIT.md` section 2 (a-admission, r1-r37) | read |
 | `leaves/README.md`, `leaves/ROUND2.md`, `CONTINUE.md` | read |
 | `a1`-`a7` leaves | read (statements; see the roster) |
-| `s1-far-gaps-and-pair-identity` (+.chem.py) | read in full |
+| `s1-far-gaps-and-pair-identity` (+.totum.py) | read in full |
 | `s1-degenerate-torque-and-high-eccentricity` | read |
 | `r2-g3-s2-switch-state-margin-decision` | read |
 | `c5-s2tail-B3-admission-uses-only-the-turn-state` | read |
-| `c5-s2tail-B4-trichotomy-with-pair-changes` (+.chem.py) | read in full |
+| `c5-s2tail-B4-trichotomy-with-pair-changes` (+.totum.py) | read in full |
 | `m2-band-transfer`, `m2-frozen-reduces-to-M1` | read |
 | `m1o-equal-mass-octupole-vanishing`, `m1o-trip-map-normal-form`, `m1o-trip-net-signed-invariant` | read |
 | `s2-switch-gate-all-levels` | read |
@@ -52,7 +52,7 @@ quantities of the named leaves. No program checks the joins:
 | notes 41, 87, 89, 92, 105, 107, 143 | read only where the leaf above says it read them |
 | GMPS, Chazy, McGehee, Herman, Pila-Wilkie, Julliard-Tosel, Hasse-Minkowski | quoted, **not read**. Nothing rests on any of them except through a leaf that says so by a named sorry. |
 
-No float run is used as proof. The `.chem.py` is exact.
+No float run is used as proof. The `.totum.py` is exact.
 
 ## The ledger
 
@@ -284,15 +284,15 @@ Every row of the "Open part" column. In the program, eight named sorries:
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-cross-interface-closure.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-cross-interface-closure.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-cross-interface-closure.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-cross-interface-closure.totum.py
 ```
 
 Result, recorded exactly:
 
-- `uv run chemlean`: `not finished (26 theorems; resting 8 on sorry, 10 on assumptions)`, no
+- `uv run totum`: `not finished (26 theorems; resting 8 on sorry, 10 on assumptions)`, no
   false claim.
 - `--sorries`: lists the 8 sorries named above; no other step rests on one. No float run.
 
-The general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no file
+The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no file
 there was changed. No node closes.

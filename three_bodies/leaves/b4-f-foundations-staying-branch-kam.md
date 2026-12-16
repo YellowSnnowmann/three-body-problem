@@ -2,31 +2,31 @@
 
 Residual **f-foundations-r13** (group f-foundations, node F2, D parent). The parent theorem is
 `some_livelier_motions_stay_too` in
-[`for_ever_staying.chem.py`](../for_ever_staying.chem.py) (lines 1309 to 1327), the "fenced in
+[`for_ever_staying.totum.py`](../for_ever_staying.totum.py) (lines 1309 to 1327), the "fenced in
 by a torus" branch, Theorem B2 of [note 4](../notes/4-can-staying-together-be-proved.md). That
 file has five named `sorry`s. This leaf states each as a precise lemma, proves the arithmetic and
 logical assembly that is in reach, corrects one stated hypothesis, and pins the one missing
 machine-checked input.
 
-Program: `b4-f-foundations-staying-branch-kam.chem.py`.
+Program: `b4-f-foundations-staying-branch-kam.totum.py`.
 
 **Status: reduced.** The five gaps are split into lemmas with exact hypotheses, and the parent is
 assembled from them. New this round: the *arithmetic* of the KAM inequality and of the
 start-inside step is proved in the program, on the repo's own exact stored numbers for B2; the
 file's stated rotation number is corrected; and the one missing machine-checked input is named
-precisely. The deep analytic input itself is still not in a chemlean program.
+precisely. The deep analytic input itself is still not in a totum program.
 `strict_closed = false`.
 
 ## Sources, and whether read
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/for_ever_staying.chem.py` | **read in full** (last round and this) |
+| `three_bodies/for_ever_staying.totum.py` | **read in full** (last round and this) |
 | `three_bodies/two_come_back.py`, `kam_b2_taylor.py` | header and the parts `two_come_back` uses; **not** line by line |
-| `three_bodies/for_ever_fence_kam.chem.py` | **read**: the FHL statement, `KamNumbers`, `what_the_kam_theorem_asks` |
-| `three_bodies/for_ever_fence_named.chem.py` | **read**: the mechanized sibling proof, `_rest`, `_farthest_miss`, `_second_number`, `_asked`, `the_start_is_inside` |
+| `three_bodies/for_ever_fence_kam.totum.py` | **read**: the FHL statement, `KamNumbers`, `what_the_kam_theorem_asks` |
+| `three_bodies/for_ever_fence_named.totum.py` | **read**: the mechanized sibling proof, `_rest`, `_farthest_miss`, `_second_number`, `_asked`, `the_start_is_inside` |
 | `three_bodies/kam_b2_map.py` | **read**; `--rotation` **re-run this round** (float evidence) |
-| `three_bodies/b2_inside.chem.py`, `b2_section.chem.py`, `b2_iteration.chem.py` | **read**; **run this round**, all pass |
+| `three_bodies/b2_inside.totum.py`, `b2_section.totum.py`, `b2_iteration.totum.py` | **read**; **run this round**, all pass |
 | `three_bodies/data/kam_b2_answer.json`, `data/kam_b2_curve.json` | **read**: the exact stored numbers used below |
 | `notes/4`, `notes/9`, `notes/22` | **read in full** |
 | Figueras, Haro, Luque, arXiv:1601.00084, Theorem 2.5 | **read** (statement, H1-H5, (23), Remark 2.7, section 5.6, (108)-(109)) |
@@ -104,7 +104,7 @@ derivatives of `P` are bounded there by the `KamNumbers` the theorem asks for.
 
 **Status: open, script data.** Note 9 section 6 ran the computation for B2 and stored the exact
 output in `data/kam_b2_answer.json` (`miss = 1.8428...e-23`). The scripts are research code and no
-chemlean program reruns them. **The `w` the old file states (0.28976) is wrong (section 3).**
+totum program reruns them. **The `w` the old file states (0.28976) is wrong (section 3).**
 
 ### G3. The KAM theorem and its inputs (line 1271)
 
@@ -124,7 +124,7 @@ not re-proved and the constants are not transcribed (the program uses the form
 H5 is `the_golden_share_is_diophantine` with `gamma = 1/4`, `tau = 1` (proved in the program).
 **The arithmetic of (23), on the exact stored numbers, is proved in the program this round**
 (`the_stored_b2_kam_numbers_clear_the_inequality`: `dist > 0`, `asked = 0.2306 < 1`). What is not
-in a chemlean program is the bound on `P` over complex discs, H1's `c_DF`, `c_D2F` (section 4).
+in a totum program is the bound on `P` over complex discs, H1's `c_DF`, `c_D2F` (section 4).
 
 ### G4. The start is inside (line 1282)
 
@@ -192,13 +192,13 @@ states.
 The repo already closes a **sibling** start the same way `for_ever_staying` tries to.
 `for_ever_fence_named.one_start_never_parts` is a mechanized proof for the start whose third moves
 at `1/10` (a different energy, `H = -0.9173` against B2's `-0.8620`). Its single shown-except-cited
-step is the FHL theorem; every other number is computed inside a chemlean program (`_rest`,
+step is the FHL theorem; every other number is computed inside a totum program (`_rest`,
 `_farthest_miss`, `_second_number`, `_asked`), resting on the Gronwall bound `_tube` in `_tube`'s
 own file. **For B2 that bound fails.** Note 9 section 4 records that `_tube` stops at about a tenth
 of B2's size: the nonlinear pull is quadratic (`~6 eps^2`), while the Gronwall bound lets it grow,
 so it runs off before a turn at B2's radius. Note 9 section 6 replaced `_tube` with Taylor models
 over 20 complex discs and got the numbers now stored in `data/kam_b2_answer.json` -- but those are
-research scripts (`kam_b2_taylor.py`, `kam_b2_fence.py`, `kam_b2_curve.py`), and no chemlean
+research scripts (`kam_b2_taylor.py`, `kam_b2_fence.py`, `kam_b2_curve.py`), and no totum
 program reruns them.
 
 So the missing machine-checked input, relative to the sibling's status, is **a bound on the return
@@ -213,8 +213,8 @@ theorem gives the invariant curve.
 [Note 22](../notes/22-b2-barrier.md) proves `121/280 < every mutual distance < 242/35` for B2 by a
 Newton correction of the trial curve, with **no KAM theorem as a premise**, and a topology
 argument that the resulting invariant torus separates. Its iteration is given in full (sections 4
-and 5), and the scalar parts are mechanized in `b2_section.chem.py`, `b2_iteration.chem.py`,
-`b2_inside.chem.py` (all **run this round**, all pass; `b2_inside` proves `J0 < 9/10`). The
+and 5), and the scalar parts are mechanized in `b2_section.totum.py`, `b2_iteration.totum.py`,
+`b2_inside.totum.py` (all **run this round**, all pass; `b2_inside` proves `J0 < 9/10`). The
 integrator and enclosure parts are scripts (`b2_barrier.py`, `kam_b2_taylor.py`), and note 22 says
 "there is no independent proof checker for the whole argument". It is the closest thing to a
 closure of this branch and is recorded as an alternative, not used.
@@ -268,13 +268,13 @@ arithmetic on the stored data), `the_b2_start_lies_inside_the_curve` (the start-
 
 **Quoted, not read.** Munkres sections 62 and 63 (Jordan and Brouwer).
 
-**Open.** G1 (independent). L2a and L2b (script data, not in a chemlean program). L3b (the
+**Open.** G1 (independent). L2a and L2b (script data, not in a totum program). L3b (the
 complex-disc bound on `P`, the pinned obstruction). The stored curve floors for G4. The
 `two_come_back` joins. The FHL theorem and the two textbook facts.
 
 ## 8. The program and its checks
 
-`uv run chemlean three_bodies/leaves/b4-f-foundations-staying-branch-kam.chem.py` reports:
+`uv run totum three_bodies/leaves/b4-f-foundations-staying-branch-kam.totum.py` reports:
 
 ```text
 not finished (24 theorems; resting 13 on sorry, 6 on assumptions)
@@ -308,10 +308,10 @@ the_two_come_back_region_is_the_section_map            (read join)
 `--evidence` shows `the_stored_b2_kam_numbers_clear_the_inequality` and
 `the_b2_start_lies_inside_the_curve` rest on nothing but their own numbers. `ruff check` and
 `ruff format --check` pass. Full checks (repo ruff, pytest, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge.
+`general_theorem.totum.py`) belong to the final judge.
 
 The program is self-contained. It uses no other program, no float, and does not touch
-`for_ever_staying.chem.py`.
+`for_ever_staying.totum.py`.
 
 ## 9. Residual f-foundations-r13 after this leaf
 
@@ -322,7 +322,7 @@ The program is self-contained. It uses no other program, no float, and does not 
   `1/4` is proved.
 - The single missing machine-checked input is pinned: the complex-disc bound on `P` (the analogue
   of `_tube`), which `_tube` gives for the sibling start and cannot for B2.
-- Still open: that bound in a chemlean program, the two textbook topology facts, the
+- Still open: that bound in a totum program, the two textbook topology facts, the
   `two_come_back` joins, and G1 (independent).
 - Note 22's Newton route is the nearest alternative and should be checked independently before it
   is used to close the branch.

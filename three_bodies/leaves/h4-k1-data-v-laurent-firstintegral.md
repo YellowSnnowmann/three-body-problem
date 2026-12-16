@@ -1,7 +1,7 @@
 # H4 k1-data: the reduced action `v`, the two-power loss, and the actual weight-six generator
 
 Lemma `h4-k1-data-v-laurent-firstintegral`. Program:
-[h4-k1-data-v-laurent-firstintegral.chem.py](h4-k1-data-v-laurent-firstintegral.chem.py).
+[h4-k1-data-v-laurent-firstintegral.totum.py](h4-k1-data-v-laurent-firstintegral.totum.py).
 
 **Status: the literal lemma is proved; the *rescue* it was meant to support is refuted, and
 the refutation is carried through to the parent contract. Node H is not closed.** The program
@@ -401,14 +401,14 @@ the *weight-6 realisation* (the normal form) taken on the sorry.
 ## 10. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k1-data-v-laurent-firstintegral.chem.py
+uv run totum three_bodies/leaves/h4-k1-data-v-laurent-firstintegral.totum.py
   exact Laurent form: {-3: Fraction(1, 2), -1: Fraction(-1, 2)}
   v bracket at order 6: {4: Fraction(3, 16), 6: Fraction(-1, 16)}
   quadrupole coefficient (unnormalised): -52/225
   invariant fixed by averaging, not killed; the two powers are retained
   …: not finished (17 theorems; resting 1 on sorry)
 
-uv run chemlean --sorries …   →  H21-NORMAL-FORM  (one sorry, named above)
+uv run totum --sorries …   →  H21-NORMAL-FORM  (one sorry, named above)
 
 uv run ruff check …           →  All checks passed!
 uv run ruff format --check …  →  1 file already formatted

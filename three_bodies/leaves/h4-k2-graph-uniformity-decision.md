@@ -3,7 +3,7 @@
 Leaf `h4-k2-graph-uniformity-decision`, kind impossibility / decision. It serves the
 core k2-graph (half (I), the invariant graph) of [LEAF_B.md](../../LEAF_B.md) section
 H, on the shrinking band `exp(-a/p^3) <= d <= d0` of notes 184 and 185. Program:
-[h4-k2-graph-uniformity-decision.chem.py](h4-k2-graph-uniformity-decision.chem.py).
+[h4-k2-graph-uniformity-decision.totum.py](h4-k2-graph-uniformity-decision.totum.py).
 Round 6: a rewrite of the round-5 decision. The impossibility half is a single
 explicit-exponent computation whose scalar arithmetic the program checks (the
 exponent identity itself is the hand join J-EXPONENT); the decision is an
@@ -381,10 +381,10 @@ task's anticipated growing-exponent witness does not exist.
 **Two sibling programs fail, and the reader must not take their text as checked.**
 In `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-* `h4-k2-graph-graph-transform.chem.py` line 127 — `cannot show 'p^65 - p^65 d^65 >=
-  0'` (true for `0 < d < 1`; a chemlean step the program omits). This is the program
+* `h4-k2-graph-graph-transform.totum.py` line 127 — `cannot show 'p^65 - p^65 d^65 >=
+  0'` (true for `0 < d < 1`; a totum step the program omits). This is the program
   that would verify A1 to A6 in note 185's `eps^12` chart, i.e. Theorem 2's chart rows.
-* `h4-k2-graph-centered-twist.chem.py` line 463 — the theorem
+* `h4-k2-graph-centered-twist.totum.py` line 463 — the theorem
   `the_two_fast_divided_rows_have_rates_two_three_and_the_octupole_shift` is **false**;
   and line 603 — the four slow-circle means check fails. This is the program behind
   R1's `xi^3` seed.
@@ -484,10 +484,10 @@ alternative).
 
 ## 11. Run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-uniformity-decision.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-uniformity-decision.chem.py
-    uv run ruff check three_bodies/leaves/h4-k2-graph-uniformity-decision.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k2-graph-uniformity-decision.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-uniformity-decision.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-uniformity-decision.totum.py
+    uv run ruff check three_bodies/leaves/h4-k2-graph-uniformity-decision.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k2-graph-uniformity-decision.totum.py
 
 Exact outputs:
 

@@ -1,7 +1,7 @@
 # h7-shared-2-h-j-avg-a2: the zero mean of `J`, independently rechecked
 
 Shared join **H-J-AVG** (an analytic rule: two elementary cosine integrals and monotonicity of the
-average, not a chemlean rule). This is independent attempt 2 of 3 for the last remaining shared
+average, not a totum rule). This is independent attempt 2 of 3 for the last remaining shared
 join. It re-derives, without reading any step from the first proof, the exact statement
 
     int_0^{2 pi} cos 2(lam_0 + A) dlam_0 = 0,     int_0^{2 pi} cos 2 lam_0 dlam_0 = 0,
@@ -21,12 +21,12 @@ shown. There is no `sorry`, no join made only by reading, no open reduction, and
 An adversarial counterexample search (section 1) found no counterexample under the statement's
 hypotheses; it did find exact counterexamples to two readings that drop a hypothesis, and those
 hypotheses are the consumer's own inputs. The proof rests on the elementary-calculus base K1 to K5
-of Appendix B, which chemlean cannot check (it has no integral). By [H-CLOSURE](H-CLOSURE.md) that
+of Appendix B, which totum cannot check (it has no integral). By [H-CLOSURE](H-CLOSURE.md) that
 is the same bar the prior proof records, so `strict_closed = false`; the residual is that base,
 not a missing argument.
 
-Program [h7-shared-2-h-j-avg-a2.chem.py](h7-shared-2-h-j-avg-a2.chem.py): `uv run chemlean` says
-`ok (7 theorems; resting 4 on assumptions)`; `uv run chemlean --sorries` lists no sorry;
+Program [h7-shared-2-h-j-avg-a2.totum.py](h7-shared-2-h-j-avg-a2.totum.py): `uv run totum` says
+`ok (7 theorems; resting 4 on assumptions)`; `uv run totum --sorries` lists no sorry;
 `uv run ruff check` and `uv run ruff format --check` on it both pass. The "assumptions" are the
 antecedents of four `with given(...)` implications, not unproved steps.
 
@@ -233,17 +233,17 @@ No other consumer is listed, and no consumer statement is changed.
 * [h4-k4-cnew-physical-per-circuit-impossible.md](h4-k4-cnew-physical-per-circuit-impossible.md):
   **read**, sections 2, 3 and 7 (equations (2.1), (2.2), (2.3), (7.1)), and the joins list
   (J-NFLAM, J-TRIG). This is the task source ("section 7") and the consumer.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read**, `the_average_increment_is_p2_Lambda_s_plus_error`,
   `a_negative_average_forces_a_negative_increment`, and the docstrings naming the average step.
-* [h6-shared-join-37-h-j-avg.md](h6-shared-join-37-h-j-avg.md) and its `.chem.py`: **read in
+* [h6-shared-join-37-h-j-avg.md](h6-shared-join-37-h-j-avg.md) and its `.totum.py`: **read in
   full**, as the prior proof and review target. Its conclusion agrees with this file. Its route
   through antiderivatives and the fundamental theorem is different and is not used; its program's
   grid checks are not used as proof here.
 * [SHARED-JOIN-AUDIT.md](SHARED-JOIN-AUDIT.md): **read**; join 37 is not in the strict list, so the
   recheck was still owed.
 * [H-CLOSURE.md](H-CLOSURE.md): **read**, the strict closure rule, for the status.
-* chemlean's `docs/specs/language.md`, the entries for `@theorem`, `turn`, `unknown`, `given`,
+* totum's `docs/specs/language.md`, the entries for `@theorem`, `turn`, `unknown`, `given`,
   `show`: **read** before writing the program.
 
 No paper or textbook is quoted. No float run is used as evidence; the hand counterexamples E1 and
@@ -287,7 +287,7 @@ and not machine-checked; that is the one reason the file is not strictly closed 
 
 ## C. What the program checks
 
-[h7-shared-2-h-j-avg-a2.chem.py](h7-shared-2-h-j-avg-a2.chem.py) is exact throughout, no float as
+[h7-shared-2-h-j-avg-a2.totum.py](h7-shared-2-h-j-avg-a2.totum.py) is exact throughout, no float as
 proof, no `sorry`, no new read join. It checks:
 
 * `the_half_turn_negates_the_cosine`: `cos(x + pi) = -cos x` at exact rational turns, the K2
@@ -306,7 +306,7 @@ proof, no `sorry`, no new read join. It checks:
 * `the_average_sign_forcing_collects_the_steps`: the combination at the consumer's level.
 
 It does not check the integral `int_0^{2 pi} cos 2(lam + A) dlam = 0`, the passage from a finite
-sum to the integral, the Darboux monotonicity, or translation invariance: chemlean has no
-integral. Those are Appendix A on base K1 to K5. No new chemlean proof rule is needed or used;
-every machine-checked step is a `show` on exact algebra or an exact `turn` value, and chemlean is
+sum to the integral, the Darboux monotonicity, or translation invariance: totum has no
+integral. Those are Appendix A on base K1 to K5. No new totum proof rule is needed or used;
+every machine-checked step is a `show` on exact algebra or an exact `turn` value, and totum is
 not edited.

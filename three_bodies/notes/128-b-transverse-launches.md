@@ -29,7 +29,7 @@ I read notes 122, [124](124-b-prime-clock.md),
 here. I use elementary analytic continuation of linear
 ordinary differential equations. The residue argument,
 the proof with complex continuation and the use of the
-descent are by hand. [Chemlean](../b_even_sums.chem.py)
+descent are by hand. [Totum](../b_even_sums.totum.py)
 checks scalar identities for the parabolic parametrization.
 
 ## 1. The formal obstruction

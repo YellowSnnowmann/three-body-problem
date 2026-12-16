@@ -1,6 +1,6 @@
 # r2-g1-drift-hyperbolic-and-no-return: hyperbolic and zero-energy outer legs, and TAIL
 
-Serves g1-drift. Kind new-math. Program: `r2-g1-drift-hyperbolic-and-no-return.chem.py`.
+Serves g1-drift. Kind new-math. Program: `r2-g1-drift-hyperbolic-and-no-return.totum.py`.
 
 **Status: proved-conditional.** For an **exact Kepler outer arc** with outer energy `>= 0`
 (zero energy and hyperbolic, any launch radial speed `v0 >= 0`, any angular momentum) every
@@ -32,7 +32,7 @@ Joins that no program checks:
    `analysis_steps_without_V`.
 5. The float run (section 8) is evidence, not proof.
 
-`uv run chemlean` on the file: 11 theorems, 9 not resting on sorry, 2 resting on sorry.
+`uv run totum` on the file: 11 theorems, 9 not resting on sorry, 2 resting on sorry.
 `--sorries` lists exactly two: `analysis_steps_without_V` and `true_outer_arc_perturbation_join`.
 
 ## 1. What was asked, and what is ill-posed

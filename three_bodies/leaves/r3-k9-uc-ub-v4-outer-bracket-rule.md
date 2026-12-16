@@ -1,7 +1,7 @@
 # r3: rule V4 (the outer bracket rule) for the order-seven row on U_b
 
-Program: [r3-k9-uc-ub-v4-outer-bracket-rule.chem.py](r3-k9-uc-ub-v4-outer-bracket-rule.chem.py)
-(15 theorems, 8 asserts, **no `sorry`**; `uv run chemlean` says "ok (8 assertions, 15 theorems;
+Program: [r3-k9-uc-ub-v4-outer-bracket-rule.totum.py](r3-k9-uc-ub-v4-outer-bracket-rule.totum.py)
+(15 theorems, 8 asserts, **no `sorry`**; `uv run totum` says "ok (8 assertions, 15 theorems;
 resting 11 on assumptions)", and `--sorries` on the file lists nothing.)
 
 **Status: proved, conditional on the joins by reading R1 to R5 below.** No step is a `sorry`.
@@ -12,12 +12,12 @@ written out in full here.
 This is the second pass. The first pass rested on one named `sorry`, the "tree model" (its M1
 and M2). This pass splits that model into smaller pieces and shows each one:
 
-* "V enters only through f B" is now **proved** (Jacobi coordinates, in chemlean, sec 3.1).
+* "V enters only through f B" is now **proved** (Jacobi coordinates, in totum, sec 3.1).
 * "Velocity-free inputs give velocity-free outputs" is a short hand lemma (S2, sec 3.3).
 * "Each Z0 factor holds an f B or a tide" is sharpened and proved by hand: the only tide-free
   terms of Z0 are f B itself, and every low generator holds a tide (S3, sec 3.4).
 * The chain shape of a contribution is derived by hand from the chi equation of 129 (sec 3.5).
-* For the a > 0 row, "G_sigma has no zero at u = +-i" is now **proved** in chemlean from
+* For the a > 0 row, "G_sigma has no zero at u = +-i" is now **proved** in totum from
   n l != 0 and Y.V = 0 (sec 4). The first pass only quoted 187 for it.
 
 The task's wording of V4 is slightly off (sec 1). No counterexample row exists.
@@ -89,7 +89,7 @@ So Delta >= 8. The program checks the same by enumeration, and finds the first s
 
 ## 3. Proof of (B)
 
-### 3.1 The tides do not hold V, and the bracket splits (chemlean)
+### 3.1 The tides do not hold V, and the bracket splits (totum)
 
 Put the centre of mass at rest, q = x2 - x1, Y = x3 - (alpha x1 + gamma x2), and u, V the same
 combinations of the velocities.
@@ -108,7 +108,7 @@ combinations of the velocities.
 So the only term of H that depends on V is f B. This was join M1 of the first pass. It is now
 shown, given R3.
 
-### 3.2 Lemma S1 (algebra, chemlean)
+### 3.2 Lemma S1 (algebra, totum)
 
 {F,G}_o = (K/c) sum_i (dF/dY_i dG/dV_i - dF/dV_i dG/dY_i). If neither F nor G depends on V,
 each summand has a zero factor, so {F,G}_o = 0
@@ -164,7 +164,7 @@ of H1 at frequency sigma p, then n_div divisions, each followed by one bracket {
 low generators. By S3 each low generator holds a tide, and that tide is outside T_init, so it
 counts in b.
 
-### 3.6 Counting (chemlean)
+### 3.6 Counting (totum)
 
 Let Ji, Jz, Jr be the f B leaves inside T_init, inside the Z0 factors of the chain, and
 elsewhere; bz, br the tides inside the Z0 factors and elsewhere outside T_init. Then
@@ -258,7 +258,7 @@ in S2, or a series not of the form R1. Neither occurs in 129 as read.
 seventh-pole program (even, only for b >= 1) is not defined in the notes I read; it only adds
 cost, so it changes nothing here.
 
-**Checks run.** `uv run chemlean` on the program: "ok (8 assertions, 15 theorems; resting 11 on
+**Checks run.** `uv run totum` on the program: "ok (8 assertions, 15 theorems; resting 11 on
 assumptions)". `--sorries` on the program lists nothing. `--sorries` on
-`general_theorem.chem.py` (unchanged by this leaf) lists one sorry, `what_is_left_is_open`
+`general_theorem.totum.py` (unchanged by this leaf) lists one sorry, `what_is_left_is_open`
 (line 328). The test suite and ruff were not run.

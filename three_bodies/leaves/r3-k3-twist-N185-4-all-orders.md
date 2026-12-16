@@ -1,7 +1,7 @@
 # r3-k3: N185-4, the energy root `e = e0 + p^4 W^3 g`, to all orders
 
 Lemma `r3-k3-twist-N185-4-all-orders` (serves k3-twist, kind new-math).
-Checks: [r3-k3-twist-N185-4-all-orders.chem.py](r3-k3-twist-N185-4-all-orders.chem.py)
+Checks: [r3-k3-twist-N185-4-all-orders.totum.py](r3-k3-twist-N185-4-all-orders.totum.py)
 (16 theorems; 15 pass on their stated assumptions, 1 rests on `sorry`, 4 named sorries).
 
 **Status: proved-conditional (adversarial check: sound with one wording fix in section 6).** The statement holds, after two small corrections (section 7),
@@ -274,8 +274,8 @@ and the `t < 0` part that h62 left open is now covered.
 | "equivalent" | corrected: "implies" |
 | range of `t`; no `p`-derivatives | corrected |
 
-Runs: `uv run chemlean three_bodies/leaves/r3-k3-twist-N185-4-all-orders.chem.py` gives
+Runs: `uv run totum three_bodies/leaves/r3-k3-twist-N185-4-all-orders.totum.py` gives
 "not finished (16 theorems; resting 1 on sorry, 15 on assumptions)". The 15 are proofs from their
 stated assumptions. `--sorries` lists four: U-A, CHART, IFT, FLOW. No float run. I did not run
-the test suite or ruff, as instructed, nor `--sorries` on `general_theorem.chem.py`. No file
+the test suite or ruff, as instructed, nor `--sorries` on `general_theorem.totum.py`. No file
 other than these two was written.

@@ -7,7 +7,7 @@ certified and at which P2/P3 are checkable.*
 **Status: refuted as stated; the corrected conditional form is reduced to three named inputs.**
 `strict_closed = false`.
 
-Program: [the checks](b6-focus-p-p1-a1.chem.py) (`uv run chemlean` prints
+Program: [the checks](b6-focus-p-p1-a1.totum.py) (`uv run totum` prints
 `ok (22 theorems; resting 16 on assumptions)`, and `--sorries` the same, **no sorry**).
 
 What this attempt adds.
@@ -57,7 +57,7 @@ What this attempt adds.
 | [p1-certified-prefix](p1-certified-prefix.md), [p1-effective-section](p1-effective-section.md), [b4-p-parabolic-a5-section-admissibility-and-critical-shot](b4-p-parabolic-a5-section-admissibility-and-critical-shot.md) | **read in full** |
 | [b4-p-parabolic-a4-effective-section-constants](b4-p-parabolic-a4-effective-section-constants.md) | **read**: header, sections 5 to 7 |
 | [b4-p-parabolic-a6-section-size-lower-bound](b4-p-parabolic-a6-section-size-lower-bound.md) | **read**: header, sections 9 and 10 |
-| `chemlean/docs/specs/language.md` | **read**, sections 1 and the proof-construct table |
+| `totum/docs/specs/language.md` | **read**, sections 1 and the proof-construct table |
 | notes 15, 16 (HS, HT, HU, H16(f)) | **not read**; used through the sibling leaves |
 | McGehee, BFM, GMPS, Herman, Chazy, Baldoma-Fontich-Martin, Pila-Wilkie | **quoted, not read**; nothing here rests on them |
 
@@ -223,7 +223,7 @@ mean-value Taylor model. The program checks the final target: if `w_0 <= delta/(
 remainder term `<= delta/(64 G)`, then `w_N <= delta/32`.
 
 This closes the "gap" of P1 4.5 in the following precise sense: the *scheme* now has a proved
-width recursion and no hidden wrapping term. It does not make the statement a chemlean theorem;
+width recursion and no hidden wrapping term. It does not make the statement a totum theorem;
 the analysis is a hand proof modulo Taylor's theorem and Gronwall.
 
 ### 3.4 Margins, and why every step passes
@@ -255,7 +255,7 @@ certifies the true gap above `d`. Completeness used only the explicit `h*` above
 even at a close pass (it shrinks with `d` like `d^2`, but is positive). Regularisation keeps the
 step count from growing like `1/d^2`; it is an efficiency device, not a soundness or existence
 requirement. Hence `spatial_kustaanheimo_stiefel_identities` is not needed by the child. (The
-planar Levi-Civita algebra is checked elsewhere, `s2-validated-segment-floor.chem.py`; it is not
+planar Levi-Civita algebra is checked elsewhere, `s2-validated-segment-floor.totum.py`; it is not
 used here either.)
 
 ## 4. The effective section and the critical shot
@@ -266,7 +266,7 @@ it.
 * **Effective section constants.** a4 proves the neighbourhood-segment lemma r9 by exact algebra
   (no mean value theorem), up to its reading step J8 (an actual state to the scalars `eps, h`),
   and reduces r8 (Kepler variation bounds) and r10 (transport with `B`) to two single hand-proved
-  comparison principles, each shown outside chemlean's rules. a6 replaces the crude
+  comparison principles, each shown outside totum's rules. a6 replaces the crude
   `B = exp(4 pi kappa^2/h1^3)` by a polynomial `B` through the closed-form orbit chart, conditional
   on its three named classical sorries (the Kepler solution, the chart derivative, the spatial
   reduction). So the "exponential domination" is a quantitative artifact, not a blocker: either
@@ -346,27 +346,27 @@ hard core of the parent.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b6-focus-p-p1-a1.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-p-p1-a1.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-p-p1-a1.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-p-p1-a1.chem.py
+uv run totum three_bodies/leaves/b6-focus-p-p1-a1.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-p-p1-a1.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-p-p1-a1.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-p-p1-a1.totum.py
 ```
 
 Results (run 2026-12-13 in this worktree):
 
 ```text
-b6-focus-p-p1-a1.chem.py: ok (22 theorems; resting 16 on assumptions)
-b6-focus-p-p1-a1.chem.py: ok (22 theorems; resting 16 on assumptions)
+b6-focus-p-p1-a1.totum.py: ok (22 theorems; resting 16 on assumptions)
+b6-focus-p-p1-a1.totum.py: ok (22 theorems; resting 16 on assumptions)
 All checks passed!
 1 file already formatted
 ```
 
 `--sorries` lists **no sorry**: there are no `sorry(` calls in the program. The 16 "on
 assumptions" are the `given(...)` hypotheses of the scalar theorems, not missing steps. The
-analysis of sections 3 to 5 is hand-proved and not machine-checked, as chemlean has no rule for
+analysis of sections 3 to 5 is hand-proved and not machine-checked, as totum has no rule for
 differentiation, integration, Banach's theorem or Taylor's theorem.
 
-`general_theorem.chem.py --sorries` was **not** run: no file it depends on changed, and this leaf
+`general_theorem.totum.py --sorries` was **not** run: no file it depends on changed, and this leaf
 edits nothing outside its own two files. `uv run pytest` and whole-tree ruff were not run, per the
 task's scope.
 

@@ -3,7 +3,7 @@
 The parabolic parametrization, the scalar formula for M and M', the
 improper-integral tail bound, and M(0)=M(pi)=0 by reflection and time
 reversal are hand joins from notes 24 and 31 section 5.
-The finite integrals use outward integer intervals and chemlean's
+The finite integrals use outward integer intervals and totum's
 sine and cosine bounds. Together with the hand joins these cover all
 phases in [0, pi] and give three simple zeros on that half-period.
 """
@@ -16,7 +16,7 @@ from itertools import pairwise
 
 from b_flyby import _H, _UNIT, _box, _Interval, _waves
 from b_return_code import _exact_fraction
-from chemlean import cos, pi, quantity, sin
+from totum import cos, pi, quantity, sin
 
 _H2 = _box(_H**2, _H**2)
 _H2_HALF = _box(_H**2 / 2, _H**2 / 2)

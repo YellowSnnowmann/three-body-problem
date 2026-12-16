@@ -25,7 +25,7 @@ I read the clock and prime arguments of [notes 122](122-b-eccentric-clock.md),
 126, [127](127-b-even-residue.md) and [128](128-b-transverse-launches.md).
 No outside source is used. The denominator count, symmetry,
 formal series argument and joins to the descent are by hand.
-[Chemlean](../b_axis_log.chem.py) checks scalar identities and
+[Totum](../b_axis_log.totum.py) checks scalar identities and
 determinants. The [response test](../../tests/test_b_axis_response.py)
 checks finite Kepler derivatives with exact fractions. Neither
 checks the general normal form calculation.

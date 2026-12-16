@@ -5,8 +5,10 @@ Serves node A of `LEAF_B.md`. Kind: textbook, with a short hand proof written ou
 ## Joins made by reading, and sources
 
 - **Hand joins (no program checks them).**
-  1. The correctness proof of section 4 for every tower. The chem file holds it as the named
-     sorry `the_decision_is_correct_for_every_tower`.
+  1. The correctness proof of section 4 for every tower. The chem file holds its induction as
+     the named sorry `the_induction_over_the_levels`. The sign rule of section 3 is checked
+     there for all reals x, y and every s > 0 (`the_sign_rule_is_right_at_one_level`, 2026-12-16):
+     each `if` takes cases, so the nine paths cover every case.
   2. `E_in` lies in `Q(r_12)`, `L_in^2` is rational, and `e^2 = 1 + 2 E L^2 / (mu k^2)` is the
      squared length of the Laplace-Runge-Lenz vector, so `e^2 >= 0` for real data. These are
      read from the repo notes. The procedure does not need the last one: it tests the sign of
@@ -191,7 +193,8 @@ certificates; those are other leaves.
 
 - The bit size of the numerators and denominators. The procedure is exact in any case. A bound
   would be a separate leaf and is not claimed here.
-- Machine proof of section 4. It is the named sorry. `--sorries` lists one gap and nothing else.
+- Machine proof of the induction of section 4. It is the named sorry. `--sorries` lists one gap
+  and nothing else. The step it applies, the table of section 3, is checked.
 - Floats play no part in any claim.
 
 ## 7. Route (b), only named
@@ -203,8 +206,8 @@ Bochnak-Coste-Roy). **Not read here and not used.** Route (a) above needs no out
 ## 8. Run
 
 ```sh
-uv run chemlean three_bodies/leaves/a4-sign-tower.chem.py
-uv run chemlean --sorries three_bodies/leaves/a4-sign-tower.chem.py
+uv run totum three_bodies/leaves/a4-sign-tower.totum.py
+uv run totum --sorries three_bodies/leaves/a4-sign-tower.totum.py
 ```
 
 The first prints the sign table. The second lists one sorry,

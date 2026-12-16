@@ -1,8 +1,8 @@
 # b4-s2-tail-b4-finite-m0-ledger-join: trip facts, the total M0 engine, and the rewritten ledger
 
 Node b4-s2-tail, group s2-tail (S2 compact encounters and infinite tails). Integration, tractability
-3/5. Program: `b4-s2-tail-b4-finite-m0-ledger-join.chem.py`
-(`uv run chemlean FILE`, then `--sorries`; 19 theorems, 9 named `sorry`s, 3 resting on `given`
+3/5. Program: `b4-s2-tail-b4-finite-m0-ledger-join.totum.py`
+(`uv run totum FILE`, then `--sorries`; 19 theorems, 9 named `sorry`s, 3 resting on `given`
 assumptions, no error).
 
 **Status: proved-conditional.** Three pieces are shown: (1) the trip facts F1 to F4 with the
@@ -23,9 +23,9 @@ text; nothing else in the repo names them.
 | Source | Status | Used for |
 | --- | --- | --- |
 | `m0-dichotomy-last-trip.md` | **read in full.** | The J1-J7 joins, F1-F4, the dichotomy, the section 5 corrections. Re-derived here. |
-| `fact_what_is_left.chem.py` (`the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`, `a_far_body_in_a_bounded_stretch_turns_back`, `a_far_body_that_has_turned_back_comes_below_S1`, `a_far_body_goes_out_or_turns_back`) | **read**: statements and docstrings, not every proof. | J1 (the far-body pull), F2, F3. |
-| `the_end_state.chem.py` (`staying_is_the_margin_at_every_turn`) | **read**: docstring, claim, tree. | The margin and the "every trip ends in a turn" wording. |
-| `what_staying_rests_on.chem.py` (`at_a_turn_the_pair_keeps_back`) | **read**: statement. | The finite-turn margin. |
+| `fact_what_is_left.totum.py` (`the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`, `a_far_body_in_a_bounded_stretch_turns_back`, `a_far_body_that_has_turned_back_comes_below_S1`, `a_far_body_goes_out_or_turns_back`) | **read**: statements and docstrings, not every proof. | J1 (the far-body pull), F2, F3. |
+| `the_end_state.totum.py` (`staying_is_the_margin_at_every_turn`) | **read**: docstring, claim, tree. | The margin and the "every trip ends in a turn" wording. |
+| `what_staying_rests_on.totum.py` (`at_a_turn_the_pair_keeps_back`) | **read**: statement. | The finite-turn margin. |
 | `m0-confinement-bound.md` | **read in full.** | Case (iii) confinement set `X0 = {gaps >= d, diameter < S1 + a}`. |
 | `m0-recurrence-excludes-nothing.md` | **read in full.** | Why recurrence/virial do not discharge M0 (the negative tools). |
 | `c5-s2tail-B3-admission-uses-only-the-turn-state.md` | **read in full.** | Theorem F: admission = gap floor on one bounded window. Joins J1-J9 inherited. |
@@ -122,7 +122,7 @@ J2's uniqueness constant is the one unchecked arithmetic.
 
 ## 3. The opening-leg exception as a wording correction
 
-`the_end_state.chem.py` says, in effect, "every trip beyond `S1` ends in a turn". F4 shows this is
+`the_end_state.totum.py` says, in effect, "every trip beyond `S1` ends in a turn". F4 shows this is
 false for exactly one trip: the **opening leg**, the trip that starts at `t = 0` with `R(0) > S1`
 and `R'(0) < 0`, which ends at `R = S1` with no turn. The correction is one of two:
 
@@ -130,7 +130,7 @@ and `R'(0) < 0`, which ends at `R = S1` with no turn. The correction is one of t
 * start the turn count at the first launch.
 
 This does not change STAY (case (iii)), because the opening leg still ends at `R = S1`, inside the
-confinement set `X0`. It is a wording gap in `the_end_state.chem.py`, not an error of a theorem.
+confinement set `X0`. It is a wording gap in `the_end_state.totum.py`, not an error of a theorem.
 The program names it (`the_opening_leg_is_the_only_bounded_turnfree_trip`); the proof is F4.
 
 ## 4. Lemma A: the turn times have no finite accumulation
@@ -286,8 +286,8 @@ closure.
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-finite-m0-ledger-join.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-finite-m0-ledger-join.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-finite-m0-ledger-join.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-finite-m0-ledger-join.totum.py
 ```
 
 The first reports "not finished (19 theorems; resting 9 on sorry, 3 on assumptions)" and no error.
@@ -300,5 +300,5 @@ theorems that pass on exact arithmetic are the two margin-constant checks (posit
 the sharp-edge identity, the linear speed loss, the two B5 arithmetic facts, and the four
 ledger-shape checks.
 
-Not run (as instructed): `ruff`, `pytest`, `--sorries` on `general_theorem.chem.py`, and the full
+Not run (as instructed): `ruff`, `pytest`, `--sorries` on `general_theorem.totum.py`, and the full
 tests. Nothing committed; no other file edited.

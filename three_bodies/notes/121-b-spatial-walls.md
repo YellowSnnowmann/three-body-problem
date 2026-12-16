@@ -26,7 +26,7 @@ velocity checks in note 47 for the sample application. No new external
 source is used. The two local algebra results cited in
 note 120 are used there and here. The complex scattering
 charts, analytic sets, projections, limits and joins are
-by hand. [Chemlean](../b_spatial_walls.chem.py) checks the
+by hand. [Totum](../b_spatial_walls.totum.py) checks the
 scalar numerator and finite difference only.
 
 ## 1. A region an invariant hypersurface cannot meet

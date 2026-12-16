@@ -6,7 +6,7 @@ two pieces (`the_amplitude_is_largest_at_t_one_quarter` and
 `one_plus_c_squared_is_at_most_one_plus_c_squared_the_square`) and never stated as one symbolic
 inequality, though it feeds the section-shift leaf (3.4) and the definition of the ripple.
 
-Companion program: [h5-mech-k4-ss-02.chem.py](h5-mech-k4-ss-02.chem.py).
+Companion program: [h5-mech-k4-ss-02.totum.py](h5-mech-k4-ss-02.totum.py).
 
 Sources, read:
 
@@ -17,7 +17,7 @@ Sources, read:
 - [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md) section 3, including (3.4).
   **Read.** The between-sections amplitude `(3/8) P0 sqrt(A0'^2 + B0'^2)`, bounded by
   `(3/8) gamma W^3 p^6 (1 + c)^2 (1 + O(p))`.
-- `chemlean/docs/specs/language.md`, the sections on `show`, `using`, and `sqrt`. **Read.**
+- `totum/docs/specs/language.md`, the sections on `show`, `using`, and `sqrt`. **Read.**
 - [h5-mech-k4-ss-01](h5-mech-k4-ss-01.md) sections 1 to 3. **Read.** It proves the identity
   `A0'^2 + B0'^2 = 4 [c^2 + x^2 y^2 (1 - c^2)^2]` for every `x, y, c`; this leaf restates the
   on-circle form and uses it to read off the bound.
@@ -147,13 +147,13 @@ of them, and none is used as a premise without being shown.
 ## 5. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k4-ss-02.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k4-ss-02.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k4-ss-02.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k4-ss-02.chem.py
+uv run totum three_bodies/leaves/h5-mech-k4-ss-02.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k4-ss-02.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k4-ss-02.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k4-ss-02.totum.py
 ```
 
-`chemlean` reports "ok (6 theorems; resting 6 on assumptions)" and prints the program's summary
+`totum` reports "ok (6 theorems; resting 6 on assumptions)" and prints the program's summary
 line. `--sorries` lists nothing. Both ruff commands pass.
 
 ## What is not shown

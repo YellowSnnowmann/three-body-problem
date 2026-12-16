@@ -2,7 +2,7 @@
 
 Serves node T3 of [LEAF_B.md](../../LEAF_B.md) ("coverage of every remaining rational input"), in the
 x-integration group; residual **r87** (hardness). Kind: impossibility.
-Program: [b4-x-integration-t3-hardness.chem.py](b4-x-integration-t3-hardness.chem.py).
+Program: [b4-x-integration-t3-hardness.totum.py](b4-x-integration-t3-hardness.totum.py).
 
 This is a **second pass**. The first pass reduced the fork to the c4-t3 "frame" (Herman / Zariski
 density) and read off a *frame-internal* obstruction: the frame's only lower-bound step needs
@@ -285,17 +285,17 @@ spatial levels, the direct Herman question, and the two textbook `sorry`s of the
 
 ## 10. Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-x-integration-t3-hardness.chem.py`
+* `uv run totum three_bodies/leaves/b4-x-integration-t3-hardness.totum.py`
   → `not finished (23 theorems; resting 17 on sorry)`. No theorem is false; the **six** finite-logic
   theorems (`a_finite_triviality_no_finite_hardness_witness`,
   `a2_single_start_is_always_certifiable`, `b_non_separability_is_about_the_test_class`,
   `c_faithful_reduction_exhibits_a_two_kind_family`,
   `d_frame_trichotomy_exhaustive_disjoint_and_vacuous`, `e_empty_kind_coverage_is_free`) have **no**
   `sorry`.
-* `uv run chemlean --sorries …` → the seventeen names of section 9, in order.
+* `uv run totum --sorries …` → the seventeen names of section 9, in order.
 * `uv run ruff check` and `uv run ruff format --check` on the program: pass.
-* Not run (belongs to the group judge): `pytest`, `--sorries` on `general_theorem.chem.py`, and an
-  independent second-agent sound check. No file outside this leaf changed; `general_theorem.chem.py`
+* Not run (belongs to the group judge): `pytest`, `--sorries` on `general_theorem.totum.py`, and an
+  independent second-agent sound check. No file outside this leaf changed; `general_theorem.totum.py`
   is untouched.
 
 ## 11. Verdict

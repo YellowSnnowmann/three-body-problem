@@ -18,14 +18,14 @@ This attempt does four things and claims nothing more.
 3. It proves the exact equivalence: the child at the actual crossing is decidable **iff** a
    computable separation `phi` of `Delta` exists, and the remaining inputs are exactly
    computability of `Delta`, the separation, the rational-point/decider alternative, and Post's
-   join. The threshold and search arithmetic is checked in chemlean.
+   join. The threshold and search arithmetic is checked in totum.
 4. It proves that no open predicate, no narrow bracket, no finite ladder, no uniform `S`-only
    separation, and no algebraic invariant can supply those inputs. The new piece is an exact
    **bracket obstruction**: any total rule that reads only a rational bracket around `0` is
    unsound at one of two values the bracket allows, at every radius. So a finite enclosure cannot
    certify equality, and this is a theorem, not a slogan.
 
-Program: [the checks](b6-focus-p-p2-a3.chem.py) (21 theorems; 5 named sorries, 12 on
+Program: [the checks](b6-focus-p-p2-a3.totum.py) (21 theorems; 5 named sorries, 12 on
 assumptions). `strict_closed = false`.
 
 ## Joins by reading (no program checks these)
@@ -78,7 +78,7 @@ assumptions). `strict_closed = false`.
 | --- | --- |
 | `b4-x-integration-p-node`, `b4-x-integration-fix-poq-assembly`, `b4-a-admission-p2-separation-certificate`, `b4-a-admission-p3-limit-clearance-total` | **read in full** (the four named task files) |
 | `CORE-c3-p2`, `c3-p2-s2-l1`, `p1-zero-speed-iff-gap-zero`, `b4-x-integration-p2-equality`, `c3-p2-s1-l3`, `p2-equality-is-stable-manifold`, `p2-no-algebraic-certificate`, `b4-a-admission-global-p2-separation` | **read in full** |
-| `chemlean` `docs/specs/language.md`, `cases.md` | **read** |
+| `totum` `docs/specs/language.md`, `cases.md` | **read** |
 | note 16, notes 15, 101, 108, 132, 182 | **not read**; H16 used only as the cited leaves state it |
 | GMPS, BFM, Pila-Wilkie, van der Hoeven, McGehee, Herman, Chazy | **quoted, not read**; nothing here rests on them |
 
@@ -297,12 +297,12 @@ note 16, which is a hand proof under review.
 
 ## 8. What the program checks, and the exact result
 
-`uv run chemlean three_bodies/leaves/b6-focus-p-p2-a3.chem.py`:
+`uv run totum three_bodies/leaves/b6-focus-p-p2-a3.totum.py`:
 
 ```
 b6-focus-p-p2-a3: P2 child not closed; equivalent to a computable separation / rational point;
 bracket and ladder obstructions checked. 5 named sorries.
-three_bodies/leaves/b6-focus-p-p2-a3.chem.py: not finished (21 theorems; resting 5 on sorry, 12 on assumptions)
+three_bodies/leaves/b6-focus-p-p2-a3.totum.py: not finished (21 theorems; resting 5 on sorry, 12 on assumptions)
 ```
 
 `--sorries` lists exactly the five unproved inputs of sections 3 and 4: `delta_is_computable_at_

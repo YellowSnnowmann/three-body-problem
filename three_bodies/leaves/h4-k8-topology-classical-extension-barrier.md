@@ -2,7 +2,7 @@
 
 Escalation leaf of K8 (topology), round 4 (H4 closing into K8). Kind: reduction.
 Program:
-[h4-k8-topology-classical-extension-barrier.chem.py](h4-k8-topology-classical-extension-barrier.chem.py)
+[h4-k8-topology-classical-extension-barrier.totum.py](h4-k8-topology-classical-extension-barrier.totum.py)
 (9 theorems; 6 rest on stated scalar hypotheses, no `sorry`).
 
 It closes the barrier that [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md)
@@ -334,12 +334,12 @@ and the barrier is section 3.
 
 - **No `sorry` in this leaf's own steps.** Sections 2.6, 3, 4, 5 are proved in
   full; section 2.1 to 2.5 is the quoted classical extension.
-- **The program has no `sorry`.** chemlean cannot state continuity or connectedness
+- **The program has no `sorry`.** totum cannot state continuity or connectedness
   or homeomorphism, so the topology is the words above and not a program `sorry`.
   What the program checks is the real-number algebra:
-  `uv run chemlean three_bodies/leaves/h4-k8-topology-classical-extension-barrier.chem.py`
+  `uv run totum three_bodies/leaves/h4-k8-topology-classical-extension-barrier.totum.py`
   prints `ok (9 theorems; resting 6 on assumptions)`, and
-  `uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-classical-extension-barrier.chem.py`
+  `uv run totum --sorries three_bodies/leaves/h4-k8-topology-classical-extension-barrier.totum.py`
   prints the same line and lists **no `sorry`**.
 - **Joins by reading (input A).** Jordan (2B.1(a),(b) statements), Schoenflies
   (Thomassen 3.1 statement), invariance of domain (Hatcher 2B.3, not read), and the
@@ -359,5 +359,5 @@ and the barrier is section 3.
   Banach route ([h4-k8-topology-global-barrier-endpoint](h4-k8-topology-global-barrier-endpoint.md)),
   which needs no classical theorem but needs `Lip b < 1` uniformly in `d` (the open
   item r3-k2 E1 to E3). Input B (Herman) is open either way.
-- `general_theorem.chem.py` was not run for `--sorries`: this leaf touches no file
+- `general_theorem.totum.py` was not run for `--sorries`: this leaf touches no file
   it uses. No float run is used. No other file was edited.

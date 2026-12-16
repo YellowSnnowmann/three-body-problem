@@ -2,7 +2,7 @@
 
 **The question.** Take any exact start of three bodies with energy E < 0, and a hit distance d.
 What is its final motion, and which answers can a finite calculation prove? Notes 4, 5, 7, and 8
-each looked at a part of this. [`negative_energy_tree.chem.py`](../negative_energy_tree.chem.py)
+each looked at a part of this. [`negative_energy_tree.totum.py`](../negative_energy_tree.totum.py)
 puts the whole question in one tree, and ends every leaf in one of four ways:
 
 - **proved**: the prover checked it, in that file or in the file it names;
@@ -11,8 +11,8 @@ puts the whole question in one tree, and ends every leaf in one of four ways:
 - **sorry**: open, with a precise statement.
 
 ```sh
-uv run chemlean three_bodies/negative_energy_tree.chem.py             # about 20 s
-uv run chemlean --sorries three_bodies/negative_energy_tree.chem.py
+uv run totum three_bodies/negative_energy_tree.totum.py             # about 20 s
+uv run totum --sorries three_bodies/negative_energy_tree.totum.py
 ```
 
 **Verdict.**

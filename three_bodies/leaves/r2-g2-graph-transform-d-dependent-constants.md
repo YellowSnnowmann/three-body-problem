@@ -3,12 +3,12 @@
 Lemma `r2-g2-graph-transform-d-dependent-constants`. Round 2, serves G2
 (H41 chart). Kind: reduction of
 [h41-graph-transform-gap](h41-graph-transform-gap.md) (called h41 below).
-Checks: [r2-g2-graph-transform-d-dependent-constants.chem.py](r2-g2-graph-transform-d-dependent-constants.chem.py).
+Checks: [r2-g2-graph-transform-d-dependent-constants.totum.py](r2-g2-graph-transform-d-dependent-constants.totum.py).
 
 **Status: proved-conditional.** Every step is shown, but on four named
 inputs (JD1 to JD4 below): the hypotheses A2' to A5' with their exponents,
 the two hand lemmas of h41 (re-read here, not machine checked), and the
-cost of the change of basis P. The chemlean file checks the scalar
+cost of the change of basis P. The totum file checks the scalar
 arithmetic only. The old statement survives with one correction to its
 constants and one correction to its proof text. Both are listed in
 section 6.
@@ -117,21 +117,21 @@ The conditions M2, M3, M4, with kp <= 1, give three consequences.
 * (ii) (1 + 300E)(1 - kp + L3 + L4) <= 1 - kp/2. Because
   1 - kp + L3 + L4 <= 1, the product is at most
   1 - kp + L3 + L4 + 300 E <= 1 - kp + 3kp/8.
-  (chemlean: `one_step_factor_is_below_one_minus_half_margin`.)
+  (totum: `one_step_factor_is_below_one_minus_half_margin`.)
 * (iii) 1 + 300 E <= 2, so the additive term is at most 2S.
-  (chemlean: `additive_term_survives_the_same_factor`.)
+  (totum: `additive_term_survives_the_same_factor`.)
 
 **Fixed point size.** From (2.1), (ii), (iii), an invariant ball has
 radius rho with (1 - kp/2) rho + 2S <= rho, that is rho >= 4S/kp. Take
 rho_* = 4S/kp = (4C/kappa) d^(-(a3+b5)) p^(N-5).
-(chemlean: `small_ball_radius_is_invariant`.)
+(totum: `small_ball_radius_is_invariant`.)
 
 **The ball of radius p^M.** It is invariant if 2S <= (kp/2) p^M, i.e.
 
     4 C d^(-b5) p^(N-M-5) <= kappa d^(a3).                          (M5)
 
 This needs p^(N-M-5) <= kappa d^(a3+b5) / (4C), so
-p <= c d^((a3+b5)/(N-M-5)). (chemlean: `ball_p_to_the_M_is_invariant`.)
+p <= c d^((a3+b5)/(N-M-5)). (totum: `ball_p_to_the_M_is_invariant`.)
 Since N - M - 5 >= 2 and p <= 1, p^(N-M-5) <= p^2, so
 p <= c d^((a3+b5)/2) suffices. M5 also gives rho_* <= p^M, which is
 needed so that the start h = 0 and all iterates lie in the ball.
@@ -145,11 +145,11 @@ B <= 3 kp/8 provided M2 and M4 hold with their constants enlarged by a
 fixed factor (the constants in the table above are chosen with room: the
 two shear terms are together at most 6E <= kp/400, since p^M <= 1, and
 the r term is at most L4 <= kp/8). Then the factor is 1 - kp + B <= 1 - kp/2.
-(chemlean: `difference_contracts_with_d_constants`.)
+(totum: `difference_contracts_with_d_constants`.)
 
 **Translation of a threshold into a margin.** If p^4 <= c4 d^(a+b)
 then d^(-b) p^4 <= c4 d^a. This is the only property of powers of d used
-(chemlean: `p_threshold_turns_into_a_margin_bound`, with the product
+(totum: `p_threshold_turns_into_a_margin_bound`, with the product
 law d^(-b) d^(a+b) = d^a as hypothesis).
 
 **So** p0(d) = c d^(e0) with e0 = max of the exponents of M2, M3, M4, M5,
@@ -217,7 +217,7 @@ p <= 1 so p^(-12k) <= p^(-60)). With ||h_inf||_{C^5} <= rho_*,
     ||z - z_*||_{C^5} <= C d^(-(c0+5)) p^(-60) (4C/kappa) d^(-(a3+b5)) p^(N-5)
                         = C'' d^(-(a3+b5+c0+5)) p^(N-65).
 
-(chemlean: `exponent_after_rescaling_with_d`, the power identity.)
+(totum: `exponent_after_rescaling_with_d`, the power identity.)
 
 If the chart was also moved by a change of lambda or T that mixes
 t (a "chart derivative"), the cost is d^(-1) per t-derivative of that
@@ -233,7 +233,7 @@ its T-derivative costs p^12/d. Suppose each y-derivative in the chart
 costs d^(-c0) (it passes through P and P^-1).
 
 * T-derivatives of order k <= 6: (p^12/d)^k <= p^12/d as soon as
-  **p^12 <= d** (chemlean: `p12_below_d_makes_t_derivatives_cost_one_power`).
+  **p^12 <= d** (totum: `p12_below_d_makes_t_derivatives_cost_one_power`).
   This is why D keeps the prefactor p^12 and F - id keeps p^9, with
   one extra d^(-1). The condition p^12 <= d is p <= d^(1/12), exponent
   1/12. It is implied by M2 to M5 whenever e0 >= 1/12, which holds if
@@ -328,8 +328,8 @@ and not shown further.)
 
 ## 9. Run
 
-    uv run chemlean three_bodies/leaves/r2-g2-graph-transform-d-dependent-constants.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r2-g2-graph-transform-d-dependent-constants.chem.py
+    uv run totum three_bodies/leaves/r2-g2-graph-transform-d-dependent-constants.totum.py
+    uv run totum --sorries three_bodies/leaves/r2-g2-graph-transform-d-dependent-constants.totum.py
 
 The first reports nine theorems, one resting on sorry (the joins), the
 rest on their assumptions. The second lists JD1 to JD6.

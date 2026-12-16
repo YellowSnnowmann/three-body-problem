@@ -2,7 +2,7 @@
 
 Round 4 escalation leaf of K8 (topology), kind computation (tractability 3/5).
 Program:
-[h4-k8-topology-herman-circle-is-a-graph.chem.py](h4-k8-topology-herman-circle-is-a-graph.chem.py).
+[h4-k8-topology-herman-circle-is-a-graph.totum.py](h4-k8-topology-herman-circle-is-a-graph.totum.py).
 It restates and repairs statement B of
 [r2-g3-circle-location-and-graph-form](r2-g3-circle-location-and-graph-form.md)
 in the scale-free form (T') of that leaf, and derives the two scale-free
@@ -308,8 +308,8 @@ and it feeds h5 Z4.
 
 ## 8. Sorries and checks run
 
-    uv run chemlean three_bodies/leaves/h4-k8-topology-herman-circle-is-a-graph.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-herman-circle-is-a-graph.chem.py
+    uv run totum three_bodies/leaves/h4-k8-topology-herman-circle-is-a-graph.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k8-topology-herman-circle-is-a-graph.totum.py
 
 Both report the same: `not finished (19 theorems; resting 2 on sorry, 15 on
 assumptions)`. `--sorries` lists exactly two:
@@ -325,7 +325,7 @@ Lipschitz estimates); each is proved in the sections above. The other two
 theorems (`the_maximum_j_slope_is_at_most_eleven_times_the_minimum`,
 `a_graph_over_the_circle_is_an_essential_circle`) are exact rational
 arithmetic. The program has no other `sorry`. Not run: the full test suite,
-`ruff`, and `--sorries` on `general_theorem.chem.py` (this leaf is not linked
+`ruff`, and `--sorries` on `general_theorem.totum.py` (this leaf is not linked
 from it; those belong to the final judge).
 
 The hand joins of this leaf: J-CENTRED (r3-k3 theorem (a); r2-g3 J1, J2);

@@ -1,7 +1,7 @@
 # c5-s2tail-B3: admission to the next launch uses only the turn state
 
 Serves core problem c5-s2tail, strategy B. Kind: reduction, with one new theorem. Program:
-`c5-s2tail-B3-admission-uses-only-the-turn-state.chem.py` (22 theorems; 19 on assumptions,
+`c5-s2tail-B3-admission-uses-only-the-turn-state.totum.py` (22 theorems; 19 on assumptions,
 1 on `sorry`; `--sorries` lists one, the hand phase walk of section 6.4).
 
 ## Status
@@ -66,7 +66,7 @@ Joins no program checks:
 | `c5-s2tail-B1-gap-bound-from-energy.md` | read in full |
 | `c5-s2tail-B2-turn-margin-for-any-innermost-pair.md` | read in full |
 | `s1-compact-launch-set-interval-validation.md` | read: sections 0 to 3 (joins, test, Steps 1 and 2) |
-| `the_end_state.chem.py` | read: the docstring (claim, reduction, tree, J) |
+| `the_end_state.totum.py` | read: the docstring (claim, reduction, tree, J) |
 | `t1-hypothesis-ledger.md` | read: the row table, Lemma U, classes L and C (by search) |
 | `r2-g4-ledger-L2-launch-admission-from-enclosure.md` | read: header, sources, section 1 |
 | `r2-g4-ledger-L4-reentry-pair-identity-handoff.md` | read: header and joins only |
@@ -354,10 +354,10 @@ compact-window floor itself, which S2 must provide anyway.
 ## 12. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/c5-s2tail-B3-admission-uses-only-the-turn-state.chem.py
-uv run chemlean --sorries three_bodies/leaves/c5-s2tail-B3-admission-uses-only-the-turn-state.chem.py
+uv run totum three_bodies/leaves/c5-s2tail-B3-admission-uses-only-the-turn-state.totum.py
+uv run totum --sorries three_bodies/leaves/c5-s2tail-B3-admission-uses-only-the-turn-state.totum.py
 ```
 
 The first reports "not finished (22 theorems; resting 1 on sorry, 19 on assumptions)" and no
 false claim. `--sorries` lists one: `the_phase_walk_reaches_the_floor_within_T_spin` (J7).
-`--sorries` on `general_theorem.chem.py` was not run: no file there changed. No float run.
+`--sorries` on `general_theorem.totum.py` was not run: no file there changed. No float run.

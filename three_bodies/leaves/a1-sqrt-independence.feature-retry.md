@@ -1,7 +1,7 @@
 # a1 square-root independence: feature retry after integers and explicit finite sets
 
 - **Worktree:** `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, branch `h-polar-leaves`, base commit `03a4f4f`.
-- **Editable chemlean:** `/home/ubuntu/work/chemlean`, main `6f04e153` (merge of PR #127 `gap-finite-sets`; the integers checker PR #128 `e5ec6f19` is also in main).
+- **Editable totum:** `/home/ubuntu/work/totum`, main `6f04e153` (merge of PR #127 `gap-finite-sets`; the integers checker PR #128 `e5ec6f19` is also in main).
 - **Verdict:** BLOCKED. The theorem `sqrt_independence` stays a sorry. The two features cannot express the claim's quantifier, and they do not supply the vocabulary to state it even for one fixed length. No proof was obtained, so nothing is promoted and nothing is candidate.
 - **Scope kept:** the original hypotheses and conclusion are unchanged. No example replaces the universal statement. Only this leaf's files changed.
 
@@ -39,8 +39,8 @@ on `n` (Claim N(n)). That proof is still a hand proof. No program checks any par
 
 ## Attempts made, with exact outputs
 
-All probes ran from the worktree with `uv run chemlean /tmp/<probe>.chem.py`, so they used the
-editable chemlean at `6f04e153`.
+All probes ran from the worktree with `uv run totum /tmp/<probe>.totum.py`, so they used the
+editable totum at `6f04e153`.
 
 ### Probe 1: a family of symbolic length ("for every n")
 
@@ -52,7 +52,7 @@ s = [unknown(f"s{i}") for i in range(n)]
 This is the smallest attempt to make the `n` in `s_1, ..., s_n` symbolic. Output:
 
 ```text
-/tmp/probe6.chem.py:5: error: TypeError: 'Unknown' object cannot be interpreted as an integer
+/tmp/probe6.totum.py:5: error: TypeError: 'Unknown' object cannot be interpreted as an integer
 EXIT:1
 ```
 
@@ -76,7 +76,7 @@ def two_roots_independent():
 Output:
 
 ```text
-/tmp/probe7.chem.py:11: error: cannot show 'b == 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...]) (on the path where 'a == 0')
+/tmp/probe7.totum.py:11: error: cannot show 'b == 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...]) (on the path where 'a == 0')
 EXIT:1
 ```
 
@@ -97,7 +97,7 @@ def sqrt2_and_sqrt3_are_independent_over_whole_coefficients():
 Output:
 
 ```text
-/tmp/probe4.chem.py:8: error: 1.414213562 ± 3.8e-10 is not exact, so nothing can be proved for every case with it
+/tmp/probe4.totum.py:8: error: 1.414213562 ± 3.8e-10 is not exact, so nothing can be proved for every case with it
 EXIT:1
 ```
 
@@ -118,7 +118,7 @@ def a_positive_whole_number_is_at_least_one():
 Output:
 
 ```text
-/tmp/probe2.chem.py:8: error: cannot show '- 1 + n >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
+/tmp/probe2.totum.py:8: error: cannot show '- 1 + n >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
 EXIT:1
 ```
 
@@ -139,7 +139,7 @@ def least_is_at_most_each_member():
 Output:
 
 ```text
-/tmp/probe8.chem.py: ok (1 theorems)
+/tmp/probe8.totum.py: ok (1 theorems)
 EXIT:0
 ```
 
@@ -150,7 +150,7 @@ So the feature works as specified. It is the wrong shape for a quantifier over a
 The gap is expressiveness, not mathematics.
 
 1. **The finite-set quantifier (blocking).** The statement says "for every `n` and every `n`-tuple
-   of distinct squarefree integers". Chemlean has no set type, no indexed family `s(i)`, no
+   of distinct squarefree integers". Totum has no set type, no indexed family `s(i)`, no
    `forall i < n`, and no induction on `n` over a symbolic family. `least`/`greatest` take one
    written-out list whose length is a Python integer. Writing the claim separately for
    `n = 1, 2, ..., K` is still finitely many lengths, not the universal statement, and would be
@@ -163,7 +163,7 @@ The gap is expressiveness, not mathematics.
    `r_n` to a field. ADR 40 names the missing rule: an induction on `n` over a symbolic family,
    adding one member to a least, resting on ADR 28 and ADR 29. None of it is implemented.
 
-## What a follow-up chemlean PR would need
+## What a follow-up totum PR would need
 
 - A new atom for indexed numbers `c(i)`, one unknown per index.
 - A bound and `forall i < n` over such a family, or a set type, with a checker rule.
@@ -177,18 +177,18 @@ Until then the original sorry is the honest state.
 ## Commands and exact outputs after this retry
 
 ```text
-$ uv run chemlean three_bodies/leaves/a1-sqrt-independence.chem.py
-three_bodies/leaves/a1-sqrt-independence.chem.py: not finished (12 assertions, 2 theorems; resting 1 on sorry)
+$ uv run totum three_bodies/leaves/a1-sqrt-independence.totum.py
+three_bodies/leaves/a1-sqrt-independence.totum.py: not finished (12 assertions, 2 theorems; resting 1 on sorry)
 EXIT:0
 
-$ uv run chemlean --sorries three_bodies/leaves/a1-sqrt-independence.chem.py
-three_bodies/leaves/a1-sqrt-independence.chem.py: not finished (12 assertions, 2 theorems; resting 1 on sorry)
-  three_bodies/leaves/a1-sqrt-independence.chem.py:95: theorem 'sqrt_independence'
+$ uv run totum --sorries three_bodies/leaves/a1-sqrt-independence.totum.py
+three_bodies/leaves/a1-sqrt-independence.totum.py: not finished (12 assertions, 2 theorems; resting 1 on sorry)
+  three_bodies/leaves/a1-sqrt-independence.totum.py:95: theorem 'sqrt_independence'
     to show: sqrt_independence: hand proof N(n) in a1-sqrt-independence.md, for every n and every finite set of squarefree integers
 EXIT:0
 
-$ uv run chemlean --proofs /tmp/a1-sqrt-independence-feature-proofs.json three_bodies/leaves/a1-sqrt-independence.chem.py
-three_bodies/leaves/a1-sqrt-independence.chem.py: not finished (12 assertions, 2 theorems; resting 1 on sorry)
+$ uv run totum --proofs /tmp/a1-sqrt-independence-feature-proofs.json three_bodies/leaves/a1-sqrt-independence.totum.py
+three_bodies/leaves/a1-sqrt-independence.totum.py: not finished (12 assertions, 2 theorems; resting 1 on sorry)
 /tmp/a1-sqrt-independence-feature-proofs.json: ok (0 theorems about every case, checked again)
 EXIT:0
 ```
@@ -200,4 +200,4 @@ proved, so there is nothing for `certificates.py` to check again.
 
 - `sqrt_independence`: open, still `sorry`.
 - Classification: not strict, not candidate strict. A future success would be CANDIDATE STRICT only,
-  pending the chemlean follow-up PR above.
+  pending the totum follow-up PR above.

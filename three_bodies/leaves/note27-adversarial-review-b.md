@@ -55,8 +55,8 @@ Primary computational sources also read:
 
 - `three_bodies/b_launch.py`
 - `three_bodies/b_flyby.py`
-- `three_bodies/b_steering.chem.py`
-- `three_bodies/b_uniform_twist.chem.py`
+- `three_bodies/b_steering.totum.py`
+- `three_bodies/b_uniform_twist.totum.py`
 - `three_bodies/b_return_code.py`
 
 No outside paper and no other reviewer's report was used.

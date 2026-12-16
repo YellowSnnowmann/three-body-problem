@@ -4,7 +4,7 @@ Lemma `h4-k1-data-ledger-rebase`, kind computation. It serves S4a and the
 `(D)` ledger of
 [r2-g2-corrected-interface-contract](r2-g2-corrected-interface-contract.md)
 (sections 4, 6, 8). Program:
-[h4-k1-data-ledger-rebase.chem.py](h4-k1-data-ledger-rebase.chem.py).
+[h4-k1-data-ledger-rebase.totum.py](h4-k1-data-ledger-rebase.totum.py).
 
 **Status: reduced.** The lemma asks to re-base the contract's `W^9 eps`
 bookkeeping to `beta0 = beta1 = 0`, giving `b0 = 27`, and to decide whether the
@@ -379,10 +379,10 @@ The `S4a-RESCUE` of [h4-k1-data-angle-s4a](h4-k1-data-angle-s4a.md) is about the
 
 ## 7. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-ledger-rebase.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-ledger-rebase.chem.py
-    uv run ruff check three_bodies/leaves/h4-k1-data-ledger-rebase.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k1-data-ledger-rebase.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-ledger-rebase.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-ledger-rebase.totum.py
+    uv run ruff check three_bodies/leaves/h4-k1-data-ledger-rebase.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k1-data-ledger-rebase.totum.py
 
 The first prints the four summary lines and reports
 `not finished (12 theorems; resting 1 on sorry)`; the second lists the six items
@@ -393,6 +393,6 @@ general ledger; `b0 = 27 <=> beta0 = 0`; the chart Cauchy count `beta0 <= 9` and
 Cartesian Cauchy-factor gap `9/2`; the Cartesian V'-grading d-freeness; the
 withdrawal of the previous refutation; `P3`, `P4`, the F4/P2 part of `A6`, and
 the three crossovers. No float run. Only the two owned files were written; no
-other leaf, note, chemlean source or the main checkout was touched. Full-repo
-checks, `--sorries` on `general_theorem.chem.py`, and the test suite belong to
+other leaf, note, totum source or the main checkout was touched. Full-repo
+checks, `--sorries` on `general_theorem.totum.py`, and the test suite belong to
 the final judge.

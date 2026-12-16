@@ -1,7 +1,7 @@
 # c1-c1: real M1 orbits without a common u-margin
 
 Serves core problem c1-drift, strategy C (impossibility and the counterexample side). Program:
-[c1-c1-real-M1-orbits-without-u-margin.chem.py](c1-c1-real-M1-orbits-without-u-margin.chem.py)
+[c1-c1-real-M1-orbits-without-u-margin.totum.py](c1-c1-real-M1-orbits-without-u-margin.totum.py)
 (11 theorems: 8 algebra checks, 2 named sorries, 1 combining theorem that rests on them; `--sorries` lists two).
 
 **Status: proved-conditional.** Everything is shown except two named sorries.
@@ -26,9 +26,9 @@ What the lemma says, in plain words. Take masses with `m0 != m1`. If GMPS gives 
 | --- | --- |
 | GMPS, arXiv:2207.14351 v1 (Guardia, Martin, Paradela, Seara): abstract, Theorem 1.1, Theorems 1.3 and 1.4, the remarks after them | **statements read, in the fetched text of the arXiv page. Proofs not read.** Treated as **quoted**: nothing rests on the paper beyond the one named sorry. |
 | GMPS sections 3 to 12 | **not read in this task.** `c2-m1-a2-gmps-dictionary.md` says it read more of the paper. I did not check that. Nothing here uses it. |
-| `r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.md` and `.chem.py` | read: the header, section 2 (Theorem S), the chem checks of the sandwich. Its three textbook sorries are inherited, not re-proved. |
+| `r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.md` and `.totum.py` | read: the header, section 2 (Theorem S), the chem checks of the sandwich. Its three textbook sorries are inherited, not re-proved. |
 | `m2-turn-margin-formula.md` (first 60 lines) | read: the definition `u = E_pair - E` and formula (F). |
-| `three_bodies/fact_what_is_left.chem.py` (docstring, lines 355 to 400) | read: items 1 and 2, the `R''` sandwich beyond `S1`. Not re-derived. |
+| `three_bodies/fact_what_is_left.totum.py` (docstring, lines 355 to 400) | read: items 1 and 2, the `R''` sandwich beyond `S1`. Not re-derived. |
 | `LEAF_B.md` (head, M1, H) | read. `ROUND2.md`: only the hard-core list (by search). |
 | `c2-m1-a2-gmps-dictionary.md` | read in full. It argues the same facts (c') under a larger join `U`. Used for comparison and for the NOHIT pointer only. |
 | `notes/183`, `notes/184` (H's notes) | **not read.** The H pointer in section 7 comes from `LEAF_B.md` and from a2. |
@@ -205,8 +205,8 @@ the exact data (rationality, certified orbit), not only the dynamics near the pa
 ## 9. Rerun
 
 ```sh
-uv run chemlean three_bodies/leaves/c1-c1-real-M1-orbits-without-u-margin.chem.py
-uv run chemlean --sorries three_bodies/leaves/c1-c1-real-M1-orbits-without-u-margin.chem.py
+uv run totum three_bodies/leaves/c1-c1-real-M1-orbits-without-u-margin.totum.py
+uv run totum --sorries three_bodies/leaves/c1-c1-real-M1-orbits-without-u-margin.totum.py
 ```
 
 Output: "not finished (11 theorems; resting 3 on sorry, 9 on assumptions)". `--sorries` lists two:

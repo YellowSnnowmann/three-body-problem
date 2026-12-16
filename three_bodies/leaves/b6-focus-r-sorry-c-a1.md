@@ -2,8 +2,8 @@
 
 Serves node R of [`LEAF_B.md`](../../LEAF_B.md) (row R, the circular `e_inf = 0` branch).
 Independent attempt 1/3 at the exact child **sorry C**, the equal-mass circular order.
-Files: this note and [b6-focus-r-sorry-c-a1.chem.py](b6-focus-r-sorry-c-a1.chem.py)
-(`uv run chemlean FILE` prints `ok (34 theorems; resting 25 on assumptions)`; `--sorries` lists
+Files: this note and [b6-focus-r-sorry-c-a1.totum.py](b6-focus-r-sorry-c-a1.totum.py)
+(`uv run totum FILE` prints `ok (34 theorems; resting 25 on assumptions)`; `--sorries` lists
 nothing). The 25 are the theorems that rest on their `given(...)` hypotheses.
 
 **Status: `proved-conditional` for the child's order; `reduced` for the all-orders form;
@@ -26,7 +26,7 @@ nothing). The 25 are the theorems that rest on their `given(...)` hypotheses.
   So the all-orders effort buys no improvement in the total, only in its mean. Section 2.3.
 
 No counterexample was found. The reduction is mathematically sound; it is not a statement
-chemlean can check, and the all-orders form is stronger than every stated consequence.
+totum can check, and the all-orders form is stronger than every stated consequence.
 
 ## 0. The child, in exact words
 
@@ -213,7 +213,7 @@ order.
 This is why the N1/N2 effort is not a step toward the child's order: the order is already
 obtained at finite order, and the all-orders strengthening changes only the mean.
 
-## 6. `N1` and `N2` exactly, and why chemlean cannot close them
+## 6. `N1` and `N2` exactly, and why totum cannot close them
 
 **`N1` in full.** For each `N`, one must construct:
 
@@ -226,12 +226,12 @@ obtained at finite order, and the all-orders strengthening changes only the mean
 
 `N2` then adds: `E~ -> 0` from `E_inf = 0`, and the composition `h_N = E_lead + O(R^-9/2)` for `N >= 2`.
 
-**Why the program cannot check it.** chemlean proves exact polynomial and rational identities
+**Why the program cannot check it.** totum proves exact polynomial and rational identities
 and inequalities over the reals. It has no rule for limits at infinity, asymptotic expansions,
 uniform remainder estimates, or averaging over a fast phase. Its ODE rules (`lasts`, `gronwall`)
 are finite-time differential dynamic logic for polynomial or rational vector fields, not
 asymptotic normal forms with trigonometric fast phases. A proof of `N1` is an analytic theorem;
-adding a verified averaging rule to chemlean would be a new rule of proof, with its part in
+adding a verified averaging rule to totum would be a new rule of proof, with its part in
 `certificates.py`, tests, and an ADR, and would have to go there as a pull request. The repo
 forbids doing that here, and this leaf does not.
 
@@ -312,17 +312,17 @@ sharp constant need nothing beyond `N = 2`.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b6-focus-r-sorry-c-a1.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-sorry-c-a1.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-r-sorry-c-a1.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-sorry-c-a1.chem.py
+uv run totum three_bodies/leaves/b6-focus-r-sorry-c-a1.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-sorry-c-a1.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-r-sorry-c-a1.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-sorry-c-a1.totum.py
 ```
 
-Recorded exactly: both `chemlean` calls print the one-line `@main` output
+Recorded exactly: both `totum` calls print the one-line `@main` output
 
     sorry C attempt 1: exact modulus, sharp range [4 sqrt2/3, 3] with both equality cases; parity and backward Gronwall with equality cases; minimal mean order N = 2; equal masses used; non-resonance and spatial degeneracy checked; no sorry
 
 and then `ok (34 theorems; resting 25 on assumptions)`. `--sorries` lists nothing. `ruff check`
 prints `All checks passed!`; `ruff format --check` prints `1 file already formatted`. No float
-run. The general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no
+run. The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no
 file there changed, and the final judge owns it. No node closes.

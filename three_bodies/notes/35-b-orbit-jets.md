@@ -20,7 +20,7 @@ the Newton recurrence, reduction of algebraic numbers, digit
 bounds, rank argument and passage from a trajectory to a relative
 neighbourhood. [b_orbit_jets](../b_orbit_jets.py) and
 [b_polynomial_rank](../b_polynomial_rank.py) do the finite
-computations in Python. [b_orbit_identities](../b_orbit_identities.chem.py)
+computations in Python. [b_orbit_identities](../b_orbit_identities.totum.py)
 checks the component equations, centre moment identity and
 inverse-cube derivative. No external papers are used here.
 

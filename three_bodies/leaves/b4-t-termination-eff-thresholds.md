@@ -2,7 +2,7 @@
 
 Serves node **T** (T2, T3) of [LEAF_B.md](../../LEAF_B.md), integration residual ID **r31**
 (B-NONH-AUDIT.md section 10). Kind: computation and reduction. Program:
-[b4-t-termination-eff-thresholds.chem.py](b4-t-termination-eff-thresholds.chem.py)
+[b4-t-termination-eff-thresholds.totum.py](b4-t-termination-eff-thresholds.totum.py)
 (32 theorems; resting 3 on `sorry`, 8 on `given` hypotheses).
 
 This leaf attacks the row of `LEAF_B.md` T3 that reads *"ineffective thresholds require a separate
@@ -384,10 +384,10 @@ Sub-lemmas that remain, named:
 
 ## 9. Checks
 
-    uv run chemlean three_bodies/leaves/b4-t-termination-eff-thresholds.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-t-termination-eff-thresholds.chem.py
+    uv run totum three_bodies/leaves/b4-t-termination-eff-thresholds.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-t-termination-eff-thresholds.totum.py
 
-`chemlean`: `not finished (32 theorems; resting 3 on sorry, 8 on assumptions)`. No theorem is
+`totum`: `not finished (32 theorems; resting 3 on sorry, 8 on assumptions)`. No theorem is
 false. `--sorries` lists exactly two: `computable_majorant_iff_covering_recogniser` (J1) and
 `general_expression_inclusion_is_a_hand_induction` (J2); the assembly `eff_thresholds_assembly`
 waits on both. `ruff check` and `ruff format --check` pass. The program prints
@@ -400,5 +400,5 @@ waits on both. `ruff check` and `ruff format --check` pass. The program prints
     example cover: certifies 10, refuses 5: True
     rows: CLK blocked, LAM 2^171, S_geo(2,5,3) = 400/3
 
-The full test suite and `general_theorem.chem.py --sorries` were not run: no file outside this leaf
+The full test suite and `general_theorem.totum.py --sorries` were not run: no file outside this leaf
 changed. Full checks belong to the final judge.

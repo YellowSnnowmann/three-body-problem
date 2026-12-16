@@ -1,6 +1,6 @@
 # 8. What would a kept quantity be, and which candidates fail?
 
-**The question.** `what_staying_rests_on.chem.py` (reason 8) leaves one leaf open, Leaf B here. For
+**The question.** `what_staying_rests_on.totum.py` (reason 8) leaves one leaf open, Leaf B here. For
 a start with E < 0 and no hit, find a statement J on the state at each turn of the far body with
 
 1. J at the first turn,
@@ -43,7 +43,7 @@ same way, by the speed of the far body. The bounds on u and v hold for every tur
 (**mine**: the argument is in the map's docstring, and I checked by reading that the step's bounds
 are the ones it uses). Floats only print.
 
-[`what_could_be_kept.chem.py`](../what_could_be_kept.chem.py) reads the rows and judges each
+[`what_could_be_kept.totum.py`](../what_could_be_kept.totum.py) reads the rows and judges each
 candidate with fractions. Two steps are shown by the prover: `spin_to_spare_is_energy_to_spare`
 and `changes_that_fill_space_leave_no_mix_that_never_falls`. The rest is exact comparison of the
 bounds.
@@ -70,7 +70,7 @@ that needed more started over with half as many again, up to 810 for `mirror`.
 
 ## The candidates, one by one
 
-This is what `what_could_be_kept.chem.py` prints. `turns` is how many turns the run placed. Column 1
+This is what `what_could_be_kept.totum.py` prints. `turns` is how many turns the run placed. Column 1
 is the upper bound of the least u at a turn: every level h above it is refuted. Column 2 says
 whether v > 0 surely at some turn and then v < 0 surely at a later one (`lost`), or not (`kept`), or
 whether v > 0 was never sure (`never`). Column 3 lists the numbers that surely rose between two

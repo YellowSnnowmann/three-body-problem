@@ -1,8 +1,8 @@
 # b4-s2-tail-b4-analytic-spin-omega-and-w
 
 Serves node S2 of `LEAF_B.md` (the infinite compact tail, case (b)). Kind: new math.
-Program: `b4-s2-tail-b4-analytic-spin-omega-and-w.chem.py`
-(`uv run chemlean FILE`, then `--sorries`; 15 theorems, 7 named `sorry`s, no error).
+Program: `b4-s2-tail-b4-analytic-spin-omega-and-w.totum.py`
+(`uv run totum FILE`, then `--sorries`; 15 theorems, 7 named `sorry`s, no error).
 
 **Status: reduced, with one proposed derivation refuted as written.** The lemma is cut into
 one proved package (the omega-limit facts, with `H_I` discharged), one refuted step (the
@@ -249,8 +249,8 @@ There is no circular use of the orbit closure as its own certificate.
 ## 10. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-analytic-spin-omega-and-w.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-spin-omega-and-w.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-analytic-spin-omega-and-w.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-spin-omega-and-w.totum.py
 ```
 
 The first reports "not finished (15 theorems; resting 7 on sorry, 4 on assumptions)" and no
@@ -260,5 +260,5 @@ error. The second lists exactly the 7 sorries: `omega_limit_package`,
 `a_finite_analytic_invariant_certificate_exists`, `hypothesis_W`,
 `the_N2_orbit_for_rational_starts`. The 8 proved items are items 1 to 5 of the program.
 
-Not run (as instructed): `ruff`, `pytest`, `--sorries` on `general_theorem.chem.py`. Nothing
+Not run (as instructed): `ruff`, `pytest`, `--sorries` on `general_theorem.totum.py`. Nothing
 committed; no other file edited.

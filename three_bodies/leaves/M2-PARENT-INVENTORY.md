@@ -1,7 +1,7 @@
 # M2 parent inventory: delta after the final strict set
 
 Date: 2026-12-14. Read-only recomputation of the Leaf B/H parent graph. No proof, program,
-ledger or chemlean file was changed. This is a delta on
+ledger or totum file was changed. This is a delta on
 [m1-micro-inventory.md](m1-micro-inventory.md), not a replacement for its 143-child tables.
 
 ## Recomputation method
@@ -26,7 +26,7 @@ ledger or chemlean file was changed. This is a delta on
   sets as `m1-micro-inventory.md`. The 143-child graph is current and was re-parsed from the
   inventory tables: 24 parent sections, 143 rows, every referenced `.md` file present.
 - **Child status.** Every one of the 143 canonical child obligations was checked for a remaining
-  named `sorry`, read join or open reduction in its current `.md`/`.chem.py` and, as a first pass,
+  named `sorry`, read join or open reduction in its current `.md`/`.totum.py` and, as a first pass,
   in [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md). The S1 and S2 sets and the strongest-looking
   "no program sorry" children were read directly.
 
@@ -127,4 +127,4 @@ joins that the strict closure rule requires of a child or a parent. `strict_pare
 `ready=[]` are therefore reproduced, now against the reconciled 465-leaf registry.
 
 Checks not rerun: no proof changed, so the docs' last `--sorries` result stands:
-`three_bodies/general_theorem.chem.py:328 what_is_left_is_open` is still the only sorry.
+`three_bodies/general_theorem.totum.py:328 what_is_left_is_open` is still the only sorry.

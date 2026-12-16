@@ -4,7 +4,7 @@ Serves C-RES1/C-RES2/C-RES3 of `h7-complex-no-arc.md`, hence the clock part of
 B1/B2-L. **Result: the three missing calculations are supplied below as hand
 proofs.** No false step was found in notes 181 or 186. This is not a strict
 closure: the normal-form recurrences and vector-index calculus remain hand
-inputs, and there is no chemlean certificate. The independent review's case
+inputs, and there is no totum certificate. The independent review's case
 repairs are included below; that review is still non-strict.
 `strict_closed=false`.
 
@@ -34,7 +34,7 @@ repairs are included below; that review is still non-strict.
   bookkeeping.
 * `tests/test_b_axis_cubic.py`, `tests/test_b_axis_weights.py`,
   `tests/test_b_even_sums.py`, `three_bodies/b_axis_weights.py`, and
-  `three_bodies/b_even_sums.chem.py`, in full. These check selected modular
+  `three_bodies/b_even_sums.totum.py`, in full. These check selected modular
   values or scalar identities only.
 * No outside paper or textbook was used.
 
@@ -403,5 +403,5 @@ are explicit and keep `strict_closed=false`:
 8. The downstream three-function independence and pole comparison. These are
    hand mathematics, not consequences of the residue identities.
 
-None of these joins or the new calculations has a chemlean certificate covering
+None of these joins or the new calculations has a totum certificate covering
 its actual universal claim.

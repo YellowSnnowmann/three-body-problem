@@ -1,12 +1,12 @@
 # H313 feature retry: first hits (`hits`)
 
-Leaf: `h313-traverse-extraction`. Chemlean commit: `6f04e153`
+Leaf: `h313-traverse-extraction`. Totum commit: `6f04e153`
 (`Merge pull request #127 from tinyhumansai/gap-finite-sets`, full hash
 `6f04e153299ade20f6e562c101820d66d7e436f7`). Date: 2026-12-14.
 
 Status: **blocked. No sorry removed. No CANDIDATE STRICT result.**
 The one named sorry, `intermediate_value_selection_of_endpoints`
-(`three_bodies/leaves/h313-traverse-extraction.chem.py:101`), stands for the
+(`three_bodies/leaves/h313-traverse-extraction.totum.py:101`), stands for the
 intermediate value theorem in full and is left exactly as it was. The traverse
 extraction (items 3 and 4 of the markdown, sections 4 and 6) rests on that one
 step, through two uses of the same lemma, so it stays open with it.
@@ -30,14 +30,14 @@ rate, is **not** in the original claim and was not assumed.
 
 Read before use:
 
-- [ADR 41](../../../chemlean/docs/adr/0041-first-hits.md) and
-  [docs/specs/first-hits.md](../../../chemlean/docs/specs/first-hits.md): the
+- [ADR 41](../../../totum/docs/adr/0041-first-hits.md) and
+  [docs/specs/first-hits.md](../../../totum/docs/specs/first-hits.md): the
   rule `hits(level, rates, rising_by=c, clock=t, deadline=T, throughout=[...])`.
-- [docs/specs/language.md](../../../chemlean/docs/specs/language.md), the row
-  for `hits`, and [docs/specs/finite-sets.md](../../../chemlean/docs/specs/finite-sets.md)
-  with [ADR 40](../../../chemlean/docs/adr/0040-least-and-greatest-of-finitely-many.md),
+- [docs/specs/language.md](../../../totum/docs/specs/language.md), the row
+  for `hits`, and [docs/specs/finite-sets.md](../../../totum/docs/specs/finite-sets.md)
+  with [ADR 40](../../../totum/docs/adr/0040-least-and-greatest-of-finitely-many.md),
   because the first lower endpoint is a least time.
-- `src/chemlean/prover.py` (`hits`, `least`, `greatest`), `src/chemlean/certificates.py`
+- `src/totum/prover.py` (`hits`, `least`, `greatest`), `src/totum/certificates.py`
   (`_check_hits`), and `tests/test_hits.py`, to see what the prover and the
   checker each demand.
 
@@ -73,17 +73,17 @@ bound on the level's change.
   note 184. Assuming it would be exactly the "convenient antecedent" the task
   forbids; the resulting theorem would no longer be the leaf's claim.
 - **The first lower endpoint is a least time in a set a condition picks out.**
-  chemlean's `least`/`greatest` are order minima of finitely many written-out
+  totum's `least`/`greatest` are order minima of finitely many written-out
   polynomials in unknowns (ADR 40; `finite-sets.md`). They cannot denote
   `min { t in [0,S] : g(t) <= l }` for a condition on a continuous g, and they
   have no rate, so they cannot appear in a motion rule. There is no supremum,
   infimum or completeness word in the language.
-- **An arbitrary continuous function cannot even be typed.** chemlean's claims
+- **An arbitrary continuous function cannot even be typed.** totum's claims
   are pointwise polynomial relations between unknowns, and its only
   time-dependent statements are the motion rules (`lasts`, `happens`, `hits`,
   `settles`, `joined`, `reaches`, ...). There is no `continuous` predicate and
   no way to quantify a theorem over a function. So the sorry's statement,
-  which quantifies over every continuous g, is not expressible as a `.chem.py`
+  which quantifies over every continuous g, is not expressible as a `.totum.py`
   theorem at all, with `hits` or without it.
 
 ## Probes run (exact output)
@@ -92,8 +92,8 @@ Probe 1: the shape the traverse needs — a falling level with only a speed
 bound. `hits` refuses it.
 
 ```text
-$ uv run chemlean /tmp/h313_probe_falling.chem.py
-/tmp/h313_probe_falling.chem.py:13: error: '- g' may rise more slowly than 'c': its change is - a
+$ uv run totum /tmp/h313_probe_falling.totum.py
+/tmp/h313_probe_falling.totum.py:13: error: '- g' may rise more slowly than 'c': its change is - a
 exit=1
 ```
 
@@ -105,8 +105,8 @@ accepted, which shows the only obstacle is the antecedent the original claim
 does not have.
 
 ```text
-$ uv run chemlean /tmp/h313_probe_positive.chem.py
-/tmp/h313_probe_positive.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/h313_probe_positive.totum.py
+/tmp/h313_probe_positive.totum.py: ok (1 theorems; resting 1 on assumptions)
 exit=0
 ```
 
@@ -118,8 +118,8 @@ Probe 3: the intermediate value selection cannot be stated as a pointwise
 claim, let alone proved.
 
 ```text
-$ uv run chemlean /tmp/h313_probe_ivt.chem.py
-/tmp/h313_probe_ivt.chem.py:13: error: 'g - l == 0' does not hold in every case: it fails for g = -1000, l = -1, u = -1/3
+$ uv run totum /tmp/h313_probe_ivt.totum.py
+/tmp/h313_probe_ivt.totum.py:13: error: 'g - l == 0' does not hold in every case: it fails for g = -1000, l = -1, u = -1/3
 exit=1
 ```
 
@@ -132,8 +132,8 @@ condition picks out. A two-member minimum is fine, but it is not the first
 crossing time.
 
 ```text
-$ uv run chemlean /tmp/h313_probe_ivt2.chem.py
-/tmp/h313_probe_ivt2.chem.py: ok (1 theorems)
+$ uv run totum /tmp/h313_probe_ivt2.totum.py
+/tmp/h313_probe_ivt2.totum.py: ok (1 theorems)
 exit=0
 ```
 
@@ -144,18 +144,18 @@ not the set `{ t : g(t) <= l }`.)
 ## Commands and exact output (from worktrees/h-polar-leaves)
 
 ```text
-$ uv run chemlean three_bodies/leaves/h313-traverse-extraction.chem.py
-three_bodies/leaves/h313-traverse-extraction.chem.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
+$ uv run totum three_bodies/leaves/h313-traverse-extraction.totum.py
+three_bodies/leaves/h313-traverse-extraction.totum.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/h313-traverse-extraction.chem.py
-three_bodies/leaves/h313-traverse-extraction.chem.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
-  three_bodies/leaves/h313-traverse-extraction.chem.py:101: theorem 'intermediate_value_selection_of_endpoints'
+$ uv run totum --sorries three_bodies/leaves/h313-traverse-extraction.totum.py
+three_bodies/leaves/h313-traverse-extraction.totum.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
+  three_bodies/leaves/h313-traverse-extraction.totum.py:101: theorem 'intermediate_value_selection_of_endpoints'
     to show: intermediate value theorem for a continuous real function; proved in words in the markdown, section 4
 exit=0
 
-$ uv run chemlean --proofs /tmp/h313-traverse-extraction-feature-proofs.json three_bodies/leaves/h313-traverse-extraction.chem.py
-three_bodies/leaves/h313-traverse-extraction.chem.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
+$ uv run totum --proofs /tmp/h313-traverse-extraction-feature-proofs.json three_bodies/leaves/h313-traverse-extraction.totum.py
+three_bodies/leaves/h313-traverse-extraction.totum.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
 /tmp/h313-traverse-extraction-feature-proofs.json: ok (10 theorems about every case, checked again)
 exit=0
 ```
@@ -166,7 +166,7 @@ existence.
 
 ## The open step left, and what is missing
 
-- Open step: `three_bodies/leaves/h313-traverse-extraction.chem.py:101`,
+- Open step: `three_bodies/leaves/h313-traverse-extraction.totum.py:101`,
   `intermediate_value_selection_of_endpoints`, equal to the intermediate value
   lemma of the markdown section 4. The traverse extraction (items 3 and 4) is
   not separable from it: section 4 uses it for t1, t2 on f, and section 6 uses
@@ -184,12 +184,12 @@ existence.
 
 ## Verdict
 
-No sorry was proved by chemlean, so none was removed. This is not CANDIDATE
+No sorry was proved by totum, so none was removed. This is not CANDIDATE
 STRICT and nothing is promoted. Only this retry file was written; the chem and
-markdown files, the theorem and sorry counts, parents, other leaves, chemlean
+markdown files, the theorem and sorry counts, parents, other leaves, totum
 and config are unchanged.
 
-Sources read: chemlean ADR 41, ADR 40, `docs/specs/first-hits.md`,
+Sources read: totum ADR 41, ADR 40, `docs/specs/first-hits.md`,
 `docs/specs/finite-sets.md`, `docs/specs/language.md`, `tests/test_hits.py`,
-`src/chemlean/prover.py`; note 184 section 1; this leaf's `.chem.py` and `.md`;
-h15's `.chem.py` and `.md`. No outside paper was read or used.
+`src/totum/prover.py`; note 184 section 1; this leaf's `.totum.py` and `.md`;
+h15's `.totum.py` and `.md`. No outside paper was read or used.

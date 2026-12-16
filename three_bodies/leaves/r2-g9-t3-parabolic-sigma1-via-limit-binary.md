@@ -1,7 +1,7 @@
 # r2-g9-t3: a Sigma_1 presentation of P through the limit binary
 
 Serves g9-t3 (node T3, kind new-math). Program:
-[r2-g9-t3-parabolic-sigma1-via-limit-binary.chem.py](r2-g9-t3-parabolic-sigma1-via-limit-binary.chem.py)
+[r2-g9-t3-parabolic-sigma1-via-limit-binary.totum.py](r2-g9-t3-parabolic-sigma1-via-limit-binary.totum.py)
 (8 theorems, 5 checked outright, 3 named sorries: J1, N16, Noetherian chain).
 
 ## Status
@@ -283,4 +283,4 @@ lie inside A_P. Neither is shown here.
 ## 8. What was not done
 
 No hit or collision is treated beyond NOHIT. Q is open. The full tests, ruff and `--sorries` on
-`general_theorem.chem.py` were not run, as instructed. No other file was edited.
+`general_theorem.totum.py` were not run, as instructed. No other file was edited.

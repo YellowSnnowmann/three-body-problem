@@ -1,7 +1,7 @@
 # b4-s1-excursions-repair-h-bound-constants: the s1 constants as functions of the height H
 
 Node S1 (inner passages during an excursion), group `s1-excursions`. Kind: computation.
-Program: `b4-s1-excursions-repair-h-bound-constants.chem.py` (runs; 29 theorems; no `sorry`;
+Program: `b4-s1-excursions-repair-h-bound-constants.totum.py` (runs; 29 theorems; no `sorry`;
 28 rest on their stated hypotheses, one on nothing but its own numbers).
 
 **Covers residual s1-excursions-r20 (uniform `|h|`).** It discharges the named `sorry`
@@ -21,7 +21,7 @@ here: their general-`H` forms are proved (no `sorry`) in the sibling leaf
 `lambda_bound_with_H` and `lambda_is_monotone_in_H` are the `H`-lines this leaf reuses, and
 [r2-g1-drift-scaling-general-range](r2-g1-drift-scaling-general-range.md) carries the sharp `7950`.
 This is **not strict closure** of the node: strict closure demands no join made only by reading,
-and chemlean has no vector, flow or integral language, so the textbook joins cannot be
+and totum has no vector, flow or integral language, so the textbook joins cannot be
 machine-checked (section 3).
 
 ## 1. What this leaf adds over the earlier attempt
@@ -87,13 +87,13 @@ proved in the sibling `b4-s1-excursions-repair-source-inputs` (no `sorry`; it re
   better than the two named `sorry`s of `r2-g1-drift-scaling-general-range`
   (`note_87_section_2_bounds_use_only_r_le_4`, `note_18_primitive_bounds_have_no_eccentricity_factor`),
   which stood for the same inputs.
-* **Each of J1-J8 is a fact about vectors, flows or integrals.** chemlean's language has exact
+* **Each of J1-J8 is a fact about vectors, flows or integrals.** totum's language has exact
   scalars and polynomial inequalities but no vector algebra, no differential equations and no
   integrals (`docs/specs/language.md`, "Limits"). A program can therefore state and check only
   their *scalar consequences*, which is what
-  `b4-s1-excursions-repair-h-bound-constants.chem.py` does. Every leaf of this tree, at every node,
+  `b4-s1-excursions-repair-h-bound-constants.totum.py` does. Every leaf of this tree, at every node,
   shares this class of join.
-* **Closing them requires new proof rules**, which `CLAUDE.md` sends to a separate chemlean pull
+* **Closing them requires new proof rules**, which `CLAUDE.md` sends to a separate totum pull
   request and the workflow forbids here.
 
 So the leaf is proved with its joins named, and strict closure of node S1 is blocked by exactly
@@ -300,10 +300,10 @@ residual r5, covered by `b4-s1-excursions-sharp-drift-constants`) is *not* re-de
 ## 11. Program results
 
 ```
-uv run chemlean three_bodies/leaves/b4-s1-excursions-repair-h-bound-constants.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-repair-h-bound-constants.totum.py
   ok (29 theorems; resting 28 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-repair-h-bound-constants.chem.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-repair-h-bound-constants.totum.py
   ok (29 theorems; resting 28 on assumptions)   -- no sorry listed
 ```
 
@@ -316,7 +316,7 @@ constant is checked exactly: `25 + 1 = 26`, `300*(2/3) = 200`, `64 + 200 = 264`,
 
 ## Files
 
-`three_bodies/leaves/b4-s1-excursions-repair-h-bound-constants.chem.py` (this leaf's program).
+`three_bodies/leaves/b4-s1-excursions-repair-h-bound-constants.totum.py` (this leaf's program).
 Related: `r2-g1-drift-h-and-outer-bound-uniform` (Theorem U), `r2-g1-drift-scaling-general-range`
 (scaling, sharp `7950`, the `H`-entries), `s1-spin-and-energy-drift-whole-excursion` (Lemma I, A,
 B), `b4-s1-excursions-sharp-drift-constants` (matched constants, monotone-`H` table, Corollary C),

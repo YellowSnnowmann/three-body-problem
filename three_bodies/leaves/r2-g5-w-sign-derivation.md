@@ -5,8 +5,8 @@ wording notes (section 1). Every sign is shown by exact arithmetic. Two
 steps are `sorry` in the program, and both are textbook or bookkeeping
 joins, not signs (section 6).
 
-Program: [r2-g5-w-sign-derivation.chem.py](r2-g5-w-sign-derivation.chem.py).
-`uv run chemlean` on it says "not finished (17 theorems; resting 2 on
+Program: [r2-g5-w-sign-derivation.totum.py](r2-g5-w-sign-derivation.totum.py).
+`uv run totum` on it says "not finished (17 theorems; resting 2 on
 sorry)". `--sorries` lists J1 and J2 below and nothing else.
 
 ## Sources, and what was read

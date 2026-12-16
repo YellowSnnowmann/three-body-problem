@@ -21,7 +21,7 @@ curves tangent to these lines.
 I read note 65, [b_euler_exit](../b_euler_exit.py) and the
 branch enclosure in [b_branch_box](../b_branch_box.py).
 No paper is used. [b_euler_space](../b_euler_space.py) makes
-the rational test. [b_euler_vertical](../b_euler_vertical.chem.py)
+the rational test. [b_euler_vertical](../b_euler_vertical.totum.py)
 checks two oscillator identities and the projected force
 coefficient. [The tests](../../tests/test_b_euler_space.py)
 include the two three-dimensional interval calculations.

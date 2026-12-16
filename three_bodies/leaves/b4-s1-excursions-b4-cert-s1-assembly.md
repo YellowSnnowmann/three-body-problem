@@ -4,7 +4,7 @@ Node **S1** of [`LEAF_B.md`](../../../LEAF_B.md) (group `s1-excursions`, residua
 **s1-excursions-r1**: "parent S1 has no single proof"). Strategy **C** (finite-order
 certificates and the excursion boundary handoff), tractability 2/5.
 
-Program: [`b4-s1-excursions-b4-cert-s1-assembly.chem.py`](b4-s1-excursions-b4-cert-s1-assembly.chem.py).
+Program: [`b4-s1-excursions-b4-cert-s1-assembly.totum.py`](b4-s1-excursions-b4-cert-s1-assembly.totum.py).
 
 **Status: proved-conditional, for a sharpened statement.** The assembly is a proven implication. It
 separates the two things S1 is made of, which the earlier assembly ran together:
@@ -12,7 +12,7 @@ separates the two things S1 is made of, which the earlier assembly ran together:
 * **S1-floor** (the LEAF_B conclusion): an admitted launch keeps every gap `>= d` up to re-entry,
   or for the whole final leg. This is proved, with one named input, and that input is a **hand
   proof that already exists** (`s1-tidal-force-and-potential-bounds-general.md` sections 2 to 6,
-  read). It is a `sorry` in the program only because chemlean cannot check vector analysis. So the
+  read). It is a `sorry` in the program only because totum cannot check vector analysis. So the
   floor's residual is one hand-proved input, not eight open ones.
 * **S1-admission** (which launches are admitted): the finite-order certificate. This is **node A's**
   obligation, not the floor's. Its inputs are the regress/r12, the tangency decision/r14 (with
@@ -41,7 +41,7 @@ edited elsewhere.
    hand proof in `s1-tidal-force-and-potential-bounds-general.md` sections 2 to 6, which the DR leaf
    — the earlier assembly's own cited source — read in full. (The earlier remark that "no such `.md`
    exists" was about `b4-drift-taylor-remainder`, a different file.) r8 stays a `sorry` only because
-   chemlean cannot check the vector analysis.
+   totum cannot check the vector analysis.
 3. **A missing link is now closed.** The floor is quantified over **admitted** launches, and the DR
    route needs `J(t0) >= j_* > 0` at the launch. The earlier assembly *assumed* `J(t0) >= j_*`. The
    program now proves the bridge: rows T2 and T3 of the launch test force `J(t0) > Delta_s^2 > 0`
@@ -86,7 +86,7 @@ launches needs neither.
 | `s1-compact-launch-set-interval-validation.md` | **read in full** | the launch test T1-T3 and the complete floor proof (Steps 1 to 7) |
 | `s1-tidal-force-and-potential-bounds-general.md` | **read in full** | the hand proof of the tidal bounds (items 1 to 6), constants `C1 = 2 m3/s^3`, `C4 = m3/s^3`, `C5 = 3 m3/s^4` |
 | `b4-s1-excursions-dr-uniform.md` | read in full | DR pointwise, `Loss <= C_L S^-3/2`, the re-entry margin `3 j_*/4`, one `sorry` (sharpness only) |
-| `b4-s1-excursions-b4-drift-h3-one-excursion.md`, `b4-drift-taylor-remainder.chem.py` | read | H3 (one-excursion averaging remainder); the scalar half of r8 (no `sorry`) |
+| `b4-s1-excursions-b4-drift-h3-one-excursion.md`, `b4-drift-taylor-remainder.totum.py` | read | H3 (one-excursion averaging remainder); the scalar half of r8 (no `sorry`) |
 | `b4-s1-excursions-grazing-complete-triage.md` | read in full | the exhaustive trichotomy, the strict-branch certificates, the regress, and the J-conv caveat (r11) |
 | `b4-s1-excursions-b4-cert-finite-order-regress.md` | read in full | r13 proved; r12 reduced (the next-order uniform remainder) |
 | `b4-s1-excursions-rational-tangency-decision.md` | read in full | the exact tangency decision; strata proved (r14) |
@@ -140,7 +140,7 @@ Per-link status, checked against each file (not its header):
 * **s1-tidal / `s1-tidal-force-and-potential-bounds-general.md`** (r8). **proved by hand, read.** The
   whole theorem (items 1 to 6) is proved in sections 2 to 6: the operator norms `||DF|| = 2/rho^3`,
   `|D^2F[h,h]| <= 6 |h|^2/rho^4`, `|D^3F| <= 24 |h|^3/rho^5`, the segment cone, and the five bounds
-  with explicit constants. The scalar half is `b4-drift-taylor-remainder.chem.py` (no `sorry`). The
+  with explicit constants. The scalar half is `b4-drift-taylor-remainder.totum.py` (no `sorry`). The
   earlier assembly named r8 as an open `sorry` and left this hand proof uncited; it is complete, and
   the DR leaf (its own source) read it in full.
 * **H3 / `b4-drift-h3-one-excursion`** (r3). proved-conditional, no `sorry`: `|H3| <= C S^(-5/2)`
@@ -227,7 +227,7 @@ from the integrals with no use of H.
 
 * `s1_tidal_bounds_and_taylor_remainder` (r8). **HAND-PROVED** in
   `s1-tidal-force-and-potential-bounds-general.md` sections 2 to 6 (read); scalar half in
-  `b4-drift-taylor-remainder.chem.py`. A `sorry` only because chemlean cannot check the vector
+  `b4-drift-taylor-remainder.totum.py`. A `sorry` only because totum cannot check the vector
   analysis. Not an open problem.
 
 **The seven interfaces (not the floor).**
@@ -249,7 +249,7 @@ c5 fleet supplies S2 and the equality case closes.
 
 ## 9. Joins made by reading (no program checks them)
 
-chemlean has no vectors and does not link the unknowns of different theorems; each assembly joins by
+totum has no vectors and does not link the unknowns of different theorems; each assembly joins by
 `and`, and the reading step is that the named quantities are the same ones.
 
 * **J-set (instantiation).** The program's scalars `kappa, a, d, q_p, J, s_max, ds, da, C_s, C_a,
@@ -285,15 +285,15 @@ margin, with the vacuity reported in the docstring; the two-sign exactness.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean           three_bodies/leaves/b4-s1-excursions-b4-cert-s1-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-s1-assembly.chem.py
-uv run ruff check         three_bodies/leaves/b4-s1-excursions-b4-cert-s1-assembly.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-s1-assembly.chem.py
+uv run totum           three_bodies/leaves/b4-s1-excursions-b4-cert-s1-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-s1-assembly.totum.py
+uv run ruff check         three_bodies/leaves/b4-s1-excursions-b4-cert-s1-assembly.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-s1-assembly.totum.py
 ```
 
 Exact results (2026-12-13):
 
-* `chemlean`: prints `b4-s1-excursions-b4-cert-s1-assembly: S1 assembled; floor proved up to the
+* `totum`: prints `b4-s1-excursions-b4-cert-s1-assembly: S1 assembled; floor proved up to the
   hand tidal input and the admission/S2/P/H interfaces`, then `not finished (27 theorems; resting 10
   on sorry, 18 on assumptions)`. No false theorem or assertion; exit 0. The `10` are the eight named
   sorries plus `the_s1_floor_assembly` and `the_s1_assembly`; the `18` are the conditional scalar
@@ -302,7 +302,7 @@ Exact results (2026-12-13):
   the only one `waiting for` `the_s1_floor_assembly`; the other seven wait only for
   `the_s1_assembly`.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-* `--sorries` on `general_theorem.chem.py` was **not** run: no file there changed (the full suite
+* `--sorries` on `general_theorem.totum.py` was **not** run: no file there changed (the full suite
   belongs to the final judge). No float run is used; every example is an exact fraction. No other
   file was edited. Nothing was committed.
 
@@ -313,7 +313,7 @@ no open reduction and no missing case** (CONTINUE.md). Three things block it, an
 case of the floor:
 
 1. **The floor's hand proof is a hand proof.** Route A rests on the read joins J1-J6 (the inner-pair
-   equations, the mean value theorem along the segment, the vector-to-scalar steps). chemlean cannot
+   equations, the mean value theorem along the segment, the vector-to-scalar steps). totum cannot
    check them, so the floor is "proved up to hand joins", which the strict rule counts as
    conditional. Route B replaces the hand joins by DR but rests on H3, whose sharpness `sorry` is
    separate and whose own joins are hand. Either way the floor is proved-conditional, not closed.

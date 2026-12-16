@@ -43,7 +43,7 @@ none is excluded. No finite equality certificate is constructed. `status=proved`
 `strict_closed=true` would need every step shown with no sorry and no read-only join; that is false
 and is reported false.
 
-Program: [the program](b4-p-parabolic-b10-relativization-and-witness-dimension.chem.py)
+Program: [the program](b4-p-parabolic-b10-relativization-and-witness-dimension.totum.py)
 (26 theorems; 7 checked outright, 7 checked under hypotheses, 12 named sorries).
 
 ## Joins by reading, and sources
@@ -90,7 +90,7 @@ No float run is used as proof. Every number in the program is an exact Fraction 
 
 ## 0. The two exact statements
 
-Setting of `general_theorem.chem.py`: positive rational masses, `G = 1`, `E < 0`, NOHIT on the whole
+Setting of `general_theorem.totum.py`: positive rational masses, `G = 1`, `E < 0`, NOHIT on the whole
 future, any far body. On a section `R = S`, `W` meets the compact family in `Sigma = {Delta = 0}`,
 the graph of `v*`. Let `Z = W cap Q^n` and let `Z_sec` be the rational section states on `Sigma`.
 
@@ -325,13 +325,13 @@ What is still open, in the parent's terms:
 ## 7. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-b10-relativization-and-witness-dimension.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-b10-relativization-and-witness-dimension.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-b10-relativization-and-witness-dimension.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-b10-relativization-and-witness-dimension.totum.py
 ```
 
 Result, recorded exactly:
 
-- `uv run chemlean`: the program's print line
+- `uv run totum`: the program's print line
   (`b4-p-parabolic-b10: window, trisection, unique-member and dimension arithmetic checked; the
   barrier uses no A1 (H16 constants dropped; existence stays in A2); C'-bridge and Q1/Q2 open`),
   then `not finished (26 theorems; resting 12 on sorry, 7 on assumptions)`. No false claim.
@@ -348,7 +348,7 @@ Result, recorded exactly:
   `the_stable_set_is_inside_kind_p`, `a_rational_start_of_kind_p_exists`,
   `every_rational_p_start_has_dim_at_most_n_minus_three`. No other step rests on one.
 - `uv run ruff check` on the program: `All checks passed!`; `uv run ruff format --check`: formatted.
-- No float run is used. `general_theorem.chem.py --sorries` was not run: no file there changed.
+- No float run is used. `general_theorem.totum.py --sorries` was not run: no file there changed.
 
 The leaf was not independently checked by a second agent. Under the strict rule it is **not
 closed**: `Q1`, `Q2`, the rational-parameter question, and the base facts are open, so

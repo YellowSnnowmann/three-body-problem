@@ -3,7 +3,7 @@
 Scope: the exact remaining claim carried by
 [b4-p-parabolic-a5-section-admissibility-and-critical-shot.md](b4-p-parabolic-a5-section-admissibility-and-critical-shot.md)
 and its program, serving node **P1** of [LEAF_B.md](../../LEAF_B.md). Read: that `.md` and
-`.chem.py`, the directly linked [p1-effective-section.md](p1-effective-section.md) section 2 and
+`.totum.py`, the directly linked [p1-effective-section.md](p1-effective-section.md) section 2 and
 section 4 (constants and the explicit S0), and [b6-focus-p-p1.md](b6-focus-p-p1.md) section 7
 (the blocker list B1 to B8). Nothing else is used. No existing file is edited and no proof
 program is written.
@@ -38,7 +38,7 @@ separates it from every input the task marks ineligible.
 
 A piece is **eligible** only when it is a self-contained elementary implication over exact
 rationals: its hypotheses are explicit scalar or geometric antecedents, its conclusion follows
-in one algebraic, order, substitution, or quotient/remainder step, and current chemlean can
+in one algebraic, order, substitution, or quotient/remainder step, and current totum can
 express it with `unknown`/`given`/`show` or `exact`. A desired conclusion is never placed among
 the hypotheses. A nontrivial dynamical estimate (HS, HT, HU, conservation, the angular-momentum
 bound, the pull-range geometry) is *not* eligible; its already-derived scalar consequence may
@@ -64,7 +64,7 @@ Every branch of r11 to r14 is either an eligible obligation or a named dropped p
 ## Eligible obligations (dependency order)
 
 Each row is one proof step. `R2` means `R^2`; `rt` is an abstract positive `sqrt(S)` with
-`rt^2 = S` (chemlean's `sqrt` is inexact, so it enters as an unknown, as the companion does).
+`rt^2 = S` (totum's `sqrt` is inexact, so it enters as an unknown, as the companion does).
 
 | id | hypotheses | conclusion | one step |
 |---|---|---|---|
@@ -119,13 +119,13 @@ Each row is excluded from the eligible list. The reason names the task's ineligi
 
 | id | piece | category | why ineligible |
 |---|---|---|---|
-| D-01 | energy identity `n eps = E - K_out - U_far`, `E <= -W`, and Jacobi decomposition of energy | unproved read-only join / cited source | textbook conservation and Jacobi split; the `.chem.py` takes `E_pair=E-K-U` as a `given`. Only HE-02's arithmetic is kept. |
+| D-01 | energy identity `n eps = E - K_out - U_far`, `E <= -W`, and Jacobi decomposition of energy | unproved read-only join / cited source | textbook conservation and Jacobi split; the `.totum.py` takes `E_pair=E-K-U` as a `given`. Only HE-02's arithmetic is kept. |
 | D-02 | `r < a` for all `t` on the ascent from "`r=a` is never reached, so by continuity stays below" | external analysis | continuity/IVT argument over an interval; not a scalar implication. HE-05, HE-06 cover the algebra at a point. |
 | D-03 | energy bound for all `t` "at every first time it could fail" | external analysis | first-failure continuity argument; not elementary algebra. |
 | D-04 | `h_outer <= H` (Jacobi angular-momentum bound) | unproved read-only join (J2) | textbook Jacobi split, joined by reading; no program checks it. |
 | D-05 | pull-range geometry: law of cosines, `t_a>=3/4`, `c_a>=15/16`, `mean(t^2)<=17/16`, Jensen, `g>=15/17`, `g<=16/9` | unproved read-only join (J1) / cited source | note-15 geometry plus convexity, joined by reading. Only HR-01..HR-04's constants and combines are kept. |
 | D-06 | `h_outer^2/R^3 <= (3/8)/R^2` from `h<=H` and `S>=8H^2/3` | unproved read-only join / external | inherits D-04 and a nonlinear division not in the companion program; supplied to HR-03 as an antecedent. |
-| D-07 | HD radial integral `int_0^t ds/R^2 <= 2(R'(0)-R'(t)) <= 4/sqrt(S)` and `R'(0)<=2/sqrt(S)` | A06 (definite integral/FTC) | needs an integral term former and exact `sqrt`; chemlean has neither. |
+| D-07 | HD radial integral `int_0^t ds/R^2 <= 2(R'(0)-R'(t)) <= 4/sqrt(S)` and `R'(0)<=2/sqrt(S)` | A06 (definite integral/FTC) | needs an integral term former and exact `sqrt`; totum has neither. |
 | D-08 | HD direction drift `|Y_perp'|/R <= h_outer/R^2`, `int h_outer ds/R^2 <= 4H/sqrt(S)`, end offset `a/S` | A06 + A15 + join | integral of an angle rate (trig) plus geometric offset; only HD-01/HD-02 arithmetic kept. |
 | D-09 | SL0 torque derivation `ds/dt=n|q x q''_tidal|`, `|q''_tidal| <= 2r/(R-a)^3` | external analysis / join | difference of `-Gm_k X/|X|^3`, norm `2/|X|^3`; no scalar term former. |
 | D-10 | SL0 scaled variables `R=Sx`, `d tau = dt/S^(3/2)`, `Q=nGm_k a^2/S^(3/2)`, `d tau<=sqrt(x) dx` | external analysis + A15 | ODE rescaling and a `sqrt` differential; SL-01 keeps only the scalar torque bound. |
@@ -144,7 +144,7 @@ Each row is excluded from the eligible list. The reason names the task's ineligi
 | D-23 | r12 Jacobi reduction `Y''=-sum w_a (Y-xi_a)/|Y-xi_a|^3` | unproved read-only join | textbook Jacobi force split; joined by reading. |
 | D-24 | r12 HT transport `D<=z/1000` (and sharp `D<=17z/1536`) | cited source (note 16 s.3) | hand proof under review; only its scalar consequence R12-03/R12-04 is kept. |
 | D-25 | r12 integrating `z''>=0` gives `w>=w0`; `|p'|<=(w-w0)/5` from `|p'|'<=z''/5` | A06 | integration of a differential inequality. |
-| D-26 | r12 decomposition `(3ee^T-I)dY = 2ze-p` and estimator (C) | linear algebra not expressible | vector/matrix identity; chemlean has no vector term former, and it is not a scalar obligation. |
+| D-26 | r12 decomposition `(3ee^T-I)dY = 2ze-p` and estimator (C) | linear algebra not expressible | vector/matrix identity; totum has no vector term former, and it is not a scalar obligation. |
 | D-27 | r12 continuity extends condition (2) to the whole common unresolved prefix | external analysis | continuity of the flow on an interval. |
 | D-28 | r14 HU tidal window: `r<=a`, tidal acceleration `<=kappa/(4a^2)`, spin change `<=sigma` over `T`; definitions of `V,sigma,T` | cited source (note 16 s.6) | hand proof under review; R14-01..R14-04 keep the scalar chain it feeds. |
 | D-29 | r14 tidal expansion `r''<=kappa/(4r^2)-kappa/r^2+kappa/(4a^2)` and its integration to `r'(T)` | external analysis / join | tidal force expansion and integration; R14-02/R14-03 keep the algebra. |

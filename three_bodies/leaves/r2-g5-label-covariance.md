@@ -9,7 +9,7 @@ are not shown. Also (c) that Y1, X and the other frame variables are fixed by
 the swap is read off, not checked. The invariance of m2, m3, m4 and Lambda needs
 only w z and w^2 and is shown.
 
-Program: [r2-g5-label-covariance.chem.py](r2-g5-label-covariance.chem.py).
+Program: [r2-g5-label-covariance.totum.py](r2-g5-label-covariance.totum.py).
 It runs clean. `--sorries` lists exactly one item, the join below.
 It reuses the polynomials of [h24-slow-row-correction-terms](h24-slow-row-correction-terms.md).
 

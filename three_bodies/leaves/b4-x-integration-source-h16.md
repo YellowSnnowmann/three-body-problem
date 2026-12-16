@@ -16,7 +16,7 @@ clock stop being reads (JF, continuous dependence, is a standard theorem and is
 sketched, not fully derived). The
 exact coefficient bookkeeping of the transport — the crux everyone flagged —
 is checked in exact arithmetic in
-[b4-x-integration-source-h16.chem.py](b4-x-integration-source-h16.chem.py),
+[b4-x-integration-source-h16.totum.py](b4-x-integration-source-h16.totum.py),
 including the fact that the true coefficients fit strictly inside the note's
 single constant `C = 64 J B^2`. The residue is now the modelling reduction (JA),
 note 15's import (JB), the compact Kepler bounds (JC) and the orbit
@@ -30,14 +30,14 @@ not close it.
 | --- | --- |
 | `three_bodies/notes/16-b-radial-graph.md` (H16) | **read in full**, this pass |
 | `three_bodies/notes/15-b-excursion.md` (section 2 imports its bounds) | **read in full** |
-| `three_bodies/b_radial_graph.chem.py`, `b_cone`, `b_parabolic_clock`, `b_low_spin`, `b_shot_bounds` | **read in full; run** |
+| `three_bodies/b_radial_graph.totum.py`, `b_cone`, `b_parabolic_clock`, `b_low_spin`, `b_shot_bounds` | **read in full; run** |
 | [p2-equality-is-stable-manifold.md](p2-equality-is-stable-manifold.md) sections 0 to 6, 9 | **read** |
 | [c3-p2-s3-l1-sigma-real-analytic.md](c3-p2-s3-l1-sigma-real-analytic.md) sections 0 to 7 | **read** |
 | [CORE-c3-p2.md](CORE-c3-p2.md) section 5 ("everywhere: H16") | **read** |
 | [b4-x-integration-source-library.md](b4-x-integration-source-library.md) section 2 (the sibling H16 audit) | **read** |
 
 Quoted only, not read here: Guardia, Martin, Paradela, Seara, arXiv 2207.14351
-(note 16 read its abstract only); `b_excursion.chem.py`, `b_radial.chem.py`
+(note 16 read its abstract only); `b_excursion.totum.py`, `b_radial.totum.py`
 (referenced by note 15, not opened). **Nothing in this review rests on a source
 only quoted.**
 
@@ -373,10 +373,10 @@ the level "reviewed by a second agent; sound; core derived; inputs named".
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-source-h16.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-source-h16.chem.py
-uv run chemlean three_bodies/b_radial_graph.chem.py
-uv run chemlean three_bodies/b_cone.chem.py three_bodies/b_parabolic_clock.chem.py three_bodies/b_low_spin.chem.py three_bodies/b_shot_bounds.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-source-h16.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-source-h16.totum.py
+uv run totum three_bodies/b_radial_graph.totum.py
+uv run totum three_bodies/b_cone.totum.py three_bodies/b_parabolic_clock.totum.py three_bodies/b_low_spin.totum.py three_bodies/b_shot_bounds.totum.py
 ```
 
 Run on this machine: the first reports `ok (12 theorems; resting 9 on assumptions)`,
@@ -386,5 +386,5 @@ exit 0; the second lists no sorry; `b_radial_graph` reports
 `5` theorems) with no sorry. The "on assumptions" counts are the `given` hypotheses
 of the scalar claims (the sign of `R''`, the monotonicity inputs), not extra axioms.
 No float run is used. No hand join is asserted as checked. Full `ruff`, `pytest`
-and `general_theorem.chem.py --sorries` are deferred to the final judge (this
+and `general_theorem.totum.py --sorries` are deferred to the final judge (this
 review changes no shared program and edits no old leaf).

@@ -3,12 +3,12 @@
 Serves node M2 of `LEAF_B.md`, the three residual ids **m2-transfers-r8, r9, r10, r38**, and the
 turn calculus behind the B2 J2/J5 joins of `c5-s2tail` and the spectral-theorem sorry of `c2-m1-a1`.
 Kind: textbook calculus, unified over all pairs
-and turns. Program: `b4-m2-transfers-uniform-turn-sandwich.chem.py` (run `uv run chemlean FILE`
+and turns. Program: `b4-m2-transfers-uniform-turn-sandwich.totum.py` (run `uv run totum FILE`
 and `--sorries`).
 
-**Status: proved-conditional.** Every algebraic and arithmetic step is checked by chemlean, for all
+**Status: proved-conditional.** Every algebraic and arithmetic step is checked by totum, for all
 masses and every choice of far body. Two steps are genuine real analysis, hand-proved in section 3,
-and chemlean has no rule for either: the integral remainder of Taylor's formula and the
+and totum has no rule for either: the integral remainder of Taylor's formula and the
 mean-value inequality along a segment. They stay named `sorry`. The older
 `symmetric_norm_is_sup_of_quadratic_form` sorry is **removed**: the Hessian norm bound is proved
 directly by a polynomial expansion, with no spectral theorem. So the turn calculus is reduced from
@@ -18,11 +18,11 @@ three sorries (K6) to two, and those two are the only real-analysis facts left.
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/leaves/c2-m1-a1-margin-iff-bounded-apocentres.md` / `.chem.py` | read in full. Its three sorries are re-derived here; the spectral-theorem one is discharged. |
-| `three_bodies/leaves/m2-turn-margin-formula.md` / `.chem.py` (formula F, bound T1) | read in full. Re-derived, not quoted. Its join 3 is re-derived as J-hyp. |
-| `three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.md` / `.chem.py` | read. The `(2/21) c_k/R` and `c_k/(R-b0)` form and the J2/J5 turn algebra are taken over as the companion form G; its J8 is not. |
+| `three_bodies/leaves/c2-m1-a1-margin-iff-bounded-apocentres.md` / `.totum.py` | read in full. Its three sorries are re-derived here; the spectral-theorem one is discharged. |
+| `three_bodies/leaves/m2-turn-margin-formula.md` / `.totum.py` (formula F, bound T1) | read in full. Re-derived, not quoted. Its join 3 is re-derived as J-hyp. |
+| `three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.md` / `.totum.py` | read. The `(2/21) c_k/R` and `c_k/(R-b0)` form and the J2/J5 turn algebra are taken over as the companion form G; its J8 is not. |
 | `three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.md` | read. Its Theorem A (`u_n R_n -> c`) is the model for G4. |
-| `three_bodies/fact_what_is_left.chem.py`, `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`, `the_spin_of_the_far_body_is_bounded` | read. Used for the explicit size `S1`; re-derived in section 2. |
+| `three_bodies/fact_what_is_left.totum.py`, `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`, `the_spin_of_the_far_body_is_bounded` | read. Used for the explicit size `S1`; re-derived in section 2. |
 | `three_bodies/leaves/README.md`, `LEAF_B.md` | read. |
 | `ROUND2.md`, `three_bodies/leaves/ROUND2.md`, the `CORE-c*.md` judges | **not re-read for this leaf.** Only the task text names their results. |
 | Note 107 (handover gate), note 41 (matched limits), note 89 (binary clock) | **quoted, not read.** Nothing here rests on them. Section 2 re-derives the one size fact that matters, from `fact_what_is_left` directly. |
@@ -242,7 +242,7 @@ corresponding B2 joins of `c5-s2tail` are supplied; its J8 (local constancy) is 
 
 ## 8. What closes, and what remains open
 
-**Discharged here (checked by chemlean, no sorry):** the Jacobi energy split (A1, A3) and the outer
+**Discharged here (checked by totum, no sorry):** the Jacobi energy split (A1, A3) and the outer
 radial identity's kinematic core (A2); the explicit-size step that the turn hypotheses hold beyond `S1`
 (Jh); the Hessian quadratic form and **norm** bound, with the spectral theorem removed (B1, B2, B3a, B3);
 the tide bound T1 and the outer-acceleration bound (C3, C4); all far
@@ -255,10 +255,10 @@ A3) and **J5** (Jacobi kinetic and energy split, A1, A3) joins of `c5-s2tail`, a
 sandwich, nor J2's radial identity `R R'' = |Q'|^2 - R'^2 + Q.Q''` (that is J-rad, a hand join).
 
 **Still open (named `sorry`, hand-proved in section 3):**
-`C1_taylor_second_order_remainder` and `C2_mean_value_inequality_for_a_vector`. chemlean is an exact
+`C1_taylor_second_order_remainder` and `C2_mean_value_inequality_for_a_vector`. totum is an exact
 real-algebraic prover (polynomial identities, sums of squares, linear and nonlinear real arithmetic) and
 has no rule for the integral remainder or the mean-value inequality; a new proof rule would belong in
-chemlean as its own pull request, which this leaf does not make. These two are the **only** remaining
+totum as its own pull request, which this leaf does not make. These two are the **only** remaining
 calculus inputs of the turn sandwich.
 
 **Joins left by reading:** J-def, J-rad, J-tri, J-hyp (section 2), J-frame, J-seq (section 6), J-val.
@@ -283,8 +283,8 @@ the other M2 leaves.
 ## 10. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.totum.py
 ~~~
 
 The first runs with no false claim: **35 theorems, 5 resting on a sorry, 27 on assumptions.**

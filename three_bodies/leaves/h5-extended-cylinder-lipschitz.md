@@ -5,8 +5,8 @@ smoothing-extension gap identified in section B.4 of the direct source audit.
 
 **Mathematical status: proved below, with explicit constants and thresholds.**
 **Reviewed hand proof; strict_closed=false.** Independent review checked the full argument under
-the explicit fixed-band inputs (D1) and (G1), but no chemlean program checks the vector calculus.
-Under the chemlean-only strict-count rule it is not a strict leaf. The parent child remains open.
+the explicit fixed-band inputs (D1) and (G1), but no totum program checks the vector calculus.
+Under the totum-only strict-count rule it is not a strict leaf. The parent child remains open.
 
 ## Sources actually read
 
@@ -16,7 +16,7 @@ Under the chemlean-only strict-count rule it is not a strict leaf. The parent ch
 * [h5-two-sided-zero-threshold-decay.md](h5-two-sided-zero-threshold-decay.md), sections 1 to 6,
   especially the exact (H4) hypothesis `bL < a`.
 * [h5-two-sided-zero-threshold-decay-strict-assembly.md](h5-two-sided-zero-threshold-decay-strict-assembly.md),
-  including its non-chemlean blockers and closure conditions.
+  including its non-totum blockers and closure conditions.
 * [h5-note184-source-audit.md](h5-note184-source-audit.md), especially sections B.3 and B.4.
 * [h5-two-sided-zero-threshold-decay-strict-assembly.review.md](h5-two-sided-zero-threshold-decay-strict-assembly.review.md),
   for the earlier coordinate concern and the separate whole-child language blockers.
@@ -211,5 +211,5 @@ For an independent reviewer, the exact checks are:
 
 No further mathematical estimate is missing for J3 under these fixed-band source inputs.
 Independent review passed the hand proof and confirmed that only the `C^5` graph bound is needed.
-That review does not make the vector calculus chemlean-checked. The separate strict assembly of
+That review does not make the vector calculus totum-checked. The separate strict assembly of
 the whole child remains blocked by its language features and other read joins.

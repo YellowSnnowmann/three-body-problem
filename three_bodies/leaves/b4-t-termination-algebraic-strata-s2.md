@@ -3,8 +3,8 @@
 Group t-termination, node T3 of [LEAF_B.md](../../LEAF_B.md) (coverage of every rational input), the
 c4-t3 strategy S2 (algebraic stratification). Residual ids **t-termination-r44 to t-termination-r49**,
 that is the six leaves `c4-t3-s2-l1 .. l6` (`B-NONH-AUDIT.md` section 10).
-Program: [b4-t-termination-algebraic-strata-s2.chem.py](b4-t-termination-algebraic-strata-s2.chem.py)
-(`uv run chemlean FILE`: 25 theorems, all pass, 14 rest on a named `sorry`; `--sorries` lists those 14).
+Program: [b4-t-termination-algebraic-strata-s2.totum.py](b4-t-termination-algebraic-strata-s2.totum.py)
+(`uv run totum FILE`: 25 theorems, all pass, 14 rest on a named `sorry`; `--sorries` lists those 14).
 
 ## Status
 
@@ -220,7 +220,7 @@ Sources.
 
 | Source | Status |
 | --- | --- |
-| [LEAF_B.md](../../LEAF_B.md) T/T3; [CONTINUE.md](../../CONTINUE.md); [leaves/README.md](README.md); [CORE-c4-t3.md](CORE-c4-t3.md); [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10; the chemlean spec `worktrees/chemlean/docs/specs/language.md` | **read** |
+| [LEAF_B.md](../../LEAF_B.md) T/T3; [CONTINUE.md](../../CONTINUE.md); [leaves/README.md](README.md); [CORE-c4-t3.md](CORE-c4-t3.md); [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10; the totum spec `worktrees/totum/docs/specs/language.md` | **read** |
 | `c4-t3-s2-l1 .. l6` and their programs | **read** in this worktree |
 | `b4-t-termination-c4-zariski-s2.md` (the previous pass; its Theorem R, Corollaries R1, R2) | **read**; J-R cites its Theorem R, not re-proved |
 | `c4-t3-s2-l4` (standard strata exact, five sorries) | **read**; N2 closes sorries 4 (partial) and 5 |
@@ -230,7 +230,7 @@ Sources.
 
 ## Checks
 
-* `uv run chemlean three_bodies/leaves/b4-t-termination-algebraic-strata-s2.chem.py` →
+* `uv run totum three_bodies/leaves/b4-t-termination-algebraic-strata-s2.totum.py` →
   `not finished (25 theorems; resting 14 on sorry)`. The eleven `@main` lines print `True`:
   equilateral triangle, centroid 0; rigid rotation solves Newton; level data rational
   (`E = -121/450`, `L = 45/11`); energy/angular momentum from the vectors; Laurent derivative has no
@@ -238,9 +238,9 @@ Sources.
   a rational time function (poles allowed)**; Euler slope `k` rational (`= 1/2`); explicit non-planar
   energy-negative state; lower-dimensional strata meet a level properly. The bold line is Part 2b, the
   exact check of N1-false (`X = y^2 d/dy`, `tau = -1/y`, `L tau = 1`).
-* `uv run chemlean --sorries FILE` → lists exactly the 14 named sorries above. No float appears;
+* `uv run totum --sorries FILE` → lists exactly the 14 named sorries above. No float appears;
   every number is a `Fraction` or an element of `Q(sqrt 3)`.
-* Not run: ruff, pytest, and `--sorries` on `general_theorem.chem.py`. This file changes no other
+* Not run: ruff, pytest, and `--sorries` on `general_theorem.totum.py`. This file changes no other
   program, so the general theorem's sorry list is unchanged. No existing leaf was edited.
 
 ## H interface

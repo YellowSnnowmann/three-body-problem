@@ -1,8 +1,8 @@
 # r3-k9-uc-uc-kick-formula-and-sign: the first-pass kick, its size and its sign
 
 Lemma `r3-k9-uc-uc-kick-formula-and-sign` (serves k9-uc, kind new-math).
-Program: [r3-k9-uc-uc-kick-formula-and-sign.chem.py](r3-k9-uc-uc-kick-formula-and-sign.chem.py)
-(13 theorems, 4 `sorry`; `uv run chemlean` says "not finished", `--sorries` lists the four, sec 7).
+Program: [r3-k9-uc-uc-kick-formula-and-sign.totum.py](r3-k9-uc-uc-kick-formula-and-sign.totum.py)
+(13 theorems, 4 `sorry`; `uv run totum` says "not finished", `--sorries` lists the four, sec 7).
 
 **Status: reduced.** The statement as written is ill-posed in four small ways (sec 1). The corrected
 statement is reduced to one hard open piece (the remainder of the real orbit against the first-order
@@ -87,7 +87,7 @@ the change of the outer energy from one apocentre to the next is
 (prograde case; retrograde: replace |Y_1| by |Y_-1|). The `o(1)` is as P -> infinity, uniform in the
 phases. Everything except this `o(1)` is shown or sorried at the small level. The `o(1)` is sec 6.
 
-## 2. What is proved in chemlean (all pass)
+## 2. What is proved in totum (all pass)
 
 1. `decay_rate_on_the_imaginary_axis_is_at_most_two_thirds`: `2/3 - (y - y^3/3) = (1-y)^2 (y+2)/3 >= 0`.
    The decay of the Fourier kernel along the imaginary axis of the parabola parameter is at most 2/3,
@@ -245,7 +245,7 @@ Neishtadt-type, not shown here).
 4. `tide_terms_are_removed_by_measuring_at_apocentres`: W3. Small, follows from the fall-tracking
    bootstrap of r2-g6b (its own sorry).
 
-These are not hidden under other steps. `general_theorem.chem.py` is untouched; I did not run
+These are not hidden under other steps. `general_theorem.totum.py` is untouched; I did not run
 `--sorries` on it, since no file but this pair was changed.
 
 ## 8. Float evidence (a guess, not a proof)

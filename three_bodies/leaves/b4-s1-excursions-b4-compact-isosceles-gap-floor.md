@@ -4,8 +4,8 @@ Node **S1** of [`LEAF_B.md`](../../../LEAF_B.md), group `s1-excursions`, residua
 `s1-excursions-r29` (the isosceles exact gap floor, `c1-b2`). Kind: exact algebra, machine checked
 for all data, plus a fully rational instance and the analytic steps hand-proved here.
 
-Program: `b4-s1-excursions-b4-compact-isosceles-gap-floor.chem.py`.
-`uv run chemlean` reports **`ok (33 theorems; resting 12 on assumptions)`**, `--sorries` lists
+Program: `b4-s1-excursions-b4-compact-isosceles-gap-floor.totum.py`.
+`uv run totum` reports **`ok (33 theorems; resting 12 on assumptions)`**, `--sorries` lists
 **no `sorry`**, and `ruff check` / `ruff format --check` pass. The twelve "assumptions" are the
 `given` hypotheses of the theorems (such as `r > 0`, `a > 0`, `a + D != 0`, `m > 0`), not gaps.
 
@@ -81,7 +81,7 @@ by rational arithmetic; no square root and no drift sum is formed.
 | [`CORE-c1-drift.md`](CORE-c1-drift.md) sections 2B, 3 (correction 6), 4.3, 4.5 | **read.** Strategy B, the `c_iso` correction, the `J` sketch, the polar remark. It judges `c1-b2` "proved-conditional, sound-with-fixes". |
 | [`c1-b2-isosceles-exact-gap-floor-from-integrals`](c1-b2-isosceles-exact-gap-floor-from-integrals.md) | **read in full.** Same family, Hill step, two-sign test. Its instance has `E in Q(sqrt 2, sqrt 3)`. |
 | [`c1-b1-isosceles-subspace-invariant-and-rational`](c1-b1-isosceles-subspace-invariant-and-rational.md) | **read** (sections 6, 8). Prop 6.1 (floor), the `z` scale remark. |
-| [`b4-s1-excursions-b4-compact-isosceles-invariance`](b4-s1-excursions-b4-compact-isosceles-invariance.md) (`.md` and `.chem.py`, `r30`) | **read in full.** The reduction machinery is re-checked here in-line (section 2); its canonical home is that leaf. |
+| [`b4-s1-excursions-b4-compact-isosceles-invariance`](b4-s1-excursions-b4-compact-isosceles-invariance.md) (`.md` and `.totum.py`, `r30`) | **read in full.** The reduction machinery is re-checked here in-line (section 2); its canonical home is that leaf. |
 | [`b4-s1-excursions-isosceles-exact-margin`](b4-s1-excursions-isosceles-exact-margin.md) | **read in full.** The `r29` sibling; it completes the launch `J_n` clause and reports the vacuity. This leaf leaves `J_n` open and gives the rational instance. |
 | Newton's law, Picard-Lindelof, Gronwall, the Hill step | textbook, used with the hand proofs of sections 2 to 6. No paper was opened. |
 | Hu, Liu, Ou, Salomao, Yu, JEMS 2023 | **quoted only**, through `c1-b1`. Nothing rests on it. |
@@ -400,10 +400,10 @@ only by reading, no open reduction.
 ## 11. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-gap-floor.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-gap-floor.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-gap-floor.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-gap-floor.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-gap-floor.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-gap-floor.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-gap-floor.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-gap-floor.totum.py
 ```
 
 Results: `ok (33 theorems; resting 12 on assumptions)`; `--sorries` lists no `sorry`; `ruff` passes

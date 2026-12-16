@@ -6,8 +6,8 @@ Round 4 leaf, serves core k4-cnew (node H4/H5 of [LEAF_B.md](../../LEAF_B.md); t
 **reduction** — the final assembly of Strategy 3: classify every use of the section function `C`
 (and of `v`) in H3 to H6, and give the size input the classification shares.
 
-Program: [h4-k4-cnew-classification-closure.chem.py](h4-k4-cnew-classification-closure.chem.py).
-`uv run chemlean` on it: "not finished (26 theorems; resting 4 on sorry, 15 on assumptions)".
+Program: [h4-k4-cnew-classification-closure.totum.py](h4-k4-cnew-classification-closure.totum.py).
+`uv run totum` on it: "not finished (26 theorems; resting 4 on sorry, 15 on assumptions)".
 `--sorries` lists exactly `CLASSIFICATION_is_a_reading`, `SLIE_SH_maps_and_increment` and
 `J_weights_generator_sizes`, and nothing else. The fourth theorem resting on `sorry` is the
 assembled `h4_k4_cnew_classification_closure`, which waits on those three. The 15 "on assumptions"
@@ -45,9 +45,9 @@ strength rests on a reading, see Section 4). Three results, in order of weight:
    plus (GREP) one grep.
 3. **The reading is a type obstruction, and that is why strict closure is impossible.** (Section 3.)
    `CLASSIFICATION` says that *named lines of other files* derive their rows in the coordinates of
-   (1). The chemlean language has quantities and their inequalities; its terms are numbers, and it
-   has no term for a file or a line (`chemlean/docs/specs/language.md`). Therefore **no program can
-   state the classification**, and it can never be a chemlean theorem, however the sizes are proved.
+   (1). The totum language has quantities and their inequalities; its terms are numbers, and it
+   has no term for a file or a line (`totum/docs/specs/language.md`). Therefore **no program can
+   state the classification**, and it can never be a totum theorem, however the sizes are proved.
    This is a *type* obstruction: not a missing estimate, but a statement outside the language. It is
    why the lemma as posed cannot be strictly closed, and the honest status is `reduced`.
 
@@ -272,9 +272,9 @@ bounds are direction-free, so the reading no longer has to cover them. What rema
 Why does `CLASSIFICATION` fail to be a theorem? Not because a size is missing, but because of its
 *type*: every class-B and class-C consumer, and `h332`'s coarse `D0 C` bound `C1`, derives its rows
 in the coordinates of note 183 (1). This is a claim about the **content of named lines of other
-files**. The chemlean language (`chemlean/docs/specs/language.md`) has terms that are numbers and
+files**. The totum language (`totum/docs/specs/language.md`) has terms that are numbers and
 relations between them; `unknown`, `given`, `show` range over quantities, with **no term for a file
-or a line**. No well-formed chemlean proposition *is* the classification, so no program can prove it,
+or a line**. No well-formed totum proposition *is* the classification, so no program can prove it,
 whatever the sizes. The `sorry` states the reading because the step is not in the language.
 
 Two consequences, both carried through:
@@ -425,7 +425,7 @@ valid whether or not `C_old`'s row fails. The program checks the arithmetic (`p^
   `G-series`, `H-mean`). This is the sibling's `(H-W)`, not a new statement. It is **strictly
   smaller** than the audit leaf's `NF_SIZES`.
 
-**Importable, once the siblings stabilise.** Chemlean can *import* a sibling's theorems
+**Importable, once the siblings stabilise.** Totum can *import* a sibling's theorems
 (`use("name")`). The recommended assembly step, which turns these two citations into program-level
 dependencies, is
 
@@ -470,7 +470,7 @@ constructional answer, not a reading.
 ## 9. What remains, and why strict closure fails
 
 1. **CLASSIFICATION** — the reading (CONV)+(GREP). Section 3 shows this is a **type obstruction**: it is
-   a claim about the content of named lines of other files, and no chemlean term names a line. It
+   a claim about the content of named lines of other files, and no totum term names a line. It
    therefore cannot be a theorem, and this is exactly why `strict_closed = true` is unreachable for
    the lemma as posed. Most of class A does not need it (Section 2); in class A the coarse `D0 C`
    bound `C1` and the chart/`P1` uses do.
@@ -489,12 +489,12 @@ exhibited as an assembly that does not need the classification at all (Section 8
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-classification-closure.chem.py`: "not finished (26
-theorems; resting 4 on sorry, 15 on assumptions)". `uv run chemlean --sorries` on the same file lists
+`uv run totum three_bodies/leaves/h4-k4-cnew-classification-closure.totum.py`: "not finished (26
+theorems; resting 4 on sorry, 15 on assumptions)". `uv run totum --sorries` on the same file lists
 exactly `CLASSIFICATION_is_a_reading`, `SLIE_SH_maps_and_increment` and `J_weights_generator_sizes`,
 each "waiting for it: theorem 'h4_k4_cnew_classification_closure'"; the fourth theorem resting on
 `sorry` is the assembled theorem. `uv run ruff check` and `uv run ruff format --check` on this leaf
-pass. No float run. The full test suite and `--sorries` on `general_theorem.chem.py` were **not** run
+pass. No float run. The full test suite and `--sorries` on `general_theorem.totum.py` were **not** run
 (they belong to the final judge). This leaf imports nothing and edits no other file; no other
-worktree, chemlean, or round-1/2/3 leaf was touched; nothing was committed. The only shell steps are
+worktree, totum, or round-1/2/3 leaf was touched; nothing was committed. The only shell steps are
 the `grep`s of Section 4.

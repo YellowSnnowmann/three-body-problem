@@ -4,7 +4,7 @@ Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round 
 `h311-floor-small-eccentricity` under parent `H1` in [`LEAF_B.md`](../LEAF_B.md)
 (`H1` at line 139, `H31` at line 146). It is read-only: this file is new, no existing leaf,
 program or ledger is edited, and no proof program is written. It extracts only elementary
-obligations that current chemlean can check as exact scalar algebra, order, substitution or
+obligations that current totum can check as exact scalar algebra, order, substitution or
 quotient/remainder. Nothing here closes `h311`, `H31`, `H3`, `H1`, `H` or `B`, and no row is a
 self-declared strict closure. The child's own status, **proved conditional on J1-J4**, is not
 changed.
@@ -12,7 +12,7 @@ changed.
 ## Sources, and read status
 
 - Read in full: [`h311-floor-small-eccentricity.md`](h311-floor-small-eccentricity.md) (228
-  lines) and [`h311-floor-small-eccentricity.chem.py`](h311-floor-small-eccentricity.chem.py)
+  lines) and [`h311-floor-small-eccentricity.totum.py`](h311-floor-small-eccentricity.totum.py)
   (109 lines, ten theorems, four named sorries J1-J4).
 - Read for vocabulary and the parent statement: `LEAF_B.md` H tree (lines 128-170) and the head
   of the parent extraction [`m1-extract-h.md`](m1-extract-h.md) (the H claim and its notation).
@@ -43,7 +43,7 @@ chem file proves, is kept as an alternative path (E04-E05).
 
 A piece is eligible only if it is one self-contained implication whose antecedents are explicit
 scalar hypotheses and whose single step is finite algebra, order, substitution, or
-quotient/remainder, checkable by current chemlean (`given`, `show`, `exact`, integer powers). It
+quotient/remainder, checkable by current totum (`given`, `show`, `exact`, integer powers). It
 must not need `A06`, `A15`, wave-integral composition, a cited mathematical source, an unproved
 read-only join, external analysis, or numerical evidence. A desired conclusion is never assumed
 as a hypothesis: a join's scalar conclusion may appear only as an explicit antecedent of a
@@ -137,7 +137,7 @@ fact, and where its scalar conclusion appears above it does so only as an explic
   and `a <= 2` non-circular, and that non-circularity is not reproved here.
 - **DR-06 (vector identities).** `s = cross(q,u)` gives `u . s = 0`; `(cross(u,s)) . q =
   abs(s)^2`; Lagrange `abs(cross(u,s))^2 = abs(u)^2 abs(s)^2 - (u.s)^2`; the expansion of
-  `abs(b)^2`. These need 3-vector cross/dot algebra, which current chemlean does not provide as
+  `abs(b)^2`. These need 3-vector cross/dot algebra, which current totum does not provide as
   scalar arithmetic. Admitted only as the explicit scalar antecedents of V01.
 - **DR-07 (ellipse geometry).** `r = a(1 - e cos E)` lies in `[a(1-e), a(1+e)]`. A textbook
   geometric fact, not scalar algebra. Admitted only as the antecedent `r <= a(1+e)` of P01.

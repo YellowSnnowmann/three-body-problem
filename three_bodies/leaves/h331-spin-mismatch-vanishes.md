@@ -130,10 +130,10 @@ constant 4 and the `O(p)` error. Then `v -> 0` as `eps, p -> 0`.
 
 The scalar steps of case A and B (`V - Ml = V/2`, travel
 `V^2/(4M)`, and the resulting inequalities) are checked in
-[chemlean](h331-spin-mismatch-vanishes.chem.py) (6 theorems, no
+[totum](h331-spin-mismatch-vanishes.totum.py) (6 theorems, no
 `sorry`). The first four are the case `lam = 1/2` (`lambda = 1`); the
 last two are for any `lam > 0`. They rest on stated assumptions only,
-as chemlean reports. The inequality chain (b), (c), (d) is by hand.
+as totum reports. The inequality chain (b), (c), (d) is by hand.
 
 Granularity. Sections are `p^2 Delta = O(p^5)` apart in `s`, so the
 sums in (c) and (d) lose at most one section: travel is at least
@@ -182,5 +182,5 @@ Nothing in the analytic step. Remaining are the joins:
   `(11-15c^2)/4`).
 
 `--sorries` on the chem file lists no sorry. This leaf does not touch
-`general_theorem.chem.py` and was not rerun there. A float run is not
+`general_theorem.totum.py` and was not rerun there. A float run is not
 used anywhere in this leaf.

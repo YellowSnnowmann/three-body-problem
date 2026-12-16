@@ -4,11 +4,11 @@ Status: this is an audit, not a closure claim. No node or leaf in this file is c
 Scope: every LEAF_B obligation outside subtree H, grouped by the eleven inventories.
 Excluded: H, H1-H7, H771-H774, all h-*, r3-k*, h4-* and CORE-H-* files. Where an
 outside-H theorem needs H, only the interface is stated.
-Paths: leaf files are under `three_bodies/leaves/`; programs are named with `.chem.py`.
-Parent theorem: `three_bodies/general_theorem.chem.py`, sole direct sorry
+Paths: leaf files are under `three_bodies/leaves/`; programs are named with `.totum.py`.
+Parent theorem: `three_bodies/general_theorem.totum.py`, sole direct sorry
 `what_is_left_is_open` (lines 321-332/328). No leaf imports another; no assembly exists.
 Read basis: LEAF_B.md, CONTINUE.md, leaves/README.md, ROUND2.md, CORE-c1..c5, and the
-leaf bodies and `chemlean --sorries` runs recorded by the inventories. Old status
+leaf bodies and `totum --sorries` runs recorded by the inventories. Old status
 headers were checked against program bodies, not trusted. Float runs are evidence only.
 Each residual line names the carrying leaves, so the residual index is also the file
 index for that group. Attack IDs are the `*-rN` endpoint ranges.
@@ -68,8 +68,8 @@ ordered by these blocker clusters, not by the raw count of three children per pa
 
 Obligations: node F, F1 (exact energy sign and finite tracking), F2 (hit or
 positive-speed escape), F3 (zero-energy classification and clearance), the D-to-Q
-interfaces, and the read-only parent joins in general_theorem.chem.py.
-Files: a1-a7, t1-t3, f3-*, p1-p3, r1, general_theorem.chem.py, and dependency programs
+interfaces, and the read-only parent joins in general_theorem.totum.py.
+Files: a1-a7, t1-t3, f3-*, p1-p3, r1, general_theorem.totum.py, and dependency programs
 for_ever_time, settled_by, for_ever_staying, for_ever_fence, fact_someone_leaves,
 fact_the_pair_returns, fact_what_is_left, any_start, the_loner_is_found,
 for_ever_escapes, tree_escapes_sooner.
@@ -248,7 +248,7 @@ order count false at p=7,11; trip-map exponent wrong; the "three subsystems" cla
 false (four); K1 no per-trip lower bound; Moser trapping cannot be uniform; m2-frozen
 diameter bound false.
 Sources/read caveats: GMPS sections 5,7,9-12 and Props 6.4/6.5 unread; note 125
-unread; c1-b7 and c2-m1-a6 do not exist; no chemlean program was rerun by the
+unread; c1-b7 and c2-m1-a6 do not exist; no totum program was rerun by the
 inventory, so sorry lists are as the leaves report.
 Coverage: complete; no node closed; positive side is symmetric/isoscales, negative
 side is real-start only.
@@ -363,7 +363,7 @@ impossible (semiconjugacy only); Q_II false over the reals under A1; the non-wan
 corollary needs mu(P_d)=0.
 Sources/read caveats: note 143 and note 41 are quoted, not re-proved; Alekseev, BFM,
 GMPS and Sitnikov are read as text only; o1/o2, r2-hypotheses and s2-transversal have
-no chemlean companion.
+no totum companion.
 Coverage: complete; no rational start is decided; real-start existence is not rational
 existence.
 
@@ -407,7 +407,7 @@ Coverage: complete; T1/T2/T3 all reduced, none closed; T3 is the hard core.
 Obligations: every cross-node implication: F1&F2&F3=>F; F u Q=>D; A&S&R&M=>B;
 S1&S2=>S; M0&M1&M2=>M; P1&P2&P3=>P; O1&O2&O3=>O; T1&T2&T3=>T; R&M iff bounded
 diameter; and the seven ledger obligations.
-Files: general_theorem.chem.py, fact_what_is_left.chem.py, the_end_state.chem.py,
+Files: general_theorem.totum.py, fact_what_is_left.totum.py, the_end_state.totum.py,
 negative_energy_tree, b_anypair; all eleven groups' leaves; indexes and CORE notes.
 Residual index (99):
 - r1-r10: the nine assembly implications plus the H interface.

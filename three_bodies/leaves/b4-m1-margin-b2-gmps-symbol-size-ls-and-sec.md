@@ -5,7 +5,7 @@ of [`LEAF_B.md`](../../LEAF_B.md). [`CORE-c2-m1.md`](CORE-c2-m1.md) section 6 st
 `c2-m1-a6-gmps-uniform-control-and-symbol-size`, and the task asks for **LS** with two increasing
 functions `r_-, r_+ : N -> (0, infinity)`, `r_-(w) -> infinity`, plus the **corrected SEC**.
 
-Program: [b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.chem.py](b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.chem.py)
+Program: [b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.totum.py](b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.totum.py)
 (13 theorems; 5 exact, 8 named `sorry`s; `--sorries` lists them, section 8).
 
 This leaf **supersedes the first b2 leaf**. The extraction is the same idea, made sharp. Three things
@@ -21,7 +21,7 @@ changed, and one is a correction.
    first leaf stated the crossing for "the far body" with no pair clause, which is too wide. The
    pair clause is now part of the hypothesis, and this leaf does not claim the wider form.
 3. **The obstruction to strict closure is named.** LS is a statement about the solution flow of the
-   GMPS system (55). No chemlean rule can assert a fact about the solution of that specific ODE;
+   GMPS system (55). No totum rule can assert a fact about the solution of that specific ODE;
    section 6 says why, so `strict_closed = false` is forced by the tool, not by the reduction.
 
 The named joins drop from ten to eight.
@@ -45,7 +45,7 @@ weakens a claim, and no theorem in the program is false.
 | GMPS 11 Lemma 11.1 and its proof, eqs (200)-(209), lines 5129-5260 | **read, all** |
 | GMPS 12.2 Lemma 12.2, eqs (240)-(253), and line 243 (`T tilde(tau, z1)` at least of order `tau^{-3/2+C a}`) | **read, all** (lead for an effective rate, section 9) |
 | GMPS sections 7-10, 12.1, 12.3, 12.4, Appendices A-C | **not read**; not used here beyond what 6.1, 6.2, 11 and 12.2 state |
-| `fact_what_is_left.chem.py`: `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size` | **read** |
+| `fact_what_is_left.totum.py`: `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size` | **read** |
 | leaves `c2-m1-a2`, `c2-m1-a3`, `c2-m1-a4`, `c2-m1-a5`, `CORE-c2-m1.md`, `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `ROUND2.md`, `b4-m1-margin-b1`, `b4-m1-margin-b3` | **read** |
 | Wig90 Theorems 2.3.3 and 2.3.5 (inside GMPS Theorem 6.1) | **quoted, not read**; nothing rests on them beyond GMPS resting on them |
 
@@ -169,7 +169,7 @@ form ("no finite `B` bounds the apocentres") is machine-checked
 crosses `R = S1` once on the way down after the first and once on the way up before the second, and
 each maximal interval with `R > S1` contains exactly one apocentre.
 
-_Proof._ By the repo lemma (read, `fact_what_is_left.chem.py`), while the pair is fixed and
+_Proof._ By the repo lemma (read, `fact_what_is_left.totum.py`), while the pair is fixed and
 `R >= S1`, `R'' <= -K/(2 R^2) < 0`, where here `K = G M` and `S1 = max(8 rho, 2 C/K)`,
 `C = 6 K rho + jm^2` are the repo's letters (they are not GMPS's flow constant `C` of section 3).
 So `R` is strictly concave on every
@@ -183,7 +183,7 @@ level at both ends stays at or above the level) is machine-checked
 (`a_strictly_concave_excursion_stays_above_the_level`).
 
 **The pair clause is needed.** `R''` is computed from the pull and the spin of *one* pair, with
-`C = 6 K rho + jm^2` for that pair (`fact_what_is_left.chem.py`, `the_far_body_is_pulled_as_by_one_mass`).
+`C = 6 K rho + jm^2` for that pair (`fact_what_is_left.totum.py`, `the_far_body_is_pulled_as_by_one_mass`).
 If the nearest pair changes, `R''` is not governed by a single `K`. The first leaf stated the
 crossing with no pair clause; that wider form is not proved here and is not claimed.
 
@@ -210,17 +210,17 @@ invoked.
 ## 6. The precise obstruction to strict closure
 
 LS is a theorem about the solution flow of the GMPS system (55),
-`q' = q(1+O_1(q,p))`, `p' = -p(1+O_1(q,p))`. Every chemlean claim is checked in the library's
+`q' = q(1+O_1(q,p))`, `p' = -p(1+O_1(q,p))`. Every totum claim is checked in the library's
 theory of quantities and motions. The library's `lasts` and `reaches` need a vector field written
 as a `rates` list about the repo's own state; the GMPS `(q,p)` chart is not part of that state, and
-no chemlean rule lets a program assert a property of the solution of a given ODE system that it has
+no totum rule lets a program assert a property of the solution of a given ODE system that it has
 not derived from `lasts`/`reaches`. So the extraction of (203),(204),(209),(202) from GMPS cannot be
 a machine-checked step: it is a citation of Lemma 11.1. Therefore
 
 * `strict_closed = false` is **forced by the tool**, not by a failure of the reduction;
 * the minimal residual is exactly four reads: GMPS Lemma 11.1, GMPS Theorem 5.2 + 10.2, GMPS
   Prop 6.4, GMPS Theorem 6.1. The other four named `sorry`s are elementary real analysis or a repo
-  lemma, and could be closed by a further chemlean rule for infima over `n` or by moving the repo
+  lemma, and could be closed by a further totum rule for infima over `n` or by moving the repo
   lemma in as a `given`.
 
 This does not weaken LS. LS holds for every orbit of `X` once GMPS's own theorems are accepted;
@@ -245,11 +245,11 @@ excursion core, and the Archimedes step. These are not joins.
 ## 8. Checks
 
 ```
-$ uv run chemlean three_bodies/leaves/b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.chem.py
+$ uv run totum three_bodies/leaves/b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.totum.py
 done
 ...: not finished (13 theorems; resting 8 on sorry, 6 on assumptions)   [exit 0]
 
-$ uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.chem.py
+$ uv run totum --sorries three_bodies/leaves/b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.totum.py
 done
 ...: not finished (13 theorems; resting 8 on sorry, 6 on assumptions)
   lists exactly the 8 named sorries of the table above, each waiting for

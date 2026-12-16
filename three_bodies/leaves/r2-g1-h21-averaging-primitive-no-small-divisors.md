@@ -1,7 +1,7 @@
 # G1-H21. The averaging primitive: no small divisors
 
 Round 2 lemma `r2-g1-h21-averaging-primitive-no-small-divisors`. Kind: textbook.
-Program: [r2-g1-h21-averaging-primitive-no-small-divisors.chem.py](r2-g1-h21-averaging-primitive-no-small-divisors.chem.py).
+Program: [r2-g1-h21-averaging-primitive-no-small-divisors.totum.py](r2-g1-h21-averaging-primitive-no-small-divisors.totum.py).
 
 **Status: proved-conditional, with one corrected sign.** Every analytic step is shown by hand
 below (sections 2 to 6) from the properties P1 to P6 of the circle action. The algebra is also
@@ -276,7 +276,7 @@ What the toy does not show (the two `sorry` of the program), all shown by hand a
   Morera, Fubini, dominated convergence and the chain rule. They are standard but **not checked
   by a program**.
 
-Run `uv run chemlean three_bodies/leaves/r2-g1-h21-averaging-primitive-no-small-divisors.chem.py`:
+Run `uv run totum three_bodies/leaves/r2-g1-h21-averaging-primitive-no-small-divisors.totum.py`:
 all six checks pass, and `--sorries` lists those two.
 
 ## 8. Summary

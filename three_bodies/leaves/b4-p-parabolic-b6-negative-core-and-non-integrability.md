@@ -13,7 +13,7 @@ half rests on the quoted Bruns-Painleve theorem, the open spatial slice NI-axial
 (`Sigma` nowhere dense in each level of the classical integrals). NDL is **open**: section 5
 withdraws the previous pass's claimed proof of it, because the direction that proof exhibits is
 not tangent to the level set. `strict_closed` is **false**. Program:
-[the checks](b4-p-parabolic-b6-negative-core-and-non-integrability.chem.py)
+[the checks](b4-p-parabolic-b6-negative-core-and-non-integrability.totum.py)
 (31 theorems; 4 named sorries, 13 resting on `given` assumptions).
 
 The headline the lemma asks for:
@@ -76,7 +76,7 @@ run is used. This leaf does not touch subtree H; it leaves no obligation to the 
 
 ## 0. The lemma, made exact
 
-Setting of `general_theorem.chem.py`: positive rational masses, `G = 1`, `E < 0`, NOHIT on the
+Setting of `general_theorem.totum.py`: positive rational masses, `G = 1`, `E < 0`, NOHIT on the
 whole future, any far body. A start has **kind P** when one body leaves with `R -> infinity`
 and `R' -> 0`, and the other two stay a bound pair that never hits. Let `W` be the set of such
 starts and `Z = W cap Q^n`. At a section `R = S >= S0`, `W` meets the compact family of note 16
@@ -390,13 +390,13 @@ window is `2 <= dim V_x <= n-3` (b10 section 4, from L5'), and the relativizatio
 ## 8. Status, sorries, checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-b6-negative-core-and-non-integrability.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-b6-negative-core-and-non-integrability.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-b6-negative-core-and-non-integrability.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-b6-negative-core-and-non-integrability.totum.py
 ```
 
 Result, recorded exactly:
 
-- `uv run chemlean`: the program's print line, then
+- `uv run totum`: the program's print line, then
   `not finished (31 theorems; resting 4 on sorry, 13 on assumptions)`, exit 0. No false claim.
 - `--sorries` lists exactly four named sorries: `hypothesis_h16_graph_and_sign` (H16),
   `bruns_painleve_planar` (BP), `sigma_has_empty_interior_in_each_classical_level` (NDL), and
@@ -406,7 +406,7 @@ Result, recorded exactly:
   the hand join J-gcd. NDL **is** a named sorry (Claim 5.1); its scalar estimate is checked but
   the tangent direction it needs is missing.
 - `uv run ruff check` and `uv run ruff format --check` pass on the program.
-- No float run. `general_theorem.chem.py --sorries` was not run: no file there changed. This
+- No float run. `general_theorem.totum.py --sorries` was not run: no file there changed. This
   leaf changes no existing program.
 
 ## 9. What is left

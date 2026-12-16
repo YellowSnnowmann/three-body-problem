@@ -1,7 +1,7 @@
 # m0-tail-spin-floor: the infinite compact tail, and what a certificate J can be
 
 Serves node M0 (and S2's infinite compact tail) of `LEAF_B.md`. Kind: new math.
-Program: `m0-tail-spin-floor.chem.py` (runs; four `sorry`s, listed in section 8).
+Program: `m0-tail-spin-floor.totum.py` (runs; four `sorry`s, listed in section 8).
 
 **Status: reduced.** The statement as given is ill-posed in one place and is corrected in
 section 1. What is proved: the exact structure any such J must have (Theorems A, B, C), a
@@ -28,7 +28,7 @@ Hand joins (no program checks them):
 
 Sources and status:
 
-- `three_bodies/the_end_state.chem.py`, `leaf_b_the_step_from_turn_to_turn` and `what_j_has_to_be`:
+- `three_bodies/the_end_state.totum.py`, `leaf_b_the_step_from_turn_to_turn` and `what_j_has_to_be`:
   **read**. They state that J is "made of whole motions". Theorem B here makes that precise.
 - `leaves/m0-confinement-bound.md`, `m0-dichotomy-last-trip.md`, `m0-pair-floor-from-spin.md`,
   `m0-recurrence-excludes-nothing.md`: **read**.
@@ -280,7 +280,7 @@ argument for it is offered.
 
 ## 8. What the program shows
 
-`uv run chemlean three_bodies/leaves/m0-tail-spin-floor.chem.py` runs 8 theorems. Four are
+`uv run totum three_bodies/leaves/m0-tail-spin-floor.totum.py` runs 8 theorems. Four are
 shown (the descent algebra at exact samples, the closing inequality at exact samples, and two toys
 of Theorem B). Four are named `sorry`s, none hidden:
 

@@ -9,8 +9,8 @@ states that the scale relation and the tilt use the band hypotheses as well as t
 nonzero leading coefficient `-sigma` (not "drops at `c = 0`"). The verdict found no error in
 the mathematics; the repairs are labelling and precision only.
 
-Program: [h4-k4-cnew-row12-hamiltonian-derivation.chem.py](h4-k4-cnew-row12-hamiltonian-derivation.chem.py).
-`uv run chemlean` on it: "not finished (39 theorems; resting 3 on sorry)".
+Program: [h4-k4-cnew-row12-hamiltonian-derivation.totum.py](h4-k4-cnew-row12-hamiltonian-derivation.totum.py).
+`uv run totum` on it: "not finished (39 theorems; resting 3 on sorry)".
 `--sorries` lists S-avg, S-freeze, S-root below, and nothing else.
 `uv run ruff check` and `uv run ruff format --check` on it both pass.
 
@@ -217,7 +217,7 @@ periodicity of `F` and `phi(T) = phi(0) + 2 pi`. Hence the lemma. QED.
 the perturbing field of section 3. On the band `eps = O(p^6)` (the quadrupole is `O(p^6)`), so
 `O(eps^2) = O(p^12)` per fast period and `O(p^9)` over one outer revolution (`O(p^-3)` fast periods)
 — inside the `O(p)` remainder. The identity `A{K, G} = {K, A G}` is exact. So S-avg is proved by
-hand; it stays a program `sorry` only because chemlean has no averaging theorem.
+hand; it stays a program `sorry` only because totum has no averaging theorem.
 
 ## 8. S-j2 and S-root: the scale relation H = sqrt(K)/p, derived  (program section 10)
 
@@ -357,11 +357,11 @@ itself close `S-freeze`, which remains a read.
 
 ## 13. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-row12-hamiltonian-derivation.chem.py`:
+`uv run totum three_bodies/leaves/h4-k4-cnew-row12-hamiltonian-derivation.totum.py`:
 "not finished (39 theorems; resting 3 on sorry)". `--sorries` lists S-avg, S-freeze, S-root and
 nothing else. `uv run ruff check` on it: "All checks passed!". `uv run ruff format --check`:
 "1 file already formatted". Negative controls: `the_new_identities_are_not_vacuous` shows the root
 residual's `p^0` part is `1` when the `1/(2 rho sk)` correction is dropped, and that the `c`-identity's
 core is nonzero before the quadratic is used; the section-10 time-weight theorem is false with
-`4/3 -> 5/4`. The full test suite and `--sorries` on `general_theorem.chem.py` were not run, as
+`4/3 -> 5/4`. The full test suite and `--sorries` on `general_theorem.totum.py` were not run, as
 instructed; this leaf imports no such file. Only the two owned files were written; nothing committed.

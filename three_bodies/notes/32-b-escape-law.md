@@ -30,7 +30,7 @@ I read [note 23](23-b-long-flight.md) on exterior derivatives, note
 needed. The symmetric random walk calculation is included below.
 This is a hand argument for review. The ODE estimates, changes of
 variables, limiting argument and counts are joined by reading.
-[b_escape_law.chem.py](../b_escape_law.chem.py) checks scalar
+[b_escape_law.totum.py](../b_escape_law.totum.py) checks scalar
 algebra. [b_escape_law.py](../b_escape_law.py) computes the
 limiting shares and a separate sampling error. No finite choice of
 physical constants is certified by these programs.

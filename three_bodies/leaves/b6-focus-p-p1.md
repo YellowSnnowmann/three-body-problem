@@ -11,7 +11,7 @@ a validated enclosure cannot certify the closed floor `r >= d` at its boundary, 
 periapse count fails at a degenerate periapse. Neither is a missing line; each needs a new rule
 of proof or a new argument. Section 7 lists every blocker.
 
-Program: [the checks](b6-focus-p-p1.chem.py). `uv run chemlean` prints
+Program: [the checks](b6-focus-p-p1.totum.py). `uv run totum` prints
 `ok (39 theorems; resting 31 on assumptions)`, `--sorries` lists no sorry, and ruff check and
 format are clean. The checks are exact rational or polynomial arithmetic; no float.
 
@@ -22,8 +22,8 @@ format are clean. The checks are exact rational or polynomial arithmetic; no flo
   the solution. The program checks the pointwise identities only.
 * **J2.** A scalar bound on a box is a vector bound applied one pair at a time, componentwise.
 * **J3.** `NOHIT(x0, d)` is `r_ij >= d` for all `t >= 0`
-  ([the_end_state.chem.py](../the_end_state.chem.py) line 11,
-  [negative_energy_tree.chem.py](../negative_energy_tree.chem.py) line 9). The `CERT` floor is
+  ([the_end_state.totum.py](../the_end_state.totum.py) line 11,
+  [negative_energy_tree.totum.py](../negative_energy_tree.totum.py) line 9). The `CERT` floor is
   `r_ij > d` ([p1-certified-prefix](p1-certified-prefix.md) result 1). The `>=` / `>` gap is
   real. Attempt a3's J3 reads NOHIT as `> d` and is wrong.
 * **J4.** Class P is `S = max r_ij -> infinity`. This is the cell of
@@ -50,8 +50,8 @@ format are clean. The checks are exact rational or polynomial arithmetic; no flo
 | `b4-p-parabolic-a1` to `a6` | read in full |
 | `b4-x-integration-p-node.md`, `b4-a-admission-p3-limit-clearance-total.md` | read in full |
 | `r2-g10-textbook-validated-enclosure-width.md` | read in full |
-| `b6-focus-p-p1-a1/a2/a3.md` and their `.chem.py` | read in full |
-| `the_end_state.chem.py`, `negative_energy_tree.chem.py` | headers read |
+| `b6-focus-p-p1-a1/a2/a3.md` and their `.totum.py` | read in full |
+| `the_end_state.totum.py`, `negative_energy_tree.totum.py` | headers read |
 | notes 15, 16 | **not read here**; quoted through the siblings |
 | McGehee, BFM, GMPS, Pila-Wilkie, Moore, Lohner, Neumaier | **quoted, not read**; nothing rests on them |
 
@@ -212,7 +212,7 @@ acceptance that met the boundary would also accept a start with `g = d - eta/2 <
 `no_open_acceptance_is_sound_and_meets_the_boundary`). So **no sound open certificate accepts a
 kind-P start whose minimum gap on the past is exactly `d`.** This is a2's Theorem B, and it is
 correct. It does not refute the mathematical existence of the crossing; it blocks the *open
-certificate* at the boundary stratum. Closing it needs a new chemlean rule for closed inequalities
+certificate* at the boundary stratum. Closing it needs a new totum rule for closed inequalities
 or exact boundary algebra (a pull request), which this leaf cannot supply.
 
 **Periapse degeneracy.** `CERT` also returns an exact periapse count. A periapse is a simple root
@@ -248,7 +248,7 @@ collapses into the open P2/P3 equality core.
 
 1. **B1 (closed floor; blocks strict completeness).** `NOHIT` is `r >= d`; `CERT` proves `r > d`.
    No sound open certificate accepts a kind-P start whose minimum gap on the past is exactly `d`
-   (a2 Theorem B). Needs a chemlean rule for closed inequalities / exact boundary, or a stronger
+   (a2 Theorem B). Needs a totum rule for closed inequalities / exact boundary, or a stronger
    parent promise (a margin), which would weaken the claim and is not allowed.
 2. **B2 (periapse transversality; blocks (C)).** Lemma X handles section tangency, not intrinsic
    degenerate periapses or a constant-distance pair. Needs a higher-order periapse test or a proof
@@ -264,7 +264,7 @@ collapses into the open P2/P3 equality core.
    Needed for P2 to be well posed.
 7. **B7 (P2/P3 equality).** A computable separation or a closed condition; not decidable from a
    positive-width enclosure.
-8. **B8 (analytic infrastructure).** The completeness of the reals (not a chemlean rule), the
+8. **B8 (analytic infrastructure).** The completeness of the reals (not a totum rule), the
    interval/Taylor facts, the moving-coefficient Gronwall and vector-budget rules (a4 r8/r10), and
    outward rounding. These are the completeness input and the seven named textbook facts of the
    prefix sibling, plus the two of a4.
@@ -276,23 +276,23 @@ B8 is the analytic base. The child is therefore **reduced**, not proved.
 ## 8. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b6-focus-p-p1.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-p-p1.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-p-p1.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-p-p1.chem.py
+uv run totum three_bodies/leaves/b6-focus-p-p1.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-p-p1.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-p-p1.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-p-p1.totum.py
 ```
 
 Results on 2026-12-13 in this worktree:
 
 ```text
 b6-focus-p-p1: child P1 reduced; Lemmas S and X kept; closed-floor and transversality blockers named; no sorry.
-three_bodies/leaves/b6-focus-p-p1.chem.py: ok (39 theorems; resting 31 on assumptions)
+three_bodies/leaves/b6-focus-p-p1.totum.py: ok (39 theorems; resting 31 on assumptions)
 All checks passed!
 1 file already formatted
 ```
 
 `--sorries` lists no sorry. The 31 "on assumptions" are the `given(...)` hypotheses of the scalar
-implications, not missing steps. `general_theorem.chem.py --sorries` did not complete within the
+implications, not missing steps. `general_theorem.totum.py --sorries` did not complete within the
 time budget; no file it depends on changed. `pytest` and whole-tree ruff were not run, per the
 task's scope. No float is used.
 

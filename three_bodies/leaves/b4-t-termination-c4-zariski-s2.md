@@ -3,7 +3,7 @@
 Group t-termination, node T3 of [LEAF_B.md](../../LEAF_B.md) ("coverage of every remaining rational
 input"), the c4-t3 strategy S2 (algebraic stratification). Residual ids covered: **t-termination-r44
 to r49**, the leaves `c4-t3-s2-l1 .. l6` (`B-NONH-AUDIT.md` section 10).
-Program: [b4-t-termination-c4-zariski-s2.chem.py](b4-t-termination-c4-zariski-s2.chem.py).
+Program: [b4-t-termination-c4-zariski-s2.totum.py](b4-t-termination-c4-zariski-s2.totum.py).
 
 ## Status
 
@@ -236,7 +236,7 @@ Sources.
 
 | Source | Status |
 | --- | --- |
-| [LEAF_B.md](../../LEAF_B.md) T/T3; [CONTINUE.md](../../CONTINUE.md); [leaves/README.md](README.md); [CORE-c4-t3.md](CORE-c4-t3.md); [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10; the chemlean spec | **read** |
+| [LEAF_B.md](../../LEAF_B.md) T/T3; [CONTINUE.md](../../CONTINUE.md); [leaves/README.md](README.md); [CORE-c4-t3.md](CORE-c4-t3.md); [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10; the totum spec | **read** |
 | `c4-t3-s2-l1 .. l6` (the six leaves this file covers) and their programs | **read** in this worktree |
 | `c4-t3-s1-l3`, `c4-t3-s3-l4` (Herman forces proper varieties; codimension two) | **read directly this pass** (the second pass had them only through CORE-c4-t3.md). The join J-COV is audited against them. |
 | `c4-t3-s3-l1`, `b4-t-termination-b4-strata-recurrence-measures-and-scope` | **read** (scope and the single-gate statement) |
@@ -275,13 +275,13 @@ none of its steps uses the polar-band bound. No interface to the H fleet is requ
 
 ## 10. Checks
 
-* `uv run chemlean three_bodies/leaves/b4-t-termination-c4-zariski-s2.chem.py` → 30 theorems, all pass,
+* `uv run totum three_bodies/leaves/b4-t-termination-c4-zariski-s2.totum.py` → 30 theorems, all pass,
   `not finished (30 theorems; resting 17 on sorry)`; the twelve `@main` lines print `True`: planar
   grading, `psi_* X = -X`, drifting `K` on `P = 0`, the drifting point (`P = 0`, `H = -207/100`), the
   drifting `K_1` independence (`rank 4 < 5`), spatial `rank(L) = 3` and `rank(L, H) = 4`, `rank(L) = 2`
   at `PT_C`, the image-spanning identity at both points, inertia nonzero, the toy curve/union, and the
   model family (reducible at `T = 0`, irreducible generic).
-* `uv run chemlean --sorries ...` → lists exactly the 17 named sorries: `no_algebraic_first_integral_…`,
+* `uv run totum --sorries ...` → lists exactly the 17 named sorries: `no_algebraic_first_integral_…`,
   `no_nonconstant_rational_first_integral_…`, `a_uniform_degree_bound_…`,
   `every_rational_level_fibre_is_geometrically_irreducible`, `a_computable_poincare_bound_…`,
   `jouanolou_hrushovski_finiteness_…`, `effective_constructibility_…`,

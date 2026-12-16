@@ -312,7 +312,7 @@ The first attempt's retraction of its *earlier* leaf (the three mis-claims about
 
 ## 10. Named sorries
 
-From `uv run chemlean --sorries` on the program (eight named steps):
+From `uv run totum --sorries` on the program (eight named steps):
 
 - **S4a'-ACCEPTED** — `Z_a = O(p^(a-5))`, `sup |Phi~_n - id| <= C p^4` (d-free),
   `||Phi~_n - id||_{C^9} <= C p^4 d^-9`, `beta0 = beta0' = 9`, `beta1 = 0`; accepted, not
@@ -361,14 +361,14 @@ made by reading (J1 to J6).
 ## 12. Checks
 
 ```
-uv run ruff check three_bodies/leaves/h4-k1-data-h41-survival.chem.py -> All checks passed!
-uv run ruff format --check three_bodies/leaves/h4-k1-data-h41-survival.chem.py
+uv run ruff check three_bodies/leaves/h4-k1-data-h41-survival.totum.py -> All checks passed!
+uv run ruff format --check three_bodies/leaves/h4-k1-data-h41-survival.totum.py
   -> 1 file already formatted
-uv run chemlean three_bodies/leaves/h4-k1-data-h41-survival.chem.py
+uv run totum three_bodies/leaves/h4-k1-data-h41-survival.totum.py
   -> not finished (13 theorems; resting 1 on sorry, 1 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h4-k1-data-h41-survival.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k1-data-h41-survival.totum.py
   -> lists S4a'-ACCEPTED, H21, H1, H2, NF_freq, NF_slow, KAPPA_o1, H44-ROUTE-B
 ```
 
 No float is used. No claim is weakened, no bound widened, no case dropped. Full-repo ruff/pytest
-and `general_theorem.chem.py --sorries` belong to the final judge.
+and `general_theorem.totum.py --sorries` belong to the final judge.

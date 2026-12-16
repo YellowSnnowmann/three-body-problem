@@ -3,7 +3,7 @@
 Leaf of K8 (topology) under Strategy B. It closes step (a) of
 [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md) (its J3): that the
 image of the open band is open. Program:
-[h4-k8-topology-invariance-of-domain-read.chem.py](h4-k8-topology-invariance-of-domain-read.chem.py).
+[h4-k8-topology-invariance-of-domain-read.totum.py](h4-k8-topology-invariance-of-domain-read.totum.py).
 Parent: step 4 of r2. Supersedes part (a) of
 [r3-k8-topology-invariance-of-domain-and-bookkeeping](r3-k8-topology-invariance-of-domain-and-bookkeeping.md)
 and the Schoenflies route of the previous pass of this leaf.
@@ -453,12 +453,12 @@ This is r2's (1), the input to the radial-collar gluing of r2 steps 5 to 7.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k8-topology-invariance-of-domain-read.chem.py`
+`uv run totum three_bodies/leaves/h4-k8-topology-invariance-of-domain-read.totum.py`
 reports:
 
     not finished (12 theorems; resting 4 on sorry, 8 on assumptions)
 
-`uv run chemlean --sorries` on the same file lists exactly four gaps and nothing else:
+`uv run totum --sorries` on the same file lists exactly four gaps and nothing else:
 `the_local_degree_of_an_embedded_disc_is_nonzero` (line 116, the input (WS)),
 `the_winding_number_facts` (line 128, Lemma A, proved in the sibling leaf),
 `the_region_between_the_discs_is_connected` (line 141, hypothesis (H2)),
@@ -472,10 +472,10 @@ circle; and the three radius facts behind Stage 1, `rho > 0` from `0 <= d < rho`
 `(1 - s) d <= d` for `0 <= s <= 1`, and `r - d > 0` from `r >= rho > d`. The topology is
 the hand proof above; the program is a ledger and proves none of it.
 
-In the second repair round, `uv run chemlean`, `uv run chemlean --sorries`, `uv run ruff
-check` and `uv run ruff format --check` were all run on this program: the chemlean header
+In the second repair round, `uv run totum`, `uv run totum --sorries`, `uv run ruff
+check` and `uv run ruff format --check` were all run on this program: the totum header
 and the four gaps are as quoted above (exit 0 both times), and ruff reports "All checks
 passed!" and "1 file already formatted" (exit 0). Only this leaf's two files were edited or
-inspected, and only the `.md` changed in this round. `--sorries` on `general_theorem.chem.py`
+inspected, and only the `.md` changed in this round. `--sorries` on `general_theorem.totum.py`
 and the test suite were not run, since the workflow assigns full-repo checks to the final
 judge. No float run. No commit was made.

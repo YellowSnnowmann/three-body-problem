@@ -5,7 +5,7 @@ Carries inventory residuals **f-foundations-r44** (the limiting-periapse equalit
 note-132 rational condition), **r47** (P2 equality as a C^1 hypersurface), **r48** (no finite
 equality certificate; `Z_Q`) and **r49** (rational starts and the Diophantine test) of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 1. Program:
-[b4-f-foundations-threshold-equality-interface.chem.py](b4-f-foundations-threshold-equality-interface.chem.py).
+[b4-f-foundations-threshold-equality-interface.totum.py](b4-f-foundations-threshold-equality-interface.totum.py).
 It assembles the five round-1/round-2 leaves named below and re-checks their scalar algebra in one
 program. It does not edit them.
 
@@ -19,7 +19,7 @@ named `sorry`s, joins by reading, and open new mathematics remain. No node close
 
 ## 0. Words, and the interface
 
-Setting of `general_theorem.chem.py`: positive rational masses, `G = 1`, `E < 0`, `NOHIT` on the
+Setting of `general_theorem.totum.py`: positive rational masses, `G = 1`, `E < 0`, `NOHIT` on the
 whole future (every gap `> d` for all finite time; a strict dip below `d` is a hit, join J5), and no
 positive-speed escape. Under these, kind 2 of the trichotomy
 (`what_goes_on_for_ever_is_one_of_three_kinds`) is: **one body leaves, its speed tends to 0, and the
@@ -131,7 +131,7 @@ and, because `rho = a(1-e)` and `a` is constant at this order,
 The program checks the coefficient chain and the sign at a rational sample
 (`the_leading_drift_coefficient_is_minus_g`, `the_sign_of_the_floor_slope_is_the_sign_of_nx_ny`).
 The general `(e, N)` orbit average is checked at four rational samples in
-`p3-limit-periapse-equality.chem.py`; it is not re-derived here (join J4).
+`p3-limit-periapse-equality.totum.py`; it is not re-derived here (join J4).
 
 **H_avg (join J2).** Exactly `rho' = R^-3 Phi(elements, M, N) + O(R^-4)`. Split `Phi = Phibar +
 Phitilde` with `Phitilde` of zero mean in the mean anomaly; `Phitilde` is a total time derivative
@@ -382,20 +382,20 @@ made to any `h-*`, `r3-*`, `h4-*` or `CORE-H-*` file.
 
 ## 7. Sources, and whether they were read
 
-- `p3-limit-periapse-equality.md` and `.chem.py`: **read** in full. Its status header was checked
+- `p3-limit-periapse-equality.md` and `.totum.py`: **read** in full. Its status header was checked
   against the body. Lemma 1, Lemma 2, (5.1), (5.2), (6.1) and the sign table are its results. The
   apse-time reading of H_avg is the source's own; the previous attempt's uniform-in-time
   strengthening is withdrawn here (section 1.2).
 - `p3-limit-binary-exists.md`: **read**, sections 1 to 4. H1 to H5 and the limits are used as given;
   it is itself proved-conditional.
-- `p3-limit-binary-rational-condition.md` and `.chem.py`: **read** in full. A1 to A4, the three gaps
+- `p3-limit-binary-rational-condition.md` and `.totum.py`: **read** in full. A1 to A4, the three gaps
   and `H_phase` are its results. Note 132 was read only through this leaf and is **not** audited.
-- `p2-equality-is-stable-manifold.md` and `.chem.py`: **read** in full. The corrected statement,
+- `p2-equality-is-stable-manifold.md` and `.totum.py`: **read** in full. The corrected statement,
   Theorems A, B, C1 and Proposition E (and Prop D, used in 5.3) are its results; J1 to J9 are joins
   by reading there.
-- `p2-no-algebraic-certificate.md` and `.chem.py`: **read** in full. N1 to N5 and `Z_Q` are its
+- `p2-no-algebraic-certificate.md` and `.totum.py`: **read** in full. N1 to N5 and `Z_Q` are its
   results.
-- `p2-rational-start-diophantine.md` and `.chem.py`: **read** in full. Proposition W, Theorem D, N2
+- `p2-rational-start-diophantine.md` and `.totum.py`: **read** in full. Proposition W, Theorem D, N2
   and LATER are its results.
 - `CORE-c3-p2.md` (the round-3 judge): **read** in full. Its s1-l1 closed form of `d_4` and its
   statements about `Z_sec`, s2-l1, and s2-l6 Theorem R are used as reported there.
@@ -427,7 +427,7 @@ made to any `h-*`, `r3-*`, `h4-*` or `CORE-H-*` file.
 
 ## 9. What the program checks, and the named sorries
 
-`uv run chemlean three_bodies/leaves/b4-f-foundations-threshold-equality-interface.chem.py`
+`uv run totum three_bodies/leaves/b4-f-foundations-threshold-equality-interface.totum.py`
 reports: **25 theorems; 6 resting on `sorry`, 10 on `given` assumptions.** Every scalar step passes
 in exact rational arithmetic. Checked: the turning-point equation and the near-root condition; the
 apse-time floor reduction (Lemma U) and the convergence-only strict floor; the coefficient chain and
@@ -435,7 +435,7 @@ sign of `G`; the tail sign in both cases and the verdict table; the NOHIT collap
 note-132 exponent comparison; A1 and A2; the integer numerator (5.1), the threshold inequality, the
 `F = 0` criterion, the example constants, and the `F = 0` exponent `-3 + 1/2 = -5/2`.
 
-`uv run chemlean --sorries ...` lists exactly these six:
+`uv run totum --sorries ...` lists exactly these six:
 
 1. `h_avg_the_periapse_remainder` — H_avg at the apse times (J2).
 2. `h16_and_the_c1_joins` — H16 and J1 to J9 (J3).
@@ -446,7 +446,7 @@ note-132 exponent comparison; A1 and A2; the integer numerator (5.1), the thresh
 
 The hand parts (Lemmas 1, U, 2, the derivation of (1.1) to (1.3), Lemma N, the three gaps of
 section 2) are not checked by any program. No float run is used. Nothing was run on
-`general_theorem.chem.py`; this leaf changes no program it imports.
+`general_theorem.totum.py`; this leaf changes no program it imports.
 
 ## 10. Residual verdicts
 

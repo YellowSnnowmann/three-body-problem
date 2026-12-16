@@ -1,7 +1,7 @@
 # c2-m1-b5: equal inner masses, same pair at every turn, oscillatory orbit
 
 Core problem c2-m1, strategy B (a counterexample to M1 for `m_i = m_j`). Kind: reduction.
-Program: `c2-m1-b5-equal-mass-fixed-pair-oscillatory-orbit.chem.py`. It checks 21 theorems.
+Program: `c2-m1-b5-equal-mass-fixed-pair-oscillatory-orbit.totum.py`. It checks 21 theorems.
 `--sorries` lists 4 (T1 to T4, section 7). This is the second attempt, and it replaces the first.
 
 **Status: reduced, more sharply than before.** I do not prove the lemma and I do not refute it.
@@ -271,7 +271,7 @@ Checked exactly, with no floats:
 The run gives "not finished (21 theorems; resting 5 on sorry, 4 on assumptions)". The 5 are T1 to T4
 and the final theorem. The "assumptions" are the `given` blocks of the every-case proofs.
 
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` lists one sorry, as before:
+`uv run totum --sorries three_bodies/general_theorem.totum.py` lists one sorry, as before:
 `what_is_left_is_open`. This leaf does not touch it, and no other file was edited.
 
 ## 10. What this does and does not do for the core

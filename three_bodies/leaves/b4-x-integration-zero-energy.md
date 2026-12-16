@@ -2,7 +2,7 @@
 
 Serves node F3 of `LEAF_B.md`. Covers the x-integration residuals **r24-r28** (F3 clearance,
 Euler clearance, spin floor, U1, U2, F3 verdict). Companion program:
-`three_bodies/leaves/b4-x-integration-zero-energy.chem.py`.
+`three_bodies/leaves/b4-x-integration-zero-energy.totum.py`.
 
 ## Status
 
@@ -26,7 +26,7 @@ start, with NOHIT and not-ESC explicit, and with the rule that a timeout is neve
 
 ## 2. What the repository already gives, with no `sorry`
 
-From `fact_what_is_left.chem.py` (all `.chem.py` theorems, no `sorry`):
+From `fact_what_is_left.totum.py` (all `.totum.py` theorems, no `sorry`):
 
 - **F-a.** `at_zero_energy_the_size_grows_for_ever`: `E = 0` and NOHIT give SIZE (the largest
   distance passes every bound).
@@ -210,7 +210,7 @@ estimate, which is the S1/S2 interface, not H. So there is no H dependency to ha
 
 ## 8. Joins made by reading (no program checks them)
 
-- **J1.** The four facts F-a to F-d are `.chem.py` theorems with no `sorry`; their statements are
+- **J1.** The four facts F-a to F-d are `.totum.py` theorems with no `sorry`; their statements are
   used as given, their proofs not re-run.
 - **J2.** The report's hypotheses are the theorems' hypotheses (Claim 1).
 - **J3.** The homothetic ansatz and the scaling law (Claim 3; also in `f3-verdict-semantics-cp`).
@@ -227,8 +227,8 @@ estimate, which is the S1/S2 interface, not H. So there is no H dependency to ha
 
 ## 9. Sources
 
-- **Read, in this repo.** `LEAF_B.md` (F3, node H); `general_theorem.chem.py`
-  (`what_is_left_is_open`, `what_goes_on_for_ever_is_one_of_three_kinds`); `fact_what_is_left.chem.py`
+- **Read, in this repo.** `LEAF_B.md` (F3, node H); `general_theorem.totum.py`
+  (`what_is_left_is_open`, `what_goes_on_for_ever_is_one_of_three_kinds`); `fact_what_is_left.totum.py`
   (F-a, F-b, F-c and their docstrings); `f3-verdict-semantics-cp.{md,chem.py}`;
   `f3-exact-homothetic-clearance.{md,chem.py}`; `f3-no-rational-lagrange-cp.md`;
   `f3-no-open-clearance-near-euler-cp.md`; `f3-cp-structure.md`;
@@ -243,21 +243,21 @@ estimate, which is the S1/S2 interface, not H. So there is no H dependency to ha
 
 ## 10. Checks run
 
-- `uv run chemlean three_bodies/leaves/b4-x-integration-zero-energy.chem.py`: passes.
+- `uv run totum three_bodies/leaves/b4-x-integration-zero-energy.totum.py`: passes.
   Reports `not finished (28 theorems; resting 7 on sorry, 5 on assumptions)`. The 5 on
   assumptions are the `lasts` / `happens` / `given` steps that take their start values as given
   (the same status as `f3-exact-homothetic-clearance`).
-- `uv run chemlean --sorries` on the same file lists exactly the 7 named sorries:
+- `uv run totum --sorries` on the same file lists exactly the 7 named sorries:
   `three_is_not_a_sum_of_two_rational_squares`, `conditional_report_is_sound`,
   `no_bounded_orbit_at_zero_energy`, `planar_euler_stable_set_has_empty_interior`,
   `unstable_branch_reaches_a_bound_pair_with_small_spin`,
   `collinear_stable_membership_is_a_thin_set_question`,
   `f3_clearance_of_parabolic_orbits`.
-- `uv run chemlean --evidence` confirms 17 theorems rest on nothing but their own numbers
+- `uv run totum --evidence` confirms 17 theorems rest on nothing but their own numbers
   (the Euler pulls and constants, the two radial identities, the two Witt identities, the mod-3
   step, the blow-up monotonicity, the two collinear polynomial signs, and the three
   timeout-witness checks).
-- `--sorries` on `general_theorem.chem.py` was **not** run here; I edited no chemlean and no old
+- `--sorries` on `general_theorem.totum.py` was **not** run here; I edited no totum and no old
   leaf. Full checks (ruff, pytest) are for the final judge.
 
 ## 11. Summary for the tree

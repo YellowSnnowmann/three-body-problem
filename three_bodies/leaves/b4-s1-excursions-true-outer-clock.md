@@ -1,7 +1,7 @@
 # b4-s1-excursions-true-outer-clock: the perturbed outer clock
 
 Serves node S1 of `LEAF_B.md` (inner passages during an excursion, and the
-final leg). Kind: new-math. Program: `b4-s1-excursions-true-outer-clock.chem.py`.
+final leg). Kind: new-math. Program: `b4-s1-excursions-true-outer-clock.totum.py`.
 
 Covers the inventory residuals **s1-excursions-r7** (the true-outer-arc
 perturbation bootstrap) and **s1-excursions-r19** (hyperbolic and zero-energy
@@ -330,8 +330,8 @@ the numeric values, and its proof already treats `I_k` as the only outer inputs.
 ## 8. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-s1-excursions-true-outer-clock.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-true-outer-clock.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-true-outer-clock.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-true-outer-clock.totum.py
 ```
 
 The program checks the scalar steps of sections 3-4 (the `gamma` floor, the

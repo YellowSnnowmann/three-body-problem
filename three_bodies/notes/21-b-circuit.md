@@ -8,7 +8,7 @@ and an angle that keeps increasing through both turning points.
 I read the relevant parts of notes [15](15-b-excursion.md), 18 and 20.
 No paper is used. The time change, vector estimates, integrals, first
 exit and continuation arguments, and joins to the code are by reading.
-[b_circuit](../b_circuit.chem.py) checks scalar steps.
+[b_circuit](../b_circuit.totum.py) checks scalar steps.
 [passage_bound](../b_periapse.py) uses exact rational arithmetic.
 Neither the theorem nor the code establishes an infinite sequence of
 returns.
@@ -186,7 +186,7 @@ not extend to later passages, whose data need not be rational.
 ## 7. Reproduce
 
 ```sh
-uv run chemlean --sorries three_bodies/b_circuit.chem.py
+uv run totum --sorries three_bodies/b_circuit.totum.py
 uv run pytest tests/test_b_periapse.py
 PYTHONPATH=three_bodies uv run python -c 'from b_periapse import passage_bound; print(passage_bound(10**8, (1,0)))'
 ```

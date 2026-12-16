@@ -1,9 +1,9 @@
 # Review of the K7-I07 / K7-I08 consumer wiring
 
 Reviewed: the `use`-wiring change in
-[`h4-k7-clock-lifted-hit.chem.py`](h4-k7-clock-lifted-hit.chem.py) (new imports at lines 37-38,
+[`h4-k7-clock-lifted-hit.totum.py`](h4-k7-clock-lifted-hit.totum.py) (new imports at lines 37-38,
 new theorems at 244-253) and
-[`h4-k7-clock-lifted-periapsis.chem.py`](h4-k7-clock-lifted-periapsis.chem.py) (imports at 38-39,
+[`h4-k7-clock-lifted-periapsis.totum.py`](h4-k7-clock-lifted-periapsis.totum.py) (imports at 38-39,
 new theorems at 222-231), against rows **K7-I07** and **K7-I08** of
 [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md) (lines 89-90) and the strict leaves
 `h5-mech-k7-i07a` and `h5-mech-k7-i08a`.
@@ -27,7 +27,7 @@ parent: `h4-k7-clock-lifted-hit` and `h4-k7-clock-lifted-periapsis` both remain 
 ## Exact theorem reuse
 
 Both consumers call the leaf theorem by name through `use`, which runs the leaf program once and
-hands back its public namespace. A successful `chemlean` run proves the names resolve and are real
+hands back its public namespace. A successful `totum` run proves the names resolve and are real
 `Theorem` objects (a non-theorem would fail the call).
 
 - Quadratic: body is exactly `return _i07.integral_over_one_turn()`. That leaf theorem shows
@@ -48,8 +48,8 @@ Raw `sorry(` call counts and the `--sorries` listings agree, and both dropped by
 
 | file | `sorry(` calls at HEAD before | now | `--sorries` listed |
 | --- | --- | --- | --- |
-| `h4-k7-clock-lifted-hit.chem.py` | 11 | 9 | 9 |
-| `h4-k7-clock-lifted-periapsis.chem.py` | 4 | 2 | 2 |
+| `h4-k7-clock-lifted-hit.totum.py` | 11 | 9 | 9 |
+| `h4-k7-clock-lifted-periapsis.totum.py` | 4 | 2 | 2 |
 
 The two removed are exactly `sorry_integral_of_u_squared_over_a_turn` and
 `sorry_integral_of_u_cubed_over_a_turn`. Neither old name survives anywhere in the tree, and the
@@ -73,27 +73,27 @@ promotes that join: it imports the strict statements as they are and makes no la
 
 Documentation caveat (not a soundness defect, does not affect either boolean):
 
-- `h4-k7-clock-lifted-hit.chem.py` still says at the top that it "assumes no calculus ... because
-  chemlean has no derivative and no integral" (lines 7-8), and its section header still reads
+- `h4-k7-clock-lifted-hit.totum.py` still says at the top that it "assumes no calculus ... because
+  totum has no derivative and no integral" (lines 7-8), and its section header still reads
   `calculus (named sorries)` (line 235). Both are stale now that the quadratic and cubic integrals
   are machine-checked.
-- `h4-k7-clock-lifted-periapsis.chem.py`'s JF outline (lines 25-26) still gives the three turn
+- `h4-k7-clock-lifted-periapsis.totum.py`'s JF outline (lines 25-26) still gives the three turn
   integrals the literal `pi` spellings and calls them "calculus, four named sorries", now two of
   them checked and only two sorries left in the file.
 
 These should be corrected in a follow-up, but they are prose; the checked claims are unaffected.
 
-## Checks run fresh (this worktree, chemlean `0269143d`)
+## Checks run fresh (this worktree, totum `0269143d`)
 
 | command | result |
 | --- | --- |
-| `uv run chemlean three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py` | ok; 36 theorems, 9 on sorry, 7 on assumptions |
-| `uv run chemlean three_bodies/leaves/h4-k7-clock-lifted-periapsis.chem.py` | ok; 23 theorems, 2 on sorry, 7 on assumptions |
-| `uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py` | 9 listed; neither quadratic nor cubic |
-| `uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-lifted-periapsis.chem.py` | 2 listed; neither quadratic nor cubic |
-| `uv run chemlean --proofs /tmp/k7-consumer-review/hit.proofs ...hit.chem.py` | ok; `/tmp/.../hit.proofs`: 7 universal theorems re-checked |
-| `uv run chemlean --proofs /tmp/k7-consumer-review/periapsis.proofs ...periapsis.chem.py` | ok; `/tmp/.../periapsis.proofs`: 7 universal theorems re-checked |
-| `uv run chemlean --reductions` on both | ok; no open reduction |
+| `uv run totum three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py` | ok; 36 theorems, 9 on sorry, 7 on assumptions |
+| `uv run totum three_bodies/leaves/h4-k7-clock-lifted-periapsis.totum.py` | ok; 23 theorems, 2 on sorry, 7 on assumptions |
+| `uv run totum --sorries three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py` | 9 listed; neither quadratic nor cubic |
+| `uv run totum --sorries three_bodies/leaves/h4-k7-clock-lifted-periapsis.totum.py` | 2 listed; neither quadratic nor cubic |
+| `uv run totum --proofs /tmp/k7-consumer-review/hit.proofs ...hit.totum.py` | ok; `/tmp/.../hit.proofs`: 7 universal theorems re-checked |
+| `uv run totum --proofs /tmp/k7-consumer-review/periapsis.proofs ...periapsis.totum.py` | ok; `/tmp/.../periapsis.proofs`: 7 universal theorems re-checked |
+| `uv run totum --reductions` on both | ok; no open reduction |
 | `uv run ruff check` on both | all checks passed |
 | `uv run ruff format --check` on both | 2 files already formatted |
 

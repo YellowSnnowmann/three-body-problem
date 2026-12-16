@@ -6,7 +6,7 @@ question is made exact and one clause of it is corrected (section 1); (b) no arg
 uses only the known regularity and bracket of v* can decide it (section 2, proved by hand);
 (c) no existence route by symmetry is available, and the Kepler level gives nothing
 (section 3); (d) the logical form, and what a decision would need (sections 4 and 5).
-Program: [the program](r2-g5-p2-rational-points-on-sigma.chem.py)
+Program: [the program](r2-g5-p2-rational-points-on-sigma.totum.py)
 (9 theorems, 5 checked, 4 named sorries).
 
 ## Joins by reading, and sources
@@ -272,7 +272,7 @@ exact solution decides it.
 
 ## 7. Named sorries and hand joins
 
-Program `r2-g5-p2-rational-points-on-sigma.chem.py` (`uv run chemlean --sorries`): 4 named sorries.
+Program `r2-g5-p2-rational-points-on-sigma.totum.py` (`uv run totum --sorries`): 4 named sorries.
 
 1. `the_equality_at_a_rational_start_is_a_rational_number_equal_to_a_tidal_integral`:
    Theorem 1 of the energy-integral leaf (J1).

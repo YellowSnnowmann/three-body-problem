@@ -17,7 +17,7 @@ Residuals covered: `t-termination-r10` (dovetail), `r11` (finite checking), `r22
 (L2/L6/L7; L3 delegated), `r31` (effective thresholds), `r57` (P1 prefix), `r62`
 (T2/S2 validation), `r63` (a1–a6 substrate), `r64` (r2-g10 stack).
 
-Program: [b4-t-termination-finite-validation-dovetail.chem.py](b4-t-termination-finite-validation-dovetail.chem.py).
+Program: [b4-t-termination-finite-validation-dovetail.totum.py](b4-t-termination-finite-validation-dovetail.totum.py).
 It checks the dovetail schedule exhaustively on all `4^9` tables of a `3 x 3` shape, checks
 the order-theoretic discharge of `H_X` on the `10` admissible `(liminf, limsup)` pairs,
 and holds `H_S` alone as one `sorry`.
@@ -132,7 +132,7 @@ core: `LEVELS = {0, 1, 2, infinity}`, and for all `10` pairs `(liminf, limsup)` 
 **Reading join `J-kind`.** The general theorem's prose names kind 2 "one leaves, and its
 speed tends to 0" and kind 3 "one goes out farther than any size, and comes back below some
 size each time". That these prose kinds are the `P` and `O` branches above is a *reading*
-(read from `general_theorem.chem.py` and `fact_what_is_left.chem.py`). The disjointness P1
+(read from `general_theorem.totum.py` and `fact_what_is_left.totum.py`). The disjointness P1
 needs only the branches, so `H_X` is proved modulo `J-kind`. In the split, kind 2 also
 carries "the other two stay within `2 rho0`", so the diameter tends to infinity in kind 2
 and cannot come back below a fixed size infinitely often: `J-kind` is sharp, not a guess.
@@ -165,7 +165,7 @@ sign/zero test on a linear radical sum or a nested-radical tower (lemmas a2, a4)
 zero test is a finite rational computation (all merged coefficients, by a1), and if the
 value is nonzero the interval refinement halts because a fixed nonzero real is eventually
 excluded. So every run ends. QED, modulo lemma **a1** (hand proof; a program `sorry` only
-because chemlean has no field theory), which is what makes the zero test finite.
+because totum has no field theory), which is what makes the zero test finite.
 
 **Proof of (Vb).** For the rational operations the counts are explicit and are read from
 `W`: one validated Taylor step costs at most `n m p (N+2)^3` interval operations; a
@@ -236,7 +236,7 @@ Every verifier reads the exact start `x`. The `t = 0` tests are decided by these
 
 | Lemma | Claim used here | Status | Open step carried in |
 | --- | --- | --- | --- |
-| [a1](a1-sqrt-independence.md) | positive rationals with pairwise non-square ratios have `Q`-independent square roots; the exact zero test, **including `E = 0`** | proved by hand | program `sorry` `sqrt_independence` (no field theory in chemlean) |
+| [a1](a1-sqrt-independence.md) | positive rationals with pairwise non-square ratios have `Q`-independent square roots; the exact zero test, **including `E = 0`** | proved by hand | program `sorry` `sqrt_independence` (no field theory in totum) |
 | [a2](a2-radical-sign-sound.md) | `radical_sign` is sound unconditionally and halts on a nonzero merged class | proved-conditional | rests on a1 |
 | [a3](a3-multiquad-reduction.md) | `K = Q(r_12, r_13, r_23)` has degree `2^k`; the eight monomials **span**, and are a basis only at rank `k = 3` (`q_12 = 2, q_13 = 8` is a rank-2 counterexample to "basis") | proved-conditional | corrected; rests on a1, a2 |
 | [a4](a4-sign-tower.md) | exact sign and zero of a nested-radical expression, degree at most `2^n` | proved-conditional | the tower induction is a named sorry; **no bit-size bound** (feeds `Vb`) |
@@ -405,7 +405,7 @@ Sorries of the program (one, by `--sorries`): `soundness_of_a_verifier_is_the_t1
 the threshold table); `r2-g9-t3-coverage-reduction.md` (headers);
 `r2-g10-textbook-{tarski-seidenberg-fragment, validated-enclosure-width, weil-height-facts}.md`
 (heads); `a5-kepler-state-table.md`; `a6-parametric-family-qe.md` and its program;
-`fact_what_is_left.chem.py` (the split and the theorem docstrings); `general_theorem.chem.py`
+`fact_what_is_left.totum.py` (the split and the theorem docstrings); `general_theorem.totum.py`
 (the T docstrings). **Quoted only, not read** (nothing here rests on them): Rogers and Sipser
 (recursion theory — the program does not cite them); Tarski 1951, Collins 1975,
 Bochnak–Coste–Roy (via a6); Bombieri–Gubler, Waldschmidt (via the Weil leaf); Moore, Lohner,
@@ -417,19 +417,19 @@ read from a leaf that read it, and no step of this leaf rests on its wording.
 ## 11. Checks
 
 ```
-cd -- "<worktree>" && uv run chemlean three_bodies/leaves/b4-t-termination-finite-validation-dovetail.chem.py
+cd -- "<worktree>" && uv run totum three_bodies/leaves/b4-t-termination-finite-validation-dovetail.totum.py
   -> dovetail checked on 9 keys, 4**9 acceptance tables; the three kinds partition 10 size pairs
   -> not finished (12 theorems; resting 1 on sorry)
 
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-finite-validation-dovetail.chem.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-finite-validation-dovetail.totum.py
   -> not finished (12 theorems; resting 1 on sorry)
      theorem 'soundness_of_a_verifier_is_the_t1_obligation'
        to show: H_S from t1: acceptance of a witness by a format verifier implies the true kind
 
-uv run ruff check        three_bodies/leaves/b4-t-termination-finite-validation-dovetail.chem.py  -> All checks passed!
-uv run ruff format --check three_bodies/leaves/b4-t-termination-finite-validation-dovetail.chem.py  -> 1 file already formatted
+uv run ruff check        three_bodies/leaves/b4-t-termination-finite-validation-dovetail.totum.py  -> All checks passed!
+uv run ruff format --check three_bodies/leaves/b4-t-termination-finite-validation-dovetail.totum.py  -> 1 file already formatted
 ```
 
-The full test suite, `pytest` and `--sorries` on `general_theorem.chem.py` were not run
+The full test suite, `pytest` and `--sorries` on `general_theorem.totum.py` were not run
 here; they belong to the final judge, and no file outside this leaf changed. No float run is
 used for any claim.

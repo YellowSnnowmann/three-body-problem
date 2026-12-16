@@ -3,7 +3,7 @@
 Group `m2-transfers`, residuals **m2-transfers-r22** (transversal exit), **m2-transfers-r23**
 (validated segment / cover / effectivity) and **m2-transfers-r24** (exit Lipschitz). Node S2 / M2 of
 [LEAF_B.md](../../LEAF_B.md), in the `mechanical-sandwich` strategy. Program:
-[b4-m2-transfers-a9-exit-section.chem.py](b4-m2-transfers-a9-exit-section.chem.py) (43 theorems;
+[b4-m2-transfers-a9-exit-section.totum.py](b4-m2-transfers-a9-exit-section.totum.py) (43 theorems;
 3 named `sorry`s; `--sorries` lists exactly those 3; `ruff` clean).
 
 **Status: proved-conditional. `strict_closed = false`.** The leaf repairs the exit section to the
@@ -54,9 +54,9 @@ does not supersede it.
 | [`b4-m2-transfers-exit-margin-defined-and-lipschitz.md`](b4-m2-transfers-exit-margin-defined-and-lipschitz.md) | **read in full** (the `A` sibling; label-dependent section slot) |
 | [`b4-s2-tail-exit-section-hjump.md`](b4-s2-tail-exit-section-hjump.md) | **read in full** (the relabel-invariant-section argument; jump law; the section generalisation) |
 | [`b4-m2-transfers-labelled-state-and-grazing.md`](b4-m2-transfers-labelled-state-and-grazing.md) | **read in full** (a switch keeps the physical state) |
-| [`b4-f-foundations-validated-tracking.md`](b4-f-foundations-validated-tracking.md) + `.chem.py` | **read in full** (the `gronwall` / `repeats` / `for_each_n` enclosure patterns reused here) |
+| [`b4-f-foundations-validated-tracking.md`](b4-f-foundations-validated-tracking.md) + `.totum.py` | **read in full** (the `gronwall` / `repeats` / `for_each_n` enclosure patterns reused here) |
 | `LEAF_B.md` (S2, M2 rows), `CONTINUE.md`, `leaves/README.md`, `B-NONH-AUDIT.md` section 7 | **read** |
-| chemlean `docs/specs/language.md`, `every-case.md`, `each-n.md`, `growth.md`, `orbits.md` | **read in full** |
+| totum `docs/specs/language.md`, `every-case.md`, `each-n.md`, `growth.md`, `orbits.md` | **read in full** |
 | Analytic flow, Weierstrass/identity theorem, analytic IFT, IVT/finite subcover, Picard-Lindelof, interval inclusion, Taylor remainder, MVT | **quoted, not read.** These are the three named `sorry`s (J1-J2, J3, J4); nothing else rests on them |
 | Notes 93, 107, 108, 180 | **not read.** Nothing here rests on them |
 
@@ -76,7 +76,7 @@ textbook fact quoted from memory; the textbook facts are named `sorry`s and each
 * **J4.** Picard-Lindelof local existence and uniqueness; the interval-inclusion theorem; Taylor's
   theorem with remainder; the mean value theorem. These are the three textbook facts that turn the
   checked enclosure algebra of sections 7-8 into a proof about the *true* orbit. They are the API of
-  chemlean's own validated integrator (`reaches`).
+  totum's own validated integrator (`reaches`).
 * **J5.** Triangle inequality: for the pair centre `c_ij`, `r_ik <= (m_j/kappa) r_ij + Phi_k`, and
   the reverse; the row norms `c_ab <= sqrt 2` of the Jacobi change (as stated in
   `s2-exit-margin-lipschitz` section 2, read).
@@ -257,7 +257,7 @@ by `gronwall`, `repeats`, `for_each_n`, and `show` (section 7 of the program), f
   state, of width tending to zero on the segment.
 
 **What this is not.** It is not a proof about the *true* orbit by itself: the joining step is J4
-(Picard, interval inclusion, Taylor remainder). For a *concrete* box, chemlean's `reaches` supplies a
+(Picard, interval inclusion, Taylor remainder). For a *concrete* box, totum's `reaches` supplies a
 machine-checkable certificate of exactly this shape (a Taylor model with an error tube); for a
 general symbolic lemma such as this one it cannot be instantiated. So the enclosure is *reduced* to
 J4 plus a concrete numerical certificate, not closed by the algebra alone.
@@ -402,22 +402,22 @@ strictly closed. The finite segment is exactly what a finite certificate for the
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a9-exit-section.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a9-exit-section.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-a9-exit-section.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a9-exit-section.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a9-exit-section.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a9-exit-section.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-a9-exit-section.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a9-exit-section.totum.py
 ```
 
-`chemlean` reports:
+`totum` reports:
 
     b4-m2-transfers-a9: label-free D/g section; box eta/L; D3 enclosure; Gronwall + interval
     Newton core; tail needs a contraction (3 sorries)
-    three_bodies/leaves/b4-m2-transfers-a9-exit-section.chem.py: not finished
+    three_bodies/leaves/b4-m2-transfers-a9-exit-section.totum.py: not finished
     (43 theorems; resting 3 on sorry, 36 on assumptions)
 
 `--sorries` lists exactly the three named in section 7; the 36 "on assumptions" are theorems stated
 under their `given` hypotheses (how a conditional identity is written), not gaps. `ruff check` and
 `ruff format --check` pass. Full checks (`ruff` repo-wide, `pytest`, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge and were not run here; no file there changed.
-Only the two assigned files were written; no old leaf, other worktree, or chemlean file was edited;
+`general_theorem.totum.py`) belong to the final judge and were not run here; no file there changed.
+Only the two assigned files were written; no old leaf, other worktree, or totum file was edited;
 nothing was committed.

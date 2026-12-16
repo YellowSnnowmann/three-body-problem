@@ -1,8 +1,8 @@
 # b4-o-oscillatory-b8-gate-pairchange: the gate, pair changes, and the next-launch pair
 
 Serves group `o-oscillatory`, node O (rows O1, O2, O3 of `LEAF_B.md`), the transition side.
-Kind: **reduction + new proof**. Program: `b4-o-oscillatory-b8-gate-pairchange.chem.py`
-(`uv run chemlean`: 44 theorems; resting 2 on sorry, 34 on assumptions; `--sorries` lists
+Kind: **reduction + new proof**. Program: `b4-o-oscillatory-b8-gate-pairchange.totum.py`
+(`uv run totum`: 44 theorems; resting 2 on sorry, 34 on assumptions; `--sorries` lists
 **one**). Markdown is under 500 lines.
 
 **Inventory residuals covered:** `o-oscillatory-r33` (note-107 gate), `o-oscillatory-r34`
@@ -22,7 +22,7 @@ The previous version left the whole note-107 derivation as one `sorry`
 (`note_107_gate_derivation`) and rested its "key reduction" (a *label-free* floor over the
 phase-saturated re-entry set) on `HN2`. Both are now fixed:
 
-1. **The gate is proved.** The chain `K <= g(y)` is closed in chemlean, and the two
+1. **The gate is proved.** The chain `K <= g(y)` is closed in totum, and the two
    geometric inputs the note asserts are now *derived*: the far-position identity and the
    potential bound (section 2), the identity and the inertia bound in their general
    whole-band form. The band-maximum step (the maximum of `g` on
@@ -48,11 +48,11 @@ phase-saturated re-entry set) on `HN2`. Both are now fixed:
 | Source | Status |
 | --- | --- |
 | `notes/107-b-handover-gate.md` sections 1-3 | **read** (full). The band `max(r_ij,r_ik) <= h p`, the four estimates `L^2<=2TI`, `K<=MIU^2`, `MI<=p^2(Ay^2+Bh^2)`, `U<=(A/y+B)/p`, and the level table. The estimates are now **derived** (section 2); the table is quoted. |
-| `b_handover_gate.chem.py` | **read.** Reused: the identity `y g' - 2 g = 2 A B (A + B y)(y^3 - h^2)`. |
-| `leaves/b4-o-oscillatory-b6-hn2-compact-certificate.md`, `.chem.py` | **read** (full). The conditional failure of HN2 when `Q` meets the collision set (Theorem A', C), the wide route where HN2 holds (Theorem W2), and the correct phase-local replacement (Theorem E'). Cited for the r34 correction. |
-| `leaves/s2-jacobi-change-map.md`, `.chem.py` | **read.** The map `q' = Y + (m_j/kappa) q`, `Y' = (m_i M/(kappa kappa')) q - (m_k/kappa') Y`; `A^T W' A = W`; the Euclidean factor `<= phi`. |
+| `b_handover_gate.totum.py` | **read.** Reused: the identity `y g' - 2 g = 2 A B (A + B y)(y^3 - h^2)`. |
+| `leaves/b4-o-oscillatory-b6-hn2-compact-certificate.md`, `.totum.py` | **read** (full). The conditional failure of HN2 when `Q` meets the collision set (Theorem A', C), the wide route where HN2 holds (Theorem W2), and the correct phase-local replacement (Theorem E'). Cited for the r34 correction. |
+| `leaves/s2-jacobi-change-map.md`, `.totum.py` | **read.** The map `q' = Y + (m_j/kappa) q`, `Y' = (m_i M/(kappa kappa')) q - (m_k/kappa') Y`; `A^T W' A = W`; the Euclidean factor `<= phi`. |
 | `leaves/s2-switch-certificate-carry.md`, `s2-switch-gate-all-levels.md` | **read.** Theorem A (a gated shared body forbids the ij<->ik switch); the additive-loss divergence; the table (12 of 195 levels, 26 level-body pairs). |
-| `leaves/r2-g4-ledger-L4-reentry-pair-identity-handoff.md`, `.chem.py` | **read** (both). The three-way routing, the rational start `a=(-8,0), b=(8,0), c=(0,15)`, `S=15`, the tied re-entry, the isosceles criterion `3 r^2 >= 4 R^2`. |
+| `leaves/r2-g4-ledger-L4-reentry-pair-identity-handoff.md`, `.totum.py` | **read** (both). The three-way routing, the rational start `a=(-8,0), b=(8,0), c=(0,15)`, `S=15`, the tied re-entry, the isosceles criterion `3 r^2 >= 4 R^2`. |
 | `leaves/r2-g8-o-close-encounter-transitions.md` | **read** (full). Items 1-5 of Theorem U; HN1, HN2, HN3; sec 6 (pair change) and sec 7 (HN2 may be false). |
 | `leaves/b4-o-oscillatory-cycle-symmetric-edge.md` section 5 | **read.** The note-143 section-7 sign test and the four local forms of the phase zero; the r36 occurrence stated open. |
 | `leaves/README.md`, `LEAF_B.md`, `B-NONH-AUDIT.md` sections 9, 11 | **read.** Node O rows and the residual index. |
@@ -352,7 +352,7 @@ to the M1 fleet.
 
 ## 8. Checks
 
-`uv run chemlean three_bodies/leaves/b4-o-oscillatory-b8-gate-pairchange.chem.py` reports
+`uv run totum three_bodies/leaves/b4-o-oscillatory-b8-gate-pairchange.totum.py` reports
 
     not finished (44 theorems; resting 2 on sorry, 34 on assumptions)
 

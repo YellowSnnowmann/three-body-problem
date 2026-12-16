@@ -1,6 +1,6 @@
 # c1-b3: in the isosceles class, the u-margin is exactly the boundedness of one coordinate
 
-Serves c1-drift, strategy B. Program: `c1-b3-isosceles-u-margin-iff-z-bounded.chem.py` (runs; its one
+Serves c1-drift, strategy B. Program: `c1-b3-isosceles-u-margin-iff-z-bounded.totum.py` (runs; its one
 `sorry` is the open core of section 8).
 
 **Status: proved-conditional, and the lemma as worded is ill-posed.** Two corrections.
@@ -22,7 +22,7 @@ the plane, all of them strict maxima of `|z|`.
 | --- | --- |
 | `LEAF_B.md` (u, turn, R and M, node M1) | read |
 | `ROUND2.md` (ranked hard core, K rows) | read |
-| `r2-g4-ledger-K3-margin-from-diameter-bound.md` and `.chem.py` | read in full (K3, directions A and B, joins 1 to 4) |
+| `r2-g4-ledger-K3-margin-from-diameter-bound.md` and `.totum.py` | read in full (K3, directions A and B, joins 1 to 4) |
 | `r2-g4-ledger-K6-...md` (Theorem S, Corollary E) | read to section 4. Only the statements are used. |
 | `c1-b1`, `c1-b2` | **do not exist in this worktree.** Not read. Nothing here uses them. |
 | Literature (KAM, Sitnikov, spatial isosceles three-body problem) | **not searched, not read.** Section 8 mentions KAM only as a pointer. Nothing rests on it. |

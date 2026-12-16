@@ -8,7 +8,7 @@ This lets us specify how large each successive excursion will be.
 This is a proposed hand proof for review. I read note 23 and section 1
 of [note 25](25-b-unbounded-returns.md). I use their equations,
 coordinates, volume argument and bounds on positions. No paper is
-used. [b_uniform_twist](../b_uniform_twist.chem.py) checks products
+used. [b_uniform_twist](../b_uniform_twist.totum.py) checks products
 and primitives in section 2. The differential inequalities, clock
 change, uniform limits, inverse and joins to the mechanics are by hand.
 

@@ -2,11 +2,11 @@
 
 Round 4 leaf, serves core k4-cnew (the H4/H5 barrier after the ROUND2-G5 refutation of the
 physical `C_old`). Kind: impossibility / counterexample.
-Program: [h4-k4-cnew-monotonicity-obstruction.chem.py](h4-k4-cnew-monotonicity-obstruction.chem.py).
-`uv run chemlean` on it says `ok (21 theorems; resting 20 on assumptions)`; `--sorries` lists
+Program: [h4-k4-cnew-monotonicity-obstruction.totum.py](h4-k4-cnew-monotonicity-obstruction.totum.py).
+`uv run totum` on it says `ok (21 theorems; resting 20 on assumptions)`; `--sorries` lists
 nothing. `ruff check` and `ruff format --check` on the program: clean. The 20 "on assumptions" are
 the `with given` case proofs of the scalar theorems (hypotheses `L, M, p, d > 0` plus the row bound);
-none is a `sorry`. The full test suite and `--sorries` on `three_bodies/general_theorem.chem.py` were
+none is a `sorry`. The full test suite and `--sorries` on `three_bodies/general_theorem.totum.py` were
 not run (full-repo checks belong to the final judge). No float run is used.
 
 ## Verdict
@@ -101,7 +101,7 @@ Read this session (file opened, named parts):
 6. **(`v_old`.)** `v_old - v* = O(p^5)` at sections, and `v_old` is not per-circuit monotone. From
    section-shift section 7 and per-circuit-monotone Part B.
 7. **(T-trig.)** `sin 2 phi = 2 sin phi cos phi`, the derivative `(cos 2 phi)' = -2 sin 2 phi`, and the
-   concavity of `sin`. Textbook; used by hand in section 4. Not machine-checkable (chemlean's `sin`,
+   concavity of `sin`. Textbook; used by hand in section 4. Not machine-checkable (totum's `sin`,
    `cos` carry bounds at `pi`).
 8. **(J-rot, new.)** Existence of a band **orbit** that visits both open strips `{ Lambda s > M_r p }`
    and `{ Lambda s < -M_r p }`: supplied by the rotating orbits of the reduced slow field (5) of note
@@ -333,7 +333,7 @@ No case is dropped.
   to the saddle and stays in the core, where no sign is forced.
 - It does not establish the obstruction uniformly in the shrinking band (section 7).
 - It does not compute `R_1` (the `v`-independent `p^5` remainder); this does not affect the obstruction.
-- It is not a float run: every inequality is exact, in chemlean.
+- It is not a float run: every inequality is exact, in totum.
 
 ## Named unshown steps
 
@@ -355,12 +355,12 @@ The program has no `sorry`; `--sorries` lists nothing. The unshown steps are the
 
 ## Checks
 
-- `uv run chemlean three_bodies/leaves/h4-k4-cnew-monotonicity-obstruction.chem.py`:
+- `uv run totum three_bodies/leaves/h4-k4-cnew-monotonicity-obstruction.totum.py`:
   `... ok (21 theorems; resting 20 on assumptions)` and prints two lines; exit 0.
-- `uv run chemlean --sorries three_bodies/leaves/h4-k4-cnew-monotonicity-obstruction.chem.py`:
+- `uv run totum --sorries three_bodies/leaves/h4-k4-cnew-monotonicity-obstruction.totum.py`:
   same line; `--sorries` lists nothing.
 - `uv run ruff check` and `uv run ruff format --check` on the program: clean.
-- The full test suite and `--sorries` on `general_theorem.chem.py` were **not** run: this leaf edits no
+- The full test suite and `--sorries` on `general_theorem.totum.py` were **not** run: this leaf edits no
   file that program imports, and full-repo checks belong to the final judge.
 - Status: **proved-conditional** (on (R) and joins 1 to 8). **Not strictly closed**: join 1 is an open
   reduction of the tree, joins 2 to 8 are read (J8 is new). No step is hidden behind a `sorry`.

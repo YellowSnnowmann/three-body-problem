@@ -6,7 +6,7 @@ This is a reference leaf.
 The theorem itself is quoted from memory and is a named sorry. What I did
 prove or check is the setup, the corrected statement, the exact size of the
 excursions, and the list of what breaks in the full 3-body problem.
-The `.chem.py` file next to this one checks only the exact bookkeeping.
+The `.totum.py` file next to this one checks only the exact bookkeeping.
 
 ## Joins made by reading, and sources
 

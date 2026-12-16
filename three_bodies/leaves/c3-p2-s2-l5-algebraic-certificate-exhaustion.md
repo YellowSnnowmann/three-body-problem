@@ -1,8 +1,8 @@
 # c3-p2 S2 l5. Algebraic certificate exhaustion
 
 Serves core problem c3-p2 (exact equality in P2), strategy S2. Kind: reduction plus a corrected statement.
-Program: `c3-p2-s2-l5-algebraic-certificate-exhaustion.chem.py`
-(`uv run chemlean FILE`, then `--sorries`).
+Program: `c3-p2-s2-l5-algebraic-certificate-exhaustion.totum.py`
+(`uv run totum FILE`, then `--sorries`).
 
 **Status: reduced (sharper than round 2).** The lemma as worded is **not proved**, and BP and NDL
 cannot prove it (section 3). It is not refuted either. Round 2 cut it down to a window of dimensions
@@ -405,8 +405,8 @@ would need HC everywhere, and it would also need a way to rule out exact certifi
 here gives. For real starts the algebraic route is thin already (L5' Theorem 6). For rational starts nothing more follows.
 
 Check commands:
-`uv run chemlean three_bodies/leaves/c3-p2-s2-l5-algebraic-certificate-exhaustion.chem.py` and
-`uv run chemlean --sorries three_bodies/leaves/c3-p2-s2-l5-algebraic-certificate-exhaustion.chem.py`.
+`uv run totum three_bodies/leaves/c3-p2-s2-l5-algebraic-certificate-exhaustion.totum.py` and
+`uv run totum --sorries three_bodies/leaves/c3-p2-s2-l5-algebraic-certificate-exhaustion.totum.py`.
 Result: 36 theorems, no errors, 24 rest on sorries. The `--sorries` run lists 15 named sorries: Q_P and Q_T, J1, L5' J4 and J5,
 L5' Theorem 1, r2-g5 Theorem 2, J10, IVW, NI-axial, J11 (Chazy), J12 (BFM), J15 (BCR), J13 (GMPS channels),
 J14 (parabolic Lambda lemma), J16 (lift), and HC. No float is used.

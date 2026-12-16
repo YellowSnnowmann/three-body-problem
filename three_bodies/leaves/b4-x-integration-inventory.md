@@ -4,11 +4,11 @@ Serves the x-integration group of the non-H fleet ("compose D and close the
 coverage ledger"). It is the inventory lemma: it records what the real proof base
 is, how the leaf names split between H and non-H, and where each part is indexed.
 It adds no dynamics and closes no node. Parent: `LEAF_B.md` node D, the one open
-step `what_is_left_is_open` (`three_bodies/general_theorem.chem.py:328`).
+step `what_is_left_is_open` (`three_bodies/general_theorem.totum.py:328`).
 
-Program: `b4-x-integration-inventory.chem.py` (9 theorems, no `sorry`). Unlike the
+Program: `b4-x-integration-inventory.totum.py` (9 theorems, no `sorry`). Unlike the
 first attempt, the program **reads the files**: it parses `README.md`, `ROUND2.md`,
-`H-ROUND2.md`, lists `three_bodies/leaves/`, and parses `general_theorem.chem.py`
+`H-ROUND2.md`, lists `three_bodies/leaves/`, and parses `general_theorem.totum.py`
 as Python. So the index-to-disk correspondence is a computation here, not a join
 made by reading. The joins that do remain are listed below.
 
@@ -41,7 +41,7 @@ are re-checked.
 | `three_bodies/leaves/r2-g9-t3-chazy-partition.md` | read in full |
 | `three_bodies/leaves/CORE-c2-m1.md` | read in full |
 | `three_bodies/leaves/CORE-c1-drift.md`, `CORE-c3-p2.md`, `CORE-c4-t3.md`, `CORE-c5-s2tail.md` | head, statement and status sections read |
-| `three_bodies/general_theorem.chem.py` | read in full |
+| `three_bodies/general_theorem.totum.py` | read in full |
 | GMPS, Chazy, Herman, Pila-Wilkie, Marchal-Saari | **not read**, only quoted by the leaves. Nothing here rests on them. |
 
 ## Joins made by reading
@@ -56,7 +56,7 @@ No program checks these; the program checks the counts and the sets.
   reads the two `r2-*` lists and checks they partition the disk; it does not check
   that the split matches a reading of the tree.
 * **J3.** The transitive `--sorries` claim behind (a). The program checks the
-  file-local structure of `general_theorem.chem.py` (the only `sorry` is in
+  file-local structure of `general_theorem.totum.py` (the only `sorry` is in
   `what_is_left_is_open`, and F2 does not reach it). That the programs it `use`s
   carry no `sorry` either is the recorded run below, not re-derived here.
 * **J4.** The five `CORE-c*.md` notes name their 75 leaves by short code
@@ -71,7 +71,7 @@ No program checks these; the program checks the counts and the sets.
 ## (a) F2 needs no new leaf
 
 `LEAF_B.md` node F splits into F1, F2 (hit or positive-speed escape) and F3. In
-`general_theorem.chem.py`:
+`general_theorem.totum.py`:
 
 * F2 is the theorem `a_hit_or_a_leaver_with_speed_to_spare_is_always_found`
   (line 280). Its body calls the same-file theorems `by_any_time_there_is_an_answer`,
@@ -83,12 +83,12 @@ No program checks these; the program checks the counts and the sets.
   each_kind_of_leaving_is_found, a_later_hit_is_decided_too}` and never reaches
   `what_is_left_is_open`.
 
-**Recorded run (join J3).** `check_file` on `general_theorem.chem.py` (the same
+**Recorded run (join J3).** `check_file` on `general_theorem.totum.py` (the same
 transitive work the `--sorries` command does, since `Result.unproved` gathers the
 steps missing here *and* in every used theorem) returns, verbatim:
 
     unproved count: 1
-      sorry: /.../three_bodies/general_theorem.chem.py 328 open: a finite calculation that tells, for every exact start
+      sorry: /.../three_bodies/general_theorem.totum.py 328 open: a finite calculation that tells, for every exact start
     F2 found: 1 F2 sorries: 0
 
 The one `sorry` is the part-4 parent; F2 is part 3, so it is not in the list, and
@@ -97,7 +97,7 @@ its own evidence carries zero `sorry`. So F2 needs no new leaf. The transitive p
 
 ## (b) The real non-H proof base
 
-The round-1 and round-2 leaves are not in the `general_theorem.chem.py` dependency
+The round-1 and round-2 leaves are not in the `general_theorem.totum.py` dependency
 graph; they are separate proven files, indexed only in the round indexes. Every
 count below is computed by the program from the files:
 
@@ -175,7 +175,7 @@ set is exactly those three, and the rest is 82.)
 ## (e) The four non-H leaves with no program
 
 Over every leaf named by README or ROUND2, the program finds exactly **four** with
-no same-stem `.chem.py`:
+no same-stem `.totum.py`:
 
 | Leaf | Why it matters |
 | --- | --- |
@@ -184,7 +184,7 @@ no same-stem `.chem.py`:
 | `r2-hypotheses-at-later-crossings` | round-1 leaf; checks notes 132/178/182 by reading. |
 | `s2-transversal-exit-section` | README review gap; Claim A false as written, needs H-jump. |
 
-These four must be hand-checked; no `chemlean` run can check them.
+These four must be hand-checked; no `totum` run can check them.
 
 ## Cross-cutting obligations recorded for the group
 
@@ -206,7 +206,7 @@ leaves' obligations (join J5), not results of this leaf.
   is the clearance row C. The two readings differ on exactly `A.DOM`, the floor rows
   and `S2.LAUNCH_IN`.
 * **No synthesis, no assembly.** No leaf file imports another, and
-  `general_theorem.chem.py` calls none of them. The node-composition implications the
+  `general_theorem.totum.py` calls none of them. The node-composition implications the
   group must machine-check (`F1&F2&F3=>F`, `F&Q=>D`, `A&S&R&M=>B`, `S1&S2=>S`,
   `M0&M1&M2=>M`, `P1&P2&P3=>P`, `O1&O2&O3=>O`, `T1&T2&T3=>T`, `R&M<=>bounded
   diameter`, and the clearance/ledger ones) are the group's main target; sibling
@@ -242,13 +242,13 @@ leaves' obligations (join J5), not results of this leaf.
   ten groups; record the absence of a closure file; list the four programless leaves;
   and record the cross-cutting obligations C and the M1/H interface.
 * It **does not**: prove the 259 leaves, compose any node, or close any node. The
-  one open step of `general_theorem.chem.py` stays `what_is_left_is_open`. The group's
+  one open step of `general_theorem.totum.py` stays `what_is_left_is_open`. The group's
   remaining work is the assembly layer above, not an inventory item.
 
 ## Check
 
-    uv run chemlean three_bodies/leaves/b4-x-integration-inventory.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-x-integration-inventory.chem.py
+    uv run totum three_bodies/leaves/b4-x-integration-inventory.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-x-integration-inventory.totum.py
 
 Both print `ok (9 theorems)`; `--sorries` lists nothing, since the program has no
 `sorry` and no `use`. The recorded `check_file` run behind (a) is in section (a).

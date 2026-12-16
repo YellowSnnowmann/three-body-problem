@@ -10,7 +10,7 @@ sorries; CERT completeness"). The first is one of the four named `sorry`s of
 Kind: computation / textbook ODE and interval analysis. Status: **proved-conditional.**
 
 Companion program:
-[b4-p-parabolic-a3-prefix-completeness.chem.py](b4-p-parabolic-a3-prefix-completeness.chem.py)
+[b4-p-parabolic-a3-prefix-completeness.totum.py](b4-p-parabolic-a3-prefix-completeness.totum.py)
 (25 theorems; 7 named `sorry`s, all textbook; 17 on `given` hypotheses; no float run).
 
 ## What this pass changes
@@ -47,7 +47,7 @@ decides P2 equality, P3 clearance, or any rational start.
 Read in full: [p1-certified-prefix.md](p1-certified-prefix.md) (sections 2 to 7),
 [r2-g10-textbook-validated-enclosure-width.md](r2-g10-textbook-validated-enclosure-width.md),
 [r2-g10-textbook-interval-newton-crossing.md](r2-g10-textbook-interval-newton-crossing.md),
-[b4-f-foundations-validated-tracking.chem.py](b4-f-foundations-validated-tracking.chem.py)
+[b4-f-foundations-validated-tracking.totum.py](b4-f-foundations-validated-tracking.totum.py)
 (the guarded induction, re-proved here), [LEAF_B.md](../../LEAF_B.md) rows P1 to P3,
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 8.
 
@@ -91,7 +91,7 @@ Taylor step. It is false as stated. r2-g10 section 2 gives an exact one-step cou
 `f(x, y) = (sqrt(x^2 + y^2), 0)`, box `[3/4, 5/4]^2` (width `1/2`), `h = 1/100`, `sup`-norm
 `L = sqrt 2`. The mean-value form gives one-step width at least `delta (1 + h c)` with
 `c = 10/sqrt(34) > sqrt 2 = L`, which exceeds `exp(L h)(delta + eps + C h^{p+1})` for every box
-width once `h` is small (r2-g10 checks both bounds with chemlean's `sqrt` and `exp`). The excess
+width once `h` is small (r2-g10 checks both bounds with totum's `sqrt` and `exp`). The excess
 is the **wrapping term** `K h w`: the interval Jacobian takes the largest entry of each row over
 the whole box, and those maxima sit at different corners.
 
@@ -286,7 +286,7 @@ hypotheses are the ones p1-certified-prefix section 2 already isolates.
 
 ## 9. Checks
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-a3-prefix-completeness.chem.py`:
+`uv run totum three_bodies/leaves/b4-p-parabolic-a3-prefix-completeness.totum.py`:
 `not finished (25 theorems; resting 7 on sorry, 17 on assumptions)`. The 17 on assumptions are the
 `with given` hypotheses of the arithmetic lemmas, which is how a theorem with hypotheses is
 reported; one lemma (`the_interval_newton_width_halves_at_every_step`) rests on nothing.
@@ -305,4 +305,4 @@ No `sorry` is a method hypothesis of the H-width kind: every one is a named text
 ODE, interval analysis, or analyticity. The `sorry` count rose from six to seven because the
 previous pass's single (false) H-width hypothesis is replaced by the corrected recursion plus the
 analyticity radius it needs; the set of *assumptions on the method* did not grow. No floats; no
-chemlean or other leaf edited; no commit made.
+totum or other leaf edited; no commit made.

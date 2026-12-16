@@ -4,7 +4,7 @@ Kind: reduction. Lemma for k3-twist. This is the second pass. It replaces the fi
 name), and corrects three of its steps (section 7).
 
 **Status: reduced.** The statement is partly right and partly mis-stated. The corrected statement
-(section 1) is proved by hand and in `r3-k3-twist-band-recentering.chem.py` from four named joins:
+(section 1) is proved by hand and in `r3-k3-twist-band-recentering.totum.py` from four named joins:
 S-SPLIT, POS, Z-LIP and C8-INV. The program has 16 theorems: 12 rest on assumptions, 4 are the named
 sorries. `--sorries` lists exactly S-SPLIT, POS, Z-LIP, C8-INV.
 
@@ -252,8 +252,8 @@ the twist-weighted norm h43 uses (HERMAN-NORM below). I do not claim it.
 ## Run
 
 ```
-uv run chemlean three_bodies/leaves/r3-k3-twist-band-recentering.chem.py
-uv run chemlean --sorries three_bodies/leaves/r3-k3-twist-band-recentering.chem.py
+uv run totum three_bodies/leaves/r3-k3-twist-band-recentering.totum.py
+uv run totum --sorries three_bodies/leaves/r3-k3-twist-band-recentering.totum.py
 ```
 
 Result: "not finished (16 theorems; resting 4 on sorry, 12 on assumptions)". `--sorries` lists exactly

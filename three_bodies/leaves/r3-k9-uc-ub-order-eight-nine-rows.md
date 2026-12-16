@@ -1,11 +1,11 @@
 # r3: the a = 0 rows at order eight and nine on U_b
 
 Lemma `r3-k9-uc-ub-order-eight-nine-rows` (serves k9-uc). Kind: computation.
-Program: [r3-k9-uc-ub-order-eight-nine-rows.chem.py](r3-k9-uc-ub-order-eight-nine-rows.chem.py)
+Program: [r3-k9-uc-ub-order-eight-nine-rows.totum.py](r3-k9-uc-ub-order-eight-nine-rows.totum.py)
 (21 theorems, 11 asserts, 4 named `sorry`s, with 5 theorems resting on them; two of them, `m_p_over_p_vanishes` and
-`arc_variations_are_meromorphic`, are what the main result waits on. `uv run chemlean` and
+`arc_variations_are_meromorphic`, are what the main result waits on. `uv run totum` and
 `--sorries` were run on this file only. I did not run ruff, pytest, or `--sorries` on
-`general_theorem.chem.py`.)
+`general_theorem.totum.py`.)
 
 **Status: gap (refutation not established).** Second reader's verdict: the program checks only
 the finite enumeration and the polynomial identities. The refutation itself rests on K4 and K5, which are
@@ -265,7 +265,7 @@ On U_b with 0 < n^2 < 1/2, a = 0, A = C:
    compactness over n.
 4. J2 (inherited, read).
 
-## 8. Exact check of the mod p^2 identity (sympy, rational arithmetic, not chemlean)
+## 8. Exact check of the mod p^2 identity (sympy, rational arithmetic, not totum)
 
 Run with `uv run --no-project --with sympy python -I check.py`. The data are
 G = A(1-u^2) + 2Ju with A = 2/5, J = 3/7, Y3 = n(1-u^2) + 2lu with n = l = 3/5, H = Y3^2/R^5,

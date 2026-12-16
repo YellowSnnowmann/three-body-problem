@@ -1,7 +1,7 @@
 # Leaf m0-confinement-bound: the tail lies in an explicit compact set
 
 **Status: proved** (textbook; every step is shown, the joins below are by reading).
-Program: `m0-confinement-bound.chem.py` (runs ok, no `sorry`; its theorems rest on
+Program: `m0-confinement-bound.totum.py` (runs ok, no `sorry`; its theorems rest on
 the stated givens, which are the hand joins below).
 
 ## Joins made by reading, and sources
@@ -16,12 +16,12 @@ the stated givens, which are the hand joins below).
   material). Not read in any text. It is derived here from scratch.
 - `notes/41-b-matched-limits.md` section 1: read. It chooses `a > P/(-E)` and says
   "the nearest gap is always below a by energy". This leaf proves that line.
-- `fact_what_is_left.chem.py`: grep only. S1 is taken as a given number here, as
+- `fact_what_is_left.totum.py`: grep only. S1 is taken as a given number here, as
   `max(8 rho, 2 C / K)` there. Nothing here depends on its value, only that it is a
   fixed number, which M0 must supply before t0. Not checked: whether rho and C there are
   fixed in advance or depend on the orbit's later history. If they do, (b) is still
   true for that S1, but its use in M0 needs that check.
-- `the_end_state.chem.py`: read earlier by the task. Not re-read. Matching to its
+- `the_end_state.totum.py`: read earlier by the task. Not re-read. Matching to its
   `J` is not checked here (see "What is not here").
 
 ## Setting
@@ -107,6 +107,6 @@ The strict `<` holds for the weaker form used.
 
 ## What is not here
 
-- Matching `X0` to `J` of `the_end_state.chem.py`. Not re-read, so not claimed.
+- Matching `X0` to `J` of `the_end_state.totum.py`. Not re-read, so not claimed.
 - That the orbit has `R <= S1` from t0 on. That is the case hypothesis of M0.
 - Whether S1 is the best size. Any fixed S1 works.

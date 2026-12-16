@@ -3,7 +3,7 @@
 Lemma id `h4-k5-tie-refutation-carried-to-parent`. Kind: **impossibility, carried to the
 parent** — the exact consequence for node H77 (H771 to H774 of [LEAF_B.md](../../LEAF_B.md),
 note 187) **if the sigma-symmetric tie cancels**, and the two refutations this carries. Program:
-[h4-k5-tie-refutation-carried-to-parent.chem.py](h4-k5-tie-refutation-carried-to-parent.chem.py).
+[h4-k5-tie-refutation-carried-to-parent.totum.py](h4-k5-tie-refutation-carried-to-parent.totum.py).
 
 **Joins made by reading, no program checks them** (stated in full in section 3): **M** (the
 mirror law on `Sigma`), **NF** (the normal-form pairing and the displayed `(e, m)` pairs), **N**
@@ -358,11 +358,11 @@ or the time-reversal symmetry.
 ## 9. Program and checks
 
 ```sh
-uv run chemlean     three_bodies/leaves/h4-k5-tie-refutation-carried-to-parent.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-refutation-carried-to-parent.chem.py
+uv run totum     three_bodies/leaves/h4-k5-tie-refutation-carried-to-parent.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-refutation-carried-to-parent.totum.py
 ```
 
-`chemlean` prints `not finished (18 theorems; resting 1 on sorry, 4 on assumptions)`. `--sorries`
+`totum` prints `not finished (18 theorems; resting 1 on sorry, 4 on assumptions)`. `--sorries`
 lists exactly two steps, both in the theorem `open_inputs`: `S_next` (the first survivor at
 difference `>= 7`, its parity and leading scalar) and `M` (the mirror law on `Sigma` and the sign
 it fixes). The four theorems resting on assumptions are the `given` hypotheses of the algebra
@@ -374,8 +374,8 @@ now resolved (section 2) and no longer a sorry.
 
 Ruff on this one file reports only `E741` (`l` as a math variable, matching every sibling leaf), and
 the file is `ruff format` clean. Negative controls: flipping the sign of the vector row's pair
-factor, or of the difference column's `(A-C)` coefficient, makes chemlean report the corresponding
+factor, or of the difference column's `(A-C)` coefficient, makes totum report the corresponding
 theorem false. No float arithmetic appears in the program (exact rational/symbolic only); no float
-run is used as proof. `--sorries` on `general_theorem.chem.py`, the full test suite and repo-wide
+run is used as proof. `--sorries` on `general_theorem.totum.py`, the full test suite and repo-wide
 ruff were not run; those belong to the final judge. Only the two owned files were written; no
-round-1/2/3 leaf, chemlean, or other worktree was touched; nothing was committed.
+round-1/2/3 leaf, totum, or other worktree was touched; nothing was committed.

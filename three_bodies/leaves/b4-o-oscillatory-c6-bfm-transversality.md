@@ -4,7 +4,7 @@ Group `o-oscillatory` (node O, rows O1, O2, O3 of [LEAF_B.md](../../LEAF_B.md)).
 residuals covered: **o-oscillatory-r41** (parabolic manifolds: BFM_FIT, PI_C1, CK, GL),
 **o-oscillatory-r42** (E-sym and N), **o-oscillatory-r43** (the corrected semiconjugacy).
 Kind: source discharge plus new algebra. Program:
-[b4-o-oscillatory-c6-bfm-transversality.chem.py](b4-o-oscillatory-c6-bfm-transversality.chem.py).
+[b4-o-oscillatory-c6-bfm-transversality.totum.py](b4-o-oscillatory-c6-bfm-transversality.totum.py).
 
 **Status: reduced.** No O row closes. But this revision does **not** repeat the predecessor's
 reduction: it proves a new exact theorem that **linearises the manifold recursion** and thereby
@@ -254,15 +254,15 @@ finite runs. Stated as a hand remark; no program checks it.
 ## 8. Program result
 
 ```sh
-uv run chemlean      three_bodies/leaves/b4-o-oscillatory-c6-bfm-transversality.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-c6-bfm-transversality.chem.py
-uv run ruff check    three_bodies/leaves/b4-o-oscillatory-c6-bfm-transversality.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c6-bfm-transversality.chem.py
+uv run totum      three_bodies/leaves/b4-o-oscillatory-c6-bfm-transversality.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-c6-bfm-transversality.totum.py
+uv run ruff check    three_bodies/leaves/b4-o-oscillatory-c6-bfm-transversality.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c6-bfm-transversality.totum.py
 ```
 
 Recorded exactly:
 
-* `chemlean`: prints the `# Prints:` line then `not finished (31 theorems; resting 10 on sorry)`.
+* `totum`: prints the `# Prints:` line then `not finished (31 theorems; resting 10 on sorry)`.
   No false theorem.
 * `--sorries`: lists exactly 10: `the_slow_graph_transform_is_analytic`,
   `bfm_fit_is_normally_hyperbolic_not_parabolic`, `a_direct_baldoma_fontich_martin_citation_is_refuted`,

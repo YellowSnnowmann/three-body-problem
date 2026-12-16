@@ -9,7 +9,7 @@ conclusions are consistent with direct expansion and with notes 122, 124, 126,
 127, 177 and 181. One displayed differentiation identity is wrong, and several
 exhaustiveness and cutoff steps need to be written more precisely. The scalar
 bracket calculations and the passage to the residue table remain source joins.
-Nothing here is a strict proof or a chemlean certificate.
+Nothing here is a strict proof or a totum certificate.
 
 ## Scope
 
@@ -207,7 +207,7 @@ Even after the corrections above, the following remain hand joins:
 7. The downstream cubic/linear/static residues, three-function independence,
    and pole comparison. These are not consequences of the normal-form leaf.
 
-None of these universal claims has a chemlean certificate. Accordingly the
+None of these universal claims has a totum certificate. Accordingly the
 normal-form leaf is a credible conditional hand proof after the stated repairs,
 but **C-RES1/C-RES2/C-RES3 and CNA-C remain non-strict and
 `strict_closed=false`**.

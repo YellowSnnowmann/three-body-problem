@@ -37,7 +37,7 @@ degree needed for an individual start.
 
 This hand proof depends on [note 33](33-b-algebraic-boundaries.md)
 and [note 34](34-b-no-polynomial-region.md).
-[b_orbit_identities](../b_orbit_identities.chem.py) checks the
+[b_orbit_identities](../b_orbit_identities.totum.py) checks the
 scalar scaling identity. The joins are by reading, including
 the function field argument, regular level
 volume and topology. For the two semialgebraic facts I read

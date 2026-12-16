@@ -4,7 +4,7 @@ Lemma t3-rational-halting-reduction. Serves node T3 of `LEAF_B.md`
 (kind: new-math, round 1, set aside). Status: **reduced**. The statement is
 not proved and not refuted. It is cut down to named open pieces, and three
 things that can be proved are proved (Props 1 to 3). Companion program:
-[t3-rational-halting-reduction.chem.py](t3-rational-halting-reduction.chem.py).
+[t3-rational-halting-reduction.totum.py](t3-rational-halting-reduction.totum.py).
 Six `sorry`s there, listed in section 7.
 
 ## Joins made by reading, and sources
@@ -113,7 +113,7 @@ B is Pi_1 relative to X on rationals. (BND) is a quantitative rigidity
 statement about bounded orbits. It is open. It is the natural way to prove
 the negative for (RED).
 
-The program models this in section 1 of the `.chem.py`: a toy family
+The program models this in section 1 of the `.totum.py`: a toy family
 whose bound is computable, and the run-both-sides procedure decides its
 halting. The toy is a toy because it obeys the bound.
 
@@ -180,7 +180,7 @@ flow be a **universal machine**, seeded by finitely many bits.
 n of a code selects a bounded number of children, each of length at most
 B e u relative to the parent, with e = (eps u)^(3/2) and u = beta / 4^n.
 If the number of children is at most A / e, the kept fraction is at most
-A B u. That is at most 1/2 when A B beta <= 1/2. The `.chem.py` proves
+A B u. That is at most 1/2 when A B beta <= 1/2. The `.totum.py` proves
 this inequality. The count upper bound A is **not in note 27**, which
 states only "at least". Sorry `count_upper_bound`. If it holds, the set
 T(c) of parameters with a given trip-size sequence c has Lebesgue measure
@@ -252,7 +252,7 @@ If (RED) is proved, T ends in a theorem of impossibility.
 
 ## 7. What the program checks, and the sorries
 
-The program runs. `uv run chemlean three_bodies/leaves/t3-rational-halting-reduction.chem.py`
+The program runs. `uv run totum three_bodies/leaves/t3-rational-halting-reduction.totum.py`
 says: not finished (9 theorems; resting 6 on sorry, 1 on assumptions).
 The "1 on assumptions" is `retained_fraction_at_most_half`, whose
 `given` is the hypothesis A B u <= 1/2.

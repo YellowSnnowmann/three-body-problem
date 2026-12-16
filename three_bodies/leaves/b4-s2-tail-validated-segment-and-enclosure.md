@@ -1,7 +1,7 @@
 # b4-s2-tail-validated-segment-and-enclosure: the finite certificate, and the corrected bridge to the launch
 
 Serves node S2 of `LEAF_B.md` (the finite half, case (a)). Kind: computation / tractability.
-Program: `b4-s2-tail-validated-segment-and-enclosure.chem.py`.
+Program: `b4-s2-tail-validated-segment-and-enclosure.totum.py`.
 
 Covers the four residuals **s2-tail-r21** (validated segment floor), **s2-tail-r25** (label-free
 inertia section), **s2-tail-r26** (finite cover by good-S boxes) and **s2-tail-r27** (box
@@ -27,7 +27,7 @@ from the earlier version of this file, and why it is not the same reduction:
 
 `strict_closed = false`, and the reason is now located exactly: the seven `sorry`s are real-analysis
 facts about the *true continuum flow* (Picard, Lagrange remainder, analytic flow and IFT, finite
-zeros of an analytic function, interval Newton, the compactness constants). No chemlean program can
+zeros of an analytic function, interval Newton, the compactness constants). No totum program can
 prove them, because they are not polynomial identities; they are the bridge from finite rational
 interval checks to the actual orbit. Every step that is neither one of those facts nor the
 disclosed geometric join J4 is now shown.
@@ -38,7 +38,7 @@ Read in full this session: `CORE-c5-s2tail.md`, `r2-g3-s2-inertia-section.md`,
 `r2-g3-s2-box-transversality-certificate.md`, `r2-g3-s2-finite-cover-good-S.md`,
 `s2-validated-segment-floor.md`, `b4-s2-tail-next-launch-id.md`, `b4-s2-tail-cross-node-assembly.md`,
 `B-NONH-AUDIT.md` (section 4, the r18-r29 index), `LEAF_B.md` (head and the S2 row), and
-`chemlean/docs/specs/language.md`. Grepped only: `the_end_state.chem.py`, `fact_what_is_left.chem.py`
+`totum/docs/specs/language.md`. Grepped only: `the_end_state.totum.py`, `fact_what_is_left.totum.py`
 (the `S1` definition and the STAY reduction). Named but **not read** this session:
 `s2-exit-margin-lipschitz.md`, `s2-transversal-exit-section.md`, the two siblings named above (used
 only as the source leaves cite them), and the earlier version of this file.
@@ -60,7 +60,7 @@ Joins made only by reading (no program checks them; the bridge, once a join, is 
   6 says the repo's far body, chosen by hysteresis, is "possibly not the complement of the closest
   pair", and that "whether it equals rho0 or a different explicit size was NOT checked". That
   identification is therefore a **join resting on the repo's own far-body structure**
-  (`fact_what_is_left.chem.py`: `far_body_cannot_change`, at size `>= 20 rho0`; the near pair is
+  (`fact_what_is_left.totum.py`: `far_body_cannot_change`, at size `>= 20 rho0`; the near pair is
   within `2 rho0`, not `rho0`, over the excursion), which was **grepped, not read** this session.
   J4 is a join, not proved here.
 
@@ -389,12 +389,12 @@ finitely many bad levels. With section 9 this becomes a launch certificate on `K
 ## 12. The precise obstruction to strict closure
 
 `strict_closed = false`, and this is now located, not hand-waved. The single obstacle is that the
-finite certificate is a statement about the **true continuum orbit**, while chemlean checks only
+finite certificate is a statement about the **true continuum orbit**, while totum checks only
 polynomial and rational-arithmetic identities. The bridge from finite rational interval checks to the
 true orbit is exactly the seven named `sorry`s (section 13): Picard-Lindelöf's a priori enclosure;
 the Lagrange remainder; the compactness constants; the real-analytic flow and the analytic IFT; the
 finitely-many-zeros fact for a non-zero analytic function; and the Moore-Krawczyk interval Newton
-with its derivative enclosure. None is a polynomial identity, so no chemlean program can prove one,
+with its derivative enclosure. None is a polynomial identity, so no totum program can prove one,
 and no amount of interval arithmetic replaces them — they are what makes an accepted interval check a
 statement about a real solution. Everything not on that list apart from the disclosed join J4 is
 shown: in particular the bridge, the one non-textbook step the earlier version carried as a join, is
@@ -403,7 +403,7 @@ now the sign obstruction proved with an exact witness plus the level alignment p
 
 ## 13. Program result and sorries
 
-`uv run chemlean three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.chem.py` prints
+`uv run totum three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.totum.py` prints
 `not finished (39 theorems; resting 7 on sorry, 24 on assumptions)`. The 24 "on assumptions" are the
 `given(...)` side conditions (hypotheses, not gaps). `--sorries` lists exactly these seven:
 
@@ -424,10 +424,10 @@ gate-free.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.chem.py
-uv run ruff check three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.totum.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-validated-segment-and-enclosure.totum.py
 ```
 
 The first reports 39 theorems, 7 on `sorry`, 24 on assumptions; the second lists the seven above;

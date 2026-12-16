@@ -232,7 +232,7 @@ estimate. So the lemma should cite R1 (sec 1 and 3 of note 184), not
 
 ## 8. What the program checks
 
-`h43-herman-normal-form.chem.py` checks the scalar steps named above.
+`h43-herman-normal-form.totum.py` checks the scalar steps named above.
 `--sorries` lists three: the inverse-function bound, the composition
 bound, and the three borrowed estimates R1 to R3. These are named, and
 each stands for a general statement (no case was replaced).

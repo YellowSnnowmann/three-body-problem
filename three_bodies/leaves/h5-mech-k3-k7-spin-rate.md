@@ -3,14 +3,14 @@
 Mechanises the elementary K3/K7 spin-rate obligation: the out-of-plane component of
 `q x T` is the derivative of `s = q x u`. It supplies the hand step J5 / eq (15) of
 [h4-k7-clock-element-tube.md](h4-k7-clock-element-tube.md), whose program
-[h4-k7-clock-element-tube.chem.py](h4-k7-clock-element-tube.chem.py) checked only the
+[h4-k7-clock-element-tube.totum.py](h4-k7-clock-element-tube.totum.py) checked only the
 triple-product algebra and not the derivative. No `h5` file and no K7-D row stated
 `s' = q x T` before this one: K7-D04 in
-[h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py)
+[h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py)
 computed `b'` (which contains `s` as a name) but never differentiated `s` itself.
 
 **Status: proved.** The program
-[h5-mech-k3-k7-spin-rate.chem.py](h5-mech-k3-k7-spin-rate.chem.py) checks 4 theorems
+[h5-mech-k3-k7-spin-rate.totum.py](h5-mech-k3-k7-spin-rate.totum.py) checks 4 theorems
 with no `sorry`; `--sorries` lists nothing. Each theorem is an exact derivative
 identity under the declared rates, checked as a rational identity by `show`; no float
 appears, no axiom is added, no claim is weakened.
@@ -85,7 +85,7 @@ program) confirms this: replacing `u_i'` by `-q_i/r^3` alone, dropping `T`, make
   hypothesis H3', Newton's law in the pair frame. This file checks the derivative
   identity conditional on those rates; it does not derive Newton's law from the
   three-body equations. This is the same join K7-D01..D04 make in
-  [h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py).
+  [h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py).
 * **`r > 0` is the collision-free hypothesis** of the leaf; it makes `1/r^3` and
   `sqrt` differentiable and nonzero-denominatored. No case is dropped: the identity is
   stated for every state with `r > 0`.
@@ -93,7 +93,7 @@ program) confirms this: replacing `u_i'` by `-q_i/r^3` alone, dropping `T`, make
   `s` is the third component of `q x u` for `q3 = u3 = T3 = 0`; no reading links
   them as a premise, since both are checked here.
 * **No other file is a premise.** The triple-product identities already checked in
-  [h4-k7-clock-element-tube.chem.py](h4-k7-clock-element-tube.chem.py) are not needed:
+  [h4-k7-clock-element-tube.totum.py](h4-k7-clock-element-tube.totum.py) are not needed:
   this is a derivative, not a product identity, and `change` supplies it directly.
 
 No paper, note or sibling leaf is a premise. There is no join that only reading
@@ -104,10 +104,10 @@ supplies beyond the declared-rate hypothesis named above.
 Run from `worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k3-k7-spin-rate.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-k7-spin-rate.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k3-k7-spin-rate.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-spin-rate.chem.py
+uv run totum three_bodies/leaves/h5-mech-k3-k7-spin-rate.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k3-k7-spin-rate.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k3-k7-spin-rate.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-spin-rate.totum.py
 ```
 
 Output: `ok (4 theorems; resting 4 on assumptions)`; `--sorries` lists nothing;
@@ -119,9 +119,9 @@ Output: `ok (4 theorems; resting 4 on assumptions)`; `--sorries` lists nothing;
 * [h4-k7-clock-element-tube.md](h4-k7-clock-element-tube.md), section 5, step J5 /
   eq (15) — read. The hand argument this leaf mechanises, and the source of the old
   gap.
-* [h4-k7-clock-element-tube.chem.py](h4-k7-clock-element-tube.chem.py) — read. Checks
+* [h4-k7-clock-element-tube.totum.py](h4-k7-clock-element-tube.totum.py) — read. Checks
   the triple-product identities behind the element rates but not their derivatives.
-* [h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py)
+* [h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py)
   — read. The K7-D04 pattern (`change` + `show` for a componentwise derivative
   identity) followed here; the rates are the same declared rates.
 * [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) — read. Records the reclassification of

@@ -2,7 +2,7 @@
 
 Serves the **x-integration** group of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11, inventory
 residual **x-integration-r11** (clearance C). Program:
-[b4-x-integration-clearance.chem.py](b4-x-integration-clearance.chem.py) (`uv run chemlean`: "not
+[b4-x-integration-clearance.totum.py](b4-x-integration-clearance.totum.py) (`uv run totum`: "not
 finished (23 theorems; resting 1 on sorry)", no error; `--sorries` lists one step; 22 of the 23
 rest on nothing but their own numbers). Nodes S1, S2, R, M0, P3 and T1 of [LEAF_B.md](../../LEAF_B.md).
 This file **supersedes** the earlier `b4-x-integration-clearance.{md,chem.py}`.
@@ -40,7 +40,7 @@ Joins that no program checks (each is named in the program's header):
   [t1-hypothesis-ledger](t1-hypothesis-ledger.md) section 5; each status is a reading of
   `LEAF_B.md` and the sibling leaves, not a theorem. The program checks only the shape.
 * **J2. `NOHIT`.** `NOHIT(x, d)` means `r12, r13, r23 >= d` for all `t >= 0`: the text of
-  `the_end_state.chem.py` line 11 and `negative_energy_tree.chem.py` line 9, read. It is itself an
+  `the_end_state.totum.py` line 11 and `negative_energy_tree.totum.py` line 9, read. It is itself an
   all-time floor, so the five rows are clearance, not a hypothesis.
 * **J3. Class K and `C3*`.** The class-K certificate (K1 closed semialgebraic in `(q,v,rho)` and
   inside `Fl`; K2 forward invariant; K3 reached by a validated flow) and the open hypothesis `C3*`
@@ -74,7 +74,7 @@ Joins that no program checks (each is named in the program's header):
 | `c5-s2tail-C4-...md` sections 1-8, `c5-s2tail-C5-...md` (status) | **read** (class K, `C3*`, the Euler example, the pivot) |
 | `p3-strict-limit-clearance.md`, `p3-limit-periapse-equality.md` | **read** |
 | `b4-s1-excursions-dr-uniform.md` | **read** (DR; its own sorry H3) |
-| `the_end_state.chem.py` line 11, `negative_energy_tree.chem.py` line 9 | **read** |
+| `the_end_state.totum.py` line 11, `negative_energy_tree.totum.py` line 9 | **read** |
 | GMPS, Chazy, Herman, Fejoz, Zhao, Moeckel, Meyer, BCR | **quoted, not read.** Nothing here rests on them; where a leaf leans on one it is that leaf's named sorry |
 
 No float run is used as proof. Every number in the program is an exact fraction.
@@ -238,24 +238,24 @@ grazing/hit side but the equality itself is not a finite test.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-clearance.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-clearance.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-x-integration-clearance.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-clearance.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-clearance.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-clearance.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-clearance.totum.py
+uv run totum --evidence three_bodies/leaves/b4-x-integration-clearance.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-clearance.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-clearance.totum.py
 ```
 
 Recorded exactly:
 
-* `uv run chemlean`: `not finished (23 theorems; resting 1 on sorry)`, exit 0, no error.
+* `uv run totum`: `not finished (23 theorems; resting 1 on sorry)`, exit 0, no error.
 * `--sorries`: lists exactly one step,
   `clearance_c_is_not_discharged_by_the_four_open_leaves` (line 685), naming the open obligations.
 * `--evidence`: 22 of the 23 rest on nothing but their own numbers; 1 rests on `sorry`. No float
   literal appears anywhere.
 * `ruff check`: all checks passed. `ruff format --check`: already formatted.
 
-Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.chem.py` (no file there was
-changed). No chemlean file and no old leaf was edited; only the two files of this stem were written.
+Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.totum.py` (no file there was
+changed). No totum file and no old leaf was edited; only the two files of this stem were written.
 Nothing is committed.
 
 ## 9. Not done here

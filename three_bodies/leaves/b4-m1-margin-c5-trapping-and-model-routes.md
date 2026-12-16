@@ -7,7 +7,7 @@ derives more of it than the previous one: the planar-twist **sign** is now deriv
 derivative numerator instead of assumed, the two natural second integrals are shown to **differ** by
 an exact computation, the membership sign-chain halves and the pole values of the floor are checked,
 and the textbook sharpness fact J4 is dropped (it is used by no claim). Checks:
-`b4-m1-margin-c5-trapping-and-model-routes.chem.py` (44 theorems; **4** named `sorry`; 25 claims rest
+`b4-m1-margin-c5-trapping-and-model-routes.totum.py` (44 theorems; **4** named `sorry`; 25 claims rest
 on `given` assumptions).
 
 Inventory residual IDs covered: `m1-margin-r34` (Moser trapping), `m1-margin-r35` (spatial
@@ -400,11 +400,11 @@ no H file.
 
 ## 7. Checks
 
-`uv run chemlean b4-m1-margin-c5-trapping-and-model-routes.chem.py` runs 44 theorems and reports
+`uv run totum b4-m1-margin-c5-trapping-and-model-routes.totum.py` runs 44 theorems and reports
 `not finished (44 theorems; resting 4 on sorry, 25 on assumptions)` — "not finished" because of the
 four named `sorry`s, not a failed theorem.
 
-`uv run chemlean --sorries b4-m1-margin-c5-trapping-and-model-routes.chem.py` lists exactly four:
+`uv run totum --sorries b4-m1-margin-c5-trapping-and-model-routes.totum.py` lists exactly four:
 
 1. `invariant_two_tori_do_not_separate_four_space` (J-4d-sep);
 2. `compact_phase_near_integrable_model` (J-NI);
@@ -412,7 +412,7 @@ four named `sorry`s, not a failed theorem.
 4. `averaged_quadrupole_flow_is_the_model` (J-model).
 
 No other file was edited. The owned program passes `ruff check` and `ruff format --check`. Full
-tests, repo-wide ruff, and `--sorries` on `general_theorem.chem.py` were not run (they belong to
+tests, repo-wide ruff, and `--sorries` on `general_theorem.totum.py` were not run (they belong to
 the final judge).
 
 ## Not done here
@@ -422,4 +422,4 @@ the final judge).
 - J8' and the compact-phase identification of `g'` are not proved; the fixed-axis twist is.
 - The distance of the real three-body flow from the averaged quadrupole model is not bounded.
 - No rational start is placed in or out of M1 by this leaf. Nothing is joined into
-  `general_theorem.chem.py`.
+  `general_theorem.totum.py`.

@@ -1,7 +1,7 @@
 # H4 K1-data: intrinsic Cartesian normal form
 
 Lemma `h4-k1-data-cart-normal-form`, kind reduction with the data and tube steps now derived.
-Program: [h4-k1-data-cart-normal-form.chem.py](h4-k1-data-cart-normal-form.chem.py).
+Program: [h4-k1-data-cart-normal-form.totum.py](h4-k1-data-cart-normal-form.totum.py).
 
 **Status: proved by the complete hand proof below; strict closure: no, pending an independent
 second-agent check.** There is no `sorry`, no open reduction, and no analytic claim joined only by
@@ -355,7 +355,7 @@ The program checks the branch constants and `M`, the real-set constants, the con
 `Lambda < 900` and omega window, the primitive-sign toy, all `|y|` exponents, the flow ratios,
 the loss budget, all weight inequalities, the recursion and majorant (13), positivity of its
 constants, the N0 exponent, and the sawtooth integral. It has no `sorry` and uses no floats.
-`d` is not an argument of any recursion function. The analysis is the hand proof above; chemlean
+`d` is not an argument of any recursion function. The analysis is the hand proof above; totum
 does not formalize complex analysis. The only remaining closure obligation is an independent
 second-agent check of this complete chain and its interface to H21. Conditional on that review,
 this leaf is ready for strict review; until then `strict_closed = false`.

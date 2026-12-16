@@ -1,8 +1,8 @@
 # c4-t3-s1-l5: no robust hardness under Herman
 
 Serves node T3 of `LEAF_B.md`, hard core 4, strategy S1.
-Program: `c4-t3-s1-l5-no-robust-hardness-under-herman.chem.py`
-(`uv run chemlean FILE` passes; `--sorries` lists 5 named sorries, 6 theorems rest on them).
+Program: `c4-t3-s1-l5-no-robust-hardness-under-herman.totum.py`
+(`uv run totum FILE` passes; `--sorries` lists 5 named sorries, 6 theorems rest on them).
 
 **Status: proved-conditional, with four corrections to the statement.**
 The core is a lemma (Lemma R, section 3) shown by hand, on Liouville's theorem and on a

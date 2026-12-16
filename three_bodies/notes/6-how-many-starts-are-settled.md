@@ -1,6 +1,6 @@
 # 6. How many starts are settled in practice?
 
-`fate` in [`three_body_fates.chem.py`](../three_body_fates.chem.py) either proves what becomes of
+`fate` in [`three_body_fates.totum.py`](../three_body_fates.totum.py) either proves what becomes of
 three bodies or says "undecided". This note counts how often it gets an answer, on 1,600 starts.
 
 **Verdict.**
@@ -174,7 +174,7 @@ to it stay together (Simó, [2002](https://doi.org/10.1090/conm/292/04926)). Tho
 ## The table, and how it was made
 
 [`data/fates_of_equal_masses.csv`](../data/fates_of_equal_masses.csv) has one row for each start. It was
-made with [`map_fates.py`](../map_fates.py) and `three_body_fates.chem.py` as of commit `69ba73b`:
+made with [`map_fates.py`](../map_fates.py) and `three_body_fates.totum.py` as of commit `69ba73b`:
 
 ```sh
 nice -n 10 uv run python three_bodies/map_fates.py run --grid 40 --steps 2000

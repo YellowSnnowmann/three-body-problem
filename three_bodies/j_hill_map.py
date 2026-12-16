@@ -1,4 +1,4 @@
-"""Ask `j_hill.chem.py` about each of the 195 starts, and write `data/j_hill/table.csv`.
+"""Ask `j_hill.totum.py` about each of the 195 starts, and write `data/j_hill/table.csv`.
 
 Columns: the start, its class in `what_staying_needs.csv`, K / (the triangle's f), K / (each Euler
 f) for body 0, 1, 2 between (the high end of the enclosure, so a number above 1 means "above"),
@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 import any_start_map
-from chemlean.library import check_once
+from totum.library import check_once
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -24,7 +24,7 @@ DATA = HERE / "data"
 
 def main():
     """Write the table and print the counts."""
-    names = check_once(HERE / "j_hill.chem.py").names
+    names = check_once(HERE / "j_hill.totum.py").names
     tree = names["_tree"]
     with (DATA / "what_staying_needs.csv").open(newline="") as file:
         needs = list(csv.DictReader(file))

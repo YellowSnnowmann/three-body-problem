@@ -4,7 +4,7 @@ Lemma `h4-k1-data-consumer-cart`. Kind: new-math. It tests strategy B of the k1
 handoff: re-base S4a on scaled Cartesian variables, claim the intrinsic remainder
 norm has no power of `d` (`beta0 = 0`, `b0 = 27`), and feed the H41/H44 graph
 transform and the H64 width exponent from it. Program:
-[h4-k1-data-consumer-cart.chem.py](h4-k1-data-consumer-cart.chem.py).
+[h4-k1-data-consumer-cart.totum.py](h4-k1-data-consumer-cart.totum.py).
 
 **Status: reduced, and conditional.** The exact line where the reduced contract
 chart is needed is produced: the beta0-dependent consumer is H41's `A5'` only,
@@ -324,8 +324,8 @@ The H64 width exponent depends only on `B` being fixed, which holds for either
 
 ## 8. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-consumer-cart.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-consumer-cart.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-consumer-cart.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-consumer-cart.totum.py
 
 The first prints the four summary lines and "not finished (11 theorems; resting 1
 on sorry)". Ten theorems pass on exact rationals: the ledger, `W^9`, the chart
@@ -339,7 +339,7 @@ section 7. `--sorries` lists exactly those eight. No float run.
 `uv run ruff check` on the file reports only E501 (13 lines, the long `sorry`
 strings and docstrings), the same convention as every sibling leaf (one sibling
 has 19); non-E501 rules pass and `ruff format --check` passes. `--sorries` on
-`general_theorem.chem.py`, the full-repo ruff check and the test suite were not
+`general_theorem.totum.py`, the full-repo ruff check and the test suite were not
 run: this leaf edits no file they import, and the full-repo checks belong to the
 final judge. The full-repo ruff check is already red on `main` (thousands of
 E501s in the existing leaf programs).

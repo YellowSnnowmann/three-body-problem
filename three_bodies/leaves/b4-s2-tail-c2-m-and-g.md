@@ -1,7 +1,7 @@
 # b4-s2-tail-c2-m-and-g — the two hypotheses M and G of Q-C2, and the reduction R
 
 Node: S2 (the compact tail of core c5), group s2-tail. Covers residual `s2-tail-r49`.
-Files: this note and `b4-s2-tail-c2-m-and-g.chem.py` (run with `uv run chemlean`, then `--sorries`).
+Files: this note and `b4-s2-tail-c2-m-and-g.totum.py` (run with `uv run totum`, then `--sorries`).
 
 **Claim under attack.** Q-C2 (from `c5-s2tail-C2`): no compact flow-invariant 5-dimensional
 semialgebraic set Σ in the fibre `M_{h,c} ∩ {gmin ≥ d}` is the frontier of a compact regular
@@ -284,13 +284,13 @@ is to decide M by one of: a rigidity theorem on invariant hypersurfaces; or the 
 **Checks run (in the worktree `worktrees/leaf-b-leaves`).**
 
 ```text
-uv run ruff check three_bodies/leaves/b4-s2-tail-c2-m-and-g.chem.py        -> All checks passed!
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-c2-m-and-g.chem.py -> already formatted
-uv run chemlean three_bodies/leaves/b4-s2-tail-c2-m-and-g.chem.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-c2-m-and-g.totum.py        -> All checks passed!
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-c2-m-and-g.totum.py -> already formatted
+uv run totum three_bodies/leaves/b4-s2-tail-c2-m-and-g.totum.py
     -> common divisor of all minors (monic) : {5: Fraction(1, 1)}
     -> six reducibility systems, combined minors : 245
     -> not finished (11 theorems; resting 7 on sorry)
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-c2-m-and-g.chem.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-c2-m-and-g.totum.py
     -> lists the seven sorries above (J0, J1, J2, general-mass G, M, Q-C2, R)
 ```
 

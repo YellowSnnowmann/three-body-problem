@@ -2,20 +2,20 @@
 
 Date: 2026-12-14. Extract step of the mechanical micro-ledger round. Read-only: this file is new;
 no existing leaf, program or ledger is edited, and no proof program is written. It extracts only
-elementary obligations that current chemlean can check as exact algebra, order, substitution or
+elementary obligations that current totum can check as exact algebra, order, substitution or
 quotient/remainder steps. Nothing here closes `m1o-trip-map-normal-form`, `M1`, `M`, `B` or `H`,
 and no row is a self-declared strict closure.
 
 ## Read basis
 
 - Read in full: [`m1o-trip-map-normal-form.md`](m1o-trip-map-normal-form.md) and its
-  [`m1o-trip-map-normal-form.chem.py`](m1o-trip-map-normal-form.chem.py) (162 lines, 9 theorems,
+  [`m1o-trip-map-normal-form.totum.py`](m1o-trip-map-normal-form.totum.py) (162 lines, 9 theorems,
   3 named `sorry`s).
 - Read in full, as the one directly linked dependency needed for the blockers:
   [`m1o-reentry-same-pair-gap-floor.md`](m1o-reentry-same-pair-gap-floor.md) (Lemma L, Theorem A,
   Theorem B, Lemma AV, Lemma PC).
-- Confirmed by running the carrying program: `uv run chemlean --sorries
-  three_bodies/leaves/m1o-trip-map-normal-form.chem.py` prints
+- Confirmed by running the carrying program: `uv run totum --sorries
+  three_bodies/leaves/m1o-trip-map-normal-form.totum.py` prints
   `not finished (9 theorems; resting 3 on sorry)`, naming exactly
   `far_leg_normal_form_to_every_order`, `compact_phase_is_not_removable_by_averaging`,
   `next_launch_map_regularity`. The other six theorems are scalar/rational arithmetic and pass.
@@ -53,7 +53,7 @@ The child's own status line is **reduced, ill-posed as stated, exponent wrong**.
 actually establishes is the refutation of `(a/S)^(k+1)` on the far legs (sections 4-5), for
 `j = 2, 3`. Everything else is an argument with a named `sorry` (sublemmas 1-3) or open
 (sublemmas 1 and 4). The mechanical part of the remaining claim is the exponent/order arithmetic
-of section 4, the finite rational moment algebra of the `.chem.py`, the equal-mass parameter
+of section 4, the finite rational moment algebra of the `.totum.py`, the equal-mass parameter
 vanishing, and the pointwise order bounds. Every analytic, topological, cited or open piece is in
 DROPPED.
 
@@ -68,7 +68,7 @@ leg-length bound enters only as an explicit antecedent; its own derivation is dr
 
 Legend. `CHECKED` = the carrying program proves the row in exactly this form (theorem named).
 `CHECKABLE` = follows by the single named step from the stated antecedents using a current
-chemlean construct (`show`, `exact`, `given`, rational arithmetic, order). `S` is a positive real.
+totum construct (`show`, `exact`, `given`, rational arithmetic, order). `S` is a positive real.
 An exponent `S^e` means `exp(e log S)`; every row with exponents is pure rational arithmetic on
 the exponents, not a limit.
 
@@ -227,6 +227,6 @@ statement, does not decide `j >= 4` secular nonvanishing, and does not close the
 `M`. Every eligible row is one exact implication over rationals or a scalar/geometric antecedent;
 every piece that needs averaging, `C^1`/`C^k` estimates, topology, a cited source, a read join,
 `A06`/`A15`/wave-integral composition, or numerical evidence is named in DROPPED. `--sorries` on
-`m1o-trip-map-normal-form.chem.py` is unchanged by this ledger: the three named `sorry`s remain
+`m1o-trip-map-normal-form.totum.py` is unchanged by this ledger: the three named `sorry`s remain
 `far_leg_normal_form_to_every_order`, `compact_phase_is_not_removable_by_averaging` and
 `next_launch_map_regularity`. No strict closure is claimed.

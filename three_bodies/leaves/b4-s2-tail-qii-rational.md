@@ -2,7 +2,7 @@
 
 Group **s2-tail** (S2 compact encounters and infinite tails). Covers inventory residual IDs
 **s2-tail-r4** (Q_II) and **s2-tail-r34** (m2 frozen). Kind: new-math / reduction.
-Program: [b4-s2-tail-qii-rational.chem.py](b4-s2-tail-qii-rational.chem.py).
+Program: [b4-s2-tail-qii-rational.totum.py](b4-s2-tail-qii-rational.totum.py).
 
 **Status: reduced.** The lemma is **not proved and not refuted** for rational starts. This revision
 **does not repeat** the earlier reduction (the arithmetic pivot to statement P, and the two
@@ -247,14 +247,14 @@ rational-points argument on a horseshoe that no tool in the repository supplies.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-s2-tail-qii-rational.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-qii-rational.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-qii-rational.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-qii-rational.totum.py
 ```
 
 The first prints the five `# Prints:` lines and (exact):
 
 ```text
-three_bodies/leaves/b4-s2-tail-qii-rational.chem.py: not finished (13 theorems; resting 3 on sorry, 5 on assumptions)
+three_bodies/leaves/b4-s2-tail-qii-rational.totum.py: not finished (13 theorems; resting 3 on sorry, 5 on assumptions)
 ```
 
 No theorem is false; the run exits 0. `--sorries` lists **two** named steps:
@@ -271,7 +271,7 @@ No theorem is false; the run exits 0. `--sorries` lists **two** named steps:
 `the_parent_assembly` is the third theorem resting on a `sorry` (it uses both). The joins J1-J4, J9'
 are read/hand and are not separate `sorry`-theorems (as in the earlier leaves). `ruff check` and
 `ruff format --check` on this file both pass (no `E501`, no `I001`). `--sorries` on
-`three_bodies/general_theorem.chem.py` was not run: nothing there was changed, and this leaf is not
+`three_bodies/general_theorem.totum.py` was not run: nothing there was changed, and this leaf is not
 joined into it. No other file was edited; nothing was committed.
 
 ## 8. Status

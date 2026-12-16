@@ -9,7 +9,7 @@ not proved here. This does not close B2, NS, or H7.
 **Micro-obligation B2-G, `strict_closed = false`:** the independently reviewed conditional hand
 proof below shows that local unithood at all the relevant minimal primes is equivalent to finite
 polynomial certificates, and combines those certificates into the global identity and dimension
-drop in note 125 (N). It is **not strict**: no chemlean program checks the commutative algebra, and
+drop in note 125 (N). It is **not strict**: no totum program checks the commutative algebra, and
 the note-125 local structural facts remain read joins. The local existence problem B2-L remains open.
 
 ## Joins made by reading (no program checks these)
@@ -21,9 +21,9 @@ the note-125 local structural facts remain read joins. The local existence probl
 2. Existence of a local unit is still conditional on the no-algebraic-arc input
    B1. Nothing here proves the physical or clock no-arc assertion.
 3. Primary decomposition, ideal membership, and prime avoidance over `Q` are
-   used as exact rational algorithms. No chemlean implementation is assumed.
+   used as exact rational algorithms. No totum implementation is assumed.
 4. The dimension formulas used are for finitely generated domains over `Q`.
-   They are standard commutative algebra, not chemlean facts.
+   They are standard commutative algebra, not totum facts.
 5. No real-family estimate, height bound, boundedness assumption, or subpower
    assumption enters B2-G. Those belong to B4 and are not supplied here.
 
@@ -31,7 +31,7 @@ the note-125 local structural facts remain read joins. The local existence probl
 
 * `h7-effective-tree-descent.md`, its independent review, and its recheck, all
   in full.
-* `h7-effective-threshold-or-impossibility.md` and its chemlean file, in full.
+* `h7-effective-threshold-or-impossibility.md` and its totum file, in full.
 * Note 125, all sections; note 126 section 4; note 129 section 5; note 186
   sections 3 and 4. Note 125 sections 3 to 5 are the source of the proposed
   local-unit and common-`b` argument.
@@ -269,7 +269,7 @@ claimed.
 The parent search can now be stated without an unexamined phrase "clear local
 denominators": search for (C), combine by prime avoidance, and test (N2). This
 is a total local-to-global procedure **conditional on B2-L**. It uses no pending
-chemlean feature and no boundedness restriction.
+totum feature and no boundedness restriction.
 
 It does not close the parent's
 `descent_runs_on_every_irreducible_subvariety`: B2-L and B1 remain, and B3 still

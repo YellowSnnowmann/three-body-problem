@@ -2,7 +2,7 @@
 
 Serves node S1 of `LEAF_B.md`, residual `s1-excursions-r11` (the grazing launch band outside the
 spin margin) of `B-NONH-AUDIT.md` section 3. Program:
-`b4-s1-excursions-grazing-complete-triage.chem.py`.
+`b4-s1-excursions-grazing-complete-triage.totum.py`.
 
 **Status: reduced, with the triage proved.** The blanket `sorry`
 `grazing_launch_band_outside_the_spin_margin`, of
@@ -30,11 +30,11 @@ Sources, with what was actually read:
 | --- | --- | --- |
 | `s1-compact-launch-set-interval-validation.md` | **read in full** | the launch test (section 2), the sorry and its two exits (section 5) |
 | `s1-degenerate-torque-and-high-eccentricity.md` | **read in full** | the order regress (section 2), the three-valued verdict (section 5) |
-| `b4-s1-excursions-next-order-and-regress.chem.py` | **read in full** | the `B_k` layer, the parity, the regress arithmetic |
+| `b4-s1-excursions-next-order-and-regress.totum.py` | **read in full** | the `B_k` layer, the parity, the regress arithmetic |
 | `b4-s1-excursions-sharp-drift-constants.md` | **read in full** | H3 and Corollary C, the sharp `S^(-3/2)` exponent |
 | `b4-s1-excursions-window-admission.md` | **read in full** | the margin route (Theorem F), the one-window input |
 | `b4-s1-excursions-failure-set.md` | **read in full** | UM/UM', O/P/T_d, the strict floor vs the turn margin |
-| `b4-s1-excursions-parent-assembly.chem.py` | **read in full** | `grazing_trichotomy`, `band_has_no_strict_margin`, the J factorisation |
+| `b4-s1-excursions-parent-assembly.totum.py` | **read in full** | `grazing_trichotomy`, `band_has_no_strict_margin`, the J factorisation |
 | `b4-s1-excursions-final-tail-p-interface.md` | **read in full** | the P2/P3 interface; `J_infinity = 0` iff `p_infinity = d` |
 | `s1-far-gaps-and-pair-identity.md` | **read**: statement and section (b) | the corrected `d <= a` pair identity, the J factorisation |
 | `CORE-c3-p2.md` | **read**: sections 1, 2, 4 | the equality is open; no interval test certifies it; no rational start decided |
@@ -234,14 +234,14 @@ order with `min J != 0` is possible, and branch (IV) would be larger than the ta
 ## 10. Program and checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-grazing-complete-triage.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-grazing-complete-triage.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-grazing-complete-triage.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-grazing-complete-triage.totum.py
 ```
 
 The first reports: `not finished (21 theorems; resting 5 on sorry, 14 on assumptions)` — the 14 on
 assumptions rest only on their `given` hypotheses. `--sorries` lists exactly the five named above
-(the four analytic inputs and J-limit). `--sorries` on `general_theorem.chem.py` was not run: no
-file there changed. This file uses only chemlean; no proof rule was added, and none was weakened.
+(the four analytic inputs and J-limit). `--sorries` on `general_theorem.totum.py` was not run: no
+file there changed. This file uses only totum; no proof rule was added, and none was weakened.
 
 ## Verdict
 

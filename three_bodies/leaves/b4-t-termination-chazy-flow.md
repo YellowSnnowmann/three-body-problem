@@ -2,8 +2,8 @@
 
 Node T of [LEAF_B.md](../../LEAF_B.md), group `t-termination`: T1, T2, T3 and
 the c4-t3 specialization. Kind: textbook / computation. Program:
-[b4-t-termination-chazy-flow.chem.py](b4-t-termination-chazy-flow.chem.py)
-(`uv run chemlean` passes: 49 theorems; 20 rest on a `sorry`, 26 on `given`
+[b4-t-termination-chazy-flow.totum.py](b4-t-termination-chazy-flow.totum.py)
+(`uv run totum` passes: 49 theorems; 20 rest on a `sorry`, 26 on `given`
 assumptions; `--sorries` lists the 14 distinct named steps below).
 
 Residual IDs covered (B-NONH-AUDIT.md section 10): **r14** (Chazy partition),
@@ -64,9 +64,9 @@ What this leaf settles beyond the previous three round-1 leaves:
 | --- | --- |
 | LEAF_B.md, CONTINUE.md, leaves/README.md, ROUND2.md section g9-t3 | **read** |
 | [CORE-c4-t3.md](CORE-c4-t3.md), [CORE-c3-p2.md](CORE-c3-p2.md), [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10 | **read** |
-| r2-g9-t3-chazy-partition / -flow-computable / -escape-two-quantifier (.md and .chem.py), -coverage-reduction.md, -parabolic-sigma1-via-limit-binary.md | **read in full**; re-checked or joined here |
-| three_bodies/fact_what_is_left.chem.py | **read**; its far-body facts are re-derived here |
-| three_bodies/general_theorem.chem.py (the `what_is_left_is_open` sorry site) | **read** (statements) |
+| r2-g9-t3-chazy-partition / -flow-computable / -escape-two-quantifier (.md and .totum.py), -coverage-reduction.md, -parabolic-sigma1-via-limit-binary.md | **read in full**; re-checked or joined here |
+| three_bodies/fact_what_is_left.totum.py | **read**; its far-body facts are re-derived here |
+| three_bodies/general_theorem.totum.py (the `what_is_left_is_open` sorry site) | **read** (statements) |
 | Chazy (1922), Alekseev (1976), Marchal and Saari (1976) | **NOT read**, cited from memory; nothing rests on them |
 | Painleve (1897) | **named, NOT read**; the step it stands for is a named sorry |
 | Moore (Interval Analysis), Lohner (Taylor enclosures) | **named, NOT read**; the facts are textbook sorries |
@@ -286,12 +286,12 @@ The 20 theorems that rest on a `sorry` are these 14 plus the six that call them:
 
 ## Checks
 
-    uv run ruff check three_bodies/leaves/b4-t-termination-chazy-flow.chem.py
-    uv run ruff format --check three_bodies/leaves/b4-t-termination-chazy-flow.chem.py
-    uv run chemlean three_bodies/leaves/b4-t-termination-chazy-flow.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-t-termination-chazy-flow.chem.py
+    uv run ruff check three_bodies/leaves/b4-t-termination-chazy-flow.totum.py
+    uv run ruff format --check three_bodies/leaves/b4-t-termination-chazy-flow.totum.py
+    uv run totum three_bodies/leaves/b4-t-termination-chazy-flow.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-t-termination-chazy-flow.totum.py
 
 * `ruff check` and `ruff format --check`: pass.
-* `chemlean`: `not finished (49 theorems; resting 20 on sorry, 26 on
+* `totum`: `not finished (49 theorems; resting 20 on sorry, 26 on
   assumptions)`. No false claim; no float in a claim.
 * `--sorries`: the 14 distinct named steps above.

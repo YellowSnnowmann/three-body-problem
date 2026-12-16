@@ -4,7 +4,7 @@ Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round 
 `h23-torque-integration-by-parts` of parent `H2` in [LEAF_B.md](../LEAF_B.md), row
 `H23 = Compute the averaged torque at the locked orientation`. Scope files (read in full):
 [`h23-torque-integration-by-parts.md`](h23-torque-integration-by-parts.md) (270 lines) and
-[`h23-torque-integration-by-parts.chem.py`](h23-torque-integration-by-parts.chem.py) (621
+[`h23-torque-integration-by-parts.totum.py`](h23-torque-integration-by-parts.totum.py) (621
 lines). Read only the directly linked dependency material needed for the blockers: the child's
 own `R1`, `R2`, `R4` joins and, for context, the H2 ledger row
 [`m1-extract-h2.md`](m1-extract-h2.md). Not read, not used: notes 184 to 187 beyond the child's
@@ -48,7 +48,7 @@ in DROPPED.
 
 ## Sources, and read status
 
-Read in full: the child `.md` and `.chem.py`. Read only the directly linked ledger
+Read in full: the child `.md` and `.totum.py`. Read only the directly linked ledger
 `m1-extract-h2.md` for the parent row. The child's cited notes 95 (section 1) and 183 (all) are
 marked read by the child; the child's own status claims for notes 184-187 are not used here.
 No outside paper is used. Anything that rests on a cited note or a read-only join is dropped
@@ -58,7 +58,7 @@ No outside paper is used. Anything that rests on a cited note or a read-only joi
 
 A row is eligible only if it is a single self-contained implication whose antecedents are
 explicit scalar, polynomial or geometric hypotheses and whose one step is finite algebra,
-substitution, order, or quotient/remainder checkable by current chemlean. No row imports a
+substitution, order, or quotient/remainder checkable by current totum. No row imports a
 circle average, a continuous integral, a trigonometric derivative, the FTC, a cited source, a
 read-only join, external analysis, or numerical evidence. A positive square root appears only as
 an exact antecedent. The quadrupole force form, when it appears, is an explicit polynomial
@@ -101,7 +101,7 @@ symbols with `K = sK^2`, `sK > 0`, `rho = gam/(K nu)`, `H = sK q / p`, `Q = q^2/
 | C25 | s.5 gap `R4` | dropped (D04) |
 | C26 | mutation controls | dropped (D18), numerical evidence |
 | C27 | cited notes 95, 183, 184-187; leaves H21, H22 | dropped (D20), cited/read sources |
-| C28 | float runs (`b_polar_averages.py`, `b_polar_torque.chem.py`) | dropped (D19), numerical evidence |
+| C28 | float runs (`b_polar_averages.py`, `b_polar_torque.totum.py`) | dropped (D19), numerical evidence |
 | C29 | any route through A06, A15, wave-integral composition | dropped by the round rule (D21) |
 | C30 | the whole theorem `h23_torque_value` / any strict closure | dropped (D22), still rests on two sorries |
 
@@ -249,7 +249,7 @@ average is the mean of `(3)` is D05.
 
 ## Already machine-checked, not open obligations
 
-The child's `.chem.py` already checks E04 (inside `the_quadrupole_of_psi_has_coefficient_gamma`),
+The child's `.totum.py` already checks E04 (inside `the_quadrupole_of_psi_has_coefficient_gamma`),
 E05 (`ring_mean_over_rho_is_the_k_nu_potential`), E06 (`c_is_a_function_of_h_on_a_circuit`), E07
 (`c_and_the_cosine`), E08 (`h24_sum_matches_lambda`), E11
 (`kepler_part_keeps_the_eccentricity_vector`), E12 (`osculating_velocity_and_radius`), E13
@@ -317,7 +317,7 @@ an open dynamical claim, and none is the target average.
 - **D18. Mutation controls of section 2.** Changing `-3/4` to `-1/2`, `6` to `5`, `a0`, `3/8` to
   `1/2`, `15` to `14` and re-running is a numerical experiment (and a deleted copy). Ineligible.
 - **D19. Float and numerical evidence.** `three_bodies/b_polar_averages.py`,
-  `three_bodies/b_polar_torque.chem.py`, and any `Decimal`/float quadrature. A float run is a
+  `three_bodies/b_polar_torque.totum.py`, and any `Decimal`/float quadrature. A float run is a
   guess, not a proof. Ineligible.
 - **D20. Cited sources.** Notes 95 (s.1), 183 (all), 184-187, and leaves H21/H22. Read but not
   re-derived; nothing may rest on a cited source as an eligible hypothesis. Ineligible.

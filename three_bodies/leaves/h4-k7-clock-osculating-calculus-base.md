@@ -10,7 +10,7 @@ calculus `sorry` of [h4-k7-clock-lifted-periapsis](h4-k7-clock-lifted-periapsis.
 and behind the Binet elimination of
 [h4-k7-clock-binet-periapsis](h4-k7-clock-binet-periapsis.md).
 
-Program: [h4-k7-clock-osculating-calculus-base.chem.py](h4-k7-clock-osculating-calculus-base.chem.py).
+Program: [h4-k7-clock-osculating-calculus-base.totum.py](h4-k7-clock-osculating-calculus-base.totum.py).
 
 **Status: the literal lemma is refuted; the corrected base is proved-conditional,
 with an exact obstruction to its strict closure.** The literal sentence is false in
@@ -48,14 +48,14 @@ completeness audit is a read join, and no second agent has read this audit.
   load-bearing for the new result.
 * **The base itself.** `F1, F2, F3, F9` and the `F5` inverse are textbook and proved
   nowhere here (section 8); the program names them as the sorries of section 11.
-  Chemlean has no derivative, no integral and no topology, so they cannot be
+  Totum has no derivative, no integral and no topology, so they cannot be
   machine-checked.
 * **The uniqueness half of `F6`.** The literal `F6` also asserts that any two lifts
   differ by a constant multiple of `2 pi`. The route uses only *existence*, which
   section 3 proves; the uniqueness half is neither used nor proved here (it reduces to
   `F9` plus the addition formulas and is out of scope). Named, not hidden.
 * **Join C (the obstruction).** Section 9's claim that the lemma is not a formula of
-  chemlean's language is a *reading* of the prover's sources at commit `4146822`
+  totum's language is a *reading* of the prover's sources at commit `4146822`
   (`certificates.py`, `functions.py`), not a program check.
 * **The periodicity row (part of Join A).** The section-6 row
   `t_m <= int (dt/dtheta) dtheta` is the lifted leaf's osculating reading: the true
@@ -90,7 +90,7 @@ reclassified the inverse half of `F5`. This pass:
   cos^k t dt` and `I_1 = I_3 = 0`, the three turn integrals are `I_0`, `I_0 + e^2 I_2`,
   `I_0 + 3 e^2 I_2`. This makes the derivation explicit rather than asserted.
 * **Names the exact obstruction** (section 9): the lemma's coverage clause is not a
-  formula of chemlean's language, so `strict_closed = true` is unattainable by a
+  formula of totum's language, so `strict_closed = true` is unattainable by a
   program; being conditional here is a tool boundary, not unfinished work.
 
 ## 1. The lemma, and the facts stated exactly
@@ -148,7 +148,7 @@ circle form of `F4`). The last is *also* a theorem of `F1` and `F2`; what is gen
 geometric is the *definition* of `sin`, `cos`, `pi` and the closure at `2 pi`.
 
 Facts `F4` and `F8` are algebraic or numerical, and the program checks them. `F1, F2,
-F3, F5, F6', F7, F9` are named sorries, because chemlean has no derivative, integral or
+F3, F5, F6', F7, F9` are named sorries, because totum has no derivative, integral or
 topology. **`F6` is no longer a sorry**: it is derived in section 3.
 
 ## 2. Regularity ledger: why the route's functions are `C^1` or `C^2`
@@ -213,7 +213,7 @@ space, and Cauchy-Schwarz on the circle, exactly; and certifies `pi < 3.1416` an
 22/7`. So `F4, F8` are **not** residuals, contrary to the lemma's "cannot be
 machine-checked" clause. (A correction to [r3-k7-clock-turn-integrals](r3-k7-clock-turn-integrals.md)
 J1: `22/7 = 3.142857... > 3.1416`, so Archimedes' bound does **not** give `pi < 3.1416`;
-chemlean's certified `pi` settles `3.1416` directly.)
+totum's certified `pi` settles `3.1416` directly.)
 
 **F7 derived, and reduced to the cos-moments.** Expand `u = 1 - e cos theta` and use the
 periodic integrals `int_0^{2 pi} 1 = 2 pi`, `int cos = 0`, `int cos^2 = pi`,
@@ -344,12 +344,12 @@ agent has read it, and so it is conditional, with strict closure false (section 
   maximum; at a strict maximum the conditions persist a little. The existence of `t_m`
   and the input packet use the intermediate value theorem. These are elementary real
   analysis, not calculus; they are the third defect.
-* **The exact obstruction (new).** A chemlean formula is a polynomial in finitely many
+* **The exact obstruction (new).** A totum formula is a polynomial in finitely many
   atoms, and `certificates.py:134 _read_atoms` accepts exactly the kinds `name`, `root`,
   `inverse` (checked against the checkout at commit `4146822`); there is no term former
   for `int_a^b f` or for the derivative of an arbitrary function, and
   `functions.py:32 _plain` refuses `sin`, `cos` of anything but an exact number. (The
-  library `src/lib/foundations/calculus.chem.py` does define `derivative` and `integral`,
+  library `src/lib/foundations/calculus.totum.py` does define `derivative` and `integral`,
   but they act on a truncated `Series` or do quadrature with a bound — they cannot carry
   a fact about an arbitrary `C^1` function, so they do not remove this obstruction.) So
   each of `F1, F2, F3, F5, F6', F7, F9` quantifies over a function or a set and is **not
@@ -361,7 +361,7 @@ agent has read it, and so it is conditional, with strict closure false (section 
   `proved-conditional` is a tool boundary, not unfinished work. Removing it would need a
   new term former for the integral, the FTC and its linearity/monotonicity/substitution,
   the product and chain rules, the `sin, cos` derivatives, a `C^1/C^2` predicate, and a
-  set/list/function type — each a chemlean change with its certificate, tests and ADR,
+  set/list/function type — each a totum change with its certificate, tests and ADR,
   as a separate pull request. This is a reading of the prover's sources (join, not a
   program check).
 * **Binet timing `(T)`.** The open timing step of the Binet clock is **not** covered by
@@ -374,9 +374,9 @@ agent has read it, and so it is conditional, with strict closure false (section 
 
 ## 10. Sources, and whether they were read
 
-* [chemlean language spec](../../../chemlean/docs/specs/language.md), and the prover
-  sources `src/chemlean/certificates.py`, `src/chemlean/functions.py` (commit `4146822`):
-  **read**. Source for "chemlean has no derivative or integral", for the `sin, cos, pi`
+* [totum language spec](../../../totum/docs/specs/language.md), and the prover
+  sources `src/totum/certificates.py`, `src/totum/functions.py` (commit `4146822`):
+  **read**. Source for "totum has no derivative or integral", for the `sin, cos, pi`
   bound, and for the section-9 obstruction. Not modified.
 * [Note 89, sections 1 to 5](../notes/89-b-binary-clock.md): **read in full.** Section 3
   is the lifted clock, section 4 the tau/Binet clock. Its section-3 numerator
@@ -404,17 +404,17 @@ agent has read it, and so it is conditional, with strict closure false (section 
   section 9.
 * **No outside paper was read.** `F1, F2, F3, F5, F6', F9` are classical theorems marked
   "no source read"; nothing rests on a paper. `pi < 3.1416` is quoted (Archimedes) but
-  chemlean's certified `pi` settles it. No float run is used; every number in the program
+  totum's certified `pi` settles it. No float run is used; every number in the program
   is an exact rational.
 
 ## 11. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-osculating-calculus-base.chem.py`:
+`uv run totum three_bodies/leaves/h4-k7-clock-osculating-calculus-base.totum.py`:
 
     h4-k7-clock-osculating-calculus-base: base facts pass; lifted 6.63 with drift; 9 sorries
     ...: not finished (31 theorems; resting 9 on sorry, 12 on assumptions)
 
-`uv run chemlean --sorries` on the same file lists exactly the nine named facts:
+`uv run totum --sorries` on the same file lists exactly the nine named facts:
 `sorry_newton_leibniz_ftc`, `sorry_chain_rule`, `sorry_product_rule`,
 `sorry_angular_clock_positivity_and_c1_inverse`, `sorry_angle_of_one_nonzero_vector`,
 `sorry_trigonometric_circle`, `sorry_turn_integral_of_u`,
@@ -425,7 +425,7 @@ agent has read it, and so it is conditional, with strict closure false (section 
 The program checks, with exact rationals and no float:
 
 * `F4`: the Lagrange identity in the plane and in space, and Cauchy-Schwarz on the circle;
-* `F8`: `pi < 3.1416` and `pi < 22/7`, both from chemlean's certified `pi`;
+* `F8`: `pi < 3.1416` and `pi < 22/7`, both from totum's certified `pi`;
 * the convexity/reciprocal inequalities, and the regularity lower bounds `e >= 837/1000`,
   `h >= 471/1000`, `rho > 0.9858`;
 * the radial equation and the Binet elimination in multiplied and divided form;
@@ -465,7 +465,7 @@ Open, named:
 * **Binet timing `(T)`:** open, and outside this lemma (section 9).
 
 Strict closure is **false**, and — section 9 — **provably unattainable by a program**: no
-chemlean program can even state this lemma, the base is not derived, and the completeness
+totum program can even state this lemma, the base is not derived, and the completeness
 audit is a read join. What this leaf settles is the exact size and location of the
 residual: the calculus facts `F1, F2, F3`; the trigonometric circle `F9`; the `F5`
 inverse (= `F1` plus order); the non-calculus `J-top` facts; and the drift-augmented turn

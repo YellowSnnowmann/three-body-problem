@@ -14,9 +14,9 @@ replay fixed point, and (v) independently checks `o1`, `o2`, `r2-hypotheses` and
 `s2-transversal-exit`. It does **not** re-derive the consumers of the corrections, and it
 closes no node. Strict closure requires that replay, which belongs to each consumer's owner.
 
-Program: [b4-x-integration-dependency-dag.chem.py](b4-x-integration-dependency-dag.chem.py)
+Program: [b4-x-integration-dependency-dag.totum.py](b4-x-integration-dependency-dag.totum.py)
 (25 theorems, all true, no `sorry`). Run:
-`uv run chemlean three_bodies/leaves/b4-x-integration-dependency-dag.chem.py`.
+`uv run totum three_bodies/leaves/b4-x-integration-dependency-dag.totum.py`.
 
 ## 0. What the task asked for, and what this file is
 
@@ -35,14 +35,14 @@ Read in full for this file: `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/REA
 `ROUND2.md`, `B-NONH-AUDIT.md`, `CORE-c1-drift.md` through `CORE-c5-s2tail.md` (all five),
 `o1-rational-peak-obstruction.md`, `o2-visit-peak-time-lower-bound.md`,
 `r2-hypotheses-at-later-crossings.md`, `s2-transversal-exit-section.md`, and
-`chemlean/docs/specs/language.md`.
+`totum/docs/specs/language.md`.
 
 | Source | Status |
 | --- | --- |
 | `H-README.md`, `H-ROUND2.md`, `ROUND3.md` | headers and tables only; used to delimit H ownership |
 | GMPS arXiv:2207.14351, Fejoz, Zhao, Herman, Pila-Wilkie, Julliard-Tosel, Moeckel, Chazy, McGehee, BFM | **quoted**, not read; each is a leaf's `sorry`, nothing here rests on their wording |
 | Notes 15, 16, 41, 132, 178, 179, 182 | read here only through the four leaf bodies in section 7; **not reopened** |
-| `r1`, `the_end_state.chem.py`, `fact_what_is_left.chem.py`, `general_theorem.chem.py` | statement only, via the indexes; **not reopened** |
+| `r1`, `the_end_state.totum.py`, `fact_what_is_left.totum.py`, `general_theorem.totum.py` | statement only, via the indexes; **not reopened** |
 
 Joins made by reading (no program checks them): J1 the parent/child reading of the tree;
 J2 the residual counts are the audit's; J3 the leaf counts are the indexes' rows; J4 the
@@ -86,12 +86,12 @@ Program: `the_dag_is_acyclic` (Kahn orders all 29 nodes), `every_leaf_reaches_d`
 unique sink: all 18 non-H leaves reach it by walking up the parent map),
 `the_child_lists_are_leaf_b_nodes` (the child lists equal `LEAF_B.md`'s). The reading that
 `D = (F ∨ Q) ∧ T` — `F ∨ Q` is the method split, `T` the termination layer — is J1, the same
-join `b4-x-integration-spine.chem.py` records as the named sorry `f_and_q_cover_every_start`.
+join `b4-x-integration-spine.totum.py` records as the named sorry `f_and_q_cover_every_start`.
 
 The cross-node assembly implications the task lists (`F1&F2&F3 ⇒ F`, `F∨Q ⇒ D`,
 `A&S&R&M ⇒ B`, `S1&S2 ⇒ S`, `M0&M1&M2 ⇒ M`, `P1&P2&P3 ⇒ P`, `O1&O2&O3 ⇒ O`, `T1&T2&T3 ⇒ T`,
 `R&M ⇔ bounded diameter`) are exactly the edges above plus the `R&M ⇔ diameter` equivalence.
-That equivalence is proved on numbers in `b4-x-integration-spine.chem.py`
+That equivalence is proved on numbers in `b4-x-integration-spine.totum.py`
 (`r_and_m_are_equivalent_to_bounded_diameter`); this file only checks the DAG reachability.
 
 ## 4. The exact H exclusion
@@ -215,21 +215,21 @@ gap.
 ## 8. Omissions and stale hypotheses found
 
 * **Four leaves without programs** (residual r98): `o1`, `o2`, `r2-hypotheses`,
-  `s2-transversal-exit` — checked in section 7; each says why no `.chem.py` fits (real
+  `s2-transversal-exit` — checked in section 7; each says why no `.totum.py` fits (real
   analysis / hypothesis reading), and none is silently treated as program-backed.
 * **The synthesis file** (r97): `B-NONH-AUDIT.md` is present; its residual index is the file
   index per group. This file is the dependency/closure synthesis that the audit says is
   missing ("no leaf imports another; no assembly exists").
 * **No node is closed** under the strict rule: every group has at least one conditional,
   reduced, refuted or missing leaf, and no assembly program existed before this group. The
-  parent `what_is_left_is_open` remains the sole direct `sorry` of `general_theorem.chem.py`.
+  parent `what_is_left_is_open` remains the sole direct `sorry` of `general_theorem.totum.py`.
 * **Stale status headers**: older headers in `README.md`/`ROUND2.md` were checked against the
   program bodies and the five CORE verdicts, not trusted; the corrections in section 5 are the
   ones that disagree with the headers.
 
 ## 9. Checks run
 
-`uv run chemlean three_bodies/leaves/b4-x-integration-dependency-dag.chem.py`:
+`uv run totum three_bodies/leaves/b4-x-integration-dependency-dag.totum.py`:
 "ok (25 theorems)". All 25 are true. `--sorries`: the same line; **the program has no `sorry`.**
 Its output:
 
@@ -241,10 +241,10 @@ Its output:
     o1 partition ok, o2 ratio ok, r2 degree ok, s2 jump ok
 
 The program rests on J1–J5 (section 1), which are reads of other files, not missing steps of
-its arithmetic. It adds no chemlean rule and edits no checker.
+its arithmetic. It adds no totum rule and edits no checker.
 
-Not run, as instructed: ruff, pytest, `general_theorem.chem.py --sorries`. Nothing here touches
-`general_theorem.chem.py`, so its sorry list is unchanged (sole sorry `what_is_left_is_open`).
+Not run, as instructed: ruff, pytest, `general_theorem.totum.py --sorries`. Nothing here touches
+`general_theorem.totum.py`, so its sorry list is unchanged (sole sorry `what_is_left_is_open`).
 
 Verdict: **reduced.** The DAG, the inventory, the H exclusion and the correction replay are
 checked and complete as an index. The four independent checks are sound: `o1`, `o2` proved,

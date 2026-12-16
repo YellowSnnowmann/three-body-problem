@@ -4,7 +4,7 @@ Node S1/M1 interface of `LEAF_B.md`; residual `s1-excursions-r23` of
 `B-NONH-AUDIT.md` ("C^k re-entry map"). Group `s1-excursions`, Strategy C
 (finite-order certificates and the excursion boundary handoff). Kind: new-math.
 
-Program: [b4-s1-excursions-b4-cert-launch-reentry-map-ck.chem.py](b4-s1-excursions-b4-cert-launch-reentry-map-ck.chem.py)
+Program: [b4-s1-excursions-b4-cert-launch-reentry-map-ck.totum.py](b4-s1-excursions-b4-cert-launch-reentry-map-ck.totum.py)
 (19 theorems, no `sorry`, 8 rest on the `given` hypotheses).
 
 This leaf **supersedes** the earlier version of this same file and
@@ -28,7 +28,7 @@ proved; item (iii) the drift bounds are read from Theorem A of the source; item 
 the C^k / polynomial-in-`t*` bound is proved from the source, with the standard
 analysis steps named as hand joins in section 10. **`strict_closed = false`**: this
 lemma is a statement about higher derivatives of a flow map, which is not an
-exact-arithmetic claim and cannot be discharged by chemlean (section 9). A
+exact-arithmetic claim and cannot be discharged by totum (section 9). A
 second-agent sound check has not run.
 
 ## Which item of the lemma is which
@@ -48,10 +48,10 @@ second-agent sound check has not run.
 - **Read:** `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md`,
   `B-NONH-AUDIT.md` §3 (residual r23), `CORE-c1-drift.md`, `CORE-c5-s2tail.md`,
   `b4-s1-excursions-b4-cert-s1-assembly.md`;
-  `m1o-reentry-same-pair-gap-floor.md` (all) and its `.chem.py`;
+  `m1o-reentry-same-pair-gap-floor.md` (all) and its `.totum.py`;
   `b4-s1-excursions-reentry-ck-shear.md` (the superseded leaf);
   `s1-far-gaps-and-pair-identity.md`; `b4-m1-margin-local-06-periapsis-reentry.md`;
-  the chemlean specs `language.md`, `sorry.md`, `every-case.md`.
+  the totum specs `language.md`, `sorry.md`, `every-case.md`.
 - **Not opened:** notes 51, 49, 92, 125, 105, 108, 87, 89. Nothing below rests on
   them; the re-entry box used here is the one of `m1o` §3.
 - **No external paper was read.** Whittaker, Szebehely, Meyer-Hall and
@@ -267,10 +267,10 @@ single `m_red I`), so `(1/2) mu_o |Y'|^2` and `|Y'|` are fixed to `O(S^-3)`. (Pr
 
 `strict_closed = false`, and it is a boundary of the method, not an oversight. The
 lemma's conclusions are about higher derivatives of the solution flow of an ODE. They
-are not exact-rational-algebraic statements, so chemlean — whose proofs are lists of
+are not exact-rational-algebraic statements, so totum — whose proofs are lists of
 nonnegative terms summing to a claim, over exact rationals — cannot state them, let
 alone check them. A proof rule that could certify "the flow is `C^k` with this bound"
-is a new rule of real analysis; per `CLAUDE.md` it would go into chemlean with its part
+is a new rule of real analysis; per `CLAUDE.md` it would go into totum with its part
 in `certificates.py`, its tests and an ADR, as a pull request — and it is not present.
 So every proof of this lemma rests on the analysis hand joins of §10. What the program
 *does* check is the exact part the earlier leaf got wrong: the Faà di Bruno degree
@@ -324,16 +324,16 @@ What stays open: the three analysis hand joins, the read of Theorem A, and S2 / 
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.totum.py
+uv run totum --evidence three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-launch-reentry-map-ck.totum.py
 ```
 
 Exact results:
 
-* `chemlean`: `ok (19 theorems; resting 8 on assumptions)`, exit 0. The 8 "on
+* `totum`: `ok (19 theorems; resting 8 on assumptions)`, exit 0. The 8 "on
   assumptions" are the conditional scalar theorems taking their hypotheses as `given`
   (transversality x3, pair-nearest, Kepler slope, spin-slack coefficient, crossing-time
   rho power, constant shape). No false theorem.
@@ -345,5 +345,5 @@ Exact results:
   `the_stated_rho_power_j_is_not_the_degree`, `the_model_map_has_rho_degree_three`,
   `shear_beats_...` rests on nothing but its own numbers.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-* `--sorries` on `general_theorem.chem.py` was **not** run: no file there changed, and
+* `--sorries` on `general_theorem.totum.py` was **not** run: no file there changed, and
   the full suite belongs to the final judge. No commit was made.

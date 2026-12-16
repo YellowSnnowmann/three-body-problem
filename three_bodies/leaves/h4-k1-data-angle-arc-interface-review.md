@@ -9,8 +9,8 @@ No source paper was used. The interface author was still running when this was w
 From `worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k1-data-angle-arc-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k1-data-angle-arc-interface.chem.py
+uv run totum three_bodies/leaves/h4-k1-data-angle-arc-interface.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k1-data-angle-arc-interface.totum.py
 ```
 
 Both exited 0 and reported `ok (7 theorems)`; `--sorries` listed none.
@@ -50,4 +50,4 @@ The exact rational identity `C_F sigma_F = 1/100` was confirmed.
    be discharged or honestly retained as open.
 
 The smallest immediate repair is items 1, 2, 4, and 5, followed by the actual Jacobian
-derivation and a complete accounting of item 6. Chemlean passing alone is not strict closure.
+derivation and a complete accounting of item 6. Totum passing alone is not strict closure.

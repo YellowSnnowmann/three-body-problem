@@ -2,7 +2,7 @@
 
 Leaf `h4-k9-uc-characteristic-zero-lift` (serves k9-uc; supplies K5 of
 [r3-k9-uc-ub-order-eight-nine-rows](r3-k9-uc-ub-order-eight-nine-rows.md) section 6.4).
-Program: [h4-k9-uc-characteristic-zero-lift.chem.py](h4-k9-uc-characteristic-zero-lift.chem.py)
+Program: [h4-k9-uc-characteristic-zero-lift.totum.py](h4-k9-uc-characteristic-zero-lift.totum.py)
 (exact integer and rational arithmetic; the analysis is by hand).
 
 **Status: reduced.** The lemma is reduced to four named `sorry`s (S1a, S1b, S2, S3). The
@@ -367,9 +367,9 @@ are open. A second agent has not checked the whole argument.
 
 ## 9. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k9-uc-characteristic-zero-lift.chem.py` reports
-`ok (10 theorems)`. `uv run chemlean --sorries` on the same file reports the same, with no
+`uv run totum three_bodies/leaves/h4-k9-uc-characteristic-zero-lift.totum.py` reports
+`ok (10 theorems)`. `uv run totum --sorries` on the same file reports the same, with no
 theorem resting on a `sorry`: the program contains none. It checks exact integer and rational
 facts only, and no analysis, orbit, residue or normal form. Ruff, pytest and
-`--sorries` on `general_theorem.chem.py` belong to the final judge and were not run. No file
-outside this leaf's `.md` and `.chem.py` was written; no round-1/2/3 leaf was edited.
+`--sorries` on `general_theorem.totum.py` belong to the final judge and were not run. No file
+outside this leaf's `.md` and `.totum.py` was written; no round-1/2/3 leaf was edited.

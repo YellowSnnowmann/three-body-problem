@@ -1,7 +1,7 @@
 # G1-H21 round 2. The interaction has weight 6, in closed form
 
 Lemma `r2-g1-h21-data-exact-weights`, kind computation. Serves G1-H21.
-Program: [r2-g1-h21-data-exact-weights.chem.py](r2-g1-h21-data-exact-weights.chem.py).
+Program: [r2-g1-h21-data-exact-weights.totum.py](r2-g1-h21-data-exact-weights.totum.py).
 
 **Status: proved-conditional.** The algebra (cancellation, scaling, weight of the
 field of rho B) is checked by the program in exact arithmetic. The analytic part

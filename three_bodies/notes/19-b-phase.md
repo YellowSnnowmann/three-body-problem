@@ -11,7 +11,7 @@ Sections 1–4 give a hand proof with explicit constants. Section 5 gives
 the construction to higher orders without explicit constants. I read
 [notes 15](15-b-excursion.md), [16](16-b-radial-graph.md) and
 [18](18-b-kepler-mean.md). The scalar sign checks are in
-[b_phase_sign](../b_phase_sign.chem.py). The vector and derivative
+[b_phase_sign](../b_phase_sign.totum.py). The vector and derivative
 estimates, integrations, finite Poisson algebra and joins to the exact
 numbers are by reading. No paper is used.
 

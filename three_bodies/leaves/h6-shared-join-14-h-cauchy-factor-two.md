@@ -1,6 +1,6 @@
 # h6-shared-join-14-h-cauchy-factor-two: the factor-two Cauchy bound on the displaced path
 
-Shared join **h-cauchy-factor-two** (a Cauchy estimate, not a chemlean rule). This file closes,
+Shared join **h-cauchy-factor-two** (a Cauchy estimate, not a totum rule). This file closes,
 once, the arithmetic-analytic step that [h4-k3-twist-fixed-tube-majorant]
 (h4-k3-twist-fixed-tube-majorant.md) uses at section 8, line 370, and that its reviewer nit (a)
 identified: on the `delta`-shrunk tube the honest Cauchy bound for the **displaced path** is
@@ -10,9 +10,9 @@ reciprocal-Jacobian bound `|(DPhi^chi_s)^{-1}| <= e` still holds. No consumer st
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step is
 shown below. There is no `sorry`, no join made only by reading, no open reduction, and no missing
 case. The proof rests on the standard analysis base of section A (holomorphic ODE flow, Cauchy's
-derivative estimate, Gronwall), which chemlean cannot check. By [H-CLOSURE](H-CLOSURE.md) that is
+derivative estimate, Gronwall), which totum cannot check. By [H-CLOSURE](H-CLOSURE.md) that is
 the same bar the consumer already records for its section 8; therefore `strict_closed = false` and
-the residual is the analysis base. No chemlean rule is missing and no PR to chemlean is proposed.
+the residual is the analysis base. No totum rule is missing and no PR to totum is proposed.
 
 ## The shared statement
 
@@ -72,14 +72,14 @@ This file does not claim to close that occurrence.
   sections 1 to 12, including the statement of NF-MAJORANT, Lemma 8.1 and its field part at line
   370, the standard-analysis list of section 10 (T-Cauchy), and the fifth-pass review in section
   11. This file proves exactly the Cauchy/reciprocal step used there.
-* [h4-k3-twist-fixed-tube-majorant.chem.py](h4-k3-twist-fixed-tube-majorant.chem.py): **read in
+* [h4-k3-twist-fixed-tube-majorant.totum.py](h4-k3-twist-fixed-tube-majorant.totum.py): **read in
   full**, including `the_cauchy_radius_fits_the_displacement` and
   `the_pullback_field_is_the_inverse_jacobian`.
 * [h6-shared-join-real-slice-identity](h6-shared-join-real-slice-identity.md): **read in full**,
   as the format precedent for a shared join proved once; it is not a premise.
 * [H-CLOSURE](H-CLOSURE.md): **read**, sections 1, 2 and 5, for the strict-closure rule and the
   analysis-base bar.
-* chemlean's `docs/specs/language.md` (the editable checkout): **read in full**, before writing the
+* totum's `docs/specs/language.md` (the editable checkout): **read in full**, before writing the
   companion program.
 * [h4-k3-twist-umean-chg-table](h4-k3-twist-umean-chg-table.md): lines 395-430 only (the related
   occurrence above); **not** used as a premise.
@@ -259,17 +259,17 @@ Take the setting of [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-maj
 * **No open reduction.** The proof is not reduced to another open obligation.
 * **The exact blocker to `strict_closed`:** A2 (Cauchy's derivative estimate) and A3 (the
   holomorphic ODE flow, including differentiability in the initial condition and continuation),
-  together with A4 (Gronwall), are analytic facts chemlean cannot check. This is the same bar
+  together with A4 (Gronwall), are analytic facts totum cannot check. This is the same bar
   [H-CLOSURE](H-CLOSURE.md) applies to the consumer's own hand proof and to the k7 clock family.
-  No chemlean rule is needed: the statement is about holomorphic maps, operator norms, an ODE
+  No totum rule is needed: the statement is about holomorphic maps, operator norms, an ODE
   flow and an exponential, none of which is a new rule of proof. The companion program checks
   only the finite scalar arithmetic. The right status is `proved` with `strict_closed = false`,
   and the residual is A2-A3 (A4 is proved inline in the file).
 
 ## H. Checks
 
-The companion program [h6-shared-join-14-h-cauchy-factor-two.chem.py]
-(h6-shared-join-14-h-cauchy-factor-two.chem.py) checks only finite exact scalar algebra:
+The companion program [h6-shared-join-14-h-cauchy-factor-two.totum.py]
+(h6-shared-join-14-h-cauchy-factor-two.totum.py) checks only finite exact scalar algebra:
 
 * the collar arithmetic (`dist > delta`, displacement `<= delta/2`, remaining distance
   `= delta/2`, and `delta/2 < delta`);
@@ -284,21 +284,21 @@ in A3, or the Gronwall comparison A4; those are the hand proof above.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.totum.py
 
 ## I. Run results
 
 Exact outputs of the four commands above, in this worktree:
 
-    three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.chem.py: ok (6 theorems; resting 1 on assumptions)
-    three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.chem.py: ok (6 theorems; resting 1 on assumptions)
+    three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.totum.py: ok (6 theorems; resting 1 on assumptions)
+    three_bodies/leaves/h6-shared-join-14-h-cauchy-factor-two.totum.py: ok (6 theorems; resting 1 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists
+The first two lines are `totum` and `totum --sorries`; both exit `0`, and `--sorries` lists
 no `sorry`. The one theorem "resting on assumptions" is
 `the_factor_two_is_absorbed_by_k_at_least_two`, whose `given` are the genuine hypotheses
 `q <= 1/K` and `K >= 2`, not an unproven step. The program checks scalar arithmetic and one

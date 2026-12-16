@@ -3,7 +3,7 @@
 Serves node S2 of [LEAF_B.md](../../LEAF_B.md). Residual ids covered: **s2-tail-r22**
 (H-jump) and **s2-tail-r23** (H-A exit margin). Kind: new math (the section under label
 jumps, and the exit margin as a state function). Program:
-[b4-s2-tail-exit-section-hjump.chem.py](b4-s2-tail-exit-section-hjump.chem.py) (36 theorems;
+[b4-s2-tail-exit-section-hjump.totum.py](b4-s2-tail-exit-section-hjump.totum.py) (36 theorems;
 4 named `sorry`s; `--sorries` lists exactly those 4; `ruff` clean).
 
 **Status: proved-conditional. `strict_closed = false`.** This is the escalation of the
@@ -324,24 +324,24 @@ left to the H / core-c5 work.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-s2-tail-exit-section-hjump.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-exit-section-hjump.chem.py
-uv run ruff check three_bodies/leaves/b4-s2-tail-exit-section-hjump.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-exit-section-hjump.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-exit-section-hjump.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-exit-section-hjump.totum.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-exit-section-hjump.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-exit-section-hjump.totum.py
 ```
 
-`chemlean` reports:
+`totum` reports:
 
     b4-s2-tail-exit-section-hjump: jump law corrected; covering refutation;
     unbounded jump ratio; H-jump on a bounded leg is a finite decision, not a theorem;
     H-jump supplied all-time by a smooth relabel-invariant section;
     A(x) Lipschitz shell (4 sorries)
-    three_bodies/leaves/b4-s2-tail-exit-section-hjump.chem.py: not finished
+    three_bodies/leaves/b4-s2-tail-exit-section-hjump.totum.py: not finished
     (36 theorems; resting 4 on sorry, 26 on assumptions)
 
 `--sorries` lists exactly the four named in section 6. The 26 "on assumptions" are the
 theorems stated under their `given` hypotheses, which is how a conditional identity is
 written, not gaps. `ruff check` and `ruff format --check` pass. Full checks (`ruff`
-repo-wide, `pytest`, `--sorries` on `general_theorem.chem.py`) belong to the final judge and
+repo-wide, `pytest`, `--sorries` on `general_theorem.totum.py`) belong to the final judge and
 were not run here; no file there changed. No float run is used. No other file was edited.
 Nothing was committed.

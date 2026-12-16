@@ -1,7 +1,7 @@
 # c2-m1 a5: which repo starts are in the GMPS regime
 
 Serves core problem c2-m1, strategy A. Kind: a decision on exact data, plus a reduction.
-Program: `c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.chem.py` (15 theorems: 5 algebra
+Program: `c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.totum.py` (15 theorems: 5 algebra
 theorems proved, 6 exact computed checks over the 195 starts, 4 sorries for the joins below).
 
 **Status: reduced.** Every number about the starts is now exact and checked by the program. No
@@ -30,7 +30,7 @@ quantity, and one of its claims was false (section 1, point 4).
 | J-tab | The answers (hit, leaves, late, waiting) and the float far bodies are the repo columns. Used only for counts and remarks, never in Theorems A1 and A2. | `repo_answers_and_float_far_bodies` |
 | J-rho | "0 < rho* << 1" is read as rho* <= 1. Used only in A2. | (in the statement of A2) |
 
-`uv run chemlean --sorries` on the program lists exactly the four sorries above. `general_theorem.chem.py`
+`uv run totum --sorries` on the program lists exactly the four sorries above. `general_theorem.totum.py`
 was not run, and it does not use this file.
 
 ## 1. The question, made precise
@@ -158,7 +158,7 @@ M(kappa~). I did not read those sections, and I do not exhibit an effective Thet
 
 | Id | Statement | Status |
 | --- | --- | --- |
-| a5-1 | Theorem A as a chemlean program with exact intervals | **done here** (A1, A2) |
+| a5-1 | Theorem A as a totum program with exact intervals | **done here** (A1, A2) |
 | a5-2 | Read GMPS sections 5 to 13 and the appendices. Extract explicit Theta*(L0, m), rho*, kappa~0, M, or name the first constant that is not effective. | open, long |
 | a5-3 | J-ecc: the pair stays bound with `|eta| <= rho* Theta^(-3/2)` along a whole X orbit | open (see c5-s2tail-A1 J-G) |
 | a5-4 | Translate the GMPS orbits into the repo's S1, turns, u_n and NOHIT(d) | not done here |
@@ -376,8 +376,8 @@ eccentricity at the start. An `unb` cell gives only TE/GE.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.chem.py
-uv run chemlean --sorries three_bodies/leaves/c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.chem.py
+uv run totum three_bodies/leaves/c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.totum.py
+uv run totum --sorries three_bodies/leaves/c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.totum.py
 ```
 
 Both print "not finished (15 theorems; resting 6 on sorry, 7 on assumptions)" after the table. The

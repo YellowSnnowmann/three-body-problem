@@ -12,7 +12,7 @@ of the growing motion.
 I read notes [89](89-b-binary-clock.md),
 [95](95-b-forced-pair.md), 97 and [98](98-b-parabolic-growth.md).
 No outside source is used. The orbit estimates, difference
-argument and joins to [the scalar identities](../b_angular_growth.chem.py)
+argument and joins to [the scalar identities](../b_angular_growth.totum.py)
 are by hand. No claim of infinite safety follows from
 meeting a necessary condition.
 

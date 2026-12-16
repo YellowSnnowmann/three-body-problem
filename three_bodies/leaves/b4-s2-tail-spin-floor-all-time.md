@@ -3,7 +3,7 @@
 Group **s2-tail** (S2 compact encounters and infinite tails), node S2 / T. Kind: new math.
 Covers inventory residuals **s2-tail-r3** (tail-floor invariant / spin floor) and
 **s2-tail-r44** (omega-limit facts). Program:
-`b4-s2-tail-spin-floor-all-time.chem.py` (`uv run chemlean FILE`, then `--sorries`).
+`b4-s2-tail-spin-floor-all-time.totum.py` (`uv run totum FILE`, then `--sorries`).
 
 **Status: reduced.** The lemma is the open core T of `CORE-c5-s2tail.md`: for a rational start
 `y` with `E < 0`, no hit, no final departure and `R <= S1`, prove the nearest pair has an
@@ -288,18 +288,18 @@ assumptions. Exact commands and output:
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-s2-tail-spin-floor-all-time.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-spin-floor-all-time.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-spin-floor-all-time.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-spin-floor-all-time.totum.py
 ```
 
 Output of both: prints `b4-s2-tail-spin-floor-all-time checked`, then
 
 ```text
-three_bodies/leaves/b4-s2-tail-spin-floor-all-time.chem.py: not finished (20 theorems; resting 5 on sorry, 3 on assumptions)
+three_bodies/leaves/b4-s2-tail-spin-floor-all-time.totum.py: not finished (20 theorems; resting 5 on sorry, 3 on assumptions)
 ```
 
 No float literal appears; every numeric check is exact rational arithmetic. `ruff check` and
-`ruff format --check` pass on the program. `pytest` and `--sorries` on `general_theorem.chem.py`
+`ruff format --check` pass on the program. `pytest` and `--sorries` on `general_theorem.totum.py`
 belong to the final judge and were not run: no file there changed. No other leaf was edited and
 subtree H was not touched.
 

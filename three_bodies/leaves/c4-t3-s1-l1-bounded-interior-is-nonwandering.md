@@ -1,8 +1,8 @@
 # c4-t3-s1-l1: an open set of bounded, floored states is non-wandering
 
 Serves core problem c4-t3, strategy S1 (Herman reduction), lemma 1.
-Program: [c4-t3-s1-l1-bounded-interior-is-nonwandering.chem.py](c4-t3-s1-l1-bounded-interior-is-nonwandering.chem.py)
-(`uv run chemlean FILE` passes. `--sorries` lists 8 named sorries, and 9 theorems rest on them; 3 exact toy checks pass).
+Program: [c4-t3-s1-l1-bounded-interior-is-nonwandering.totum.py](c4-t3-s1-l1-bounded-interior-is-nonwandering.totum.py)
+(`uv run totum FILE` passes. `--sorries` lists 8 named sorries, and 9 theorems rest on them; 3 exact toy checks pass).
 
 ## Status
 

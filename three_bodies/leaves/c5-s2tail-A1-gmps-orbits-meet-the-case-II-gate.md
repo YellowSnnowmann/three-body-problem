@@ -1,7 +1,7 @@
 # c5-s2tail-A1: the GMPS oscillatory orbits meet the Case II gate
 
 Serves core problem c5-s2tail, strategy A (counterexample). Kind: reduction toward a refutation.
-Program: `c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.chem.py`.
+Program: `c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.totum.py`.
 
 **Status: proved-conditional.** The lemma is true in the form below if one join holds that I did
 not extract from the paper: uniform control, for all time, of the three gaps on the orbits of the
@@ -37,7 +37,7 @@ No other paper is used.
 | J-E. Energy: the energy of the GMPS orbit is the Kepler energy of the pair at infinity, -m_i m_j/(2a). | GMPS section 3.2, energy level K = -nu/(2 L0^2) on E_inf | read. Kepler fact, by hand. |
 
 `--sorries` on this file lists four: `gmps_regime_and_uniform_control`, `note_107_gate_freezes_the_order`,
-`scaling_symmetry`, `theorem_T_applies`. `general_theorem.chem.py` was not run.
+`scaling_symmetry`, `theorem_T_applies`. `general_theorem.totum.py` was not run.
 
 ## 1. Setting of GMPS (read)
 
@@ -166,6 +166,6 @@ with no final departure. In the same sense, "kind O is empty in Case II" is fals
 | S-L | Which of the 183 ungated levels have m_k < m_i/2, and for what d window? | not run |
 
 ~~~sh
-uv run chemlean three_bodies/leaves/c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.chem.py
-uv run chemlean --sorries three_bodies/leaves/c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.chem.py
+uv run totum three_bodies/leaves/c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.totum.py
+uv run totum --sorries three_bodies/leaves/c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.totum.py
 ~~~

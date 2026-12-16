@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for the child
 leaf [`m0-confinement-bound.md`](m0-confinement-bound.md) under parent `M0` of [`LEAF_B.md`](../LEAF_B.md).
 It is read-only: this file is new, no existing leaf, program or ledger is edited, and no proof
-program is written. It extracts only elementary obligations that current chemlean could check as
+program is written. It extracts only elementary obligations that current totum could check as
 exact algebra, order, substitution, or quotient/remainder steps. Nothing here closes
 `m0-confinement-bound`, `M0`, `M1`, `M2`, `B`, `H` or `D`, and no row is a self-declared strict
 closure.
@@ -25,7 +25,7 @@ Read from [`m0-confinement-bound.md`](m0-confinement-bound.md), "Setting" and "S
 > **(X0)** `X0 = { gaps >= d, diameter < S1 + a }` on the level of energy `E`. With `a = 2P/e` this
 > is `diameter < S1 + 2P/(-E)`.
 
-The program [`m0-confinement-bound.chem.py`](m0-confinement-bound.chem.py) checks three theorems:
+The program [`m0-confinement-bound.totum.py`](m0-confinement-bound.totum.py) checks three theorems:
 the per-term potential bound, `g e <= P` and `g < a` from the scalar givens, and the three
 distances below `S1 + a` from the geometric givens. It does not prove the joins its own header
 lists; those joins are the blockers named in DROPPED below.
@@ -33,7 +33,7 @@ lists; those joins are the blockers named in DROPPED below.
 ## Read basis
 
 - [`m0-confinement-bound.md`](m0-confinement-bound.md) and
-  [`m0-confinement-bound.chem.py`](m0-confinement-bound.chem.py): the child claim and its program.
+  [`m0-confinement-bound.totum.py`](m0-confinement-bound.totum.py): the child claim and its program.
 - [`c5-s2tail-B1-gap-bound-from-energy.md`](c5-s2tail-B1-gap-bound-from-energy.md): the directly
   linked companion. It restates the same energy-to-gap chain and names the same joins J1 to J5
   (energy split, segment fact, definition of `R`, positivity of `g`, per-term gap bound). Read to
@@ -41,9 +41,9 @@ lists; those joins are the blockers named in DROPPED below.
 - [`notes/41-b-matched-limits.md`](../notes/41-b-matched-limits.md), section 1: read. It chooses
   `a > P/(-E)` and states "the nearest gap is always below a by energy". This leaf proves that one
   line; the rest of note 41 is not used.
-- [`fact_what_is_left.chem.py`](fact_what_is_left.chem.py): grep only, for the `S1` provenance note.
+- [`fact_what_is_left.totum.py`](fact_what_is_left.totum.py): grep only, for the `S1` provenance note.
   No value from it is used.
-- [`the_end_state.chem.py`](the_end_state.chem.py): named by the child only to record that matching
+- [`the_end_state.totum.py`](the_end_state.totum.py): named by the child only to record that matching
   `X0` to its `J` is **not** done. Not read here.
 
 No outside paper was read. Nothing below rests on a quoted-only source.
@@ -135,7 +135,7 @@ entry, and most have both.
 ## DROPPED (ineligible), with the exact reason
 
 - **D-CB-01. The energy split `E = T - U`, with `T >= 0`.** A read join and a physics definition,
-  not a chemlean derivation. It appears only as the antecedent `U = T + e`, `T >= 0` of CB-06 and
+  not a totum derivation. It appears only as the antecedent `U = T + e`, `T >= 0` of CB-06 and
   CB-21. Ineligible: unproved read-only join.
 - **D-CB-02. The pair centre `c` lies on the segment `x_i x_j`, hence `|x_i - c| <= g` and
   `|x_j - c| <= g`.** A hand geometric join. It appears only as the antecedents of CB-15.
@@ -154,9 +154,9 @@ entry, and most have both.
 - **D-CB-06. `R <= S1` for all `t >= t0`, and any dynamical confinement or "no more distant
   excursions".** This is the case hypothesis of `M0`, and proving it is `M0`'s own dynamical
   content. It enters part (b) only as an antecedent. Ineligible: external analysis, open.
-- **D-CB-07. Matching `X0` to `J` of `the_end_state.chem.py`.** The child records that this is not
+- **D-CB-07. Matching `X0` to `J` of `the_end_state.totum.py`.** The child records that this is not
   done and not re-read. The set correspondence is a read join. Ineligible: unproved read-only join.
-- **D-CB-08. Whether `S1 = max(8 rho, 2C/K)` of `fact_what_is_left.chem.py` is fixed in advance or
+- **D-CB-08. Whether `S1 = max(8 rho, 2C/K)` of `fact_what_is_left.totum.py` is fixed in advance or
   depends on the orbit's later history.** Unchecked and unread. The rows here need only a fixed
   `S1`; its provenance is not established. Ineligible: external/unread check.
 - **D-CB-09. Compactness of `X0` in the centre frame (closed and bounded gives compact).** A
@@ -181,4 +181,4 @@ This ledger is a mechanical decomposition, not a proof of `m0-confinement-bound`
 dynamical fact: no energy identity, no segment geometry, no triangle inequality, no compactness,
 no confinement. Part (b) stays conditional on the M0 hypothesis `R <= S1`. The rows are single
 exact implications, each resting on the dropped joins or the case hypothesis named above. `--sorries`
-on `general_theorem.chem.py` is unchanged. No strict closure is claimed.
+on `general_theorem.totum.py` is unchanged. No strict closure is claimed.

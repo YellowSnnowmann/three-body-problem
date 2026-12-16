@@ -4,17 +4,17 @@ Leaf of k4-cnew. It is the elementary polar step of
 [h4-k4-cnew-covariance-and-sign](h4-k4-cnew-covariance-and-sign.md) section 5, Prop D(ii), and
 of [h5-mech-k4-lc-02](h5-mech-k4-lc-02.md), which closed the numeric Jordan factor and left the
 sign claim explicitly unclaimed. Program:
-[h5-mech-k4-lc-04.chem.py](h5-mech-k4-lc-04.chem.py).
+[h5-mech-k4-lc-04.totum.py](h5-mech-k4-lc-04.totum.py).
 
-`uv run chemlean` on it: `not finished (16 theorems; resting 1 on sorry, 10 on assumptions)`.
+`uv run totum` on it: `not finished (16 theorems; resting 1 on sorry, 10 on assumptions)`.
 `--sorries` lists exactly one theorem, `the_trigonometric_sign_rule_is_the_open_obligation`, and
 the certificate it names. Ruff check and format pass.
 
-**Status: open. Half proved, half not expressible in chemlean as it stands.** The identity
+**Status: open. Half proved, half not expressible in totum as it stands.** The identity
 `X Y1 = r^2 c s` is exact algebra, checked from the definition J1 alone; its rewrite as
 `X Y1 = (r2/2) sin 2 phi` is checked with the double angle J2 carried as a letter. The sign
 claim `sign(X Y1) = sign(delta)` for `phi = pi n + delta`, `|delta| < pi/2`, cannot be stated
-in chemlean: it needs an exact sine and cosine of a symbolic real angle with a sign rule on an
+in totum: it needs an exact sine and cosine of a symbolic real angle with a sign rule on an
 interval, and the language has none. The algebraic remainder of the sign claim is checked, the
 exact missing certificate is named in section 4, and the obligation is neither weakened nor
 closed. `strict_closed = false`.
@@ -55,7 +55,7 @@ The source's checked theorem `X_Y1_is_A_squared_sin_cos` proves `X Y1 = r^2 c s`
 
 Nothing else enters. The first two theorems use only J1; the third also uses J2. The identity
 holds for every `r`, including `r = 0`. The program writes `sin2phi` as its own letter because
-chemlean cannot write `sin(2 phi)` for a symbolic `phi`; the equality `sin2phi = 2 c s` is J2,
+totum cannot write `sin(2 phi)` for a symbolic `phi`; the equality `sin2phi = 2 c s` is J2,
 a trigonometric identity of the same kind the source reads, and it is a `given` of the third
 theorem, not a checked step. So the `sin 2 phi` display of (a) is conditional on J2; the
 `(c, s)` form is not.
@@ -109,14 +109,14 @@ transcendental is left.
 ## 4. The precise missing certificate
 
 **The syntax that is missing.** A term former `sin(theta)` and `cos(theta)` for a symbolic real
-angle `theta`, so that equalities and comparisons about them can be written at all. chemlean's
+angle `theta`, so that equalities and comparisons about them can be written at all. totum's
 `sin` and `cos` read their argument as an exact number or a quantity with a bound; an unknown is
 neither. The program witnesses this:
 
 - `a_wave_refuses_a_symbolic_angle`: `sin(2 delta)` and `cos(delta)` for an unknown `delta`
   raise `not an exact number or quantity`;
 - `the_surface_has_no_interval_or_quantifier_name`: a finite check of a named list finds no
-  interval type, no real-interval quantifier and no monotonicity predicate on `chemlean.__all__`.
+  interval type, no real-interval quantifier and no monotonicity predicate on `totum.__all__`.
   The same theorem records that the surface does carry `for_each_n`, a quantifier over the
   naturals, and `rising` and `gronwall`, which are dynamical rules: none of them is a sign rule
   for a wave. The claim is about that checked list, not a claim about every name by inspection.
@@ -139,9 +139,9 @@ argument can give it a sign. The other four are elementary angle laws. With them
 
 This is a **smaller** missing rule than the one [h5-mech-k4-lc-01](h5-mech-k4-lc-01.md) names
 for Jordan's inequality. LC-01 needs a quantitative lower bound, `sin x >= 2x/pi`; LC-04 needs
-only the qualitative sign `sin x > 0`. But it is outside chemlean for the same reason: the
+only the qualitative sign `sin x > 0`. But it is outside totum for the same reason: the
 language has no exact wave of a variable, and a sign rule on an interval is not a polynomial
-statement. A wave atom with its defining laws and this sign rule belongs in chemlean, with its
+statement. A wave atom with its defining laws and this sign rule belongs in totum, with its
 part in `certificates.py`, its tests and an ADR, and goes there as a pull request. This leaf
 invents no lax rule and does not replace the obligation by a finite sample of angles: the
 `example=` entries only witness that each `given` set is consistent, and no computed sine, no
@@ -167,7 +167,7 @@ form, J2 for the `sin 2 phi` display), and the sign cases use J2 to J5. Each joi
 
 * [h4-k4-cnew-covariance-and-sign](h4-k4-cnew-covariance-and-sign.md) section 5, Prop D(i),
   D(ii). **Read.** The display `s = (r2/2) sin 2 delta`, the threshold, and the sign step.
-* Its program `h4-k4-cnew-covariance-and-sign.chem.py`, theorem `X_Y1_is_A_squared_sin_cos` and
+* Its program `h4-k4-cnew-covariance-and-sign.totum.py`, theorem `X_Y1_is_A_squared_sin_cos` and
   the threshold theorems. **Read.** The identity in the `(c, s)` form.
 * [h5-mech-k4-lc-01](h5-mech-k4-lc-01.md) and its program. **Read.** The Jordan chord, the
   exact boundary of `sin`, `cos`, `pi`, `turn`, and the reason a wave of an unknown is refused.
@@ -175,7 +175,7 @@ form, J2 for the `sin 2 phi` display), and the sign cases use J2 to J5. Each joi
   explicit statement that the sign claim is *not* claimed there and is left to this leaf.
 * [h5-mech-k4-lc-03](h5-mech-k4-lc-03.md). **Read.** The pattern of an open leaf: a named
   `sorry` for the one certificate, the checked part before it, and `strict_closed = false`.
-* chemlean `docs/specs/language.md`, `docs/specs/certificates.md`, `docs/specs/sorry.md`.
+* totum `docs/specs/language.md`, `docs/specs/certificates.md`, `docs/specs/sorry.md`.
   **Read.** The wave surface, the proof steps and rules, and the meaning of `sorry`.
 * No outside paper. No float run. The trigonometric identities J1 to J5 are textbook. They are
   quoted, and the checked theorems rest on them as named `given`s: the `(c, s)` identity on J1,
@@ -192,7 +192,7 @@ the sign rule in the half-angle parameter.
 
 **Open.** TRIG-SIGN, with J2, J3, J5, J6: an exact symbolic sine and cosine with the sign rule
 `sin > 0`, `cos > 0` on `(0, pi/2)` and the elementary angle laws. It cannot be stated in
-chemlean, so the sign half of Prop D(ii) is not proved, refuted, or reduced in the prover. The
+totum, so the sign half of Prop D(ii) is not proved, refuted, or reduced in the prover. The
 theorem `the_trigonometric_sign_rule_is_the_open_obligation` is the named gap, and `--sorries`
 lists it.
 
@@ -207,13 +207,13 @@ h4-k4-cnew-covariance-and-sign.
 ## 8. Checks
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k4-lc-04.chem.py
+uv run totum three_bodies/leaves/h5-mech-k4-lc-04.totum.py
   not finished (16 theorems; resting 1 on sorry, 10 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k4-lc-04.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k4-lc-04.totum.py
   one gap: the_trigonometric_sign_rule_is_the_open_obligation (TRIG-SIGN)
-uv run ruff check three_bodies/leaves/h5-mech-k4-lc-04.chem.py
+uv run ruff check three_bodies/leaves/h5-mech-k4-lc-04.totum.py
   All checks passed!
-uv run ruff format --check three_bodies/leaves/h5-mech-k4-lc-04.chem.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k4-lc-04.totum.py
   1 file already formatted
 ```
 

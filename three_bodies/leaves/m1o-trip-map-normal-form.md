@@ -19,7 +19,7 @@ What is shown:
 ## Joins by reading and sources
 
 - Read in full for this task: `LEAF_B.md`, `leaves/README.md`,
-  `leaves/m1o-reentry-same-pair-gap-floor.md` (and its `.chem.py`),
+  `leaves/m1o-reentry-same-pair-gap-floor.md` (and its `.totum.py`),
   note 105 (all of it), and the head of
   `leaves/s2-transversal-exit-section.md` (first 70 lines).
 - Note 108 was read only as far as its section headings (section 5 title).
@@ -29,7 +29,7 @@ What is shown:
 - Read: the torque formula `s'/(3c) = T2/R^3 + lam T3/(2 R^4) + error` is taken
   from note 105 section 1 and not re-derived. That it is the right tide is a
   **join by reading**. The Kepler time means of T2 and T3 are recomputed here
-  by exact moments in the `.chem.py`. The T2 mean agrees with the formula
+  by exact moments in the `.totum.py`. The T2 mean agrees with the formula
   (5/2) a^2 e^2 (N.P)(N.Q) of the earlier leaf (54/125 at e = 3/5).
 - HAND JOIN 1: sizes of integrals of R^-m over a leg (section 4). Lemma L and
   Theorem A of `m1o-reentry-same-pair-gap-floor` are used as proved there by
@@ -227,8 +227,8 @@ accumulated |Delta eps|. Two things survive:
 ## Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/m1o-trip-map-normal-form.chem.py
-uv run chemlean --sorries three_bodies/leaves/m1o-trip-map-normal-form.chem.py
+uv run totum three_bodies/leaves/m1o-trip-map-normal-form.totum.py
+uv run totum --sorries three_bodies/leaves/m1o-trip-map-normal-form.totum.py
 ```
 
 Nine theorems: six pass outright, three rest on a named `sorry` (sublemmas 1 to 3

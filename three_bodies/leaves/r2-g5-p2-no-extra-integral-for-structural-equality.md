@@ -5,7 +5,7 @@ Status: **reduced.** The statement as posed is partly false and partly ill-posed
 The false part is refuted and a corrected form is proved by hand (sections 2 to 4).
 The remaining core is two named sorries, BP and NDL (section 6), plus one
 spatial slice that is not covered (section 7).
-Program: [the program](r2-g5-p2-no-extra-integral-for-structural-equality.chem.py)
+Program: [the program](r2-g5-p2-no-extra-integral-for-structural-equality.totum.py)
 (14 theorems. Four rest on a sorry: BP, NDL, NI-axial, and the one that uses BP and NDL.
 The other ten rest on their stated assumptions only.)
 
@@ -221,6 +221,6 @@ the repository's D does. Check the repo's D for the planar restriction.
 | S7 | No finite exact certificate at a rational start of Sigma | ill-posed as universal; not shown |
 
 Check commands:
-`uv run chemlean three_bodies/leaves/r2-g5-p2-no-extra-integral-for-structural-equality.chem.py` and
-`uv run chemlean --sorries three_bodies/leaves/r2-g5-p2-no-extra-integral-for-structural-equality.chem.py`
+`uv run totum three_bodies/leaves/r2-g5-p2-no-extra-integral-for-structural-equality.totum.py` and
+`uv run totum --sorries three_bodies/leaves/r2-g5-p2-no-extra-integral-for-structural-equality.totum.py`
 (lists BP, NDL, NI-axial).

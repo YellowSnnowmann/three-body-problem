@@ -16,17 +16,17 @@ split is collision / no-collision, not HIT / NOHIT). And it states the blocker o
 precisely: the decision is a per-start reachability predicate, and the CLEAR side has no open
 certificate at a parabolic state. It is not the upstream existence question r38/O1.
 
-Program: [b6-focus-f-f3-a3.chem.py](b6-focus-f-f3-a3.chem.py) (11 theorems; `--sorries` lists
+Program: [b6-focus-f-f3-a3.totum.py](b6-focus-f-f3-a3.totum.py) (11 theorems; `--sorries` lists
 exactly the one open per-start decision).
 
 ## Joins made by reading, and sources
 
 No program checks the following. Each is named where it is used.
 
-- **J1 (the model-to-code step).** That the report `CP(x)` in `any_start.chem.py` prints the
+- **J1 (the model-to-code step).** That the report `CP(x)` in `any_start.totum.py` prints the
   implication with the hypotheses of F-b, including not `ESC`, and that the code's `exit`
   reaches the fact. This is a statement about which Python object is passed to which test.
-  Chemlean has no theory of Python programs, so it cannot be a theorem (the same obstruction
+  Totum has no theory of Python programs, so it cannot be a theorem (the same obstruction
   as [b4-f-foundations-three-kinds-and-search-joins](b4-f-foundations-three-kinds-and-search-joins.md)
   section 6). The *mathematical* content is machine-checked here (section 2).
 - **J2 (Theorem P attainment).** On a completely parabolic start the minimum gap is attained.
@@ -39,7 +39,7 @@ No program checks the following. Each is named where it is used.
   with `s(0) = 1`.
 - **J4 (the sharp E = 0 dichotomy).** At `E = 0`, a start with no collision and not `ESC` is
   completely parabolic. The proof splits on `P` bounded / `P` past every bound. This is F-b of
-  `fact_what_is_left.chem.py`; the second case (`P` past every bound) is the positive-speed
+  `fact_what_is_left.totum.py`; the second case (`P` past every bound) is the positive-speed
   escape and is excluded; the first case,
   `fact_zero_all_part.if_P_is_bounded_all_three_part`, does **not** use `d` (its file top says
   so). So under not-`ESC` the first case needs only no collision. This is a hand re-scoping of
@@ -64,9 +64,9 @@ No program checks the following. Each is named where it is used.
 and their programs; [f3-cp-structure](f3-cp-structure.md);
 [f3-no-open-clearance-near-euler-cp](f3-no-open-clearance-near-euler-cp.md);
 [b4-f-foundations-rational-cp-and-pericentre](b4-f-foundations-rational-cp-and-pericentre.md)
-(part A, sections 2a-2g); `fact_what_is_left.chem.py` (the zero-energy theorems and the
-`if_P_is_bounded_all_three_part` call); `fact_zero_all_part.chem.py` (top);
-`general_theorem.chem.py` (top and `what_is_left_is_open`); `LEAF_B.md`; `CONTINUE.md`.
+(part A, sections 2a-2g); `fact_what_is_left.totum.py` (the zero-energy theorems and the
+`if_P_is_bounded_all_three_part` call); `fact_zero_all_part.totum.py` (top);
+`general_theorem.totum.py` (top and `what_is_left_is_open`); `LEAF_B.md`; `CONTINUE.md`.
 **Quoted, not read:** Marchal and Saari 1976, Chazy 1922, McGehee 1974, Saari 1971, Fenichel,
 Hirsch-Pugh-Shub (all named only where a cited leaf names them; nothing here rests on any).
 No float is used as proof; every number in the program is exact.
@@ -142,7 +142,7 @@ equality `g(t*) = d`, which is a `HIT`.
 ## 2. The classification, and the two verdict-layer joins
 
 The classification is F-b, plus the split of section 1. The program calls the three facts of
-`fact_what_is_left.chem.py` (`the_zero_energy_facts_are_checked`):
+`fact_what_is_left.totum.py` (`the_zero_energy_facts_are_checked`):
 
 - F-a `at_zero_energy_the_size_grows_for_ever`: `E = 0`, no collision, the largest distance
   tends to infinity.
@@ -154,7 +154,7 @@ The classification is F-b, plus the split of section 1. The program calls the th
 `fact_what_is_left` (its sibling leaf states the same). So the *mathematical* content of the
 inherited residual `conditional_report_is_sound` and of F-a is machine-checked. What remains
 is J1, the model-to-code reading that the report carries these hypotheses. That join cannot be
-a chemlean theorem, exactly as
+a totum theorem, exactly as
 [b4-f-foundations-three-kinds-and-search-joins](b4-f-foundations-three-kinds-and-search-joins.md)
 section 6 argues.
 
@@ -309,7 +309,7 @@ Open, precisely:
    section 6 are the obstruction. Not proved, not refuted.
 2. **r38 / O1.** Whether a rational non-homothetic parabolic `E = 0` start exists. Open.
 3. **r37.** Whether a rational tie `m(x) = d` exists with the minimum not at `t = 0`. Open.
-4. **J1.** The model-to-code reading; unclosable in current chemlean (a new rule of proof is
+4. **J1.** The model-to-code reading; unclosable in current totum (a new rule of proof is
    needed, per `CLAUDE.md`).
 
 The child as literally worded ("decide clearance") is **not proved**. It is not refuted
@@ -319,16 +319,16 @@ and the natural certificate families fail for the exact reasons of section 6.
 ## 8. Checks run (today, in `worktrees/leaf-b-leaves`)
 
 ```sh
-uv run chemlean           three_bodies/leaves/b6-focus-f-f3-a3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f3-a3.chem.py
-uv run chemlean --evidence three_bodies/leaves/b6-focus-f-f3-a3.chem.py
-uv run ruff check         three_bodies/leaves/b6-focus-f-f3-a3.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f3-a3.chem.py
+uv run totum           three_bodies/leaves/b6-focus-f-f3-a3.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f3-a3.totum.py
+uv run totum --evidence three_bodies/leaves/b6-focus-f-f3-a3.totum.py
+uv run ruff check         three_bodies/leaves/b6-focus-f-f3-a3.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f3-a3.totum.py
 ```
 
 Recorded exactly:
 
-- `chemlean`: `not finished (11 theorems; resting 1 on sorry, 6 on assumptions)`. Prints
+- `totum`: `not finished (11 theorems; resting 1 on sorry, 6 on assumptions)`. Prints
   `zero-energy facts checked; corrected split checked; HIT is not a collision; homothetic tie;
   clearance is the negation of a hit; gate-free threshold and pair ceiling checked; one open
   per-start clearance decision`.
@@ -344,7 +344,7 @@ Recorded exactly:
 - `ruff check`: All checks passed. `ruff format --check`: already formatted.
 
 Not run here (belongs to the final judge): `pytest`, and `--sorries` on
-`general_theorem.chem.py`. Only the two owned files were written; no other leaf, chemlean
+`general_theorem.totum.py`. Only the two owned files were written; no other leaf, totum
 file, or H file was touched.
 
 ## 9. Residual map

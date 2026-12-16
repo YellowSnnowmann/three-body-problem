@@ -2,7 +2,7 @@
 
 Leaf of [LEAF_B.md](../../LEAF_B.md), branch H5, serving
 [note 184, section 5](../notes/184-b-polar-band.md).
-Companion program: [h5-two-sided-zero-threshold-decay.chem.py](h5-two-sided-zero-threshold-decay.chem.py).
+Companion program: [h5-two-sided-zero-threshold-decay.totum.py](h5-two-sided-zero-threshold-decay.totum.py).
 
 ## Sources and joins that no program checks
 
@@ -16,7 +16,7 @@ here. J3 itself is a separately proved strict dependency.
    hypotheses (H1), (H2) below.
 2. **J2.** The base map differs from the graph map at node j by at
    most bD |w_j|, with bD = c p^9. Taken as (H3).
-3. **J3. Proved and independently reviewed by hand, not chemlean-strict.**
+3. **J3. Proved and independently reviewed by hand, not totum-strict.**
    [h5-extended-cylinder-lipschitz](h5-extended-cylinder-lipschitz.md) proves that the graph map
    and its inverse are `(1+bL)`-Lipschitz in the comparison coordinates on the whole extended
    cylinder, with explicit `bL = 2 C_F(2+C_sigma)p^9` and the exact smallness margin `bL < a`.
@@ -33,7 +33,7 @@ here. J3 itself is a separately proved strict dependency.
    as `repeats`, the glue between them is by hand.
 
 Sources. Note 184 section 5 and the section-3 fixed-band return-map, smoothing and graph inputs:
-**read**. `b_polar_shadow.chem.py`: **read**, not run here; its
+**read**. `b_polar_shadow.totum.py`: **read**, not run here; its
 `every_length_of_the_normalized_comparison_has_the_same_bound` and
 `row_error_after_normalization_has_the_shadow_factor` are the same arithmetic as section 3 below.
 The [extended-cylinder micro-lemma](h5-extended-cylinder-lipschitz.md), its source audit, and its
@@ -141,7 +141,7 @@ Normalised form: put e = d/Z. Then e' = d'/Z' <= (q e Z + eps)/((1+a) Z)
 <= q e + b'/(1+a), where b' = eps/Z <= 1 is the defect in units of the
 envelope (the note's b once the factor bD C is taken out). The invariant
 (1-q) e <= b'/(1+a) <= b' is the same induction, and is what
-`b_polar_shadow.chem.py` checks in its weaker form.
+`b_polar_shadow.totum.py` checks in its weaker form.
 
 ## 4. Proof of Part B
 
@@ -201,15 +201,15 @@ it is O(p^4) as the note states. QED.
 
 ## 6. Unshown steps
 
-`uv run chemlean --sorries` lists none. The unshown inputs are J1, J2, J4 to J6, and J3's
+`uv run totum --sorries` lists none. The unshown inputs are J1, J2, J4 to J6, and J3's
 (D1)/(G1) antecedents above, which no program checks. J3 is proved by hand and independently
 reviewed in the hand-proof micro-lemma, which is not counted strict. Floats were not used.
 
 ## 7. J4 retry with the exp/log feature
 
-`chemlean` at `ba63d6b4` has `exp` and `log` of an unknown (ADR 36, `docs/specs/exp-log.md`).
-Five `@theorem`s were added to the companion program. They are checked by `chemlean` and by
-`chemlean --proofs` (11 theorems, 11 resting on assumptions):
+`totum` at `ba63d6b4` has `exp` and `log` of an unknown (ADR 36, `docs/specs/exp-log.md`).
+Five `@theorem`s were added to the companion program. They are checked by `totum` and by
+`totum --proofs` (11 theorems, 11 resting on assumptions):
 
 | theorem | claim |
 | --- | --- |
@@ -243,7 +243,7 @@ closed here.
    "integrate `1/t` from `1` to `1+x`"; it is not in the pointwise `exp`/`log` fact set.
 
 **Status of this retry.** J4's explicit one-, two- and three-step inequalities and its two
-one-sided log bounds are CANDIDATE STRICT, pending the chemlean follow-up that lets an `exp`
+one-sided log bounds are CANDIDATE STRICT, pending the totum follow-up that lets an `exp`
 argument be rewritten and adds a log-product or log-reciprocal step. J4 itself is not closed.
 J1, J2, J3, J5, J6 and J3's (D1)/(G1) antecedents stay open as recorded above, so the child
 stays non-strict and no part of this section claims the child closed.

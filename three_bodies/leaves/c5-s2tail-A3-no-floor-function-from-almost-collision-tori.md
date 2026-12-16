@@ -1,8 +1,8 @@
 # c5-s2tail-A3: no floor function from almost-collision tori
 
 Serves node S2 of `LEAF_B.md` (strategy A, counterexample). Program:
-`c5-s2tail-A3-no-floor-function-from-almost-collision-tori.chem.py`
-(`uv run chemlean FILE`: no errors. `--sorries`: 12 theorems, 7 rest on a named `sorry`).
+`c5-s2tail-A3-no-floor-function-from-almost-collision-tori.totum.py`
+(`uv run totum FILE`: no errors. `--sorries`: 12 theorems, 7 rest on a named `sorry`).
 
 **Status: proved-conditional, on the literature, with two corrections to the task. Adversarial check: the Zhao quote for the far-gap bound was misattributed and is fixed in section 3; the masses-arbitrary and codim-3 statements were confirmed against the arXiv text.**
 

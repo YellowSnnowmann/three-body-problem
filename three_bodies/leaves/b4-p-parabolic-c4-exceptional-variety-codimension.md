@@ -3,7 +3,7 @@
 Group p-parabolic (node P, node P2, core c3-p2). Kind: computation / audit and correction.
 Residuals covered: **p-parabolic-r49** (the averaging identities), **p-parabolic-r50** (the
 higher-order identity J-AV-high), **p-parabolic-r51** (the "uniform order" Theorems E/U).
-Files: this note and [the program](b4-p-parabolic-c4-exceptional-variety-codimension.chem.py).
+Files: this note and [the program](b4-p-parabolic-c4-exceptional-variety-codimension.totum.py).
 
 **Status: proved-conditional, with one refutation, and one open item closed.** The lemma is a
 bundle. Three of its claims are now proved (given named hand joins): through `a_6` the ladder
@@ -24,9 +24,9 @@ interface in section 9 and left to the H fleet.
 ## 0. Joins by reading, and sources
 
 Read in full this session: `CORE-c3-p2.md`; `c3-p2-s1-l4-exceptional-variety-codimension` (`.md`
-and `.chem.py`); `c3-p2-s1-l5-beyond-all-orders-remainder` (`.md`); `c3-p2-s1-l1-critical-energy-
+and `.totum.py`); `c3-p2-s1-l5-beyond-all-orders-remainder` (`.md`); `c3-p2-s1-l1-critical-energy-
 expansion` (`.md`); `r2-g5-p2-first-return-defect-all-orders` (`.md`); `b4-p-parabolic-c5-beyond-
-all-orders-corrected` (`.md`, `.chem.py`); `b4-x-integration-p2-equality` (`.md`); `m1o-equal-
+all-orders-corrected` (`.md`, `.totum.py`); `b4-x-integration-p2-equality` (`.md`); `m1o-equal-
 mass-octupole-vanishing` (`.md`); `LEAF_B.md`; `CONTINUE.md`; `three_bodies/leaves/
 README.md`.
 
@@ -289,7 +289,7 @@ alternative reading, which belongs to the H fleet.
 
 ## 8. What the program checks, and its sorry
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-c4-exceptional-variety-codimension.chem.py`
+`uv run totum three_bodies/leaves/b4-p-parabolic-c4-exceptional-variety-codimension.totum.py`
 reports `not finished (25 theorems; resting 3 on sorry)`, exit 0. The shown theorems are exact
 rational or symbolic identities: the means `Q_2, Q_3, Q_4` and the `x`-degree of `Q_2..Q_8`; the
 weights `kappa_2, kappa_3, kappa_4` and the coupling ratio `m3 mu/mu_out = K mu/m`; the
@@ -299,7 +299,7 @@ G = 0}`; the circular rational family; the apsidal reduction to `E`; the rank-0 
 point counts; Theorems E and U by Bezout and Euclid certificates; the primitive identity; the
 exact counterexample arithmetic; and the item-18 arithmetic.
 
-`uv run chemlean --sorries …` lists exactly **one** sorry:
+`uv run totum --sorries …` lists exactly **one** sorry:
 
 - `the_first_order_tide_model_gives_the_averaged_coupling_in_the_mean` (**J-PHASE-MEAN**, r49;
   the model input of section 2), with its two dependents `the_ladder_coefficients_through_a6_…`
@@ -308,8 +308,8 @@ exact counterexample arithmetic; and the item-18 arithmetic.
 Item 18 is no longer a sorry (it is now `the_counterexample_lies_in_the_H16_family`). So the
 sorries go from two to one, and the one names the sharp elementary residual.
 
-Not run, as instructed: ruff, pytest, `general_theorem.chem.py --sorries`. This file changes no
-program of the repository, so the sorry list of `general_theorem.chem.py` is unchanged (sole
+Not run, as instructed: ruff, pytest, `general_theorem.totum.py --sorries`. This file changes no
+program of the repository, so the sorry list of `general_theorem.totum.py` is unchanged (sole
 sorry `what_is_left_is_open`).
 
 ## 9. Status, residuals, and the H interface
@@ -352,7 +352,7 @@ here.
 **What is left, most useful first.**
 
 1. **J-PHASE-MEAN (r49).** The first-order phase-mean identity. A hand proof is section 2; the
-   remaining work is to make it a chemlean proof (or to fold it into the shared NF_N/H-SEC leaf),
+   remaining work is to make it a totum proof (or to fold it into the shared NF_N/H-SEC leaf),
    which would make the through-`a_6` identification unconditional.
 2. **The next rung.** Push the circular magic-angle family to `k = 9, 10` (l5's next leaf): the
    radial octupole boundary term and the `v`-corrected radial quadrupole term. If they vanish too,

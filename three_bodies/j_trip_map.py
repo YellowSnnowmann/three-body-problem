@@ -1,6 +1,6 @@
 """What one trip of the far body does to the energy of the pair: measured with floats, to guess.
 
-`j_trip.chem.py` proves what is exact about the change of the pair's energy from one turn of the
+`j_trip.totum.py` proves what is exact about the change of the pair's energy from one turn of the
 far body to the next, and states what would close leaf B. This script measures it. **Floats are
 used here, and only here, to guess: nothing printed by this file is a bound.** What is exact about
 real starts comes from the tables of `what_could_be_kept_map.py`, which `--open` reads.

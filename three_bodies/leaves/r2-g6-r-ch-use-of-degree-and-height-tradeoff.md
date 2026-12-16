@@ -11,8 +11,8 @@ exponent chain needs slope above 2. So the dynamics gives no extra
 approximation of the kind (CH) needs. What is left is one precise statement
 about an unknown real constant (section 6).
 
-Files: this note and `r2-g6-r-ch-use-of-degree-and-height-tradeoff.chem.py`
-(`uv run chemlean` says "not finished, 12 theorems, 5 resting on sorry"; the
+Files: this note and `r2-g6-r-ch-use-of-degree-and-height-tradeoff.totum.py`
+(`uv run totum` says "not finished, 12 theorems, 5 resting on sorry"; the
 five sorries are listed in section 7).
 
 ## Joins made by reading, and sources
@@ -254,4 +254,4 @@ departure. Then node R would have an approximant for that departure only.
   rotation of `q` relative to `e` is the fast phase too; r6 covers its other
   issues.
 
-Checks run: `uv run chemlean` and `--sorries` on the program only.
+Checks run: `uv run totum` and `--sorries` on the program only.

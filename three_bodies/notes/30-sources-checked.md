@@ -1,9 +1,9 @@
 # 19. Cited theorems, checked against their sources
 
-**Two places are wrong as written.** Leaf B3b of [`b_oneenergy`](../b_oneenergy.chem.py) says more
-than Sundman's theorem does, and is false. A step in [`b_planar`](../b_planar.chem.py) draws from
+**Two places are wrong as written.** Leaf B3b of [`b_oneenergy`](../b_oneenergy.totum.py) says more
+than Sundman's theorem does, and is false. A step in [`b_planar`](../b_planar.totum.py) draws from
 dimension theory what that theorem does not give. Smaller faults follow. The KAM constants of
-[`for_ever_fence_kam`](../for_ever_fence_kam.chem.py) agree with the paper.
+[`for_ever_fence_kam`](../for_ever_fence_kam.totum.py) agree with the paper.
 
 This note changes no claim and no proof. It says what each source says, and whether our use of it
 agrees.
@@ -74,7 +74,7 @@ with the paper.
 
 ### 1.2 Dimension theory does not say that the tori leave the rest connected
 
-**What we say** ([`b_planar`](../b_planar.chem.py), [note 14](14-b-planar.md) section 3): a closed set
+**What we say** ([`b_planar`](../b_planar.totum.py), [note 14](14-b-planar.md) section 3): a closed set
 of dimension at most `n - 2` divides no connected `n`-manifold, "so with 3 degrees of freedom the
 complement of the tori is connected".
 

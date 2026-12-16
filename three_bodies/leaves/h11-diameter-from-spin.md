@@ -4,8 +4,8 @@ Leaf of H1 in [LEAF_B.md](../../LEAF_B.md). It is the first half of the first
 paragraph of [note 184](../notes/184-b-polar-band.md), section 1.
 Status: **proved**, with the source join J1 and the analytic join J3 below.
 The scalar steps, the vector norm bounds J2, and the gap triangle inequality
-are in [the chemlean file](h11-diameter-from-spin.chem.py). The remaining
-joins J1 and J3 are named sorries there (`uv run chemlean --sorries` lists
+are in [the totum file](h11-diameter-from-spin.totum.py). The remaining
+joins J1 and J3 are named sorries there (`uv run totum --sorries` lists
 exactly those two).
 
 ## Read, quoted, joined by reading
@@ -25,7 +25,7 @@ exactly those two).
   `gaps_obey_the_triangle_inequality`; continuity and the interval-crossing
   still a named sorry): the three gaps are continuous and obey the triangle
   inequality.
-* The chemlean file checks the scalar chain, the cross-product norm bounds, the
+* The totum file checks the scalar chain, the cross-product norm bounds, the
   pair-centre convexity, and the gap triangle inequality after J1. J1 and the
   continuity/interval-crossing half of J3 are named sorries.
   A float run is not used anywhere.
@@ -82,7 +82,7 @@ Each gap is at least 1, so with x_ij = 1/r_ij we have 0 < x_ij <= 1 and
 
     T = E + sum w_ij x_ij <= (-1/2 + 1/6) + W <= W.
 
-So |u|^2 + rho|V|^2 <= 2W. Chemlean: `speeds_are_bounded_by_the_total_weight`
+So |u|^2 + rho|V|^2 <= 2W. Totum: `speeds_are_bounded_by_the_total_weight`
 (it shows T <= W from E <= 0 and x <= 1). This is the explicit inequality
 the note left out: K.E. <= |E| + sum 1/gap, here with the weights.
 
@@ -93,7 +93,7 @@ E <= -1/3:
 
     1/3 <= -E <= -E + T = sum w_ij x_ij <= W xm,
 
-so m <= 3W. The lower bound m >= 1 is the floor. Chemlean:
+so m <= 3W. The lower bound m >= 1 is the floor. Totum:
 `nearest_gap_is_bounded`. This is the "inner binding energy of the nearest
 pair is bounded below" in the task, in its simplest form: no pair needs
 to be identified.
@@ -108,12 +108,12 @@ of distance |Y| = |x3 - centre| <= max(r13, r23) <= D. Also r <= D.
     |L| <= |s| + rho|h| <= r|u| + rho R|V| <= D(|u| + rho|V|).
 
 By Cauchy-Schwarz, (a + rho b)^2 <= (1+rho)(a^2 + rho b^2)
-(difference is rho (a-b)^2 >= 0; chemlean `cauchy_step_for_the_spin_sum`),
+(difference is rho (a-b)^2 >= 0; totum `cauchy_step_for_the_spin_sum`),
 so (|u| + rho|V|)^2 <= 2W(1+rho). With |L| = rho sqrt(K)/p:
 
     D >= rho sqrt(K) / (p sqrt(2W(1+rho))) = c/p.
 
-Chemlean: `diameter_is_at_least_spin_over_speed` shows the squared form
+Totum: `diameter_is_at_least_spin_over_speed` shows the squared form
 2W(1+rho) D^2 p^2 >= rho^2 K from the same givens. The two cross-product
 bounds |s| <= r|u| and |h| <= R|V|, and the pair-centre convexity
 |Y| <= max(r13, r23), are checked with vectors by
@@ -126,7 +126,7 @@ bounds |s| <= r|u| and |h| <= R|V|, and the pair-centre convexity
 
 At any time, if two gaps tie for least with common value m, the third gap
 is at most 2m by the triangle inequality (J3), so D <= 2m <= 6W
-(chemlean `two_small_gaps_cap_the_diameter`; the triangle inequality itself is
+(totum `two_small_gaps_cap_the_diameter`; the triangle inequality itself is
 checked with vectors by `gaps_obey_the_triangle_inequality`). But D >= c/p > 6W
 when p < c/(6W). Hence the nearest pair is unique at every time. The gaps are
 continuous, so the set of times where pair 12 is the unique nearest is
@@ -137,19 +137,19 @@ stays the unique nearest pair, r12 = m <= 3W, and |s| <= r|u| <= 3W C1.
 unique by the same tie argument.)
 
 The continuity and the open-set partition are the remaining part of J3 and
-are a named sorry in the chemlean file. `hits` shows a first zero of a level
+are a named sorry in the totum file. `hits` shows a first zero of a level
 that rises at a fixed positive rate, which is the opposite direction, so it
-does not discharge this step: no chemlean rule says that a continuous gap
+does not discharge this step: no totum rule says that a continuous gap
 difference which is nonzero at one time stays nonzero on the connected prefix.
 
 With p0 as stated, c/(2C) = c/(6W) gives the condition used in this section.
 
 ## What is and is not shown
 
-* Shown by hand and by chemlean scalar and vector steps: items 1 to 4,
+* Shown by hand and by totum scalar and vector steps: items 1 to 4,
   including the cross-product norm bounds and the pair-centre convexity (J2)
   and the gap triangle inequality (J3).
-* Remaining named sorries in the chemlean file: J1 (the energy and spin algebra
+* Remaining named sorries in the totum file: J1 (the energy and spin algebra
   of section 1; the mass ratios alpha, beta are positive proper fractions, which
   a whole-number `given` case cannot witness, and the velocity and spin
   transformation is a source join), and the continuity and interval-crossing

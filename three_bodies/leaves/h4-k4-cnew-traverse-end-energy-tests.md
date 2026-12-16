@@ -1,9 +1,9 @@
 # h4-k4-cnew-traverse-end-energy-tests
 
 Leaf `h4-k4-cnew-traverse-end-energy-tests`, core k4-cnew. Kind: computation. **Third** attempt
-(escalation). Program: [h4-k4-cnew-traverse-end-energy-tests.chem.py](h4-k4-cnew-traverse-end-energy-tests.chem.py).
+(escalation). Program: [h4-k4-cnew-traverse-end-energy-tests.totum.py](h4-k4-cnew-traverse-end-energy-tests.totum.py).
 
-`uv run chemlean` on it: "not finished (22 theorems; resting 4 on sorry, 18 on assumptions)". `--sorries`
+`uv run totum` on it: "not finished (22 theorems; resting 4 on sorry, 18 on assumptions)". `--sorries`
 lists exactly **E-identity, J-far, J-traverse, J-conj**, and nothing else. The 18 "on assumptions" are
 the `with given` proofs of the scalar claims (every case, one `example` each). `uv run ruff format
 --check` passes on the program (its `ruff check` profile is the repo idiom: E501 in docstrings, SIM300
@@ -101,7 +101,7 @@ statement about the pullback**: for the far point at `R p^2 ~ p^{-s}` the band i
 - [CORE-H-k4-cnew](CORE-H-k4-cnew.md) and [H-ROUND3.md](H-ROUND3.md) section k4, and
   [LEAF_B.md](../../LEAF_B.md) sections H, H6, H7 **in full**, and [H-README.md](H-README.md) head.
   **Read.** "H3 and H4 must use `C_new`"; the H6/H64 open reduction; the `d-uniform` exterior-chart route.
-- The language spec [language.md](../../../chemlean/docs/specs/language.md) and its `every-case.md`.
+- The language spec [language.md](../../../totum/docs/specs/language.md) and its `every-case.md`.
   **Read**, to write the program. No outside paper. No float run (the second attempt's float is removed).
 
 ## 1. The exact energy identity (program)
@@ -343,11 +343,11 @@ consumer still retains four sorries, so it is not promoted.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-traverse-end-energy-tests.chem.py`: **22 theorems**,
+`uv run totum three_bodies/leaves/h4-k4-cnew-traverse-end-energy-tests.totum.py`: **22 theorems**,
 resting 4 on sorry (E-identity, J-far, J-traverse, J-conj) and 18 on assumptions (the `with given` cases).
-`uv run chemlean --sorries` on the same file lists exactly those four, and nothing else. `uv run ruff
-format --check` passes on the program. `--sorries` on `general_theorem.chem.py` was **not** run: this leaf
-edits no file that program imports. Ruff `check` on the file reports line length (E501), the chemlean idiom
-(SIM300/E741) and an import-format note (I001), the same profile as the sibling `r3-k4-cnew-*.chem.py`
+`uv run totum --sorries` on the same file lists exactly those four, and nothing else. `uv run ruff
+format --check` passes on the program. `--sorries` on `general_theorem.totum.py` was **not** run: this leaf
+edits no file that program imports. Ruff `check` on the file reports line length (E501), the totum idiom
+(SIM300/E741) and an import-format note (I001), the same profile as the sibling `r3-k4-cnew-*.totum.py`
 programs; the final judge runs the full-repo checks. Only this file and its program were edited in this
 pass, and only to cite shared joins 17, 20, 21 and 24; no round-1, round-2 or round-3 leaf was edited.

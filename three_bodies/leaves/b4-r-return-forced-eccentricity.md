@@ -6,8 +6,8 @@ supplies the spatial form (r6's A2), the remainder constant (r6's A1), the Gronw
 the equal-mass all-orders statement with the sup-norm on the osculating eccentricity (r6's C),
 the degenerate inclination `cos^2 iota = 1/5`, and the submersion r6 left as item D.
 
-Program: [`b4-r-return-forced-eccentricity.chem.py`](b4-r-return-forced-eccentricity.chem.py)
-(`uv run chemlean FILE`; `--sorries` lists two). Kind: computation, on top of the analytic
+Program: [`b4-r-return-forced-eccentricity.totum.py`](b4-r-return-forced-eccentricity.totum.py)
+(`uv run totum FILE`; `--sorries` lists two). Kind: computation, on top of the analytic
 joins below.
 
 Status: **proved-conditional**. Sections 2 to 7 are complete arguments given the joins J1-J5

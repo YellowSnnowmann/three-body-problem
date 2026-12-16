@@ -3,7 +3,7 @@
 Serves nodes **R** and **M0** of [LEAF_B.md](../../LEAF_B.md). Residuals **r-return-r11**
 (`NB(d,S1)`) and **r-return-r15** (forward-invariant `Y`, pair-energy sign). Kind: new math
 plus a refutation of one claimed equivalence. Program:
-[`b4-r-return-all-time-encounter-floor.chem.py`](b4-r-return-all-time-encounter-floor.chem.py)
+[`b4-r-return-all-time-encounter-floor.totum.py`](b4-r-return-all-time-encounter-floor.totum.py)
 (runs; no theorem is false; one named `sorry`, the open core; four theorems rest on their stated
 `given(...)` hypotheses).
 
@@ -18,7 +18,7 @@ of H type. That is the named `sorry`. No rational start is decided and no node i
 
 ## Joins made by reading, and sources
 
-No program checks these; the `.chem.py` checks only exact arithmetic and the algebra of the
+No program checks these; the `.totum.py` checks only exact arithmetic and the algebra of the
 stated steps.
 
 - **J1.** Lagrange identity `|q x u|^2 + (q.u)^2 = r^2 |u|^2`, so `ell^2 <= r^2 |u|^2`. Hand
@@ -48,7 +48,7 @@ Sources, with read status ("read" = read in this worktree, by me).
 | [CORE-c5-s2tail](CORE-c5-s2tail.md), [b4-r-return-no-zeno-turns](b4-r-return-no-zeno-turns.md), [b4-r-return-later-crossing-joins](b4-r-return-later-crossing-joins.md) | read in full |
 | [m1o-no-summable-shortcut](m1o-no-summable-shortcut.md) | read in full |
 | [notes/41-b-matched-limits.md](../../notes/41-b-matched-limits.md), [notes/180-b-moving-masses.md](../../notes/180-b-moving-masses.md) | read in full |
-| `fact_what_is_left.chem.py`, `the_end_state.chem.py` | statements read (via the leaves above) |
+| `fact_what_is_left.totum.py`, `the_end_state.totum.py` | statements read (via the leaves above) |
 | GMPS, Chazy, McGehee, Herman, KAM, Zhao, Fejoz | **quoted only**, not read; nothing here rests on them |
 
 No float run is used as proof.
@@ -294,16 +294,16 @@ to the spin floor stands, and it is one-directional.
 
 ## 9. What the program shows, and checks run
 
-`uv run chemlean three_bodies/leaves/b4-r-return-all-time-encounter-floor.chem.py` and
+`uv run totum three_bodies/leaves/b4-r-return-all-time-encounter-floor.totum.py` and
 `--sorries`: `ok`, 10 theorems, 1 resting on `sorry` (the named open core, section 8), 4 resting
 on their `given(...)` hypotheses. No theorem is false. Recorded exactly:
 
 ```
-three_bodies/leaves/b4-r-return-all-time-encounter-floor.chem.py: not finished (10 theorems; resting 1 on sorry, 4 on assumptions)
+three_bodies/leaves/b4-r-return-all-time-encounter-floor.totum.py: not finished (10 theorems; resting 1 on sorry, 4 on assumptions)
   ...:123: theorem 'all_time_spin_floor_on_the_compact_tail'
     to show: the all-time spin floor on an M0 compact tail; equivalently the all-time gap floor NB(d,S1) or a global invariant, is the c5/M1 hard core and is not proved
 ```
 
 The four "assumptions" are the `given(...)` hypotheses of Theorems A, A', C, D. The general-theorem
-check `--sorries three_bodies/general_theorem.chem.py` was not run: no file there was changed.
+check `--sorries three_bodies/general_theorem.totum.py` was not run: no file there was changed.
 No node closes.

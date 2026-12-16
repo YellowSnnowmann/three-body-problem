@@ -2,12 +2,12 @@
 
 Group `m1-margin`, node M1 outside H, hard cores c1 and c2. Inventory residual covered:
 **m1-margin-r18** ("trichotomy adoption"), at the per-start level. Kind: integration. Program:
-[b4-m1-margin-a3-per-start-trichotomy.chem.py](b4-m1-margin-a3-per-start-trichotomy.chem.py)
-(`uv run chemlean FILE`: 13 theorems, 3 resting on a named `sorry`, 8 on `assumptions`;
+[b4-m1-margin-a3-per-start-trichotomy.totum.py](b4-m1-margin-a3-per-start-trichotomy.totum.py)
+(`uv run totum FILE`: 13 theorems, 3 resting on a named `sorry`, 8 on `assumptions`;
 `--sorries` lists the three).
 
 **Status: proved-conditional.** Three things are proved by hand and their arithmetic checked by
-chemlean: (1) the per-start trichotomy is exhaustive and exclusive; (2) the **margin join** — a
+totum: (1) the per-start trichotomy is exhaustive and exclusive; (2) the **margin join** — a
 bounded diameter on the compact forward-invariant `J = cl{phi_t(x)}` gives the common turn margin
 `u_* = (2/21) c_min / sup_n R_n`, read off the turn pinch at the turn, with **no H input and no sum
 over trips**; (3) the **soft constant `(2/21)` is algebraic** — its proof needs neither a Taylor
@@ -43,7 +43,7 @@ provenance error (section 2.1) stands.
 | [b4-m1-margin-positive-02-exact-invariant.md](b4-m1-margin-positive-02-exact-invariant.md) | **read in full.** Theorem E (`K*` exists iff bounded); the refuted relative-equilibrium family and *why* (a collinear central configuration has `R` comparable to `r`, so it makes no trip); the OS2 / rational-membership obstruction. The routing of the second disjunct. |
 | [m0-confinement-bound.md](m0-confinement-bound.md) | **read the statement and the nearest-gap proof** (`g <= P/e`). Quoted through K3 (F3) and b3 Lemma 5.1; nothing new rests on it. |
 | [b4-m2-transfers-uniform-turn-sandwich.md](b4-m2-transfers-uniform-turn-sandwich.md) | **not read in this session.** Its two calculus `sorry`s (Taylor remainder, mean-value inequality) are cited only through `positive-01` for the *sharp* constant. **They are not load-bearing here** (T2, T4 in the program prove the soft constant algebraically; the sharp constant is itself available `sorry`-free from `a1`). |
-| `three_bodies/fact_what_is_left.chem.py` | **not read in this session.** The section size `S1` and the turn definition are as quoted in `a1` section 6 and `positive-01`; nothing new rests on them beyond that quote. |
+| `three_bodies/fact_what_is_left.totum.py` | **not read in this session.** The section size `S1` and the turn definition are as quoted in `a1` section 6 and `positive-01`; nothing new rests on them beyond that quote. |
 | [LEAF_B.md](../../LEAF_B.md), [CONTINUE.md](../../CONTINUE.md), [ROUND2.md](ROUND2.md), [CORE-c1-drift.md](CORE-c1-drift.md), [CORE-c2-m1.md](CORE-c2-m1.md) | read. Node M, the two hard-core verdicts (both "no node closes"). |
 | GMPS (arXiv:2207.14351), Chazy classes, Herman, Liouville, Baire, Wintner/Saari | **quoted, not read.** Named for orientation only. Nothing here rests on any of them; the one GMPS use is stated as its own interface (section 5). |
 
@@ -284,7 +284,7 @@ as a premise.
 
 ## 6. What is shown, and what is open
 
-**Shown (checked by chemlean, exact arithmetic).** `T1` the far-body constants are positive; `T2`
+**Shown (checked by totum, exact arithmetic).** `T1` the far-body constants are positive; `T2`
 the soft constant `(2/21)` is algebraic; `T3` the interaction bound is the triangle inequality;
 `T4` the two force bounds give the pinch; `T5` a radius ceiling gives the common margin; `T6` a
 margin floor gives the radius ceiling; `T7` the nearest-gap bound and `R >= 8r`; `T8` the
@@ -311,9 +311,9 @@ of `a2` is not supplied. `strict_closed = false`.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-a3-per-start-trichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-a3-per-start-trichotomy.chem.py
-uv run ruff check three_bodies/leaves/b4-m1-margin-a3-per-start-trichotomy.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-a3-per-start-trichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-a3-per-start-trichotomy.totum.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-a3-per-start-trichotomy.totum.py
 ```
 
 Exact result: the first prints the `@main` line and
@@ -322,5 +322,5 @@ three hand-join sorries `S1_the_radial_identity_and_the_kinetic_bound_at_a_far_t
 `S2_the_inner_pair_is_the_nearest_pair_beyond_the_section`,
 `S3_painleve_continuation_and_flow_continuity`. `ruff check` reports `All checks passed!` and
 `ruff format --check` reports `1 file already formatted`. No float is used in any claim.
-`ruff`/`pytest` and `--sorries` on `general_theorem.chem.py` belong to the final judge; no file
+`ruff`/`pytest` and `--sorries` on `general_theorem.totum.py` belong to the final judge; no file
 there changed.

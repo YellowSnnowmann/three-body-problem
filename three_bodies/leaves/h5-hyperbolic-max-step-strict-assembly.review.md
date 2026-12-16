@@ -5,16 +5,16 @@ Reviewer pass, 2026-12-14, of
 for parent **H5**, child **h5-hyperbolic-max-step**, in `worktrees/h-polar-leaves`.
 
 Read fresh: the child [h5-hyperbolic-max-step.md](h5-hyperbolic-max-step.md) and
-[h5-hyperbolic-max-step.chem.py](h5-hyperbolic-max-step.chem.py); the assembly report; the
+[h5-hyperbolic-max-step.totum.py](h5-hyperbolic-max-step.totum.py); the assembly report; the
 extraction [m1-extract-h5-hyperbolic-max-step.md](m1-extract-h5-hyperbolic-max-step.md);
 [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md) and [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md);
 the nine cited micro-leaves (`m2-g0333`, `g1701`, `g1702`, `g1725`, `g1826`, `g1947`, `g2082`,
-`g3295`, `g3296`: each `.md`, `.chem.py` and `.review.md`); and the chemlean specs at
-`../chemlean/docs/specs/` (`language.md`, `every-case.md`, `each-n.md`), `src/chemlean/prover.py`
-and `src/chemlean/functions.py`.
+`g3295`, `g3296`: each `.md`, `.totum.py` and `.review.md`); and the totum specs at
+`../totum/docs/specs/` (`language.md`, `every-case.md`, `each-n.md`), `src/totum/prover.py`
+and `src/totum/functions.py`.
 
 **Verdict: the assembly's conclusion is confirmed.** `strict_closed=false`, and the
-classification **`missing-chemlean-feature`** is right. No consumer program can be written now.
+classification **`missing-totum-feature`** is right. No consumer program can be written now.
 Two supporting statements in the assembly overstate or misname what is missing; neither changes
 the verdict. Details in sections 4 and 5.
 
@@ -22,13 +22,13 @@ the verdict. Details in sections 4 and 5.
 
 | command | result |
 |---|---|
-| `uv run chemlean` on each of the nine micro-leaves | all `ok`; theorem counts exactly as the assembly reports: g0333 7, g1701 3, g1702 3, g1725 2, g1826 3, g1947 2, g2082 1, g3295 7, g3296 5 |
-| `uv run chemlean three_bodies/leaves/h5-hyperbolic-max-step.chem.py` | `not finished (11 theorems; resting 4 on sorry, 7 on assumptions)` |
-| `uv run chemlean --sorries` on the same child | lists the four exactly: `induction_closed_forward_for_unstable_type` (line 94), `ln_one_plus_x_at_least_half_x` (100), `exact_return_map_has_the_row_form` (106), `traverse_stays_in_the_neighbourhood` (112) |
-| `uv run chemlean --sorries three_bodies/general_theorem.chem.py` | `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`; the one `sorry` is `what_is_left_is_open` at line 328. Unchanged, as the assembly says |
-| `ls three_bodies/leaves/*strict-assembly.chem.py` | no match. The only added assembly file is the 162-line `.md`; nothing new for Ruff/format |
+| `uv run totum` on each of the nine micro-leaves | all `ok`; theorem counts exactly as the assembly reports: g0333 7, g1701 3, g1702 3, g1725 2, g1826 3, g1947 2, g2082 1, g3295 7, g3296 5 |
+| `uv run totum three_bodies/leaves/h5-hyperbolic-max-step.totum.py` | `not finished (11 theorems; resting 4 on sorry, 7 on assumptions)` |
+| `uv run totum --sorries` on the same child | lists the four exactly: `induction_closed_forward_for_unstable_type` (line 94), `ln_one_plus_x_at_least_half_x` (100), `exact_return_map_has_the_row_form` (106), `traverse_stays_in_the_neighbourhood` (112) |
+| `uv run totum --sorries three_bodies/general_theorem.totum.py` | `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`; the one `sorry` is `what_is_left_is_open` at line 328. Unchanged, as the assembly says |
+| `ls three_bodies/leaves/*strict-assembly.totum.py` | no match. The only added assembly file is the 162-line `.md`; nothing new for Ruff/format |
 | `uv run ruff check` / `ruff format --check` on the unchanged child | 10 pre-existing errors (7 `E501`, 2 `SIM300`, 1 `RUF059`) and 1 file would be reformatted. Pre-existing baseline, not created by this assembly; the assembly wrote no program, so its "no new Ruff target" statement is correct |
-| probe `/tmp/h5review/probe_minmax2.chem.py`: `min(j, n-j) >= 0` under `j>=0, n>=j`, and `M <= max(mu, r0)` | `ok (2 theorems; resting 2 on assumptions)` — `min`/`max` of unknowns are expressible |
+| probe `/tmp/h5review/probe_minmax2.totum.py`: `min(j, n-j) >= 0` under `j>=0, n>=j`, and `M <= max(mu, r0)` | `ok (2 theorems; resting 2 on assumptions)` — `min`/`max` of unknowns are expressible |
 | probe `c ** (-(n - j)) <= 1` | `error: the power of an unknown has to be a whole number` |
 | probe `(1 + a) ** (-2) <= 1` | `ok` — a negative literal exponent is accepted |
 | probe `log(1 + x) >= x / 2` | `error: cannot take log of 1 + x: it is not an exact number or quantity` |
@@ -62,7 +62,7 @@ strict. They still do not compose, for the assembly's reasons:
 
 - **Sequence packaging.** A micro-leaf takes one row's value `v`, one source maximum `M`, and an
   error `dd`. Nothing picks the maximising row at node `j` and instantiates `(F)` there. The
-  child's `M_j` is `max_i |y_{j,i}|`, over an arbitrary finite set of rows; chemlean has binary
+  child's `M_j` is `max_i |y_{j,i}|`, over an arbitrary finite set of rows; totum has binary
   `min`/`max` of unknowns but no maximum over a finite family of rows.
 - **Type propagation.** Child Step 4 is the named `sorry`
   `induction_closed_forward_for_unstable_type` (program line 94). `repeats` carries one running
@@ -75,7 +75,7 @@ strict. They still do not compose, for the assembly's reasons:
 
 ## 4. Findings
 
-1. **Confirmed verdict.** `strict_closed=false`; classification `missing-chemlean-feature`. The
+1. **Confirmed verdict.** `strict_closed=false`; classification `missing-totum-feature`. The
    four named `sorry`, the seven assumption-only theorems, the missing sequence/type/row
    structure, and the read joins J1, J2, J3 all block closure. The repository's own gap map
    independently supports the label: line 238 tags the child `EL OD SJ` (exp-log, ode-flow,
@@ -93,7 +93,7 @@ strict. They still do not compose, for the assembly's reasons:
    enumerates the true nine, so the literal range is the error. Section 7's "remove the scalar
    arithmetic of the discrete Lemma" inherits the same overstatement: part of the envelope
    arithmetic is neither strict nor expressible. This strengthens, not weakens, the verdict.
-3. **"No logarithm in chemlean" is inaccurate (non-fatal, should be corrected).** `log` and
+3. **"No logarithm in totum" is inaccurate (non-fatal, should be corrected).** `log` and
    `exp` exist (`language.md` line 198; `functions.py` `log`/`exp`), and the fresh probe shows
    they work on exact numbers and quantities. What is missing is `exp`/`log` **of an unknown**:
    `every-case.md` line 70 says so, and the probe errors with "it is not an exact number or
@@ -126,7 +126,7 @@ strict. They still do not compose, for the assembly's reasons:
 
 Only this review file was written. No proof, statement, report, ledger or program was edited;
 no agent or workflow was launched; nothing was committed. The assembly's refusal to write a
-consumer `.chem.py` is consistent with the project rule that a proof must not pass a claim in as
+consumer `.totum.py` is consistent with the project rule that a proof must not pass a claim in as
 a hypothesis.
 
 ## Verdict line
@@ -134,6 +134,6 @@ a hypothesis.
 - Parent: **H5**
 - Child: `h5-hyperbolic-max-step`
 - `strict_closed`: **false**
-- Classification: **`missing-chemlean-feature`** (confirmed; source-join residuals J1/J2 and the
+- Classification: **`missing-totum-feature`** (confirmed; source-join residuals J1/J2 and the
   note-184 dictionary recorded, J3 recorded as calculus plus missing symbolic log)
 - Assembly program: none written; nothing to run under Ruff/format

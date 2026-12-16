@@ -814,14 +814,14 @@ def encloses(model: Model, xi: tuple[Fraction, Fraction], point: tuple[Fraction,
 
 
 def _ball_of(q: object) -> tuple[int, int]:
-    """A ball that holds a chemlean Quantity with bounds."""
+    """A ball that holds a totum Quantity with bounds."""
     least, most = q.least, q.most  # type: ignore[attr-defined]
     return ball((least + most) / 2, (most - least) / 2)
 
 
 def rotation() -> tuple[tuple[int, int], tuple[int, int]]:
-    """Balls for cos and sin of 2 pi w, with w = (5 + sqrt(5)) / 10, from chemlean's bounds."""
-    from chemlean import cos, digits, pi, quantity, sin, sqrt
+    """Balls for cos and sin of 2 pi w, with w = (5 + sqrt(5)) / 10, from totum's bounds."""
+    from totum import cos, digits, pi, quantity, sin, sqrt
 
     one = quantity("1")
     with digits(60):

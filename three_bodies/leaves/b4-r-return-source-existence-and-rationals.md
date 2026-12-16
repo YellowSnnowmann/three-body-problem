@@ -3,7 +3,7 @@
 Serves node R of `LEAF_B.md` (gap g6-r, residual `r-return-r9`; the "r7 sources" slot of the
 r-return audit). Kind: source reading and reduction, with **two obstructions proved** and one
 hypothesis removed. Files: this note and
-[`b4-r-return-source-existence-and-rationals.chem.py`](b4-r-return-source-existence-and-rationals.chem.py).
+[`b4-r-return-source-existence-and-rationals.totum.py`](b4-r-return-source-existence-and-rationals.totum.py).
 
 **Status: reduced.** The three cited source hypotheses are re-stated exactly (section 2); the
 third, H-null, is now **proved from the second** (Theorem A, section 3) so it is no longer a
@@ -262,7 +262,7 @@ departs at zero speed" is exactly `Z_sec` and stays open.
 
 ## 8. What the program checks, and its sorries
 
-`uv run chemlean b4-r-return-source-existence-and-rationals.chem.py` reports
+`uv run totum b4-r-return-source-existence-and-rationals.totum.py` reports
 `not finished (4 assertions, 9 theorems; resting 3 on sorry)` and prints five lines. It checks,
 in exact arithmetic (no float is used as proof):
 

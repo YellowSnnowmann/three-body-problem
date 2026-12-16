@@ -305,7 +305,7 @@ an error that tends to 0 along one orbit (T'').
 
 ## 6. The program
 
-`r2-g8-o-sitnikov-statement.chem.py`. `uv run chemlean` prints the line in
+`r2-g8-o-sitnikov-statement.totum.py`. `uv run totum` prints the line in
 its `# Prints:` comment and ends "not finished (14 theorems; resting 9 on
 sorry, 7 on assumptions)". The assumptions are the `given` blocks of the
 inequality lemmas. Those lemmas are shown for all real values under their

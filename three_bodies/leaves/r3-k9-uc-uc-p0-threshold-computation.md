@@ -1,7 +1,7 @@
 # r3-k9-uc-uc-p0-threshold-computation: the threshold P0 between U_c-near and U_c-mid
 
 Leaf `r3-k9-uc-uc-p0-threshold-computation` (serves k9-uc, kind computation).
-Program: [r3-k9-uc-uc-p0-threshold-computation.chem.py](r3-k9-uc-uc-p0-threshold-computation.chem.py)
+Program: [r3-k9-uc-uc-p0-threshold-computation.totum.py](r3-k9-uc-uc-p0-threshold-computation.totum.py)
 (6 theorems, 3 `sorry`).
 
 **Status: reduced.** No certified (interval or Taylor-model) integration was done. Every
@@ -26,7 +26,7 @@ slowly with S. The earlier guess "7 < P0 < 9" is too low for this witness.
    is textbook (Heggie 1975, Roy and Haddow 2003). **Not read; nothing rests on it.**
 
 **Sources and read status.** Read in full: r2-g6b-low-spin-plunge-Uc.md (sec 1 to 9) and
-its .chem.py parts 1, 3, 4, 5. Quoted only: ROUND2.md line on U_c. Not read: notes 95,
+its .totum.py parts 1, 3, 4, 5. Quoted only: ROUND2.md line on U_c. Not read: notes 95,
 183 to 187 directly. Interval or Taylor-model ODE methods: textbook, not read, and not used.
 
 ## 1. What was asked, and two problems with the wording
@@ -170,7 +170,7 @@ strengthened to a margin mu >= mu_* > 0, and then P0 <= P0(mu_*).
 * Mid (P > P0(mu)): the first pass has no hit for the witness (float). That does not settle
   the later fate. The parent's U1 remains open.
 
-## 7. Named sorries (3, listed by `uv run chemlean --sorries`)
+## 7. Named sorries (3, listed by `uv run totum --sorries`)
 
 1. `float_scan_is_a_certified_enclosure`: validated integration per cell.
 2. `pmin_threshold_is_unbounded_over_inner_orbits_with_floor`: power-law tail of the

@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-total-doubles-no-row-independence`, under node k5 (tie sign, note 187)
 of [H-ROUND3.md](H-ROUND3.md). Kind: new-math. Program:
-[h4-k5-tie-total-doubles-no-row-independence.chem.py](h4-k5-tie-total-doubles-no-row-independence.chem.py).
+[h4-k5-tie-total-doubles-no-row-independence.totum.py](h4-k5-tie-total-doubles-no-row-independence.totum.py).
 
 **Status: proved-conditional.** The hand proof of the total-doubles statement is complete
 given the five reads of section 10 (ARC, ISO, OBJ, Id, `F = G`). They are reads of the
@@ -121,7 +121,7 @@ Three sibling leaves of this round supply facts the first attempt carried as rea
 them and ran their programs.
 
 * **[h4-k5-tie-frequency-swap](h4-k5-tie-frequency-swap.md)** (status `proved`, no `sorry`;
-  `chemlean` prints `ok (11 theorems; resting 5 on assumptions)`, `--sorries` lists nothing).
+  `totum` prints `ok (11 theorems; resting 5 on assumptions)`, `--sorries` lists nothing).
   It proves from the definitions: `T` is antisymplectic and `G0`-even (its Lemma 1); an
   O(3) rotation is symplectic and fixes `G0` (Lemma 2); `delta` flips T-parity and commutes
   with O(3) (Lemma 3); `delta` is diagonalisable on the clock algebra `A` with integer
@@ -448,17 +448,17 @@ the isometry and the real-arc anisotropy (complex-arc leaf); T-evenness and O(3)
 
 ## 11. Program and checks
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-total-doubles-no-row-independence.chem.py`
+`uv run totum three_bodies/leaves/h4-k5-tie-total-doubles-no-row-independence.totum.py`
 prints
 
     tie total doubling: the swap and O(3)-invariance make the two columns equal
     on every arc in Sigma (real, or complex with nondegenerate span); reality
     makes the plus column real; the sigma-row functions collapse on Sigma, so
     no row independence (join I) is used; only the total form feeds note 187 sec 4
-    three_bodies/leaves/h4-k5-tie-total-doubles-no-row-independence.chem.py: not finished
+    three_bodies/leaves/h4-k5-tie-total-doubles-no-row-independence.totum.py: not finished
     (18 theorems; resting 1 on sorry, 15 on assumptions)
 
-`uv run chemlean --sorries` on the same file lists exactly the five named reads of section 10
+`uv run totum --sorries` on the same file lists exactly the five named reads of section 10
 under `remaining_reads`. `uv run ruff check` on the program prints `All checks passed!`, and
 `uv run ruff format --check` reports it already formatted. The "15 on assumptions" are the
 `given` blocks of the algebra checks, i.e. their hypotheses, not sorries. No float run is
@@ -467,5 +467,5 @@ used; nothing rests on a paper only quoted.
 ## 12. Files
 
 Wrote only `three_bodies/leaves/h4-k5-tie-total-doubles-no-row-independence.md` and
-`three_bodies/leaves/h4-k5-tie-total-doubles-no-row-independence.chem.py`. No round-1/2/3
-leaf, note, chemlean, the main checkout, or another worktree was touched; no commit was made.
+`three_bodies/leaves/h4-k5-tie-total-doubles-no-row-independence.totum.py`. No round-1/2/3
+leaf, note, totum, the main checkout, or another worktree was touched; no commit was made.

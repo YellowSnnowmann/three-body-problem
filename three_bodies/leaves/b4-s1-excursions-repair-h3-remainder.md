@@ -1,7 +1,7 @@
 # b4-s1-excursions-repair-h3-remainder: the H3 averaging remainder for one excursion
 
 Serves node S1 (inner passages during an excursion), group `s1-excursions`. Kind: repair /
-new-math. Program: `b4-s1-excursions-repair-h3-remainder.chem.py` — `uv run chemlean` reports
+new-math. Program: `b4-s1-excursions-repair-h3-remainder.totum.py` — `uv run totum` reports
 `ok (22 theorems; resting 15 on assumptions)`; `--sorries` reports the same, with **no `sorry`**.
 
 **Covers residual `s1-excursions-r3` (H3).**
@@ -247,7 +247,7 @@ identity, no compactness and no Gronwall); and the s1-spin sorry
 integral identity over the flow of an ODE: its proof must (i) take the equations of motion in Jacobi
 variables (J1), (ii) use vector algebra and the fundamental theorem of calculus with one integration
 by parts along the flow (J2-J3), and (iii) use Taylor's theorem with integral remainder and the
-Kepler substitution behind `W1`, `d1` and H1 (J4-J7). chemlean proves polynomial identities and
+Kepler substitution behind `W1`, `d1` and H1 (J4-J7). totum proves polynomial identities and
 rational inequalities over finitely many unknowns; it has no reals beyond the rationals, no vectors,
 no matrices, no integrals or limits, and no term for the flow of an ODE (`exp` and `log` of an
 unknown are not in its language; see its spec). There is no finitely checkable certificate for J1-J3
@@ -269,7 +269,7 @@ are also `proved` with `strict_closed = false`.
 
 ## 8. Files
 
-`three_bodies/leaves/b4-s1-excursions-repair-h3-remainder.chem.py` (runs; 22 theorems, no `sorry`;
+`three_bodies/leaves/b4-s1-excursions-repair-h3-remainder.totum.py` (runs; 22 theorems, no `sorry`;
 resting on 15 assumptions, the scalar `given` boxes). Related: `r2-g1-drift-averaging-remainder-h3`,
 `b4-s1-excursions-repair-source-inputs`, `b4-s1-excursions-sharp-drift-constants`,
 `s1-spin-and-energy-drift-whole-excursion`, `b4-s1-excursions-b4-drift-h3-one-excursion`.

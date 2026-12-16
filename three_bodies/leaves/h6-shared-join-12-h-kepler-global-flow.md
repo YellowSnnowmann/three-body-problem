@@ -17,7 +17,7 @@ the real inner Kepler problem in every dimension `n = 2` or `3`.
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step is shown
 below. There is no `sorry`, no join made only by reading, no open reduction and no missing case. The
 base is the standard ODE theory, elementary calculus and point-set topology of section B, stated
-precisely. Chemlean cannot check a solution of a differential equation on an interval of real times,
+precisely. Totum cannot check a solution of a differential equation on an interval of real times,
 a compactness argument, or a continuity argument, so by [H-CLOSURE](H-CLOSURE.md) the node is barred
 from strict closure exactly as the consumer already records for its own section-10 inputs. The join
 itself is no longer a read join: it is a theorem with a written proof.
@@ -97,8 +97,8 @@ in `n`, `mu`, `E_0`, `L_0` and `K`, so it would serve any other leaf that quotes
 * [H-CLOSURE](H-CLOSURE.md): read for the strict-closure rule and the existing analysis-base bar.
 * [h6-shared-join-13-h-symplectic-pullback-field](h6-shared-join-13-h-symplectic-pullback-field.md):
   the header only, read for the series' status and analysis-base conventions. Not a premise.
-* The companion program [h6-shared-join-12-h-kepler-global-flow.chem.py]
-  (h6-shared-join-12-h-kepler-global-flow.chem.py): read in full.
+* The companion program [h6-shared-join-12-h-kepler-global-flow.totum.py]
+  (h6-shared-join-12-h-kepler-global-flow.totum.py): read in full.
 * No note of this tree and no external paper is used. The standard ODE theory, calculus and topology
   of section B are recalled and stated, not read from any source. No float run is made.
 
@@ -338,23 +338,23 @@ Take the setting of [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-maj
   ([h6-shared-join-7-h-ode-uniqueness](h6-shared-join-7-h-ode-uniqueness.md)), cited, not read.
 * **No open reduction:** the proof is not reduced to another open obligation.
 * **The exact blocker to `strict_closed`:** B1-B5 are analytic and topological and are not checked by
-  chemlean. Chemlean works with exact arithmetic and finite algebraic identities; it has no rule for a
+  totum. Totum works with exact arithmetic and finite algebraic identities; it has no rule for a
   continuous interval of real times, a derivative, an integral, a limit, a maximal existence interval,
   the continuation theorem, or the compactness of a continuous image. This is the same "bar from an
   unshown analysis base" that [H-CLOSURE](H-CLOSURE.md) applies to the k7 clock family and that the
-  consumer records for its own section-10 inputs. No new chemlean rule is *essential* for this task:
+  consumer records for its own section-10 inputs. No new totum rule is *essential* for this task:
   the route chosen is the standard boundedness-plus-continuation proof, and it closes the read join.
-  For completeness, a kernel-checked version would require a genuinely new chemlean rule (a
+  For completeness, a kernel-checked version would require a genuinely new totum rule (a
   differential-equation continuation principle with its part in `certificates.py`, its tests and an
-  ADR); that would be a separate chemlean pull request and is neither proposed nor needed here. This
-  file does not edit chemlean.
+  ADR); that would be a separate totum pull request and is neither proposed nor needed here. This
+  file does not edit totum.
 * **Status:** `proved`, `strict_closed = false`, residual B1-B5 and the absent independent
   second-agent check in this pass.
 
 ## G. The companion program and checks
 
 The companion program
-[h6-shared-join-12-h-kepler-global-flow.chem.py](h6-shared-join-12-h-kepler-global-flow.chem.py)
+[h6-shared-join-12-h-kepler-global-flow.totum.py](h6-shared-join-12-h-kepler-global-flow.totum.py)
 checks only the finite exact scalar algebra of the proof: the radius cap `r <= -mu/E`; the inequality
 (Q); the factorisation and Vieta sum/product of the quadratic; the rationalised lower root, its floor
 `L^2/(2 mu^2)`, its strict positivity and the upper-root cap `mu/A`; the uniform floor and velocity
@@ -364,14 +364,14 @@ no float run.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-12-h-kepler-global-flow.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-12-h-kepler-global-flow.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-12-h-kepler-global-flow.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-12-h-kepler-global-flow.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-12-h-kepler-global-flow.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-12-h-kepler-global-flow.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-12-h-kepler-global-flow.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-12-h-kepler-global-flow.totum.py
 
 Results:
 
-    chemlean:          ok (12 theorems; resting 10 on assumptions)
-    chemlean --sorries: ok (12 theorems; resting 10 on assumptions)   [no sorry listed]
+    totum:          ok (12 theorems; resting 10 on assumptions)
+    totum --sorries: ok (12 theorems; resting 10 on assumptions)   [no sorry listed]
     ruff check:        All checks passed!
     ruff format --check: 1 file already formatted

@@ -4,7 +4,7 @@ Lemma `h4-k5-tie-division-count-rederivation` (kind: computation; tractability 2
 `S_count`, the join on which H-ROUND3 says the note-187 tie sign rests (k5, obligation (1)). It
 serves the repair of [note 187](../notes/187-b-apsidal-reflection.md) sections 3-4 (H772, H773),
 through node H7 (K5 tie sign) of [LEAF_B.md](../../LEAF_B.md). Program:
-[the chemlean file](h4-k5-tie-division-count-rederivation.chem.py). Fourth attempt; it replaces the
+[the totum file](h4-k5-tie-division-count-rederivation.totum.py). Fourth attempt; it replaces the
 third.
 
 **Status: proved-conditional.** `strict_closed = false`. Result: for every listed note-187 row the
@@ -448,11 +448,11 @@ source tables and rules, named in the table above and in sections 5 and 10. No H
 ## 12. Program and checks
 
 ```
-uv run chemlean three_bodies/leaves/h4-k5-tie-division-count-rederivation.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-division-count-rederivation.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-division-count-rederivation.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-division-count-rederivation.totum.py
 ```
 
-- `chemlean` reports: `not finished (19 theorems; resting 2 on sorry)`.
+- `totum` reports: `not finished (19 theorems; resting 2 on sorry)`.
 - `--sorries` lists exactly **NF** (`normal_form_pairing`) and **M** (`mirror_reality_on_sigma`).
   NF is the `sorry` the count rests on; M is the `sorry` for the doubling headline, not for the
   count. No third `sorry` stands for the parity arithmetic: the Fourier/Hansen identity, the
@@ -464,5 +464,5 @@ uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-division-count-rederivat
 - `ruff check` and `ruff format --check` pass on the program.
 
 I did not run the full test suite, `ruff` on the whole repo, or `--sorries` on
-`general_theorem.chem.py` (full-repo checks belong to the final judge). Only the two assigned files
-were written; no round-1/2/3 leaf, chemlean, or other worktree was touched; nothing was committed.
+`general_theorem.totum.py` (full-repo checks belong to the final judge). Only the two assigned files
+were written; no round-1/2/3 leaf, totum, or other worktree was touched; nothing was committed.

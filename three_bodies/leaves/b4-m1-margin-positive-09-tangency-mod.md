@@ -2,7 +2,7 @@
 
 Group `m1-margin`, residual ids **m1-margin-r7** (MOD) and **m1-margin-r8** (TD). Serves node M1
 outside subtree H and the parent `what_is_left_is_open` through node D. Program:
-[b4-m1-margin-positive-09-tangency-mod.chem.py](b4-m1-margin-positive-09-tangency-mod.chem.py)
+[b4-m1-margin-positive-09-tangency-mod.totum.py](b4-m1-margin-positive-09-tangency-mod.totum.py)
 (13 theorems; 5 rest on named sorries, 2 on assumptions; `--sorries` lists the 5).
 
 **Status: proved-conditional for MOD; the rational-T_d existence is proved; TD for the excursion
@@ -21,7 +21,7 @@ what meets M1, is **not** decided: no rational M1 start is exhibited in it and n
 | `c1-a3-failure-set-is-O-P-or-tangency.md` (all) | **read in full.** The definitions of B, O, P, `T_d`, turn, launch, and M1. |
 | `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` (all) | **read in full.** `u_* = c B_min/D` with `c = 275/686`; the failure set is O, P, `T_d`. |
 | `CORE-c1-drift.md` (all) | **read in full.** Defines `T_d^exc` (section 4.1): the part of `T_d` whose gap tends to `d` along excursions; "whether `T_d^exc` meets M1 is unknown". |
-| `b4-m1-margin-positive-01-compact-trichotomy.chem.py` (all) | **read in full.** The turn sandwich `(275/686) B_k <= u R <= (345/343) B_k` and the direction-A step `c B_min <= u R`, `R <= D  =>  u >= c B_min/D`. |
+| `b4-m1-margin-positive-01-compact-trichotomy.totum.py` (all) | **read in full.** The turn sandwich `(275/686) B_k <= u R <= (345/343) B_k` and the direction-A step `c B_min <= u R`, `R <= D  =>  u >= c B_min/D`. |
 | `b4-m1-margin-positive-08-global-turn-m2.md` (all) | **read in full.** The B certificate is a compact forward-invariant set `J` through `x0`; MOD is the effective diameter bound. |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md` | **read.** |
 | Turing 1936, Tarski-Seidenberg, Painleve, ODE texts, GMPS, Chenciner-Montgomery | **quoted, not read.** Named only through the leaves above. Nothing rests on any of them. |
@@ -239,14 +239,14 @@ So TD as posed — decide `T_d^exc ∩ M1` — is **reduced**, not closed.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run ruff check three_bodies/leaves/b4-m1-margin-positive-09-tangency-mod.chem.py
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-09-tangency-mod.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-09-tangency-mod.chem.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-positive-09-tangency-mod.totum.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-09-tangency-mod.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-09-tangency-mod.totum.py
 ```
 
-Results: ruff clean; `chemlean` reports "not finished (13 theorems; resting 5 on sorry, 2 on
+Results: ruff clean; `totum` reports "not finished (13 theorems; resting 5 on sorry, 2 on
 assumptions)"; `--sorries` lists the 5 named inputs above. No false claim; no float run.
-`general_theorem.chem.py` was not touched, so its sorry list is unchanged (not re-run here).
+`general_theorem.totum.py` was not touched, so its sorry list is unchanged (not re-run here).
 
 ## 7. Verdict
 

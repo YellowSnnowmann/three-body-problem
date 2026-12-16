@@ -2,7 +2,7 @@
 
 Lemma `h4-k3-twist-physical-shift-sharpness`, serving the k3 twist core and the H4/H6
 interface. Kind: computation. Program:
-[h4-k3-twist-physical-shift-sharpness.chem.py](h4-k3-twist-physical-shift-sharpness.chem.py).
+[h4-k3-twist-physical-shift-sharpness.totum.py](h4-k3-twist-physical-shift-sharpness.totum.py).
 
 **Status: proved-conditional.** The exact shift identity, the two quadrupole means (re-derived
 here, not quoted), the coefficient of `Theta`, its positivity, the exact twist factor
@@ -336,7 +336,7 @@ U-A. No claim here removes that dependence.
 | **CHG** | `N, zeta, xi` changes `O(p^7 xi^4), O(p^7 xi^4), O(p^7 xi^5)`, with derivatives | note 185 section 2. Read, not rederived. |
 | **N185-3** | slow field in the `psi` clock `C^8`-bounded through `W = 0`; `q0, phi, d psi/d chi` parts `p^4` | note 185 section 3. Read. |
 | **N185-4** | `W = W0 (1 + p^4 W0^2 k)`, `k` `C^8`-bounded | note 185 (4). Read. |
-| **H-LEG** | the Legendre expansion (2.1) | standard, by hand; the coefficients in chemlean |
+| **H-LEG** | the Legendre expansion (2.1) | standard, by hand; the coefficients in totum |
 | **H-MEAN** | the eccentric correction is even in `b`, hence `O(p^4)` | by hand (section 2.3) |
 | **H-FDB** | `||(1+x)^(3/2) - 1||_{C^8} <= C(M) p^4/d` when `||x||_{C^8} <= C p^4/d <= M` | by hand (Faa di Bruno) |
 | **H-DPRIME** | `D'(t) = 1 + O(p^2)` on the band, so `D' in [1/2, 2]` | by hand, from the explicit `D(t)` |
@@ -372,12 +372,12 @@ that without it the split would be `O(p^4/d^2)`.
 ## 10. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-physical-shift-sharpness.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-physical-shift-sharpness.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-physical-shift-sharpness.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-physical-shift-sharpness.totum.py
 ```
 
 Result: `not finished (22 theorems; resting 1 on sorry, 21 on assumptions)`. No theorem fails.
 `--sorries` lists exactly `U-A`, `CHG`, `N185-3`, `N185-4`. `ruff format` was run on the program;
 `ruff check` still reports line-length warnings in the `sorry` strings, as the other leaf programs
-do. The test suite and `general_theorem.chem.py` were not run, as the task said (full-repo checks
+do. The test suite and `general_theorem.totum.py` were not run, as the task said (full-repo checks
 belong to the final judge). No float run; the two exact rational samples are labelled as arithmetic.

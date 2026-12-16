@@ -6,23 +6,23 @@ for a window `W` inside `[0, 2 pi]`,
 
     int_W cos^2 theta |sin theta| dtheta <= 4/3.
 
-Checks: [h5-mech-k7-i10a.chem.py](h5-mech-k7-i10a.chem.py).
+Checks: [h5-mech-k7-i10a.totum.py](h5-mech-k7-i10a.totum.py).
 
 **Status: reduced, not closed.** `strict_closed = false`. The integral statements themselves are
-open. chemlean has no term former for an integral, so no theorem in it can say `int_a^b f`. The
+open. totum has no term former for an integral, so no theorem in it can say `int_a^b f`. The
 program checks the derivative half of FTC (the two sign-split antiderivative identities and the
 seam), the nonnegativity of the integrand, the exact endpoint values of cos and the endpoint
 arithmetic, and the final "part at most whole = 4/3" step. The two statements that need an
 integral are named `sorry`.
 
 **What this leaf does not claim.** The checked facts and the two `sorry`s are not joined by any
-chemlean step; the integral that would join them cannot be written. The two `sorry`s are the
+totum step; the integral that would join them cannot be written. The two `sorry`s are the
 whole integral obligations, not a decomposition of them into checked pieces. This is a tool
 boundary, and the obligation is left open at it.
 
 ## 1. The obligation
 
-Exact statement, from the task and from `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py`
+Exact statement, from the task and from `three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py`
 line 274:
 
 > Where `st >= 0`, `d/dt(-ct^3/3) = ct^2 st = ct^2 |st|`; where `st <= 0`,
@@ -42,14 +42,14 @@ All numbers are exact. No float is used.
 | `negative_half_has_the_stated_primitive` | `st <= 0` gives `change(ct^3/3, rates) = ct^2 |st|` |
 | `the_two_halves_meet_in_derivative_at_the_seam` | `st = 0` gives `change(-ct^3/3) = change(ct^3/3) = ct^2 |st| = 0` (both halves) |
 | `the_integrand_is_not_below_zero` | `ct^2 |st| >= 0` for every `ct`, `st` |
-| `the_endpoint_values_of_cos_are_exact` | `turn(1/2).re = -1` and `turn(0).re = 1`, exact chemlean algebraics |
+| `the_endpoint_values_of_cos_are_exact` | `turn(1/2).re = -1` and `turn(0).re = 1`, exact totum algebraics |
 | `the_primitive_takes_the_endpoint_values` | given `cos pi = -1`, `cos 0 = 1`: `-cos^3 t/3` is `1/3` at `pi` and `-1/3` at `0` |
 | `the_endpoint_difference_is_two_thirds` | given the same values: `1/3 - (-1/3) = 2/3` |
 | `twice_the_half_period_is_four_thirds` | `2 * 2/3 = 4/3` |
 | `a_nonnegative_remainder_leaves_the_part_at_most_the_whole` | `whole = part + rest`, `rest >= 0`, `whole = 4/3` give `part <= 4/3` |
 
 The rates below `change` are `[(st, ct), (ct, -st)]`, that is `st' = ct` and `ct' = -st`.
-`change` is the exact chain rule for a polynomial in unknowns (`src/chemlean/prover.py`); it is
+`change` is the exact chain rule for a polynomial in unknowns (`src/totum/prover.py`); it is
 not a derivative of a function. With `st >= 0`, `abs(st)` is `sqrt(st^2)` and the checker
 rewrites it to `st`; with `st <= 0` it rewrites it to `-st`. The algebra is
 
@@ -61,7 +61,7 @@ algebraic in `ct` and `st` alone, so the hypothesis was removed rather than kept
 theorem now checks both primitives, as its docstring says.
 
 **Endpoint values.** `COS_AT_PI` and `COS_AT_ZERO` are `turn(exact("1/2")).re` and `turn(0).re`,
-which chemlean computes as exact algebraic numbers. `the_endpoint_values_of_cos_are_exact` checks
+which totum computes as exact algebraic numbers. `the_endpoint_values_of_cos_are_exact` checks
 that they equal `-1` and `1` exactly. They are not quoted decimals and not Python `Fraction`s.
 The three endpoint-arithmetic theorems are `show` steps of the prover over unknowns pinned to
 those exact values; they are not comparisons of Python floats. What they rest on, and do not
@@ -73,7 +73,7 @@ complement of the subinterval, and `rest >= 0` is exactly what the integrand's n
 supplies once additivity is available. The earlier bare `part <= whole` did not use the
 nonnegativity at all; this form does.
 
-**Non-vacuity.** Every hypothesis and bound is used. In a scratch copy I asked chemlean for the
+**Non-vacuity.** Every hypothesis and bound is used. In a scratch copy I asked totum for the
 wrong versions and each was refused:
 
 * wrong sign in the positive half: `change(-ct^3/3) = -ct^2 st` under `st >= 0` — refused
@@ -100,7 +100,7 @@ symbols, with
    `|sin(2 pi - t)| = |sin t|`.
 
 This is item 1 of section 6 of [MECHANICAL-PROGRESS.md](MECHANICAL-PROGRESS.md), the single
-blocker of the lifted branch. Chemlean provably has none of it: `change` differentiates a
+blocker of the lifted branch. Totum provably has none of it: `change` differentiates a
 formula but cannot form an integral, and `certificates.py` has no integral step. The source
 proof [no-integral-rule](h4-k7-clock-no-integral-rule.md) records the same boundary.
 
@@ -112,7 +112,7 @@ needs, and each stands for the whole of its statement:
 | `sorry_full_period_integral_of_cos_squared_times_abs_sin` | `int_0^{2 pi} cos^2 t |sin t| dt = 4/3` | substitution `t -> 2 pi - t`, FTC2 on `[0, pi]`, then the checked endpoint arithmetic |
 | `sorry_subinterval_integral_is_at_most_four_thirds` | `int_a^b cos^2 t |sin t| dt <= 4/3` for `0 <= a <= b <= 2 pi` | additivity, monotonicity for the nonnegative integrand, then the checked `part <= whole = 4/3` step |
 
-No chemlean step connects the derivative identities or the endpoint arithmetic to these two
+No totum step connects the derivative identities or the endpoint arithmetic to these two
 statements, because the integral in the connection cannot be written. The checked content is
 necessary support for a future certificate and is not a substitute for it. Neither `sorry` is a
 weakened form of its obligation, and nothing in the three-body argument is weakened: the
@@ -120,10 +120,10 @@ consuming bound is still `<= 4/3`.
 
 ## 4. Joins by reading
 
-These are the joins that no program checks. They are also listed at the top of the `.chem.py`.
+These are the joins that no program checks. They are also listed at the top of the `.totum.py`.
 
 * **J1 (the identification).** `st` and `ct` are `sin t` and `cos t`, and the declared rates
-  `st' = ct`, `ct' = -st` are their derivatives. This is K7-A15. Chemlean's `sin` and `cos`
+  `st' = ct`, `ct' = -st` are their derivatives. This is K7-A15. Totum's `sin` and `cos`
   carry error bounds and cannot appear in an exact symbolic identity, so the link from the
   functions to the unknowns is by reading, not by the prover. What is machine-checked is the
   exact algebraic consequence of those rates.
@@ -133,28 +133,28 @@ These are the joins that no program checks. They are also listed at the top of t
   gap, but it is still a join and is not checked by the program.
 * **J3 (the turn values).** `turn(q).re` is `cos(2*pi*q)` — the exact-amplitude reading of
   K7-A15. So `turn(1/2).re` is `cos pi` and `turn(0).re` is `cos 0`. The values `-1` and `1`
-  are computed exactly by chemlean; that they are the cosine is the reading.
+  are computed exactly by totum; that they are the cosine is the reading.
 * **J4 (the missing dependency, not a join).** The definite-integral certificate of section 3.
   It is missing from the prover. It is named as two `sorry`s, not assumed as an axiom and not
   hidden in a hypothesis.
 
 ## 5. Sources, and what was read
 
-* [h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) line 274 and
+* [h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) line 274 and
   [h4-k7-clock-lifted-hit.md](h4-k7-clock-lifted-hit.md) sections 6.3a-6.3b: **read**. The
   `sorry` and the use of `<= 4/3` in (6.3b) are from there. The `.md` quotes the bound and does
   not prove it.
 * [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) row K7-I10 and section 3.4 of
   [MECHANICAL-PROGRESS.md](MECHANICAL-PROGRESS.md): **read**. They give the exact statement and
   the classification `NONE: no integral construct`.
-* [h5-mech-k7-a15.chem.py](h5-mech-k7-a15.chem.py): **read** for the exact `turn` fragment and
+* [h5-mech-k7-a15.totum.py](h5-mech-k7-a15.totum.py): **read** for the exact `turn` fragment and
   the reading that `turn(q).re` is the cosine. The endpoint values here use that fragment.
-* [h5-k7-correlation-bound.chem.py](h5-k7-correlation-bound.chem.py): **read**. It consumes I10
+* [h5-k7-correlation-bound.totum.py](h5-k7-correlation-bound.totum.py): **read**. It consumes I10
   in the arithmetic of the sharp bound; it does not prove I10.
-* `chemlean/docs/specs/language.md` (the `change` rule, `sin`/`cos` error bounds, `sorry`,
+* `totum/docs/specs/language.md` (the `change` rule, `sin`/`cos` error bounds, `sorry`,
   `given`/`show`, exact amplitudes): **read**.
-* `chemlean/src/chemlean/prover.py` (`change`, `Unknown.__abs__`, `square_root`, `show`) and
-  `chemlean/src/chemlean/turns.py` (`turn`, `Algebraic`): **read**, to confirm that `change` is
+* `totum/src/totum/prover.py` (`change`, `Unknown.__abs__`, `square_root`, `show`) and
+  `totum/src/totum/turns.py` (`turn`, `Algebraic`): **read**, to confirm that `change` is
   a chain rule, that `abs(st)` is `sqrt(st^2)`, that `turn(q).re` is an exact algebraic, and
   that `show` of an already-evaluated bool is only a passthrough — which is why the endpoint
   arithmetic is stated over unknowns rather than over evaluated bools.
@@ -163,16 +163,16 @@ These are the joins that no program checks. They are also listed at the top of t
 ## 6. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k7-i10a.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i10a.totum.py
 # not finished (11 theorems; resting 2 on sorry, 7 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i10a.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i10a.totum.py
 # lists exactly the two sorries named in section 3
 
-uv run ruff check three_bodies/leaves/h5-mech-k7-i10a.chem.py
+uv run ruff check three_bodies/leaves/h5-mech-k7-i10a.totum.py
 # All checks passed!
 
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-i10a.chem.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-i10a.totum.py
 # 1 file already formatted
 ```
 

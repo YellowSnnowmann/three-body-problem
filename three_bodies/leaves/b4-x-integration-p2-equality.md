@@ -19,7 +19,7 @@ certificates on `Z`) is **not** proved here. What is proved:
   is about, and l3's `N* <= 8` reading fails on that family. The first-rung estimate is unaffected,
   because it never assumed a uniform order.
 
-Program: [the checks](b4-x-integration-p2-equality.chem.py) (21 theorems, 1 named sorry: NF_1;
+Program: [the checks](b4-x-integration-p2-equality.totum.py) (21 theorems, 1 named sorry: NF_1;
 5 resting on assumptions).
 
 ## Joins by reading, and sources
@@ -140,7 +140,7 @@ index above 4 is 6.
 
 ## 3. What the program checks by exact arithmetic
 
-`uv run chemlean three_bodies/leaves/b4-x-integration-p2-equality.chem.py`: 21 theorems, none
+`uv run totum three_bodies/leaves/b4-x-integration-p2-equality.totum.py`: 21 theorems, none
 false, **1 resting on sorry** (NF_1) and 5 on assumptions. `--sorries` lists exactly
 `the_first_order_normal_form_bounds_the_remainder` (NF_1). Checked without sorry: the energy
 identity `F' = 2 V.T`; the coupling ratio `m3 mu/mu_out = K mu/m`; the quadrupole-to-`d_4` algebra;
@@ -283,5 +283,5 @@ Six unshown items:
    l3's (C) can be restored on `K`.
 4. **J6.** A computable modulus of `v*` in `d`, to carry FR1's constant to the later crossings GL.
 
-Not run, as instructed: ruff, pytest, `general_theorem.chem.py --sorries` (the full suite is the
+Not run, as instructed: ruff, pytest, `general_theorem.totum.py --sorries` (the full suite is the
 final judge's).

@@ -3,7 +3,7 @@
 Group x-integration, cross-node assembly. Residual ids **x-integration-r12** (c1 drift carry),
 **-r37** (turn-margin / m2 sandwich), **-r41** (exit section), **-r54** (circular launch and
 re-entry), **-r55** (no summable loss), **-r59** (turn-margin feed), **-r60** (note-107 gate).
-Program: [b4-x-integration-reentry-launch.chem.py](b4-x-integration-reentry-launch.chem.py).
+Program: [b4-x-integration-reentry-launch.totum.py](b4-x-integration-reentry-launch.totum.py).
 
 **Status: reduced.** The finite part of the certificate — the exit engine on one leg, the
 routing of the next-launch pair, the bounded-window admission test, the C^k re-entry map and
@@ -327,15 +327,15 @@ one.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-x-integration-reentry-launch.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-reentry-launch.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-reentry-launch.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-reentry-launch.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-reentry-launch.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-reentry-launch.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-reentry-launch.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-reentry-launch.totum.py
 ```
 
 Results:
 
-* `chemlean`: `not finished (25 theorems; resting 8 on sorry, 5 on assumptions)`, exit 0. The 5
+* `totum`: `not finished (25 theorems; resting 8 on sorry, 5 on assumptions)`, exit 0. The 5
   "on assumptions" are the conditional scalar theorems that take their hypotheses as `given`
   (the clearance factor, the non-summability, the pole-order comparison, the assembled
   conjunction). No false theorem.
@@ -345,7 +345,7 @@ Results:
   normal-axis arc, `104/441`, the pinch, the zero-density samples) rest on nothing but their own
   numbers.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-* `--sorries` on `general_theorem.chem.py` was **not** run: no chemlean file and no old leaf was
+* `--sorries` on `general_theorem.totum.py` was **not** run: no totum file and no old leaf was
   edited, and the full suite belongs to the final judge.
 
 ## 12. Residual ids covered

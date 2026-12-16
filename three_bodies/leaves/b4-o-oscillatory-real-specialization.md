@@ -4,9 +4,9 @@ The O group of `LEAF_B.md` (nodes O1, O2, O3). Inventory residuals covered: **o-
 (a rational start with `Osc`), **o-oscillatory-r2** (`W2`, a rational level), **o-oscillatory-r21**
 (the note-182 arithmetic approximations), **o-oscillatory-r44** (a rational `x0` in `Omega(P)`).
 
-Program: [b4-o-oscillatory-real-specialization.chem.py](b4-o-oscillatory-real-specialization.chem.py).
-`uv run chemlean` on it reports `not finished (17 theorems; resting 10 on sorry, 7 on assumptions)`.
-`uv run chemlean --sorries` lists the ten named `sorry`s in section 9. Ruff passes.
+Program: [b4-o-oscillatory-real-specialization.totum.py](b4-o-oscillatory-real-specialization.totum.py).
+`uv run totum` on it reports `not finished (17 theorems; resting 10 on sorry, 7 on assumptions)`.
+`uv run totum --sorries` lists the ten named `sorry`s in section 9. Ruff passes.
 It checks only the exact arithmetic of the reduction; the dynamics is by hand.
 
 Status: **reduced.** The lemma is not proved and not refuted. The task's stated strategy — fix the
@@ -293,15 +293,15 @@ decidable; that the level-interval openness is proved (it is a hand condition on
 ## 10. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-real-specialization.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-real-specialization.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-real-specialization.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-real-specialization.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-real-specialization.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-real-specialization.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-real-specialization.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-real-specialization.totum.py
 ```
 
-Results: `chemlean` -> `not finished (17 theorems; resting 10 on sorry, 7 on assumptions)`, exit 0;
+Results: `totum` -> `not finished (17 theorems; resting 10 on sorry, 7 on assumptions)`, exit 0;
 `--sorries` lists the eight named `sorry`s above (ten theorems rest on them counting the wrappers);
-`ruff check` and `ruff format --check` pass. No change to `general_theorem.chem.py`; no repository
+`ruff check` and `ruff format --check` pass. No change to `general_theorem.totum.py`; no repository
 `sorry` is discharged. No float run.
 
 ## 11. Verdict
@@ -315,5 +315,5 @@ fixed point are open and obstructed in their all-rational form by note 45's diam
 height/degree route (note 182, note 45 section 5) is an exclusion only, with ineffective thresholds
 and missing later-crossing hypotheses. The lemma reduces to one sharp new-math core, `CORE-X`:
 a positive structural construction placing a specific rational point on the verified oscillatory set.
-No node O1, O2 or O3 is closed. No step of the reduction is a new rule of proof, so no chemlean
+No node O1, O2 or O3 is closed. No step of the reduction is a new rule of proof, so no totum
 change is needed.

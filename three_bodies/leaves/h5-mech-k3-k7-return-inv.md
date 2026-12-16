@@ -122,7 +122,7 @@ denominator of `r/(l - 8 lam r)` by `l^2 = rho`:
 
 `the_two_forms_agree` checks this identity with `using=[rho - l^2, u - rho r]`; the program then
 states the bound directly in the `u` form. The notation `rho^{3/2}` is written `l^3` because
-chemlean has no exact symbolic power `3/2` of an unknown; the identity above is the translation.
+totum has no exact symbolic power `3/2` of an unknown; the identity above is the translation.
 
 ### 4.6 `dt/dtheta` (`dtdtheta_bound_u_form`)
 
@@ -141,7 +141,7 @@ The program checks, for symbolic unknowns with exact rational coefficients:
 * `dtdtheta_bound_u_form`: the `dt/dtheta` form, with `d theta' = 1`;
 * `literal_wording_needs_a_bound_on_r`: the exact counterexample of section 2.
 
-All of these are `show` steps in chemlean's own prover; every number is `exact`. There is no
+All of these are `show` steps in totum's own prover; every number is `exact`. There is no
 `sorry`, and `--sorries` lists nothing.
 
 **Supplied as given (the stated dependency), not proved here:**
@@ -185,12 +185,12 @@ supplies, the program reports the theorems as resting on assumptions; that is th
 In `worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k3-k7-return-inv.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-k7-return-inv.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k3-k7-return-inv.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-return-inv.chem.py
+uv run totum three_bodies/leaves/h5-mech-k3-k7-return-inv.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k3-k7-return-inv.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k3-k7-return-inv.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-return-inv.totum.py
 ```
 
-`chemlean` prints `h5-mech-k3-k7-return-inv: 1/theta' <= u/(rho^{3/2} - 8 lam u) in the [0,7]
+`totum` prints `h5-mech-k3-k7-return-inv: 1/theta' <= u/(rho^{3/2} - 8 lam u) in the [0,7]
 setting; the literal wording without r <= 2.04 is refuted by an exact counterexample` and
 `ok (8 theorems; resting 7 on assumptions)`. `--sorries` lists no sorry. `ruff` and format pass.

@@ -4,8 +4,8 @@ Status: **proved** as a hand proof. The proof body below is complete: it derives
 inputs, proves the first-exit bootstrap, the Sundman clock and its inverse, Duhamel, the two
 integrations over a turn, the polar-angle minimum, the reverse-time step, the d-based
 contrapositive, the note-95 anchor conversion, and the physical periapsis and spin inequalities
-with every case. Program: [h4-k7-clock-direct-anchor-conversion.chem.py](h4-k7-clock-direct-anchor-conversion.chem.py);
-`uv run chemlean` reports it clean and `--sorries` is empty (chemlean has no integrals or
+with every case. Program: [h4-k7-clock-direct-anchor-conversion.totum.py](h4-k7-clock-direct-anchor-conversion.totum.py);
+`uv run totum` reports it clean and `--sorries` is empty (totum has no integrals or
 derivatives, so the program carries only the scalar glue).
 
 This leaf discharges the sole named anchor sorry of
@@ -321,7 +321,7 @@ The program checks `2 * (31416/10000) * (1 + 392/10000) < 653/100` exactly.
 
 ## 11. Checks and verdict
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-direct-anchor-conversion.chem.py`: clean (no
+`uv run totum three_bodies/leaves/h4-k7-clock-direct-anchor-conversion.totum.py`: clean (no
 `sorry`, no failing theorem), `--sorries` empty (run in sections 3 and 6 of this leaf's creation;
 transcript in the parent handoff). The program checks every scalar step named in the proof above:
 the forcing arithmetic, the time bound, the minimum, (3'), `theta = 157 a lam`, the axis floor
@@ -336,7 +336,7 @@ second-agent check of the whole argument, which has not been made. All the older
 (`sibling_hit_test_star_in_axis_units`, `clock_and_duhamel`, the continuation assembly) are replaced
 by proved steps here.
 
-Reproduce: `uv run chemlean three_bodies/leaves/h4-k7-clock-direct-anchor-conversion.chem.py` and the
+Reproduce: `uv run totum three_bodies/leaves/h4-k7-clock-direct-anchor-conversion.totum.py` and the
 same with `--sorries`. `uv run ruff check` and `ruff format --check` pass on the program (run on
 this file only, as instructed). Not run: the full-repo test suite and the full-repo checks, which
 belong to the final judge.

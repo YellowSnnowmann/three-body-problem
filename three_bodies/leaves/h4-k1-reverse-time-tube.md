@@ -3,7 +3,7 @@
 Leaf `h4-k1-reverse-time-tube`. Kind: reduction (a repair of hypothesis S of the d-free
 induction). Serves `r3-k1-data-d-free-induction-constants` and, through it,
 `r2-g1-h21-induction-and-p-analyticity`. Program:
-[h4-k1-reverse-time-tube.chem.py](h4-k1-reverse-time-tube.chem.py).
+[h4-k1-reverse-time-tube.totum.py](h4-k1-reverse-time-tube.totum.py).
 
 **Status: proved-conditional.** The two implications below (S1 and the saturated S2) are
 proved by hand from one analytic input, the Gronwall Lipschitz bound of the saturated-tube
@@ -305,7 +305,7 @@ not claim the parent closed.
 
 ## 9. What the program checks
 
-`uv run chemlean three_bodies/leaves/h4-k1-reverse-time-tube.chem.py` passes; `--sorries`
+`uv run totum three_bodies/leaves/h4-k1-reverse-time-tube.totum.py` passes; `--sorries`
 reports "not finished (8 theorems; resting 1 on sorry)" and lists the three antecedents of
 section 8 (LIP including its two-point form, group law/period, `K_in` facts). The program
 evaluates the scalar identities on **finite rational grids** (`ai, bi` ranges), so it is a spot

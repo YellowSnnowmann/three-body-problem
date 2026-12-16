@@ -287,7 +287,7 @@ of section 7.
 
 ## 7. What is open, as named sorries
 
-`uv run chemlean --sorries three_bodies/leaves/m1o-equal-mass-circular-launch.chem.py` lists
+`uv run totum --sorries three_bodies/leaves/m1o-equal-mass-circular-launch.totum.py` lists
 six gaps. Every other theorem is an exact check and passes: 24 theorems, 6 resting on sorry,
 none false.
 
@@ -323,6 +323,6 @@ used, and it is sharp in this sense.
 
 ## 8. Float runs and checks
 
-No float run was made. The only checks run were `uv run chemlean` and `--sorries` on this
+No float run was made. The only checks run were `uv run totum` and `--sorries` on this
 program. Per the user's instruction, I did not run ruff, pytest or `--sorries` on
-`general_theorem.chem.py`.
+`general_theorem.totum.py`.

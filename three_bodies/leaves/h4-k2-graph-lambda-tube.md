@@ -2,7 +2,7 @@
 
 Lemma `h4-k2-graph-lambda-tube`, kind new-math. It serves
 [r3-k2-graph-nf-chart-bounds-uniform-in-d](r3-k2-graph-nf-chart-bounds-uniform-in-d.md).
-Program: [h4-k2-graph-lambda-tube.chem.py](h4-k2-graph-lambda-tube.chem.py).
+Program: [h4-k2-graph-lambda-tube.totum.py](h4-k2-graph-lambda-tube.totum.py).
 
 **Status: proved-conditional; strict closure is false.** The old FT hypothesis is proved below on
 the **star-shaped** tube of section 0. The previous draft tried to obtain the full polydisc by
@@ -289,8 +289,8 @@ closure and not a replacement of the target by `d>=p^s`.
 
 Run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-lambda-tube.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-lambda-tube.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-lambda-tube.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-lambda-tube.totum.py
 
 The program checks the scalar tube and `f/Ghat` arithmetic, the exact inner equinoctial formula,
 the determinant `D`, and the rational separation identities. It does not pretend to formalize

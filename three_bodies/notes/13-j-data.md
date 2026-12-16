@@ -1,6 +1,6 @@
 # 13. A data search for what a J could be made of: a library of 459 numbers, and what failed where
 
-**The question.** Leaf B of `the_end_state.chem.py` asks for a set J of states at the turns of the far
+**The question.** Leaf B of `the_end_state.totum.py` asks for a set J of states at the turns of the far
 body that the motion carries from turn to turn, for ever, and on which the pair that the far body left
 keeps back a margin. Note 8 tried a handful of candidates (pair spin, u, v, R, linear mixes, bands).
 This note does the search properly: many more numbers, runs of many starts that stay, leave, or are
@@ -27,7 +27,7 @@ still open, and tests that a finite run can judge.
 - **A sharper test for a J.** A J holds no turn of a start that leaves (section 1). So a J has to
   tell the *early* turns of a start that will leave from those of one that stays. Every number here
   fails on that, at 5% of leaver turns above c, except where the controls were made to differ.
-- **Nothing here says that a start stays.** B is a `sorry` for each candidate in `j_data.chem.py`.
+- **Nothing here says that a start stays.** B is a `sorry` for each candidate in `j_data.totum.py`.
 
 Tags as in notes 7 to 12: **proved** (by the program, up to what it says it rests on), **mine** (my own
 step in words), **textbook**, **float** (a float run, with no bound, a guess), **record** (a number in
@@ -156,7 +156,7 @@ show the far body going: the outer orbit widens (R, a_out rise, the action ratio
 size of 0.3 to 0.4 against the calm starts. There is no precursor that is not the departure itself.
 **The pair energy u does not move before a leave** (median drift 0.0 to 0.1 of its spread).
 
-### 4.5 Exact, on the harness (`exact_judgement.csv`, and `j_data.chem.py`)
+### 4.5 Exact, on the harness (`exact_judgement.csv`, and `j_data.totum.py`)
 
 The numbers that `what_could_be_kept_map.py` bounds exactly are u, v, R, r, and so R / r, u R / r,
 u / (1 + v), each with its sign. A J = {g >= c} that holds all 45 turns of the mirror has c at most
@@ -226,8 +226,8 @@ which a step error would not give, but **nothing here is a bound**.
 ## 9. Files and how to reproduce
 
 `j_data_run.py` (stepper and the library), `j_data_score.py` (statistics), `j_data_map.py` (plan, run,
-score, separate, combine, precursor, drift, witness, survivors, harness, and `all`), `j_data.chem.py`
+score, separate, combine, precursor, drift, witness, survivors, harness, and `all`), `j_data.totum.py`
 (what is claimed), `data/j_data/` (the tables, each under 2 MB). The float runs are in
 `scratch/turns/` (not kept), made by `uv run python examples/three_bodies/j_data_map.py run
 --jobs 16`, and the tables by `... all`. The exact judging
-is quick: `uv run chemlean examples/three_bodies/j_data.chem.py`.
+is quick: `uv run totum examples/three_bodies/j_data.totum.py`.

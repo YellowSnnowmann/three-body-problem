@@ -20,7 +20,7 @@ I read notes 126, [127](127-b-even-residue.md),
 [177](177-b-axis-log.md) and [179](179-b-axis-trace.md).
 No new outside sources are used. The derivation, arithmetic
 and joins to those arguments are by hand.
-[Chemlean](../b_axis_parabola.chem.py) checks the velocity
+[Totum](../b_axis_parabola.totum.py) checks the velocity
 identity, the fourth-power coefficient and determinants.
 
 ## 1. The extra velocity term

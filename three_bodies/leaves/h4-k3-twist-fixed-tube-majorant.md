@@ -1,7 +1,7 @@
 # h4-k3-twist-fixed-tube-majorant: the fixed-tube Kepler/Lie majorants (NF-MAJORANT)
 
 Lemma `h4-k3-twist-fixed-tube-majorant` (serves `k3-twist`, kind new-math, tractability 4/5).
-Checks: [h4-k3-twist-fixed-tube-majorant.chem.py](h4-k3-twist-fixed-tube-majorant.chem.py).
+Checks: [h4-k3-twist-fixed-tube-majorant.totum.py](h4-k3-twist-fixed-tube-majorant.totum.py).
 
 **Status: proved; not strictly closed.** This file proves, self-containedly, the analytic input that
 [h4-k3-twist-mixed-flow-divided-root](h4-k3-twist-mixed-flow-divided-root.md) reads as
@@ -472,7 +472,7 @@ bounds, the pullback estimate, the `p,d`-independence) is proved in sections 1, 
   [H-ROUND3](H-ROUND3.md) a node is closed only with no `sorry`, no read join, no open reduction, no
   missing case, **and** no bar from an unshown analysis base. The fifth-pass review finds the first
   four; the bar is the last. The proof is a *hand* argument over the standard analysis of section 10
-  (ODE flow, sup norms, Cauchy, Weierstrass, contraction), which chemlean cannot check — exactly as
+  (ODE flow, sup norms, Cauchy, Weierstrass, contraction), which totum cannot check — exactly as
   H-CLOSURE bars the k7 clock family ("a complete hand proof barred from closure only by the analysis
   base"). The statement also keeps the section-9 scope caveat (no `p`-powers of the tail). So
   `strict_closed` is left false. A reader should still verify (E), the Lemma-4.1 tube and `C_k`, the
@@ -481,13 +481,13 @@ bounds, the pullback estimate, the `p,d`-independence) is proved in sections 1, 
 
 ## 12. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.chem.py
+    uv run totum three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.totum.py
 
 Exact results (this pass):
 
-    three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.chem.py: ok (25 theorems; resting 1 on assumptions)
-    three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.chem.py: ok (25 theorems; resting 1 on assumptions)   [--sorries]
+    three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.totum.py: ok (25 theorems; resting 1 on assumptions)
+    three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.totum.py: ok (25 theorems; resting 1 on assumptions)   [--sorries]
 
 `--sorries` lists no `sorry`. The one theorem "resting on assumptions" is
 `the_primitive_field_bound_survives_the_product_term`, whose `given` are the genuine hypotheses
@@ -496,5 +496,5 @@ theorems (the corrected product rule, the corrected primitive bound, the inverse
 and, this pass, the Cauchy-radius/displacement fit of Lemma 8.1). It checks scalar and
 symbolic-differentiation identities only, not the ODE or complex analysis; those are the hand proof.
 `uv run ruff check` and `uv run ruff format --check` on the program both pass. No float run, full
-test suite or `general_theorem.chem.py --sorries` run is made here; those full-repo checks belong to
+test suite or `general_theorem.totum.py --sorries` run is made here; those full-repo checks belong to
 the final judge. Only owned files were written (this round the `.md`; the program is unchanged).

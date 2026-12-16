@@ -7,7 +7,7 @@ standard fact (section 4). The boundary case is left as a named open join.
 
 ## Joins made by reading, and sources
 
-- J1. Whole argument is a hand proof. The `.chem.py` checks only toy
+- J1. Whole argument is a hand proof. The `.totum.py` checks only toy
   rational tests, and holds three named sorries.
 - J2. Validated Taylor-model integration (Lohner; Makino and Berz; Tucker).
   From memory, **not read**. Used only as the statement in section 4.
@@ -21,7 +21,7 @@ standard fact (section 4). The boundary case is left as a named open join.
   used either (section 5 says why).
 - Read: `LEAF_B.md` (rows A, S1, S2, M1, T2); `a5` and `a6` markdown.
   Only grepped: `notes/108-b-tail-work.md` (the line about divergent
-  absolute sums). **Not read** for this leaf: `b_anypair.chem.py`,
+  absolute sums). **Not read** for this leaf: `b_anypair.totum.py`,
   `b_anypair_exact.py`, note 180. Nothing rests on them.
 
 ## 1. Statement made precise

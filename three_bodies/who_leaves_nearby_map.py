@@ -2,7 +2,7 @@
 
 The starts are those that two hours did not settle (`data/any_start_longer.csv`).
 
-Leaf B of `the_end_state.chem.py` asks for a set J of states, with the start in it, that the motion
+Leaf B of `the_end_state.totum.py` asks for a set J of states, with the start in it, that the motion
 never leaves. One way to have one is a region round the start. This asks how large such a region
 could be: if an exact start within `delta` of the drawn one leaves or hits, no J holds the whole
 box of half-width `delta` round the drawn start.
@@ -22,7 +22,7 @@ It works in two parts, and only the second proves anything.
    `data/who_leaves_nearby/guesses.csv`.
 2. `--prove`: the neighbours that were guessed to end soonest are asked of
    `any_start.what_happens_to(rows, size, first=True)`, which follows them with exact bounds. Its
-   `leaves` and `hit` are proved, up to what `any_start.chem.py` and `general_theorem.chem.py` say
+   `leaves` and `hit` are proved, up to what `any_start.totum.py` and `general_theorem.totum.py` say
    they rest on. With `first` a `leaves` says who leaves, unless two hit later, and either way the
    neighbour does not stay with no hit. Rows go to `data/who_leaves_nearby.csv`, and the exact
    numbers of each neighbour that was proved to `data/who_leaves_nearby/witnesses.csv`.

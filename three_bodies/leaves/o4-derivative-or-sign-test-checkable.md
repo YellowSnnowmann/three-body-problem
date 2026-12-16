@@ -7,7 +7,7 @@ statement as posed needs three corrections (section 1).
 
 - **Sources read.** `notes/143-b-infinite-matches.md` (all, sections 1 to 7). `notes/142-b-safe-matches.md`
   (lines 1 to 112: section 1, the fixed integrals and the charts). `notes/39-b-reentry.md` (lines 1 to 140:
-  sections 1 and 2, the definition of beta and estimate 1). chemlean `docs/specs/language.md` (read).
+  sections 1 and 2, the definition of beta and estimate 1). totum `docs/specs/language.md` (read).
 - **Sources not read.** `notes/38-b-critical-time.md`, `notes/92-b-return-graph.md`: only cited. Nothing here
   rests on them beyond what note 143 and 142 say of them.
 - **No outside source** was used. Validated numerics (Picard, Taylor models, interval Newton) are
@@ -210,7 +210,7 @@ Every positive value of g itself needs a lower bound of beta at a state, again f
 - **Proved here (by hand, section 3):** the reduction of clearance, transversality, pericentre and
   the derivative hypothesis to finitely many rational interval operations plus `Lam`, given
   validated-flow soundness (J1) and the duality (J3).
-- **Proved exactly (chemlean):** the checker logic on made-up data (accept, refuse at a floor equal
+- **Proved exactly (totum):** the checker logic on made-up data (accept, refuse at a floor equal
   to the gap bound, refuse a zero-crossing interval, refuse a tangent pair), the two-dimensional
   duality identity, rotation invariance of gaps, angular momentum and the area form, and the
   repetition of the pairing under exact rotations.
@@ -222,6 +222,6 @@ Every positive value of g itself needs a lower bound of beta at a state, again f
    rational box around `d(1 - x^2/2)`.
 2. A program that validates the real three-body flow and variational equation on one passage
    (J1), producing T1 to T4 for one explicit transition.
-3. The duality of note 143 section 2 in dimension n, as a chemlean theorem (J3).
+3. The duality of note 143 section 2 in dimension n, as a totum theorem (J3).
 4. Exact matching `P(q) = R p` by a Krawczyk box (J4).
 5. A strict local minimum with `g'(theta0) = 0`: an exact structural reason (S2).

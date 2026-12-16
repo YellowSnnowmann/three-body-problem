@@ -3,8 +3,8 @@
 Nodes **R** and **M0** of [LEAF_B.md](../../LEAF_B.md). Residual ids **r-return-r13**
 (forward-invariant Y) and **r-return-r18** (finitely specified J). Kind: new math, and a
 correction of a reduction. Program:
-[b4-r-return-invariant-set-and-pivot-p.chem.py](b4-r-return-invariant-set-and-pivot-p.chem.py)
-(`uv run chemlean`: 31 theorems; `--sorries`: 6 named steps).
+[b4-r-return-invariant-set-and-pivot-p.totum.py](b4-r-return-invariant-set-and-pivot-p.totum.py)
+(`uv run totum`: 31 theorems; `--sorries`: 6 named steps).
 
 **Status: reduced, with the pivot corrected.** The earlier version of this leaf (and the sibling
 [b4-r-return-finite-tail-certificate](b4-r-return-finite-tail-certificate.md)) reduced the lemma
@@ -45,7 +45,7 @@ No rational start's fate is decided by this leaf.
 | [r2-g4-ledger-K5](r2-g4-ledger-K5-invariant-set-closure-decidable.md) (all) | **read**. Proposition N (no robust enclosure trap), Corollary N3. |
 | [c5-s2tail-C5-a](c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.md) (all) | **read**. `M(Q)` dense up to Meyer; `int R ≠ ∅ ⟹ R(Q)\Fam ≠ ∅`; the explicit rational `x0`; Thm 5 (closed nowhere-dense sets with no rational point). |
 | [c5-s2tail-C3](c5-s2tail-C3-lower-dimensional-semialgebraic-invariant-sets.md) (via the pivot) | **read**. C3\*; the families and dimensions. |
-| `LEAF_B.md`, `CONTINUE.md`, `B-NONH-AUDIT.md` (r-return section), `the_end_state.chem.py` (J statements) | **read**. The tree, the residual index r13/r18, the object of M0. |
+| `LEAF_B.md`, `CONTINUE.md`, `B-NONH-AUDIT.md` (r-return section), `the_end_state.totum.py` (J statements) | **read**. The tree, the residual index r13/r18, the object of M0. |
 | Moeckel 2025; Herman ICM 1998; Bochnak-Coste-Roy; Painlevé; Liouville; Chenciner-Montgomery; Lagrange (equilateral CC) | **quoted, not read.** Named only where the C-leaves name them; a named `sorry` where load-bearing. |
 
 No float run is used in this leaf's checks. Every number the program checks is exact
@@ -288,10 +288,10 @@ component; Step Z; Kepler), **J6-J7** (rational vertices; families invariant bot
 ## 12. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-invariant-set-and-pivot-p.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-invariant-set-and-pivot-p.chem.py
-uv run ruff check three_bodies/leaves/b4-r-return-invariant-set-and-pivot-p.chem.py --output-format=concise
-uv run ruff format --check three_bodies/leaves/b4-r-return-invariant-set-and-pivot-p.chem.py
+uv run totum three_bodies/leaves/b4-r-return-invariant-set-and-pivot-p.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-invariant-set-and-pivot-p.totum.py
+uv run ruff check three_bodies/leaves/b4-r-return-invariant-set-and-pivot-p.totum.py --output-format=concise
+uv run ruff format --check three_bodies/leaves/b4-r-return-invariant-set-and-pivot-p.totum.py
 ```
 
 The first prints
@@ -307,7 +307,7 @@ class C' can serve, and C' is unvalidated.
 
 The second lists the six named steps above (the other "on sorry" are the theorems that call
 them). `ruff check` passes; `ruff format --check` reports the file already formatted. Not run:
-pytest, ruff on the whole tree, `--sorries` on `general_theorem.chem.py` (as instructed for this
+pytest, ruff on the whole tree, `--sorries` on `general_theorem.totum.py` (as instructed for this
 fleet). No float literal appears. No other file was edited; nothing committed; subtree H
 (`h-*`, `r3-*`, `h4-*`, `CORE-H-*`) was not touched.
 

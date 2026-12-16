@@ -6,7 +6,7 @@ existing file. It does not close h321 and claims no strict closure.
 Scope. Child **h321** ("the secular alignment algebra, with a quantitative bound") of
 parent **H3** in [`LEAF_B.md`](../../LEAF_B.md). Read:
 [h321-secular-alignment-algebra.md](h321-secular-alignment-algebra.md),
-[h321-secular-alignment-algebra.chem.py](h321-secular-alignment-algebra.chem.py), and the
+[h321-secular-alignment-algebra.totum.py](h321-secular-alignment-algebra.totum.py), and the
 h321 row of the parent ledger [m1-extract-h3.md](m1-extract-h3.md) (rows B1-B6, drops
 D12-D16), which names the blockers. No paper was read. No other leaf was opened.
 
@@ -42,7 +42,7 @@ row's hypotheses.
 Legend. **CHECKED** = the leaf's program proves this exact form (names may differ).
 **CHECKED(split)** = the program proves the pieces and one substitution joins them.
 **ELEMENTARY** = a finite real-algebra or order step not yet in the program; of the kind
-chemlean's rules cover, but not verified here. A row marked "consumes Dxx" uses as an
+totum's rules cover, but not verified here. A row marked "consumes Dxx" uses as an
 antecedent the output of a dropped piece; the implication is still elementary, but the
 chain through that antecedent is not closed.
 

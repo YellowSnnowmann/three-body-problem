@@ -11,12 +11,12 @@ no strict closure. H61 stays OPEN and H6 stays OPEN.
 - [`notes/185-b-shrinking-band.md`](../notes/185-b-shrinking-band.md), whole file, for the H6
   statement (section 1) and the H61 statement and proof (section 2).
 - [`r2-g6c-h61-centred-action-identity.md`](r2-g6c-h61-centred-action-identity.md) and its
-  program [`r2-g6c-h61-centred-action-identity.chem.py`](r2-g6c-h61-centred-action-identity.chem.py),
+  program [`r2-g6c-h61-centred-action-identity.totum.py`](r2-g6c-h61-centred-action-identity.totum.py),
   the whole child. Its claim (a) to (d), sublemmas A0 to A5, joins J1 to J7, and its 9 shown
   scalar theorems and 4 `sorry` functions are the basis of the row split.
 - [`r2-g6c-h61-prefix-bounds.md`](r2-g6c-h61-prefix-bounds.md), the directly linked blocker
   ledger. Its J1 supplies the domain Omega and its own single `sorry` is note 89 (3).
-- `docs/specs/language.md` and `src/chemlean/prover.py` were inspected only to decide which
+- `docs/specs/language.md` and `src/totum/prover.py` were inspected only to decide which
   scalar steps the current prover can show. No other leaf was opened.
 
 **Joined by reading, not checked here.** Every physical identification and every analytic
@@ -43,7 +43,7 @@ Fix positive masses (unequal inner), floor one, units of note 95. Write `p = rho
    `D(t) = -rho B_phys/p^2 + O(p^4 xi^3)`.
 
 The scalar skeleton below is what can be stated as self-contained one-step implications. The
-exact identity is proved by current chemlean. The rest of the claim consumes J1 to J5 and the
+exact identity is proved by current totum. The rest of the claim consumes J1 to J5 and the
 analytic estimates of note 52; those pieces are DROPPED in the last section.
 
 ## Conventions
@@ -51,7 +51,7 @@ analytic estimates of note 52; those pieces are DROPPED in the last section.
 "One step" is one substitution, one order comparison, one addition of inequalities, one
 division by a positive quantity, one product of nonnegative factors, one exponent count, or
 one expansion. The `route` column says `shown` when the exact theorem already exists in
-`r2-g6c-h61-centred-action-identity.chem.py`, and `rule` when the row composes the same
+`r2-g6c-h61-centred-action-identity.totum.py`, and `rule` when the row composes the same
 order, division and exponent rules but was not separately run (this extraction writes no
 program). All symbols are real; `p` and `xi` are positive where divided by. No row states as
 a hypothesis the conclusion it is meant to show.
@@ -166,7 +166,7 @@ are dropped joins. Ineligible.
 **D-EXP-ABSORB.** The exponential remainder `F`, its size
 `||D|| <= C p^6 exp(-c'/p^3) xi^3`, and the absorption `p^6 exp(-c'/p^3) <= exp(-b0/p^3)` for
 `b0 < c'`. Reason: the size comes from J2 (D-AVERAGING); the absorption is an exponential
-inequality outside chemlean's fragment and outside elementary algebra. H61-12 keeps only the
+inequality outside totum's fragment and outside elementary algebra. H61-12 keeps only the
 `p^-3` exponent that makes the exponential small; the absorption is dropped.
 
 **D-ANALYTIC.** Finitely many derivatives and the "smaller tube" domain margins for `Phi_p`
@@ -206,5 +206,5 @@ the normal form, the averaging, the Lie estimate, the zero-mean bracket, the Poi
 the centring transfer, the exponential absorption, the analytic tube and the unit
 identifications remain in DROPPED, unweakened and unproved.
 
-No existing file was edited and no chemlean program was written for this extraction. The child
+No existing file was edited and no totum program was written for this extraction. The child
 H61 stays OPEN and the parent H6 stays OPEN. This is not a strict closure.

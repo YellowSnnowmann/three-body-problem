@@ -1,7 +1,7 @@
 # h4-k6-herman-lambda-free-existence: the lambda-free existence theorem of Herman 144 VII.11.3
 
 Serves the k6-herman core, kind textbook. Program:
-[h4-k6-herman-lambda-free-existence.chem.py](h4-k6-herman-lambda-free-existence.chem.py)
+[h4-k6-herman-lambda-free-existence.totum.py](h4-k6-herman-lambda-free-existence.totum.py)
 (16 theorems, none false; 6 named `sorry`, 7 resting on `given`). Parent: node H4 (leaf
 [h43](../h43-herman-hypotheses-and-separation.md)) of [LEAF_B.md](../../../LEAF_B.md), through the
 k6-herman core. This leaf writes only its own two files.
@@ -301,15 +301,15 @@ Herman's stated two-significant-figure "par excès" rounding, and nothing here n
 
 ## 6. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-lambda-free-existence.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-lambda-free-existence.totum.py
     -> not finished (16 theorems; resting 7 on sorry, 7 on assumptions)
     threshold 5 Gamma^2 = 5/16
     C2 (lambda free, formula (14)) < 77/500 ; chain gives 0.1533896903 ± 3.4e-12
     graph sup bound < 11/4800
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-lambda-free-existence.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-lambda-free-existence.totum.py
     -> lists the six sorries of section 4, all waited for by `existence_with_the_lambda_free_constants`.
 
 No `sorry` was replaced by finitely many cases; each names the step it stands for. No float run is
-used as proof. `--sorries` was not run on `general_theorem.chem.py`, no other file was edited, and
+used as proof. `--sorries` was not run on `general_theorem.totum.py`, no other file was edited, and
 ruff and the full test suite were not run (the task assigns those to the final judge).

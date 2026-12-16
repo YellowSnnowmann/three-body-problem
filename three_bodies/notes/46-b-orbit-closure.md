@@ -36,7 +36,7 @@ nonclassical conserved quantity just along that motion.
 The proof below is by hand. I read the coordinate, field and jet
 arguments of notes [33](33-b-algebraic-boundaries.md), 35 and 45.
 No scattering theorem or external paper is used.
-[b_scattering](../b_scattering.chem.py) checks scalar identities
+[b_scattering](../b_scattering.totum.py) checks scalar identities
 for the force, transverse component and integrals. The tail analysis,
 analytic continuation, geometry, field argument and use of the
 sample computation in [note 47](47-b-repulsive.md) are hand joins.

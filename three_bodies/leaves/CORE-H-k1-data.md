@@ -3,7 +3,7 @@
 Judge of the core **k1-data** of node H of [LEAF_B.md](../../LEAF_B.md): the normal-form
 data, the tube `N0`, the interface `S4a`, and reality, which together unlock G1, G2 and
 H6. This file reads the round-4 `h4-k1-data-*` leaves, their round-3 and round-2
-dependencies, and the notes they cite; it runs the relevant `chemlean` checks; and it
+dependencies, and the notes they cite; it runs the relevant `totum` checks; and it
 decides whether the conjunction of the leaves closes the core under the strict rule. It
 does not trust the workflow JSON. It writes only itself.
 
@@ -207,22 +207,22 @@ These are open mathematical statements, not technicalities.
 8. **`beta0 = 9` is an upper bound, not a value** (`28 <= b0 <= 36`); sharpness is not proved.
 9. **No second-agent check of any k1 leaf.** The only independent reviews are of the arc
    interface alone, and both returned "gap; not strictly closed".
-10. **One program fails:** `h4-k1-data-angle-regularized-atlas.chem.py:147` —
+10. **One program fails:** `h4-k1-data-angle-regularized-atlas.totum.py:147` —
     `TypeError: unsupported operand type(s) for ** or pow(): 'dict' and 'int'`.
 
 ## 7. Checks run
 
 In `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-- `uv run chemlean` on all 31 `h4-k1-data-*.chem.py`. **30 exit 0**; one exits 1
-  (`angle-regularized-atlas.chem.py:147`, `TypeError`). Every central refutation leaf runs:
+- `uv run totum` on all 31 `h4-k1-data-*.totum.py`. **30 exit 0**; one exits 1
+  (`angle-regularized-atlas.totum.py:147`, `TypeError`). Every central refutation leaf runs:
   `angle-s4a` (10 theorems), `cart-s4a` (10), `invariant-kernel` (23, 2 sorry),
   `v-displacement-p6` (17, 2 sorry), `quadrupole-v-coeff` (14), `reindex-n5` (13),
   `contract-correct` (18), `no-weaker-theorem` (14), `v-row-cancel` (13),
   `v-laurent-firstintegral` (17), `cart-clock-cancel` (15), `cart-c9-cauchy` (17),
   `cart-displacement` (10), `ledger-rebase` (12), `consumer-cart` (10), `h41-survival` (13),
   `beta0-ledger-reconcile` (13), and the five `majorant-*` (8 to 15).
-- `uv run chemlean --sorries` on the central leaves lists exactly the shared reads: `H1`, `H2`,
+- `uv run totum --sorries` on the central leaves lists exactly the shared reads: `H1`, `H2`,
   `JQ`/`JC`/`NF-IDENTIFICATION`/`ACTUAL-NF-STRUCTURE`, `OUTER-BRACKET-BETA`, plus the refutation
   leaves' `S4a-RESCUE` (declared impossible) and the textbook `ANALYSIS`/`SMOOTH-FLOW`. The
   outputs match the printed lines in the `.md` files.

@@ -4,7 +4,7 @@ Leaf of K8 (topology), under the source-complete annulus strategy. It closes the
 one step that the round 3 leaf
 [r3-k8-topology-invariance-of-domain-and-bookkeeping](r3-k8-topology-invariance-of-domain-and-bookkeeping.md)
 left on a theorem quoted from memory: **Brouwer invariance of domain**. Program:
-[h4-k8-topology-read-invariance-of-domain.chem.py](h4-k8-topology-read-invariance-of-domain.chem.py).
+[h4-k8-topology-read-invariance-of-domain.totum.py](h4-k8-topology-read-invariance-of-domain.totum.py).
 Parent: step 4 of
 [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md) (its J3).
 
@@ -216,7 +216,7 @@ nonempty, and only the nonempty branch occurs.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k8-topology-read-invariance-of-domain.chem.py`
+`uv run totum three_bodies/leaves/h4-k8-topology-read-invariance-of-domain.totum.py`
 reports:
 
     not finished (5 theorems; resting 2 on sorry, 3 on assumptions)
@@ -225,6 +225,6 @@ with the two `sorry` (invariance of domain, and connectedness of `R` as a
 hypothesis) and the three checked order theorems (`the_two_edges_are_distinct`,
 `the_open_strip_meets_its_midpoint`, `a_midpoint_is_strictly_inside_both_ends`).
 `--sorries` was run and lists exactly those two gaps; the topology itself is the
-hand proof above, not the program. `--sorries` on `general_theorem.chem.py`, the
+hand proof above, not the program. `--sorries` on `general_theorem.totum.py`, the
 test suite, and ruff were **not** run in this pass, and belong to the final judge.
 No float run is used. No file outside this leaf's two files was written.

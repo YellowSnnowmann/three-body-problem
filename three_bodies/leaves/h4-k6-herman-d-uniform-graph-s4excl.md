@@ -5,7 +5,7 @@ Leaf of **k6-herman** in [LEAF_B.md](../../LEAF_B.md), section H6. Kind: new-mat
 the shrinking band `exp(-a/p^3) <= d <= d0`, with the exponents `(b0, B, C_R)` of note 185 (6)
 extracted and the graph-gap loss `S4` included (this is `SUP_lam` of
 [r3-k6-herman-d-uniformity](r3-k6-herman-d-uniformity.md)). Program:
-[h4-k6-herman-d-uniform-graph-s4excl.chem.py](h4-k6-herman-d-uniform-graph-s4excl.chem.py).
+[h4-k6-herman-d-uniform-graph-s4excl.totum.py](h4-k6-herman-d-uniform-graph-s4excl.totum.py).
 
 **Verdict: proved-conditional. Strict closure: no.** The scalar and exponent ledger is complete in
 hand-prose and machine-checked; the analytic and dynamical content is **read** from `ROWS`, `CT`,
@@ -436,8 +436,8 @@ now with the misassigned base-row forcing repaired and the two new siblings reco
 
 ## 15. Program
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-d-uniform-graph-s4excl.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-d-uniform-graph-s4excl.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-d-uniform-graph-s4excl.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-d-uniform-graph-s4excl.totum.py
 
 Exact outputs are recorded in the returned structured result. The program checks scalar identities
 and exponent arithmetic only: the window; the graph-gap `d`-power identity with the `+12`; the

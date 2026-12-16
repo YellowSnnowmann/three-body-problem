@@ -1,8 +1,8 @@
 # h4-k4-cnew-exhaustive-circuit-rows: one exhaustion of the circuit torque
 
 Leaf of k4-cnew, node H4 of [LEAF_B.md](../../LEAF_B.md). Kind: new-math.
-Program: [h4-k4-cnew-exhaustive-circuit-rows.chem.py](h4-k4-cnew-exhaustive-circuit-rows.chem.py).
-`uv run chemlean` on it says "not finished (27 theorems; resting 6 on sorry, 9 on
+Program: [h4-k4-cnew-exhaustive-circuit-rows.totum.py](h4-k4-cnew-exhaustive-circuit-rows.totum.py).
+`uv run totum` on it says "not finished (27 theorems; resting 6 on sorry, 9 on
 assumptions)". `--sorries` lists exactly NF_SIZES/S1, S2, S3, S7a, S-exhaustion and
 S-cross, and nothing else.
 
@@ -291,7 +291,7 @@ H3/H4 use `C*`.
 
 ## 7. What the program shows, and what is a join
 
-Checked by chemlean (exact, symbolic): the scalar identities (I1), (I2), and
+Checked by totum (exact, symbolic): the scalar identities (I1), (I2), and
 `kappa = 1 + p v/sigma`; the frozen means `mean(xyW) = 0`, `mean(W x^2) = 1/2`,
 `mean(F) = mean(G) = 0`, `mean(x^3 y) = mean(x^5 y) = 0`; the p^4 coefficient
 (circular term `5 nu X Y1/16`, the two graph means, `T = Lambda X Y1`, the affine form,
@@ -333,10 +333,10 @@ linear in `V`.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-exhaustive-circuit-rows.chem.py`:
+`uv run totum three_bodies/leaves/h4-k4-cnew-exhaustive-circuit-rows.totum.py`:
 27 theorems, runs clean, 6 resting on `sorry`. `--sorries` lists exactly NF_SIZES/S1,
 S2, S3, S7a, S-exhaustion, S-cross. `ruff check` on the file reports line-length and
-Yoda-condition notes, in line with the sibling `*.chem.py` files (which are not
+Yoda-condition notes, in line with the sibling `*.totum.py` files (which are not
 ruff-clean either). The full test suite, `ruff` on the repo, and `--sorries` on
-`general_theorem.chem.py` were **not** run, as instructed; this leaf edits no file
+`general_theorem.totum.py` were **not** run, as instructed; this leaf edits no file
 that program imports.

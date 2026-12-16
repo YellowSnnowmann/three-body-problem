@@ -3,7 +3,7 @@
 Shared exact read-join. Type: J-coordinates. It closes the chart-change `p`-powers that the leaf
 [h4-k3-twist-mixed-rate-gronwall](h4-k3-twist-mixed-rate-gronwall.md) lists as the read `CHG-p`
 (its section 1 and the `sorry` in its program). Program:
-[h6-shared-join-1-h-chart-p-powers.chem.py](h6-shared-join-1-h-chart-p-powers.chem.py).
+[h6-shared-join-1-h-chart-p-powers.totum.py](h6-shared-join-1-h-chart-p-powers.totum.py).
 
 **Status: proved-conditional; `strict_closed = false`.** The three `p`-orders are no longer read
 from note 185. They are computed here from the chart's explicit Poisson tensor and the `p^6 xi^3`
@@ -11,7 +11,7 @@ weight of the perturbation: every row is a single outer-bracket application, and
 `p^7`. What is not algebraic is the step from the bracket to the finite chart change (a flow
 displacement) and, only if the constants must be free of the band width, a derivative bound on the
 higher generators. Those are the standard analytic inputs `A-flow` and `A-Cauchy`; they are not
-reads of a note and are not expressible in chemlean without a new proof rule. Nothing is weakened,
+reads of a note and are not expressible in totum without a new proof rule. Nothing is weakened,
 no case dropped, no float run used.
 
 ## Sources, and read status
@@ -184,11 +184,11 @@ exactly, and the program checks the monomial arithmetic. The per-step `p`-degree
 the geometric tail (7) are likewise scalar algebra.
 
 **The blocker.** Turning the bracket into the finite chart change uses two standard analytic
-facts, neither expressible in chemlean without a new proof rule:
+facts, neither expressible in totum without a new proof rule:
 
 * **A-flow.** The flow `Phi_s` of the chart's analytic Hamiltonian field exists for `|s| <= 1`,
   stays in the fixed tube, and the displacement identity (6) holds. Picard-Lindelof plus the
-  fundamental theorem along the flow. chemlean's `gronwall`/`reaches`/`arrival` bonds formalize the
+  fundamental theorem along the flow. totum's `gronwall`/`reaches`/`arrival` bonds formalize the
   *estimate* content of this kind of statement, but the leaf does not encode it.
 * **A-Cauchy.** If the constants in (b) and (7) must be free of the band width `d`, the sup norms
   of the higher generators' fields need one derivative bound on a holomorphic coefficient on the
@@ -200,7 +200,7 @@ Neither is a **read join** of a note: the `p`-orders no longer rest on note 185'
 the expansion above. What remains is the same standard analysis the consumer already carries as
 `TEXTBOOK` for its Gronwall. No new proof rule is needed for the `p`-orders themselves; a rule for
 a holomorphic derivative bound (A-Cauchy) would be needed to make the `d`-free constants strict,
-and that rule belongs in chemlean with its part in `certificates.py`, its tests and an ADR, as a
+and that rule belongs in totum with its part in `certificates.py`, its tests and an ADR, as a
 pull request — it is **not** made here.
 
 Compared with the sibling J-xi, this leaf proves only the orders, not the full `d`-free norm
@@ -209,13 +209,13 @@ bounds; that is enough for `CHG-p`, which states the three orders and nothing ab
 ## 6. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h6-shared-join-1-h-chart-p-powers.chem.py
-uv run chemlean --sorries three_bodies/leaves/h6-shared-join-1-h-chart-p-powers.chem.py
-uv run ruff check three_bodies/leaves/h6-shared-join-1-h-chart-p-powers.chem.py
-uv run ruff format --check three_bodies/leaves/h6-shared-join-1-h-chart-p-powers.chem.py
+uv run totum three_bodies/leaves/h6-shared-join-1-h-chart-p-powers.totum.py
+uv run totum --sorries three_bodies/leaves/h6-shared-join-1-h-chart-p-powers.totum.py
+uv run ruff check three_bodies/leaves/h6-shared-join-1-h-chart-p-powers.totum.py
+uv run ruff format --check three_bodies/leaves/h6-shared-join-1-h-chart-p-powers.totum.py
 ```
 
-`chemlean` -> `not finished (9 theorems; resting 1 on sorry, 8 on assumptions)`; `--sorries`
+`totum` -> `not finished (9 theorems; resting 1 on sorry, 8 on assumptions)`; `--sorries`
 lists exactly `U-A` (the consumer's proved perturbation weight), `STEP` (note 52 sections 2-3,
 the consumer's existing read) and `FLOW` (standard ODE, A-flow) — no dynamical sorry, no false
 theorem. `ruff check` and `ruff format --check` pass. Python is byte-compiled. The program proves

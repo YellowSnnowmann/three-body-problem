@@ -2,7 +2,7 @@
 
 Round 2 leaf. It serves G5-p4-terms (kind: computation) and is J5 of
 [h23-outer-eccentricity-drift](h23-outer-eccentricity-drift.md).
-Program: [r2-g5-scale-factors-frozen.chem.py](r2-g5-scale-factors-frozen.chem.py).
+Program: [r2-g5-scale-factors-frozen.totum.py](r2-g5-scale-factors-frozen.totum.py).
 
 ## Verdict
 
@@ -18,7 +18,7 @@ scale factors through C, H, l^2 contributes **zero at order p^4**, and
 at most O(p^6) in total. The O(p^5) is caused by the remainders of
 (A1) and (A5), not by the scale factors. The Taylor step and the
 estimates are a hand proof (named `sorry`, H2). The algebra is
-checked by chemlean. No claim is weakened.
+checked by totum. No claim is weakened.
 
 ## Joins made by reading (no program checks them)
 
@@ -286,6 +286,6 @@ real three-body flow.
    it is fed only by `rho_X, rho_Y, rho_Omega` and item 4. It is not
    zero by this lemma.
 
-`uv run chemlean` reports: not finished. `--sorries` lists exactly
+`uv run totum` reports: not finished. `--sorries` lists exactly
 H1 and H2, the two hand statements above. All algebra of sections 2, 3,
 4 (order table) and 5 is checked.

@@ -1,7 +1,7 @@
 # H4/k3: the mixed-rate Gronwall, the exact clock and `C^8(j,z)` (second pass)
 
 Lemma `h4-k3-twist-mixed-rate-gronwall` (serves the `k3-twist` core, kind new-math).
-Checks: [h4-k3-twist-mixed-rate-gronwall.chem.py](h4-k3-twist-mixed-rate-gronwall.chem.py).
+Checks: [h4-k3-twist-mixed-rate-gronwall.totum.py](h4-k3-twist-mixed-rate-gronwall.totum.py).
 
 **Status: proved-conditional; `strict_closed = false`.** The five claims of the lemma — the
 exact physical-time rates (A), the exact clock (B), the slow-field rows in the `chi`-clock (C),
@@ -467,7 +467,7 @@ file:
    U-A is reduced, not read separately: weight and smoothness are section 4 on the note-52 tube
    (STEP), `V`-independence is the `POT` form, inner-longitude freedom is `FREE`. `TEXTBOOK` (Duhamel/Gronwall, smooth
    dependence, the inverse function theorem) is used as a named hand step;
-   chemlean has no derivatives, so it cannot be machine-checked.
+   totum has no derivatives, so it cannot be machine-checked.
 
 No constant `C` is collected; all bounds are asymptotic in `(p, xi)` with the band hypotheses. So
 this is **proved-conditional**, not closure: no second agent has checked the whole argument, and the
@@ -481,11 +481,11 @@ the flow regularity those two consume.
 ## 9. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-mixed-rate-gronwall.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-mixed-rate-gronwall.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-mixed-rate-gronwall.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-mixed-rate-gronwall.totum.py
 ```
 
-Result: `chemlean` -> `not finished (29 theorems; resting 1 on sorry, 28 on assumptions)`; `--sorries`
+Result: `totum` -> `not finished (29 theorems; resting 1 on sorry, 28 on assumptions)`; `--sorries`
 lists the remaining named reads (JAC is no longer one); no theorem failed; ruff check/format pass.
 
 The results are reported in the final message. The program checks the scalar identities of

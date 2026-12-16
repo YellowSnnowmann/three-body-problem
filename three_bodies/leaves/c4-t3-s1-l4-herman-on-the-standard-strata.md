@@ -4,7 +4,7 @@ Core c4-t3, strategy S1, lemma l4. Status: **proved-conditional, with the statem
 claimed P and O points on the planar and spatial levels were unsupported and are now marked "not shown".
 Every step of Theorems 1 to 5 is shown by hand. The conditions are the named joins below.
 The two open entries (planar level, spatial level) are open, and are not decided here.
-Program: `c4-t3-s1-l4-herman-on-the-standard-strata.chem.py`. It checks the arithmetic at exact
+Program: `c4-t3-s1-l4-herman-on-the-standard-strata.totum.py`. It checks the arithmetic at exact
 rational states. It does not prove the general identities. `--sorries` lists 7 named sorries.
 
 ## Joins made by reading, and sources

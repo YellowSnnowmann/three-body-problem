@@ -1,6 +1,6 @@
 # s2-exit-margin-lipschitz: independent taylor-mvt retry review
 
-Date: 2026-12-14. Chemlean commit: `6f04e153299ade20f6e562c101820d66d7e436f7` (`6f04e153`).
+Date: 2026-12-14. Totum commit: `6f04e153299ade20f6e562c101820d66d7e436f7` (`6f04e153`).
 
 ## Verdict
 
@@ -8,7 +8,7 @@ Date: 2026-12-14. Chemlean commit: `6f04e153299ade20f6e562c101820d66d7e436f7` (`
 existing sorry. The whole child remains proved-conditional and non-strict. This is not a candidate
 for strict promotion, even pending a follow-up PR.
 
-The original claim was not weakened. `git diff origin/main --` on the leaf's `.chem.py` and `.md`
+The original claim was not weakened. `git diff origin/main --` on the leaf's `.totum.py` and `.md`
 is empty. In particular, `the_gradient_bound_and_the_mean_value_inequality` still contains the
 same joined obligations: the gradient formulas for `E_pair` and `|r x v|^2` on the box, followed by
 the multivariable mean value inequality along a segment in the convex box. No example, polynomial
@@ -20,16 +20,16 @@ the vector VE half outside its scope rather than claiming it.
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
+$ uv run totum three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
-  three_bodies/leaves/s2-exit-margin-lipschitz.chem.py:90: theorem 'the_gradient_bound_and_the_mean_value_inequality'
+$ uv run totum --sorries three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
+  three_bodies/leaves/s2-exit-margin-lipschitz.totum.py:90: theorem 'the_gradient_bound_and_the_mean_value_inequality'
     to show: calculus by hand in the md: gradient of E_pair and of |r x v|^2 on the box, then |F(x) - F(c)| <= sup |grad F| |x - c| along the segment, which lies in the convex box
 
-$ uv run chemlean --proofs /tmp/s2-exit-margin-lipschitz-feature-review-proofs.json three_bodies/leaves/s2-exit-margin-lipschitz.chem.py
-three_bodies/leaves/s2-exit-margin-lipschitz.chem.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
+$ uv run totum --proofs /tmp/s2-exit-margin-lipschitz-feature-review-proofs.json three_bodies/leaves/s2-exit-margin-lipschitz.totum.py
+three_bodies/leaves/s2-exit-margin-lipschitz.totum.py: not finished (9 theorems; resting 1 on sorry, 6 on assumptions)
 /tmp/s2-exit-margin-lipschitz-feature-review-proofs.json: ok (8 theorems about every case, checked again)
 ```
 
@@ -64,7 +64,7 @@ does not treat the planar polynomial identity as a proof of the space vector cla
 promote any scalar fragment to closure of the child.
 
 1. **The scalar `E_pair` obligation is outside the polynomial rule.** The potential term is
-   `k/|r|`, with `|r| = sqrt(r1^2 + r2^2)` in coordinates (and analogously in space). At chemlean
+   `k/|r|`, with `|r| = sqrt(r1^2 + r2^2)` in coordinates (and analogously in space). At totum
    `6f04e153`, `intervals.mean_value` requires `_is_plain(f)` and raises
    `the function has to be a polynomial in unknowns` otherwise. `_is_plain` rejects roots and
    inverses. No rule proves differentiability of this rational/root expression or the required
@@ -81,7 +81,7 @@ promote any scalar fragment to closure of the child.
    moving along a segment. A quartic example or a different polynomial constant would not establish
    the stated bound.
 3. **The remaining scalar order/Lipschitz fragments do not fill the mixed sorry.** The existing
-   centre-loss implication is chemlean-checked only as the conditional arithmetic theorem exported
+   centre-loss implication is totum-checked only as the conditional arithmetic theorem exported
    above; its Lipschitz input is not proved by that certificate. The reverse-triangle/`R` and other
    elementary scalar Lipschitz observations discussed in the retry are not new theorems in this
    file and have no new certificates here. Importing a sibling leaf's result or reasoning by hand
@@ -96,12 +96,12 @@ MVT rule. The space cross-product, Lagrange, norm, and distance steps remain the
 ## Conclusion
 
 The author report's blocked result is sustained by the source, fresh outputs, and fresh certificate.
-No newly claimed step is wholly chemlean-checked because no new proof step was added. The exact
+No newly claimed step is wholly totum-checked because no new proof step was added. The exact
 sorry and all six assumption-bearing theorems remain as before. Required follow-up is a sound
-chemlean extension for rational/root functions with denominator side conditions, non-polynomial
+totum extension for rational/root functions with denominator side conditions, non-polynomial
 bounds, and multivariable/vector segment reasoning, together with certificates, tests, and an ADR.
 Until then this child is non-strict and `candidate=false`.
 
-Sources read for this review: the leaf `.chem.py` and `.md`, the feature retry report, chemlean
+Sources read for this review: the leaf `.totum.py` and `.md`, the feature retry report, totum
 `docs/specs/language.md`, `docs/specs/intervals.md`, ADR 38, and the `_is_plain`/`_bound`
 implementation at the named commit. No paper was read and no float evidence was used.

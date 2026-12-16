@@ -1,4 +1,4 @@
-"""Ask `any_start.chem.py` again about starts that are still open, with long runs.
+"""Ask `any_start.totum.py` again about starts that are still open, with long runs.
 
 It calls `what_happens_to(rows, "1/1000")` with no time, as `any_start_map.py` does, and changes
 nothing in the programs. So an answer that is final (`leaves`, `hit`, `stay`, `part`) is as good as
@@ -11,7 +11,7 @@ taken, the time it has reached, and its bits to `<logs>/<number>.log`.
 
 The programs have no dependencies, so PyPy can run them, about 1.5 times as fast as CPython:
 
-    PYTHONPATH=../chemlean/src PYTHONDONTWRITEBYTECODE=1 nice pypy3.11 \
+    PYTHONPATH=../totum/src PYTHONDONTWRITEBYTECODE=1 nice pypy3.11 \
         three_bodies/settle_starts_run.py --queue queue.txt --workers 32 --seconds 10800 \
         --out three_bodies/data/settle_starts.csv --logs logs
 

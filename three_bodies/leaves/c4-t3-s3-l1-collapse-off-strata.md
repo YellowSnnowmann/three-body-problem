@@ -1,8 +1,8 @@
 # c4-t3-s3-l1: the collapse off the special strata
 
 Serves core problem c4-t3 (T3), strategy S3, lemma 1. Program:
-[c4-t3-s3-l1-collapse-off-strata.chem.py](c4-t3-s3-l1-collapse-off-strata.chem.py).
-`uv run chemlean FILE` reports 23 theorems, 9 resting on a named sorry. `--sorries` lists 9: five
+[c4-t3-s3-l1-collapse-off-strata.totum.py](c4-t3-s3-l1-collapse-off-strata.totum.py).
+`uv run totum FILE` reports 23 theorems, 9 resting on a named sorry. `--sorries` lists 9: five
 reading joins (J-F, J-L5'/J-Q, J-G, J-M, J-D) and four open statements (C3, A1, C5, and the frame
 question of C6).
 
@@ -38,7 +38,7 @@ Hand joins (no program checks them):
 
 * **J-F.** F1 and F2 of LEAF_B: the hit search and the positive-speed escape search are sound and
   halt under their event; after an escape the clearance is decided. Read in
-  `general_theorem.chem.py` (top, `a_later_hit_is_decided_too`). Not re-proved. Sorry
+  `general_theorem.totum.py` (top, `a_later_hit_is_decided_too`). Not re-proved. Sorry
   `hit_and_escape_searches_are_sigma1`.
 * **J-conv.** "Hit" is the event the F2 search reports. If "hit" were "distance at most d", the
   tangency class (minimum exactly d) is a hit no search sees, and X must be read with it. I read X
@@ -74,7 +74,7 @@ Hand joins (no program checks them):
 | `c4-t3-s2-l1`, `c4-t3-s2-l2`, `c4-t3-s2-l4`, `c4-t3-s2-l5` | status and joins read |
 | `c4-t3-s1-l4` (verdict, definitions, section 6, table) | read |
 | `c4-t3-s1-l3` (Theorem 3 and its "Reading") | read |
-| `general_theorem.chem.py` (top, `a_later_hit_is_decided_too`) | read |
+| `general_theorem.totum.py` (top, `a_later_hit_is_decided_too`) | read |
 | Herman ICM 1998; Arnold-Fejoz KAM | **quoted** (in S1 leaves and the task). Not read. Nothing rests on them. |
 
 No float run is used. The program is exact.
@@ -315,5 +315,5 @@ withdrawn: its second one, C4, was an artefact of a non-intrinsic list of strata
    a union of Galois conjugates (S2-l4) and Lemma 2.1 is not applied. Also, step 2 of Theorem 3 takes
    U open in W; if x lies on a singular or lower-dimensional piece of W, Her(W) (stated on the
    regular part) may not apply. Not checked.
-8. Not run: the full test suite, `--sorries` on `general_theorem.chem.py`. Ruff was run on this
+8. Not run: the full test suite, `--sorries` on `general_theorem.totum.py`. Ruff was run on this
    program only. No other file edited. No commit.

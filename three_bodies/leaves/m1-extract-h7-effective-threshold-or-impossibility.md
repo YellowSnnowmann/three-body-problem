@@ -8,7 +8,7 @@ not eligible and why. It claims no strict closure.
 ## Sources read
 
 - [`h7-effective-threshold-or-impossibility.md`](h7-effective-threshold-or-impossibility.md)
-  and [`h7-effective-threshold-or-impossibility.chem.py`](h7-effective-threshold-or-impossibility.chem.py),
+  and [`h7-effective-threshold-or-impossibility.totum.py`](h7-effective-threshold-or-impossibility.totum.py),
   the whole child: the six exponent theorems and the four `sorry`.
 - [`H-README.md`](H-README.md), the H7 leaf table, which records the child as **reduced** and
   says neither "effective" nor "impossible" is shown.
@@ -26,7 +26,7 @@ the algebra of notes 124 to 130 and 181 was not checked and that notes 181, 183 
 not read. Everything from those notes is treated below as a read-only or cited join and is
 DROPPED.
 
-I also opened chemlean's `docs/specs/language.md`, `every-case.md` and `each-n.md` only to
+I also opened totum's `docs/specs/language.md`, `every-case.md` and `each-n.md` only to
 decide which steps the current prover can show. They say that `exp` and `log` of an unknown
 are not in the language, that a power needs an integer literal, and that the search handles
 order, products, squares, roots and positive division.
@@ -63,14 +63,14 @@ antecedents and one step of finite algebra, order, substitution or quotient/rema
 assumes its own conclusion, and no row assumes a `sorry`. A hypothesis that is another row's
 conclusion is named. Exponent comparisons are written as products of unknowns, as in the
 child's own program; they do not use `exp`, `log` or a symbolic exponent. `shown` means the
-exact claim is checked by `h7-effective-threshold-or-impossibility.chem.py`, which reports
+exact claim is checked by `h7-effective-threshold-or-impossibility.totum.py`, which reports
 six theorems all shown and four `sorry`. `rule` means the row composes the same order,
 product, square and substitution rules and was not separately run, since this extraction
 writes no program.
 
 ## Eligible obligations
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | H7-01 | `K >= 3`, `D >= 1` | `D*K >= K` | `K > 0` and `D-1 >= 0`, so `(D-1)*K >= 0`; add `K` | NEG, Liouville exponent at least `K` | shown · `liouville_alone_misses_the_truncation_exponent` |
 | H7-02 | `K >= 3` | `K > K-2` | `-2 < 0`; add `K` | NEG, truncation exponent `K-2` | shown · same |
@@ -157,7 +157,7 @@ mathematical source and an unproved read-only join, and it runs over complex arc
 
 **D-BEZOUT.** `bezout_lowers_dimension_and_multiplies_degree`, the intersection of an
 irreducible variety with a hypersurface not containing it. Reason: cited textbook Bezout,
-not in chemlean, held as a `sorry`. It is a cited mathematical source.
+not in totum, held as a `sorry`. It is a cited mathematical source.
 
 **D-LIOUVILLE.** The Liouville inequality `|a| >= exp(-D*h(a))` and the height bound on
 `P(x)`, and the use of `exp(-D*K*L)`. Reason: textbook, quoted in join 5 and not opened in
@@ -183,7 +183,7 @@ analysis, cited from note 125 sections 3 to 5 and not checked. It is external an
 read-only join.
 
 **D-STEP0-SCHEMA.** The symbolic geometric comparison `s^j <= s^k` for `k <= j`, the
-substitution `s_j = s^j`, and the final bound `(1 + sum M_j)*s^k`. Reason: chemlean has only
+substitution `s_j = s^j`, and the final bound `(1 + sum M_j)*s^k`. Reason: totum has only
 integer literal powers and no symbolic integer exponent or `exp`/`log` of an unknown, so the
 symbolic order bound is outside the fragment. H7-24 keeps the finite triangle sum; the
 exponent bookkeeping is dropped, not because it is false but because it cannot be stated in
@@ -270,5 +270,5 @@ same rules and were not separately run. No row assumes its own conclusion or a `
 descent, the no-arc claim, Bezout, Liouville, the heights, the Hilbert count for general `d`,
 the local ring, the tree, the symbolic exponent schema, the edge cases, D1 to D3, the
 per-input computation and the asymptotic order remain in DROPPED, unweakened and unproved.
-No existing file was edited and no chemlean program was written for this extraction. This is
+No existing file was edited and no totum program was written for this extraction. This is
 not a strict closure. Neither "effective" nor "impossible" is shown.

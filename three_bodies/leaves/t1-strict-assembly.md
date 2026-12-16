@@ -4,18 +4,18 @@ Consumer assembly attempt for canonical **child T1** ("Every accepted certificat
 stated answer") of canonical **parent T** ("Combine sound certificates with a proof of
 termination") in [LEAF_B.md](../../LEAF_B.md). Canonical leaf:
 [b4-t-termination-soundness-ledger.md](b4-t-termination-soundness-ledger.md) and its program
-[b4-t-termination-soundness-ledger.chem.py](b4-t-termination-soundness-ledger.chem.py).
+[b4-t-termination-soundness-ledger.totum.py](b4-t-termination-soundness-ledger.totum.py).
 Micro-ledger: [m1-extract-t1.md](m1-extract-t1.md). Strict manifest:
 [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md). Gap map: [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md).
 
-**No consumer program is written.** `t1-strict-assembly.chem.py` does not exist. The exact child
-statement cannot be composed from the strict micro-leaves with actual chemlean theorem reuse, and
-the missing part is not a chemlean feature alone. This file records the classification and the
+**No consumer program is written.** `t1-strict-assembly.totum.py` does not exist. The exact child
+statement cannot be composed from the strict micro-leaves with actual totum theorem reuse, and
+the missing part is not a totum feature alone. This file records the classification and the
 remaining clauses.
 
 ## Classification
 
-**`math-open`.** Secondary: `missing-chemlean-feature` (`program-formula`, the model-to-code
+**`math-open`.** Secondary: `missing-totum-feature` (`program-formula`, the model-to-code
 join). The child stays `strict_closed = false`.
 
 `math-open` is the primary label because both of these are true and neither is a language gap:
@@ -30,7 +30,7 @@ join). The child stays `strict_closed = false`.
    enclosure. A language feature cannot repair a false statement.
 
 The `program-formula` gap is real and independent: the exact statement quantifies over exact
-starts, orbits and the repo's verifier code, which is not a comparison of chemlean unknowns.
+starts, orbits and the repo's verifier code, which is not a comparison of totum unknowns.
 
 ## The exact child statement
 
@@ -71,10 +71,10 @@ table, and the independence of `S+` from completeness. **None of them mentions a
 `V_k`, a kind of a true orbit, `NOHIT`, `E(x) < 0`, or a repo component.** They are statements
 about named finite sets (`GOOD[B] = {B0}` and so on), not parametric lemmas over a composite.
 
-## Why no consumer with actual chemlean reuse can be written
+## Why no consumer with actual totum reuse can be written
 
 1. **The leaves are closed, not parametric.** Every T1 leaf but g2539 creates its unknowns
-   *inside* each theorem body (`a = unknown("a")` under `given`/`show`). chemlean's reuse route
+   *inside* each theorem body (`a = unknown("a")` under `given`/`show`). totum's reuse route
    `theorem.where([(x, 2 * y)])` substitutes only for unknowns a consumer can name, and
    `show(..., using=[...])` re-checks the called theorem's `given` against the caller. With the
    unknowns unexposed, a consumer cannot instantiate a leaf on its own quantities. Only g2539
@@ -82,7 +82,7 @@ about named finite sets (`GOOD[B] = {B0}` and so on), not parametric lemmas over
 2. **The model does not reach the flow.** Even with substitution, the leaves speak of a fixed
    six-state abstraction. The exact statement speaks of exact starts, orbits, and the repo's
    three composites. Identifying the abstraction with the flow, and the composites with the
-   model, is the read-only join J-model and J-ledger. It is `program-formula`: chemlean has no
+   model, is the read-only join J-model and J-ledger. It is `program-formula`: totum has no
    theorem about two files' variable names, so it cannot express "component `S1` of the repo is
    the floor row of the model".
 3. **The capstone needs `sigma`, and `sigma` is not in any strict leaf.** `sigma and alpha => S+`
@@ -114,7 +114,7 @@ content and would disguise the joins above as composition. That is why none is w
 
 ## Needed features
 
-Chemlean features (necessary, not sufficient):
+Totum features (necessary, not sufficient):
 
 - **program-formula.** A checked way to bind a repo verifier component and its claimed property
   to a model row, so the model identification is a step and not a read join. CHEMLEAN-GAP-MAP
@@ -131,7 +131,7 @@ Mathematical content (the actual blocker):
 - **A validated-enclosure floor** replacing `S1.TRUE_ORBIT`, so `A_floor = Q_floor` and the
   osculating counterexample cannot occur.
 - **The definitional and partition joins** D04-D07 made machine steps, which needs an all-time
-  floor predicate and the Chazy partition, neither of which chemlean has today.
+  floor predicate and the Chazy partition, neither of which totum has today.
 
 ## Joins made by reading, and sources
 
@@ -142,16 +142,16 @@ conclusion-asserting property). These are exactly D01-D14 of m1-extract-t1.
 
 | Source | Status |
 | --- | --- |
-| [t1-hypothesis-ledger](t1-hypothesis-ledger.md) `.md` and `.chem.py` | read |
+| [t1-hypothesis-ledger](t1-hypothesis-ledger.md) `.md` and `.totum.py` | read |
 | [b4-x-integration-verifier-ledger](b4-x-integration-verifier-ledger.md) | read |
 | [t2-finite-checkability-of-witnesses](t2-finite-checkability-of-witnesses.md) | header, section 0-1 read; Theorems 1-5 and J6 taken as stated |
 | [CORE-c4-t3.md](CORE-c4-t3.md) | read |
 | `r2-g9-t3-chazy-partition` | read through another leaf |
 | notes 41, 132, 178, 182; Chazy 1922; Herman 1998; GMPS; McGehee; Robinson; Baldoma-Fontich-Martin | **not read**, quoted only; nothing here rests on them |
 
-## No new chemlean rule
+## No new totum rule
 
-No chemlean rule, file or test is added. No K7 integral or wave-integral rule is used; litmas
+No totum rule, file or test is added. No K7 integral or wave-integral rule is used; litmas
 #122 is unmerged and none is needed here. No existing proof is edited or weakened. No float run
 is used; every number cited is an exact fraction or integer stated in the source leaves.
 
@@ -159,35 +159,35 @@ is used; every number cited is an exact fraction or integer stated in the source
 
 ```sh
 # canonical program: status and the one sorry
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-soundness-ledger.chem.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-soundness-ledger.totum.py
 
 # all 12 strict micro-leaves, fresh
-uv run chemlean three_bodies/leaves/m2-g0478.chem.py   # ok (7 theorems)
-uv run chemlean three_bodies/leaves/m2-g0936.chem.py   # ok (10 theorems)
-uv run chemlean three_bodies/leaves/m2-g1200.chem.py   # ok (14 theorems; resting 8 on assumptions)
-uv run chemlean three_bodies/leaves/m2-g1465.chem.py   # ok (10 theorems)
-uv run chemlean three_bodies/leaves/m2-g1597.chem.py   # ok (9 theorems)
-uv run chemlean three_bodies/leaves/m2-g2110.chem.py   # ok (8 theorems)
-uv run chemlean three_bodies/leaves/m2-g2380.chem.py   # ok (10 theorems)
-uv run chemlean three_bodies/leaves/m2-g2539.chem.py   # ok (7 theorems; resting 6 on assumptions)
-uv run chemlean three_bodies/leaves/m2-g2797.chem.py   # ok (5 theorems)
-uv run chemlean three_bodies/leaves/m2-g3686.chem.py   # ok (8 theorems)
-uv run chemlean three_bodies/leaves/m2-g3800.chem.py   # ok (6 theorems; resting 2 on assumptions)
-uv run chemlean three_bodies/leaves/m2-g3801.chem.py   # ok (9 theorems)
+uv run totum three_bodies/leaves/m2-g0478.totum.py   # ok (7 theorems)
+uv run totum three_bodies/leaves/m2-g0936.totum.py   # ok (10 theorems)
+uv run totum three_bodies/leaves/m2-g1200.totum.py   # ok (14 theorems; resting 8 on assumptions)
+uv run totum three_bodies/leaves/m2-g1465.totum.py   # ok (10 theorems)
+uv run totum three_bodies/leaves/m2-g1597.totum.py   # ok (9 theorems)
+uv run totum three_bodies/leaves/m2-g2110.totum.py   # ok (8 theorems)
+uv run totum three_bodies/leaves/m2-g2380.totum.py   # ok (10 theorems)
+uv run totum three_bodies/leaves/m2-g2539.totum.py   # ok (7 theorems; resting 6 on assumptions)
+uv run totum three_bodies/leaves/m2-g2797.totum.py   # ok (5 theorems)
+uv run totum three_bodies/leaves/m2-g3686.totum.py   # ok (8 theorems)
+uv run totum three_bodies/leaves/m2-g3800.totum.py   # ok (6 theorems; resting 2 on assumptions)
+uv run totum three_bodies/leaves/m2-g3801.totum.py   # ok (9 theorems)
 
 # Ruff and format over the same 12 files
-uv run ruff check three_bodies/leaves/m2-g0478.chem.py ... m2-g3801.chem.py   # All checks passed!
+uv run ruff check three_bodies/leaves/m2-g0478.totum.py ... m2-g3801.totum.py   # All checks passed!
 uv run ruff format --check ...                                              # 12 files already formatted
 ```
 
 Recorded exactly:
 
-- `uv run chemlean --sorries` on the canonical program: `not finished (12 theorems; resting 1 on
+- `uv run totum --sorries` on the canonical program: `not finished (12 theorems; resting 1 on
   sorry)`. The one sorry is
   `the_residual_of_soundness_is_the_witness_format_not_the_seven_true_orbit_classes`, whose text
   names `sigma`, the osculating `S1`, and `status=proved-conditional, strict_closed=false`.
 - All 12 strict leaves report `ok`; Ruff and format are clean.
-- No new program, so no chemlean or `--sorries` check is owed for one. Only this `.md` is added;
+- No new program, so no totum or `--sorries` check is owed for one. Only this `.md` is added;
   no existing file is edited. Nothing is committed.
 
 **Nothing here closes T1 or T, and no rational start is decided either way.**

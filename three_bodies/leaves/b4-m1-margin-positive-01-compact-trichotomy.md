@@ -3,11 +3,11 @@
 Serves node M1 outside H and the residual ids **m1-margin-r18** (trichotomy adoption),
 **m1-margin-r26** (margin iff diameter) and **m1-margin-r39** (fixed-pair diameter). Group
 `m1-margin`. Kind: integration. Program:
-[b4-m1-margin-positive-01-compact-trichotomy.chem.py](b4-m1-margin-positive-01-compact-trichotomy.chem.py)
+[b4-m1-margin-positive-01-compact-trichotomy.totum.py](b4-m1-margin-positive-01-compact-trichotomy.totum.py)
 (15 theorems, 6 resting on a named `sorry`, 6 on `assumptions`; `--sorries` lists the six below).
 
 **Status: proved-conditional.** Both directions of the margin equivalence are proved by hand and their
-arithmetic checked by chemlean. The one change with content is that **H is not used**: the margin is the
+arithmetic checked by totum. The one change with content is that **H is not used**: the margin is the
 turn sandwich with the diameter bound as the hypothesis, so no `K3`-from-`H` step is needed (section 2).
 The dependence is only on quoted inputs, each named `sorry`: the turn sandwich, the turn hypotheses,
 Painlevé continuation, "R is largest on a trip at its turn", the upper sandwich side `u <= B_k/(R-r)`,
@@ -24,8 +24,8 @@ and the pair bound `r <= P/e`. Nothing here decides M1 for any start, in either 
 | [b4-m2-transfers-uniform-turn-sandwich.md](b4-m2-transfers-uniform-turn-sandwich.md) | **read in full.** The two named calculus `sorry`s and the turn hypotheses it rests on; the source of my `S1` and `S2`. |
 | [c1-a2-uniform-margin-iff-bounded-with-strict-floor.md](c1-a2-uniform-margin-iff-bounded-with-strict-floor.md) | **read in full.** START(S) and RET(S), stated as I state them. |
 | [m0-confinement-bound.md](m0-confinement-bound.md) | **read in full.** Part (a), the pair bound `r <= P/e` (`S6`); part (b), diameter from `R`. |
-| `three_bodies/the_end_state.chem.py` | **first 90 lines read.** The definition of trips, turns, and `S1`. My `J-max` join is its "R is largest at a turn". |
-| `three_bodies/fact_what_is_left.chem.py` | **grep only.** The explicit size `S1 = max(8 rho, 2C/K)`; not re-read past that. |
+| `three_bodies/the_end_state.totum.py` | **first 90 lines read.** The definition of trips, turns, and `S1`. My `J-max` join is its "R is largest at a turn". |
+| `three_bodies/fact_what_is_left.totum.py` | **grep only.** The explicit size `S1 = max(8 rho, 2C/K)`; not re-read past that. |
 | [LEAF_B.md](../../LEAF_B.md), [CORE-c1-drift.md](CORE-c1-drift.md), [CORE-c2-m1.md](CORE-c2-m1.md) | read. The node M, the two hard-core verdicts (both "no node closes"). |
 | GMPS (arXiv:2207.14351), Chazy classes, McGehee, Herman, KAM, Liouville, Baire | **quoted, not read.** Named for orientation only. Nothing here rests on any of them, and **no H input and no GMPS input is used.** |
 | Taylor's formula, the mean-value inequality, the Hessian of `1/abs(z)`, Painlevé continuation | textbook, hand-proved or cited (sections 5, 6); not read from a text. |
@@ -47,8 +47,8 @@ Joins that no program checks (each is a named `sorry` in the program, or a hand 
 | J-tri | — | `d_i, d_j >= R - r` and `R <= max(d_ik, d_jk)` (triangle; hand). |
 
 The two genuine real-analysis facts inside `S1` (the Taylor remainder and the mean-value inequality)
-are hand-proved in the sandwich leaf section 3 and are kept as `sorry` there because chemlean has no
-rule for an integral remainder or a mean-value inequality. A new rule would be a chemlean pull request,
+are hand-proved in the sandwich leaf section 3 and are kept as `sorry` there because totum has no
+rule for an integral remainder or a mean-value inequality. A new rule would be a totum pull request,
 which this leaf does not make. They are the only analysis inputs; everything else is algebra.
 
 ## 1. Setting and statement
@@ -112,7 +112,7 @@ Let `D = sup_t diam(t) < infinity`.
 3. **Forward invariance.** `phi_t` is continuous (`S3`), and `phi_s(phi_t(x)) = phi_{s+t}(x)`, so
    `phi_s(J) = phi_s(cl A) <= cl(phi_s A) <= cl A = J` for `A = {phi_t(x)}`, `s >= 0`.
 4. **Gap floor.** The gaps are continuous on the collision-free set and `>= d` on the orbit, so `>= d`
-   on `J`. (Chemlean checks only arithmetic; this is the continuity join.)
+   on `J`. (Totum checks only arithmetic; this is the continuity join.)
 5. **Margin.** At a turn, `R >= S1 >= 8 r` and `R >= 2 h^2/(G M)` (`S2`), so the sandwich `S1` applies:
    `u >= c B_k / R >= c B_min / R`. With `R <= diam <= D` this is `u >= c B_min / D > 0`, one number
    for every turn in `J`, independent of the turn index and the far body.
@@ -220,7 +220,7 @@ diameter bound to a start the gate accepts but which escapes is unsound — this
 
 ## 8. What is hand and what is checked
 
-* **Checked exactly by chemlean** (linear/exact arithmetic on numbers, from the pointwise sandwich):
+* **Checked exactly by totum** (linear/exact arithmetic on numbers, from the pointwise sandwich):
   `T1` the `B_k` are positive; `T2` the sandwich is one number pair for every far body; `T3` direction
   (A) (`u >= c B_min/D`); `T4` direction (B) radius ceiling; `T5` the radius ceiling with the pair
   bound; `T6` the trichotomy; `T7` the assembly; `T8` the Case II routing; `T9` the gate does not
@@ -232,8 +232,8 @@ diameter bound to a start the gate accepts but which escapes is unsound — this
   sandwich; `S2` the turn hypotheses; `S3` Painlevé continuation and flow continuity; `S4` the trip
   maximum is at its turn; `S5` `u <= B_k/(R-r)`; `S6` `r <= P/e`.
 * The two calculus facts underneath `S1` (Taylor remainder, mean-value inequality) are hand-proved in
-  the sandwich leaf section 3 and in section 5 of this file's program docstring; chemlean has no rule
-  for either, and adding one would be a separate chemlean pull request, not made here.
+  the sandwich leaf section 3 and in section 5 of this file's program docstring; totum has no rule
+  for either, and adding one would be a separate totum pull request, not made here.
 
 ## 9. What this does and does not do
 
@@ -249,8 +249,8 @@ diameter bound to a start the gate accepts but which escapes is unsound — this
 ## 10. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-01-compact-trichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-01-compact-trichotomy.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-01-compact-trichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-01-compact-trichotomy.totum.py
 ~~~
 
 Exact result: the first prints the `@main` line and
@@ -258,4 +258,4 @@ Exact result: the first prints the `@main` line and
 named sorries: `S1_the_pointwise_turn_sandwich`, `S2_the_turn_hypotheses_beyond_S1`,
 `S3_painleve_continuation_and_flow_continuity`, `S4_the_trip_maximum_is_at_its_turn`,
 `S5_the_upper_sandwich_side_u_times_R_minus_r`, `S6_the_pair_bound_r_at_most_P_over_e`. No float is
-used in any claim. `ruff`/`pytest` and `--sorries` on `general_theorem.chem.py` are the final judge's.
+used in any claim. `ruff`/`pytest` and `--sorries` on `general_theorem.totum.py` are the final judge's.

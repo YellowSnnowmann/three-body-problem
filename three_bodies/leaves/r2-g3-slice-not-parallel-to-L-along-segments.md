@@ -3,7 +3,7 @@
 Round 2 leaf. It serves J6 of
 [h42-exact-reduced-return](h42-exact-reduced-return.md) (exactness, J3
 of the H42 list). Kind: computation. Program:
-[r2-g3-slice-not-parallel-to-L-along-segments.chem.py](r2-g3-slice-not-parallel-to-L-along-segments.chem.py).
+[r2-g3-slice-not-parallel-to-L-along-segments.totum.py](r2-g3-slice-not-parallel-to-L-along-segments.totum.py).
 
 **Verdict: proved-conditional.** The statement is true and the proof
 does not need averaging. The worry in the task, that short-period terms
@@ -93,7 +93,7 @@ sigma p1 < 1/4, that is
     p1 < 1/(4 sigma) = gamma / (2 nu sqrt(K)).
 
 For J6 as used in the h42 leaf (only |c| < 1, |s| > 0, |h| > 0) it is
-enough that sigma p1 < 1/2 and D(p1) <= 1/4 (chemlean:
+enough that sigma p1 < 1/2 and D(p1) <= 1/4 (totum:
 `circuit_bound_with_only_crude_slice`).
 
 **The scale of D.** The terms are not all small in absolute size for
@@ -112,14 +112,14 @@ not written here and nothing uses it.
 
 ## 2. c is a function of s and h only, and c at the start
 
-Exact identity (chemlean: `c_is_a_function_of_the_two_lengths_only`).
+Exact identity (totum: `c_is_a_function_of_the_two_lengths_only`).
 From L = s + rho h,
 
     |L|^2 = |s|^2 + 2 rho |s| H c + rho^2 H^2,
     so   2 rho H |s| c = |L|^2 - |s|^2 - rho^2 H^2.
 
 Compare the definition of C: 2 rho H C = |L|^2 - 1 - rho^2 H^2. Then
-(chemlean: `c_at_the_start_is_C_plus_a_small_term`)
+(totum: `c_at_the_start_is_C_plus_a_small_term`)
 
     c0 = C/|s0| + (1 - |s0|^2)/(2 rho H0 |s0|).                  (2.1)
 
@@ -145,7 +145,7 @@ draft chained rho H0 >= rho sqrt(K)/(2p) >= 20, which does not follow
 from P1, since that only gives rho sqrt(K)/(2p) >= 11. The direct bound
 |L| - |s0| >= 21 is the correct route.)
 
-(chemlean: `pi_versus_p`.) Put into (2.1) and use G3:
+(totum: `pi_versus_p`.) Put into (2.1) and use G3:
 
     |c0| <= (sigma p + V p^2)(1 + z p^2)
             + z p^2 (1 + z p^2) p/(rho sqrt(K))
@@ -208,7 +208,7 @@ from G4 and a_max < a_+, (iv) trivially.
 
 **Consequences of G(t1).**
 
-*Distances.* Exact formulas of note 95 (chemlean:
+*Distances.* Exact formulas of note 95 (totum:
 `outer_energy_identity_for_the_eccentricity_vector`,
 `outer_distance_is_squeezed_by_the_eccentricity`):
 
@@ -224,15 +224,15 @@ chi <= 4 pi on [0, tau], so on [0, t1]
     t1 <= 4 pi (1.1 P0)^(3/2) / (sqrt(K)(1 - a_+)^2)
        <= 15 P0^(3/2) / (sqrt(K)(1 - a_+)^2) =: T.
 
-(chemlean: `constants_of_the_time_and_rate_integration`: 4 pi <= 12.6,
+(totum: `constants_of_the_time_and_rate_integration`: 4 pi <= 12.6,
 1.1^(3/2) <= 1.154, 12.6 * 1.154 <= 15.)
 
-*Rates.* With r <= 5/2, 2R >= P, section 3 gives (chemlean:
+*Rates.* With r <= 5/2, 2R >= P, section 3 gives (totum:
 `tidal_bounds_at_the_bootstrap_limits`)
 
     |s'| <= 16 gamma (25/4) 8/P^3 = 800 gamma/P^3.
 
-With |u|^2 <= 2/r <= 2/0.405 < 2.23^2 (chemlean:
+With |u|^2 <= 2/r <= 2/0.405 < 2.23^2 (totum:
 `speed_bound_in_the_bootstrap`),
 
     |eps'| <= |u| |grad_q Psi| <= 2.23 * 16 * 2.5 * 8 gamma/P^3 <= 714 gamma/P^3.
@@ -277,7 +277,7 @@ This is item 2.
   Then |A|^2(t) <= |A0|^2 + 6 C1 pi0/(rho K), and (iii) improves
   to strict inequality if
   6 C1 (1.05 p)/(rho K) < (1 - a_max)(1 + 3 a_max)/4 = a_+^2 - a_max^2
-  (chemlean: `margin_of_the_eccentricity_bootstrap`). This is (P5).
+  (totum: `margin_of_the_eccentricity_bootstrap`). This is (P5).
 
 **Continuity.** Let t* = sup{t1 in [0, tau] : G(t1)}. G(0) holds. On
 G(t1) the right sides above are below the limits in (i) to (iv) with
@@ -302,10 +302,10 @@ Then, using |k| = |m| = 1,
     |c(t) - c(0)| <= |k(t) - k(0)| + |m(t) - m(0)|
                   <= 2 C1 pi0^3 (1/0.95 + 1/20) <= 2.21 C1 pi0^3
 
-(chemlean: `change_of_c_over_the_segment`; |s0| >= 0.95 and rho H0 >= 20
+(totum: `change_of_c_over_the_segment`; |s0| >= 0.95 and rho H0 >= 20
 from section 2). With pi0^3 <= 1.158 p^3, 2.21 * 1.158 = 2.56. That is
 item 3. Items 4 and 3 give item 5. The numeric condition follows
-(chemlean: `final_numeric_condition`).
+(totum: `final_numeric_condition`).
 
 For the claim of the task: |c| <= 1/2, |s| > 0, |h| > 0 on all of
 [0, tau(x)] for all x in U. Done, under G1 to G5.
@@ -350,7 +350,7 @@ For the claim of the task: |c| <= 1/2, |s| > 0, |h| > 0 on all of
 
 ## 8. Checks run
 
-`uv run chemlean r2-g3-slice-not-parallel-to-L-along-segments.chem.py`
+`uv run totum r2-g3-slice-not-parallel-to-L-along-segments.totum.py`
 passes (13 theorems); `--sorries` lists two named steps: J-hess
 (Hessian norm 2/|x|^3, textbook) and J-boot (the continuity argument,
 shown in section 4 above, not a program step). Everything else in the

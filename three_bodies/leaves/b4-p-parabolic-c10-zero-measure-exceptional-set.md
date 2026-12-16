@@ -12,7 +12,7 @@ consequence (nullity never excludes rational points) is proved (Section 4). The 
 sorries drops from six to four. Every step rests only on textbook measure theory (join J2),
 the three-body inputs of the parent (H16, the modelling reading), and Khinchin's theorem.
 
-Program: `b4-p-parabolic-c10-zero-measure-exceptional-set.chem.py`
+Program: `b4-p-parabolic-c10-zero-measure-exceptional-set.totum.py`
 (`--sorries` lists 4 named sorries; 11 theorems, 5 assertions, 4 on sorry, 7 on assumptions).
 
 This leaf **supersedes** [t3-negative-energy-zero-measure-exceptional-set](t3-negative-energy-zero-measure-exceptional-set.md)
@@ -276,7 +276,7 @@ Precise obstruction for each remaining sorry:
   Gauss map / Gauss-Kuzmin, out of scope and not read. Genuine theorem; the nullity direction
   `tau > n` does not need it.
 - `semialgebraic_dimension`: a semialgebraic set with empty interior has proper Zariski closure
-  (dimension theory of semialgebraic sets). Standard, but not in chemlean; needed for the finite
+  (dimension theory of semialgebraic sets). Standard, but not in totum; needed for the finite
   scheme obstruction.
 - `equality_set_nowhere_dense` (H16): an **input** of P2, a hand proof under review; the global
   reading GL is open. Not provable here.
@@ -288,7 +288,7 @@ of the four bears on Claim L.
 
 ## 7. The program and its exact results
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-c10-zero-measure-exceptional-set.chem.py`
+`uv run totum three_bodies/leaves/b4-p-parabolic-c10-zero-measure-exceptional-set.totum.py`
 ends `not finished (5 assertions, 11 theorems; resting 4 on sorry, 7 on assumptions)`.
 `--sorries` lists exactly four: `khinchin_at_tau_at_most_n_the_exceptional_set_is_not_null`,
 `semialgebraic_dimension`, `equality_set_nowhere_dense`, `modelling_semialgebraic_acceptance`.
@@ -309,7 +309,7 @@ ends `not finished (5 assertions, 11 theorems; resting 4 on sorry, 7 on assumpti
 - the convergent 2D lattice partial sum at `tau = 3` over `|k| <= 50` is `< 6` (limit about 4.66);
 - the cover example `eps (1 - 2^{-m}) < eps` to `m = 40`, leaving measure `>= 1/2`.
 
-Not run: `ruff`/`pytest` on the whole repo, and `general_theorem.chem.py --sorries` (deferred to
+Not run: `ruff`/`pytest` on the whole repo, and `general_theorem.totum.py --sorries` (deferred to
 the final judge). This file changes no other program, so its sorry list is unchanged.
 
 ## 8. What is decided, and what is not

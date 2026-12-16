@@ -3,7 +3,7 @@
 Node T of `LEAF_B.md`, residual ids `t-termination-r1` (the total method), `t-termination-r13`
 (coverage of every rational input), `t-termination-r26` (the zero-measure correction). Kind:
 cross-node assembly. Program:
-`b4-t-termination-b4-exact-parent-total-assembly.chem.py`.
+`b4-t-termination-b4-exact-parent-total-assembly.totum.py`.
 
 **Status: reduced. `strict_closed = false`.** The mechanical substrate is proved, but only
 *conditional on three named inputs*: T1 soundness (`S+`), T3 completeness, and the Chazy
@@ -16,7 +16,7 @@ that turns sound complete certificates into a decision, and isolates the one ope
 
 ## Joins made by reading, and sources
 
-No program checks the following. The `.chem.py` checks only (i) a finite model of the assembly
+No program checks the following. The `.totum.py` checks only (i) a finite model of the assembly
 composition, (ii) exact arithmetic for the zero-measure correction, and (iii) the grid rank that
 leaves a Zariski-dense set uncovered by any proper algebraic set. A finite model is evidence, not
 proof.
@@ -314,12 +314,12 @@ Section 11.
 ## 11. Checks
 
 ```sh
-cd -- "<worktree>" && uv run chemlean three_bodies/leaves/b4-t-termination-b4-exact-parent-total-assembly.chem.py
-cd -- "<worktree>" && uv run chemlean --sorries three_bodies/leaves/b4-t-termination-b4-exact-parent-total-assembly.chem.py
-cd -- "<worktree>" && uv run chemlean --sorries three_bodies/general_theorem.chem.py
+cd -- "<worktree>" && uv run totum three_bodies/leaves/b4-t-termination-b4-exact-parent-total-assembly.totum.py
+cd -- "<worktree>" && uv run totum --sorries three_bodies/leaves/b4-t-termination-b4-exact-parent-total-assembly.totum.py
+cd -- "<worktree>" && uv run totum --sorries three_bodies/general_theorem.totum.py
 ```
 
 The exact printed results are recorded in the run log for this leaf. No float is used for any
-claim; the finite models and the grid rank are exact `Fraction` arithmetic. `general_theorem.chem.py`
+claim; the finite models and the grid rank are exact `Fraction` arithmetic. `general_theorem.totum.py`
 is only run, never edited; its sole `sorry` remains `what_is_left_is_open`. No source outside the
 repo was read. Full `ruff`/`pytest` and the second-agent sound check belong to the final judge.

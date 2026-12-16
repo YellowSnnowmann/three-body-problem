@@ -1,8 +1,8 @@
 # h4: assembling the pole descent on U_b
 
 Leaf `h4-k9-uc-pole-descent-assembly` (serves k9-uc, kind new-math).
-Program: [h4-k9-uc-pole-descent-assembly.chem.py](h4-k9-uc-pole-descent-assembly.chem.py)
-(19 theorems, 3 named `sorry`, 6 on `given` examples; `uv run chemlean` says
+Program: [h4-k9-uc-pole-descent-assembly.totum.py](h4-k9-uc-pole-descent-assembly.totum.py)
+(19 theorems, 3 named `sorry`, 6 on `given` examples; `uv run totum` says
 "not finished (19 theorems; resting 3 on sorry, 6 on assumptions)").
 
 **Status: reduced.** This leaf is the assembly. It does not prove the U_b exclusion. It fixes
@@ -308,14 +308,14 @@ four sorries; the order-nine logarithm claim of the order-eight-nine leaf (its o
 ## 10. Checks
 
 ```
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-pole-descent-assembly.chem.py
+$ uv run totum three_bodies/leaves/h4-k9-uc-pole-descent-assembly.totum.py
 U_b: order-six P+- = 0, order-ten Q10 = -4 n^4 N1 != 0, |Q10|^2 >= mu^4/2
 rivals: b=1,d=1 pole<=8 (two points), a>0 and arc variations open
 rescaled w' = s^eps w is bounded by 1; (R2) reduced to its Groebner step
 open: Groebner degree step; rival-row pole bound; order-seven sequential vanishing
-three_bodies/leaves/h4-k9-uc-pole-descent-assembly.chem.py: not finished (19 theorems; resting 3 on sorry, 6 on assumptions)
+three_bodies/leaves/h4-k9-uc-pole-descent-assembly.totum.py: not finished (19 theorems; resting 3 on sorry, 6 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-pole-descent-assembly.chem.py
+$ uv run totum --sorries three_bodies/leaves/h4-k9-uc-pole-descent-assembly.totum.py
   ...:209: theorem 'the_rescaled_groebner_degree_does_not_grow'
     to show: (R2): the Groebner reduction by q w' - s^eps does not raise total degree, so the
     note-125 dimension count is unchanged.
@@ -332,5 +332,5 @@ $ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-pole-descent-assembly.c
 
 The 6 "assumptions" are the `given` blocks of the `show` theorems (the U_b values, the height
 conversion, the band exponent). No float run anywhere. I did not run ruff, pytest, or
-`--sorries` on `general_theorem.chem.py`; those belong to the final judge. No other file was
+`--sorries` on `general_theorem.totum.py`; those belong to the final judge. No other file was
 edited.

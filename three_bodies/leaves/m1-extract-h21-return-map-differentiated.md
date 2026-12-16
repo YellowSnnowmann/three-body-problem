@@ -8,7 +8,7 @@ no strict closure.
 ## Sources read
 
 - [`h21-return-map-differentiated.md`](h21-return-map-differentiated.md), the whole child.
-- [`h21-return-map-differentiated.chem.py`](h21-return-map-differentiated.chem.py), the whole
+- [`h21-return-map-differentiated.totum.py`](h21-return-map-differentiated.totum.py), the whole
   program.
 - [`h21-equivariant-normal-form.md`](h21-equivariant-normal-form.md), header, joins J1 to J6 and the
   section 4 note, to confirm N1 is the sibling's join J6 (analyticity of the multipole series in
@@ -80,10 +80,10 @@ Each row is one self-contained implication over the reals. The hypotheses are ex
 plane-geometric antecedents of that implication. Definitions (such as `h = y1 v2 - y2 v1` or
 `e2 = 1 - 2 beta eta2/k`) are part of the statement, not assumptions of its conclusion. No row
 assumes a bound, a floor, a smoothness or its own conclusion. The route names the child's own
-chemlean theorem; all twelve eligible rows are already machine-checked there, resting only on
+totum theorem; all twelve eligible rows are already machine-checked there, resting only on
 their stated `given`s.
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | H21R-01 | `k > 0`, `r > 0`, `r^2 = y1^2 + y2^2`; `h = y1 v2 - y2 v1`; `a1 = v2 h/k - y1/r`, `a2 = -v1 h/k - y2/r` | `r + a1 y1 + a2 y2 = h^2/k` | expand `a1 y1 + a2 y2`, use `r^2 = y1^2 + y2^2`, collect over `k` | C06, the conic-radius identity of section 2 | `osculating_conic_radius` |
 | H21R-02 | `k > 0`, `r > 0`, `r^2 = y1^2 + y2^2`; `h = y1 v2 - y2 v1`; `a1 = v2 h/k - y1/r`, `a2 = -v1 h/k - y2/r`; `b = (v1^2 + v2^2)/2 - k/r` | `a1^2 + a2^2 = 1 + 2 b h^2/k^2` | expand both squares, use `r^2 = y1^2 + y2^2`, collect over `k^2` | C06, the eccentricity identity of section 2 | `eccentricity_from_energy` |

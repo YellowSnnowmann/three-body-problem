@@ -17,11 +17,11 @@ import b_repulsive as rep  # noqa: E402
 
 
 @pytest.mark.parametrize(
-    "program", ["b_repulsive_bounds.chem.py", "b_scattering.chem.py", "b_survivor_volume.chem.py"]
+    "program", ["b_repulsive_bounds.totum.py", "b_scattering.totum.py", "b_survivor_volume.totum.py"]
 )
 def test_scalar_bounds(program):
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), program],
+        [str(Path(sys.executable).parent / "totum"), program],
         cwd=HERE,
         check=True,
     )

@@ -1,6 +1,6 @@
 # h6-shared-join-7-h-ode-uniqueness: the ODE uniqueness rule, proved once
 
-Shared join **H-ODE-U** (an analytic rule, not a chemlean rule): two solutions of one holomorphic
+Shared join **H-ODE-U** (an analytic rule, not a totum rule): two solutions of one holomorphic
 ODE that agree at one time agree on their whole common connected interval. It closes, once, the
 fifth bullet of section 10 of
 [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md), which the consumer calls
@@ -11,7 +11,7 @@ the paused draft recorded in commit `c340747`.
 shown below. There is no `sorry`, no join made only by reading, no open reduction, and no missing
 case. The base is the standard analysis of section B: holomorphic maps are real `C^1` and analytic,
 the fundamental theorem of calculus and the mean value inequality, the completeness and supremum
-properties of `R`, power-series algebra, and connectedness. Chemlean cannot check a proof about an
+properties of `R`, power-series algebra, and connectedness. Totum cannot check a proof about an
 interval of real times, a complex disc, a derivative, a limit, or a clopen connectedness argument,
 so by [H-CLOSURE](H-CLOSURE.md) the node is barred from strict closure exactly as the consumer
 already records for its own section-10 inputs. The join itself is no longer a read join: it is a
@@ -87,7 +87,7 @@ Only one consumer is listed in the task.
   the status convention. Used to set the status, not as a mathematical premise.
 * [h6-shared-join-6-h-real-slice-identity](h6-shared-join-6-h-real-slice-identity.md) and its
   program: read in full as the companion shared-join file in the same series. Not a premise.
-* chemlean `docs/specs/language.md` (the `@theorem`, `unknown`, `given`, `show` entries),
+* totum `docs/specs/language.md` (the `@theorem`, `unknown`, `given`, `show` entries),
   `docs/specs/growth.md` and `docs/adr/0030-bound-how-fast-motions-drift-apart.md`: read to confirm
   that the `gronwall` rule is a strict-inequality bound for polygonal motions and is not an
   equality-at-zero uniqueness rule. Not a mathematical premise.
@@ -372,26 +372,26 @@ task lists one consumer, and only that instance is checked here.
 * **No join made by reading:** no note, leaf or paper is a premise. B1-B6 are general analysis,
   stated.
 * **No open reduction:** the proof is not reduced to another open obligation.
-* **The exact blocker to `strict_closed`:** B1-B6 are analytic and are not checked by chemlean.
-  Chemlean's prover works with exact arithmetic and `lasts`-style rates; it has no rule for a
+* **The exact blocker to `strict_closed`:** B1-B6 are analytic and are not checked by totum.
+  Totum's prover works with exact arithmetic and `lasts`-style rates; it has no rule for a
   continuous interval of real times, a complex disc, a derivative, an integral, a limit, or the
   supremum property, and its `gronwall` rule is deliberately a strict-inequality bound for
-  polygonal motions, not an equality-at-zero uniqueness rule (chemlean `docs/specs/growth.md`,
+  polygonal motions, not an equality-at-zero uniqueness rule (totum `docs/specs/growth.md`,
   ADR 0030, read). This is the same "bar from an unshown analysis base" that
   [H-CLOSURE](H-CLOSURE.md) applies to the k7 clock family and that the consumer already records
-  for its own section-10 inputs. No new chemlean rule is *essential* for this task: the route
+  for its own section-10 inputs. No new totum rule is *essential* for this task: the route
   chosen is the standard uniqueness proof, and it closes the read join. For completeness, a
-  kernel-checked version would require a genuinely new chemlean rule (a continuous ODE uniqueness
+  kernel-checked version would require a genuinely new totum rule (a continuous ODE uniqueness
   or comparison principle) with its part in `certificates.py`, its tests, and an ADR; that would be
-  a separate chemlean pull request, and it is not proposed or needed here. This file does not edit
-  chemlean.
+  a separate totum pull request, and it is not proposed or needed here. This file does not edit
+  totum.
 * **Status:** `proved`, `strict_closed = false`, residual B1-B6 and the independent second-agent
   check, which is outside this file.
 
 ## F. Checks
 
-The companion program [h6-shared-join-7-h-ode-uniqueness.chem.py]
-(h6-shared-join-7-h-ode-uniqueness.chem.py) checks only finite exact scalar algebra: the
+The companion program [h6-shared-join-7-h-ode-uniqueness.totum.py]
+(h6-shared-join-7-h-ode-uniqueness.totum.py) checks only finite exact scalar algebra: the
 disconnected-interval counterexample at exact rationals; the non-Lipschitz counterexample at exact
 rationals, including the derivative identities; the first three coefficients of a solution of
 `w' = B w` with `w(0) = 0`; the difference-of-squares factorisation behind the Lipschitz bound;
@@ -400,17 +400,17 @@ the hand proof above is the proof. No float is used.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.totum.py
 
 ## G. Run results
 
 This pass, in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.chem.py: ok (5 theorems; resting 2 on assumptions)
-    three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.chem.py: ok (5 theorems; resting 2 on assumptions)   [--sorries]
+    three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.totum.py: ok (5 theorems; resting 2 on assumptions)
+    three_bodies/leaves/h6-shared-join-7-h-ode-uniqueness.totum.py: ok (5 theorems; resting 2 on assumptions)   [--sorries]
     All checks passed!                       [ruff check]
     1 file already formatted                 [ruff format --check]
 
@@ -421,8 +421,8 @@ finite checks, not unproven steps. No float is used.
 
 The tree's general theorem check is unchanged by this file (which it does not import):
 
-    three_bodies/general_theorem.chem.py: not finished (10 theorems; resting 1 on sorry, 9 on assumptions)
-      three_bodies/general_theorem.chem.py:328: theorem 'what_is_left_is_open'
+    three_bodies/general_theorem.totum.py: not finished (10 theorems; resting 1 on sorry, 9 on assumptions)
+      three_bodies/general_theorem.totum.py:328: theorem 'what_is_left_is_open'
         to show: open: a finite calculation that tells, for every exact start with energy of 0 or below,
         whether the three stay within some size, or one leaves with no speed to spare, or one swings
         out for ever
