@@ -84,7 +84,8 @@ def leaf_p1_certified_prefix():
     Leaf of P1. Proof: [p1-certified-prefix.md](../leaves/p1-certified-prefix.md). This calls
     `validated_step_existence_and_inclusion`, `enclosure_width_tends_to_zero_as_precision_grows`,
     `spatial_kustaanheimo_stiefel_identities`, `interval_newton_isolates_the_crossing_time` of
-    its program, which together rest on all 4 named `sorry`s that the program lists.
+    its program, which together rest on the 3 named `sorry`s that the program lists (the KS
+    identities are now shown).
 
     Joined by reading: that the called theorems state what P1 takes from this leaf.
     """
@@ -223,7 +224,7 @@ def leaf_p3_strict_limit_clearance():
     `the_far_body_stays_beyond_S0_after_the_crossing`,
     `the_vector_triangle_inequality_for_the_far_gap`,
     `the_finite_interval_from_the_crossing_to_the_tail_time` of its program, which together rest
-    on all 4 named `sorry`s that the program lists.
+    on the 3 named `sorry`s that the program lists (the triangle inequality is now shown).
 
     Joined by reading: that the called theorems state what P3 takes from this leaf.
     """

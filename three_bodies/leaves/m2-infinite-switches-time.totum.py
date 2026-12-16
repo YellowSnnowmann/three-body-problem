@@ -7,8 +7,10 @@ Joins made by reading, which no program checks:
   note 107, not re-derived here. It is the sorry `note_107_gate`.
 - J2. The chain rule |d r_ab/dt| <= |v_ab| a.e., and the continuity argument that picks the
   disjoint band intervals (markdown sections 2 and 3). Analysis, by hand.
-- J3. The Jacobi split T = mu_ab |v_ab|^2 / 2 + (a non-negative term) in the centre frame
-  (textbook). The sorry `jacobi_split`.
+- J3. That the T of `jacobi_split` is the kinetic energy in the centre frame, and v_ab, w the
+  velocities named there. The split itself, T = mu_ab |v_ab|^2 / 2 + m_c (m_a+m_b) |w|^2 / (2M),
+  and mu_ab |v_ab|^2 <= 2 T, are proved below for every masses and velocities with zero total
+  momentum.
 - J4. That the markdown's counting statement matches the arithmetic below (hand).
 
 Sources: note 107 section 3 last paragraph (read), note 41 (read, only for the speed bound idea;
@@ -75,11 +77,38 @@ def the_far_body_is_farther_than_the_pair_gap_over_t():
         return show(t * p > l) and show(p > l)
 
 
+_ma = unknown("m_a", "kg", above=0)
+_mb = unknown("m_b", "kg", above=0)
+_mc = unknown("m_c", "kg", above=0)
+_va = vector(*[unknown(f"va{k}", "m s^-1") for k in range(3)])
+_vb = vector(*[unknown(f"vb{k}", "m s^-1") for k in range(3)])
+_vc = vector(*[unknown(f"vc{k}", "m s^-1") for k in range(3)])
+
+
 @theorem
 def jacobi_split():
     """In the centre frame, T = mu_ab |v_ab|^2 / 2 + m_c (m_a+m_b) |w|^2 / (2M), where w is the
-    velocity of c relative to the centre of a and b. Standard; not re-derived here."""
-    return sorry("jacobi_split: textbook kinetic-energy split in Jacobi variables")
+    velocity of c relative to the centre of a and b. So mu_ab |v_ab|^2 <= 2 T.
+
+    For all masses above 0 and all velocities in space with m_a v_a + m_b v_b + m_c v_c = 0:
+    T = (m_a |v_a|^2 + m_b |v_b|^2 + m_c |v_c|^2) / 2, mu_ab = m_a m_b / (m_a + m_b),
+    v_ab = v_a - v_b, w = v_c - (m_a v_a + m_b v_b) / (m_a + m_b), M = m_a + m_b + m_c.
+    Exact algebra. That T is the kinetic energy is the join J3.
+    """
+    pair = _ma + _mb
+    kinetic = (_ma * norm_squared(_va) + _mb * norm_squared(_vb) + _mc * norm_squared(_vc)) / 2
+    reduced = _ma * _mb / pair
+    relative = _va - _vb
+    outer = _vc - (_va * _ma + _vb * _mb) / pair
+    momentum = _va * _ma + _vb * _mb + _vc * _mc
+    with given(*[momentum[k] == 0 * momentum[k] for k in range(3)]):
+        split = show(
+            kinetic
+            == reduced * norm_squared(relative) / 2
+            + _mc * pair * norm_squared(outer) / (2 * (pair + _mc))
+        )
+        bound = show(reduced * norm_squared(relative) <= 2 * kinetic, using=[split])
+        return split and bound
 
 
 @theorem

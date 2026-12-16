@@ -10,8 +10,11 @@ that are not shown here (the `sorry`s of that file).
 1. The inner pair has osculating Kepler elements for its relative
    two-body problem, with total mass `m_i + m_j`. At every time
    `r = a(1-e^2)/(1 + e cos f)` with `a > 0`, `0 <= e < 1`.
-2. Vector step: `|x_k - x_i| >= R - |x_i - c|` and `|x_i - c| <= r`,
-   where `c` is the centre of mass of the pair.
+2. That the `g`, `R` and `r` of step 4 are `|x_k - x_i|` (or
+   `|x_k - x_j|`), `|x_k - c|` and `|x_i - x_j|` at one moment, where `c`
+   is the centre of mass of the pair. The vector step itself,
+   `|x_k - x_i| >= R - r` and `|x_k - x_j| >= R - r`, is checked
+   (`the_vector_triangle_inequality_for_the_far_gap`).
 3. The three hypotheses H_conv, H_R, H_prefix of section 2.
 4. The input data are rational enclosures. That a program computes them
    with outward rounding is not checked.
@@ -93,7 +96,9 @@ claim 1.
 
 **Step 4 (checked, with one hand join).** For `t >= t_c`, body `k` is at
 distance `R(t) >= S0` from `c`. Each pair member lies within `r` of
-`c` (join 2), and `r < 2a <= 2 a_hi`. So
+`c`, so `|x_k - x_i| >= R - r` (theorem
+`the_vector_triangle_inequality_for_the_far_gap`; join 2 names the
+sizes), and `r < 2a <= 2 a_hi`. So
 `|x_k - x_i| >= R - r > S0 - 2 a_hi >= d`. Theorem
 `the_far_body_is_at_least_d_from_each_member_once_R_exceeds_d_plus_twice_a`.
 `r < 2a` uses `e < 1` (theorem
@@ -106,7 +111,7 @@ Note the tail time `T_tail >= t_c` since `T0 >= t_c`. QED.
 
 ## 4. What remains (the sorries)
 
-`--sorries` lists four. They are:
+`--sorries` lists three (four before 2026-12-16). They are:
 
 1. `the_osculating_elements_converge_with_explicit_rate` (H_conv).
    **This is P3's real content.** The escaping body perturbs the pair
@@ -117,9 +122,14 @@ Note the tail time `T_tail >= t_c` since `T0 >= t_c`. QED.
    shown here. It needs a lower bound on `R(t)` growth first, which is
    H_R. The two hypotheses depend on each other.
 2. `the_far_body_stays_beyond_S0_after_the_crossing` (H_R).
-3. `the_vector_triangle_inequality_for_the_far_gap`. Textbook.
-4. `the_finite_interval_from_the_crossing_to_the_tail_time`. Is
+3. `the_finite_interval_from_the_crossing_to_the_tail_time`. Is
    `p1-certified-prefix`.
+
+`the_vector_triangle_inequality_for_the_far_gap` was a textbook `sorry`.
+It is now checked, for every place in space and all masses above 0:
+the triangle inequality `|a| >= |a + b| - |b|`, `|k a| = k |a|` for
+`k > 0`, and `x_i - c = (x_i - x_j) m_j / (m_i + m_j)`, so
+`|x_i - c| = m_j r / (m_i + m_j) <= r`, and the same for `x_j`.
 
 **Do the inputs reach `T_tail`?** `T_tail` is a computable rational once
 `K`, `T0`, `delta` are given as rationals. It depends on the crossing

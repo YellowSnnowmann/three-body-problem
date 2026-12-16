@@ -33,7 +33,10 @@ This program is the machine-checked core of the leaf's two halves.
      reading, join H3;
   6. the Levi-Civita / Kustaanheimo-Stiefel radius identity `|x| = |u|^2` and the
      orthogonality `L^T L = |u|^2 I`, so the fictitious-time factor `dt/ds = r` is
-     regular at a binary collision, and the chart is Lipschitz on a compact ball.
+     regular at a binary collision, and the chart is Lipschitz on a compact ball;
+     and the regularized equations themselves (J6, checked since 2026-12-16): in
+     each chart the rates of `(u, w, h)` are polynomials, and off a collision they
+     give Newton's equation of the pair with its tide, where the constraints hold.
 
 (B) is refuted as a total decision on unrestricted inputs. Only its scalar
 enclosure-rule core is checked here: a positive-width box around a boundary point
@@ -57,8 +60,14 @@ JOINS MADE BY READING (no program checks them; each is a named sorry below):
       quoted, NOT read).
   J6. Levi-Civita (1920) and Kustaanheimo-Stiefel (1965) regularize a binary
       collision: the two-body field becomes analytic in the regularized chart
-      with `dt/ds = r`. Quoted, NOT read. Nothing rests on it beyond the named
-      sorry and the exact polynomial identities checked here.
+      with `dt/ds = r`. The papers are quoted, NOT read. Since 2026-12-16 J6 is
+      no longer a sorry: its algebra is checked (section 4 here for the plane,
+      `spatial_kustaanheimo_stiefel_identities` of p1-certified-prefix for
+      space), and it calls J1 for "Picard-Lindelof applies there". Still read
+      for J6: a field whose entries are polynomials is analytic, so locally
+      Lipschitz; a rate in t is the rate in s divided by r (dt/ds = r > 0, the
+      chain rule); a rate 0 keeps a value; the tide is not differentiated; and
+      the letters of the charts are the pair's.
   J7. Equality is Pi^0_1-complete on computable inputs and no enclosure rule
       decides equality (p2-no-algebraic-certificate N1 and N3, READ). This
       inherits p2's H16 (note 16, a hand proof under review), which this leaf
@@ -69,6 +78,8 @@ No outside paper was read in full. No float run is used: every number is exact.
 """
 
 from totum import *
+
+_p1_prefix = use("p1-certified-prefix")
 
 # ---------------------------------------------------------------------------
 # 0. The named textbook inputs (joins by reading).
@@ -128,19 +139,6 @@ def intermediate_value_theorem_for_a_continuous_crossing():
     return sorry(
         "J5 intermediate value theorem (textbook, quoted not read): a sign change"
         " of a continuous g gives a zero"
-    )
-
-
-@theorem
-def levi_civita_and_ks_regularize_a_binary_collision():
-    """J6. In the Levi-Civita (planar) and Kustaanheimo-Stiefel (spatial) charts,
-    x = L(u) u, r = |x| = |u|^2, dt/ds = r, the two-body Newtonian field becomes
-    analytic at u = 0 (a binary collision), so Picard-Lindelof applies there.
-    Levi-Civita 1920, Kustaanheimo-Stiefel 1965, Stiefel-Scheifele; quoted,
-    NOT read. The polynomial identities of section 4 check |x| = |u|^2."""
-    return sorry(
-        "J6 LC/KS regularization (quoted not read): the binary two-body field is"
-        " analytic in the regularized chart with dt/ds = r = |u|^2"
     )
 
 
@@ -488,6 +486,69 @@ def the_sum_of_two_vectors_in_a_ball_stays_in_double_the_ball():
         R >= 0,
     ):
         return show((u + p) ** 2 + (v + q) ** 2 <= 4 * R * R)
+
+
+# The planar Levi-Civita equations with the tide P of the third body, written as rates in the
+# fictitious time s (dt = r ds, w = du/ds), and checked by `change`: x = L(u) u = (u1^2 - u2^2,
+# 2 u1 u2), u' = w, w' = (h/2) u + (r/2) L(u)^T P, h' = 2 (L(u) w) . P. This is the KS system of
+# p1-certified-prefix with u3 = u4 = 0, and the one of s2-validated-segment-floor in real entries.
+
+_lc_u = vector(unknown("lc_u1"), unknown("lc_u2"))
+_lc_w = vector(unknown("lc_w1"), unknown("lc_w2"))
+_lc_tide = vector(unknown("lc_P1"), unknown("lc_P2"))
+_lc_h, _lc_kappa = unknown("lc_h"), unknown("lc_kappa")
+_lc_L = matrix([_lc_u[0], -_lc_u[1]], [_lc_u[1], _lc_u[0]])
+_lc_x = _lc_L @ _lc_u
+_lc_r = norm_squared(_lc_u)
+_lc_w_rate = _lc_u * (_lc_h / 2) + (transpose(_lc_L) @ _lc_tide) * (_lc_r / 2)
+_lc_rates = (
+    [(_lc_u[n], _lc_w[n]) for n in range(2)]
+    + [(_lc_w[n], _lc_w_rate[n]) for n in range(2)]
+    + [(_lc_h, 2 * dot(_lc_L @ _lc_w, _lc_tide))]
+)
+_lc_c0 = _lc_h * _lc_r - 2 * norm_squared(_lc_w) + _lc_kappa
+
+
+@theorem
+def the_levi_civita_equation_gives_newton_with_the_tide():
+    """Planar LC: dx/ds = 2 L(u) w, c0 = h r - 2 |w|^2 + kappa does not change, and off a
+    collision (r > 0), with v = (dx/ds) / r and a = (dv/ds) / r, a = -kappa x / r^3 + P +
+    c0 x / r^3. So where c0 = 0, x'' = -kappa x / |x|^3 + P: the pair's equation with its tide."""
+    moves = all(show(change(_lc_x[m], _lc_rates) == 2 * (_lc_L @ _lc_w)[m]) for m in range(2))
+    kept = show(change(_lc_c0, _lc_rates) == 0)
+    with given(_lc_r > 0):
+        newton = True
+        for m in range(2):
+            v = change(_lc_x[m], _lc_rates) / _lc_r
+            a = change(v, _lc_rates) / _lc_r
+            rest = _lc_c0 * _lc_x[m] / _lc_r**3
+            newton = newton and show(a == -_lc_kappa * _lc_x[m] / _lc_r**3 + _lc_tide[m] + rest)
+    return moves and kept and newton
+
+
+@theorem
+def levi_civita_and_ks_regularize_a_binary_collision():
+    """J6. In the Levi-Civita (planar) and Kustaanheimo-Stiefel (spatial) charts,
+    x = L(u) u, r = |x| = |u|^2, dt/ds = r, the two-body Newtonian field becomes
+    analytic at u = 0 (a binary collision), so Picard-Lindelof applies there.
+
+    Checked: |x| = |u|^2 in both charts; in both, the rates of (u, w, h) are
+    polynomials in u, w, h and the tide P (P = 0 for the two-body field, which
+    gives u' = w, w' = (h/2) u, h' = 0), and off a collision they give
+    x'' = -kappa x / |x|^3 + P where the constraints hold (c0 = 0, and ell = 0 in
+    space), which both keep; any pair vector off 0 and any velocity have a KS
+    point with ell = 0 (`spatial_kustaanheimo_stiefel_identities`). Read: a
+    polynomial field is analytic, so locally Lipschitz, and J1 then applies
+    (called here); and the reading joins listed at the top of this file and of
+    p1-certified-prefix. Levi-Civita 1920, Kustaanheimo-Stiefel 1965,
+    Stiefel-Scheifele; quoted, NOT read, and nothing rests on them."""
+    return (
+        the_levi_civita_squared_map_preserves_the_radius_squared()
+        and the_levi_civita_equation_gives_newton_with_the_tide()
+        and the_ks_map_preserves_the_squared_length()
+        and _p1_prefix.spatial_kustaanheimo_stiefel_identities()
+        and picard_lindelof_local_existence_and_uniqueness()
+    )
 
 
 # ---------------------------------------------------------------------------

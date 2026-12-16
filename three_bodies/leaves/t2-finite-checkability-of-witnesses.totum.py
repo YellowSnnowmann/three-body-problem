@@ -16,7 +16,10 @@ and checks, in exact rational arithmetic (Fractions, no floats):
 Joins by reading, checked by no program here (the markdown file lists them in full):
 - The Taylor recurrence a_{k+1} = [P(a)]_k / (k+1) gives y^(k)/k!. Named sorry below.
 - Picard self-map implies existence and containment. Named sorry below.
-- Interval natural extension is inclusion monotone and encloses the range. Named sorry below.
+- Interval natural extension is inclusion monotone and encloses the range. Shown below for each
+  of `add`, `neg`, `scale` and `mul`, with unknown ends. That every box the verifier computes is
+  a finite build of these four, so that induction on the build gives the whole claim, is read
+  (J-IA, in the docstring of `interval_extension_encloses_the_range`).
 - Convergence of validated chains (the existence half). Hand proof in the markdown, named sorry.
 - Metzler comparison for vector barriers. Hand proof in the markdown, named sorry.
 - Q_P and Q_T, quoted theorems on parabolic infinity, not read. Named sorries. Theorems 7 and 8
@@ -470,10 +473,138 @@ def picard_inclusion_gives_existence_and_containment():
     return sorry("Picard-Lindelof local existence plus a first exit time argument, hand proof in section 2")
 
 
+# --- the interval laws that every box of the verifier is built from ----------------------------
+
+# Two intervals [al, ah] and [bl, bh], a point of each, and a rational factor kf.
+al, ah, bl, bh = unknown("al"), unknown("ah"), unknown("bl"), unknown("bh")
+pa, pb, kf = unknown("pa"), unknown("pb"), unknown("kf")
+# Two smaller intervals, [cl, ch] inside [al, ah] and [dl, dh] inside [bl, bh].
+cl, ch, dl, dh = unknown("cl"), unknown("ch"), unknown("dl"), unknown("dh")
+
+
+@theorem
+def a_sum_of_intervals_holds_the_sum_of_their_points():
+    """`add`: pa in [al, ah] and pb in [bl, bh] give pa + pb in [al + bl, ah + bh]."""
+    with given(al <= pa, pa <= ah, bl <= pb, pb <= bh):
+        return show(al + bl <= pa + pb) and show(pa + pb <= ah + bh)
+
+
+@theorem
+def a_negated_interval_holds_the_negated_point():
+    """`neg`: pa in [al, ah] gives -pa in [-ah, -al]."""
+    with given(al <= pa, pa <= ah):
+        return show(-ah <= -pa) and show(-pa <= -al)
+
+
+@theorem
+def a_scaled_interval_holds_the_scaled_point():
+    """`scale`: pa in [al, ah] gives kf pa in [kf al, kf ah] if kf >= 0, else in [kf ah, kf al]."""
+    with given(al <= pa, pa <= ah):
+        if kf >= 0:
+            return show(kf * al <= kf * pa) and show(kf * pa <= kf * ah)
+        return show(kf * ah <= kf * pa) and show(kf * pa <= kf * al)
+
+
+@theorem
+def a_product_of_intervals_holds_the_product_of_their_points():
+    """`mul`: pa in [al, ah] and pb in [bl, bh] give pa pb between the least and the greatest of
+    the four corner products, which are the two ends that `mul` returns."""
+    with given(al <= pa, pa <= ah, bl <= pb, pb <= bh):
+        lo = least(al * bl, al * bh, ah * bl, ah * bh)
+        hi = greatest(al * bl, al * bh, ah * bl, ah * bh)
+
+        def both_ends():
+            return show(lo <= pa * pb) and show(pa * pb <= hi)
+
+        # pb >= 0: al pb <= pa pb <= ah pb; pb < 0: the other way. Then the signs of al, ah
+        # say which corner bounds each end.
+        if pb >= 0:
+            if al >= 0:
+                return both_ends()
+            if ah >= 0:
+                return both_ends()
+            return both_ends()
+        if ah >= 0:
+            if al >= 0:
+                return both_ends()
+            return both_ends()
+        return both_ends()
+
+
+@theorem
+def sums_negations_and_scalings_keep_inclusion():
+    """[cl, ch] inside [al, ah] and [dl, dh] inside [bl, bh]: the sum, the negation and the
+    scaling of the smaller intervals lie inside those of the larger ones."""
+    with given(al <= cl, cl <= ch, ch <= ah, bl <= dl, dl <= dh, dh <= bh):
+        sums = show(al + bl <= cl + dl) and show(ch + dh <= ah + bh)
+        negs = show(-ah <= -ch) and show(-cl <= -al)
+        if kf >= 0:
+            return sums and negs and show(kf * al <= kf * cl) and show(kf * ch <= kf * ah)
+        return sums and negs and show(kf * ah <= kf * ch) and show(kf * cl <= kf * al)
+
+
+@theorem
+def products_keep_inclusion():
+    """[cl, ch] inside [al, ah] and [dl, dh] inside [bl, bh]: the ends of `mul` of the smaller
+    intervals lie inside the ends of `mul` of the larger ones."""
+    with given(al <= cl, cl <= ch, ch <= ah, bl <= dl, dl <= dh, dh <= bh):
+        lo_out = least(al * bl, al * bh, ah * bl, ah * bh)
+        hi_out = greatest(al * bl, al * bh, ah * bl, ah * bh)
+        lo_in = least(cl * dl, cl * dh, ch * dl, ch * dh)
+        hi_in = greatest(cl * dl, cl * dh, ch * dl, ch * dh)
+
+        def both_ends():
+            return show(lo_out <= lo_in) and show(hi_in <= hi_out)
+
+        # Each corner of the smaller box is a point of the larger one. The signs of dl, dh,
+        # al and ah say which corner of the larger box bounds it.
+        if dl >= 0:
+            if al >= 0:
+                return both_ends()
+            if ah >= 0:
+                return both_ends()
+            return both_ends()
+        if dh >= 0:
+            if al >= 0:
+                return both_ends()
+            if ah >= 0:
+                return both_ends()
+            return both_ends()
+        if ah >= 0:
+            if al >= 0:
+                return both_ends()
+            return both_ends()
+        return both_ends()
+
+
 @theorem
 def interval_extension_encloses_the_range():
-    """The interval value of a polynomial on a box contains its range, and is monotone under inclusion."""
-    return sorry("fundamental theorem of interval arithmetic; textbook, named, not read")
+    """The interval value of a polynomial on a box contains its range, and is monotone under
+    inclusion.
+
+    Shown: each of the four operations that the verifier builds a box with holds the value of
+    its points (`add`, `neg`, `scale`, `mul`), and keeps inclusion (the six theorems above, with
+    unknown ends and points, on every path of signs).
+
+    Joined by reading (J-IA, checked by no program): (1) `add`, `neg`, `scale` and `mul` above
+    return exactly the ends of those theorems; `mul` returns Python's `min` and `max` of its
+    four exact corner products, which are `least` and `greatest` of them. (2) Every interval
+    that `field_at`, `series_mul`, `taylor_coefficients`, `step_enclosure` and `picard_ok`
+    compute is a finite build of these four from the intervals of the box, from the time
+    interval `iv(0, h)` of `picard_ok` (read as one more box variable), and from point
+    intervals `iv(c)`; `power` is `mul` repeated from `iv(1)`. The same build in exact real
+    arithmetic at a point of the box is the value of the polynomial (or of the recurrence) there.
+    (3) Induction on the build: each node holds the value of its points (the first four
+    theorems) and keeps inclusion (the last two). This is the fundamental theorem of interval
+    arithmetic (Moore, named, not read; nothing rests on the book)."""
+    return (
+        a_sum_of_intervals_holds_the_sum_of_their_points()
+        and a_negated_interval_holds_the_negated_point()
+        and a_scaled_interval_holds_the_scaled_point()
+        and a_product_of_intervals_holds_the_product_of_their_points()
+        and sums_negations_and_scalings_keep_inclusion()
+        and products_keep_inclusion()
+    )
 
 
 @theorem

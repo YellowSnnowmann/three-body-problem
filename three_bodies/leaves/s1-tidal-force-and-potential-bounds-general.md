@@ -3,12 +3,16 @@
 Node S1, kind computation. Status: **proved by hand, in full, with explicit constants.**
 The program `s1-tidal-force-and-potential-bounds-general.totum.py` checks the scalar algebra
 (polynomial inequalities, mass-fraction facts, constants at theta = 1/2) and, with the vectors
-of totum `ba63d6b4`, the two derivative-norm identities as vector computations. The analysis
-is one named sorry there (`taylor_remainder_and_segment_steps`) and is shown here, by hand.
+of totum `ba63d6b4`, the two derivative-norm identities as vector computations. Since
+2026-12-16 it also checks the segment bound of section 3 and `grad_q Phi = T` of section 5. The
+rest of the analysis is two named sorries there, under `taylor_remainder_and_segment_steps`
+(section 8), and is shown here, by hand.
 
 ## Joins made by reading, and sources
 
-- J1. The whole analytic argument (sections 2 to 6) is a hand proof. The sorry stands for it.
+- J1. The analytic argument (sections 2 to 6) is a hand proof. Its two sorries stand for the
+  Taylor remainders (A), (B) and for items 1 to 6; the segment bound and `grad_q Phi = T` are
+  checked (section 8).
 - J2. The `.totum.py` checks `45c^4-18c^2+9 <= 36` and `C3^2+2cC3C2+C2^2 <= 16` on `|c| <= 1`.
   It also writes the vector formulas `d2 = -6c h + (15c^2-3) z` and `d3 = C3 z + C2 h` and checks
   `norm_squared(d2) = 45c^4-18c^2+9` and `norm_squared(d3) = C3^2+2cC3C2+C2^2`. That is a check of
@@ -206,7 +210,21 @@ and `psi''(s) = -D^2F(Y + s q)[q,q]`, of norm at most `6 r^2/(sR)^4`. So
 
 Proved (hand), explicit closed-form constants, no restriction on masses or kappa. Machine part:
 the scalar algebra and, since totum `ba63d6b4`, the two vector derivative-norm identities at
-the representative unit pair. One named sorry in the `.totum.py`, `taylor_remainder_and_segment_steps`.
+the representative unit pair. Since 2026-12-16 also the segment bound of section 3 and
+`grad_q Phi = T` of section 5 (below). `taylor_remainder_and_segment_steps` is now the conjunction
+of four pieces, and two named sorries are left in the `.totum.py`.
+
+**Split of `taylor_remainder_and_segment_steps` (2026-12-16).** The four pieces cover the old
+sorry (the Taylor remainders, the segment bound, the potential, the gradient estimate):
+
+| Piece | What | Status |
+| --- | --- | --- |
+| `the_segment_stays_beyond_one_minus_theta_of_R` | `s^2 <= 1`, `|q|^2 <= theta^2 |Y|^2`, `0 < theta < 1` give `|Y + s q| >= (1-theta)|Y|`, for every vector and every such s | checked (totum 0.4.0 and main), from the triangle inequality put in by `where` |
+| `the_tide_is_the_q_gradient_of_the_potential` | for every direction `dq`, the rate of `Phi` as q moves at `dq` is `T.dq` (l1, l2 > 0, both points off the origin) | checked (totum 0.4.0 and main), by `change` |
+| `taylor_remainders_A_and_B_along_the_segment` | (A) and (B) of section 3, with the norms 6 and 24 of section 2 at every point and for every z, h | named sorry |
+| `the_bounds_one_to_six_from_the_remainders` | items 1 to 6 (section 4: item 1 by the integral of `DF` with norm 2, items 2, 2', 3 from (A), (B); section 5: `Psi* = Phi(q,Y) - Phi(0,Y)` and items 4, 6; section 6: item 5) | named sorry |
+
+That the four together give the analytic part is joined by reading (J2 of the program).
 
 **Remaining blocker, non-polynomial and analytic.** The sorry stands for Taylor's theorem with
 integral remainder for the vector-valued map `F(z) = z/|z|^3` on the segment `Y + t h`, the segment

@@ -161,7 +161,8 @@ def leaf_m1o_quadrupole_secular_classification():
     Leaf of M1. Proof:
     [m1o-quadrupole-secular-classification.md](../leaves/m1o-quadrupole-secular-classification.md).
     This calls `torque_is_phi_omega`, `classification_rests_on` of its program, which together
-    rest on all 5 named `sorry`s that the program lists.
+    rest on all 4 named `sorry`s that the program lists (`torque_is_phi_omega` is shown for every
+    state, with no `sorry`).
 
     Joined by reading: that the called theorems state what M1 takes from this leaf.
     """
@@ -370,9 +371,9 @@ def node_m1():
 def leaf_m2_turn_margin_formula():
     """m2-turn-margin-formula: the margin at a turn and the size R.
 
-    Leaf of M2. Proof: [m2-turn-margin-formula.md](../leaves/m2-turn-margin-formula.md). This
-    calls `jacobi_split`, `tide_is_small` of its program, which together rest on all 2 named
-    `sorry`s that the program lists.
+    Leaf of M2. Proof: [m2-turn-margin-formula.md](../leaves/m2-turn-margin-formula.md). Its
+    program lists no `sorry`; this calls `jacobi_split`, `tide_is_small`. What it leaves open is
+    in its .md, as joins by reading.
 
     Joined by reading: that the called theorems state what M2 takes from this leaf.
     """
@@ -419,7 +420,7 @@ def leaf_m2_infinite_switches_time():
 
     Leaf of M2. Proof: [m2-infinite-switches-time.md](../leaves/m2-infinite-switches-time.md).
     This calls `jacobi_split`, `note_107_gate`, `switches_versus_turns_beyond_S1` of its program,
-    which together rest on all 3 named `sorry`s that the program lists.
+    which together rest on all 2 named `sorry`s that the program lists.
 
     Joined by reading: that the called theorems state what M2 takes from this leaf.
     """

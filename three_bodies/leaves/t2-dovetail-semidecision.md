@@ -16,10 +16,13 @@ Serves node T2 of [LEAF_B.md](../../LEAF_B.md). Textbook computability, kind: st
   2. For each s the list of witnesses of code length at most s is finite and computable from s,
      and the lists grow with s (every witness appears from some s on).
   3. Soundness S(V_j) is the statement from t1. It is a hypothesis (H_S) here.
-  4. Disjointness of the answers on the domain is a hypothesis (H_X) here. See (iv).
+  4. Disjointness of the answers on the domain is a hypothesis (H_X) here. See (iv). It is now
+     shown in [b4-t-termination-finite-validation-dovetail](b4-t-termination-finite-validation-dovetail.md),
+     Proposition P1, modulo its reading join J-kind.
 - The totum file [t2-dovetail-semidecision.totum.py](t2-dovetail-semidecision.totum.py) checks the
   schedule arithmetic exhaustively on all 4096 tables of a small shape. It is not the general proof.
-  It has one named sorry, H_S and H_X.
+  It has no sorry of its own. It takes H_S, an open step, and H_X, a theorem, from
+  `b4-t-termination-finite-validation-dovetail.totum.py`, whose H_S is the same hypothesis.
 
 ## Setting
 
@@ -95,7 +98,8 @@ Remarks.
   scan order gives the same answer. Without H_X two sound verifiers might certify two true answers and
   the answer would depend on the order.
 - H_X is a statement about the classification (LEAF_B.md, Q: "the alternatives are B, P and O"), not
-  about D. I did not read its proof. It is here as H_X and is in the totum sorry.
+  about D. I did not read its proof. It was here as H_X, in the totum sorry. The program now
+  takes it from the sibling leaf's P1.
 - If "true answer" is defined as the unique output of a classification theorem, H_X is part of
   that theorem. The mismatch to check is whether B, P, O are defined so that they exclude
   each other (bounded diameter, zero-speed escape, unbounded returns with finite liminf).
@@ -171,12 +175,12 @@ T2 does not supply T3 and does not pretend to.
 
 - (i), (iii), the non-total statement: proved (modulo hand joins 1 and 2).
 - (ii): proved, conditional on H_S.
-- (iv): proved, conditional on H_S and H_X. H_X is not shown here.
+- (iv): proved, conditional on H_S and H_X. H_X is shown in the sibling leaf (P1, modulo J-kind).
 - Runtime claim "computable function of witness length only": **refuted**. Corrected form above.
 
 ## Sublemmas still open, named
 
 - H_S: S(V_j) for every verifier in the list. It is the t1 leaf.
-- H_X: B, P, O pairwise disjoint on the no-hit, E < 0 domain. Check against the definitions in
-  `general_theorem.totum.py`.
+- H_X: closed by the sibling leaf's P1, modulo J-kind (that the prose kinds of
+  `general_theorem.totum.py` are its three branches).
 - Hand joins 1 and 2 (a universal step-bounded simulation; finite computable witness lists).

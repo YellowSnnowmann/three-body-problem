@@ -219,7 +219,7 @@ def leaf_s1_tidal_force_and_potential_bounds_general():
 
     Leaf of S1. Proof:
     [s1-tidal-force-and-potential-bounds-general.md](../leaves/s1-tidal-force-and-potential-bounds-general.md).
-    This calls `taylor_remainder_and_segment_steps` of its program, which together rest on all 1
+    This calls `taylor_remainder_and_segment_steps` of its program, which together rest on all 2
     named `sorry`s that the program lists.
 
     Joined by reading: that the called theorems state what S1 takes from this leaf.
@@ -451,7 +451,7 @@ def leaf_s2_compact_spin_bootstrap():
     """Leaf S2: a spin bootstrap on a compact segment.
 
     Leaf of S2. Proof: [s2-compact-spin-bootstrap.md](../leaves/s2-compact-spin-bootstrap.md).
-    This calls `the_whole_chain_for_all_three_pairs` of its program, which together rest on all 2
+    This calls `the_whole_chain_for_all_three_pairs` of its program, which together rest on all 1
     named `sorry`s that the program lists.
 
     Joined by reading: that the called theorems state what S2 takes from this leaf.
@@ -631,7 +631,7 @@ def leaf_r3_grid_approximation():
 
     Leaf of R. Proof: [r3-grid-approximation.md](../leaves/r3-grid-approximation.md). This calls
     `nearest_integer_exists`, `product_difference`, `r3_reconstruction_height` of its program,
-    which together rest on all 5 named `sorry`s that the program lists.
+    which together rest on all 3 named `sorry`s that the program lists.
 
     Joined by reading: that the called theorems state what R takes from this leaf.
     """

@@ -588,8 +588,8 @@ def leaf_h41_graph_transform_gap():
     """h41. The graph transform with p-dependent constants.
 
     Leaf of H41. Proof: [h41-graph-transform-gap.md](../leaves/h41-graph-transform-gap.md). This
-    calls `open_joins` of its program, which together rest on all 7 named `sorry`s that the
-    program lists.
+    calls `open_joins` of its program, which together rest on all 6 named `sorry`s that the
+    program lists (its J7 is shown, with no `sorry`).
 
     Joined by reading: that the called theorems state what H41 takes from this leaf.
     """
@@ -774,7 +774,8 @@ def leaf_h5_hyperbolic_max_step():
     Leaf of H5. Proof: [h5-hyperbolic-max-step.md](../leaves/h5-hyperbolic-max-step.md). This
     calls `induction_closed_forward_for_unstable_type`, `ln_one_plus_x_at_least_half_x`,
     `exact_return_map_has_the_row_form`, `traverse_stays_in_the_neighbourhood` of its program,
-    which together rest on all 4 named `sorry`s that the program lists.
+    which together rest on all 3 named `sorry`s that the program lists
+    (`ln_one_plus_x_at_least_half_x` is shown, with no `sorry`).
 
     Joined by reading: that the called theorems state what H5 takes from this leaf.
     """

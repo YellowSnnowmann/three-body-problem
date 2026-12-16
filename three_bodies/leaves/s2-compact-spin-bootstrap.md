@@ -3,9 +3,10 @@
 Serves node S2 of `LEAF_B.md` (finite-segment half). Program:
 `s2-compact-spin-bootstrap.totum.py` (run `uv run totum FILE`, and `--sorries`).
 
-**Status: proved-conditional.** Every inequality is shown by program. Two steps are
-read, and each is a named `sorry`: the spin rate from the equations of motion (J1)
-and the continuation argument in time (J3). Both are standard and are written out in
+**Status: proved-conditional.** Every inequality is shown by program. The spin rate
+from the equations of motion (J1) is now shown by program too (2026-12-16, item 9 of the
+program), up to two joins by reading, J1a and J1b below. One step is read and is a named
+`sorry`: the continuation argument in time (J3). It is standard and is written out in
 section 4 by hand.
 
 ## Sources and joins (read first)
@@ -21,8 +22,19 @@ Joins made by reading, not checked by any program:
 - **J1.** The spin rate. With q = x_i - x_j, the relative acceleration is the central pair
   pull plus G m_c (g(x_c - x_i) - g(x_c - x_j)), g(x) = x/|x|^3. The central part has
   q x q = 0. So d(n q x q')/dt = n G m_c q x (g(a) - g(b)), and |d|s|/dt| is at most its size.
-  The vector step from item 1 to |g(a) - g(b)| <= c (A+B)/(A^2 B^2): that is the square
-  root of the checked squared form.
+  **Now checked** (program item 9, totum 0.4.0 and main): from Newton's equations for the three
+  bodies in space, the checker works out the rate of each axis of the spin vector and shows it
+  is n G m_c q x (g(a) - g(b)), and the rate of its square is twice the spin times that. A
+  vector l that moves at rate w and is not 0 has (d|l|/dt)^2 <= |w|^2; |p x e| <= |p||e|;
+  a - b = -q; and A^4 B^4 |g(a) - g(b)|^2 = A^4 + B^4 - AB(A^2 + B^2 - c^2) with c = |a - b| and
+  c^2 >= (A - B)^2, so item 1 applies (put in by `where`). A last scalar step multiplies these
+  into |d s/dt|^2 A^4 B^4 <= (n G m_c)^2 r^4 (A + B)^2. Two joins stay by reading:
+  - **J1a.** The size step is used with l the spin vector and w its rate along the motion: the
+    chain rule, where s > 0 (the size has no rate where the spin is 0; step 3 uses it on the
+    good set, where step 4 keeps s >= sigma > 0). For s^2 the rate is checked from Newton directly.
+  - **J1b.** The general facts are stated for any vectors and used at the vectors named in their
+    docstrings (l = spin, w = torque, p = q, e = g(a) - g(b), e = a, f = b), and the squared
+    bound is read as the bound on |d s/dt|. This is universal instantiation, as in J4.
 - **J2.** The Jacobi split and the Lagrange identity are checked per axis / in the plane.
   That three axes add, and that |q x v|^2 <= |q|^2 |v|^2 in space, are read.
 - **J3.** Continuation in time (section 4, step 5): the set of good times is open and closed,
@@ -201,9 +213,8 @@ E + K_tot/d >= 0, which holds on A_t because T >= 0.
 
 ## 7. What remains for S2, as smaller statements
 
-1. **J1 as a program.** The spin rate identity d(n q x q')/dt = n G m_c q x (g(a) - g(b)) from
-   Newton's equations, with exact vectors. This needs the equations of motion in totum
-   (a `change` model), not just identities. Small.
+1. **J1 as a program.** Done (2026-12-16): program item 9, with the `change` model of Newton's
+   equations in space. What is left of it is the reading J1a and J1b.
 2. **J3 as a program.** The open-closed argument. It is a general ODE fact. No gap in the
    mathematics, but there is no totum tool for it.
 3. **Infinite compact tail.** This lemma gives a finite time Theta* only. The infinite tail needs

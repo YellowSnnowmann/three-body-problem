@@ -8,11 +8,21 @@ Joined by reading (no program checks these):
   physical energy is the join (`jacobi_split`).
 - at R' = 0 the far body's speed is h / R, so its motion is f h^2 / (2 R^2). The polynomial
   Lagrange identity is checked; reading `h = |Y x Y'|` off the cross product is the join.
-- the tide remainder bound (second-order Taylor of 1 / |x|, Hessian norm 2 / |x|^3). A sorry.
+- the tide bound (section C, `tide_is_small`). Its steps are shown; three readings join them.
+  (1) R = |Y|, P = Y.q, r = |q|: then -R r <= P <= R r is
+  `the_offset_along_Y_is_at_most_the_product_of_the_sizes`, for two vectors Yc, qc read as Y, q.
+  (2) inv_di = 1 / sqrt(R^2 + 2 alpha P + alpha^2 r^2) and inv_dj = 1 / sqrt(R^2 - 2 beta P +
+  beta^2 r^2), the roots of the squared distances that `the_squared_distance_to_i_expands_exactly`
+  and `the_squared_distance_to_j_expands_exactly` give, and inv_R = 1 / R = 1 / sqrt(R^2)
+  (`the_root_of_R_squared_is_R`). (3) So the two claims of
+  `one_over_the_distance_stays_near_its_tangent_on_the_segment` at a = alpha, and at a = beta
+  with -P in place of P, are the four Taylor givens of
+  `the_tide_is_the_sum_of_the_two_remainders`, for every rho with 0 < rho <= R - alpha r and
+  rho <= R - beta r; its alpha, beta, Mp are those of `the_weights_are_alpha_and_beta`.
 - the numbers below are the exact claims written in `m2-turn-margin-formula.md`, section 3.
 
-What is shown here: the Jacobi vector energy split and the exact norm identities. The
-inverse-distance Taylor remainder is still a sorry.
+What is shown here: the Jacobi vector energy split, the exact norm identities, and the tide
+bound by the Taylor remainder of 1 / |x| along the pair segment (`taylor_bound`, order 1).
 """
 
 from totum import *
@@ -230,14 +240,199 @@ def jacobi_split():
         return turn and margin and show(u == w - f * h**2 / (2 * R**2) + tide)
 
 
+# -------------------------------------------------------------------------------------------------
+# C. The tide: the Taylor remainder of 1 / |x| along the pair segment.
+#    With R = |Y|, P = Y.q, r = |q|: |Y + s q|^2 = R^2 + 2 s P + s^2 r^2 for every number s.
+# -------------------------------------------------------------------------------------------------
+_s = unknown("s")  # the runner along the pair segment, a number
+_a = unknown("a", above=0)  # how far along it: alpha toward i, beta toward j
+_yq = unknown("P", "m^2")  # Y.q
+_r = unknown("r", "m", above=0)  # |q|
+_rho = unknown("rho", "m", above=0)  # a floor on |Y + s q| along the segment
+_yc = vector(*[unknown(f"Yc{k}", "m") for k in range(3)])
+_qc = vector(*[unknown(f"qc{k}", "m") for k in range(3)])
+
+
+def _radicand(step, offset):
+    """|Y + step q|^2 = R^2 + 2 step P + step^2 r^2, with offset in place of P."""
+    return R**2 + 2 * step * offset + step**2 * _r**2
+
+
+@theorem
+def the_offset_along_Y_is_at_most_the_product_of_the_sizes():
+    """Cauchy-Schwarz: R^2 = |Y|^2, r^2 = |q|^2 and P = Y.q give P^2 <= R^2 r^2 and
+    -R r <= P <= R r, by Lagrange's identity |Y x q|^2 = |Y|^2 |q|^2 - (Y.q)^2. Exact."""
+    lagrange = show(
+        norm_squared(cross(_yc, _qc)) == norm_squared(_yc) * norm_squared(_qc) - dot(_yc, _qc) ** 2
+    )
+    with given(
+        norm_squared(_yc) == R**2,
+        _r**2 == norm_squared(_qc),
+        _yq == dot(_yc, _qc),
+        example=[
+            _yc[0] == quantity("1 m"),
+            _yc[1] == quantity("0 m"),
+            _yc[2] == quantity("0 m"),
+            _qc[0] == quantity("1 m"),
+            _qc[1] == quantity("0 m"),
+            _qc[2] == quantity("0 m"),
+            R == quantity("1 m"),  # noqa: SIM300
+            _r == quantity("1 m"),
+            _yq == quantity("1 m^2"),
+        ],
+    ):
+        square = show(_yq**2 <= R**2 * _r**2, using=[lagrange])
+        apart = (_yq - R * _r) * (_yq + R * _r) > 0 * _yq**2
+        if _yq > R * _r:
+            above = show(_yq <= R * _r, using=[apart])
+            return lagrange and square and above and show(_yq >= -R * _r)
+        if _yq < -R * _r:
+            below = show(_yq >= -R * _r, using=[apart])
+            return lagrange and square and below and show(_yq <= R * _r)
+        return lagrange and square and show(_yq <= R * _r) and show(_yq >= -R * _r)
+
+
+@theorem
+def one_over_the_distance_stays_near_its_tangent_on_the_segment():
+    """g(s) = 1 / sqrt(R^2 + 2 s P + s^2 r^2) on 0 <= s <= a, given -R r <= P <= R r and
+    0 < rho <= R - a r: |g(a) - (1 / R - a P / R^3)| <= r^2 a^2 / rho^3.
+
+    Taylor at s = 0 of order 1 (`taylor_bound`). The second rate is
+    g'' = (3 (P + s r^2)^2 - r^2 D) / D^(5/2), with D = R^2 + 2 s P + s^2 r^2 >= (R - s r)^2 >=
+    rho^2 and (P + s r^2)^2 <= r^2 D, so |g''| <= 2 r^2 / D^(3/2) <= 2 r^2 / rho^3. The help
+    claims are shown for each runner. R stands as sqrt(R^2) here (`the_root_of_R_squared_is_R`).
+    """
+    with given(
+        _yq <= R * _r,
+        _yq >= -R * _r,
+        _rho <= R - _a * _r,
+        example=[
+            R == quantity("2 m"),  # noqa: SIM300
+            _yq == quantity("0 m^2"),
+            _r == quantity("1 m"),
+            _a == 1,
+            _rho == quantity("1 m"),
+        ],
+    ):
+        # Only to write g: the runner is between the ends, and the root is not 0 there.
+        with given(_s >= 0, _s <= _a, _radicand(_s, _yq) > 0 * R**2):
+            g = 1 / _radicand(_s, _yq).square_root()
+        helps = [
+            lambda x: _radicand(x, _yq) >= _rho**2,
+            lambda x: _radicand(x, _yq).square_root() >= _rho,
+            lambda x: (_yq + x * _r**2) ** 2 <= _radicand(x, _yq) * _r**2,
+            lambda x: 1 / _radicand(x, _yq).square_root() ** 3 <= 1 / _rho**3,
+            lambda x: (
+                3 * (_yq + x * _r**2) ** 2 / _radicand(x, _yq).square_root() ** 5
+                <= 3 * _r**2 / _radicand(x, _yq).square_root() ** 3
+            ),
+        ]
+        bound = 2 * _r**2 / _rho**3
+        return show(all(taylor_bound(g, by=_s, at=0, end=_a, order=1, bound=bound, using=helps)))
+
+
+@theorem
+def the_root_of_R_squared_is_R():
+    """sqrt(R^2) = R for R > 0: the 1 / sqrt(R^2) of the Taylor polynomial at s = 0 is 1 / R."""
+    return show((R**2).square_root() == R)
+
+
+@theorem
+def the_weights_are_alpha_and_beta():
+    """alpha + beta = 1, m_i = beta Mp and m_j = alpha Mp, for alpha = m_j / Mp, beta = m_i / Mp."""
+    return show(alpha + beta == 1) and show(mi == beta * mp) and show(mj == alpha * mp)
+
+
+_al = unknown("alpha", above=0)
+_be = unknown("beta", above=0)
+_mass = unknown("Mp", "kg", above=0)
+
+
+@theorem
+def the_tide_is_the_sum_of_the_two_remainders():
+    """The tide G m_k (m_i / d_i + m_j / d_j - Mp / R) is at most G m_k n r^2 / rho^3 in size.
+
+    Given alpha + beta = 1, m_i = beta Mp, m_j = alpha Mp, and the two Taylor bounds
+    |1/d_i - (1/R - alpha P / R^3)| <= r^2 alpha^2 / rho^3 and
+    |1/d_j - (1/R + beta P / R^3)| <= r^2 beta^2 / rho^3. The first-order terms
+    -beta alpha P / R^3 + alpha beta P / R^3 cancel, and the remainders add to
+    (beta alpha^2 + alpha beta^2) r^2 / rho^3 = alpha beta r^2 / rho^3; times G m_k Mp this is
+    G m_k n r^2 / rho^3, as Mp alpha beta = m_i m_j / Mp = n.
+    """
+    remainder = gconst * mk * (mi * mj / mp) * _r**2 / _rho**3
+    with given(
+        _al + _be == 1,
+        mi == _be * _mass,
+        mj == _al * _mass,
+        tide == gconst * mk * (mi * inv_di + mj * inv_dj - mp * inv_R),
+        inv_di - (inv_R - _al * _yq * inv_R**3) <= _r**2 * _al**2 / _rho**3,
+        inv_di - (inv_R - _al * _yq * inv_R**3) >= -(_r**2) * _al**2 / _rho**3,
+        inv_dj - (inv_R + _be * _yq * inv_R**3) <= _r**2 * _be**2 / _rho**3,
+        inv_dj - (inv_R + _be * _yq * inv_R**3) >= -(_r**2) * _be**2 / _rho**3,
+        example=[
+            _al == 1 / 2,
+            _be == 1 / 2,
+            _mass == quantity("2 kg"),
+            mi == quantity("1 kg"),
+            mj == quantity("1 kg"),
+            mk == quantity("1 kg"),
+            gconst == quantity("1 m^3 kg^-1 s^-2"),
+            _yq == quantity("0 m^2"),
+            _r == quantity("6 m"),
+            _rho == quantity("1 m"),
+            inv_di == quantity("1 m^-1") / 5,
+            inv_dj == quantity("1 m^-1") / 5,
+            inv_R == quantity("1 m^-1") / 4,
+            tide == -quantity("1 kg m^2 s^-2") / 10,
+        ],
+    ):
+        toward_i = show(
+            _be * (inv_di - inv_R + _al * _yq * inv_R**3) <= _be * _r**2 * _al**2 / _rho**3
+        )
+        toward_j = show(
+            _al * (inv_dj - inv_R - _be * _yq * inv_R**3) <= _al * _r**2 * _be**2 / _rho**3
+        )
+        away_i = show(
+            _be * (inv_di - inv_R + _al * _yq * inv_R**3) >= -_be * _r**2 * _al**2 / _rho**3
+        )
+        away_j = show(
+            _al * (inv_dj - inv_R - _be * _yq * inv_R**3) >= -_al * _r**2 * _be**2 / _rho**3
+        )
+        pull = show(
+            _be * inv_di + _al * inv_dj - inv_R <= _al * _be * _r**2 / _rho**3,
+            using=[toward_i, toward_j],
+        )
+        push = show(
+            _be * inv_di + _al * inv_dj - inv_R >= -_al * _be * _r**2 / _rho**3,
+            using=[away_i, away_j],
+        )
+        up = show(tide <= remainder, using=[pull])
+        down = show(tide >= -remainder, using=[push])
+        return toward_i and toward_j and away_i and away_j and pull and push and up and down
+
+
 @theorem
 def tide_is_small():
-    """|tide| <= G m_k n r^2 / (R - max(alpha, beta) r)^3, n = m_i m_j / (m_i + m_j).
+    """|tide| <= G m_k n r^2 / rho^3 for every rho with 0 < rho <= R - alpha r and
+    rho <= R - beta r, so |tide| <= G m_k n r^2 / (R - max(alpha, beta) r)^3, n = m_i m_j / Mp.
 
-    The first-order terms cancel because beta alpha - alpha beta = 0. The remainder uses that the
-    Hessian of 1 / |x| has norm 2 / |x|^3. Not shown here.
+    The steps are shown by the four theorems it calls. Joined by reading (the joins of the
+    module docstring): P = Y.q, r = |q|, R = |Y|, so -R r <= P <= R r by
+    `the_offset_along_Y_is_at_most_the_product_of_the_sizes`; 1 / d_i is the g of
+    `one_over_the_distance_stays_near_its_tangent_on_the_segment` at a = alpha, and 1 / d_j is it
+    at a = beta with -P in place of P (the squared distances of
+    `the_squared_distance_to_i_expands_exactly` and `the_squared_distance_to_j_expands_exactly`);
+    its 1 / sqrt(R^2) is inv_R (`the_root_of_R_squared_is_R`). So its two claims at each end are
+    the four Taylor givens of `the_tide_is_the_sum_of_the_two_remainders`, whose alpha, beta, Mp
+    are those of `the_weights_are_alpha_and_beta`.
     """
-    return sorry("Taylor remainder of 1 / |x| along the pair segment, Hessian norm 2 / |x|^3")
+    return (
+        the_offset_along_Y_is_at_most_the_product_of_the_sizes()
+        and one_over_the_distance_stays_near_its_tangent_on_the_segment()
+        and the_root_of_R_squared_is_R()
+        and the_weights_are_alpha_and_beta()
+        and the_tide_is_the_sum_of_the_two_remainders()
+    )
 
 
 @theorem

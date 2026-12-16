@@ -4,7 +4,13 @@ Joins by reading, not checked by this program (they are in t2-dovetail-semidecis
 - A verifier is modelled by its acceptance time table: acc[(j, w)] = t means V_j(x, w) accepts after
   exactly t steps; a missing key means V_j(x, w) rejects or loops. This is the step-bounded
   simulation of a machine, taken as given (a universal machine with fuel).
-- Soundness (t1) and the disjointness of the three answers are not modelled here.
+- Soundness (t1) and the disjointness of the three answers are not modelled here. They are taken
+  from b4-t-termination-finite-validation-dovetail (its J-kind and the reading of its four-value
+  model are joined there): H_S is its open step `soundness_of_a_verifier_is_the_t1_obligation`,
+  the same hypothesis; H_X is its theorem `the_three_kinds_are_pairwise_disjoint_and_cover`.
+  So this leaf now rests on that leaf's J-kind and four-value model too (joins of this leaf).
+  The old H_S here was only for the no-hit, E < 0 domain; the shared step has no domain
+  limit, so this leaf now rests on the stronger form.
 - The check is over all tables of a small shape, not over all machines. The general claim
   is the markdown proof; here only the schedule arithmetic is exhausted.
 No source was used; Rogers and Sipser were not read.
@@ -13,6 +19,8 @@ No source was used; Rogers and Sipser were not read.
 from itertools import product
 
 from totum import *
+
+_fvd = use("b4-t-termination-finite-validation-dovetail")
 
 N = 2  # verifiers
 WITS = ["", "0", "1"]  # witnesses in shortlex order; length is the code length
@@ -105,6 +113,12 @@ def sound_verifiers_with_disjoint_answers_agree():
 
 @theorem
 def soundness_of_a_verifier_and_exclusivity_of_the_answers():
-    """Not shown here: the t1 soundness of each V_j, and that the three answers are disjoint on the
-    no-hit, E < 0 domain. These are hypotheses of (ii) and (iv), taken from t1 and the classification."""
-    return sorry("S(V_j) from t1, and disjointness of the answers B, P, O on the domain; hypotheses H_S, H_X")
+    """H_S and H_X, the hypotheses of (ii) and (iv). H_S, the t1 soundness of each V_j, is not
+    shown: it is the one open step of b4-t-termination-finite-validation-dovetail, word for word
+    the same hypothesis. H_X, that the three answers B, P, O are disjoint on the no-hit, E < 0
+    domain, is shown there from the definitions of the kinds (bounded size; size tending to
+    infinity; size unbounded but low again and again), by order theory on (liminf, limsup)."""
+    return (
+        _fvd.soundness_of_a_verifier_is_the_t1_obligation()
+        and _fvd.the_three_kinds_are_pairwise_disjoint_and_cover()
+    )

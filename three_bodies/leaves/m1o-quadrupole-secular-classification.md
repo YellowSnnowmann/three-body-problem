@@ -13,8 +13,10 @@ Joins that no program checks:
   and by one exact identity (J2).
 - **J2.** The torque identity of note 105 equals the derivative of the averaged tide:
   `|s|' = 3c/R^3 * a^2/12 * Phi_omega`, and the z part of the torque is 0. A sympy run gave 0
-  for the difference. The totum file checks it at four exact rational states only. Named
-  `sorry` for the general case.
+  for the difference. The totum file checks it at four exact rational states, and since
+  2026-12-16 for every state with unknowns (`e^2` in `[0,1)`, `cos i, sin i` and
+  `cos omega, sin omega` on the unit circle, every `a^2 > 0`), totum 0.4.0 and main. No
+  longer a `sorry`. What it compares still rests on J1.
 - **J3.** `(x')^2 = 16 eps^2 R3(x)`. The step from the level set to the cubic is checked in
   totum (`x_speed_squared_is_the_cubic`, `cubic_expanded`). The step `x = eta^2`, `x' = 2 eta eta'`
   and `eta' = eps Phi_omega` is J1.
@@ -348,7 +350,7 @@ Named so another agent can take one.
 2. The averaged flow is a model. Its link to the true unaveraged flow with moving N is leaf 4.
    First order averaging error `O(eps/n)` per orbit is not controlled here.
 3. `Z_delta` versus H's band. The two borders must be matched by H.
-4. The general torque identity J2, J4, J5 as totum proofs (all textbook).
+4. J4, J5 as totum proofs (all textbook). The general torque identity J2 is now a totum proof.
 5. A lower bound for `T_omega` and a separation of the Kozai points from the pole, if needed
    for a fixed `delta` (the upper bound `|omega'| <= 30 eps/|h|^3` gives a crude one).
 

@@ -37,7 +37,8 @@ Joins that no program checks:
   coordinates costs bounded factors, uniformly in d (the matrix P in
   section 6 and its t derivatives). Taken from note 184.
 * **J5.** Elementary power facts such as p^N <= p^M p^6 for p < 1 and
-  N >= M+6.
+  N >= M+6. That one is now shown in the totum file for every 0 < p < 1 and
+  integers N >= M+6 (`monotone_powers_of_a_small_base`, totum 0.4.0).
 
 A float run is not used anywhere. Nothing here is a number from a run.
 
@@ -380,5 +381,6 @@ of d_y r, which is what is used. Order 7 of F is not used.
 
 The first reports one theorem resting on sorries (the open joins)
 and the others resting on their stated assumptions. The second
-lists seven joins J1 to J7 in the totum file. They are the same
-as the joins above, split more finely.
+lists six joins J1 to J6 in the totum file. They are the same
+as the joins above, split more finely. The seventh, J7 (p^N <= p^M p^6
+for 0 < p < 1 and integers N >= M+6), is shown there since 2026-12-16.

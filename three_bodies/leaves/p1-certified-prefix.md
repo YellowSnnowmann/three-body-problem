@@ -17,10 +17,14 @@ count of radial periods and not of angular revolutions, and the claimed
 2. `T = E + U` with `T >= 0` is the energy law (textbook, derived by
    hand). The velocity is taken in the centre-of-mass frame. The centre
    moves with a constant exact rational velocity.
-3. The spatial Kustaanheimo-Stiefel identities are not checked
-   (`spatial_kustaanheimo_stiefel_identities`). The planar Levi-Civita
-   algebra is checked in `s2-validated-segment-floor.totum.py`. That
-   file was written by another leaf and is used as is.
+3. The spatial Kustaanheimo-Stiefel algebra is checked in the chem file
+   (`spatial_kustaanheimo_stiefel_identities`: the map and its radius,
+   the KS equation with the tide, the invariants `ell` and `c0`, the
+   energy, and the lift into KS). Read for it: the chain rule for
+   `dt = r ds`, that the tide is not differentiated, that a rate 0
+   keeps a value, and that its letters are the pair's. The planar
+   Levi-Civita algebra is checked in `s2-validated-segment-floor.totum.py`.
+   That file was written by another leaf and is used as is.
 4. Picard-Lindelof, Gronwall and the interval Newton method are used as
    textbook theorems. They are named `sorry`s here.
 5. An implementation must compute with outward rounding or exact
@@ -138,8 +142,8 @@ regularised variables for as long as it stays small:
 
 * planar, Levi-Civita `q = w^2`, `dt = |w|^2 dtau` (checked algebra in
   `s2-validated-segment-floor.totum.py`);
-* spatial, KS `q = L(u) u` with `dt = r dtau` (**join by reading, not
-  checked**; named `sorry`).
+* spatial, KS `q = L(u) u` with `dt = r dtau` (checked algebra in
+  `spatial_kustaanheimo_stiefel_identities`; the chain rule is read).
 
 The regularised equations are polynomial. The enclosure is a box in
 `(w, omega, epsilon, ...)` plus the fictitious time `tau`. The
@@ -325,8 +329,10 @@ Named `sorry`s (all textbook, none a research problem):
 
 1. `validated_step_existence_and_inclusion` (Picard-Lindelof on a box).
 2. `enclosure_width_tends_to_zero_as_precision_grows` (Gronwall).
-3. `spatial_kustaanheimo_stiefel_identities` (KS algebra, spatial).
-4. `interval_newton_isolates_the_crossing_time`.
+3. `interval_newton_isolates_the_crossing_time`.
+
+`spatial_kustaanheimo_stiefel_identities` (KS algebra, spatial) was a
+`sorry` and is now checked (2026-12-16).
 
 Not done here: a code implementation. A float run of such code would
 be a guess until outward rounding is shown. Whether the transversality

@@ -6,7 +6,8 @@ section 3, the extension to the whole cylinder, and the Arzela-Ascoli step.
 This file checks only the p-power arithmetic. It proves no dynamical claim.
 
 Notation: q = p^M, w = p^N, a = 1 - kappa p^5 + C p^9 is the one-step factor.
-"N > M+6" is used as w <= q p^6 (p^N = p^M p^(N-M), N-M >= 6, p < 1); this is a read step, J7.
+"N > M+6" is used as w <= q p^6 (p^N = p^M p^(N-M), N-M >= 6, p < 1); this is J7, shown below
+for every 0 < p < 1 and integers N >= M + 6 (`monotone_powers_of_a_small_base`).
 """
 
 from totum import *
@@ -67,8 +68,26 @@ def distance_exponent_after_rescaling():
 
 
 @theorem
+def monotone_powers_of_a_small_base():
+    """J7: p^N <= p^M p^6 for 0 < p < 1 and integers N >= M + 6 (monotone powers).
+
+    p ** N is exp(N log p) for an integer N (ADR 61). log p < 0 and N >= M + 6 give
+    N log p <= (M + 6) log p, so p^N <= p^(M+6), and p^(M+6) = p^M p^6. p > 0 is the band's.
+    """
+    p = unknown("p")
+    N, M = integer("N"), integer("M")
+    with given(p > 0, p < 1, N >= M + 6):
+        same = show(p**M * p**6 == p ** (M + 6))
+        lower = show(
+            p**N <= p ** (M + 6),
+            using=[log(p) < 0, N * log(p) <= (M + 6) * log(p)],
+        )
+        return same and lower and show(p**N <= p**M * p**6, using=[p**M * p**6 == p ** (M + 6)])
+
+
+@theorem
 def open_joins():
-    """Steps resting on reading, named so --sorries lists them."""
+    """Steps resting on reading, named so --sorries lists them (J1 to J6), and J7, which is shown."""
     return (
         sorry("J1: Faa di Bruno count: ||g o phi||_{C^6} <= (1 + C p^9)||g||_{C^6} when D phi = I + O(p^9) and D^m phi = O(p^9), 2<=m<=6, with C depending only on the order and the dimension")
         and sorry("J2: derivatives of phi = f_h^{-1} up to order 6 are O(p^9), by differentiating the inverse identity inductively")
@@ -76,5 +95,5 @@ def open_joins():
         and sorry("J4: C^6-bounded sequence converging in C^0 has a C^5 limit with the same bound (Arzela-Ascoli, interpolation)")
         and sorry("J5: the invariant-graph equations are equivalent to invariance of the graph of h under the map")
         and sorry("J6: change from the weighted eigenbasis back to original coordinates costs bounded factors in C^5, uniformly in d")
-        and sorry("J7: p^N <= p^M p^6 for p < 1 and integers N >= M+6 (monotone powers); elementary, not run")
+        and monotone_powers_of_a_small_base()
     )

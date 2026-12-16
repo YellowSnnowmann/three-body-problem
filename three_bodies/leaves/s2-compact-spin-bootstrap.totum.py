@@ -18,11 +18,21 @@ Units are dropped (G is carried as `G`): every unknown is a plain number above o
 7. (Chain) s0 - K Theta >= sigma >= 0 and s >= s0 - K t, t <= Theta, give s^2 >= sigma^2,
    strictly if t < Theta.
 8. (Example) A rational instance with the time it certifies.
+9. (Spin rate, J1, in space) Along Newton's equations for three bodies, the spin vector
+   n q x q' changes at n G m_c q x (g(a) - g(b)), each axis, and its square at twice the spin
+   times that. A vector l that moves at rate w and is not 0 has |d|l|/dt|^2 <= |w|^2. Also
+   |p x e| <= |p| |e|, a - b = -q, and A^4 B^4 |g(a) - g(b)|^2 is the left side of item 1 with
+   c = |a - b|, where c^2 >= (A - B)^2, so it is at most c^2 (A + B)^2 (item 1 with these
+   lengths put in by `where`). Put together, squared: |d s/dt| <= n G m_c r^2 (A+B)/(A^2 B^2).
 
 **Joined by reading, not checked here** (numbered as in the .md):
 
-- J1. The spin rate: ds/dt = n G m3 q x (g(a) - g(b)) from the equations of motion, and
-  |d|s|/dt| <= |ds/dt|. The vector step from item 1 to |g(a) - g(b)| <= c (A+B) / (A^2 B^2).
+- J1a. The size step of item 9 is used with l the spin vector and w its rate along Newton's
+  equations (the chain rule), where s > 0: the size has no rate where the spin is 0. For the
+  square of the size the same rate is checked from Newton's equations directly.
+- J1b. The general facts of item 9 (the size step, the cross product, Lemma T in vectors) are
+  stated for any vectors and used at l = spin, w = torque, p = q, e = g(a) - g(b), and
+  e = a, f = b; and the squared bound of item 9 is read as the bound on |d s/dt|.
 - J2. The Jacobi split in 3 axes adds (item 3 is per axis), and the planar Lagrange form.
 - J3. The continuation: the set of times where all gaps are >= d is closed and open in I, and a
   solution with gaps >= d on [t0, t] extends past t. This is `the_set_of_good_times_is_open_and_closed`,
@@ -43,6 +53,9 @@ s = unknown("s", above=0)
 s0 = unknown("s0", above=0)
 big_k = unknown("K", above=0)
 theta = unknown("Theta", above=0)
+# The lengths of Lemma T. They are named here, not inside it, so that J1 below can put the
+# lengths of two vectors in for them with `where`.
+A, B, c2 = unknown("A", above=0), unknown("B", above=0), unknown("c2", above=0)
 
 
 @theorem
@@ -51,7 +64,6 @@ def lemma_t_squared():
 
     Here g(x) = x / |x|^3, A = |x|, B = |y|, c = |x - y|, and 2 x.y = A^2 + B^2 - c^2.
     """
-    A, B, c2 = unknown("A", above=0), unknown("B", above=0), unknown("c2", above=0)
     with given(c2 >= (A - B) ** 2):
         lhs = A**4 + B**4 - A * B * (A**2 + B**2 - c2)
         identity = show(lhs == (A - B) ** 2 * (A**2 + A * B + B**2) + A * B * c2)
@@ -195,10 +207,149 @@ def the_set_of_good_times_is_open_and_closed():
     )
 
 
+# --- J1, the spin rate, from Newton's equations for three bodies in space (so also in plane). ---
+# Pair ij, far body c. q = x_i - x_j, the spin vector is n q x q' with n = m_i m_j / (m_i + m_j),
+# and s_ij is its size. a = x_c - x_i and b = x_c - x_j are the other two gap vectors.
+G = unknown("G", above=0)
+mi, mj, mc = unknown("mi", above=0), unknown("mj", above=0), unknown("mc", above=0)
+
+
+def _space(name):
+    """A vector of three numbers that nobody has chosen."""
+    return vector(*(unknown(f"{name}{axis}") for axis in "123"))
+
+
+xi, xj, xc = _space("xi"), _space("xj"), _space("xc")
+vi, vj, vc = _space("vi"), _space("vj"), _space("vc")
+q_ij = xi - xj
+spin = cross(q_ij, vi - vj) * (mi * mj / (mi + mj))
+apart = [norm_squared(xi - xj) > 0, norm_squared(xc - xi) > 0, norm_squared(xc - xj) > 0]
+# Free vectors for the general facts below: l moves at the rate w; p, e and f are any vectors.
+el, wl, pv, ev, fv = _space("l"), _space("w"), _space("p"), _space("e"), _space("f")
+
+
+def pull(z):
+    """g(z) = z / |z|^3. Only called where |z| > 0 is given."""
+    return z / (norm_squared(z) * sqrt(norm_squared(z)))
+
+
+def newton():
+    """How each place and speed changes: a place by its speed, a speed by G m / r^2 toward each
+    other body. Only called where all three gaps are given above 0."""
+    ai = pull(xj - xi) * (G * mj) + pull(xc - xi) * (G * mc)
+    aj = pull(xi - xj) * (G * mi) + pull(xc - xj) * (G * mc)
+    ac = pull(xi - xc) * (G * mi) + pull(xj - xc) * (G * mj)
+    rates = []
+    for place, speed, acceleration in ((xi, vi, ai), (xj, vj, aj), (xc, vc, ac)):
+        for axis in range(3):
+            rates += [(place[axis], speed[axis]), (speed[axis], acceleration[axis])]
+    return rates
+
+
+def torque():
+    """n G m_c q x (g(a) - g(b)). Only called where all three gaps are given above 0."""
+    return cross(q_ij, pull(xc - xi) - pull(xc - xj)) * (mi * mj / (mi + mj) * G * mc)
+
+
+@theorem
+def the_spin_turns_only_by_the_far_body():
+    """Along Newton's equations, d(n q x q')/dt = n G m_c q x (g(a) - g(b)), each axis.
+
+    The pair's own pull is along q, and q x q = 0, so it drops out. Nothing is taken: the rates
+    are those of the three bodies, and the checker works out the rate of each axis of the spin."""
+    with given(*apart):
+        rates, rate = newton(), torque()
+        return all(show(change(spin[axis], rates) == rate[axis]) for axis in range(3))
+
+
+@theorem
+def the_squared_spin_changes_at_twice_the_spin_times_the_torque():
+    """Along Newton's equations, d(s^2)/dt = 2 (n q x q').(n G m_c q x (g(a) - g(b)))."""
+    with given(*apart):
+        return show(change(norm_squared(spin), newton()) == 2 * dot(spin, torque()))
+
+
+@theorem
+def the_size_of_a_moving_vector_changes_no_faster_than_the_vector():
+    """If l moves at the rate w and l is not 0, then |l| changes at (l.w)/|l|, whose square is at
+    most |w|^2. So |d|l|/dt| <= |w|. (The size of the spin is s_ij, and its rate is the torque.)"""
+    with given(norm_squared(el) > 0):
+        size = sqrt(norm_squared(el))
+        rate = change(size, [(el[axis], wl[axis]) for axis in range(3)])
+        one = show(rate * size == dot(el, wl))
+        two = show(dot(el, wl) ** 2 <= norm_squared(el) * norm_squared(wl))
+        facts = [
+            rate * size == dot(el, wl),
+            dot(el, wl) ** 2 <= norm_squared(el) * norm_squared(wl),
+        ]
+        return one and two and show(rate**2 <= norm_squared(wl), using=facts)
+
+
+@theorem
+def a_cross_product_is_at_most_the_product_of_the_lengths():
+    """|p x e|^2 <= |p|^2 |e|^2.
+
+    With p = q and e = g(a) - g(b): |q x (g(a) - g(b))| <= r |g(a) - g(b)|."""
+    return show(norm_squared(cross(pv, ev)) <= norm_squared(pv) * norm_squared(ev))
+
+
+@theorem
+def the_other_two_gap_vectors_differ_by_the_pair_vector():
+    """(x_c - x_i) - (x_c - x_j) = -(x_i - x_j), so |a - b| = r, the c of Lemma T."""
+    return (xc - xi) - (xc - xj) == -q_ij and show(
+        norm_squared((xc - xi) - (xc - xj)) == norm_squared(q_ij)
+    )
+
+
+@theorem
+def lemma_t_in_vectors():
+    """For vectors e, f that are not 0, with A = |e|, B = |f|, c^2 = |e - f|^2:
+    A^4 B^4 |g(e) - g(f)|^2 = A^4 + B^4 - A B (A^2 + B^2 - c^2), and c^2 >= (A - B)^2, so by
+    Lemma T (with these lengths put in) it is at most c^2 (A + B)^2."""
+    with given(norm_squared(ev) > 0, norm_squared(fv) > 0, norm_squared(ev - fv) > 0):
+        aa, bb, cc = norm_squared(ev), norm_squared(fv), norm_squared(ev - fv)
+        la, lb = sqrt(aa), sqrt(bb)
+        lhs = la**4 + lb**4 - la * lb * (la**2 + lb**2 - cc)
+        one = show(norm_squared(pull(ev) - pull(fv)) * la**4 * lb**4 == lhs)
+        two = show(cc >= (la - lb) ** 2, using=[la * lb - dot(ev, fv)])
+        lengths = lemma_t_squared.where([(A, la), (B, lb), (c2, cc)])
+        return one and two and show(lhs <= cc * (la + lb) ** 2, using=[lengths])
+
+
+@theorem
+def the_pieces_give_the_tide_bound():
+    """Squared, and cleared: rate^2 <= |W|^2, |W|^2 <= (n G m_c)^2 r^2 |D|^2 and
+    |D|^2 A^4 B^4 <= r^2 (A + B)^2 give rate^2 A^4 B^4 <= (n G m_c)^2 r^4 (A + B)^2, that is
+    |d s/dt| <= n G m_c r^2 (A + B) / (A^2 B^2), the torque bound of section 3 of the md."""
+    rate, w2, d2, kk, rr = (unknown(x) for x in ("rate", "W2", "D2", "kk", "rr"))
+    ab = A**4 * B**4
+    with given(rate**2 <= w2, w2 <= kk * rr * d2, d2 * ab <= rr * (A + B) ** 2, kk >= 0, rr >= 0):
+        one = show(rate**2 * ab <= w2 * ab)
+        two = show(w2 * ab <= kk * rr * d2 * ab)
+        three = show(kk * rr * d2 * ab <= kk * rr * rr * (A + B) ** 2)
+        steps = [rate**2 * ab <= w2 * ab, w2 * ab <= kk * rr * d2 * ab]
+        steps.append(kk * rr * d2 * ab <= kk * rr * rr * (A + B) ** 2)
+        bound = show(rate**2 * ab <= kk * rr * rr * (A + B) ** 2, using=steps)
+        return one and two and three and bound
+
+
 @theorem
 def the_spin_rate_is_the_tide_in_the_plane():
-    """d s_ij / dt has size at most n G m3 r |g(a) - g(b)| with a, b the other two gaps."""
-    return sorry("J1: the equations of motion for the relative vector; the vector step to Lemma T")
+    """d s_ij / dt has size at most n G m_c r |g(a) - g(b)| <= n G m_c r^2 (A + B) / (A^2 B^2), with
+    a, b the other two gap vectors and A, B their lengths. Shown in space, so also in the plane.
+
+    A conjunction of the checked pieces above. Joined by reading (J1a, J1b in the header): the
+    size step is used with l the spin and w its rate (the chain rule, where s_ij > 0), and the
+    general facts are used at the vectors named in their docstrings."""
+    return (
+        the_spin_turns_only_by_the_far_body()
+        and the_squared_spin_changes_at_twice_the_spin_times_the_torque()
+        and the_size_of_a_moving_vector_changes_no_faster_than_the_vector()
+        and a_cross_product_is_at_most_the_product_of_the_lengths()
+        and the_other_two_gap_vectors_differ_by_the_pair_vector()
+        and lemma_t_in_vectors()
+        and the_pieces_give_the_tide_bound()
+    )
 
 
 @theorem

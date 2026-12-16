@@ -2,7 +2,9 @@
 
 Joins by reading (no program checks them):
   1. The general correctness of `Tower.sign` for every tower is the hand proof in
-     a4-sign-tower.md, section 4. Here it is a named sorry; the program only
+     a4-sign-tower.md, section 4. The rule of one level (the table of section 3) is
+     checked for all reals, every case (2026-12-16); the induction over the levels,
+     which applies it at each level of the code, is a named sorry. The program also
      checks the two local identities it uses, and runs the procedure on cases.
   2. E_in lies in Q(r_12), L_in^2 is rational, and e^2 = |Laplace-Runge-Lenz
      vector|^2 >= 0 are physics read from the repo notes, not rechecked here.
@@ -194,12 +196,57 @@ def the_collapsed_value_is_twice_x():
 
 
 @theorem
+def the_sign_rule_is_right_at_one_level():
+    """The table of md section 3, for all reals x, y and every s > 0 (s = sqrt z, N = x^2 - y^2 z).
+
+    Tower.sign returns sign x if y = 0; sign y if x = 0 or sign x = sign y; and sign x * sign N
+    if the signs differ. Each `if` takes cases, so every real x, y is on one of the nine paths,
+    and on each the sign of x + y s is the one that the rule returns.
+    """
+    x, y, s = unknown("x"), unknown("y"), unknown("s", above=0)
+    value, norm = x + y * s, x**2 - y**2 * s**2
+    conjugate = [value * (x - y * s) == norm]
+    if y == 0:
+        return show(value == x)
+    if y > 0:
+        if x >= 0:
+            return show(value > 0)
+        # x < 0 < y: the rule gives sign x * sign N = -sign N.
+        if norm > 0:
+            return show(value < 0, using=conjugate)
+        if norm == 0:
+            return show(value == 0, using=conjugate)
+        return show(value > 0, using=conjugate)
+    if x <= 0:
+        return show(value < 0)
+    # y < 0 < x: the rule gives sign x * sign N = sign N.
+    if norm > 0:
+        return show(value > 0, using=conjugate)
+    if norm == 0:
+        return show(value == 0, using=conjugate)
+    return show(value < 0, using=conjugate)
+
+
+@theorem
+def the_induction_over_the_levels():
+    """What is left of md section 4 once the rule of one level is shown: the induction itself."""
+    return sorry(
+        "induction on the level of the tower: Tower.add, neg, mul and norm keep the real values, "
+        "and each call of Tower.sign at level l applies the one-level rule to x, y and N at level "
+        "l - 1, with every stored radicand above 0; totum has no induction over a data structure "
+        "(r2-g10-textbook-sign-tower-induction, off the tree, checks the step on the code bodies "
+        "for l = 1 to 5)"
+    )
+
+
+@theorem
 def the_decision_is_correct_for_every_tower():
     """For every tower and every element, Tower.sign is the sign of the real value.
 
-    Induction on the level. Hand proof in a4-sign-tower.md section 4.
+    Induction on the level. Hand proof in a4-sign-tower.md section 4. The sign rule for
+    x + y sqrt(z) at one level is shown above, for every case; the induction is a named sorry.
     """
-    return sorry("induction on the level of the tower, with the sign rule for x + y sqrt(z)")
+    return the_sign_rule_is_right_at_one_level() and the_induction_over_the_levels()
 
 
 # ---------------------------------------------------------------- exact checks on rational squares

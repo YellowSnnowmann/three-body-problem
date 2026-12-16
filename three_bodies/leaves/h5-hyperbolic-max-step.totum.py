@@ -7,8 +7,8 @@ perturbation d of row i obeys |d| <= theta a M_source + eps.
 Joins by reading, not checked here (named sorries at the end):
   J1  the exact return map has this row form with these constants (notes 183, 184 section 3);
   J2  every node of the traverse lies in the neighbourhood M <= r0 (H3);
-  J3  ln(1+x) >= x/2 on (0,1] (calculus), and the induction that turns the one-step claims
-      into the structure of {j : M_j > mu}.
+  J3  the induction that turns the one-step claims into the structure of {j : M_j > mu}.
+      (Its other half, ln(1+x) >= x/2 on (0,1], is now shown below from the rate.)
 Only inequalities are checked here. No float is used.
 """
 
@@ -96,8 +96,19 @@ def induction_closed_forward_for_unstable_type():
 
 @theorem
 def ln_one_plus_x_at_least_half_x():
-    """ln(1+x) >= x/2 on (0,1]."""
-    return sorry("elementary calculus, concavity of ln, used only to turn the node count into 4 ln(r0/mu)/g")
+    """ln(1+x) >= x/2 on (0,1].
+
+    Shown from the rate: f(u) = ln(1+u) - u/2 is 0 at u = 0, and its rate 1/(1+u) - 1/2 is not
+    below zero for 0 <= u <= x <= 1, so f(x) >= f(0) = 0 (`increases`, ADR 58). Used only to turn
+    the node count into 4 ln(r0/mu)/g.
+    """
+    x, u = unknown("x"), unknown("u")
+    with given(x > 0, x <= 1):
+        # u is between the ends only to write ln(1 + u), as a log needs its argument above zero.
+        with given(u >= 0, u <= x):
+            f = log(1 + u) - u / 2
+        grows = increases(f, by=u, start=0, end=x)
+        return show(grows) and show(log(1 + x) >= x / 2, using=[grows])
 
 
 @theorem

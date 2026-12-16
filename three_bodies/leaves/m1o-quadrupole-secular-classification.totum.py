@@ -8,9 +8,10 @@ Joins by reading (no program checks them):
   J1. Kepler averaging of the tide, and Hamilton's equations in Delaunay variables
       (eta' = eps Phi_omega, omega' = -eps Phi_eta, h and a constant).  Textbook (Kozai 1962,
       Lidov 1962: recalled, NOT read).  Float-checked against the unaveraged flow (evidence only).
-  J2. The torque identity  |s|' = kappa Phi_omega  for every state is a computer-algebra identity
-      (sympy, run by hand, result 0).  Here it is checked only at exact rational sample states and
-      its general form is the sorry `torque_is_phi_omega`.
+  J2. The torque identity  |s|' = kappa Phi_omega  for every state was a computer-algebra identity
+      (sympy, run by hand, result 0).  `torque_is_phi_omega` now shows it for every state, with
+      unknowns (2026-12-16); it is no longer a join.  What it compares, the torque model of note 105
+      and the derivative of the averaged tide, still rests on J1.
   J3. x' ^ 2 = 16 eps^2 R3(x) (sympy identity, run by hand); here R3 is only evaluated.
   J4. A bounded orbit of a one degree of freedom flow that is not an equilibrium is periodic, and
       the period is the integral of dx / |x'| between simple roots of R3.
@@ -71,10 +72,17 @@ _samples = [
 def torque_is_phi_omega():
     """|s|' / (3c/R^3) = (a^2/12) Phi_omega, and the z part of the torque is zero.
 
-    Exact at four rational states.  The general identity is the sympy run J2.
+    Exact at four rational states, and shown for every (e, i, omega): e2 = e^2 in [0, 1),
+    (ci, si) = (cos i, sin i) and (cw, sw) = (cos omega, sin omega) on the unit circle, and every
+    a2 = a^2 > 0, where the a = 1 form of `phi_omega_quarter` is scaled by a2.  This replaces
+    the sympy run of J2 by a proof.
     """
     ok = all(torque_gdot(*st)[0] == phi_omega_quarter(*st) and torque_gdot(*st)[1] == 0 for st in _samples)
-    return ok and sorry("the identity for every (e, i, omega): a computer-algebra run, not repeated here")
+    e2, ci, si, cw, sw, a2 = (unknown(n) for n in ("e2", "ci", "si", "cw", "sw", "a2"))
+    with given(e2 >= 0, e2 < 1, ci**2 + si**2 == 1, cw**2 + sw**2 == 1, a2 > 0):
+        spin_rate, z_part = torque_gdot(e2, ci, si, cw, sw, a2)
+        general = show(spin_rate == a2 * phi_omega_quarter(e2, ci, si, cw, sw)) and show(z_part == 0)
+    return ok and general
 
 
 # ---------------------------------------------------------------------------------------------

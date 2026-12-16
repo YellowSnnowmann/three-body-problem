@@ -42,7 +42,7 @@ Hand joins (no program checks them):
   computation, by reading.
 * J2. The Taylor recurrence gives the derivatives of the flow (named sorry, proof in section 1).
 * J3. Picard-Lindelof local existence (named sorry).
-* J4. The fundamental theorem of interval arithmetic (named sorry).
+* J4. Interval arithmetic: shown per operation in the program; the build induction is read (J-IA).
 * J5. Sum-of-squares certificates over Q are checked by exact LDL^T. Standard linear algebra,
   by reading.
 * J6. That the repo's integrator is an instance of the scheme in section 1 is **not shown**.
@@ -475,7 +475,7 @@ Conditional on quoted Q_P: Theorem 8 (H_P). On Q_P and Q_T: Theorem 7. Theorem 9
 
 Not shown. Each is a precise smaller statement.
 
-* **L1 (J2, J3, J4).** Claim 1.1, Picard-Lindelof and the interval inclusion theorem. Textbook.
+* **L1 (J2, J3).** Claim 1.1 and Picard-Lindelof. Textbook. (J4 is now shown, up to J-IA.)
 * **L2.** Theorem 2 constants in the three-body lift: uniform M, C, D on K.
 * **L3.** A barrier or closed graph of the formats exists for the sets that S, R, M need (T3).
 * **Q_P, Q_T.** Quoted, not read. Q_T is not known for the exact data of the target.

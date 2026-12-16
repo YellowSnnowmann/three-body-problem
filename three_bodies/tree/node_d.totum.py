@@ -53,7 +53,7 @@ def leaf_b4_f_foundations_validated_tracking():
     `intermediate_value_theorem_for_a_continuous_crossing`,
     `levi_civita_and_ks_regularize_a_binary_collision`,
     `no_enclosure_rule_decides_a_transcendental_boundary_equality` of its program, which together
-    rest on all 7 named `sorry`s that the program lists.
+    rest on the 6 named `sorry`s that the program lists (J6 is now shown; it rests on J1).
 
     Joined by reading: that the called theorems state what F1 takes from this leaf.
     """
@@ -435,7 +435,8 @@ def leaf_t1_invariant_set_induction():
 
     Leaf of T1. Proof: [t1-invariant-set-induction.md](../leaves/t1-invariant-set-induction.md).
     This calls `the_induction_over_real_states`, `the_unseen_inputs_are_the_leaves` of its
-    program, which together rest on all 2 named `sorry`s that the program lists.
+    program, which together rest on the 1 named `sorry` that the program lists, and on its
+    join by reading J-IND (the hand induction of the md, section 3).
 
     Joined by reading: that the called theorems state what T1 takes from this leaf.
     """
@@ -486,8 +487,10 @@ def leaf_t2_dovetail_semidecision():
     """T2: the dovetailed search is a semi-decision.
 
     Leaf of T2. Proof: [t2-dovetail-semidecision.md](../leaves/t2-dovetail-semidecision.md). This
-    calls `soundness_of_a_verifier_and_exclusivity_of_the_answers` of its program, which together
-    rest on all 1 named `sorry`s that the program lists.
+    calls `soundness_of_a_verifier_and_exclusivity_of_the_answers` of its program, which rests on
+    one named `sorry`, H_S of b4-t-termination-finite-validation-dovetail (the same step as in
+    that leaf), and takes H_X from that program's theorem
+    `the_three_kinds_are_pairwise_disjoint_and_cover`.
 
     Joined by reading: that the called theorems state what T2 takes from this leaf.
     """
@@ -509,7 +512,8 @@ def leaf_t2_finite_checkability_of_witnesses():
     `the_set_of_kind_o_has_empty_interior`,
     `an_algebraic_invariant_variety_carries_an_open_piece_of_kind_p`,
     `the_closed_graph_of_boxes_for_kind_b_and_a_rule_for_kind_o_exist_over_q` of its program,
-    which together rest on all 10 named `sorry`s that the program lists.
+    which together rest on all 9 named `sorry`s that the program lists, and on its join by
+    reading J-IA (`interval_extension_encloses_the_range`: induction on the build of a box).
 
     Joined by reading: that the called theorems state what T2 takes from this leaf.
     """

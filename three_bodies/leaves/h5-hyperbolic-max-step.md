@@ -40,7 +40,8 @@ Joins that no program checks:
 * **J2.** Every node of the traverse lies in the tube M <= r0 (H3, note 184
   section 2). The lemma is false without it, since growth is only
   controlled while the form (F) holds.
-* **J3.** ln(1+x) >= x/2 on (0,1]. Calculus. Named `sorry`.
+* **J3.** ln(1+x) >= x/2 on (0,1]. Calculus. Now shown in the totum file from the rate
+  (`increases` on `ln(1+u) - u/2` from 0 to x, totum 0.4.0); no longer a `sorry`.
 
 ## 1. Statement
 
@@ -231,10 +232,10 @@ does not use any smallness of M beyond (N).
 ## 5. Checks
 
 `uv run totum three_bodies/leaves/h5-hyperbolic-max-step.totum.py`
-reports 11 theorems, 7 on assumptions only and 4 on `sorry`. The 7 check:
-Step 0 (both row types), Step 1, (0'), Step 2, Step 3, and the node count
-algebra. The 4 `sorry` are: the chain induction (Step 4), ln(1+x) >= x/2,
-and the joins J1 and J2. No float was used. The whole file is inequalities
+reports 11 theorems, 8 on assumptions only and 3 on `sorry` (totum 0.4.0 and
+main, 2026-12-16). The 8 check: Step 0 (both row types), Step 1, (0'), Step 2,
+Step 3, the node count algebra, and ln(1+x) >= x/2 (J3, from the rate). The 3
+`sorry` are: the chain induction (Step 4), and the joins J1 and J2. No float was used. The whole file is inequalities
 in exact fractions. The lemma, not the file, is the proof of the chain
 induction.
 
@@ -255,3 +256,11 @@ missing ones. J1 and J2 remain open, as before. See
 for the probes, outputs and the named follow-up: a sound companion lower
 bound `log P >= 1 - 1/P` belongs in totum as its own PR, with tests and
 an ADR, and was not added here.
+
+## 7. Closed at totum 0.4.0 (2026-12-16)
+
+Section 6 is superseded. totum 0.4.0 has `increases` with `log` (ADR 58), the
+mean value step that section 6 lacked. The file now shows `ln(1+x) >= x/2` for
+every `x` in `(0,1]` from the rate of `ln(1+u) - u/2`, which is 0 at `u = 0` and
+has the rate `1/(1+u) - 1/2 >= 0` on `[0, 1]`. totum 0.4.0 and main both accept
+it, and `--proofs` checks it again from the written file. No checker was changed.

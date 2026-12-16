@@ -10,8 +10,9 @@ proves S, R or M. It says exactly what each must deliver.
 Hand joins (no program checks them):
 
 1. Sections 3 and 4 (the induction and the covering of time) are hand
-   proofs. In the program they are the sorry
-   `the_induction_over_real_states`.
+   proofs. In the program they are the join J-IND, written out in the
+   docstring of `the_induction_over_real_states`, which checks only
+   T_n >= n tau0. They were a sorry until 2026-12-16.
 2. NOHIT means every pair distance is at least d at every time t >= 0.
    This is the convention of `the_end_state.totum.py`. A hit is a
    distance below d.
@@ -290,5 +291,5 @@ Consequences:
 * The corrected statement differs from the posed one in D1-D4.
 * totum: `uv run totum three_bodies/leaves/t1-invariant-set-induction.totum.py`
   checks the two arithmetic facts (T_n >= n tau0, and the Zeno sum). The
-  two named sorries are the hand induction on real states and the
-  unseen leaves S, R, M.
+  hand induction on real states is the join J-IND, and needs an
+  independent reader. The one named sorry is the unseen leaves S, R, M.

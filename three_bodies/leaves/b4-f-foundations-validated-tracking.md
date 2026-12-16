@@ -66,7 +66,7 @@ width `-> 0` as the precision grows. (B) Boundary equality for transcendental
 images is soundly decided.
 
 The proof uses seven named textbook results in all. **None is read; each is a
-named `sorry`.** (E) proper uses J1 to J5; the close-approach extension of section
+named `sorry`,** except J6, whose algebra is checked since 2026-12-16 (section 4). (E) proper uses J1 to J5; the close-approach extension of section
 4 adds J6; (B) uses J7. Beyond these the proof assumes the six hand joins H1 to H6
 of section 7, and the library rules `gronwall`, `repeats` and `for_each_n`.
 
@@ -77,7 +77,7 @@ of section 7, and the library rules `gronwall`, `repeats` and `for_each_n`.
 | J3 `taylor_remainder_with_integral_form` | Taylor with integral remainder | sections 1, 2 |
 | J4 `mean_value_theorem_for_a_C1_crossing` | the mean value theorem | section 3 |
 | J5 `intermediate_value_theorem_for_a_continuous_crossing` | a sign change gives a zero | section 3 |
-| J6 `levi_civita_and_ks_regularize_a_binary_collision` | LC/KS regularity of a binary collision | section 4 |
+| J6 `levi_civita_and_ks_regularize_a_binary_collision` | LC/KS regularity of a binary collision; **checked since 2026-12-16** (rests on J1) | section 4 |
 | J7 `no_enclosure_rule_decides_a_transcendental_boundary_equality` | `p2` N1 with N3; inherits `p2`'s H16 | section 5 |
 
 J4 and J5 are listed **explicitly** here; the earlier pass left them inside the
@@ -237,6 +237,14 @@ converges in `(u,s)`. **Transfer back:** on a compact tube `|u| <= R`,
 `r` is bounded on the tube, a physical-time bracket is recovered from `t = int r ds`.
 A **boundary start** on the collision manifold (`u = 0`) is a regular point of the
 regularized flow: this is the task's "boundary starts need the regularized chart".
+**J6, checked (2026-12-16).** The regularized equations are written as rates in `s`
+and checked with `change`: planar in `the_levi_civita_equation_gives_newton_with_the_tide`,
+spatial in `spatial_kustaanheimo_stiefel_identities` of `p1-certified-prefix`. The rates
+of `(u, w, h)` are polynomials (for the two-body field, `u' = w`, `w' = (h/2) u`,
+`h' = 0`). Off a collision they give `x'' = -kappa x / |x|^3 + P` where the constraints
+hold, and both constraints are kept. Read: a polynomial field is analytic and so
+locally Lipschitz; the chain rule for `dt/ds = r`; a rate 0 keeps a value. J6 calls J1.
+
 A *simultaneous* (triple) collision is not regularized by pairwise LC/KS; it needs
 McGehee / Sundman (quoted, not read) and is reported, not claimed.
 
@@ -335,8 +343,11 @@ uv run totum three_bodies/leaves/b4-f-foundations-validated-tracking.totum.py
 uv run totum --sorries three_bodies/leaves/b4-f-foundations-validated-tracking.totum.py
 ```
 
-The first prints `not finished (28 theorems; resting 7 on sorry, 14 on
-assumptions)`: the 7 `sorry`s are the named inputs of section 0, and the 14 on
+Since 2026-12-16 the first prints `not finished (29 theorems; resting 7 on sorry,
+16 on assumptions)`: 6 `sorry`s are named inputs of section 0, J6 rests on J1, and
+the regularized equations add two theorems under `r > 0`. Before, it printed
+`not finished (28 theorems; resting 7 on sorry, 14 on
+assumptions)`: the 7 `sorry`s were the named inputs of section 0, and the 14 on
 assumptions are, one each, the single `gronwall` call plus the thirteen theorems
 that are proved under a `given` (the `show`/`repeats` theorems with hypotheses,
 reported once per theorem, not once per hypothesis). The second lists exactly:
@@ -346,7 +357,6 @@ reported once per theorem, not once per hypothesis). The second lists exactly:
 * `taylor_remainder_with_integral_form` (J3);
 * `mean_value_theorem_for_a_C1_crossing` (J4);
 * `intermediate_value_theorem_for_a_continuous_crossing` (J5);
-* `levi_civita_and_ks_regularize_a_binary_collision` (J6);
 * `no_enclosure_rule_decides_a_transcendental_boundary_equality` (J7 = `p2` N1/N3).
 
 `ruff check` and `ruff format --check` pass on the program. This leaf adds no
