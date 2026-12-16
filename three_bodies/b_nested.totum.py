@@ -151,7 +151,8 @@ def the_quadrupole_is_a_small_share_of_the_pairs_pull():
         return show(_qabs * _big**3 * (_ma + _mb) <= _mk * _ma * _mb * _r**2)
 
 
-_t, _s, _p = unknown("t", above=0), unknown("s", above=0), unknown("p", above=0)
+# s is a sum that starts at 0, so it is not above 0 (totum checks the start against `above`).
+_t, _s, _p = unknown("t", above=0), unknown("s"), unknown("p", above=0)
 
 
 @theorem

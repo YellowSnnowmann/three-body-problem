@@ -252,9 +252,9 @@ def any_ratio_above_one_crosses_any_bound():
 
 # --- 4. the trip-time floor T0 >= 3 / 2 ----------------------------------------------------
 
-w, cS, T0, s, c, t, tau, n = (
-    unknown(x, above=0) for x in ("w", "cS", "T0", "s", "c", "t", "tau", "n")
-)
+w, cS, T0, s, c, tau = (unknown(x, above=0) for x in ("w", "cS", "T0", "s", "c", "tau"))
+# The time t and the trip count n start at 0, so they are not above 0; `keeps` carries n >= 0.
+t, n = unknown("t"), unknown("n")
 
 
 @theorem
@@ -302,7 +302,7 @@ def the_e_star_count_leaves_no_free_parameter():
     The two conditions are "outer binding zero at +inf" and "A on the axis" (class 1) or
     "A perpendicular to the axis" (class 2). A dimension count, not a proof of existence.
     """
-    return show(4 - 2 - 2 == 0)
+    return (4 - 2 - 2 == 0)
 
 
 @theorem
@@ -312,7 +312,7 @@ def the_e_sym_count_leaves_one_parameter():
     Energy level dimension 5; Z_in = {beta_in = 0} has dimension 3 = 5 - 2; Fix(R) in the level
     has dimension 2. So the solutions, if any, form a 1-parameter family: 4 - 3 = 1.
     """
-    return show(4 - 3 == 1) and show(5 - 2 == 3)
+    return (4 - 3 == 1) and (5 - 2 == 3)
 
 
 @theorem
@@ -321,7 +321,7 @@ def the_planar_section_has_two_more_dimensions_than_sitnikov():
 
     The Sitnikov section has dimension 2, so the planar problem has 2 extra directions.
     """
-    return show((12 - 4 - 1 - 1 - 1 - 1) - 2 == 2)
+    return ((12 - 4 - 1 - 1 - 1 - 1) - 2 == 2)
 
 
 # --- 7. the denominator bound (o7 Lemma 4) -------------------------------------------------

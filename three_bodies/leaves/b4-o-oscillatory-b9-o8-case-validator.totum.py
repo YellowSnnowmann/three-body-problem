@@ -133,7 +133,7 @@ def two_extractions_can_hand_two_different_cases():
     a single datum can have two elements (md Theorem 3, examples AC, BC, ABC)."""
     A1, B1, C1 = (1 - 1) * 0, 1, (1 - 1) * (1 - 0)
     A2, B2, C2 = (1 - 0) * 0, 0, (1 - 0) * (1 - 0)
-    return show(B1 == 1 and A1 == 0 and C1 == 0 and C2 == 1 and A2 == 0 and B2 == 0)
+    return (B1 == 1 and A1 == 0 and C1 == 0 and C2 == 1 and A2 == 0 and B2 == 0)
 
 
 @theorem
@@ -172,7 +172,7 @@ def an_offset_is_at_least_the_nearer_index():
 
 
 u = unknown("u", above=0)
-c = unknown("c", above=0)
+c = unknown("c")  # a count that starts at 0; `keeps` carries c >= 0
 start_u = unknown("su", above=0)
 
 

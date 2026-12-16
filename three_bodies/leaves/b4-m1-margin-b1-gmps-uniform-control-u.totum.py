@@ -246,7 +246,7 @@ def drift_over_the_returns_does_not_accumulate():
     form of the old leaf's "each return resets L, so nothing accumulates"."""
     Lv = unknown("Lv")
     L0 = unknown("L0")
-    k = unknown("k", above=0)
+    k = unknown("k")  # the number of legs, from 0
     e0 = unknown("e0", above=0)
     w = unknown("w", above=0)
     inc = unknown("inc")
