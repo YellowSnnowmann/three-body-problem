@@ -130,13 +130,13 @@ def simple_bound_fails_when_the_second_factor_is_negative():
     J = kappa / a * (qp - d) * (Q - d)
     claimed = kappa * (1 - d / alo) * eta
     return (
-        show(qp == exact("3/10"))
-        and show(exact("57/10") == Q)
-        and show(eta == exact("-7/10"))
-        and show((Q - d) / a == exact("47/30"))
-        and show(exact("-329/300") == J)
-        and show(claimed == exact("-7/20"))
-        and show(claimed > J)
+        (qp == exact("3/10"))
+        and (exact("57/10") == Q)
+        and (eta == exact("-7/10"))
+        and ((Q - d) / a == exact("47/30"))
+        and (exact("-329/300") == J)
+        and (claimed == exact("-7/20"))
+        and (claimed > J)
     )
 
 

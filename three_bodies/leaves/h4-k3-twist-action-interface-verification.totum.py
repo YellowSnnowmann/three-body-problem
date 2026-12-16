@@ -119,7 +119,7 @@ def the_rem_c8_exponent():
     """Omega~(t) = K (rho/(2 D))^(3/2) <= C d^(-3/2) and d/dt = d^(-1) d/dj.  Eight
     t-derivatives cost d^(-8).  So ||p^3 T - 2 pi Omega~||_{C^8(t)} <= C p^4 d^(-19/2).
     The exponent of contract REM_C8 is a_R = 4, B_R = 19/2."""
-    return show(-exact("3/2") - 8 == -exact("19/2")) and show(-exact("3/2") - 8 == -exact("19/2"))
+    return (-exact("3/2") - 8 == -exact("19/2")) and (-exact("3/2") - 8 == -exact("19/2"))
 
 
 @theorem
@@ -127,8 +127,8 @@ def the_h43_sign_constant_is_free_of_d():
     """h43 (J6).  Q = K (rho/2)^(3/2) d^(-5/2); m_d = (3/2) Q 6^(-5/2) >= (3/2) Q/89 since
     6^(5/2) <= 89.  |Rem'| <= 4 Q e4 with e4 = C_R p^4.  Then |Rem'| <= m_d/4 holds once
     C_R p^4 <= 3/2848, an inequality with no d in it."""
-    check_exponent = show(4 * exact("3/2848") == (exact("3/2") / 89) / 4)
-    check_six = show(6**5 <= 89**2)
+    check_exponent = (4 * exact("3/2848") == (exact("3/2") / 89) / 4)
+    check_six = (6**5 <= 89**2)
     return check_exponent and check_six
 
 

@@ -71,10 +71,10 @@ def the_shrink_budget_of_the_counterexample_goes_negative():
     s = 1. This is exact rational arithmetic; it does not model the flow, only the energy
     budget that kills the would-be path of Lemma N2."""
     return (
-        show(exact("-397/72") == 2 / 3 - 5 / 8 - 5 - 5 / 9)
-        and show(-445 / 72 + 5 / 8 + 5 + 5 / 9 == 0)
-        and show(exact("-181/72") == -445 / 72 + 1 + 2 + 2 / 3)
-        and show(exact("-181/72") < 0)
+        (exact("-397/72") == 2 / 3 - 5 / 8 - 5 - 5 / 9)
+        and (-445 / 72 + 5 / 8 + 5 + 5 / 9 == 0)
+        and (exact("-181/72") == -445 / 72 + 1 + 2 + 2 / 3)
+        and (exact("-181/72") < 0)
     )
 
 

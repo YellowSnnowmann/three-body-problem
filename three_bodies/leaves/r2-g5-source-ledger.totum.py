@@ -221,11 +221,11 @@ def at_tilt_zero_the_reflection_fixes_the_geometry_and_flips_only_u1():
         return tuple(v[j] - 2 * s * i[j] for j in range(3))
 
     return (
-        show(i == (0, 0, 1))
-        and show(refl(k) == k)
-        and show(refl(g) == g)
-        and show(refl(f) == f)
-        and show(refl(m) == (0, 0, -1))
+        (i == (0, 0, 1))
+        and (refl(k) == k)
+        and (refl(g) == g)
+        and (refl(f) == f)
+        and (refl(m) == (0, 0, -1))
     )
 
 
@@ -244,7 +244,7 @@ def the_odd_cross_term_has_zero_torque_mean_by_the_quadratic_theorem():
     """x y is in the span of x^2, y^2, x y: covered by quadratic_term_has_zero_torque_mean."""
     X, Y = unknown("X"), unknown("Y")
     m = _mean(_scale(_mul(_W(X, Y), _d({(1, 1): 1})), -1))
-    return show(m == 0)
+    return (m == 0)
 
 
 # ---- 5. The lipschitz bound of T in u, and how S5 and S6 enter the claim.
@@ -392,7 +392,7 @@ def the_size_of_the_jump_of_C_at_the_section():
 @theorem
 def the_telescoping_term_is_not_zero_for_a_quarter_turn_of_the_inner_longitude():
     """cos 2(lam0 + dlam) - cos 2 lam0 at lam0 = 0, dlam = pi/2 is -2: the term is of order one times p^4."""
-    return show(turn(1 / 2).re - turn(0).re == -2)
+    return (turn(1 / 2).re - turn(0).re == -2)
 
 
 @theorem

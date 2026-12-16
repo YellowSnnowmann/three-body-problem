@@ -177,14 +177,14 @@ NU = 2  # nu^2 a^3 = m with m = 4, a = 1
 def the_circular_one_three_binary_has_unit_radius_and_frequency_two():
     """Relative position (1, 0) and velocity (0, 2): speed^2 = 4 = m / r with r = 1, so the orbit is
     circular, a = 1, and nu = 2 (nu^2 a^3 = m)."""
-    return show(2**2 == M_IN / 1) and show(NU**2 * 1**3 == M_IN)
+    return (2**2 == M_IN / 1) and (NU**2 * 1**3 == M_IN)
 
 
 @theorem
 def the_leading_coefficient_of_S_F_for_the_circular_one_three_binary_is_nine_sixteenths():
     """In the orbit plane (s.e = 0, A = 0): coefficient (K mu / m) (a^2 / 2) = 6 * (3/4) / 4 * (1/2) = 9/16."""
     coefficient = (K_TOT * MU_IN / M_IN) * Frac(1, 2)
-    return show(coefficient == Frac(9, 16))
+    return (coefficient == Frac(9, 16))
 
 
 @theorem
@@ -193,7 +193,7 @@ def in_e0_units_that_is_plus_three_sixty_fourths_with_a_plus_sign():
     = +3/64 S^-2. The critical e0 is positive: the extra tidal pull in the plane means a start with
     e0 = 0 returns. This is the sign of `mean = ... - 3/64 / S^2` in b_shot_orbit.planar_phase."""
     coefficient = (K_TOT * MU_IN / M_IN) * Frac(1, 2)
-    return show(coefficient / (2 * K_TOT) == Frac(3, 64)) and show(coefficient > 0)
+    return (coefficient / (2 * K_TOT) == Frac(3, 64)) and (coefficient > 0)
 
 
 @theorem
@@ -203,7 +203,7 @@ def the_first_inner_phase_term_is_twenty_seven_over_128_in_e0_units():
     so -A sin(Psi0)/(2 nu) = v S^-4 sin(2 phi0)/(2 nu) = v S^-4 x y / nu (x = cos phi0, y = sin phi0).
     Coefficient of x y v S^-4 in F is (K mu/m)(9/2)/nu = 81/32. In e0 = S F/(2K): 81/32/12 = 27/128."""
     in_F = (K_TOT * MU_IN / M_IN) * Frac(9, 2) / NU
-    return show(in_F == Frac(81, 32)) and show(in_F / (2 * K_TOT) == Frac(27, 128))
+    return (in_F == Frac(81, 32)) and (in_F / (2 * K_TOT) == Frac(27, 128))
 
 
 @theorem
@@ -211,7 +211,7 @@ def the_phase_term_is_smaller_than_the_leading_term_by_S_to_the_minus_three_halv
     """Order in S: leading S^-3 in F(0); phase term v S^-4 with v ~ S^-1/2, so S^(-9/2). Gain 3/2."""
     leading = Frac(-3)
     phase = Frac(-4) + Frac(-1, 2)
-    return show(phase - leading == Frac(-3, 2))
+    return (phase - leading == Frac(-3, 2))
 
 
 # ------------------------------------------------------------------ the closure of the class under brackets
@@ -255,7 +255,7 @@ def the_multipole_of_degree_n_enters_F_at_S_to_the_minus_n_plus_one():
     quadrupole n = 2 at S^-3, octupole at S^-4, hexadecapole at S^-5. In S F these are S^-2, S^-3, S^-4."""
     orders_F = [-(n + 1) for n in (2, 3, 4)]
     orders_SF = [o + 1 for o in orders_F]
-    return show(orders_F == [-3, -4, -5]) and show(orders_SF == [-2, -3, -4])
+    return (orders_F == [-3, -4, -5]) and (orders_SF == [-2, -3, -4])
 
 
 @theorem
@@ -266,9 +266,7 @@ def nothing_enters_F_between_S_to_the_minus_three_and_S_to_the_minus_four():
     multipole = {2 * (n + 1) for n in range(2, 8)}
     phase = {9 + 3 * j for j in range(0, 6)}
     perp = {10 + 3 * j for j in range(0, 6)}
-    return show(7 not in multipole | phase | perp) and show(min(multipole | phase | perp) == 6) and show(
-        {6, 8, 9, 10} <= multipole | phase | perp
-    )
+    return (7 not in multipole | phase | perp) and (min(multipole | phase | perp) == 6) and ({6, 8, 9, 10} <= multipole | phase | perp)
 
 
 @theorem
@@ -291,7 +289,7 @@ def the_phase_does_drift_like_log_R_but_never_at_the_section():
     It enters the remainder only inside e^(i j theta), whose modulus is 1, and never in a boundary term at t = 0."""
     rate = Frac(-3, 2)
     jacobian = Frac(1, 2)
-    return show(rate + jacobian == -1)
+    return (rate + jacobian == -1)
 
 
 @theorem
@@ -301,7 +299,7 @@ def the_drift_of_the_slow_variables_has_exponent_five_halves_and_so_no_log():
     p - 1 equal to 3/2 and 1/2, both nonzero."""
     b_exp = Frac(-3) + Frac(1, 2)
     e_exp = Frac(-2) + Frac(1, 2)
-    return show(b_exp == Frac(-5, 2)) and show(e_exp == Frac(-3, 2)) and show(b_exp != -1 and e_exp != -1)
+    return (b_exp == Frac(-5, 2)) and (e_exp == Frac(-3, 2)) and (b_exp != -1 and e_exp != -1)
 
 
 @theorem

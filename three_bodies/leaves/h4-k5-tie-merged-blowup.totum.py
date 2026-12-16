@@ -67,11 +67,11 @@ def the_limit_function_has_pole_order_a_plus_one():
     """g_a = u R^(2a-2)/Gh^(a+1) has pole order a+1 at a simple zero of Gh with R, u nonzero there.
     Arithmetic of the orders (a+1) against phi_G^a (order a) and 1/R^3 (order 3 at +-i)."""
     return (
-        show((1 + 1) == 2)
-        and show((2 + 1) == 3)
-        and show((3 + 1) == 4)
-        and show((3 + 1) > 3)
-        and show((2 + 1) > 2)
+        ((1 + 1) == 2)
+        and ((2 + 1) == 3)
+        and ((3 + 1) == 4)
+        and ((3 + 1) > 3)
+        and ((2 + 1) > 2)
     )
 
 
@@ -113,9 +113,9 @@ def generic_pole_table_of_the_family():
     g_a = u R^(2a-2)/Gh^(a+1) has order a+1; the two leading coefficients at order k are the
     pair (f_k, g_{k-1}) with ratio rho(z) = z/R(z)^2; 1/R^3 is regular at z."""
     return (
-        show(1 == 1)  # order 1 is f_1 alone
-        and show((3 + 1) == 4)  # top of P = 3 is g_3, order 4
-        and show(3 == 3)  # the odd orders of 1/R^3 at +-i
+        (1 == 1)  # order 1 is f_1 alone
+        and ((3 + 1) == 4)  # top of P = 3 is g_3, order 4
+        and (3 == 3)  # the odd orders of 1/R^3 at +-i
     )
 
 
@@ -148,7 +148,7 @@ def difference_coordinates_lose_exactly_one_power():
     """The entries of B^-1 are kappa^a (identity part, on the sums) and kappa^a/delta (on the
     differences). So |s_a - kappa^-a c_F^a ...| : the sums carry no delta, the differences one
     power 1/delta. Arithmetic of the exponents (one power on c_F, none on s)."""
-    return show(1 == 1) and show(0 == 0) and show(1 - 0 == 1)
+    return (1 == 1) and (0 == 0) and (1 - 0 == 1)
 
 
 # ---------------------------------------------------------------------------------------------

@@ -16,10 +16,10 @@ from totum import *
 @theorem
 def g3037_at_m_ten_the_order_is_fifty_nine():
     """M = 10, kappa = 6, N' = 10 + 7 = 17: n = 10 + 7 + 6 + 24 + 12 = 59."""
-    return show(10 + 7 + 6 + 24 + 12 == 59)
+    return (10 + 7 + 6 + 24 + 12 == 59)
 
 
 @theorem
 def g3037_at_m_twenty_the_order_is_sixty_nine():
     """M = 20, kappa = 6, N' = 20 + 7 = 27: n = 20 + 7 + 6 + 24 + 12 = 69."""
-    return show(20 + 7 + 6 + 24 + 12 == 69)
+    return (20 + 7 + 6 + 24 + 12 == 69)

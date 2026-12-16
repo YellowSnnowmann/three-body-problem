@@ -49,7 +49,7 @@ def the_exponents_subtract_to_four_eight_and_twelve():
     3, chart 2 and C^8 24 leaves N = 4, 8, 12.
     """
     a, b, c = 33, 37, 41  # n = N + 29 at N = 4, 8, 12
-    return show(a - 3 - 2 - 24 == 4) and show(b - 3 - 2 - 24 == 8) and show(c - 3 - 2 - 24 == 12)
+    return (a - 3 - 2 - 24 == 4) and (b - 3 - 2 - 24 == 8) and (c - 3 - 2 - 24 == 12)
 
 
 @theorem

@@ -160,13 +160,13 @@ D4_PLANE = (K_TOT * MU_IN / M_IN) * Frac(1, 2)  # (K mu/m)(a^2/2), a = 1, circul
 @theorem
 def the_circular_one_three_binary_is_nine_sixteenths():
     """In the orbit plane: d_4 = (K mu/m)(a^2/2) = 6 (3/4)/4 (1/2) = 9/16. The stated d_4 sign, +."""
-    return show(Frac(9, 16) == D4_PLANE) and show(D4_PLANE > 0)
+    return (Frac(9, 16) == D4_PLANE) and (D4_PLANE > 0)
 
 
 @theorem
 def in_e0_units_that_is_plus_three_sixty_fourths():
     """e0 = S F(0)/(2K) = d_4/(2K) S^-2 = (9/16)/12 S^-2 = +3/64 S^-2. The sign is plus."""
-    return show(Frac(3, 64) == D4_PLANE / (2 * K_TOT)) and show(D4_PLANE / (2 * K_TOT) > 0)
+    return (Frac(3, 64) == D4_PLANE / (2 * K_TOT)) and (D4_PLANE / (2 * K_TOT) > 0)
 
 
 @theorem
@@ -175,7 +175,7 @@ def the_polar_view_of_the_same_binary_is_negative():
     stated d_4 sign, minus. The polar start needs a smaller speed."""
     polar_bracket = 1 - 3  # (s.e)^2/(m a) = 1
     d4_polar = (K_TOT * MU_IN / M_IN) * Frac(1, 2) * polar_bracket
-    return show(polar_bracket == -2) and show(d4_polar == Frac(-9, 8)) and show(d4_polar < 0)
+    return (polar_bracket == -2) and (d4_polar == Frac(-9, 8)) and (d4_polar < 0)
 
 
 # ================================================================== 4. the order table, d_5 = 0
@@ -191,9 +191,9 @@ def no_S_to_the_five_halves_term_so_the_first_correction_is_S_cubed():
     perp = {8 + 3 * j for j in range(0, 6)}  # 8, 11, 14, ...
     allk = multipole | phase | perp
     return (
-        show(5 not in allk)  # d_5 = 0
-        and show(min(k for k in allk if k > 4) == 6)  # first correction at k = 6, S^-3
-        and show({4, 6, 7, 8} <= allk)
+        (5 not in allk)  # d_5 = 0
+        and (min(k for k in allk if k > 4) == 6)  # first correction at k = 6, S^-3
+        and ({4, 6, 7, 8} <= allk)
     )
 
 
@@ -262,7 +262,7 @@ def the_circular_one_three_leading_remainder_is_explicit():
     in S F, with |xy| <= 1/2 and v = R'(0) < 3/sqrt(S0). So |d_7| S0^(-1/2) <= (81/32)(1/2)(3/S0)
     = 243/(64 S0). This is the explicit rational leading part of C_5 for this subfamily."""
     coeff = Frac(81, 32) * Frac(1, 2) * Frac(3)  # 81/32 * 1/2 * 3
-    return show(coeff == Frac(243, 64))
+    return (coeff == Frac(243, 64))
 
 
 # ================================================================== 7. Legendre weights
@@ -297,7 +297,7 @@ def the_magic_point_inner_data_is_bounded_away_from_zero():
     a = Frac(1)
     energy = -m / (2 * a)
     spin2 = m * a  # (1 - ecc^2) = 1
-    return show(energy == -2) and show(energy < 0) and show(spin2 == 4) and show(spin2 > 0)
+    return (energy == -2) and (energy < 0) and (spin2 == 4) and (spin2 > 0)
 
 
 @theorem
@@ -309,7 +309,7 @@ def the_magic_point_outer_periapse_is_inside_the_binary():
     h2 = Frac(49, 3456)
     Kmin = Frac(4)
     p_max = h2 / (2 * Kmin)
-    return show(p_max == Frac(49, 27648)) and show(p_max < 1)
+    return (p_max == Frac(49, 27648)) and (p_max < 1)
 
 
 # ================================================================== 9. the D = 0 reduction

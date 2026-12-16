@@ -291,22 +291,20 @@ def a_high_turn_margin_keeps_turns_below_the_far_section():
 @theorem
 def the_quoted_instance_is_regime_b():
     """varpi = 1/2, E = -4/5 give kappa = varpi^2 |E| = 1/5, and 1/5 < 1/4: regime B."""
-    return show(exact("1/4") * exact("4/5") == exact("1/5")) and show(
-        exact("1/4") * exact("4/5") < exact("1/4")
-    )
+    return (exact("1/4") * exact("4/5") == exact("1/5")) and (exact("1/4") * exact("4/5") < exact("1/4"))
 
 
 @theorem
 def the_quoted_instance_far_section_radius():
     """alpha = 1, |E| = 4/5 give S1 = 8 (1 + 2 alpha)/|E| = 8 * 3 * 5/4 = 30."""
-    return show(8 * (1 + 2 * exact("1")) / exact("4/5") == exact("30"))
+    return (8 * (1 + 2 * exact("1")) / exact("4/5") == exact("30"))
 
 
 @theorem
 def the_quoted_collar_bound_is_below_the_far_section():
     """Z_T = 4/5 < 30 = S1 at the quoted instance, so the circle format decides no M1 start there (part 2).
     This is a comparison of exact rationals, not a proof that the collar's circles exist."""
-    return show(exact("4/5") < exact("30"))
+    return (exact("4/5") < exact("30"))
 
 
 # --- Part 5: the conditional main theorem -------------------------------------------------------------------

@@ -165,7 +165,7 @@ def the_circular_one_three_gap_has_the_rational_lower_bound_nine_over_224():
     must(Q(9, 16) / (2 * 7) == Q(9, 224))
     # 2K = 12 and 4^2 = 16 > 12, so sqrt(12) < 4; M = sqrt(12) + 3 < 7.
     must(12 < 4**2 and 4 > 0)
-    return show(Q(9, 224) > 0)
+    return (Q(9, 224) > 0)
 
 
 # ==================================================== 3. the degenerate (V_N) locus
@@ -209,7 +209,7 @@ def the_l5_cancelling_spin_is_irrational():
     must(58**2 < 3456 < 59**2)
     must(squarefree_part(3456) == 6)
     must(is_rational_square(49, 3456) is False)
-    return show(Q(49, 3456) == Q(7) ** 2 / Q(3456))
+    return (Q(49, 3456) == Q(7) ** 2 / Q(3456))
 
 
 # ==================================================== 5. the product ansatz is not a solution
@@ -230,7 +230,7 @@ def the_circular_product_ansatz_has_a_nonzero_tidal_perturbation():
     val2 = m3**2 * a**2 / rho2**3
     must(rho2 == Q(401, 4))
     must(val2 > 0)
-    return show(val2 > 0)
+    return (val2 > 0)
 
 
 # ==================================================== 6. the energy identity does not force 0
@@ -249,7 +249,7 @@ def a_negative_energy_allows_both_a_zero_and_a_positive_asymptotic_speed():
     E_fast = M_in * eps_inf + (M_out / 2) * Q(1) ** 2
     must(E_slow == Q(-2) and E_slow < 0)
     must(E_fast == Q(-1) and E_fast < 0)
-    return show(E_slow < 0 and E_fast < 0)
+    return (E_slow < 0 and E_fast < 0)
 
 
 # ==================================================== 7. the critical defect as an action defect

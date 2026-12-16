@@ -82,12 +82,12 @@ def the_frame_is_right_handed_and_k_is_l_f_plus_c_m_at_twelve_points():
         c, ell, k, m, f, g, i = _frame(t)
         ok = (
             ok
-            and show(_cross(f, g) == m)
-            and show(_cross(g, m) == f)
-            and show(_cross(m, f) == g)
-            and show(ell * ell + c * c == 1)
-            and show(k == (ell * f[0] + c * m[0], ell * f[1] + c * m[1], ell * f[2] + c * m[2]))
-            and show(i == (-c * f[0] + ell * m[0], -c * f[1] + ell * m[1], -c * f[2] + ell * m[2]))
+            and (_cross(f, g) == m)
+            and (_cross(g, m) == f)
+            and (_cross(m, f) == g)
+            and (ell * ell + c * c == 1)
+            and (k == (ell * f[0] + c * m[0], ell * f[1] + c * m[1], ell * f[2] + c * m[2]))
+            and (i == (-c * f[0] + ell * m[0], -c * f[1] + ell * m[1], -c * f[2] + ell * m[2]))
         )
     return ok
 

@@ -29,7 +29,7 @@ from totum import *
 def the_task_test_p5_inside_dp2_needs_d_above_p3_not_p4():
     """v shift p^5 against radius d p^2: p^5 <= d p^2 iff d >= p^3. At d = p^4 the radius is p^6 < p^5.
     In one unit (C shift p^7 against d p^2, or v shift p^5 against d) the test is p^5 <= d, s < 5."""
-    return show(5 - 2 == 3) and show(4 + 2 > 5) and show(7 - 2 == 5)
+    return (5 - 2 == 3) and (4 + 2 > 5) and (7 - 2 == 5)
 
 
 # ---------------------------------------------------------------- 2. the energy identity
@@ -109,7 +109,7 @@ def xi_powers_of_the_pullback_terms():
     rho beta / p^2 has p^7 xi^4: the size note 185 (2) states. Mean tide: 1/R^3 = p^6 xi^3, so Pm/p^2 has
     p^4 xi^3. The O(p^12 xi^3) part of U gives p^10 xi^3."""
     p_beta, xi_beta = 3 + 6, 2 + min(2, 3)
-    return (show(p_beta - 2 == 7) and show(xi_beta == 4) and show(6 - 2 == 4) and show(12 - 2 == 10))
+    return ((p_beta - 2 == 7) and (xi_beta == 4) and (6 - 2 == 4) and (12 - 2 == 10))
 
 
 @theorem
@@ -160,7 +160,7 @@ def high_end_hit_test_at_the_start():
 @theorem
 def relative_error_is_free_of_d():
     """The error p^4 xi^3 against the size xi of D at that point: ratio p^4 xi^2, no d in it."""
-    return show(3 - 1 == 2)
+    return (3 - 1 == 2)
 
 
 # ---------------------------------------------------------------- 6. where a ceiling would come from
@@ -171,7 +171,7 @@ def ceiling_if_the_shift_is_unweighted_p6_in_E_or_B():
     """Testing at a point with xi of order 1 and an unweighted O(p^6) shift in E or B: p^4 <= d/10, s < 4.
     That is the first attempt's ceiling. It comes from the place of the test, not from Phi."""
     p = 1 / 10**6
-    return show(10 * p**4 <= p**3) and show(not (10 * p**4 <= p**4))
+    return (10 * p**4 <= p**3) and (not (10 * p**4 <= p**4))
 
 
 @theorem
@@ -180,7 +180,7 @@ def ceiling_if_constants_grow_like_d_to_the_minus_k():
     C d^-k p^4 small: s k < 4; the low end needs C d^-k p^4 d^2 <= d/2: s (k - 1) < 4 and so on.
     Example k = 2: s < 2 from the start point. Exponent check at s = 1, k = 2: 4 - s k = 2 > 0."""
     s, k = 1, 2
-    return show(4 - s * k > 0) and show(not (4 - 2 * k > 0))
+    return (4 - s * k > 0) and (not (4 - 2 * k > 0))
 
 
 @theorem
@@ -189,7 +189,7 @@ def finite_order_change_needs_n_above_s_plus_2():
     must be below d/8 = p^s/8. Holds for small p iff n - 2 > s. As n is chosen after s: every s."""
     p = 1 / 10**3
     s, n = 5, 8
-    return show(8 * p ** (n - 2) <= p**s) and show(n - 2 > s)
+    return (8 * p ** (n - 2) <= p**s) and (n - 2 > s)
 
 
 # ---------------------------------------------------------------- joins no program checks

@@ -438,8 +438,8 @@ def taylor_remainders_from_two_six_twentyfour():
     """Taylor with integral remainder along the segment gives, from the constants 6 and 24,
     |F(Y+h) - F(Y) - DF(Y)h| <= (1/2) 6 |h|^2/(sR)^4 = 3 |h|^2/(sR)^4, and
     |F(Y+h) - F(Y) - DF(Y)h - (1/2)D^2F(Y)[h,h]| <= (1/6) 24 |h|^3/(sR)^5 = 4 |h|^3/(sR)^5."""
-    half6 = show(exact("1/2") * 6 == 3)
-    sixth24 = show(exact("1/6") * 24 == 4)
+    half6 = (exact("1/2") * 6 == 3)
+    sixth24 = (exact("1/6") * 24 == 4)
     return half6 and sixth24
 
 

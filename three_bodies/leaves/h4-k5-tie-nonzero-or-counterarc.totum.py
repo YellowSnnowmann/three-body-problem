@@ -292,7 +292,7 @@ def pole_ladder_at_a_simple_zero_of_G():
 def tie_count_is_even():
     """S-tie (J-count / J-parity): the net count n-k is even, so the two signed terms add on Sigma.
     Read from note 129 (3),(4); not derived here."""
-    return show(1 + 1 == 2) and sorry(
+    return (1 + 1 == 2) and sorry(
         "the net count n-k is even (J-count) or the clock J is T-even (J-parity)"
     )
 
@@ -300,28 +300,28 @@ def tie_count_is_even():
 @theorem
 def pole_comparison_transfers_to_Fp():
     """S-pole: the characteristic-0 pole comparison transfers to F_p for large p."""
-    return show(1 + 1 == 2) and sorry("pole comparison transfers to F_p outside a finite bad set")
+    return (1 + 1 == 2) and sorry("pole comparison transfers to F_p outside a finite bad set")
 
 
 @theorem
 def merged_blowup_right_side_R():
     """S-R: for the actual apsidal orbit, determine the G-coordinates of r against its
     psi-coordinates (statement (R) of the merged blow-up). Not decided here."""
-    return show(1 + 1 == 2) and sorry("(R): the right side r of the merged blow-up for the orbit")
+    return (1 + 1 == 2) and sorry("(R): the right side r of the merged blow-up for the orbit")
 
 
 @theorem
 def order_nine_lifts_K4_K5():
     """S-K45: the second p-adic digit lifts (K5) and every other first-digit term is meromorphic at
     the zeros of G, F (K4). The order-nine obstruction on U_b rests on this."""
-    return show(1 + 1 == 2) and sorry("K4, K5 and arc_variations_are_meromorphic")
+    return (1 + 1 == 2) and sorry("K4, K5 and arc_variations_are_meromorphic")
 
 
 @theorem
 def first_survivor_in_the_cancel_branch():
     """S-next: in the cancel branch, the first surviving difference >= 7 and its function B0 of a
     listed function. Not constructed here."""
-    return show(1 + 1 == 2) and sorry(
+    return (1 + 1 == 2) and sorry(
         "S-next: the first survivor and its scalar in the cancel branch"
     )
 
@@ -329,7 +329,7 @@ def first_survivor_in_the_cancel_branch():
 @theorem
 def enumeration_is_complete_to_six():
     """S-complete (join E): the row list of note 130 sec 1 is complete up to difference six."""
-    return show(1 + 1 == 2) and sorry("the row enumeration E is complete up to difference six")
+    return (1 + 1 == 2) and sorry("the row enumeration E is complete up to difference six")
 
 
 # Prints:

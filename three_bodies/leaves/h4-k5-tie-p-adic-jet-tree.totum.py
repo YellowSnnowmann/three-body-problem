@@ -103,7 +103,7 @@ def order_plus_four_equals_next_order_plus_one():
 def o7_pole_beats_r7c_pole():
     """At U_b the top pole at Delta 7 is O7's, of order 5, one above R7c's order 4 (J3).  So the
     lexicographically minimal nontrivial pole at U_b is 5, not 4."""
-    return show(5 == 4 + 1) and show(5 > 4)
+    return (5 == 4 + 1) and (5 > 4)
 
 
 # ---- D. the Delta-10 single tide: Q10 = -4 n^4 N1 is nonzero on U_b ---------------------------

@@ -84,10 +84,10 @@ def independent_power_and_reciprocal_atoms_are_not_enough():
     A proof of HMS-11 that leaves `c^L` and `c^(-L)` independent is false; the reciprocal
     law `q p = 1` is exactly the missing ingredient.
     """
-    return show(2 <= 2 * 1 and not (2 * 2 <= 1))
+    return (2 <= 2 * 1 and not (2 * 2 <= 1))
 
 
 @theorem
 def an_exact_instance_meets_the_reduced_core():
     """The exact instance p = 2, r0 = 1, mu = 1: 1 <= 2 and 1 / 2 <= 1."""
-    return show(1 <= 2 * 1 and 1 * 2 ** (-1) <= 1)
+    return (1 <= 2 * 1 and 1 * 2 ** (-1) <= 1)

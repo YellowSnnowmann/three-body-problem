@@ -100,7 +100,7 @@ def the_composition_map_is_not_a_contraction_in_lambda():
 @theorem
 def leibniz_count_for_a_product_in_c4():
     """Pointwise Leibniz: ||fg||_{C^k} <= 2^k ||f||_{C^k} ||g||_{C^k}; for k = 4 the constant is 16."""
-    return show(2**4 == 16)
+    return (2**4 == 16)
 
 
 @theorem

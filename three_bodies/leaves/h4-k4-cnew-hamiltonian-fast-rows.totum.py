@@ -214,17 +214,17 @@ I_VEC = (scale(var("c"), -1), const(0), var("l"))
 def the_frame_of_note_183_is_orthonormal_at_general_tilt():
     """k = l f + c j, m = j, i = -c f + l j; all unit; i.f = -c, i.k = i.g = 0; g = m x f."""
     return (
-        show(redl(dot(K_VEC, K_VEC)) == const(1))  # l^2 + c^2 = 1
-        and show(redl(dot(M_VEC, M_VEC)) == const(1))
-        and show(redl(dot(I_VEC, I_VEC)) == const(1))
-        and show(redl(dot(F_VEC, F_VEC)) == const(1))
-        and show(redl(dot(G_VEC, G_VEC)) == const(1))
-        and show(redl(dot(I_VEC, F_VEC)) == scale(var("c"), -1))  # i.f = -c
-        and show(redl(dot(I_VEC, K_VEC)) == {})  # i.k = 0
-        and show(redl(dot(I_VEC, G_VEC)) == {})  # i.g = 0
-        and show(redl(dot(M_VEC, K_VEC)) == var("c"))  # m.k = c
-        and show(redlv(cross(M_VEC, F_VEC)) == G_VEC)  # g = m x f
-        and show(redlv(cross(F_VEC, G_VEC)) == J_VEC)  # f x g = j = m
+        (redl(dot(K_VEC, K_VEC)) == const(1))  # l^2 + c^2 = 1
+        and (redl(dot(M_VEC, M_VEC)) == const(1))
+        and (redl(dot(I_VEC, I_VEC)) == const(1))
+        and (redl(dot(F_VEC, F_VEC)) == const(1))
+        and (redl(dot(G_VEC, G_VEC)) == const(1))
+        and (redl(dot(I_VEC, F_VEC)) == scale(var("c"), -1))  # i.f = -c
+        and (redl(dot(I_VEC, K_VEC)) == {})  # i.k = 0
+        and (redl(dot(I_VEC, G_VEC)) == {})  # i.g = 0
+        and (redl(dot(M_VEC, K_VEC)) == var("c"))  # m.k = c
+        and (redlv(cross(M_VEC, F_VEC)) == G_VEC)  # g = m x f
+        and (redlv(cross(F_VEC, G_VEC)) == J_VEC)  # f x g = j = m
     )
 
 
@@ -235,7 +235,7 @@ def m_is_l_i_plus_c_k_and_k_is_l_f_plus_c_m():
                         tuple(mul(var("l"), I_VEC[i]) for i in range(3))))  # c k + l i
     lf_cm = redlv(vadd(tuple(mul(var("l"), F_VEC[i]) for i in range(3)),
                         tuple(mul(var("c"), M_VEC[i]) for i in range(3))))  # l f + c m
-    return show(ck_li == M_VEC) and show(lf_cm == K_VEC)
+    return (ck_li == M_VEC) and (lf_cm == K_VEC)
 
 
 @theorem
@@ -252,9 +252,9 @@ def k_dot_N_and_b_dot_N_over_p_squared_at_general_tilt():
     b2 = coeff(dot(E_VEC, E_VEC), "p", 4)
     u2sq = add(mul(var("u1"), var("u1")), mul(var("u2"), var("u2")))
     return (
-        show(redl(dot(K_VEC, N_VEC)) == mul(var("l"), var("x")))
-        and show(redl(bN) == sub(mul(var("u2"), var("y")), mul(var("c"), var("u1"), var("x"))))
-        and show(redl(b2) == u2sq)
+        (redl(dot(K_VEC, N_VEC)) == mul(var("l"), var("x")))
+        and (redl(bN) == sub(mul(var("u2"), var("y")), mul(var("c"), var("u1"), var("x"))))
+        and (redl(b2) == u2sq)
     )
 
 
@@ -277,11 +277,11 @@ def the_mass_factors_are_c2_equal_nu_and_c3_equal_minus_nu_alpha_minus_beta():
     """c_n = alpha beta^n + beta (-alpha)^n; c_2 = nu, c_3 = -nu (alpha - beta)."""
     nu = mul(AL, _beta())
     return (
-        show(c_n(0) == const(1))
-        and show(c_n(1) == {})  # the dipole vanishes (centre of mass)
-        and show(c_n(2) == nu)
-        and show(c_n(3) == scale(mul(nu, sub(AL, _beta())), -1))  # c_3 = -nu (alpha - beta)
-        and show(c_n(4) == mul(nu, sub(add(mul(AL, AL), mul(_beta(), _beta())), mul(AL, _beta()))))
+        (c_n(0) == const(1))
+        and (c_n(1) == {})  # the dipole vanishes (centre of mass)
+        and (c_n(2) == nu)
+        and (c_n(3) == scale(mul(nu, sub(AL, _beta())), -1))  # c_3 = -nu (alpha - beta)
+        and (c_n(4) == mul(nu, sub(add(mul(AL, AL), mul(_beta(), _beta())), mul(AL, _beta()))))
     )
 
 
@@ -292,7 +292,7 @@ def kappa_is_c3_over_c2_and_equals_minus_alpha_minus_beta():
     c3 = scale(mul(nu, sub(AL, _beta())), -1)
     # c_3 / c_2 = -(alpha - beta), since c_2 = nu
     kap = scale(sub(AL, _beta()), -1)
-    return show(c3 == mul(nu, kap)) and show(scale(kap, 5 / 4) == scale(sub(AL, _beta()), -5 / 4))
+    return (c3 == mul(nu, kap)) and (scale(kap, 5 / 4) == scale(sub(AL, _beta()), -5 / 4))
 
 
 # ---- 3. The direct Kepler means, at a = 1. Orbit in the plane perpendicular to J, with q =
@@ -352,14 +352,14 @@ def _psi3(J, E, N):
 def the_kepler_mean_of_the_second_moment_is_the_vector_formula_exactly():
     kep = _kepler_mean(MOM2)
     vec = _reduce_kepler(_psi2(J_K, E_K, N_K))
-    return show(kep == vec)
+    return (kep == vec)
 
 
 @theorem
 def the_kepler_mean_of_the_third_moment_is_the_vector_formula_through_e_squared():
     kep = _truncate(_kepler_mean(MOM3), "e", 2)
     vec = _truncate(_reduce_kepler(_psi3(J_K, E_K, N_K)), "e", 2)
-    return show(kep == vec) and show(kep != {})
+    return (kep == vec) and (kep != {})
 
 
 # ---- 4. The general-c reduction of the Lie-Poisson flow. J = l f + c j (|J| = 1), E = p^2 (u1 i
@@ -409,9 +409,7 @@ def u2_rate(F):
 def the_quadrupole_flow_starts_at_order_p_squared_in_the_scaled_entries():
     """dE = p^2 du, so the quadrupole part of the u-rates has no p^0 or p^1 term."""
     r1, r2 = u1_rate(F2), u2_rate(F2)
-    return show(min((m[IDX["p"]] for m in r1), default=0) >= 2) and show(
-        min((m[IDX["p"]] for m in r2), default=0) >= 2
-    )
+    return (min((m[IDX["p"]] for m in r1), default=0) >= 2) and (min((m[IDX["p"]] for m in r2), default=0) >= 2)
 
 
 Q2_U1 = coeff(u1_rate(F2), "p", 2)
@@ -442,13 +440,13 @@ def _c0(poly):
 
 @theorem
 def the_second_row_is_three_u1_at_c_equal_zero():
-    return show(_c0(ROW_U2) == scale(U1, 3))
+    return (_c0(ROW_U2) == scale(U1, 3))
 
 
 @theorem
 def the_first_row_is_two_u2_plus_w_Y1_over_four_at_c_equal_zero():
     expected = add(scale(U2, 2), scale(mul(W_NOTE, YY), 1 / 4))
-    return show(_c0(ROW_U1) == expected)
+    return (_c0(ROW_U1) == expected)
 
 
 @theorem
@@ -463,7 +461,7 @@ def the_general_tilt_rows_have_the_exact_forms_of_the_header():
         mul(sub(const(3), scale(mul(var("c"), var("c")), 4)), U1),
         mul(W_NOTE, var("c"), XX, sub(scale(L2, 15 / 4), const(1))),
     )
-    return show(redl(ROW_U1) == redl(exp_u1)) and show(redl(ROW_U2) == redl(exp_u2))
+    return (redl(ROW_U1) == redl(exp_u1)) and (redl(ROW_U2) == redl(exp_u2))
 
 
 @theorem
@@ -471,9 +469,7 @@ def the_tilt_corrections_are_multiples_of_c_and_vanish_at_c_equal_zero():
     """The O(p) error of the rows is carried by terms with a factor c = O(p)."""
     diff_u1 = redl(sub(ROW_U1, add(scale(U2, 2), scale(mul(W_NOTE, YY), 1 / 4))))
     diff_u2 = redl(sub(ROW_U2, scale(U1, 3)))
-    return show(diff_u1 != {}) and show(diff_u2 != {}) and show(_c0(diff_u1) == {}) and show(
-        _c0(diff_u2) == {}
-    )
+    return (diff_u1 != {}) and (diff_u2 != {}) and (_c0(diff_u1) == {}) and (_c0(diff_u2) == {})
 
 
 # ---- 5. One potential U for both rows, general c. U = (4/3) coeff p^4 of the restricted average
@@ -521,21 +517,19 @@ def the_averaged_potential_at_general_tilt_is_U_of_the_header():
         mul(W_NOTE, YY, U2, sub(scale(L2, 5 / 4), const(1))),
         scale(mul(W_NOTE, var("c"), U1, XX, sub(scale(L2, 15 / 4), const(1))), -1),
     )
-    return show(redl(POT) == redl(exp))
+    return (redl(POT) == redl(exp))
 
 
 @theorem
 def the_averaged_potential_at_c_equal_zero_is_U_of_the_header():
     exp = add(scale(mul(U1, U1), -3 / 2), mul(U2, U2), scale(mul(W_NOTE, YY, U2), 1 / 4))
-    return show(_c0(POT) == exp)
+    return (_c0(POT) == exp)
 
 
 @theorem
 def the_rows_are_dU_du2_and_minus_dU_du1_of_the_one_potential_exactly():
     """As a conclusion, not an input: ROW_U1 = dU/du2 and ROW_U2 = -dU/du1, general c."""
-    return show(redl(sub(ROW_U1, diff(POT, "u2"))) == {}) and show(
-        redl(add(ROW_U2, diff(POT, "u1"))) == {}
-    )
+    return (redl(sub(ROW_U1, diff(POT, "u2"))) == {}) and (redl(add(ROW_U2, diff(POT, "u1"))) == {})
 
 
 # ---- 6. The steps that are not shown.

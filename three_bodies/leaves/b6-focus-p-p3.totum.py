@@ -321,8 +321,8 @@ def the_next_coefficient_can_be_nonzero_when_the_leading_one_vanishes():
     """A witness that G = 0 with n_x = 0 leaves D = (w.e) n_y nonzero: n_y = 1, w.e = 1.  So
     'G = 0 => D = 0' is false, and the equality face at G = 0 needs the next averaged
     coefficient, which is not derived for an escape."""
-    lead = show(1 * 1 * 1 * 0 * 1 == 0)
-    nxt = show(1 * 1 + 0 * 1 == 1)
+    lead = (1 * 1 * 1 * 0 * 1 == 0)
+    nxt = (1 * 1 + 0 * 1 == 1)
     return lead and nxt
 
 
@@ -333,13 +333,13 @@ def the_tail_exponent_hierarchy():
     The order is -3/2 > -2 > -5/2 > -3, so the first nonvanishing averaged coefficient sets
     the sign of the tail."""
     return (
-        show(3 / 2 - 3 == -3 / 2)
-        and show(3 / 2 - 7 / 2 == -2)
-        and show(3 / 2 - 4 == -5 / 2)
-        and show(3 / 2 - 3 > 3 / 2 - 7 / 2)
-        and show(3 / 2 - 7 / 2 > 3 / 2 - 4)
-        and show(3 / 2 - 4 > -3)
-        and show(3 / 2 - 3 > -3)
+        (3 / 2 - 3 == -3 / 2)
+        and (3 / 2 - 7 / 2 == -2)
+        and (3 / 2 - 4 == -5 / 2)
+        and (3 / 2 - 3 > 3 / 2 - 7 / 2)
+        and (3 / 2 - 7 / 2 > 3 / 2 - 4)
+        and (3 / 2 - 4 > -3)
+        and (3 / 2 - 3 > -3)
     )
 
 
@@ -349,7 +349,7 @@ def the_crude_oscillation_bound_has_the_leading_exponent():
     3/2 - 3 = -3/2, exactly the exponent of the leading averaged term G R^-3.  So the proven
     bound cannot separate G from the oscillation: the sign of G needs the mean-zero refinement
     H_avg, which gains R^(3/2)."""
-    return show(3 / 2 - 3 == 3 / 2 - 3) and show(3 / 2 - 3 + 3 / 2 > 3 / 2 - 3)
+    return (3 / 2 - 3 == 3 / 2 - 3) and (3 / 2 - 3 + 3 / 2 > 3 / 2 - 3)
 
 
 @theorem
@@ -357,7 +357,7 @@ def the_drift_ratio_can_exceed_one():
     """The crude bound integrates to C (2/(3 sqrt K)) R^-3/2 and the leading term to
     |G| (2/(3 sqrt(2K))) R^-3/2.  The squared ratio of the constants is 2C^2/G^2, which is
     2 at C = G = 1.  So no inequality of the proven form fixes the sign."""
-    return show(2 * 1**2 / 1**2 > 1) and show(2 * 1**2 > 1**2) and show(1 > 0)
+    return (2 * 1**2 / 1**2 > 1) and (2 * 1**2 > 1**2) and (1 > 0)
 
 
 @theorem
@@ -368,7 +368,7 @@ def the_circular_face_flips_sign_with_the_semi_major_axis_exponent():
     The verdict is therefore not determined by the proven estimates."""
     refined = 1 / 10**12 - 1 / 10**10
     crude = 1 / 10**6 - 1 / 10**10
-    return show(refined < 0) and show(crude > 0) and show(1 / 10**12 < 1 / 10**10)
+    return (refined < 0) and (crude > 0) and (1 / 10**12 < 1 / 10**10)
 
 
 # E. The enclosure, and the equality face is not robustly decidable.

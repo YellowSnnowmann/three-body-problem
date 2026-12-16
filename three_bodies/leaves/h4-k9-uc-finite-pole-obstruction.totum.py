@@ -133,7 +133,7 @@ def single_tide_identity_on_u_b():
     )
     term2 = pmul(pscale(n_pow4, 1680), polyR)
     rhs = pscale(padd(term1, term2), 2)
-    return show(peq(lhs, rhs))
+    return (peq(lhs, rhs))
 
 
 @theorem
@@ -141,7 +141,7 @@ def r_minus_nine_coefficient_is_minus_105_n1_n_fourth():
     """The R^-9 coefficient of A F10(u) + C F10(-u) is (N1/64) * 1680 n^4 * (-4) = -105 N1 n^4,
     because (R-1)(R-2)^2 has constant term -4.  With the tide factor -c M_(p+4) the row's
     R^-9 coefficient is 105 c M_(p+4) n^4 N1."""
-    return show(1680 * (-4) / 64 == -105) and show(-105 * (-1) == 105)
+    return (1680 * (-4) / 64 == -105) and (-105 * (-1) == 105)
 
 
 # ---- B. the coefficient is nonzero on U_b, and M_(p+4) is fixed nonzero -----------------------
@@ -203,7 +203,7 @@ def mass_moment_reduction_examples():
     ok = ok and mass_moment(1, 3, 2, 3, 5) == 0  # alpha = 1/3 excludes p = 5
     ok = ok and mass_moment(2, 5, 3, 5, 13) == 0  # alpha = 2/5 excludes p = 13
     ok = ok and mass_moment(1, 3, 2, 3, 11) != 0
-    return show(ok)
+    return (ok)
 
 
 # ---- C. the free (unknown) launch column is annihilated ----------------------------------------
@@ -216,7 +216,7 @@ def free_radial_column_has_pole_three():
     to this column and to the rows it competes with and is absorbed by the generating function
     over j (K2 of the order-seven leaf), so the comparison is at the level of the base
     functions; pole 3 < 9, so its R^-9 coefficient is zero."""
-    return show(3 < 9)
+    return (3 < 9)
 
 
 # ---- D. the finite enumeration at Delta <= 10 ---------------------------------------------------
@@ -308,9 +308,9 @@ def only_three_rows_reach_pole_nine():
     Delta 10.  Without brackets the single tide is alone, and every other bracket-free row has
     pole <= 7."""
     return (
-        show(len(REACH9) == 3)
-        and show([rw for dl, rw in REACH9].count((1, 0, 4, 0, 0, 0, 0, 0)) == 1)
-        and show(all(dl == 10 for dl, rw in REACH9))
+        (len(REACH9) == 3)
+        and ([rw for dl, rw in REACH9].count((1, 0, 4, 0, 0, 0, 0, 0)) == 1)
+        and (all(dl == 10 for dl, rw in REACH9))
     )
 
 

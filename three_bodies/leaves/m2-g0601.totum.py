@@ -52,37 +52,37 @@ def bit_length(n):
 @theorem
 def two_is_even():
     """The input 2 is even, so the halving branch of the rule is the one that runs."""
-    return show(2 % 2 == 0)
+    return (2 % 2 == 0)
 
 
 @theorem
 def three_is_odd():
     """The input 3 is odd, so the tripling branch of the rule is the one that runs."""
-    return show(3 % 2 == 1)
+    return (3 % 2 == 1)
 
 
 @theorem
 def the_first_step_at_two_is_one():
     """C(2) = 1: with 2 even, the halving branch gives 2 / 2 = 1."""
-    return show(collatz_step(2) == 1) and show(2 / 2 == 1)
+    return (collatz_step(2) == 1) and (2 / 2 == 1)
 
 
 @theorem
 def the_first_step_at_three_is_ten():
     """C(3) = 10: with 3 odd, the tripling branch gives 3 * 3 + 1 = 10."""
-    return show(collatz_step(3) == 10) and show(3 * 3 + 1 == 10)
+    return (collatz_step(3) == 10) and (3 * 3 + 1 == 10)
 
 
 @theorem
 def two_has_bit_length_two():
     """The input 2 has bit length 2: 2**1 <= 2 < 2**2, and the computed length is 2."""
-    return show(2**1 <= 2) and show(2 < 2**2) and show(bit_length(2) == 2)
+    return (2**1 <= 2) and (2 < 2**2) and (bit_length(2) == 2)
 
 
 @theorem
 def three_has_bit_length_two():
     """The input 3 has bit length 2: 2**1 <= 3 < 2**2, and the computed length is 2."""
-    return show(2**1 <= 3) and show(3 < 2**2) and show(bit_length(3) == 2)
+    return (2**1 <= 3) and (3 < 2**2) and (bit_length(3) == 2)
 
 
 @theorem
@@ -95,9 +95,9 @@ def equal_input_size_does_not_determine_the_first_step():
     statement is not assumed in any of its parts.
     """
     return (
-        show(collatz_step(2) == 1)
-        and show(collatz_step(3) == 10)
-        and show(bit_length(2) == 2)
-        and show(bit_length(3) == 2)
-        and show(collatz_step(2) != collatz_step(3))
+        (collatz_step(2) == 1)
+        and (collatz_step(3) == 10)
+        and (bit_length(2) == 2)
+        and (bit_length(3) == 2)
+        and (collatz_step(2) != collatz_step(3))
     )

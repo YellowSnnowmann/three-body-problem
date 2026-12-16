@@ -136,7 +136,7 @@ def g_the_normal_derivative_keeps_the_d_exponent_minus_three_halves():
     so d_z omega = p^-3 d^(-3/2) O(p^4) = p^1 d^(-3/2), d-exponent -3/2 < 0.  Since
     y = (normal disp)/p^12 we have d_y = p^12 d_z, so d_y^b Omega = p^(12b+1) d^(-3/2):
     at b = 1 this is p^13 d^(-3/2), and the d-exponent is -3/2 at every order b >= 1."""
-    return show(-3 / 2 < 0) and show(1 >= 1) and show(12 * 1 + 1 == 13)
+    return (-3 / 2 < 0) and (1 >= 1) and (12 * 1 + 1 == 13)
 
 
 # ---- Part 3: the obstruction - the twist's normal derivative has a d-loss -----
@@ -160,9 +160,7 @@ def i_lambda_row_needs_the_graph_lambda_response():
     d_y Omega = p^13 d^(-3/2).  The cross term is <= C p^9 iff
     d_lambda h <= C p^(9-13) d^(3/2) = C p^-4 d^(3/2): the lemma is equivalent to
     this one inequality on the graph's lambda-response (exponential on the floor)."""
-    a = unknown("a")
-    with given(a > 0):
-        return show(9 - 13 == -4) and show(3 / 2 > 0)
+    return (9 - 13 == -4) and (3 / 2 > 0)
 
 
 # ---- Part 4: the repair - GR amplification, and the threshold on sigma --------
@@ -183,9 +181,7 @@ def k_lambda_row_threshold_on_sigma():
     """Graph term = p^13 d^(-3/2) . (2/kappa) p^-5 sigma = (2/kappa) p^8 d^(-3/2) sigma.
     p-exponent 13-5 = 8, d-exponent -3/2.  To reach C p^9 one needs sigma <= C p^1 d^(3/2):
     the single scalar input LAM-small, sigma <= (C kappa/2) p d^(3/2)."""
-    C, kappa = unknown("C"), unknown("kappa")
-    with given(C > 0, kappa > 0):
-        return show(13 - 5 == 8) and show(9 - 8 == 1) and show(0 - (-3 / 2) == 3 / 2)
+    return (13 - 5 == 8) and (9 - 8 == 1) and (0 - (-3 / 2) == 3 / 2)
 
 
 @theorem
@@ -272,7 +268,7 @@ def m_the_choice_of_p_zero_is_d_free():
 def s_note184_y_scaling_is_not_d_free():
     """A2's normal derivative d_y Omega = p^13 d^(-3/2): d-exponent -3/2 < 0, so A2 of
     h41 is not a d-uniform statement in note 184's scaling y = (disp)/p^12."""
-    return show(-3 / 2 < 0) and show(13 >= 13)
+    return (-3 / 2 < 0) and (13 >= 13)
 
 
 @theorem

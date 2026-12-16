@@ -37,13 +37,13 @@ def b_the_weight_of_D_k_J_is_at_most_k_minus_one_at_each_order_up_to_four():
 @theorem
 def c_the_old_exponent_two_k_squared_at_four_is_thirty_two():
     """The leaf's crude q: k + k (2k - 1) at k = 4."""
-    return show(4 + 4 * (2 * 4 - 1) == 32)
+    return (4 + 4 * (2 * 4 - 1) == 32)
 
 
 @theorem
 def c_the_new_exponent_at_four_is_four():
     """q = k at k = 4, against 32."""
-    return show(4 < 32)
+    return (4 < 32)
 
 
 @theorem

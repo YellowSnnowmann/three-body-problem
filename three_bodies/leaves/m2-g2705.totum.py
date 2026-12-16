@@ -124,7 +124,7 @@ def the_antecedents_have_a_model():
     proof, which is `g2705` and its two halves.
     """
     bp, c = exact("8"), exact("3")
-    return show(c > 0) and show(bp > 0) and show(c / bp > 0)
+    return (c > 0) and (bp > 0) and (c / bp > 0)
 
 
 @main

@@ -48,6 +48,4 @@ def the_vertical_force_coefficient():
     first = -b * g**2 - c * (1 + g) ** 2 / (1 + d) ** 4
     second = a * g**2 - c / d**4
     last = a * (1 + g) ** 2 / (1 + d) ** 4 + b / d**4
-    return show(
-        (last - second - d * (second - first)) / (1 - d * g) == exact("10133399396/2613876075")
-    )
+    return ((last - second - d * (second - first)) / (1 - d * g) == exact("10133399396/2613876075"))

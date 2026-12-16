@@ -23,7 +23,7 @@ s = unknown("s", above=0)
 @theorem
 def fourteen_squared_is_below_210():
     """14^2 = 196 < 210, the number in the single step."""
-    return show(14**2 < 210)
+    return (14**2 < 210)
 
 
 @theorem

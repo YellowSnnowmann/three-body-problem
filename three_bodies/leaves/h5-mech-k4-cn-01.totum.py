@@ -158,12 +158,12 @@ def the_psi2_is_the_stated_quadratic_form():
     degree_E = max(m[IDX["E1"]] + m[IDX["E2"]] + m[IDX["E3"]] for m in PSI2)
     degree_N = max(m[IDX["N1"]] + m[IDX["N2"]] + m[IDX["N3"]] for m in PSI2)
     return (
-        show(constant == Fraction(-1, 2))
-        and show(degree_J == 2)
-        and show(degree_E == 2)
-        and show(degree_N == 2)
-        and show(only_vars(PSI2, JN) == j_only)
-        and show(only_vars(PSI2, ("E1", "E2", "E3", "N1", "N2", "N3")) == e_only)
+        (constant == Fraction(-1, 2))
+        and (degree_J == 2)
+        and (degree_E == 2)
+        and (degree_N == 2)
+        and (only_vars(PSI2, JN) == j_only)
+        and (only_vars(PSI2, ("E1", "E2", "E3", "N1", "N2", "N3")) == e_only)
     )
 
 
@@ -171,12 +171,12 @@ def the_psi2_is_the_stated_quadratic_form():
 def the_J_gradient_of_psi2_is_three_halves_J_minus_JN_times_N():
     """dPsi2/dJ_i = (3/2)(J_i - (J.N) N_i), exactly, for i = 1, 2, 3."""
     return (
-        show(GRAD_J[0] == RHS_J[0])
-        and show(GRAD_J[1] == RHS_J[1])
-        and show(GRAD_J[2] == RHS_J[2])
-        and show(GRAD_J[0] != {})
-        and show(GRAD_J[1] != {})
-        and show(GRAD_J[2] != {})
+        (GRAD_J[0] == RHS_J[0])
+        and (GRAD_J[1] == RHS_J[1])
+        and (GRAD_J[2] == RHS_J[2])
+        and (GRAD_J[0] != {})
+        and (GRAD_J[1] != {})
+        and (GRAD_J[2] != {})
     )
 
 
@@ -184,12 +184,12 @@ def the_J_gradient_of_psi2_is_three_halves_J_minus_JN_times_N():
 def the_E_gradient_of_psi2_is_fifteen_halves_EN_times_N_minus_three_halves_E():
     """dPsi2/dE_i = (15/2)(E.N) N_i - (3/2) E_i, exactly, for i = 1, 2, 3."""
     return (
-        show(GRAD_E[0] == RHS_E[0])
-        and show(GRAD_E[1] == RHS_E[1])
-        and show(GRAD_E[2] == RHS_E[2])
-        and show(GRAD_E[0] != {})
-        and show(GRAD_E[1] != {})
-        and show(GRAD_E[2] != {})
+        (GRAD_E[0] == RHS_E[0])
+        and (GRAD_E[1] == RHS_E[1])
+        and (GRAD_E[2] == RHS_E[2])
+        and (GRAD_E[0] != {})
+        and (GRAD_E[1] != {})
+        and (GRAD_E[2] != {})
     )
 
 
@@ -200,7 +200,7 @@ def the_gradient_differential_matches_componentwise():
     lhs = add(lhs, *[mul(GRAD_E[i], var(EN[i])) for i in range(3)])
     rhs = add(*[mul(RHS_J[i], var(JN[i])) for i in range(3)])
     rhs = add(rhs, *[mul(RHS_E[i], var(EN[i])) for i in range(3)])
-    return show(lhs == rhs)
+    return (lhs == rhs)
 
 
 @theorem
@@ -208,7 +208,7 @@ def mixed_partials_of_psi2_agree():
     """The mixed second partials agree, so the stated gradient is a gradient: d(dPsi2) = 0."""
     keys = JN + EN
     return all(
-        show(diff(diff(PSI2, keys[a]), keys[b]) == diff(diff(PSI2, keys[b]), keys[a]))
+        (diff(diff(PSI2, keys[a]), keys[b]) == diff(diff(PSI2, keys[b]), keys[a]))
         for a in range(len(keys))
         for b in range(len(keys))
     )

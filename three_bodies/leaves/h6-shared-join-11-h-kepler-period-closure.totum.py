@@ -267,17 +267,17 @@ def an_exact_eccentric_period_sample():
     E = Fraction(-1, 50)
     ratio = (mu * p0**2 / L) / ((1 - e2) * s)
     return (
-        show(e2 == Fraction(9, 25))
-        and show(L2 == 16)
-        and show(L == 4)
-        and show(p0 == 16)
-        and show(s * s == 1 - e2)
-        and show(u * u == a)
-        and show(s * mu * u == L)
-        and show(-mu / (2 * a) == E)
-        and show(e2 == 1 + 2 * E * L * L / mu**3)
-        and show(ratio == 125)
-        and show(ratio == a * u)
+        (e2 == Fraction(9, 25))
+        and (L2 == 16)
+        and (L == 4)
+        and (p0 == 16)
+        and (s * s == 1 - e2)
+        and (u * u == a)
+        and (s * mu * u == L)
+        and (-mu / (2 * a) == E)
+        and (e2 == 1 + 2 * E * L * L / mu**3)
+        and (ratio == 125)
+        and (ratio == a * u)
     )
 
 
@@ -302,4 +302,4 @@ def a_full_turn_multiplies_each_mode_by_one():
     exact finite shadow (a few positive powers and `e^{2 pi i} * 7 = 7`), so the closure does not
     rest on it silently.  The rule for every integer `k` is the already-checked mode factor."""
     e2pii = cx(1)
-    return show(cmul(e2pii, e2pii) == cx(1)) and show(cmul(e2pii, cx(7)) == cx(7))
+    return (cmul(e2pii, e2pii) == cx(1)) and (cmul(e2pii, cx(7)) == cx(7))

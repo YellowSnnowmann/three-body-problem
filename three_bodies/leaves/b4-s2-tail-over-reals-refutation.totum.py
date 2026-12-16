@@ -221,7 +221,7 @@ def the_separatrix_outer_orbit_is_parabolic_so_its_eccentricity_is_one():
 def an_outer_eccentricity_cap_of_one_half_is_false_on_the_separatrix():
     """e_o = 1 on the separatrix is not <= 1/2. So the previous J-PAR statement as written is
     false in the very setting the floor is read from."""
-    return show(Q(1) > Q(1, 2))
+    return (Q(1) > Q(1, 2))
 
 
 # --------------------------------------------------------------------------------------------------

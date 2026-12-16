@@ -14,10 +14,10 @@ from totum import *
 def composition_constants_recursion_a_k():
     """A_k = 1 + 2^(k-1) A_(k-1), A_0 = 1: A_1 = 2, A_2 = 5, A_3 = 21, A_4 = 169."""
     return (
-        show(1 + 2**0 * 1 == 2)
-        and show(1 + 2**1 * 2 == 5)
-        and show(1 + 2**2 * 5 == 21)
-        and show(1 + 2**3 * 21 == 169)
+        (1 + 2**0 * 1 == 2)
+        and (1 + 2**1 * 2 == 5)
+        and (1 + 2**2 * 5 == 21)
+        and (1 + 2**3 * 21 == 169)
     )
 
 
@@ -40,7 +40,7 @@ def inverse_matrix_determinant_is_at_least_a_quarter():
 @theorem
 def inverse_matrix_norm_is_at_most_two():
     """Neumann series: ||(I+E)^-1||_op <= 1 / (1 - 1/2) = 2, so each entry is at most 2 and the four entries sum to at most 8."""
-    return show(1 / (1 - 1 / 2) == 2) and show(4 * 2 == 8)
+    return (1 / (1 - 1 / 2) == 2) and (4 * 2 == 8)
 
 
 @theorem

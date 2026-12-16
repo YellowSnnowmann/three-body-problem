@@ -270,7 +270,7 @@ def the_inner_term_only_keeps_xi3():
     xi-degree exactly 3: xi^3-divisible but not xi^4-divisible.  The xi-, N- and zeta-rows have
     degree >= 4.  Hence {F,G} = O(xi^3), xi^3-divisible, and the lowest degree is 3."""
     degrees = (4, 4, 4, 3)
-    return show(min(degrees) >= 3) and show(all(d - 3 >= 0 for d in degrees)) and show(0 + 3 == 3)
+    return (min(degrees) >= 3) and (all(d - 3 >= 0 for d in degrees)) and (0 + 3 == 3)
 
 
 # ------------------------------------------------------- averaging and generator (AVG)
@@ -343,13 +343,13 @@ def the_halving_arithmetic_leaves_a_fixed_tube_loss():
     mu/delta <= 1/4 <= 1/2, so the norm at least halves and the flow condition holds.  The count
     N = floor(1/(4 mu)) is checked for mu = 1/8 (N = 2) and mu = 1/4 (N = 1)."""
     return (
-        show(exact("1/2") + exact("1/2") == 1)
-        and show(2 * exact("1/8") == exact("1/4"))
-        and show(exact("1/4") <= exact("1/2"))
-        and show(2 ** (-2) == 1 / 4)
-        and show(2 ** (-1) == 1 / 2)
-        and show(1 / (4 * (1 / 8)) == 2)
-        and show(1 / (4 * (1 / 4)) == 1)
+        (exact("1/2") + exact("1/2") == 1)
+        and (2 * exact("1/8") == exact("1/4"))
+        and (exact("1/4") <= exact("1/2"))
+        and (2 ** (-2) == 1 / 4)
+        and (2 ** (-1) == 1 / 2)
+        and (1 / (4 * (1 / 8)) == 2)
+        and (1 / (4 * (1 / 4)) == 1)
     )
 
 
@@ -365,10 +365,10 @@ def no_operation_carries_a_negative_xi_power():
     bracket_degrees = (4, 4, 4, 3)
     field_weights = (2, 1, 1, 0)
     return (
-        show(min(bracket_degrees) >= 3)
-        and show(all(d - 3 >= 0 for d in bracket_degrees))
-        and show(all(w >= 0 for w in field_weights))
-        and show(4 >= 0)
+        (min(bracket_degrees) >= 3)
+        and (all(d - 3 >= 0 for d in bracket_degrees))
+        and (all(w >= 0 for w in field_weights))
+        and (4 >= 0)
     )
 
 
@@ -487,10 +487,10 @@ def a_one_over_W_correction_would_give_the_inverse_width_ratio():
     by mean(W^{-3})/mean(W^{-2}) = (1-e^2)^{-1} = O(1/d).  The exponents:
     (1/2-3) - (1/2-2) = -1, and -3/2 + 1 = -1/2 for the 1/W^2 exponent."""
     return (
-        show(exact("1/2") - 3 == exact("-5/2"))
-        and show(exact("1/2") - 2 == exact("-3/2"))
-        and show((exact("1/2") - 3) - (exact("1/2") - 2) == -1)
-        and show(exact("-3/2") + 1 == exact("-1/2"))
+        (exact("1/2") - 3 == exact("-5/2"))
+        and (exact("1/2") - 2 == exact("-3/2"))
+        and ((exact("1/2") - 3) - (exact("1/2") - 2) == -1)
+        and (exact("-3/2") + 1 == exact("-1/2"))
     )
 
 
@@ -512,7 +512,7 @@ def the_against_omega0_value_carries_one_width_factor():
     c - 1 = O(p^2(d+eta)) in value: the p^2 d is the j-derivative of the exact prefactor, and the
     p^2 eta is a constant (zero j-derivative) shift of I_inf.  So the against-Omega_0 differentiated
     error is O(p^4) + O(p^2 d)."""
-    return show(exact("3/2") * 2 == 3) and show(exact("2") + 1 == 3) and show(exact("2") + 0 == 2)
+    return (exact("3/2") * 2 == 3) and (exact("2") + 1 == 3) and (exact("2") + 0 == 2)
 
 
 @theorem

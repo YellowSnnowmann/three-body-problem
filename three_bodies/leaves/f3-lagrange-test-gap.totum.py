@@ -165,14 +165,14 @@ def leaver_speed_squared_is_below_the_loss_term_for_every_mass():
 def equal_mass_factor_is_3_over_4_to_the_3_over_2():
     """Equal masses: R^2 = 3 r^2 / 4, so R'^2 / (2 G M / R) = (R/r)^3 = (3/4)^(3/2) ~ 0.6495 < 1."""
     # Squared: (3/4)^3 = 27/64 < 1.
-    return show(exact("27/64") < 1)
+    return (exact("27/64") < 1)
 
 
 @theorem
 def equal_mass_numbers_agree_with_the_two_routes():
     """R'^2 = (3/4) * 6 G m / r = 9/2 G m / r; loss >= 2 G (3m) / R = 4 sqrt3 G m / r.
     (9/2)^2 = 81/4 = 20.25 < 48 = (4 sqrt3)^2, so R'^2 < loss."""
-    return show(exact("81/4") < 48)
+    return (exact("81/4") < 48)
 
 
 # --- Mass sweep: the exact ratios on a grid (exact rationals, evidence only; the theorems

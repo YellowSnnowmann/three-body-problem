@@ -214,7 +214,7 @@ def the_periodic_primitive_is_at_most_pi_over_two():
     """For a 2 pi-periodic h with mean zero, I h = (1/2pi) int (s-pi) h(lambda+s) ds obeys
     |I h| <= (pi/2) sup|h| (sharp constant).  With pi < 22/7 this gives pi/2 < 11/7 < 2, so
     |P| <= 2 sup|d_lambda P| and |chi| <= 2 |P|/c_*."""
-    return show(Rat(22, 7) / 2 < 2)
+    return (Rat(22, 7) / 2 < 2)
 
 
 @theorem

@@ -123,7 +123,7 @@ def moser_1962_needs_at_least_333_derivatives():
 @theorem
 def the_square_root_of_five_is_pinned():
     """s = sqrt 5 satisfies 2.236 < s < 2.237 (2.236^2 = 4.999696 < 5 < 5.004169 = 2.237^2)."""
-    return show(exact("2236/1000") ** 2 < 5) and show(exact("2237/1000") ** 2 > 5)
+    return (exact("2236/1000") ** 2 < 5) and (exact("2237/1000") ** 2 > 5)
 
 
 @theorem
@@ -198,7 +198,7 @@ def the_c4_norm_of_the_wall_example_is_below_two():
     """Lemma W, inequality (i). f(theta) = (1/14^4) sin(14 theta): sup|f^{(j)}| = 14^{j-4}, so the
     recursive C^4 norm is (1 + 14 + 14^2 + 14^3 + 14^4)/14^4 = 41371/38416 < 2."""
     a, n = exact("1/38416"), 14
-    return show(a * (1 + n + n**2 + n**3 + n**4) < 2)
+    return (a * (1 + n + n**2 + n**3 + n**4) < 2)
 
 
 @theorem
@@ -210,7 +210,7 @@ def the_strip_norm_of_the_wall_example_is_above_four():
     many derivative bounds do NOT bound the analytic norm."""
     a, n = exact("1/38416"), 14
     lower = n + n**3 / 6 + n**5 / 120 + n**7 / 5040 + n**9 / 362880 + n**11 / 39916800
-    return show(a * lower > 4)
+    return (a * lower > 4)
 
 
 @theorem

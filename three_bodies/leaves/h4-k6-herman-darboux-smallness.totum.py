@@ -74,7 +74,7 @@ def the_scaled_parameter_is_p_cubed_d_to_the_three_halves():
 def three_halves_is_three_times_a_half():
     """The exponent 3/2 in nu = p^3 d^{3/2} is 3 * (1/2); the d^{3/2} is the whole
     d-dependence of the budget."""
-    return show(3 / 2 == 3 * (1 / 2))
+    return (3 / 2 == 3 * (1 / 2))
 
 
 @theorem
@@ -210,7 +210,7 @@ def the_golden_mean_gap_exceeds_a_quarter():
     """The golden mean gamma0 = (sqrt 5 - 1)/2 has inf_q q |q gamma0 - r| = 1/sqrt 5.
     Since 1/4 < 1/sqrt 5 iff 5 < 16, Gamma = 1/4 is admissible: Gamma <= inf q|q gamma0-r|.
     The frequency condition is independent of p and d."""
-    return show(5 < 16) and show(1 / 4 < 1 / 2)
+    return (5 < 16) and (1 / 4 < 1 / 2)
 
 
 @theorem

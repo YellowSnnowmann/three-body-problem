@@ -48,7 +48,7 @@ def circular_orbit_is_a_pure_second_harmonic():
     s = 0
     for j in range(6):
         s = s + turn(2 * j / 6) * turn(-j / 6)
-    return show(s == 0)
+    return (s == 0)
 
 
 # ---------------------------------------------------------------------------
@@ -99,7 +99,7 @@ def quadrupole_force_has_three_harmonics():
     (gamma/2) R^-3 [ a e^{i l} + (3 (a-1)/2) e^{3 i l} + (3 (a+1)/2) e^{-i l} ]:
     the exponents are exactly {1, 3, -1}.  Written on the m-axis, none is 0 or 2."""
     exps = [1, 3, -1]
-    return show(len([m for m in exps if m == 0]) == 0 and len([m for m in exps if m == 2]) == 0)
+    return (len([m for m in exps if m == 0]) == 0 and len([m for m in exps if m == 2]) == 0)
 
 
 @theorem
@@ -131,7 +131,7 @@ def triple_angle_identity_exact():
     for s in [1 / 7, 1 / 5, 2 / 9]:
         x = turn(s).re
         ok = ok and (turn(3 * s).re == 4 * x**3 - 3 * x)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -142,7 +142,7 @@ def legendre_third_expansion():
     for s in [1 / 7, 1 / 5, 2 / 9]:
         t = turn(s).re
         ok = ok and ((5 * t**3 - 3 * t) / 2 * 8 == 3 * t + 5 * (4 * t**3 - 3 * t))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -157,7 +157,7 @@ def octupole_carries_a_dc_harmonic():
     Th = 1 / 5
     lhs = turn(sh) * (turn(sh - Th) + turn(Th - sh)) / 2
     rhs = (turn(2 * sh - Th) + turn(Th)) / 2
-    return show(lhs == rhs)
+    return (lhs == rhs)
 
 
 # ---------------------------------------------------------------------------

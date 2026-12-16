@@ -55,7 +55,7 @@ def the_second_derivative_of_psi_is_bounded():
 def the_circle_lies_in_the_open_window_of_the_chart():
     """(3) |psi| <= 0.0046 < 1 = delta, and < 2 (the half-width of the chart strip |r| <= 2), so the circle is in
     A_1 and in the part of the band where the chart Psi is a diffeomorphism (3d < t < 4d, h43 sec 3)."""
-    return show(SUP < 1) and show(SUP < 2)
+    return (SUP < 1) and (SUP < 2)
 
 
 @theorem
@@ -86,7 +86,7 @@ def the_lifted_rotation_number_is_n_plus_gamma_zero():
     r = omega~ - n - gamma0 adds the integer n to every displacement: omega~(lambda, t(lambda)) = n + gamma0 + psi(lambda),
     so n turns per step more: rotation number n + gamma0, equal to gamma0 mod 1. The bound |m| < 0.684 < 1 (H1 of
     r2-g4-herman-statement-read) is the only inequality: with ||psi||_W <= 0.1175, |m| <= (1 + K) W <= 1.0067 * 0.1175 < 1/2."""
-    return show(exact("1.0067") * W_BOUND < exact("1/2"))
+    return (exact("1.0067") * W_BOUND < exact("1/2"))
 
 
 @theorem

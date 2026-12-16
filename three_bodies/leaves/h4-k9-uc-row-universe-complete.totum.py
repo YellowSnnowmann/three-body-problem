@@ -228,14 +228,14 @@ def the_least_level_is_ceiling_s_over_three():
     """The first level j + m at which a term of offset Delta = 6 + s lies inside the truncation
     is m = ceil(s/3). Delta 7,8,9 -> m = 1; Delta 10 -> m = 2. This is the level arithmetic."""
     return (
-        show((7 - 6) <= 3 * 1)
-        and show((8 - 6) <= 3 * 1)
-        and show((9 - 6) <= 3 * 1)
-        and show((10 - 6) <= 3 * 2)
-        and show((10 - 6) > 3 * 1)
-        and show((7 - 6) > 3 * 0)
-        and show((12 - 6) <= 3 * 2)
-        and show((13 - 6) > 3 * 2)
+        ((7 - 6) <= 3 * 1)
+        and ((8 - 6) <= 3 * 1)
+        and ((9 - 6) <= 3 * 1)
+        and ((10 - 6) <= 3 * 2)
+        and ((10 - 6) > 3 * 1)
+        and ((7 - 6) > 3 * 0)
+        and ((12 - 6) <= 3 * 2)
+        and ((13 - 6) > 3 * 2)
     )
 
 
@@ -374,27 +374,23 @@ def the_delta_ten_enumeration_is_complete():
     earlier 665 differs by six rows with loss = 2, which note 129 sec 2 forbids; they sat at
     Delta 8, 9, 10.)"""
     return (
-        show(len(U10) == 659)
-        and show(
-            [len([t for t in U10 if t[0] == D]) for D in range(0, 11)]
-            == [0, 0, 1, 1, 4, 12, 23, 47, 97, 170, 304]
-        )
-        and show(max(t[1] for t in U10) == 5)
-        and show(max(t[2] for t in U10) == 8)
-        and show(max(t[3] for t in U10) == 2)
-        and show(max(t[7] for t in U10) == 1)
-        and show(max(t[8] for t in U10) == 2)
-        and show(max(t[9] for t in U10) == 4)
-        and show(max(t[10] for t in U10) == 6)
-        and show(max(t[5] + t[6] for t in U10) == 8)
-        and show(
-            all(
+        (len(U10) == 659)
+        and ([len([t for t in U10 if t[0] == D]) for D in range(0, 11)]
+            == [0, 0, 1, 1, 4, 12, 23, 47, 97, 170, 304])
+        and (max(t[1] for t in U10) == 5)
+        and (max(t[2] for t in U10) == 8)
+        and (max(t[3] for t in U10) == 2)
+        and (max(t[7] for t in U10) == 1)
+        and (max(t[8] for t in U10) == 2)
+        and (max(t[9] for t in U10) == 4)
+        and (max(t[10] for t in U10) == 6)
+        and (max(t[5] + t[6] for t in U10) == 8)
+        and (all(
                 (2 * t[4] + 2 * t[1] + 3 * t[2] + 5 * t[3] + 3 * t[7] + t[9] + t[10] + 3 * t[8])
                 == t[0]
                 for t in U10
-            )
-        )
-        and show(len([t for t in U10 if t[0] == 7]) == 47)
+            ))
+        and (len([t for t in U10 if t[0] == 7]) == 47)
     )
 
 
@@ -408,10 +404,10 @@ def the_box_contains_every_solution_of_the_declared_system():
     necessary conditions of the note-129 series (S1-S3, joins R1, R2); no finite check can supply
     that."""
     return (
-        show(D10 == U10)
-        and show(D6 == U6)
-        and show(len(D10) == 659)
-        and show([len([t for t in D10 if t[0] == D]) for D in range(0, 11)] == DOMAIN_COUNTS_10)
+        (D10 == U10)
+        and (D6 == U6)
+        and (len(D10) == 659)
+        and ([len([t for t in D10 if t[0] == D]) for D in range(0, 11)] == DOMAIN_COUNTS_10)
     )
 
 
@@ -423,14 +419,14 @@ def every_row_satisfies_the_counting_constraints_and_each_bound_holds():
     every tuple satisfying those constraints and Delta <= 10 lies in U10 by the proved caps and
     by the wider-box check above, so U10 is the exact solution set of the declared system."""
     return (
-        show(all(t[5] + t[6] <= t[2] + t[3] for t in U10))
-        and show(all(t[4] >= -(t[5] + t[6]) for t in U10))
-        and show(all((t[4] - t[5]) % 2 == 0 for t in U10))
-        and show(all(0 <= t[7] <= 1 for t in U10))
-        and show(all(0 <= t[9] <= t[1] + t[2] - 1 for t in U10))
-        and show(all(t[10] % 2 == 0 for t in U10))
-        and show(all(not (t[2] == 0 and t[10] > 0) for t in U10))
-        and show(all(t[1] <= 5 and t[3] <= 3 and t[2] <= 10 and t[10] <= 10 for t in U10))
+        (all(t[5] + t[6] <= t[2] + t[3] for t in U10))
+        and (all(t[4] >= -(t[5] + t[6]) for t in U10))
+        and (all((t[4] - t[5]) % 2 == 0 for t in U10))
+        and (all(0 <= t[7] <= 1 for t in U10))
+        and (all(0 <= t[9] <= t[1] + t[2] - 1 for t in U10))
+        and (all(t[10] % 2 == 0 for t in U10))
+        and (all(not (t[2] == 0 and t[10] > 0) for t in U10))
+        and (all(t[1] <= 5 and t[3] <= 3 and t[2] <= 10 and t[10] <= 10 for t in U10))
     )
 
 
@@ -444,15 +440,13 @@ def the_parity_join_removes_rows():
     put back; if it is right they are not terms of the series. This records the exact exposure of
     the parity join rather than hiding it inside the box."""
     return (
-        show(len(U10_NO_PARITY) == 1203)
-        and show(len(U6_NO_PARITY) == 69)
-        and show(len(PARITY_EXCLUDED_10) == 544)
-        and show(len(PARITY_EXCLUDED_6) == 28)
-        and show(
-            [len([t for t in PARITY_EXCLUDED_10 if t[0] == D]) for D in range(0, 11)]
-            == [0, 0, 0, 1, 3, 7, 17, 39, 76, 141, 260]
-        )
-        and show(all((t[4] - t[5]) % 2 == 1 for t in PARITY_EXCLUDED_10))
+        (len(U10_NO_PARITY) == 1203)
+        and (len(U6_NO_PARITY) == 69)
+        and (len(PARITY_EXCLUDED_10) == 544)
+        and (len(PARITY_EXCLUDED_6) == 28)
+        and ([len([t for t in PARITY_EXCLUDED_10 if t[0] == D]) for D in range(0, 11)]
+            == [0, 0, 0, 1, 3, 7, 17, 39, 76, 141, 260])
+        and (all((t[4] - t[5]) % 2 == 1 for t in PARITY_EXCLUDED_10))
     )
 
 
@@ -493,18 +487,18 @@ def the_lemma_s_inclusions_are_in_the_census():
     octupole rows inside Delta <= 6 die by the Legendre drop; the rest are higher-digit
     candidates."""
     return (
-        show(O7 in U10)
-        and show(TILT9 in U10)
-        and show(TILT10 in U10)
-        and show(TWO_Z3 in U10)
-        and show(R7C in U10)
-        and show(len(THE_Z3_FAMILY) == 87)
-        and show(len(THE_TILT_ROWS) == 334)
-        and show(len([t for t in U10 if t[10] > 0]) == 159)
-        and show(len([t for t in THE_OCTUPOLE_ROWS if t[0] <= 6]) == 4)
-        and show(min(t[0] for t in THE_Z3_FAMILY) == 5)
-        and show(max(t[0] for t in THE_Z3_FAMILY) == 10)
-        and show(len([t for t in THE_TILT_ROWS if t[4] == 2]) == 2)
+        (O7 in U10)
+        and (TILT9 in U10)
+        and (TILT10 in U10)
+        and (TWO_Z3 in U10)
+        and (R7C in U10)
+        and (len(THE_Z3_FAMILY) == 87)
+        and (len(THE_TILT_ROWS) == 334)
+        and (len([t for t in U10 if t[10] > 0]) == 159)
+        and (len([t for t in THE_OCTUPOLE_ROWS if t[0] <= 6]) == 4)
+        and (min(t[0] for t in THE_Z3_FAMILY) == 5)
+        and (max(t[0] for t in THE_Z3_FAMILY) == 10)
+        and (len([t for t in THE_TILT_ROWS if t[4] == 2]) == 2)
     )
 
 
@@ -513,18 +507,12 @@ def the_octupole_and_tilt_distributions_by_delta():
     """Distributions over Delta 0..10 of the octupole family (e = 2, 126 rows), the Z3 subfamily
     (e = 2, k_e >= 1, 87 rows) and the tilt rows (k_n >= 1, 334 rows)."""
     return (
-        show(
-            [len([t for t in THE_OCTUPOLE_ROWS if t[0] == D]) for D in range(0, 11)]
-            == [0, 0, 0, 0, 0, 1, 3, 7, 18, 33, 64]
-        )
-        and show(
-            [len([t for t in THE_Z3_FAMILY if t[0] == D]) for D in range(0, 11)]
-            == [0, 0, 0, 0, 0, 1, 2, 4, 12, 24, 44]
-        )
-        and show(
-            [len([t for t in THE_TILT_ROWS if t[0] == D]) for D in range(0, 11)]
-            == [0, 0, 0, 0, 1, 3, 9, 20, 45, 88, 168]
-        )
+        ([len([t for t in THE_OCTUPOLE_ROWS if t[0] == D]) for D in range(0, 11)]
+            == [0, 0, 0, 0, 0, 1, 3, 7, 18, 33, 64])
+        and ([len([t for t in THE_Z3_FAMILY if t[0] == D]) for D in range(0, 11)]
+            == [0, 0, 0, 0, 0, 1, 2, 4, 12, 24, 44])
+        and ([len([t for t in THE_TILT_ROWS if t[0] == D]) for D in range(0, 11)]
+            == [0, 0, 0, 0, 1, 3, 9, 20, 45, 88, 168])
     )
 
 
@@ -592,11 +580,11 @@ def v1_the_even_tide_rule_fails_outside_delta_six():
     is false; its conclusion (no octupole among the first-digit survivors) is true for the other
     reason."""
     return (
-        show(len([t for t in U6 if t[10] > 0]) == 4)
-        and show(all(dead(t) == "D1-drop" for t in U6 if t[10] > 0))
-        and show(all(t[1] == 1 and t[4] <= 0 and t[7] == 0 for t in U6 if t[10] > 0))
-        and show(len(THE_OCTUPOLE_ROWS) == 126)
-        and show(len([t for t in THE_OCTUPOLE_ROWS if t[0] >= 7]) == 122)
+        (len([t for t in U6 if t[10] > 0]) == 4)
+        and (all(dead(t) == "D1-drop" for t in U6 if t[10] > 0))
+        and (all(t[1] == 1 and t[4] <= 0 and t[7] == 0 for t in U6 if t[10] > 0))
+        and (len(THE_OCTUPOLE_ROWS) == 126)
+        and (len([t for t in THE_OCTUPOLE_ROWS if t[0] >= 7]) == 122)
     )
 
 
@@ -612,14 +600,14 @@ def v2_r7c_both_readings_are_consistent():
     p-dependent question."""
     loss0 = (4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0)
     return (
-        show(loss0 in U6)
-        and show(dead(loss0) == "D2-drop")
-        and show(delta_of(R7C) == 7)
-        and show(R7C in U10)
-        and show(R7C not in U6)
-        and show(2 * 0 + 2 * 2 + 3 * 1 == 7)
-        and show((delta_of(R7C) - 6) == 1)
-        and show(delta_of(R7C) <= 6 + 3 * 1)
+        (loss0 in U6)
+        and (dead(loss0) == "D2-drop")
+        and (delta_of(R7C) == 7)
+        and (R7C in U10)
+        and (R7C not in U6)
+        and (2 * 0 + 2 * 2 + 3 * 1 == 7)
+        and ((delta_of(R7C) - 6) == 1)
+        and (delta_of(R7C) <= 6 + 3 * 1)
     )
 
 
@@ -642,16 +630,16 @@ def the_higher_digit_candidates_are_present_but_unjudged():
     R7B_tilt = (7, 2, 1, 0, 0, 0, 1, 0, 0, 0, 0)
     R7B_ecc = (7, 2, 1, 0, 0, 1, 0, 0, 0, 0, 0)
     return (
-        show(R7A in U10)
-        and show(R7B_tilt in U10)
-        and show(R7B_ecc not in U10)  # parity excludes the eccentricity reading of R7b
-        and show(R7C in U10)
-        and show(R7X in U10)
-        and show(O7 in U10)
-        and show(Q10 in U10)
-        and show(len([t for t in U10 if t[0] == 7]) == 47)
-        and show(delta_of(O7) == 7)
-        and show(delta_of(Q10) == 10)
+        (R7A in U10)
+        and (R7B_tilt in U10)
+        and (R7B_ecc not in U10)  # parity excludes the eccentricity reading of R7b
+        and (R7C in U10)
+        and (R7X in U10)
+        and (O7 in U10)
+        and (Q10 in U10)
+        and (len([t for t in U10 if t[0] == 7]) == 47)
+        and (delta_of(O7) == 7)
+        and (delta_of(Q10) == 10)
     )
 
 

@@ -113,7 +113,7 @@ def the_generator_chi_has_weight_three_and_its_field_weights_five_four_four_thre
     """chi = xi^3 c (weight 3).  Its Hamiltonian field has rows {xi,chi} weight 1+3+1 = 5,
     {N,chi}, {zeta,chi} weight 0+3+1 = 4, and the inner row weight 0+3+0 = 3 (inner bracket
     is O(1)).  Every row is a nonnegative power of xi."""
-    return show(1 + 3 + 1 == 5) and show(0 + 3 + 1 == 4) and show(0 + 3 + 0 == 3)
+    return (1 + 3 + 1 == 5) and (0 + 3 + 1 == 4) and (0 + 3 + 0 == 3)
 
 
 @theorem
@@ -138,7 +138,7 @@ def the_pullback_minus_identity_of_an_analytic_function_lands_in_weight_four():
     """For analytic G, (P-1)G = int_0^1 P_v{G,chi} dv.  With chi weight 3, {G,chi} has weight
     0+3+1 = 4, and the flow preserves weight 4.  So (P-1)(F+Z) lands in weight 4 even though
     F = f B is analytic but NOT in W_3 (B has a term linear in xi)."""
-    return show(0 + 3 + 1 == 4) and show(4 >= 3)
+    return (0 + 3 + 1 == 4) and (4 >= 3)
 
 
 @theorem

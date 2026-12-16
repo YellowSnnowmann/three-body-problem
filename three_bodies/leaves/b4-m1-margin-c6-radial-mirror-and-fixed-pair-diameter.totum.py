@@ -94,9 +94,9 @@ def T1_the_spin_is_an_exact_function_of_the_outer_angular_momentum():
     ds = s1 - s0
     dh = h1 - h0
     return (
-        show(mi * s1 + mo * h1 == J)
-        and show(ds == -(mo / mi) * dh)
-        and show(s1 == (J - mo * h1) / mi)
+        (mi * s1 + mo * h1 == J)
+        and (ds == -(mo / mi) * dh)
+        and (s1 == (J - mo * h1) / mi)
     )
 
 
@@ -121,7 +121,7 @@ def T2_the_radial_mirror_is_the_identity_on_the_slow_variables():
         h = cr(Y, Yp)
         hm = cr(Y, M)
         rp = M[0] * Y[0] + M[1] * Y[1]
-        ok = ok and show(hm == h) and show(rp == -r) and show(Yd > 0)
+        ok = ok and (hm == h) and (rp == -r) and (Yd > 0)
     return ok
 
 
@@ -136,7 +136,7 @@ def T3_the_wall_flips_h_and_breaks_total_angular_momentum():
     h = Q(3, 4)
     J = mi * s + mo * h
     J_wall = mi * s + mo * (-h)
-    return show(J_wall != J) and show(J_wall - J == -2 * mo * h)
+    return (J_wall != J) and (J_wall - J == -2 * mo * h)
 
 
 # -------------------- 4. J-conservation alone does not confine (T4)
@@ -182,11 +182,11 @@ def T4_exact_J_conservation_alone_does_not_confine_the_spin():
 
     return (
         conserved
-        and show(involutive)
-        and show(reversible)
-        and show(n_star > 0)
-        and show(s(n_star) == 0)
-        and show(s(0) > 0)
+        and (involutive)
+        and (reversible)
+        and (n_star > 0)
+        and (s(n_star) == 0)
+        and (s(0) > 0)
     )
 
 
@@ -203,10 +203,10 @@ def T5_the_mirror_claim_is_exactly_the_h_kick_estimate():
     c = Q(1, 7)
     ds_kick = -(mo / mi) * c
     return (
-        show(ds_mirror == 0)
-        and show(ds_kick != 0)
-        and show(ds_kick == -(mo / mi) * c)
-        and show(abs(ds_kick) == (mo / mi) * abs(c))
+        (ds_mirror == 0)
+        and (ds_kick != 0)
+        and (ds_kick == -(mo / mi) * c)
+        and (abs(ds_kick) == (mo / mi) * abs(c))
     )
 
 
@@ -219,7 +219,7 @@ def T6_pendulum_amplitude_and_period_scale():
     BD = exact("-1/2") + exact("-3/2")
     half = exact("-1/2")
     neg1 = exact("-1")
-    return show(neg1 == DB) and show(half == DB / 2) and show(BD == -2) and show(neg1 == BD / 2)
+    return (neg1 == DB) and (half == DB / 2) and (BD == -2) and (neg1 == BD / 2)
 
 
 # -------------------- 7. margin iff bounded radius (T7)
@@ -310,10 +310,10 @@ def T11_the_free_outer_pericentre_falls_below_the_pair_for_large_section():
     qo_max = h2_max / M0
     threshold = c_drift_sq / (M0 * a_p)
     return (
-        show(threshold < S)
-        and show(qo_max < a_p)
-        and show(h2_max < a_p * M0)
-        and show(qo_max == h2_max / M0)
+        (threshold < S)
+        and (qo_max < a_p)
+        and (h2_max < a_p * M0)
+        and (qo_max == h2_max / M0)
     )
 
 

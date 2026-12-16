@@ -161,7 +161,7 @@ def rows_one_and_two_vanish_at_u1_zero_u2_minus_w_Y1_over_8():
 @theorem
 def the_fast_matrix_has_trace_zero_and_determinant_minus_six():
     """(u1, u2) rows: [[0, 2], [3, 0]]. Eigenvalues +-sqrt 6: lambda^2 = 6."""
-    return show(0 * 0 - 2 * 3 == -6) and show(0 + 0 == 0)
+    return (0 * 0 - 2 * 3 == -6) and (0 + 0 == 0)
 
 
 # ---- 4. Lambda: the lower bound.

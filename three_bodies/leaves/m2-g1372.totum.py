@@ -37,7 +37,7 @@ def g1372_the_two_counts_add_to_twelve():
     This is the whole-number bookkeeping the obligation is made of.  It fixes the numeric
     content of the step before the composition rule is applied below.
     """
-    return show(POSITION_COUNT + VELOCITY_COUNT == 12)
+    return (POSITION_COUNT + VELOCITY_COUNT == 12)
 
 
 @theorem
@@ -59,7 +59,7 @@ def g1372_the_composition_holds_at_the_given_counts():
     The addition read the other way, `POSITION_COUNT + VELOCITY_COUNT == 12`, so the
     composition rule is satisfiable at the stated counts and is not vacuous.
     """
-    return show(POSITION_COUNT + VELOCITY_COUNT == 12)
+    return (POSITION_COUNT + VELOCITY_COUNT == 12)
 
 
 # Prints:

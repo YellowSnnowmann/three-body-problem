@@ -44,19 +44,19 @@ from totum import *
 @theorem
 def euler_equal_mass_pull_on_the_body_at_plus_one():
     """Body at +1 feels (x1 - x3)/|x1 - x3|^3 + (x2 - x3)/|x2 - x3|^3 = -5/4 = -kappa * x3."""
-    return show(-exact("5/4") == (-1 - 1) / 2**3 + (0 - 1) / 1**3)
+    return (-exact("5/4") == (-1 - 1) / 2**3 + (0 - 1) / 1**3)
 
 
 @theorem
 def euler_equal_mass_pull_on_the_middle_body():
     """Body at 0 feels (x1 - 0)/1^3 + (x3 - 0)/1^3 = 0."""
-    return show((-1) / 1**3 + 1 / 1**3 == 0)
+    return ((-1) / 1**3 + 1 / 1**3 == 0)
 
 
 @theorem
 def euler_equal_mass_pull_on_the_body_at_minus_one():
     """Body at -1 feels (x2 - x1)/1^3 + (x3 - x1)/2^3 = 5/4 = -kappa * x1."""
-    return show(exact("5/4") == (0 - (-1)) / 1**3 + (1 - (-1)) / 2**3)
+    return (exact("5/4") == (0 - (-1)) / 1**3 + (1 - (-1)) / 2**3)
 
 
 @theorem
@@ -186,7 +186,7 @@ def the_witt_vector_has_norm_squared_three():
 def witt_vector_norms_are_three_on_the_unit_sphere():
     """Substituting |u|^2 = |v|^2 = 1 and u.v = 1/2: the orthogonal complement has squared
     norm 4 (1) - 4 (1/2) + 1 = 3. With P . u = 0 this is |P|^2 = 3."""
-    return show(4 * exact("1") - 4 * exact("1/2") + exact("1") == 3)
+    return (4 * exact("1") - 4 * exact("1/2") + exact("1") == 3)
 
 
 @theorem
@@ -267,14 +267,14 @@ def timeout_witness_is_at_zero_energy():
 @theorem
 def timeout_witness_speed_matches_the_parabolic_law():
     """v^2 = 5 / (2 a) at a = 10 is 1/4."""
-    return show(exact("5") / (2 * a0) == v0**2)
+    return (exact("5") / (2 * a0) == v0**2)
 
 
 @theorem
 def timeout_witness_hits_at_forty_thirds():
     """(3 T / 2)^2 (5/2) = a^3 holds at T = 40/3."""
     t = exact("40/3")
-    return show((exact("3") * t / 2) ** 2 * exact("5/2") == a0**3)
+    return ((exact("3") * t / 2) ** 2 * exact("5/2") == a0**3)
 
 
 # --- 6. The verdict-semantics layer and the open statements. ---

@@ -152,7 +152,7 @@ def the_kepler_example_has_a_scaled_copy_with_the_same_zero_outer_energy():
     is not decided by this."""
     lam_side = Q(1, 4) - 2 * 5 / Q(40) == 0
     mu_side = 9 - 2 * 45 / Q(10) == 0
-    return show(lam_side and mu_side)
+    return (lam_side and mu_side)
 
 
 @theorem

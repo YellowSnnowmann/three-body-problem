@@ -78,7 +78,7 @@ def radial_factor_at_the_swapped_zero():
 def scaling_exponents_of_the_leading_minor():
     """The factor of c_S in A and C: A^6 (columns kappa^-a, a=1..3) times A^-15 (M0 homogeneity)
     times C^-3 (eps = nl/C) times C^-6 gives (AC)^-9. Exponent bookkeeping only."""
-    return show(6 - 15 == -9) and show(-3 - 6 == -9) and show(1 + 2 + 3 == 6) and show(1 + 2 + 3 + 2 + 3 + 4 == 15)
+    return (6 - 15 == -9) and (-3 - 6 == -9) and (1 + 2 + 3 == 6) and (1 + 2 + 3 + 2 + 3 + 4 == 15)
 
 
 @theorem

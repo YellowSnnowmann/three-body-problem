@@ -358,7 +358,7 @@ def scaling_energy_power():
 def scaling_spin_power():
     """The spin constant scales as GM a0^(7/2) S^(-5/2): the exponent bookkeeping 3 - 1/2 = 5/2,
     and 5/2 + 1/2 = 3."""
-    return show(3 - exact("1/2") == exact("5/2")) and show(exact("5/2") + exact("1/2") == 3)
+    return (3 - exact("1/2") == exact("5/2")) and (exact("5/2") + exact("1/2") == 3)
 
 
 @theorem

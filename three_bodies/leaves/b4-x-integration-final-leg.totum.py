@@ -136,7 +136,7 @@ def the_eccentricity_slack_is_non_drifting():
 def the_tail_constant_c_j_squared_on_a_sample():
     """c_J = (2/3) sqrt(2/(3K)); at K = 3 this gives c_J^2 = 8/81."""
     cj = exact("2") / 3
-    return show(cj**2 * exact("2") / (3 * 3) == exact("8") / 81)
+    return (cj**2 * exact("2") / (3 * 3) == exact("8") / 81)
 
 
 @theorem
@@ -246,7 +246,7 @@ def the_third_moment_carries_the_mass_difference():
     m1, m2 = exact("2"), exact("3")
     mm = m1 + m2
     M3 = m1 * (-m2 / mm) ** 3 + m2 * (m1 / mm) ** 3
-    return show(M3 * mm**2 == m1 * m2 * (m1 - m2))
+    return (M3 * mm**2 == m1 * m2 * (m1 - m2))
 
 
 @theorem
@@ -263,7 +263,7 @@ def the_six_germ_determinant_is_a_product_of_small_primes():
     """The determinant of the six rows (sigma = +-1, k = 2, 3, 4) is
     276406566912000 = 2^18 * 3^7 * 5^3 * 7 * 19 * 29, so it is nonzero modulo every prime > 29:
     the six germs are independent for the rows the descent uses (J5)."""
-    return show(exact("276406566912000") == 2**18 * 3**7 * 5**3 * 7 * 19 * 29)
+    return (exact("276406566912000") == 2**18 * 3**7 * 5**3 * 7 * 19 * 29)
 
 
 @theorem

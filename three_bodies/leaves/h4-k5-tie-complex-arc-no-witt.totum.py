@@ -348,26 +348,26 @@ def null_cone_example_has_a_null_generator():
     Y = (Z, Z, one)  # e3
     V = (one, ii, Z)  # (1, i, 0)
     # (S): the four cross terms vanish.
-    ok = show(cbil(r, u) == Z)
-    ok = ok and show(cbil(Y, u) == Z)
-    ok = ok and show(cbil(V, r) == Z)
-    ok = ok and show(cbil(Y, V) == Z)
+    ok = (cbil(r, u) == Z)
+    ok = ok and (cbil(Y, u) == Z)
+    ok = ok and (cbil(V, r) == Z)
+    ok = ok and (cbil(Y, V) == Z)
     # r and Y are non-null; u and V are null.
-    ok = ok and show(cbil(r, r) == one)
-    ok = ok and show(cbil(Y, Y) == one)
-    ok = ok and show(cbil(u, u) == Z)
-    ok = ok and show(cbil(V, V) == Z)
+    ok = ok and (cbil(r, r) == one)
+    ok = ok and (cbil(Y, Y) == one)
+    ok = ok and (cbil(u, u) == Z)
+    ok = ok and (cbil(V, V) == Z)
     # The intersection: (1,i,0) = r - Y lies in both spans.
-    ok = ok and show(csub(r[0], Y[0]) == u[0])
-    ok = ok and show(csub(r[1], Y[1]) == u[1])
-    ok = ok and show(csub(r[2], Y[2]) == u[2])
-    ok = ok and show(u[0] != Z)
+    ok = ok and (csub(r[0], Y[0]) == u[0])
+    ok = ok and (csub(r[1], Y[1]) == u[1])
+    ok = ok and (csub(r[2], Y[2]) == u[2])
+    ok = ok and (u[0] != Z)
     # The relation c = (1,-1,-1,0): a-combination zero, b-image 2(1,i,0) != 0.
     a_comb0 = csub(csub(r[0], u[0]), Y[0])
     b_comb0 = csub(cadd(r[0], u[0]), Y[0])
-    ok = ok and show(a_comb0 == Z)
-    ok = ok and show(b_comb0 == cadd(u[0], u[0]))
-    ok = ok and show(b_comb0 != Z)
+    ok = ok and (a_comb0 == Z)
+    ok = ok and (b_comb0 == cadd(u[0], u[0]))
+    ok = ok and (b_comb0 != Z)
     return ok
 
 
@@ -394,29 +394,29 @@ def null_cone_second_type_r_and_Y_isotropic_nonzero():
     Y = (one, ii, Z)  # (1, i, 0), equal to r
     V = (one, ii, (0 - 1, 0))  # (1, i, -1)
     # (S): the four cross terms vanish.
-    ok = show(cbil(r, u) == Z)
-    ok = ok and show(cbil(Y, u) == Z)
-    ok = ok and show(cbil(V, r) == Z)
-    ok = ok and show(cbil(Y, V) == Z)
+    ok = (cbil(r, u) == Z)
+    ok = ok and (cbil(Y, u) == Z)
+    ok = ok and (cbil(V, r) == Z)
+    ok = ok and (cbil(Y, V) == Z)
     # r, Y are null and nonzero; u, V are non-null.
-    ok = ok and show(cbil(r, r) == Z)
-    ok = ok and show(cbil(Y, Y) == Z)
-    ok = ok and show(r[0] != Z)
-    ok = ok and show(cbil(u, u) == one)
-    ok = ok and show(cbil(V, V) == one)
+    ok = ok and (cbil(r, r) == Z)
+    ok = ok and (cbil(Y, Y) == Z)
+    ok = ok and (r[0] != Z)
+    ok = ok and (cbil(u, u) == one)
+    ok = ok and (cbil(V, V) == one)
     # span{u,V} is 2-dimensional: u - V = 2 e3 != 0.
-    ok = ok and show(csub(u[2], V[2]) == (2, 0))
-    ok = ok and show(Z != (2, 0))
+    ok = ok and (csub(u[2], V[2]) == (2, 0))
+    ok = ok and (Z != (2, 0))
     # w = 2r = u + V lies in both spans; the relation 2r - u - V = 0.
     two_r = tuple((2 * x[0], 2 * x[1]) for x in r)
     four_r = tuple((4 * x[0], 4 * x[1]) for x in r)
     for k in range(3):
-        ok = ok and show(cadd(u[k], V[k]) == two_r[k])
-        ok = ok and show(csub(csub(two_r[k], u[k]), V[k]) == Z)
+        ok = ok and (cadd(u[k], V[k]) == two_r[k])
+        ok = ok and (csub(csub(two_r[k], u[k]), V[k]) == Z)
         # The b-image of the relation is 2r + u + V = 4r.
-        ok = ok and show(cadd(cadd(two_r[k], u[k]), V[k]) == four_r[k])
-    ok = ok and show(two_r[0] != Z)
-    ok = ok and show(four_r[0] != Z)
+        ok = ok and (cadd(cadd(two_r[k], u[k]), V[k]) == four_r[k])
+    ok = ok and (two_r[0] != Z)
+    ok = ok and (four_r[0] != Z)
     return ok
 
 

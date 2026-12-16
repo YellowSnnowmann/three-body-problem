@@ -148,8 +148,8 @@ def a_finite_order_leaves_a_nonempty_undecided_band():
     band_ok = Fk(d1) > eps and Fk(d2) < -eps
     cross_ok = Fk(Fraction(1, 2)) == 0
     half_width = eps / (2 * kap_)
-    low = show(abs(Fk(Fraction(1, 2) - half_width)) <= eps)
-    high = show(abs(Fk(Fraction(1, 2) + half_width)) <= eps)
+    low = (abs(Fk(Fraction(1, 2) - half_width)) <= eps)
+    high = (abs(Fk(Fraction(1, 2) + half_width)) <= eps)
     return band_ok and cross_ok and low and high
 
 
@@ -656,7 +656,7 @@ def the_averaging_remainder_is_of_order_S_to_the_minus_three():
     are not computed; the leaf does not need them).  Verified only as the scalar order
     identity S^-3/2 * S^-3/2 = S^-3.
     """
-    return show(Fraction(-3, 2) + Fraction(-3, 2) == Fraction(-3))
+    return (Fraction(-3, 2) + Fraction(-3, 2) == Fraction(-3))
 
 
 # ---------------------------------------------------------------------------

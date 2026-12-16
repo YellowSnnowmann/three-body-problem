@@ -422,7 +422,7 @@ def r_vanishes_at_i():
     """R(u) = 1 + u^2 has the value (0, 0) at u = i = (0, 1)."""
     r_re = (0 * 0 - 1 * 1) + 1
     r_im = 0 * 1 + 1 * 0
-    return show(r_re == 0) and show(r_im == 0)
+    return (r_re == 0) and (r_im == 0)
 
 
 @theorem
@@ -430,7 +430,7 @@ def r_zero_at_i_is_simple():
     """R'(i) = 2i = (0, 2) != (0, 0): the zero of R at u = i is simple, so R = (u-i)(u+i)
     has the factor (u+i) nonzero at u = i (equal to 2i)."""
     ii = (0, 1)
-    return show(2 * ii != (0, 0))
+    return (2 * ii != (0, 0))
 
 
 @theorem
@@ -459,7 +459,7 @@ def r_power_shape_vanishes_at_i():
         power = (1, 0)
         for _ in range(m):
             power = cmul(power, r_i)
-        ok = ok and show(power == (0, 0))
+        ok = ok and (power == (0, 0))
     return ok
 
 

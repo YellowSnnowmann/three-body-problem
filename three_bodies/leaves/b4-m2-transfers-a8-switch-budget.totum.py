@@ -613,14 +613,13 @@ def D2_the_sparse_itinerary_has_zero_density():
     rhs21 = 2**21
     lhs100 = 101 * 1000
     rhs100 = 2**100
-    with given(example=[lhs21 == 22000, rhs21 == 2097152]):
-        a1 = show(lhs21 < rhs21)
-        a2 = show(22 / 2**21 < 1 / 1000)
-        a3 = show(lhs100 < rhs100)
-        a4 = show(101 / 2**100 < 1 / 1000)
-        a5 = show(2**0 >= 1)
-        a6 = show(2**21 - 1 <= 2**21)
-        a7 = show(2**22 - 1 > 2**21)
+    a1 = (lhs21 < rhs21)
+    a2 = (22 / 2**21 < 1 / 1000)
+    a3 = (lhs100 < rhs100)
+    a4 = (101 / 2**100 < 1 / 1000)
+    a5 = (2**0 >= 1)
+    a6 = (2**21 - 1 <= 2**21)
+    a7 = (2**22 - 1 > 2**21)
     return a1 and a2 and a3 and a4 and a5 and a6 and a7
 
 

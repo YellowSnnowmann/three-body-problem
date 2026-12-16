@@ -101,7 +101,7 @@ def the_converse_critical_point_step():
 def a_nonzero_quadratic_has_at_most_two_roots():
     """A nonzero real quadratic has at most two roots: discriminant 4 - 4(3 - 9) = 28 > 0 gives
     two; the scalar core of 'finitely many critical values on a compact window'."""
-    return show(1 * 1 - 1 * (3 - 9) > 0) and show(4 - 4 * (3 - 9) == 28)
+    return (1 * 1 - 1 * (3 - 9) > 0) and (4 - 4 * (3 - 9) == 28)
 
 
 @theorem
@@ -112,10 +112,10 @@ def a_parabolic_moment_of_inertia_gives_two_transversal_crossings_or_one_graze()
     root t = 1, a graze with I' = 0). This is the exact scalar model of the three-way split: a
     transversal exit, a compact tail (S^2 < 2, never crossed), and the critical value (S^2 = 2)."""
     return (
-        show(4 - 4 * (3 - 9) == 28)
-        and show(4 - 4 * (3 - 2) == 0)
-        and show(28 > 0)
-        and show(4 - 4 * (3 - 1) < 0)
+        (4 - 4 * (3 - 9) == 28)
+        and (4 - 4 * (3 - 2) == 0)
+        and (28 > 0)
+        and (4 - 4 * (3 - 1) < 0)
     )
 
 
@@ -147,7 +147,7 @@ def the_h_lab_degeneracy_is_decidable_over_the_rationals():
     x3 = Fraction(h * x2 - x1, h - 1)
     g13 = x3 - x1
     g23 = x3 - x2
-    return show(x3 == 3) and show(g13 == h * g23) and show(h > 1)
+    return (x3 == 3) and (g13 == h * g23) and (h > 1)
 
 
 @theorem

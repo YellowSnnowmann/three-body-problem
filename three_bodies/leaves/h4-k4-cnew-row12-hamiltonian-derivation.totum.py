@@ -354,13 +354,13 @@ def _all_pairs():
 @theorem
 def the_J_brackets_are_the_so3_brackets():
     """{J_i, J_j} = eps_ijk J_k, from {q, p} = 1."""
-    return all(show(pb(JV[i], JV[j]) == reduce_rel(_eps_comp(JV, i, j))) for i, j in _all_pairs())
+    return all((pb(JV[i], JV[j]) == reduce_rel(_eps_comp(JV, i, j))) for i, j in _all_pairs())
 
 
 @theorem
 def the_J_E_brackets_are_the_so3_brackets():
     """{J_i, E_j} = eps_ijk E_k, from {q, p} = 1."""
-    return all(show(pb(JV[i], EV[j]) == reduce_rel(_eps_comp(EV, i, j))) for i, j in _all_pairs())
+    return all((pb(JV[i], EV[j]) == reduce_rel(_eps_comp(EV, i, j))) for i, j in _all_pairs())
 
 
 @theorem
@@ -368,7 +368,7 @@ def the_E_brackets_are_minus_two_H_times_J():
     """{E_i, E_j} = -2 H0 eps_ijk J_k. At H0 = -1/2 (a = 1) this is eps_ijk J_k."""
     m2h = scale(H0, -2)
     return all(
-        show(pb(EV[i], EV[j]) == reduce_rel(mul(m2h, _eps_comp(JV, i, j)))) for i, j in _all_pairs()
+        (pb(EV[i], EV[j]) == reduce_rel(mul(m2h, _eps_comp(JV, i, j)))) for i, j in _all_pairs()
     )
 
 
@@ -405,10 +405,10 @@ def the_reduced_table_is_the_kepler_table_at_a_equal_one():
     ok = True
     for i in range(3):
         for j in range(3):
-            ok = ok and show(lp(JL[i], JL[j]) == _eps_comp(JL, i, j))
-            ok = ok and show(lp(JL[i], EL[j]) == _eps_comp(EL, i, j))
-            ok = ok and show(lp(EL[i], JL[j]) == _eps_comp(EL, i, j))
-            ok = ok and show(lp(EL[i], EL[j]) == _eps_comp(JL, i, j))
+            ok = ok and (lp(JL[i], JL[j]) == _eps_comp(JL, i, j))
+            ok = ok and (lp(JL[i], EL[j]) == _eps_comp(EL, i, j))
+            ok = ok and (lp(EL[i], JL[j]) == _eps_comp(EL, i, j))
+            ok = ok and (lp(EL[i], EL[j]) == _eps_comp(JL, i, j))
     return ok
 
 
@@ -438,8 +438,8 @@ DJ = vadd(cross(JL, GJ), cross(EL, GE))
 def the_secular_flow_is_the_vector_formula_of_the_earlier_leaf():
     """dE/dt = E x grad_J F + J x grad_E F, dJ/dt = J x grad_J F + E x grad_E F.  This is J1,
     now an identity of the chain rule and the table of section 1."""
-    return all(show(lp_flow(f"E{i + 1}") == DE[i]) for i in range(3)) and all(
-        show(lp_flow(f"J{i + 1}") == DJ[i]) for i in range(3)
+    return all((lp_flow(f"E{i + 1}") == DE[i]) for i in range(3)) and all(
+        (lp_flow(f"J{i + 1}") == DJ[i]) for i in range(3)
     )
 
 
@@ -526,18 +526,18 @@ ROW_X = scale(coeff(_row(F3, F2, 0), "p", 2), 4 / 3)  # E1 : the k component (fr
 @theorem
 def the_first_row_is_two_u2_plus_w_Y1_over_four():
     expected = add(scale(U2, 2), scale(mul(W_NOTE, YY), 1 / 4))
-    return show(expected == ROW_U1)
+    return (expected == ROW_U1)
 
 
 @theorem
 def the_second_row_is_three_u1():
-    return show(scale(U1, 3) == ROW_U2)
+    return (scale(U1, 3) == ROW_U2)
 
 
 @theorem
 def the_component_along_k_has_zero_mean_at_this_order():
     """The frame term: E stays perpendicular to J, and k moves at order p. Its leading mean is 0."""
-    return show(ROW_X == {})
+    return (ROW_X == {})
 
 
 # =====================================================================================
@@ -553,27 +553,27 @@ ROW_U2_E = scale(coeff(_row(F3_E, F2_E, 1), "p", 2), 4 / 3)
 @theorem
 def the_two_parts_of_the_flow_sum_to_the_rows():
     """Row 1 and row 2 are the sums of their J x grad_E and E x grad_J parts, exactly."""
-    return show(add(ROW_U1_J, ROW_U1_E) == ROW_U1) and show(add(ROW_U2_J, ROW_U2_E) == ROW_U2)
+    return (add(ROW_U1_J, ROW_U1_E) == ROW_U1) and (add(ROW_U2_J, ROW_U2_E) == ROW_U2)
 
 
 @theorem
 def the_J_cross_grad_E_part_of_row_1_is_three_u2_plus_w_Y1_over_four():
     """J x grad_E alone would give 3 u2, not 2 u2."""
     expected = add(scale(U2, 3), scale(mul(W_NOTE, YY), 1 / 4))
-    return show(expected == ROW_U1_J)
+    return (expected == ROW_U1_J)
 
 
 @theorem
 def the_E_cross_grad_J_part_of_row_1_is_minus_u2():
     """The quadrupole E x grad_J term is minus u2, at the same order as the J x grad_E part;
     the octupole E x grad_J part is two orders smaller and is inside the O(p) remainder."""
-    return show(scale(U2, -1) == ROW_U1_E)
+    return (scale(U2, -1) == ROW_U1_E)
 
 
 @theorem
 def the_J_cross_grad_E_part_of_row_2_is_two_u1_and_the_E_cross_grad_J_part_is_u1():
     """Row 2 is 2 u1 + 1 u1 = 3 u1."""
-    return show(scale(U1, 2) == ROW_U2_J) and show(ROW_U2_E == U1)
+    return (scale(U1, 2) == ROW_U2_J) and (ROW_U2_E == U1)
 
 
 @theorem
@@ -582,7 +582,7 @@ def the_octupole_E_cross_grad_J_part_is_two_orders_smaller():
     factor, so the octupole E x grad_J part enters dE at p^4. It is inside the O(p) remainder.
     All three components are checked (the u1 row uses component 2, the u2 row component 1 at
     c = 0, and component 0 in the general-c frame of section 6)."""
-    return all(show(min_power(F3_E[i], "p") >= 2) for i in range(3))
+    return all((min_power(F3_E[i], "p") >= 2) for i in range(3))
 
 
 @theorem
@@ -590,10 +590,10 @@ def the_E_cross_grad_J_part_is_not_negligible_in_the_leading_rows():
     """It carries the same order p^0 as the J x grad_E part. Row 1 without it would be 3 u2,
     not 2 u2 (the quadrupole part). It does not put a u1 into row 1 or a u2 into row 2."""
     return (
-        show(ROW_U1_E != {})
-        and show(ROW_U2_E != {})
-        and show(add(ROW_U1_J, ROW_U1_E) != ROW_U1_J)
-        and show(add(ROW_U2_J, ROW_U2_E) != ROW_U2_J)
+        (ROW_U1_E != {})
+        and (ROW_U2_E != {})
+        and (add(ROW_U1_J, ROW_U1_E) != ROW_U1_J)
+        and (add(ROW_U2_J, ROW_U2_E) != ROW_U2_J)
     )
 
 
@@ -601,7 +601,7 @@ def the_E_cross_grad_J_part_is_not_negligible_in_the_leading_rows():
 def the_leading_rows_are_bilinear_in_the_right_variables():
     """The E x grad_J and frame terms do not introduce a u1 into row 1 or a u2 into row 2:
     row 1 is free of u1, row 2 is free of u2, to this order."""
-    return show(diff(ROW_U1, "u1") == {}) and show(diff(ROW_U2, "u2") == {})
+    return (diff(ROW_U1, "u1") == {}) and (diff(ROW_U2, "u2") == {})
 
 
 # =====================================================================================
@@ -630,18 +630,18 @@ POT = scale(
 @theorem
 def the_averaged_potential_is_minus_three_halves_u1_squared_plus_u2_squared_plus_w_Y1_u2():
     expected = add(scale(mul(U1, U1), -3 / 2), mul(U2, U2), scale(mul(W_NOTE, YY, U2), 1 / 4))
-    return show(expected == POT)
+    return (expected == POT)
 
 
 @theorem
 def the_rows_are_the_hamilton_equations_of_the_one_potential_U():
-    return show(diff(POT, "u2") == ROW_U1) and show(scale(diff(POT, "u1"), -1) == ROW_U2)
+    return (diff(POT, "u2") == ROW_U1) and (scale(diff(POT, "u1"), -1) == ROW_U2)
 
 
 @theorem
 def the_equilibrium_of_the_rows_is_u1_equal_zero_and_u2_equal_minus_w_Y1_over_eight():
     z = scale(mul(W_NOTE, YY), -1 / 8)
-    return show(subs(ROW_U1, {"u2": z}) == {}) and show(subs(ROW_U2, {"u1": const(0)}) == {})
+    return (subs(ROW_U1, {"u2": z}) == {}) and (subs(ROW_U2, {"u1": const(0)}) == {})
 
 
 # =====================================================================================
@@ -670,9 +670,7 @@ def the_previously_stated_frame_l_zero_c_is_not_a_unit_vector():
     """J = (l, 0, c) in (f, g, i) is not the angular momentum: |J|^2 = 1 - 2 l c^2, not 1.
     The correct frame is J = k = (1/l, 0, c/l)."""
     sq = reduce_square(dot_fig(K_PREV, K_PREV), "l", sub(const(1), pw(var("c"), 2)))
-    return show(sq != const(1)) and show(
-        sub(sq, const(1)) == scale(mul(var("l"), pw(var("c"), 2)), -2)
-    )
+    return (sq != const(1)) and (sub(sq, const(1)) == scale(mul(var("l"), pw(var("c"), 2)), -2))
 
 
 @theorem
@@ -680,7 +678,7 @@ def the_correct_general_c_frame_is_a_unit_vector():
     """k = (1/l, 0, c/l) in (f, g, i).  Scaled by l, l k = (1, 0, c) has |l k|^2 = l^2,
     so |k| = 1."""
     sq = reduce_square(dot_fig(LK, LK), "l", sub(const(1), pw(var("c"), 2)))
-    return show(sq == sub(const(1), pw(var("c"), 2)))
+    return (sq == sub(const(1), pw(var("c"), 2)))
 
 
 def frame_gen():
@@ -698,7 +696,7 @@ def the_outer_normal_in_the_general_c_frame_is_unit():
     """N = x f + y g = (y, -c x, l x) in (g, i, k); |N|^2 = y^2 + (c^2 + l^2) x^2 = y^2 + x^2."""
     nvec = (var("y"), scale(mul(var("c"), var("x")), -1), mul(var("l"), var("x")))
     sq = reduce_square(dot(nvec, nvec), "l", sub(const(1), pw(var("c"), 2)))
-    return show(sq == add(pw(var("y"), 2), pw(var("x"), 2)))
+    return (sq == add(pw(var("y"), 2), pw(var("x"), 2)))
 
 
 @theorem
@@ -707,7 +705,7 @@ def the_general_c_frame_has_J_perpendicular_to_E():
     fr = frame_gen()
     jv = tuple(subs(var(f"J{i}"), fr) for i in (1, 2, 3))
     ev = tuple(subs(var(f"E{i}"), fr) for i in (1, 2, 3))
-    return show(dot(jv, ev) == {}) and show(dot(jv, jv) == const(1))
+    return (dot(jv, ev) == {}) and (dot(jv, jv) == const(1))
 
 
 FRAME_GEN = frame_gen()
@@ -726,7 +724,7 @@ def the_general_c_row1_is_the_c_zero_row_plus_order_c_squared():
     """D0 u1 at general c = (2 u2 + w Y1/4) - c^2 (u2 + (25/16) kappa Y1): the correction is
     O(c^2)."""
     correction = add(mul(pw(var("c"), 2), U2), scale(mul(pw(var("c"), 2), KAP, YY), 25 / 16))
-    return show(sub(ROW_U1, correction) == GEN_ROW1)
+    return (sub(ROW_U1, correction) == GEN_ROW1)
 
 
 @theorem
@@ -738,26 +736,24 @@ def the_general_c_row2_is_the_c_zero_row_plus_a_linear_c_term():
         scale(mul(U1, pw(var("c"), 2)), -4),
         scale(mul(KAP, XX, pw(var("c"), 3)), -75 / 16),
     )
-    return show(add(ROW_U2, correction) == GEN_ROW2)
+    return (add(ROW_U2, correction) == GEN_ROW2)
 
 
 @theorem
 def the_general_c_correction_to_row1_starts_at_order_c_squared():
     diff = sub(GEN_ROW1, ROW_U1)
-    return show(diff != {}) and show(min_power(diff, "c") == 2)
+    return (diff != {}) and (min_power(diff, "c") == 2)
 
 
 @theorem
 def the_general_c_correction_to_row2_starts_at_order_c():
     diff = sub(GEN_ROW2, ROW_U2)
-    return show(diff != {}) and show(min_power(diff, "c") == 1)
+    return (diff != {}) and (min_power(diff, "c") == 1)
 
 
 @theorem
 def at_c_zero_the_general_c_rows_reduce_to_the_c_zero_rows():
-    return show(subs(GEN_ROW1, {"c": const(0)}) == ROW_U1) and show(
-        subs(GEN_ROW2, {"c": const(0)}) == ROW_U2
-    )
+    return (subs(GEN_ROW1, {"c": const(0)}) == ROW_U1) and (subs(GEN_ROW2, {"c": const(0)}) == ROW_U2)
 
 
 # =====================================================================================
@@ -852,7 +848,7 @@ def the_octupole_ratio_in_the_note_95_convention_is_plus_alpha_minus_beta():
     """c_2 = nu (alpha+beta) and c_3 = nu (alpha-beta)(alpha+beta); at alpha+beta = 1 the ratio is
     kappa = c_3/c_2 = alpha - beta. This is the convention of notes 95, 101 and 183, in which
     q = position two minus position one."""
-    return show(mul(NU_MASS, AB_SUM) == C2_95) and show(mul(NU_MASS, DELTA_MASS, AB_SUM) == C3_95)
+    return (mul(NU_MASS, AB_SUM) == C2_95) and (mul(NU_MASS, DELTA_MASS, AB_SUM) == C3_95)
 
 
 @theorem
@@ -860,16 +856,14 @@ def the_r2_g5_convention_gives_the_opposite_octupole_sign():
     """r2-g5 uses q = position one minus position two, giving c_3 = -nu (alpha-beta)(alpha+beta).
     The two odd coefficients are exact negatives, c_3(note 95) + c_3(r2-g5) = 0, so r2-g5's
     kappa = -(alpha - beta) may not be combined with this leaf's <q^3 P3>."""
-    return show(scale(mul(NU_MASS, DELTA_MASS, AB_SUM), -1) == C3_R2) and show(
-        add(C3_95, C3_R2) == {}
-    )
+    return (scale(mul(NU_MASS, DELTA_MASS, AB_SUM), -1) == C3_R2) and (add(C3_95, C3_R2) == {})
 
 
 @theorem
 def the_physical_value_of_w_is_five_alpha_minus_beta_over_four():
     """w = 5 kappa / 4 with kappa = alpha - beta, so w = 5 (alpha - beta) / 4 = 5 delta/4. At
     alpha = 3/4, beta = 1/4 this is w = 5/8, as in note 95 section 6."""
-    return show(subs(W_NOTE, {"kap": DELTA_MASS}) == scale(DELTA_MASS, 5 / 4))
+    return (subs(W_NOTE, {"kap": DELTA_MASS}) == scale(DELTA_MASS, 5 / 4))
 
 
 # =====================================================================================
@@ -905,7 +899,7 @@ def the_time_weight_gives_exactly_the_factor_four_thirds_with_no_leftover_K():
         (mono(a0=1, sk=1), scale(gam, 3 / 4)),  # a0 sqrt(K) = 3 gamma/4
     ]
     lhs = mul(const(4 / 3), a0, pw(pp, 3), H, Q)
-    return show(rewrite(lhs, rules) == gam)
+    return (rewrite(lhs, rules) == gam)
 
 
 # =====================================================================================
@@ -945,7 +939,7 @@ def the_C_definition_is_the_quadratic_for_G():
     """With C = (|L|^2 - 1 - G^2)/(2G) and |L|^2 = rho^2 K/p^2, the C-definition is the
     quadratic G^2 + 2 C G + 1 = rho^2 K/p^2.  Here 2 G C = |L|^2 - 1 - G^2 is its cleared form."""
     two_gc = sub(sub(L2_EXPR, const(1)), pw(GV, 2))  # = 2 G C
-    return show(add(pw(GV, 2), two_gc, const(1)) == L2_EXPR)
+    return (add(pw(GV, 2), two_gc, const(1)) == L2_EXPR)
 
 
 @theorem
@@ -964,7 +958,7 @@ def the_leading_root_solves_the_quadratic_to_order_p():
         mul(sub(pw(BB, 2), pw(SIG, 2)), pw(PP, 2)),
         scale(mul(const(2), VV, add(SIG, BB), pw(PP, 3)), -1),
     )
-    return show(rewrite(residual, DECOMP) == rewrite(expected, DECOMP))
+    return (rewrite(residual, DECOMP) == rewrite(expected, DECOMP))
 
 
 @theorem
@@ -974,7 +968,7 @@ def the_scale_relation_gives_Q_equal_one_over_p_squared_to_order_one():
     HH = sub(mul(var("sk"), PINV), mul(H1, PP))
     lhs = sub(pw(HH, 2), mul(pw(var("sk"), 2), pw(PINV, 2)))
     expected = add(scale(mul(var("sk"), H1), -2), mul(pw(H1, 2), pw(PP, 2)))
-    return show(rewrite(lhs, DECOMP) == rewrite(expected, DECOMP))
+    return (rewrite(lhs, DECOMP) == rewrite(expected, DECOMP))
 
 
 @theorem
@@ -990,7 +984,7 @@ def the_band_parameter_c_equals_C_plus_two_small_terms():
     lhs = sub(sub(sub(L2V, S2), pw(GV, 2)), mul(const(2), SSL, GV, CAP))
     rhs = add(sub(const(1), S2), mul(const(2), GV, CAP, sub(const(1), SSL)))
     core = sub(lhs, rhs)
-    return show(subs(core, {"L2": QUAD}) == {})
+    return (subs(core, {"L2": QUAD}) == {})
 
 
 @theorem
@@ -1010,4 +1004,4 @@ def the_new_identities_are_not_vacuous():
         scale(mul(const(2), VV, SIG, pw(PP, 3)), -1),
     )
     core_raw = sub(sub(sub(L2V, pw(GV, 2)), const(1)), mul(const(2), CAP, GV))
-    return show(rewrite(residual0, DECOMP) == rewrite(expected0, DECOMP)) and show(core_raw != {})
+    return (rewrite(residual0, DECOMP) == rewrite(expected0, DECOMP)) and (core_raw != {})

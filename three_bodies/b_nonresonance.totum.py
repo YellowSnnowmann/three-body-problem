@@ -36,14 +36,14 @@ def analytic_exponent_budget():
     """Compare the exponents of K only. Strict slack absorbs fixed constants."""
     action, divisor, delta = 44, 41, 3 / 5
     return (
-        show(1 - action < -41)
-        and show(3 + divisor + action + delta < 90)
-        and show(90 + delta < 92)
-        and show(92 + 3 < 1000)
-        and show(-1000 + 4 * action < -800)
-        and show(-1000 + 5 * action < 0)
-        and show(-910 + 3 * action < -700)
-        and show(1 - delta > 0)
+        (1 - action < -41)
+        and (3 + divisor + action + delta < 90)
+        and (90 + delta < 92)
+        and (92 + 3 < 1000)
+        and (-1000 + 4 * action < -800)
+        and (-1000 + 5 * action < 0)
+        and (-910 + 3 * action < -700)
+        and (1 - delta > 0)
     )
 
 
@@ -51,7 +51,7 @@ def analytic_exponent_budget():
 def counting_exponent_budget():
     """The total denominator cost at the last chosen cutoff fits."""
     return (
-        show(7 - 38 / 2 == -12) and show(7 / 5 + 12 / 20 == 2) and show(1 / (5 * 2 * 4) == 1 / 40)
+        (7 - 38 / 2 == -12) and (7 / 5 + 12 / 20 == 2) and (1 / (5 * 2 * 4) == 1 / 40)
     )
 
 

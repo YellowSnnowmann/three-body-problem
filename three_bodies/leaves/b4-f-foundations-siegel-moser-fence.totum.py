@@ -60,10 +60,10 @@ def the_resonant_shares_have_these_traces():
     So "the trace is not 2, -2, -1 or 0" is exactly the non-resonance the theorem asks for.
     """
     return (
-        show(turn(0) + turn(0) == 2)
-        and show(turn(1 / 2) + turn(-1 / 2) == -2)
-        and show(turn(1 / 3) + turn(-1 / 3) == -1)
-        and show(turn(1 / 4) + turn(-1 / 4) == 0)
+        (turn(0) + turn(0) == 2)
+        and (turn(1 / 2) + turn(-1 / 2) == -2)
+        and (turn(1 / 3) + turn(-1 / 3) == -1)
+        and (turn(1 / 4) + turn(-1 / 4) == 0)
     )
 
 
@@ -84,10 +84,10 @@ def the_trace_is_the_same_for_a_share_and_its_reflection():
 def the_reflected_resonant_shares_repeat_the_traces():
     """At `s = 2/3` and `3/4` the traces are the same as at `1/3` and `1/4`: -1 and 0."""
     return (
-        show(turn(2 / 3) + turn(-2 / 3) == -1)
-        and show(turn(3 / 4) + turn(-3 / 4) == 0)
-        and show(turn(2 / 3) ** 3 == 1)
-        and show(turn(3 / 4) ** 4 == 1)
+        (turn(2 / 3) + turn(-2 / 3) == -1)
+        and (turn(3 / 4) + turn(-3 / 4) == 0)
+        and (turn(2 / 3) ** 3 == 1)
+        and (turn(3 / 4) ** 4 == 1)
     )
 
 

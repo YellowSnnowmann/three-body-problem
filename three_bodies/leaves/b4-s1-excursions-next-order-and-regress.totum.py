@@ -211,9 +211,9 @@ def the_direction_bending_coefficients():
         Ffb = dot(ee, i) * Y1 + X * dot(ee, j)
         # exact second-order product, coefficient of w^2
         coef2 = dot(dd, i) * dot(dd, j) + (dot(ee, i) * Y1 + X * dot(ee, j)) / 2
-        ok = ok and show(coef2 == F2 + Ffb / 2)
-        ok = ok and show(X * Y1 == F) and show(dot(dd, i) * Y1 + X * dot(dd, j) == F1c)
-    return ok and show(cross([Q(1), Q(1), Q(0)], [Q(3, 5), Q(4, 5), Q(0)]) == [Q(0), Q(0), Q(1, 5)])
+        ok = ok and (coef2 == F2 + Ffb / 2)
+        ok = ok and (X * Y1 == F) and (dot(dd, i) * Y1 + X * dot(dd, j) == F1c)
+    return ok and (cross([Q(1), Q(1), Q(0)], [Q(3, 5), Q(4, 5), Q(0)]) == [Q(0), Q(0), Q(1, 5)])
 
 
 @theorem

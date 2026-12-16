@@ -279,7 +279,7 @@ def concrete_pull_bound_sample():
     A2x = -exact("1/9") - exact("3/125")
     A2y = exact("4/125")
     AKc = 2 + exact("9/16") + exact("9/25")
-    return show(sqrt((A1x - A2x) ** 2 + (A1y - A2y) ** 2) <= AKc / 9)
+    return (sqrt((A1x - A2x) ** 2 + (A1y - A2y) ** 2) <= AKc / 9)
 
 
 # ================= Part 1: the Lagrange homothetic orbit, every mass ratio =================
@@ -378,7 +378,7 @@ def the_cp_margin_is_half_the_loss():
 @theorem
 def the_relative_constants_leave_room():
     """(17/16)^3 / 2 < (15/16)^2/(17/16)^2: 4913/8192 < 225/289."""
-    return show(GGr > H / 2)
+    return (GGr > H / 2)
 
 
 @theorem

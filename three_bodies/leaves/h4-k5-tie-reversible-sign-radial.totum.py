@@ -73,7 +73,7 @@ def delta_of_signed_generator_is_i_sigma_times_it():
             )  # (delta q - s i delta P)/2
             isg = cmul((0, s), g)  # i s g_sigma
             ok = ok and dg == isg
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -108,7 +108,7 @@ def reversal_reflects_the_frequency_of_a_monomial():
             for c in range(4):
                 for d in range(4):
                     ok = ok and freq(b, a, d, c) == -freq(a, b, c, d)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -277,7 +277,7 @@ def radial_derivative_parity():
         ok = ok and all(mono[1] % 2 == m % 2 for mono in P)
         at_h0 = {mono: c for mono, c in P.items() if mono[1] == 0}
         ok = ok and ((not at_h0) if m % 2 else bool(at_h0))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -295,7 +295,7 @@ def second_and_third_radial_derivatives_match_note_129():
         for w in range(-2, 3):
             ok = ok and ev(d2, K, w) == 3 * w * w - K
             ok = ok and ev(d3, K, w) == 5 * w * (2 * K - 3 * w * w)
-    return show(ok)
+    return (ok)
 
 
 # --- 5. the signed-time scalar difference and Frobenius
@@ -323,7 +323,7 @@ def signed_time_scalar_difference_is_the_sum_of_the_projections():
                     fprime = 4
                     total = (cp * fprime + cm * (-fprime)) % p
                     ok = ok and total == (cp - cm) * fprime % p
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -342,7 +342,7 @@ def two_projections_add_to_the_first_component():
                 ok = ok and (gp + gm) % p == e1
                 ok = ok and (gp - gm) % p == (-i * e2) % p
                 ok = ok and gp * gm % p == (e1 * e1 + e2 * e2) * pow(4, -1, p) % p
-    return show(ok)
+    return (ok)
 
 
 def _series_pow(coeffs, p, n):
@@ -370,7 +370,7 @@ def pth_power_of_a_prime_field_series_is_its_value_at_t_to_the_p():
             for k, c in enumerate(h):
                 rhs[p * k] = c
             ok = ok and _series_pow(h, p, 4 * p) == rhs
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -390,7 +390,7 @@ def optional_column_dichotomy():
             for ell in (1, 2, 3, 5, 6):
                 if p > ell:
                     ok = ok and 5 + Fraction(p, ell) > 6
-    return show(ok)
+    return (ok)
 
 
 # --- 6. the Gram / Witt finite reduction
@@ -418,7 +418,7 @@ def gram_equality_for_the_reversal_is_the_four_orthogonality_conditions():
                     L2 = (q, (-u[0], -u[1], -u[2]), Y, (-V[0], -V[1], -V[2]))
                     cond = dot(q, u) == 0 and dot(Y, u) == 0 and dot(q, V) == 0 and dot(Y, V) == 0
                     ok = ok and gram_equal(L1, L2) == cond
-    return show(ok)
+    return (ok)
 
 
 @theorem

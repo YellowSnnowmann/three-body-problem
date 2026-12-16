@@ -43,7 +43,7 @@ def the_spin_flip_empties_the_collinear_and_mirror_families():
     M_{E0,L0}. Check on a concrete spin: L = 5 gives -5, and -5 != 5, and 5 != 0. A mirror that
     flips the sign cannot fix a nonzero L."""
     L = Q(5)
-    return show(-Q(5) == -L) and show(-L != L) and show(L != 0) and show(-L < 0)
+    return (-Q(5) == -L) and (-L != L) and (L != 0) and (-L < 0)
 
 
 # ---------------------------------------------------------------------------
@@ -58,13 +58,13 @@ def the_classical_families_are_thin_in_the_fibre():
     L0 != 0 the homographic set H = Fam cap M has dimension at most 2. Hence H has empty
     interior in M and a compact subset of H has dimension at most 2 < 6."""
     return (
-        show(DIM_M == 6)
-        and show(DIM_COLLINEAR == 4)
-        and show(DIM_MIRROR == 4)
-        and show(DIM_HOMOGRAPHIC == 2)
-        and show(max(DIM_COLLINEAR, DIM_MIRROR, DIM_HOMOGRAPHIC) == 4)
-        and show(max(DIM_COLLINEAR, DIM_MIRROR) < DIM_M)
-        and show(DIM_HOMOGRAPHIC + 1 < DIM_M)
+        (DIM_M == 6)
+        and (DIM_COLLINEAR == 4)
+        and (DIM_MIRROR == 4)
+        and (DIM_HOMOGRAPHIC == 2)
+        and (max(DIM_COLLINEAR, DIM_MIRROR, DIM_HOMOGRAPHIC) == 4)
+        and (max(DIM_COLLINEAR, DIM_MIRROR) < DIM_M)
+        and (DIM_HOMOGRAPHIC + 1 < DIM_M)
     )
 
 
@@ -77,7 +77,7 @@ def the_family_codimension_is_at_least_two():
     codim_fam = DIM_M - dim_fam
     codim_H = DIM_M - DIM_HOMOGRAPHIC
     return (
-        show(codim_fam == 2) and show(codim_H == 4) and show(codim_fam >= 2) and show(codim_H >= 2)
+        (codim_fam == 2) and (codim_H == 4) and (codim_fam >= 2) and (codim_H >= 2)
     )
 
 

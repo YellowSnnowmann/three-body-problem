@@ -115,7 +115,7 @@ def at_q_one_uniqueness_can_fail():
     decoration: the identity map is a 1-Lipschitz map with every point fixed."""
     q = Fraction(1, 1)
     d = Fraction(1, 1)
-    return show(d == q * d) and show(d != 0)
+    return (d == q * d) and (d != 0)
 
 
 @theorem
@@ -128,8 +128,8 @@ def the_half_rate_constants_are_powers_of_two():
     n2 = q**2 / (1 - q)
     n5 = q**5 / (1 - q)
     return (
-        show(n0 == 2)
-        and show(n1 == 1)
-        and show(n2 == Fraction(1, 2))
-        and show(n5 == Fraction(1, 16))
+        (n0 == 2)
+        and (n1 == 1)
+        and (n2 == Fraction(1, 2))
+        and (n5 == Fraction(1, 16))
     )

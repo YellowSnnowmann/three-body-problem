@@ -109,7 +109,7 @@ def the_two_pull_constants_are_below_their_integer_bounds():
     """7/8 <= 15/17 and 16/9 <= 2: the pull range [7/8, 16/9] is within the range
     the radial bounds need.  (The markdown proves the pull lower bound 15/17 and
     upper bound 16/9 from t_a >= 3/4 and the cosine identity.)"""
-    return show(7 / 8 <= 15 / 17) and show(16 / 9 <= 2)
+    return (7 / 8 <= 15 / 17) and (16 / 9 <= 2)
 
 
 @theorem
@@ -175,7 +175,7 @@ def the_never_turning_spin_loss_stays_below_half_the_floor():
 def the_integral_of_the_scaled_torque_is_at_most_256_over_81():
     """int_1^inf 128/(27 x^3) * sqrt(x) dx = (128/27)(2/3) = 256/81, the total
     scaled spin loss of a never-turning unresolved ascent with d tau <= sqrt(x) dx."""
-    return show((128 / 27) * (2 / 3) == 256 / 81)
+    return ((128 / 27) * (2 / 3) == 256 / 81)
 
 
 @theorem

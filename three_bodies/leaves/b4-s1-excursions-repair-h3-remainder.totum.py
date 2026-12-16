@@ -331,15 +331,15 @@ def c_w1_bound():
     """C1 = 10 a_hi^(7/2)/sqrt(kappa) <= 10 * (283/25) * 2 = 226.4 <= 227, since a_hi <= 2 gives
     a_hi^(7/2) <= 2^(7/2) <= 283/25 (as (283/25)^2 = 80089/625 >= 128 = 2^7) and kappa >= 1/4 gives
     1/sqrt(kappa) <= 2."""
-    square = show(128 <= (exact("283/25")) ** 2)
-    bound = show(10 * exact("283/25") * 2 <= 227)
+    square = (128 <= (exact("283/25")) ** 2)
+    bound = (10 * exact("283/25") * 2 <= 227)
     return square and bound
 
 
 @theorem
 def d_one_bound():
     """d1 = 2100 mu a_hi^5/kappa <= 2100 * 1 * 32 * 4 = 268800: mu <= 1, a_hi <= 2, kappa >= 1/4."""
-    return show(2100 * 1 * 32 * 4 <= 268800)
+    return (2100 * 1 * 32 * 4 <= 268800)
 
 
 @theorem
@@ -368,7 +368,7 @@ def lipschitz_M_explicit():
 @theorem
 def element_rate_weighted():
     """The weighted element rate 8.48*7680 + 21.6*7680 + 80*48 = 234854.4 <= 234855."""
-    return show(exact("848/100") * 7680 + exact("216/10") * 7680 + 80 * 48 <= 234855)
+    return (exact("848/100") * 7680 + exact("216/10") * 7680 + 80 * 48 <= 234855)
 
 
 # ---------------------------------------------------------------------------
@@ -387,7 +387,7 @@ def h3_total_constant():
     freezing = 3 * 234855 * exact("33/10") ** 2 * exact("1e-6")
     squared = 25100 * exact("1e-6")
     total = 2 * (octupole + boundary + weight + correction + freezing) + squared
-    return show(total <= 7950)
+    return (total <= 7950)
 
 
 # Prints:

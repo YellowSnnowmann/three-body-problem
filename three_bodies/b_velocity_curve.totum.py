@@ -48,13 +48,13 @@ def limiting_displacement_and_derivative():
 def limiting_elements():
     axis = m / (2 * m - a**2 - b**2)
     return (
-        show(axis == 50 / 49)
-        and show(1 - (b + 1 / 400) ** 2 / (m * axis) > (1 / 5) ** 2)
-        and show(1 - (b - 1 / 400) ** 2 / (m * axis) < (13 / 50) ** 2)
-        and show(axis * (1 - 13 / 50) > 3 / 4)
-        and show(1 - k**2 * (2 - k**2) > 15 / 16)
-        and show(1 - k**2 * (2 - k**2 - (1 / 400) ** 2) < 1)
-        and show(3 * f * axis / (4 * m**2 * k**3) == 18750 / 49)
+        (axis == 50 / 49)
+        and (1 - (b + 1 / 400) ** 2 / (m * axis) > (1 / 5) ** 2)
+        and (1 - (b - 1 / 400) ** 2 / (m * axis) < (13 / 50) ** 2)
+        and (axis * (1 - 13 / 50) > 3 / 4)
+        and (1 - k**2 * (2 - k**2) > 15 / 16)
+        and (1 - k**2 * (2 - k**2 - (1 / 400) ** 2) < 1)
+        and (3 * f * axis / (4 * m**2 * k**3) == 18750 / 49)
     )
 
 

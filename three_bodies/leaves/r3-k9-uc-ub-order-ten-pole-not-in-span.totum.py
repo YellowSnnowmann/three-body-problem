@@ -59,7 +59,7 @@ def q10_on_u_b_beats_the_general_bound():
 def top_coefficient_of_f10_on_u_b():
     """F10 on U_b (A = C = N1/2, l = n) is N1/64 [ c0 R^-5 + 1680 n^4 (R-1)(R-2)^2 R^-9 ].  At R = 0
     the factor (R-1)(R-2)^2 is -4, so the R^-9 coefficient is 1680 * (-4) / 64 = -105 times N1 n^4."""
-    return show(1680 * (-4) / 64 == -105)
+    return (1680 * (-4) / 64 == -105)
 
 
 # ---- B. the comparison step -------------------------------------------------------------------
@@ -167,10 +167,8 @@ def only_three_rows_can_reach_pole_nine():
     rows with pole estimate >= 9 are the single tide (1,0,4) and the two b = 1, d = 1 rows of
     the order-six tide (L = p+2).  Without brackets the single tide is alone.  The a > 0 rows are
     not enumerated here."""
-    return show(len(reach_nine(pole_with_brackets)) == 3) and show(
-        len([1 for dl in range(5, 11) for rw in live(dl)
-             if rw[1] == 0 and rw[5] == 0 and rw[6] == 0 and pole_without_brackets(rw) >= 9]) == 1
-    )
+    return (len(reach_nine(pole_with_brackets)) == 3) and (len([1 for dl in range(5, 11) for rw in live(dl)
+             if rw[1] == 0 and rw[5] == 0 and rw[6] == 0 and pole_without_brackets(rw) >= 9]) == 1)
 
 
 # ---- D. what is not shown -----------------------------------------------------------------------
@@ -224,7 +222,7 @@ def order_ten_top_pole_not_in_span():
         and two_b_one_d_one_rows_do_not_cancel_f10()
         and a_positive_rows_and_arc_variations_add_no_order_nine_pole()
         and order_ten_row_enters_as_note_129_four_and_v4()
-        and show(1680 * (-4) / 64 == -105)
+        and (1680 * (-4) / 64 == -105)
     )
 
 

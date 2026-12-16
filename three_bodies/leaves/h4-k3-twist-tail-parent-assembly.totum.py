@@ -30,7 +30,7 @@ from totum import *
 def eight_t_derivatives_and_the_three_halves_prefactor_give_nineteen_halves():
     """t = d j: a C^8(j) bound e4 becomes a C^8(t) bound e4 d^(-8); the prefactor Omega~ <= C d^(-3/2)
     gives B_R = 8 + 3/2.  This is T4's B_R."""
-    return show(8 + exact("3/2") == exact("19/2"))
+    return (8 + exact("3/2") == exact("19/2"))
 
 
 @theorem

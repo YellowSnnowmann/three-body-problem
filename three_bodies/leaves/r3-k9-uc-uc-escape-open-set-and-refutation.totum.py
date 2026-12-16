@@ -108,7 +108,7 @@ def witness_inner_pair_has_room_for_a_kick():
     s2 = exact("81/64")
     eps = exact("-37/96") + exact("1/100")
     e2 = 1 + 2 * eps * s2
-    return all([show(eps <= exact("-1/4")), show(e2 > 0), show(e2 < 1)])
+    return all([(eps <= exact("-1/4")), (e2 > 0), (e2 < 1)])
 
 
 # ---------------------------------------------------------------------------

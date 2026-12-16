@@ -249,9 +249,7 @@ def speed_cap_on_excursion():
 @theorem
 def i3_lower_constant():
     """On a turn radius B >= 2S, each leg crosses [S,2S], so I3 >= 2 (3/8) S^-2/(1.52 y) >= 0.49 y^3."""
-    with given(y > 0, example=[y == exact("1e-7")]):
-        # 2 * (3/8) / 1.52 = 0.75/1.52 = 0.4934... >= 0.49
-        return show(2 * exact("3/8") / exact("152/100") >= exact("49/100"))
+    return (2 * exact("3/8") / exact("152/100") >= exact("49/100"))
 
 
 @theorem

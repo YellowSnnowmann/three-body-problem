@@ -161,7 +161,7 @@ def the_upper_bound_is_9_at_the_endpoint_minus_one():
 @theorem
 def the_lower_constant_is_strict_and_the_old_three_halves_is_not_sharp():
     """32/9 > 0 (so |g| never vanishes), and 9/4 < 32/9 (so 3/2 is valid but not sharp)."""
-    return show(Frac(32, 9) > 0) and show(Frac(9, 4) < Frac(32, 9))
+    return (Frac(32, 9) > 0) and (Frac(9, 4) < Frac(32, 9))
 
 
 # ----------------------------------------------------------------------------------------
@@ -201,9 +201,9 @@ def a_rate_of_order_minus_six_has_a_tail_of_order_minus_nine_halves():
     second-order quadrupole (R^-3 tidal times R^-3 oscillation) and the Taylor remainder
     are both R^-6 in the rate, so the leftover after Z0 is R^-9/2."""
     return (
-        show(-6 + Frac(3, 2) == Frac(-9, 2))
-        and show(-3 + -3 == -6)
-        and show(Frac(9, 2) - 3 == Frac(3, 2))
+        (-6 + Frac(3, 2) == Frac(-9, 2))
+        and (-3 + -3 == -6)
+        and (Frac(9, 2) - 3 == Frac(3, 2))
     )
 
 
@@ -211,7 +211,7 @@ def a_rate_of_order_minus_six_has_a_tail_of_order_minus_nine_halves():
 def a_remainder_of_order_minus_nine_halves_is_relative_order_minus_three_halves():
     """|Z0| is order R^-3 and bounded below, so O(R^-9/2)/|Z0| = O(R^-3/2). Hence
     e(R) = |Z0| (1 + O(R^-3/2))."""
-    return show(Frac(9, 2) - 3 == Frac(3, 2)) and show(Frac(9, 2) > 3)
+    return (Frac(9, 2) - 3 == Frac(3, 2)) and (Frac(9, 2) > 3)
 
 
 # Prints:

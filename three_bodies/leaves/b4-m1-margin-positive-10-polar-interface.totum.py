@@ -85,7 +85,7 @@ def C1_polar_cone_inequality():
         and unit_r
         and unit_n
         and orth
-        and show(jdotn * jdotn <= 1 - jdotr * jdotr)
+        and (jdotn * jdotn <= 1 - jdotr * jdotr)
     )
 
 
@@ -101,7 +101,7 @@ def C2_kepler_J_factorisation():
     q = a * (1 - e)
     Q = a * (1 + e)
     h2 = kappa * a * (1 - e * e)
-    return show((kappa / a) * (q - d) * (Q - d) == h2 - 2 * kappa * d + kappa * d * d / a)
+    return ((kappa / a) * (q - d) * (Q - d) == h2 - 2 * kappa * d + kappa * d * d / a)
 
 
 # ------------------------------------------------------------------------------------------------
@@ -156,11 +156,11 @@ def C4_turn_margin_floor_and_threshold():
     kappa_b = varpi_b * varpi_b * (-E_b)
     umin_b = (-E_b) - 1 / (4 * varpi_b * varpi_b)
     return (
-        show(kappa_a == 3)
-        and show(umin_a == (4 * kappa_a - 1) / (4 * varpi_a * varpi_a))
-        and show(umin_a > 0)
-        and show(kappa_b == exact("1") / 4)
-        and show(umin_b == 0)
+        (kappa_a == 3)
+        and (umin_a == (4 * kappa_a - 1) / (4 * varpi_a * varpi_a))
+        and (umin_a > 0)
+        and (kappa_b == exact("1") / 4)
+        and (umin_b == 0)
     )
 
 
@@ -189,11 +189,11 @@ def C5_regime_b_escape_set_arithmetic():
     c24 = 1 + 4 * alpha24
     lhs24 = 48 * alpha24 * alpha24 + 8 * alpha24 - 1
     return (
-        show(Heff_min == -c * c / (4 * varpi2))
-        and show(max_EmHeff == c * c / (4 * varpi2))
-        and show(c12 == exact("4") / 3)
-        and show(lhs12 == 0)
-        and show(lhs24 < 0)
+        (Heff_min == -c * c / (4 * varpi2))
+        and (max_EmHeff == c * c / (4 * varpi2))
+        and (c12 == exact("4") / 3)
+        and (lhs12 == 0)
+        and (lhs24 < 0)
     )
 
 
@@ -213,7 +213,7 @@ def C6_compact_set_launch_bound():
     ZT2 = exact("8") / 10
     lhs = rp2 * rp2 + ZT2 * ZT2
     S0 = 12
-    return show(lhs < S0 * S0)
+    return (lhs < S0 * S0)
 
 
 # ------------------------------------------------------------------------------------------------

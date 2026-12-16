@@ -128,7 +128,7 @@ def herman_translated_graph_theorem():
 @theorem
 def the_threshold_without_the_intersection_property():
     """With Gamma = 1/4 and c = 5 the smallness threshold is c Gamma^2 = 5/16 (r2-g4-herman-second-source)."""
-    return show(5 * (1 / 4) ** 2 == 5 / 16)
+    return (5 * (1 / 4) ** 2 == 5 / 16)
 
 
 @theorem

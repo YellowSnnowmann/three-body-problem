@@ -48,7 +48,7 @@ def arc_fixed_before_prime_is_not_circular():
                 conj = u and lift and (not u or incons) and (not lift or not incons)
                 if conj:
                     ok = False
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -89,7 +89,7 @@ def an_integer_has_squarefree_radical_at_most_itself():
             if m % p == 0 and all(p % q for q in range(2, isqrt(p) + 1)):
                 radical *= p
         ok = ok and radical <= m
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -108,7 +108,7 @@ def prime_divisors_of_a_factorial_are_exactly_the_primes_below_the_order():
                 continue
             if fact % p == 0:
                 ok = False
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -127,7 +127,7 @@ def the_b_one_multiplier_is_one_half_mod_p_at_named_primes():
         mult = m * b * pow(pow(2, p - 1, p), p - 2, p) * (p - 1) * pow(2, p - 2, p) % p
         ok = ok and m == 1 and mult == pow(2, p - 2, p)
         n += 1
-    return show(ok and n == 7)
+    return (ok and n == 7)
 
 
 # ============================================================================================
@@ -148,7 +148,7 @@ def full_rank_over_q_persists_mod_p_outside_the_minor_primes():
     for p in (5, 7, 11, 13, 101, 10007):
         dmod = (M[0][0] * M[1][1] - M[0][1] * M[1][0]) % p
         ok = ok and det % p != 0 and dmod != 0
-    return show(ok)
+    return (ok)
 
 
 # ============================================================================================

@@ -41,10 +41,10 @@ def the_non_shear_change_preserves_the_canonical_two_form():
     So the form is sum_j dy_j ^ dp_j, unchanged.  This is a general invertible S, not the
     consumer's Jacobi matrix; the hand proof covers every S."""
     return (
-        show(1 * 2 + 1 * (-1) == 1)
-        and show(1 * (-1) + 1 * 1 == 0)
-        and show(1 * 2 + 2 * (-1) == 0)
-        and show(1 * (-1) + 2 * 1 == 1)
+        (1 * 2 + 1 * (-1) == 1)
+        and (1 * (-1) + 1 * 1 == 0)
+        and (1 * 2 + 2 * (-1) == 0)
+        and (1 * (-1) + 2 * 1 == 1)
     )
 
 
@@ -180,4 +180,4 @@ def a_singular_change_has_no_inverse_transpose_momenta():
     not exist.  The position change (y1,y2) -> (y1,0) loses y2 and cannot be completed by
     any momentum change to a canonical map.  The hand proof uses S^{-1}, so the hypothesis is
     necessary."""
-    return show(Fraction(1) * Fraction(0) - Fraction(0) * Fraction(0) == 0)
+    return (Fraction(1) * Fraction(0) - Fraction(0) * Fraction(0) == 0)

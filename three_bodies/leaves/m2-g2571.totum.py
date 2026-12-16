@@ -50,4 +50,4 @@ def the_single_multiplication_is_six():
     This records the single arithmetic step on its own, so a reader sees that
     the conclusion is the product of the two counts and nothing else.
     """
-    return show(Fraction(3) * Fraction(2) == 6)
+    return (Fraction(3) * Fraction(2) == 6)

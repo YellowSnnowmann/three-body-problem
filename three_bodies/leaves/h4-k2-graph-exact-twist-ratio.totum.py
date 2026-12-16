@@ -57,7 +57,7 @@ def the_worst_model_ratio_is_below_five():
     for k in range(1, 6):
         ratio_squared = (_coefficient(k) / (3 / 2)) ** 2 * (39 / 10) ** 5 / (31 / 10) ** (3 + 2 * k)
         q.append(ratio_squared)
-    return show(q[0] <= 25) and show(q[4] <= 25) and show(q[4] >= 17)
+    return (q[0] <= 25) and (q[4] <= 25) and (q[4] >= 17)
 
 
 @theorem
@@ -71,7 +71,7 @@ def a_relative_remainder_of_one_tenth_keeps_kappa_below_six():
 @theorem
 def the_kappa_six_thresholds_are_one_over_420_and_one_over_150():
     """N <= 1/(60 kappa+60) and density variation <= 1/(25 kappa), kappa=6."""
-    return show(60 * 6 + 60 == 420) and show(25 * 6 == 150)
+    return (60 * 6 + 60 == 420) and (25 * 6 == 150)
 
 
 # ------------------------------------------------------------- twist size

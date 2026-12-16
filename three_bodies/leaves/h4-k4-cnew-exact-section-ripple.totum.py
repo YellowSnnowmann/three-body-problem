@@ -98,16 +98,16 @@ def the_frame_identities_at_twelve_points():
         N = lambda x, y: (x * f[0] + y * g[0], x * f[1] + y * g[1], x * f[2] + y * g[2])
         ok = (
             ok
-            and show(_dot(f, i) == -c)
-            and show(_dot(g, i) == 0)
-            and show(_dot(f, k) == l)
-            and show(_dot(i, k) == 0)
-            and show(_cross(k, i) == (0, -1, 0))
-            and show(_cross(k, g) == i)
-            and show(_cross(i, g) == tuple(-x for x in k))
-            and show(_cross(f, g) == m)
-            and show(_dot(N(1, 0), i) == -c)
-            and show(_dot(N(0, 1), g) == 1)
+            and (_dot(f, i) == -c)
+            and (_dot(g, i) == 0)
+            and (_dot(f, k) == l)
+            and (_dot(i, k) == 0)
+            and (_cross(k, i) == (0, -1, 0))
+            and (_cross(k, g) == i)
+            and (_cross(i, g) == tuple(-x for x in k))
+            and (_cross(f, g) == m)
+            and (_dot(N(1, 0), i) == -c)
+            and (_dot(N(0, 1), g) == 1)
         )
     return ok
 
@@ -123,8 +123,8 @@ def the_orientation_is_eps_minus_one():
     ok = True
     for eps in (-1, 1):
         s = tuple(-(eps * n) * x for x in kk)
-        ok = ok and show((s == tuple(n * x for x in kk)) == (eps == -1))
-    return ok and show(_cross(i, g) == tuple(-x for x in kk))
+        ok = ok and ((s == tuple(n * x for x in kk)) == (eps == -1))
+    return ok and (_cross(i, g) == tuple(-x for x in kk))
 
 
 # ---- 2. Fourier coefficients of the circular quadrupole.
@@ -181,7 +181,7 @@ def the_squared_amplitude_is_four_times_c2_plus_t_times_one_minus_c2_squared():
             da = _eval(_d({(2, 0): c**2, (0, 2): Fraction(-1)}), x, y)
             db = _eval(_d({(1, 1): -2 * c}), x, y)
             ok = ok and (da**2 + db**2 == 4 * (c**2 + x**2 * y**2 * (1 - c**2) ** 2))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -310,7 +310,7 @@ def the_section_ripple_constant_is_three_eighths_nu_sqrtK():
 def the_crossing_cost_is_the_product_of_two_small_sizes():
     """Delta theta = O(p^7) (section motion) times dC_new/dtheta = O(p^5) at y = 0 gives O(p^12) in C,
     which is O(p^10) in v. Exponent arithmetic only."""
-    return show(7 + 5 == 12) and show(12 - 2 == 10) and show(6 + 1 == 7) and show(7 - 2 == 5)
+    return (7 + 5 == 12) and (12 - 2 == 10) and (6 + 1 == 7) and (7 - 2 == 5)
 
 
 @theorem
@@ -318,7 +318,7 @@ def the_slow_and_other_sizes():
     """Slow integration by parts: P0 p^3 = p^9. Other parts: octupole P0 (a/R) = p^8; eccentricity (factor c or
     |b|) p^9; G_II p^9; second order p^12. Total other = p^8. Section ripple p^7 (one power smaller than the
     between-section p^6). Exponent arithmetic only."""
-    return show(6 + 3 == 9) and show(6 + 2 == 8) and show(6 + 6 == 12) and show(8 == 8)
+    return (6 + 3 == 9) and (6 + 2 == 8) and (6 + 6 == 12) and (8 == 8)
 
 
 # ---- 6. The weak direction bounds |c_new - c_old| = O(p^2) and |phi_new - phi_old| = o(1).
@@ -334,10 +334,10 @@ def the_weak_direction_bounds():
     |A| >= 1/sqrt 6 (h332 J4) delta phi = O(p^6) = o(1). Exponent arithmetic plus the identification of
     the variables; the smoothness is S-band."""
     return (
-        show(6 <= 2 + 4)  # O(p^6) is inside O(p^2) (weaker)
-        and show(7 - 2 == 5)  # delta h = p^7 in p^2 Y and V/p units gives delta h = p^6 in h
-        and show(6 == 6)
-        and show(7 >= 6)
+        (6 <= 2 + 4)  # O(p^6) is inside O(p^2) (weaker)
+        and (7 - 2 == 5)  # delta h = p^7 in p^2 Y and V/p units gives delta h = p^6 in h
+        and (6 == 6)
+        and (7 >= 6)
     )
 
 

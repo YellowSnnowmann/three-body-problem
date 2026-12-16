@@ -109,13 +109,13 @@ far = unknown("far", above=0)
 @theorem
 def two_root_two_is_below_three():
     """2 * root(2) <= 3, equivalently 2 root2 / 3 <= 1. Pure surd fact."""
-    return show(2 * mat.root(2) <= 3) and show(2 * mat.root(2) / 3 <= 1)
+    return (2 * mat.root(2) <= 3) and (2 * mat.root(2) / 3 <= 1)
 
 
 @theorem
 def root_two_squared():
     """root(2)^2 = 2, exactly."""
-    return show(mat.root(2) ** 2 == 2)
+    return (mat.root(2) ** 2 == 2)
 
 
 # ---------------------------------------------------------------------------

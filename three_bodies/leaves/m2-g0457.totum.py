@@ -56,7 +56,7 @@ def the_exponent_for_l_equal_five_is_minus_three():
     exponent -(5 + 1) // 2 in `g0457` is the exact value of -(l+1)/2 at l = 5, and
     pins the exponent addition of the single step.
     """
-    return show((5 + 1) / 2 == 3) and show(-(5 + 1) / 2 == -3) and show(-2 + (-1) == -3)
+    return ((5 + 1) / 2 == 3) and (-(5 + 1) / 2 == -3) and (-2 + (-1) == -3)
 
 
 @theorem
@@ -66,7 +66,7 @@ def an_exact_instance_satisfies_the_conclusion():
     One exact rational instance meeting the antecedents and the conclusion, so the
     hypotheses are satisfiable together and the claim is non-vacuous.
     """
-    return show(2**-3 == 2**-2 * 2**-1) and show(2**-3 == 1 / 8)
+    return (2**-3 == 2**-2 * 2**-1) and (2**-3 == 1 / 8)
 
 
 @main

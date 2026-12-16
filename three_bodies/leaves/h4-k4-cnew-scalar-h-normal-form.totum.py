@@ -79,8 +79,8 @@ def the_weights_of_the_generator_below_twelve():
     osc = {6, 8, 10}
     chain = {w + 3 for w in osc}
     below = sorted(w for w in osc | chain if w < 12)
-    ok = show(below == [6, 8, 9, 10, 11])
-    ok = ok and show(min(2 * w for w in osc) == 12)
+    ok = (below == [6, 8, 9, 10, 11])
+    ok = ok and (min(2 * w for w in osc) == 12)
     return ok
 
 
@@ -93,8 +93,8 @@ def the_weight_of_the_first_displacement_and_of_its_remainder():
     inner = lead + lead
     outer = lead + lead + 1
     later = 12
-    ok = show(inner == 12) and show(outer == 13)
-    ok = ok and show(later >= 12)
+    ok = (inner == 12) and (outer == 13)
+    ok = ok and (later >= 12)
     return ok
 
 
@@ -130,7 +130,7 @@ def the_chain_generator_cancels_the_weight_nine_oscillation():
     E0SF = _ddlam(SF)
     GII = _neg(SF)
     E0GII = _ddlam(GII)
-    ok = show(E0SF == F) and show(E0GII == _neg(F))
+    ok = (E0SF == F) and (E0GII == _neg(F))
     return ok
 
 
@@ -175,7 +175,7 @@ def the_amplitude_identity_of_the_displacement():
             da = _eval(_d({(2, 0): c**2, (0, 2): Fraction(-1)}), x, y)
             db = _eval(_d({(1, 1): -2 * c}), x, y)
             ok = ok and (da**2 + db**2 == 4 * (c**2 + x**2 * y**2 * (1 - c**2) ** 2))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -192,10 +192,10 @@ def the_constant_K0_and_its_relative_corrections():
     K0 = (3/8) gamma (1 + A1)^3 < 3 gamma. The weights 8, 10 have gap 2 (relative O(p^2)) and G_II has
     weight 9 (relative O(p^3))."""
     gamma = unknown("gamma")
-    ok = show(Fraction(3, 8) * 2**3 == 3)
+    ok = (Fraction(3, 8) * 2**3 == 3)
     gaps = [8 - 6, 10 - 8]
     chain_gap = 9 - 6
-    ok = ok and show(min(gaps) == 2) and show(chain_gap == 3)
+    ok = ok and (min(gaps) == 2) and (chain_gap == 3)
     return ok
 
 
@@ -214,7 +214,7 @@ def the_exterior_chart_majorant_exponents():
     nz = (energy[0] - 2, energy[1])
     xi = (nz[0], nz[1] + 1)
     mean = (12, 3)
-    ok = show(energy == (9, 4)) and show(nz == (7, 4)) and show(xi == (7, 5)) and show(mean == (12, 3))
+    ok = (energy == (9, 4)) and (nz == (7, 4)) and (xi == (7, 5)) and (mean == (12, 3))
     return ok
 
 

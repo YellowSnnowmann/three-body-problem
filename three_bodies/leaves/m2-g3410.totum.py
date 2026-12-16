@@ -40,7 +40,7 @@ from totum import *
 @theorem
 def the_sum_of_the_two_bounds_is_two():
     """With no assumption: 3/2 + 1/2 = 2, the arithmetic of the single step."""
-    return show(Q(3, 2) + Q(1, 2) == 2)
+    return (Q(3, 2) + Q(1, 2) == 2)
 
 
 @theorem

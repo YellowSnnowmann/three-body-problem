@@ -62,7 +62,7 @@ def an_exact_instance_satisfies_the_hypotheses_and_conclusion():
     With e = 6 and L = 3, the hypotheses e > 0 and L > 0 hold, the quotient 6 / 3 = 2 is above
     zero, and 3 * (6 / 3) = 6. This rests on no assumption.
     """
-    return show(6 > 0) and show(3 > 0) and show(6 / 3 > 0) and show(3 * (6 / 3) == 6)
+    return (6 > 0) and (3 > 0) and (6 / 3 > 0) and (3 * (6 / 3) == 6)
 
 
 @main

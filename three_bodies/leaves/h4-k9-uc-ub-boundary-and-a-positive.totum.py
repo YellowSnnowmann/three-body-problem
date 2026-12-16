@@ -347,10 +347,10 @@ def r_has_simple_zeros_at_the_collision():
     dR_at_i = (2 * ui[0], 2 * ui[1])
     dR_at_mi = (2 * umi[0], 2 * umi[1])
     return (
-        show(R_at_i == (0, 0))
-        and show(cabs2(dR_at_i) > 0)
-        and show(cabs2(dR_at_mi) > 0)
-        and show(4 > 0)
+        (R_at_i == (0, 0))
+        and (cabs2(dR_at_i) > 0)
+        and (cabs2(dR_at_mi) > 0)
+        and (4 > 0)
     )
 
 
@@ -817,7 +817,7 @@ def sigma_odd_layer_tie_vanishes_concretely():
     kp = cmul((0, 1), A2)
     km = cmul((0, -1), conjA2)
     tot = (kp[0] + km[0], kp[1] + km[1])
-    return show(tot == (0, 0))
+    return (tot == (0, 0))
 
 
 @theorem

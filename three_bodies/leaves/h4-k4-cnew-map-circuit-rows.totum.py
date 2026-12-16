@@ -145,7 +145,7 @@ def the_quadratic_potential_has_no_u1_u2_cross_term():
     """The u1^2 and u2^2 terms are the only ones of order two: no u1 u2 coupling at this order."""
     w, Y = unknown("w"), unknown("Y")
     U = {(2, 0): -3 / 2, (0, 2): 1, (0, 1): w * Y / 4}
-    return show((1, 1) not in U)
+    return ((1, 1) not in U)
 
 
 # ----------------------------------------------------- 2. the frozen moving-frame mean identities
@@ -311,7 +311,7 @@ def the_pv_term_is_inside_O_p_only_for_bounded_v():
 @theorem
 def the_fast_eigenvalues_of_the_differentiated_map_are_plus_minus_sqrt_six():
     """The (u1, u2) linearisation is [[0, 2], [3, 0]]: trace 0, determinant -6, eigenvalues +-sqrt 6."""
-    return show(0 + 0 == 0) and show(0 * 0 - 2 * 3 == -6) and show(6 >= 0)
+    return (0 + 0 == 0) and (0 * 0 - 2 * 3 == -6) and (6 >= 0)
 
 
 @theorem

@@ -174,10 +174,10 @@ def odd_power_of_two_i_flips_even_power_does_not():
     The leading factor at the collision u = +-i is (u -+ i)^-m; between the two points it is
     (2i)^-m at +i and (-2i)^-m at -i.  For m odd that flips, for m even it does not."""
     return (
-        show(cpow(INVNEGI2, 5) == cneg(I2M5))
-        and show(cpow(INVNEGI2, 6) == I2M6)
-        and show((Fraction(-1, 64), Fraction(0)) == I2M6)
-        and show((Fraction(0), Fraction(-1, 32)) == I2M5)
+        (cpow(INVNEGI2, 5) == cneg(I2M5))
+        and (cpow(INVNEGI2, 6) == I2M6)
+        and ((Fraction(-1, 64), Fraction(0)) == I2M6)
+        and ((Fraction(0), Fraction(-1, 32)) == I2M5)
     )
 
 
@@ -311,10 +311,10 @@ def power_of_two_i_flip_parity():
     integrand, so its effective m is 6 (does not flip).  The flip parity is the power of the
     singular factor, NOT the pole order."""
     return (
-        show(cpow(INVNEGI2, 5) == cneg(I2M5))
-        and show(cpow(INVNEGI2, 6) == I2M6)
-        and show(cpow(INVNEGI2, 7) == cneg(cpow(INV2I, 7)))
-        and show(cpow(INVNEGI2, 8) == cpow(INV2I, 8))
+        (cpow(INVNEGI2, 5) == cneg(I2M5))
+        and (cpow(INVNEGI2, 6) == I2M6)
+        and (cpow(INVNEGI2, 7) == cneg(cpow(INV2I, 7)))
+        and (cpow(INVNEGI2, 8) == cpow(INV2I, 8))
     )
 
 
@@ -392,10 +392,10 @@ def two_tide_row_pole_six_flips_but_forces_cplus_eq_cminus():
     plus = cm((0, 4), I2M6)
     minus = cm((0, -4), I2M6)
     return (
-        show(plus == cm((0, 4), cpow(INVNEGI2, 6)))
-        and show(minus == cneg(plus))
-        and show(plus != (0, 0))
-        and show(minus != (0, 0))
+        (plus == cm((0, 4), cpow(INVNEGI2, 6)))
+        and (minus == cneg(plus))
+        and (plus != (0, 0))
+        and (minus != (0, 0))
     )
 
 
@@ -521,7 +521,7 @@ def ub_witness_n_equals_l_three_fifths():
     N1_0, N2_0 = Fraction(4, 5), Fraction(0)
     x = n0**2 - l0**2
     y = 2 * n0 * l0
-    return show(x == 0) and show(N1_0 * x + N2_0 * y == 0) and show(n0 * l0 == Fraction(9, 25))
+    return (x == 0) and (N1_0 * x + N2_0 * y == 0) and (n0 * l0 == Fraction(9, 25))
 
 
 @theorem
@@ -560,7 +560,7 @@ def delta_eight_two_tide_row_splits():
 @theorem
 def delta_eight_collision_XYh_is_nonzero():
     """At u = i, X = 2 and Yh = 2i, so X*Yh = 4i != 0.  Carried as pairs: (2,0)*(0,2)=(0,4)."""
-    return show(cm((2, 0), (0, 2)) == (0, 4)) and show((0, 4) != (0, 0))
+    return (cm((2, 0), (0, 2)) == (0, 4)) and ((0, 4) != (0, 0))
 
 
 @theorem
@@ -568,7 +568,7 @@ def delta_eight_one_equation_two_unknowns():
     """After the pole-6 condition forces c_+ = c_-, the pole-4 equation is 2 c + gamma = 0
     (c = c_+ = c_-, gamma the four-tide scalar): one equation, two unknowns; both the trivial
     (0,0) and the nonzero (1,-2) solve it, so no contradiction."""
-    return show(2 * 0 + 0 == 0) and show(2 * 1 + (-2) == 0)
+    return (2 * 0 + 0 == 0) and (2 * 1 + (-2) == 0)
 
 
 @theorem

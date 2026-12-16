@@ -95,10 +95,10 @@ def the_limit_point_and_real_N_dimensional_forms_are_false():
         return z[1]
 
     return (
-        show(f(line_generators[0]) == ZERO)
-        and show(f(line_generators[1]) == ZERO)
-        and show(f(L_E2) == ONE)
-        and show(f(L_E2) != ZERO)
+        (f(line_generators[0]) == ZERO)
+        and (f(line_generators[1]) == ZERO)
+        and (f(L_E2) == ONE)
+        and (f(L_E2) != ZERO)
     )
 
 
@@ -109,10 +109,10 @@ def a_complex_line_is_not_a_real_form():
     C-linearly dependent: their complex determinant is 0.  So L cap iL = L != {0}:
     it is not a real form, even though its real dimension is 2 = N."""
     return (
-        show(vscale(IU, L_E1) == L_IE1)
-        and show(vscale(IU, L_E1) != L_E1)
-        and show(vscale(IU, vscale(IU, L_E1)) == vscale(cx(-1), L_E1))
-        and show(cdet2(L_E1, L_IE1) == ZERO)
+        (vscale(IU, L_E1) == L_IE1)
+        and (vscale(IU, L_E1) != L_E1)
+        and (vscale(IU, vscale(IU, L_E1)) == vscale(cx(-1), L_E1))
+        and (cdet2(L_E1, L_IE1) == ZERO)
     )
 
 

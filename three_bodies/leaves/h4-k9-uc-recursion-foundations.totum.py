@@ -248,7 +248,7 @@ def B0_has_degree_three():
     """B0 = V.d/dY - K*Y/R^3.d/dV has degree 1+2 = -2+6-1 = 3.  Each fB bracket costs 3.
     A tide of multipole L costs 2(L+1) (the factor R^(-L-1)); a jet in Q,U of degree a
     costs 5a (q = q0 + s^5 Q); an outer bracket costs 1 (d/dY * d/dV = 2-1)."""
-    return show(1 + 2 == 3) and show(-2 + 6 - 1 == 3) and show(2 * (2 + 1) == 6)
+    return (1 + 2 == 3) and (-2 + 6 - 1 == 3) and (2 * (2 + 1) == 6)
 
 
 @theorem
@@ -409,7 +409,7 @@ def lucas_binomial_factorisation():
                         rhs = binom(a, k0) * binom(b, k1)
                         if lhs % p != rhs % p:
                             ok = False
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -427,7 +427,7 @@ def legendre_drop_small_primes():
                 cm = binom(m, k) * binom(m + k, k) if k <= m else 0
                 if cl % p != cm % p:
                     ok = False
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -575,13 +575,13 @@ def surplus_multipoles_beyond_three_do_not_fit():
     exceed 9.  (The eccentricity exponent k_e costs nothing in Delta; the low-generator jet
     a costs 5 and is not used here.)"""
     return (
-        show(2 * 4 - 1 == 7)
-        and show(2 * 5 - 1 == 9)
-        and show(2 * 3 - 1 == 5)
-        and show(-2 + 4 + 7 + 1 == 10)  # cheapest Z4
-        and show(-2 + 2 + 9 + 3 == 12)  # Z5 with r=1, loss=1
-        and show(-2 + 4 + 9 == 11)  # cheapest Z5
-        and show(5 + 5 + 2 == 12)  # two Z3's plus r=2
+        (2 * 4 - 1 == 7)
+        and (2 * 5 - 1 == 9)
+        and (2 * 3 - 1 == 5)
+        and (-2 + 4 + 7 + 1 == 10)  # cheapest Z4
+        and (-2 + 2 + 9 + 3 == 12)  # Z5 with r=1, loss=1
+        and (-2 + 4 + 9 == 11)  # cheapest Z5
+        and (5 + 5 + 2 == 12)  # two Z3's plus r=2
     )
 
 
@@ -670,7 +670,7 @@ def even_tide_dichotomy_is_used_but_not_a_sorry():
     through the inner bracket on one eccentricity jet.  Both parity statements are proved
     in the markdown from Z_L(-e)=(-1)^L Z_L(e); the Z3 row's d=0 restriction follows.
     No separate sorry is needed for the cost-excluded even surplus multipoles."""
-    return show((2 * 4 - 1) + 2 + 1 > 9) and show(2 * 5 - 1 + 2 > 9)
+    return ((2 * 4 - 1) + 2 + 1 > 9) and (2 * 5 - 1 + 2 > 9)
 
 
 # Prints:

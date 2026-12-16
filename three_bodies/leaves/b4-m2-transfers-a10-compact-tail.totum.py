@@ -332,10 +332,8 @@ def the_removed_boxes_leave_half_the_measure():
     """Theorem L count: the first ten removed boxes have total volume
     1/2 - 2^-11 < 1/2 of the cube.  A closed nowhere dense set can keep
     positive measure, so empty interior does not decide rational membership."""
-    return show(
-        1 / 4 + 1 / 8 + 1 / 16 + 1 / 32 + 1 / 64 + 1 / 128 + 1 / 256 + 1 / 512 + 1 / 1024 + 1 / 2048
-        == 1 / 2 - 1 / 2048
-    )
+    return (1 / 4 + 1 / 8 + 1 / 16 + 1 / 32 + 1 / 64 + 1 / 128 + 1 / 256 + 1 / 512 + 1 / 1024 + 1 / 2048
+        == 1 / 2 - 1 / 2048)
 
 
 # ------------------------------------------------------- named sorries

@@ -56,7 +56,7 @@ def nine_sixteenths_times_eight_over_nine_is_one_half():
     Pure exact rational arithmetic; no unknown enters, so this is the constant heart of the
     cancellation step.
     """
-    return show((9 / 16) * (8 / 9) == 1 / 2)
+    return ((9 / 16) * (8 / 9) == 1 / 2)
 
 
 @theorem

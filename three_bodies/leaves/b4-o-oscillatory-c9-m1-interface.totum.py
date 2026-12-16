@@ -282,11 +282,11 @@ def two_shrinking_widths_give_different_rates():
     constant is therefore not met for LS by the published statement.
     """
     return (
-        show(1 / (2**10) <= 1 / (2**9))
-        and show(1 / (10 + 1) <= 1 / (9 + 1))
-        and show(2**10 == 1024)
-        and show(2**10 >= 11)
-        and show((10 + 1) * 2**10 >= 11 * 2**10)
+        (1 / (2**10) <= 1 / (2**9))
+        and (1 / (10 + 1) <= 1 / (9 + 1))
+        and (2**10 == 1024)
+        and (2**10 >= 11)
+        and ((10 + 1) * 2**10 >= 11 * 2**10)
     )
 
 
@@ -420,9 +420,9 @@ def exponent_count_matches_gmps():
     These are the three leading powers b5 reads off GMPS.
     """
     return (
-        show((3 * 1 - 3 - 1) / 2 == -1 / 2)
-        and show((3 * 2 - 2 - 1) / 2 == 3 / 2)
-        and show((3 * 0 - 2 - 1) / 2 == -3 / 2)
+        ((3 * 1 - 3 - 1) / 2 == -1 / 2)
+        and ((3 * 2 - 2 - 1) / 2 == 3 / 2)
+        and ((3 * 0 - 2 - 1) / 2 == -3 / 2)
     )
 
 
@@ -506,10 +506,10 @@ def the_sandwich_constants_are_positive_and_ordered():
     275/686 > 0 and 345/343 > 0, and the two are ordered. Checked exactly.
     """
     return (
-        show(275 * 686 > 0)
-        and show(345 * 343 > 0)
-        and show(275 * 343 <= 686 * 345)
-        and show(275 * 343 == 94325)
+        (275 * 686 > 0)
+        and (345 * 343 > 0)
+        and (275 * 343 <= 686 * 345)
+        and (275 * 343 == 94325)
     )
 
 
@@ -528,7 +528,7 @@ def the_channel_splitting_exponent_gap():
     at the origin, so the rotation-breaking content of the channel difference is not determined by
     the stated bounds. Checked: 9/2 + 5 = 19/2 > 0.
     """
-    return show(9 / 2 + 5 == 19 / 2) and show(19 / 2 > 0)
+    return (9 / 2 + 5 == 19 / 2) and (19 / 2 > 0)
 
 
 # ================================================================================================

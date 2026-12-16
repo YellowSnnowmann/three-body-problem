@@ -52,14 +52,14 @@ def green_kernel_squared_norm_is_one_twelfth():
     """(1.3). For each theta, int_0^1 G(theta,t)^2 dt = int_{-1/2}^{1/2} v^2 dv = 1/12 with
     G(theta,t) = 1/2 - {theta-t}.  Antiderivative v^3/3: (1/8)/3 + (1/8)/3 = 1/12.  Hence
     ||u||_C0 <= (1/(2 sqrt 3))||Du||_L2, and (2 sqrt 3)^2 = 4*3 = 12."""
-    return show(exact(1) / 8 / 3 + exact(1) / 8 / 3 == exact(1) / 12) and show(2 * 2 * 3 == 12)
+    return (exact(1) / 8 / 3 + exact(1) / 8 / 3 == exact(1) / 12) and (2 * 2 * 3 == 12)
 
 
 @theorem
 def two_arc_constant_is_one_half():
     """(1.5). For v vanishing at theta_0, |v(theta)| <= (1/2) int_T |Dv| <= (1/2)||Dv||_L2: the two
     arcs of a unit circle each have total length 1, so the smaller is at most half the whole."""
-    return show(exact(1) / 2 + exact(1) / 2 == 1)
+    return (exact(1) / 2 + exact(1) / 2 == 1)
 
 
 # ------------------------------------------------------- the constants of 8.2, 10.2, 10.3
@@ -69,20 +69,20 @@ def two_arc_constant_is_one_half():
 def difference_equation_constant_at_lambda_one():
     """8.2: C <= 1/(4 pi (1+lambda_-) r gamma).  At lambda = 1, 1+lambda_- = 2, so
     C <= 1/(8 pi r gamma).  The scalar content is 4*2 = 8."""
-    return show(1 + 1 == 2) and show(4 * 2 == 8)
+    return (1 + 1 == 2) and (4 * 2 == 8)
 
 
 @theorem
 def chain_rule_gives_h0_y_over_s():
     """(1.7). (1/(8 pi r gamma)) * (1/(2 sqrt 3)) = 1/(16 pi sqrt 3 r) = 1/s, since
     s = 16 pi sqrt 3 r.  The scalar content is 8*2 = 16."""
-    return show(8 * 2 == 16) and show(2 * 8 == 16)
+    return (8 * 2 == 16) and (2 * 8 == 16)
 
 
 @theorem
 def exponent_arithmetic_h0_three_halves():
     """(1.8). h0 <= e^{2/3} gives h0^{3/2} <= e; the exponent arithmetic is (2/3)*(3/2) = 1."""
-    return show(exact(2) / 3 * exact(3) / 2 == 1)
+    return (exact(2) / 3 * exact(3) / 2 == 1)
 
 
 @theorem
@@ -101,7 +101,7 @@ def final_constant_is_two_thirds():
     sqrt 3 e^{1/3} k/(1-k) = 2/3."""
     kk = 2 * E13 / (2 * E13 + 3 * R3)
     v = R3 * (1 / E13) * kk / (1 - kk)
-    return show(v > exact("0.666666666")) and show(v < exact("0.666666667"))
+    return (v > exact("0.666666666")) and (v < exact("0.666666667"))
 
 
 @theorem
@@ -115,14 +115,14 @@ def c1_and_golden_ratio_constants():
     rr = sin(pi * g0) / (2 * g0)
     c1 = c1_over_r * rr
     return (
-        show(c1_over_r > exact("9.6628"))
-        and show(c1_over_r < exact("9.6629"))
-        and show(g0 > exact("0.38196"))
-        and show(g0 < exact("0.38197"))
-        and show(rr > exact("1.22004"))
-        and show(rr < exact("1.22006"))
-        and show(c1 > exact("11.7890"))
-        and show(c1 < exact("11.7892"))
+        (c1_over_r > exact("9.6628"))
+        and (c1_over_r < exact("9.6629"))
+        and (g0 > exact("0.38196"))
+        and (g0 < exact("0.38197"))
+        and (rr > exact("1.22004"))
+        and (rr < exact("1.22006"))
+        and (c1 > exact("11.7890"))
+        and (c1 < exact("11.7892"))
     )
 
 
@@ -132,7 +132,7 @@ def threshold_product_is_one():
     h0 y/s <= k(1-epsilon) < 1, because e^{2/3} * e^{-2/3} = 1.  The product is checked on the
     actual bounded numbers to within 1e-9."""
     m = exp(exact(2) / 3) * exp(exact(-2) / 3)
-    return show(m > exact("0.999999999")) and show(m < exact("1.000000001"))
+    return (m > exact("0.999999999")) and (m < exact("1.000000001"))
 
 
 # ------------------------------------------- the Schauder-Tychonoff route to LOCAL (this pass)
@@ -144,14 +144,14 @@ def derivative_loss_is_exactly_one():
     C^{r-1+beta}, i.e. it loses exactly ONE derivative, and it is this that makes the estimate of
     4.4 close.  Exponent bookkeeping at r = 3, beta = 1/2: the input exponent is r+beta = 7/2, the
     output exponent is r-1+beta = 5/2, and (r-1+beta) + 1 = r+beta."""
-    return show((exact(2) + exact(1) / 2) + 1 == exact(3) + exact(1) / 2)
+    return ((exact(2) + exact(1) / 2) + 1 == exact(3) + exact(1) / 2)
 
 
 @theorem
 def schauder_beta_range():
     """4.2 fixes 0 < beta < 1.  Checked at beta = 1/2.  (beta = 0 is excluded: then the loss in
     3.8.1 exceeds one unit and the method fails; 10.3 remark 2.)"""
-    return show(exact(1) / 2 > 0) and show(exact(1) / 2 < 1)
+    return (exact(1) / 2 > 0) and (exact(1) / 2 < 1)
 
 
 @theorem

@@ -148,11 +148,11 @@ def the_outer_bracket_pair_carries_exactly_one_power_of_p():
     outer_momentum_exponent = -1
     inner_exponent = 0
     return (
-        show(outer_position_exponent + outer_momentum_exponent == 1)
-        and show(inner_exponent + inner_exponent == 0)
-        and show(_bracket_weight(6, 6, True) == 13)
-        and show(_bracket_weight(6, 6, False) == 12)
-        and show(_bracket_weight_min(6, 6) == 12)
+        (outer_position_exponent + outer_momentum_exponent == 1)
+        and (inner_exponent + inner_exponent == 0)
+        and (_bracket_weight(6, 6, True) == 13)
+        and (_bracket_weight(6, 6, False) == 12)
+        and (_bracket_weight_min(6, 6) == 12)
     )
 
 
@@ -171,7 +171,7 @@ def the_H_bracket_preserves_the_weight_J_hbracket():
     records that the H-bracket carries weight 0."""
     weight_before = 6
     weight_after = 6
-    return show(weight_before == weight_after) and show(2 + 6 + 1 == 9)
+    return (weight_before == weight_after) and (2 + 6 + 1 == 9)
 
 
 @theorem
@@ -196,11 +196,11 @@ def the_generators_begin_at_weight_six_and_their_brackets_at_twelve():
     residual_two_corrections = 6 + 6
     residual_G_II_with_rhoB = bracket_with_rhoB + 3
     return (
-        show(prefactor_weights == [6, 8, 10, 12])
-        and show(leading == 6)
-        and show(bracket_with_rhoB == 9)
-        and show(residual_two_corrections == 12)
-        and show(residual_G_II_with_rhoB == 12)
+        (prefactor_weights == [6, 8, 10, 12])
+        and (leading == 6)
+        and (bracket_with_rhoB == 9)
+        and (residual_two_corrections == 12)
+        and (residual_G_II_with_rhoB == 12)
     )
 
 
@@ -212,7 +212,7 @@ def the_second_bracket_of_H_with_G_starts_at_weight_twelve():
     group (b) of S-H."""
     inner = _bracket_weight(6, 6, False)
     outer = _bracket_weight(6, 6, True)
-    return show(inner == 12) and show(outer == 13) and show(_bracket_weight_min(6, 6) == 12)
+    return (inner == 12) and (outer == 13) and (_bracket_weight_min(6, 6) == 12)
 
 
 @theorem
@@ -220,7 +220,7 @@ def the_later_generators_give_weight_twenty_four():
     """For j >= 2, K_j = {H, G^(j)} has weight >= 12 (J-hbracket) and G^(j) weight >= 12, so
     {{H,G^(j)}, G^(j)} has weight >= 12 + 12 = 24. Composed with P_{>j} it is O(p^24): group (c)
     of S-H, far smaller than p^12."""
-    return show(_bracket_weight_min(12, 12) == 24) and show(24 >= 12)
+    return (_bracket_weight_min(12, 12) == 24) and (24 >= 12)
 
 
 @theorem
@@ -232,7 +232,7 @@ def every_summand_of_t_minus_the_H_bracket_reaches_weight_twelve():
     first = 6 + 12
     remainder = 12
     later = 12
-    return show(first == 18) and show(min(first, remainder, later) == 12)
+    return (first == 18) and (min(first, remainder, later) == 12)
 
 
 @theorem
@@ -251,7 +251,7 @@ def the_leading_terms_of_t_have_weight_six_and_twelve():
     O(p^2)). The weight-6 leading term of t is exactly {H,G}."""
     w_g = 6
     w_later = 12
-    return show(w_g == 6) and show(w_later >= 12)
+    return (w_g == 6) and (w_later >= 12)
 
 
 @theorem
@@ -260,7 +260,7 @@ def the_weight_hypothesis_is_not_redundant():
     (for example a fixed smooth function of the outer variables alone) gives t = {H,f} + O(f^2)
     of weight 0, not O(p^6). So the lemma must carry the note-183 weights ([G^(1)] = 6,
     [G^(j)] >= 12). Arithmetic witness of the distinction, not a full counterexample."""
-    return show(0 < 6) and show(6 < 12)
+    return (0 < 6) and (6 < 12)
 
 
 @theorem
@@ -286,7 +286,7 @@ def the_two_terms_of_R_have_weights_twelve_and_thirteen():
     w_t = 6
     w_linear = w_t_minus_h1
     w_quadratic = 2 * w_t + 1
-    return show(min(w_linear, w_quadratic) == 12) and show(w_quadratic == 13)
+    return (min(w_linear, w_quadratic) == 12) and (w_quadratic == 13)
 
 
 # ---- D. Named steps. Each is a read from note 183 / r2-g5-torque-weight-rule or a textbook

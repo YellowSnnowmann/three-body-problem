@@ -168,17 +168,17 @@ def B3_instance_floor_and_gaps():
     r_floor = 2 * b / (A + sqrt(disc))
     r_min = 2 * r_floor
     return (
-        show(c == 5)
-        and show(kappa == 4)
-        and show(kappa > 1 / 4)
-        and show(kappa < c * c / 4)
-        and show(delta_E == 15 / 16)
-        and show(rho_ub == 32 / 15)
-        and show(rho_ub > S)
-        and show(disc == 9 / 4)
-        and show(r_floor == 1 / 2)
-        and show(r_min == 1)
-        and show(r_min / 2 == 1 / 2)
+        (c == 5)
+        and (kappa == 4)
+        and (kappa > 1 / 4)
+        and (kappa < c * c / 4)
+        and (delta_E == 15 / 16)
+        and (rho_ub == 32 / 15)
+        and (rho_ub > S)
+        and (disc == 9 / 4)
+        and (r_floor == 1 / 2)
+        and (r_min == 1)
+        and (r_min / 2 == 1 / 2)
     )
 
 
@@ -197,10 +197,10 @@ def B4_dictionary_three_normalisations():
     h_tilde = 2 * E
     r_floor_b1 = varpi2 / (c + sqrt(c * c + 2 * h_tilde * varpi2))
     return (
-        show(r_floor_b4 == 1 / 2)
-        and show(r_floor_b1 == 1 / 2)
-        and show(r_min_b2 == 1)
-        and show(r_min_b2 == 2 * r_floor_b4)
+        (r_floor_b4 == 1 / 2)
+        and (r_floor_b1 == 1 / 2)
+        and (r_min_b2 == 1)
+        and (r_min_b2 == 2 * r_floor_b4)
     )
 
 
@@ -292,11 +292,11 @@ def C6_instance_j_star():
     p = 2 * varpi2
     j_star = (2 / a_hi) * (varpi2 - d) ** 2
     return (
-        show(a_hi == 21 / 2)
-        and show(p == 8)
-        and show(p <= a_hi)
-        and show(j_star == 12 / 7)
-        and show(j_star > 0)
+        (a_hi == 21 / 2)
+        and (p == 8)
+        and (p <= a_hi)
+        and (j_star == 12 / 7)
+        and (j_star > 0)
     )
 
 

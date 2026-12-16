@@ -37,7 +37,7 @@ def s_one_equals_one_minus_a_half():
     The left side is S_1 = 2^(-1). The right side is 1 - 2^(-1). Each is evaluated exactly to
     the fraction 1/2, so the three numbers S_1, 1 - 2^(-1) and 1/2 are equal.
     """
-    return show(S_1 == 1 - 2**-1) and show(S_1 == 1 / 2) and show(1 - 2**-1 == 1 / 2)
+    return (S_1 == 1 - 2**-1) and (S_1 == 1 / 2) and (1 - 2**-1 == 1 / 2)
 
 
 @theorem

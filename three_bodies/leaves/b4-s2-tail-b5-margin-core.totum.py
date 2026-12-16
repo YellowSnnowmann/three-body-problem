@@ -66,14 +66,14 @@ def a_far_time_has_a_strict_nearest_pair():
 def the_sharp_far_turn_edge_is_104_over_441():
     """Claim (ii)/(iii), the far-turn edge (B2 / K3 section 3). The potential edge is 8/9 of B/R and
     the kinetic edge is 32/49 of B/R, so the exact constant is 8/9 - 32/49 = 104/441, positive."""
-    return show(Q(8, 9) - Q(32, 49) == Q(104, 441)) and show(Q(8, 9) > Q(32, 49))
+    return (Q(8, 9) - Q(32, 49) == Q(104, 441)) and (Q(8, 9) > Q(32, 49))
 
 
 @theorem
 def the_two_margin_constants_agree():
     """The weak constant 2/21 (from R >= 6 b_0, the frozen leaf (L)) lies below the sharp far-turn
     constant 104/441: 2/21 = 42/441 <= 104/441. Both are the same pinch; the sharp one is used."""
-    return show(Q(2, 21) <= Q(104, 441)) and show(Q(104, 441) > 0)
+    return (Q(2, 21) <= Q(104, 441)) and (Q(104, 441) > 0)
 
 
 @theorem

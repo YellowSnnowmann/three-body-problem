@@ -47,7 +47,7 @@ def an_integral_atom_is_decided_exactly_at_a_rational_start():
     |L|^2 == c with c = 4 is decided by integer arithmetic."""
     L = 1 + 1
     c = 4
-    return show(L * L == c)
+    return (L * L == c)
 
 
 @theorem
@@ -56,7 +56,7 @@ def a_rejected_atom_is_decided_the_same_way():
     with no second procedure."""
     L = 1 + 2
     c = 4
-    return show(L * L != c)
+    return (L * L != c)
 
 
 # --- 3. flux bookkeeping: tight inclusion is compatible, strict inclusion is not ------

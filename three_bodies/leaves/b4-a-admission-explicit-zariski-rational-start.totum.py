@@ -217,7 +217,7 @@ def an_explicit_rational_collinear_start_with_negative_energy():
     A rational start on a proper invariant stratum, so the strata carry rational points."""
     U = 1 / 1 + 1 / 1 + 1 / 2  # 1/|r1-r2| + 1/|r1-r3| + 1/|r2-r3| = 1 + 1/2 + 1
     K = exact("0")
-    return show(exact("5") / 2 == U) and show(exact("-5") / 2 == K - U) and show(K - U < 0)
+    return (exact("5") / 2 == U) and (exact("-5") / 2 == K - U) and (K - U < 0)
 
 
 @main

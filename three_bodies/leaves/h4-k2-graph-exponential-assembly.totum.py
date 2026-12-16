@@ -133,7 +133,7 @@ def the_apocentre_powers_are_three_halves_and_five_halves():
     """k=1 and k=2 in int(d+s^2)^(-k)ds<=C d^(1/2-k) give d^-1/2 and d^-3/2.
     The further u^-1 in the first integrand raises these to d^-3/2 and d^-5/2.
     """
-    return show(1 / 2 - 1 == -1 / 2) and show(1 / 2 - 2 == -3 / 2) and show(1 / 2 - 2 - 1 == -5 / 2)
+    return (1 / 2 - 1 == -1 / 2) and (1 / 2 - 2 == -3 / 2) and (1 / 2 - 2 - 1 == -5 / 2)
 
 
 @theorem

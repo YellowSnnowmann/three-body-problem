@@ -33,7 +33,7 @@ def one_over_one_quarter_is_four():
     quarter, not a Python float.  Exact fractions divide exactly, and one
     divided by one quarter is the whole number four.
     """
-    return show(1 / exact("1/4") == 4)
+    return (1 / exact("1/4") == 4)
 
 
 @theorem
@@ -42,7 +42,7 @@ def four_is_at_least_the_margin():
 
     The right side is the exact rational 123/1000, which is below 4.
     """
-    return show(4 >= MARGIN)  # noqa: SIM300 - the obligation states 4 >= 0.123, not the converse
+    return (4 >= MARGIN)  # noqa: SIM300 - the obligation states 4 >= 0.123, not the converse
 
 
 @theorem
@@ -53,4 +53,4 @@ def the_regime_delta_over_gamma_is_allowed():
     is no hypothesis, so there is nothing to assume and every case is the one
     numeric case.
     """
-    return show(1 / exact("1/4") == 4) and show(4 >= MARGIN)  # noqa: SIM300 - as stated
+    return (1 / exact("1/4") == 4) and (4 >= MARGIN)  # noqa: SIM300 - as stated

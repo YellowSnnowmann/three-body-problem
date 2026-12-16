@@ -49,7 +49,7 @@ def far_gap_d_le_two_a_is_refuted_by_a_counterexample():
     not make 'J >= 0 iff r_min >= d' true: the branch P <= d <= 2a is not empty for e > 0."""
     k, aa, dd, ee = 1, 1, exact("3/2"), exact("1/2")
     J = k * aa * (1 - ee**2) - k * dd * (2 - dd / aa)
-    return show(J == 0) and show(aa * (1 - ee) < dd) and show(dd <= 2 * aa)
+    return (J == 0) and (aa * (1 - ee) < dd) and (dd <= 2 * aa)
 
 
 @theorem
@@ -58,7 +58,7 @@ def far_gap_d_le_two_a_is_refuted_strictly():
     the test accepts. A strictly worse case than the equality one."""
     k, aa, dd, ee = 1, 1, exact("7/4"), exact("1/2")
     J = k * aa * (1 - ee**2) - k * dd * (2 - dd / aa)
-    return show(J == exact("5/16")) and show(aa * (1 - ee) < dd) and show(dd < 2 * aa)
+    return (J == exact("5/16")) and (aa * (1 - ee) < dd) and (dd < 2 * aa)
 
 
 # ------------------------------------------------ R2. the degenerate torque / spin test is total
@@ -94,7 +94,7 @@ def the_undecided_band_has_width_two_thr():
 @theorem
 def the_gate_table_counts_twelve_gated_and_183_ungated():
     """s2-switch-gate-all-levels: 12 of the 195 residual levels are gated, 183 are not."""
-    return show(12 + 183 == 195) and show(195 - 12 == 183)
+    return (12 + 183 == 195) and (195 - 12 == 183)
 
 
 @theorem
@@ -180,7 +180,7 @@ def m1o_far_leg_remainder_exponent_is_k_plus_one_half():
     ok = True
     for k in range(1, 6):
         ok = ok and (2 * (k + 1) != 2 * k + 1)  # k+1/2 not an integer, so not k+1
-    return show(ok)
+    return (ok)
 
 
 # ------------------------------------------------ R7. O2 / O6: beta M in [3/4, 1]
@@ -242,7 +242,7 @@ def t3_binomial_covering_bound_up_to_two_hundred():
     ok = True
     for k in range(1, 201):
         ok = ok and (5**k >= 4**k + k * 4**(k - 1))
-    return show(ok)
+    return (ok)
 
 
 # ------------------------------------------------ the rows that are about the flow (named sorries)

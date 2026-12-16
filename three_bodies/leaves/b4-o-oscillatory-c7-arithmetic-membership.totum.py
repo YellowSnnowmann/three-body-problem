@@ -85,7 +85,7 @@ def inside_the_unit_interval_the_square_is_below_one():
 @theorem
 def a_nonzero_real_square_can_be_below_one():
     """The bare statement over the reals is FALSE: 1/2 is nonzero with square 1/4 < 1."""
-    return show(exact("1/2") * exact("1/2") < 1) and show(exact("1/2") != 0)
+    return (exact("1/2") * exact("1/2") < 1) and (exact("1/2") != 0)
 
 
 # --- The distance bound (o7 Lemma 4), in the cleared form. ---

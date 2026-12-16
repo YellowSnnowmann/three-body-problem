@@ -425,7 +425,7 @@ def the_chain_index_is_not_the_dynamical_trip_count():
     """The chain index counts outward crossings of S; the M/S trip index counts inner turns. Two
     S-crossings bracket many inner turns (7 turns to 2 crossings), so the counts differ."""
     turns, crossings = 7, 2
-    return show(turns >= crossings) and show(turns - crossings > 0)
+    return (turns >= crossings) and (turns - crossings > 0)
 
 
 s, h = unknown("s"), unknown("h")

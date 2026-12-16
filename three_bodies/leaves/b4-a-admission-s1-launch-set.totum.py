@@ -390,11 +390,11 @@ def the_example_launch_is_physically_admissible():
     """E < 0, the pair (1,2) is the nearest pair, r12 = 1 >= d = 1/10, r12 <= 2 rho0, the section is
     beyond S1, and the launch is outward (Vx = 1/20 > 0)."""
     return (
-        show(_t["E"] < 0)
-        and show(Fraction(1) <= 2 * _t["rho0"])
-        and show(Fraction(13000) >= _t["S1"])
-        and show(Fraction(1, 20) > 0)
-        and show(Fraction(13000) - Fraction(1, 2) > Fraction(1))
+        (_t["E"] < 0)
+        and (Fraction(1) <= 2 * _t["rho0"])
+        and (Fraction(13000) >= _t["S1"])
+        and (Fraction(1, 20) > 0)
+        and (Fraction(13000) - Fraction(1, 2) > Fraction(1))
     )
 
 
@@ -402,15 +402,13 @@ def the_example_launch_is_physically_admissible():
 def the_example_launch_passes_the_energy_condition_and_fails_the_spin_margin():
     """-2 eps_bar d <= kappa (the weakened energy condition holds), but
     (|s0| - Delta_s)^2 <= g(d): the test rejects the launch on the spin margin alone."""
-    return show(-2 * (_t["eps0"] + _Dee) * Fraction(1, 10) <= _t["kap"]) and show(
-        (_t["s0"] - _Dse) ** 2 <= _gt
-    )
+    return (-2 * (_t["eps0"] + _Dee) * Fraction(1, 10) <= _t["kap"]) and ((_t["s0"] - _Dse) ** 2 <= _gt)
 
 
 @theorem
 def the_example_launch_clears_the_osculating_pericentre():
     """s0^2 > g0(d): the osculating pericentre is strictly beyond d, with a positive margin."""
-    return show(_t["s0"] ** 2 > _g0t)
+    return (_t["s0"] ** 2 > _g0t)
 
 
 @theorem
@@ -419,7 +417,7 @@ def the_osculating_margin_of_the_example_is_a_rational_number():
     eps0 = |u|^2/2 - kappa/r12 and hence g0(d) = 2 kappa d + 2 eps0 d^2 are all rational, so the
     OSCULATING graze test is a rational sign test with no square root. This is the part the old
     leaf wrongly sent to a1/a2; only the drifted test boundary (below) needs radicals."""
-    return show(_t["s0"] ** 2 - _g0t == Fraction(923139, 10000000000))
+    return (_t["s0"] ** 2 - _g0t == Fraction(923139, 10000000000))
 
 
 @theorem
@@ -440,12 +438,12 @@ def the_example_launch_is_safe_over_its_escaping_excursion():
     escI = 1 / (2 * Vminp * S**2)
     drift = 3 * _t["Gm3"] * _t["rho"] ** 2 * escI
     return (
-        show(Vmin2 > 0)
-        and show(Vminp2 > 0)
-        and show(Fraction(1, 20) ** 2 / 2 > Kp / S)
-        and show(drop6 < Vmin2 / 2)
-        and show(drift < _t["s0"] ** 2 - _g0t)
-        and show((_t["s0"] - drift) ** 2 > _gt)
+        (Vmin2 > 0)
+        and (Vminp2 > 0)
+        and (Fraction(1, 20) ** 2 / 2 > Kp / S)
+        and (drop6 < Vmin2 / 2)
+        and (drift < _t["s0"] ** 2 - _g0t)
+        and ((_t["s0"] - drift) ** 2 > _gt)
     )
 
 

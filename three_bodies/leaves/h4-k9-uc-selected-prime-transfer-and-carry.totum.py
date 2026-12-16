@@ -203,10 +203,10 @@ def the_shape_vocabulary_is_finite_and_independent_of_n():
     shape is separately n-free (named step S1, j-freeness half)."""
     return (
         the_budget_is_the_j_free_shape_inequality()
-        and show(len(UNIVERSE) == 659)
-        and show(len(FIRST_DIGIT) == 41)
-        and show(max(row[1] for row in UNIVERSE) <= 10)
-        and show(len(universe()) == 659)  # deterministic rebuild
+        and (len(UNIVERSE) == 659)
+        and (len(FIRST_DIGIT) == 41)
+        and (max(row[1] for row in UNIVERSE) <= 10)
+        and (len(universe()) == 659)  # deterministic rebuild
     )
 
 
@@ -278,9 +278,9 @@ def determinant_rank_transfer_window():
         + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0])
     )
     return (
-        show(rank_mod_p(M, 2) < 3)
-        and show(all(rank_mod_p(M, p) == 3 for p in ps if p != 2))
-        and show(det == 8)
+        (rank_mod_p(M, 2) < 3)
+        and (all(rank_mod_p(M, p) == 3 for p in ps if p != 2))
+        and (det == 8)
     )
 
 
@@ -300,9 +300,9 @@ def augmented_inconsistency_transfers_off_the_bad_prime():
         return rank_mod_p(aug, p) > rank_mod_p(M, p)
 
     return (
-        show(all(inconsistent(p) for p in ps if p != 3))
-        and show(not inconsistent(3))
-        and show(rank_mod_p(M, 3) < rank_mod_p(M, 5))
+        (all(inconsistent(p) for p in ps if p != 3))
+        and (not inconsistent(3))
+        and (rank_mod_p(M, 3) < rank_mod_p(M, 5))
     )
 
 
@@ -317,7 +317,7 @@ def cramer_denominators_divide_the_pivot_minor():
     det = M[0][0] * M[1][1] - M[0][1] * M[1][0]
     s1_num = b[0] * M[1][1] - M[0][1] * b[1]
     s2_num = M[0][0] * b[1] - b[0] * M[1][0]
-    return show(det == 5 and s1_num == 2 and s2_num == 1 and 1 * s1_num + 3 * s2_num == det)
+    return (det == 5 and s1_num == 2 and s2_num == 1 and 1 * s1_num + 3 * s2_num == det)
 
 
 @theorem
@@ -327,7 +327,7 @@ def nested_affine_solution_sets_stabilize():
     affine subspaces of equal dimension are equal.  Example in K^2: S_1 = {x = 0}
     (dim 1) >= S_2 = {x = 0, y = 0} (dim 0) = S_3."""
     dims = [1, 0, 0]
-    return show(dims[0] >= dims[1] >= dims[2] and dims[1] == dims[2])
+    return (dims[0] >= dims[1] >= dims[2] and dims[1] == dims[2])
 
 
 @theorem
@@ -343,7 +343,7 @@ def one_good_prime_suffices():
                 usable = s and g
                 rule = (not usable) or x
                 ok = ok and (not (usable and rule) or x)
-    return show(ok)
+    return (ok)
 
 
 @theorem

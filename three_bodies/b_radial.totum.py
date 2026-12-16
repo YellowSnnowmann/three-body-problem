@@ -50,7 +50,7 @@ def barycentre_cancellation_bounds_weighted_t_squared():
 @theorem
 def lower_radial_factor_is_at_least_seven_eighths():
     """225/256 is at least the convenient lower bound 7/8."""
-    return show(225 / 256 >= 7 / 8)
+    return (225 / 256 >= 7 / 8)
 
 
 @theorem

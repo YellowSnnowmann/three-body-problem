@@ -57,16 +57,16 @@ from totum import *
 @theorem
 def the_counterexample_has_a_zero_centre_of_mass():
     """m = (1, 3/4, 1) at x = (-1, 0, 0), (0, 0, 0), (1, 0, 0): the x-centre of mass is 0."""
-    return show((1 * (-1) + Frac(3, 4) * 0 + 1 * 1) / (1 + Frac(3, 4) + 1) == 0)
+    return ((1 * (-1) + Frac(3, 4) * 0 + 1 * 1) / (1 + Frac(3, 4) + 1) == 0)
 
 
 @theorem
 def the_counterexample_accelerations_are_centripetal():
     """With G = 1 and omega = 1, each body's acceleration is -x_i; the gaps are 1, 2, 1."""
     return (
-        show(Frac(3, 4) * (0 - (-1)) / 1**3 + 1 * (1 - (-1)) / 2**3 == 1)
-        and show(1 * (-1 - 0) / 1**3 + 1 * (1 - 0) / 1**3 == 0)
-        and show(1 * (-1 - 1) / 2**3 + Frac(3, 4) * (0 - 1) / 1**3 == -1)
+        (Frac(3, 4) * (0 - (-1)) / 1**3 + 1 * (1 - (-1)) / 2**3 == 1)
+        and (1 * (-1 - 0) / 1**3 + 1 * (1 - 0) / 1**3 == 0)
+        and (1 * (-1 - 1) / 2**3 + Frac(3, 4) * (0 - 1) / 1**3 == -1)
     )
 
 
@@ -74,10 +74,10 @@ def the_counterexample_accelerations_are_centripetal():
 def the_counterexample_energy_is_minus_one():
     """T = 1, U = 2, E = -1 < 0: the start has negative energy."""
     return (
-        show(Frac(1, 2) * (1 * 1 + Frac(3, 4) * 0 + 1 * 1) == 1)
-        and show(1 * Frac(3, 4) / 1 + 1 * 1 / 2 + Frac(3, 4) * 1 / 1 == 2)
-        and show(1 - 2 == -1)
-        and show(-1 < 0)
+        (Frac(1, 2) * (1 * 1 + Frac(3, 4) * 0 + 1 * 1) == 1)
+        and (1 * Frac(3, 4) / 1 + 1 * 1 / 2 + Frac(3, 4) * 1 / 1 == 2)
+        and (1 - 2 == -1)
+        and (-1 < 0)
     )
 
 
@@ -85,10 +85,10 @@ def the_counterexample_energy_is_minus_one():
 def the_counterexample_has_no_gap_below_one():
     """r12^2 = 1, r13^2 = 4, r23^2 = 1: the smallest gap is 1, so NOHIT holds at d = 1/2."""
     return (
-        show((0 - (-1)) ** 2 == 1)
-        and show((1 - (-1)) ** 2 == 4)
-        and show((1 - 0) ** 2 == 1)
-        and show(Frac(1, 2) < 1)
+        ((0 - (-1)) ** 2 == 1)
+        and ((1 - (-1)) ** 2 == 4)
+        and ((1 - 0) ** 2 == 1)
+        and (Frac(1, 2) < 1)
     )
 
 
@@ -96,13 +96,13 @@ def the_counterexample_has_no_gap_below_one():
 def the_counterexample_far_body_radii_are_bounded():
     """R_1 = R_3 = 11/7 and R_2 = 0, all below 2: no level S >= 2 is crossed."""
     return (
-        show(0 - (Frac(3, 4) * 0 + 1 * 1) / (Frac(3, 4) + 1) == Frac(-4, 7))
-        and show(-1 - Frac(4, 7) == Frac(-11, 7))
-        and show((1 * (-1) + 1 * 1) / (1 + 1) == 0)
-        and show((1 * (-1) + Frac(3, 4) * 0) / (1 + Frac(3, 4)) == Frac(-4, 7))
-        and show(1 - Frac(-4, 7) == Frac(11, 7))
-        and show(Frac(11, 7) < 2)
-        and show(0 < 2)
+        (0 - (Frac(3, 4) * 0 + 1 * 1) / (Frac(3, 4) + 1) == Frac(-4, 7))
+        and (-1 - Frac(4, 7) == Frac(-11, 7))
+        and ((1 * (-1) + 1 * 1) / (1 + 1) == 0)
+        and ((1 * (-1) + Frac(3, 4) * 0) / (1 + Frac(3, 4)) == Frac(-4, 7))
+        and (1 - Frac(-4, 7) == Frac(11, 7))
+        and (Frac(11, 7) < 2)
+        and (0 < 2)
     )
 
 
@@ -118,7 +118,7 @@ def a_radius_kept_below_the_section_never_crosses():
 def the_counterexample_stays_below_the_effective_section():
     """The far radii 11/7 and 0 are below 100; the effective section has S0 >= 100, so no
     outward crossing of R_k = S exists on this start."""
-    return show(Frac(11, 7) < 100) and show(0 < 100)
+    return (Frac(11, 7) < 100) and (0 < 100)
 
 
 # ===========================================================================
@@ -414,7 +414,7 @@ def the_start_radius_plus_the_step_stays_in_the_box():
 def picard_inclusion_needs_the_start_radius_too():
     """Exact witness: eps = F = rho = h = 1 gives hF = 1 <= rho but eps + hF = 2 > rho."""
     eps, F, rho, h = Frac(1), Frac(1), Frac(1), Frac(1)
-    return show(h * F <= rho) and show(not (eps + h * F <= rho))
+    return (h * F <= rho) and (not (eps + h * F <= rho))
 
 
 @theorem

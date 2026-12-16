@@ -41,7 +41,7 @@ def the_point_lies_in_the_half_level_set():
     a = exact("1/2")
     x = exact("1/2")
     y = exact("0")
-    return show(belongs_to_S(a, x, y))
+    return (belongs_to_S(a, x, y))
 
 
 @theorem
@@ -49,7 +49,7 @@ def the_point_has_rational_coordinates():
     """(1/2, 0) has rational coordinates: x = 1/2 and y = 0/1, as integer ratios."""
     x = exact("1/2")
     y = exact("0")
-    return show(2 * x == 1) and show(2 != 0) and show(1 * y == 0) and show(1 != 0)
+    return (2 * x == 1) and (2 != 0) and (1 * y == 0) and (1 != 0)
 
 
 # --- The same claims as literal implications with the values in `given` ---------------------

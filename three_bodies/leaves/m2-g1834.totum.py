@@ -71,7 +71,7 @@ def the_exponent_for_l_equal_five_is_minus_three():
     exponent -(5 + 1) // 2 used below is the exact value of -(l+1)/2 at l = 5, and it
     pins the exponent addition R^(-2) * R^(-1) = R^(-3) of the single step.
     """
-    return show((5 + 1) / 2 == 3) and show(-(5 + 1) / 2 == -3) and show(-2 + (-1) == -3)
+    return ((5 + 1) / 2 == 3) and (-(5 + 1) / 2 == -3) and (-2 + (-1) == -3)
 
 
 @theorem
@@ -166,9 +166,9 @@ def an_exact_instance_satisfies_the_conclusion():
     hypotheses are satisfiable together and the claim is non-vacuous.
     """
     return (
-        show(2**-3 <= (1 / 1) * 1**2 * 2**-2)
-        and show((1 / 1) * 1**2 * 2**-2 == 1 / 4)
-        and show(2**-3 == 1 / 8)
+        (2**-3 <= (1 / 1) * 1**2 * 2**-2)
+        and ((1 / 1) * 1**2 * 2**-2 == 1 / 4)
+        and (2**-3 == 1 / 8)
     )
 
 

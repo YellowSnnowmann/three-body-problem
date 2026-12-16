@@ -240,7 +240,7 @@ def no_physical_shift_meets_the_pM_tube():
     in v is p^4 or p^5 (h3-transfer, section-shift (6.1)); in C it is p^6 or p^7. For M > 12 and small p,
     p^M < p^5 <= p^4 < p^6 < p^7, so a shift of a physical quantity exceeds the tube: the physical orbit
     must not be compared with the tube. M = 13, exponents: 13 > 7 > 6 > 5 > 4."""
-    return show(13 > 7) and show(7 > 6) and show(6 > 5) and show(5 > 4)
+    return (13 > 7) and (7 > 6) and (6 > 5) and (5 > 4)
 
 
 # ---------------------------------------------------------------- 4. the weighted A1 neighbourhood: the blocking step
@@ -283,7 +283,7 @@ def the_order_U_then_d_then_p_lets_p_depend_on_d():
     p*(d, r). So a fixed d and a small p at that d are always available; but a SINGLE p and r that work
     for ALL d at once is not what h323 proves. The A1 interface of h44 asks for the latter when it asks
     for one weighted ball around z_* that H3 supplies on the whole prefix for every admitted d."""
-    return show(1 / 200 == 1 / 200) and show(3 < 30) and show(200 > 30)
+    return (1 / 200 == 1 / 200) and (3 < 30) and (200 > 30)
 
 
 # ---------------------------------------------------------------- 5. the assembly

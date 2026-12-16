@@ -140,11 +140,11 @@ def the_kappa_six_windows():
     """kappa <= 6 sends 1/(60 kappa + 60) to at worst 1/420 and 1/(25 kappa) to at
     worst 1/150. The product constants are q <= (1001/1000) kappa."""
     return (
-        show(60 * 6 + 60 == 420)
-        and show(25 * 6 == 150)
-        and show(1 / 420 <= 1 / 100)
-        and show(1 / 150 <= 1 / 25)
-        and show(1001 / 1000 * 6 == 6006 / 1000)
+        (60 * 6 + 60 == 420)
+        and (25 * 6 == 150)
+        and (1 / 420 <= 1 / 100)
+        and (1 / 150 <= 1 / 25)
+        and (1001 / 1000 * 6 == 6006 / 1000)
     )
 
 
@@ -367,10 +367,10 @@ def the_sum_norm_needs_the_sharper_c5_choice():
     valid only for eps0 <= 1/840, where 6/840 = 1/140 <= 1/100. So 1/420 and 1/840 are
     different objects, not a typo."""
     return (
-        show(6 / 420 == 1 / 70)
-        and show(1 / 70 > 1 / 100)
-        and show(6 / 840 == 1 / 140)
-        and show(1 / 140 <= 1 / 100)
+        (6 / 420 == 1 / 70)
+        and (1 / 70 > 1 / 100)
+        and (6 / 840 == 1 / 140)
+        and (1 / 140 <= 1 / 100)
     )
 
 

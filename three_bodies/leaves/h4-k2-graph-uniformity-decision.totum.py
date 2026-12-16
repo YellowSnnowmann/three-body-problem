@@ -186,7 +186,7 @@ def below_the_threshold_the_exponent_is_a_fixed_power_of_one_over_d():
 def the_graph_error_d_exponent_equals_N_minus_25_halves():
     """Check the exponent identity at a second order, N = 13: 13 - 25/2 = 1/2,
     and 2*13 - 25 = 1, so u^1 = d^(1/2)."""
-    return show(2 * 13 - 25 == 2 * (13 - 25 / 2)) and show(2 * (13 - 25 / 2) == 1)
+    return (2 * 13 - 25 == 2 * (13 - 25 / 2)) and (2 * (13 - 25 / 2) == 1)
 
 
 # --- 4. branch (B) is empty: the exponent lies in a FIXED interval --------
@@ -261,7 +261,7 @@ def branch_B_is_empty():
     none, no count grows like 1/d. Hence the graph error cannot carry
     d^(-N(d)) with N(d) -> infinity. Shown at the working top order, whose
     exponent is 5 >= 0."""
-    return show(5 >= 0) and show(15 - 25 / 2 == 5 / 2)
+    return (5 >= 0) and (15 - 25 / 2 == 5 / 2)
 
 
 @theorem

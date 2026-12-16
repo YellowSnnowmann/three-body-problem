@@ -133,7 +133,7 @@ def third_derivative_norm_squared_bounded():
 @theorem
 def first_derivative_norm_is_two():
     """DF=(Id-3 n n^T)/rho^3: singular values 1,1,4 over rho^3, so ||DF|| = 2/rho^3."""
-    return show(4 == 2**2) and show(1 <= 4)
+    return (4 == 2**2) and (1 <= 4)
 
 
 # ---------------------------------------------------------------------------
@@ -147,7 +147,7 @@ def first_derivative_norm_is_two():
 def taylor_remainder_coefficients():
     """int_0^1 (1-t) dt = 1/2 and int_0^1 (1-t)^2 dt = 1/3, with 6 and 24, give 1/2*6=3 and
     1/6*24=4 for the two remainders."""
-    return show(exact("1/2") * 6 == 3) and show(exact("1/6") * 24 == 4)
+    return (exact("1/2") * 6 == 3) and (exact("1/6") * 24 == 4)
 
 
 @theorem
@@ -235,7 +235,7 @@ def outer_remainder_constant():
 def potential_bounds_constants():
     """|Psi*| <= (C1/2) r^2/Rr^3 = m3 r^2/Rr^3 and |grad_Y Psi*| <= (3/2) C1 r^2/Rr^4
     = 3 m3 r^2/Rr^4: the continue constants are 1/2*2=1 and 3/2*2=3."""
-    return show(exact("1/2") * 2 == 1) and show(exact("3/2") * 2 == 3)
+    return (exact("1/2") * 2 == 1) and (exact("3/2") * 2 == 3)
 
 
 @theorem
@@ -259,11 +259,11 @@ def note_87_force_constants_recovered():
     |T-T0| <= 48(10/9)^4/R^4 <= 300/R^4, |U| <= 12(10/9)^4/R^4 <= 60/R^4, |Psi*| <= 16(10/9)^3/R^3,
     |grad_Y Psi*| <= 48(10/9)^4/R^4 <= 300/R^4."""
     return (
-        show(2 * 1 * 4 * (exact("10/9")) ** 3 <= 12)
-        and show(3 * 1 * 1 * 16 * (exact("10/9")) ** 4 <= 300)
-        and show(exact("3/4") * 1 * 16 * (exact("10/9")) ** 4 <= 60)
-        and show(1 * 16 * (exact("10/9")) ** 3 <= 32)
-        and show(3 * 16 * (exact("10/9")) ** 4 <= 300)
+        (2 * 1 * 4 * (exact("10/9")) ** 3 <= 12)
+        and (3 * 1 * 1 * 16 * (exact("10/9")) ** 4 <= 300)
+        and (exact("3/4") * 1 * 16 * (exact("10/9")) ** 4 <= 60)
+        and (1 * 16 * (exact("10/9")) ** 3 <= 32)
+        and (3 * 16 * (exact("10/9")) ** 4 <= 300)
     )
 
 
@@ -406,7 +406,7 @@ def mean_tensor_trace_identity():
 def mean_tensor_is_smooth_at_zero_eccentricity():
     """At e=0 the axes i=b/e are undefined, but b is smooth and Mbar = (a^2/2)[P+5 b b^T]
     is a polynomial in b; at e=0 it is (a^2/2)P, no division by e anywhere."""
-    return show(exact("1/2") * ((1 - 0) + 5 * 0**2) == exact("1/2"))
+    return (exact("1/2") * ((1 - 0) + 5 * 0**2) == exact("1/2"))
 
 
 # ---------------------------------------------------------------------------
@@ -453,7 +453,7 @@ def projected_primitive_identity():
 def primitive_coefficient_bound():
     """The sum of absolute coefficient bounds of P is 1/2+2+4+1+5/3 = 55/6 < 10, so |P| <= 10 a^2
     and |W1| = a^{3/2}|P|/sqrt(M) <= 10 a^{7/2}/sqrt(M)."""
-    return show(exact("1/2") + 2 + 4 + 1 + exact("5/3") <= 10)
+    return (exact("1/2") + 2 + 4 + 1 + exact("5/3") <= 10)
 
 
 @theorem
@@ -461,14 +461,14 @@ def mean_primitive_perturbation_constants():
     """Under the tide (|T| <= 5 mu r/R^3, r <= 2a, r|u| <= sqrt(M a)): |X'_p|,|c'_p| <= 12a delta,
     |Z'_p| <= 6a delta, so |M'| <= (12+6+48) a^2 delta = 66 a^2 delta <= 72 a^2 delta, and
     |W1'-(qq-Mbar)| <= (36+6)*10 a^{7/2} delta/sqrt(M) = 420 a^{7/2} delta/sqrt(M)."""
-    return show(12 + 6 + 48 == 66) and show(66 <= 72) and show((36 + 6) * 10 == 420)
+    return (12 + 6 + 48 == 66) and (66 <= 72) and ((36 + 6) * 10 == 420)
 
 
 @theorem
 def tidal_delta_scales_with_a():
     """delta = 5 mu a^{3/2}/(sqrt(M) R^3) from |T| <= 2 mu r/Rr^3 with Rr >= 3R/4: the factor is
     at most 2/(3/4)^3 = 128/27 < 5, so |T| <= 5 mu r/R^3."""
-    return show(2 / (exact("3/4")) ** 3 <= 5)
+    return (2 / (exact("3/4")) ** 3 <= 5)
 
 
 # ---------------------------------------------------------------------------
@@ -562,7 +562,7 @@ def ratio_condition_keeps_note87_constants():
 def primitive_height_constant_monotone():
     """|W1| <= 10 a^{7/2}/sqrt(M) is nondecreasing in a_hi. Squared at the normalised box
     (a_hi=2, M >= 1/4): |W1|^2 <= 100 a^7/M <= 100*2^7*4 = 51200 <= 227^2, so |W1| <= 227."""
-    return show(100 * 2**7 * 4 <= 227**2)
+    return (100 * 2**7 * 4 <= 227**2)
 
 
 # ---------------------------------------------------------------------------
@@ -598,7 +598,7 @@ def outer_energy_drift_total_variation():
     most 2/3 S^-3 (two passes, 2*(1/3)*(1/S^3)); this replaces note-87's crude 24 S^-3 and
     lowers the outer energy constant from 64+300*24=7264 to 64+300*(2/3)=264, plus the
     H-term 990 H y <= 6, i.e. 270 (section 9)."""
-    return show(2 * exact("1/3") == exact("2/3")) and show(64 + 300 * exact("2/3") <= 270)
+    return (2 * exact("1/3") == exact("2/3")) and (64 + 300 * exact("2/3") <= 270)
 
 
 # ---------------------------------------------------------------------------

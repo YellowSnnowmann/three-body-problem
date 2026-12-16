@@ -31,7 +31,7 @@ def the_literal_family_is_not_area_preserving():
 def threshold_in_k_for_the_lms_constant():
     """K4(k) = (2pi)^3 k <= 7/8 iff k <= 7 / (8 (2pi)^3), which lies in (0.003527, 0.003529)."""
     kstar = exact("7/8") / K4_per_k
-    return show(kstar > exact("0.003527")) and show(kstar < exact("0.003529"))
+    return (kstar > exact("0.003527")) and (kstar < exact("0.003529"))
 
 
 @theorem
@@ -42,13 +42,13 @@ def thresholds_in_k_for_the_other_constants():
     a4 = exact("63/200") / K4_per_k
     true_a1 = 14 * golden_markoff**2 / K4_per_k
     return (
-        show(a2 > exact("0.00146"))
-        and show(a2 < exact("0.00147"))
-        and show(a4 > exact("0.00126"))
-        and show(a4 < exact("0.00128"))
-        and show(true_a1 > exact("0.00823"))
-        and show(true_a1 < exact("0.00824"))
-        and show(true_a1 * 100 < exact("0.9716"))
+        (a2 > exact("0.00146"))
+        and (a2 < exact("0.00147"))
+        and (a4 > exact("0.00126"))
+        and (a4 < exact("0.00128"))
+        and (true_a1 > exact("0.00823"))
+        and (true_a1 < exact("0.00824"))
+        and (true_a1 * 100 < exact("0.9716"))
     )
 
 
@@ -58,7 +58,7 @@ def the_test_family_has_hermans_periodic_weights():
     So ||phi||_{C^3}/||phi||_{C^4} = 1/(2pi) <= 1/4, ||phi||_{C^2}/||phi||_{C^4} = 1/(2pi)^2 <= 1/32 and
     ||phi||_{C^1}/||phi||_{C^4} = 1/(2pi)^3 <= 1/192. These are the weights u of Herman 11.11 A.1, so the pair
     (14, 0.097) is licensed for this family (unlike for the general phi of h43)."""
-    return show(two_pi >= 4) and show(two_pi**2 >= 32) and show(two_pi**3 >= 192)
+    return (two_pi >= 4) and (two_pi**2 >= 32) and (two_pi**3 >= 192)
 
 
 @theorem
@@ -67,7 +67,7 @@ def the_embedding_constant_twelve_sqrt_210_is_the_cauchy_schwarz_constant():
     and sum_{n != 0} (2 pi n)^-6 = 2 zeta(6) / (2 pi)^6 = 2 / (945 * 64) = 1 / 30240 (zeta(6) = pi^6/945, a join).
     And (12 sqrt 210)^2 = 144 * 210 = 30240. So the constant of (3.56)'s first step is exactly the
     Cauchy-Schwarz constant, and it is sharp (equality for c_n proportional to n^-6 at x = 0)."""
-    return show(2 * exact("1/945") / 2**6 == 1 / exact("30240")) and show(144 * 210 == 30240)
+    return (2 * exact("1/945") / 2**6 == 1 / exact("30240")) and (144 * 210 == 30240)
 
 
 @theorem
@@ -88,10 +88,10 @@ def linear_ratio_of_sobolev_norm_to_k4():
     sup_per_k = 1 / (4 * pi * s)
     ratio = 1 / (4 * sqrt(2) * pi * s)
     return (
-        show(sup_per_k > exact("0.0853"))
-        and show(sup_per_k < exact("0.0854"))
-        and show(ratio > exact("0.0603"))
-        and show(ratio < exact("0.0604"))
+        (sup_per_k > exact("0.0853"))
+        and (sup_per_k < exact("0.0854"))
+        and (ratio > exact("0.0603"))
+        and (ratio < exact("0.0604"))
     )
 
 
@@ -102,10 +102,10 @@ def hermans_c2_over_gamma_exceeds_the_linear_ratio():
     0.0604 = 0.2416. So the stated bound is not contradicted at small k, and is loose by a factor above 4."""
     lin = exact("0.0604")
     return (
-        show(exact("0.097") / exact("1/4") > 4 * lin)
-        and show(exact("0.097") / golden_markoff > 4 * lin)
-        and show(exact("0.081") / exact("1/4") > 4 * lin)
-        and show(exact("0.153") / exact("1/4") > 4 * lin)
+        (exact("0.097") / exact("1/4") > 4 * lin)
+        and (exact("0.097") / golden_markoff > 4 * lin)
+        and (exact("0.081") / exact("1/4") > 4 * lin)
+        and (exact("0.153") / exact("1/4") > 4 * lin)
     )
 
 
@@ -116,7 +116,7 @@ def any_valid_c2_for_golden_gamma_is_at_least_0_023():
     The limit is the first-order step, which rests on psi = k psi1 + O(k^2); that is the sorry below."""
     sorry("psi_k = k psi1 + O(k^2) in W^{3,2} for the golden circle of the test family (standard KAM/Herman fact; float-checked only)")
     bound = golden_markoff / (4 * sqrt(2) * pi * sin(pi * gamma0))
-    return show(bound > exact("0.023")) and show(bound < exact("0.0231"))
+    return (bound > exact("0.023")) and (bound < exact("0.0231"))
 
 
 @theorem
@@ -124,4 +124,4 @@ def bound_on_sup_at_the_lms_threshold():
     """C2 c1 Gamma / (6 sqrt 210) with (0.097, 14, 1/4) is in (0.0039, 0.00391). The first-order sup norm of the
     circle at k = 0.003529 is below 0.0854 * 0.003529 < 0.000302, so 12 times below the bound."""
     b = exact("0.097") * 14 * exact("1/4") / (6 * sqrt(210))
-    return show(b > exact("0.0039")) and show(b < exact("0.00391")) and show(exact("0.0854") * exact("0.003529") * 12 < b)
+    return (b > exact("0.0039")) and (b < exact("0.00391")) and (exact("0.0854") * exact("0.003529") * 12 < b)

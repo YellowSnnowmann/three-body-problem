@@ -84,7 +84,7 @@ def an_exact_instance_satisfies_the_hypotheses_and_conclusion():
     the hypotheses are satisfiable together and the claim is non-vacuous.
     """
     r0, q0 = Q(2), Q(4)
-    return show(r0 > 0) and show(r0 * r0 == q0) and show((1 / r0) ** 2 == 1 / q0)
+    return (r0 > 0) and (r0 * r0 == q0) and ((1 / r0) ** 2 == 1 / q0)
 
 
 @main

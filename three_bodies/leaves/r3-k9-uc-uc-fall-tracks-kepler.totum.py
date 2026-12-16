@@ -72,13 +72,13 @@ def h_tolerance_gives_h_squared_window():
     """|h - h0| <= h0/50 gives h^2/h0^2 in [(49/50)^2, (51/50)^2], inside [0.96, 1.05]."""
     lo = exact("49/50") ** 2
     hi = exact("51/50") ** 2
-    return all([show(lo >= exact("96/100")), show(hi <= exact("105/100"))])
+    return all([(lo >= exact("96/100")), (hi <= exact("105/100"))])
 
 
 @theorem
 def radius_stays_above_two_fifths_of_P():
     """Ṙ^2 >= 0 and (a), (b) give h^2 <= 2 K R + 2 B R^2 <= (2 + 1/20) K R, so R >= 0.96 P/2.05 >= 0.4 P."""
-    return show(exact("96/100") / exact("205/100") >= exact("4/10"))
+    return (exact("96/100") / exact("205/100") >= exact("4/10"))
 
 
 @theorem
@@ -86,28 +86,28 @@ def apocentre_zone_acceleration_is_negative():
     """For R >= S/4 >= 250 P and R >= 16: R'' <= (1.05 P/R + 768/R^2 - 1) K/R^2 <= -K/(2R^2).
     Worst case: P/R = 1/250 and R >= 0.4 P >= 12000 (the markdown shows R >= 0.4 P first)."""
     worst = exact("105/100") / 250 + exact("768") / exact("12000") ** 2
-    return show(worst <= exact("1/2"))
+    return (worst <= exact("1/2"))
 
 
 @theorem
 def middle_zone_radial_speed_squared_at_least_K_over_R():
     """8P <= R <= S/4: R'^2 K^-1 R >= 2 - 1/20 (B) - 1/2 (B0) - 105/800 (h) >= 1."""
     margin = 2 - exact("1/20") - exact("1/2") - exact("105/800")
-    return show(margin >= 1)
+    return (margin >= 1)
 
 
 @theorem
 def inner_zone_A_radial_speed_squared():
     """0.7 P <= R <= 8 P, S >= 1000 P: R'^2 R/K >= 2 - 1/20 - 16/1000 - 1.05/0.7 >= 0.434."""
     margin = 2 - exact("1/20") - exact("16/1000") - exact("105/100") / exact("7/10")
-    return show(margin >= exact("434/1000"))
+    return (margin >= exact("434/1000"))
 
 
 @theorem
 def inner_zone_B_convexity():
     """0.4 P <= R <= 0.7 P: R'' R^2/K >= 0.96/0.7 - 1 - 768/R^2 >= 0.3 if R >= 110."""
     m = exact("96/100") / exact("7/10") - 1 - exact("768") / exact("110") ** 2
-    return show(m >= exact("3/10"))
+    return (m >= exact("3/10"))
 
 
 @theorem
@@ -116,9 +116,9 @@ def inner_zone_B_turning_time_constant():
     the time to R' = 0 is at most 1.72/0.612 <= 2.82 P^(3/2)/sqrt(K)."""
     return all(
         [
-            show(exact("3/10") / exact("49/100") >= exact("612/1000")),
-            show(exact("205/100") / exact("7/10") <= exact("172/100") ** 2),
-            show(exact("172/100") / exact("612/1000") <= exact("282/100")),
+            (exact("3/10") / exact("49/100") >= exact("612/1000")),
+            (exact("205/100") / exact("7/10") <= exact("172/100") ** 2),
+            (exact("172/100") / exact("612/1000") <= exact("282/100")),
         ]
     )
 
@@ -129,8 +129,8 @@ def time_in_zones_A_and_B_is_at_most_37_3():
     plus zone B 2.82. Sum <= 34.4 + 2.82 <= 37.3."""
     return all(
         [
-            show(exact("43/10") ** 2 >= exact("8") / exact("434/1000")),
-            show(8 * exact("43/10") + exact("282/100") <= exact("373/10")),
+            (exact("43/10") ** 2 >= exact("8") / exact("434/1000")),
+            (8 * exact("43/10") + exact("282/100") <= exact("373/10")),
         ]
     )
 
@@ -148,9 +148,9 @@ def closure_of_h_tolerance():
     P0 = exact("30000")
     return all(
         [
-            show(c3 + exact("1/10") <= 583),
-            show(768 * 583 * 50 <= P0**2),
-            show(768 * 583 <= 447744 + 0),
+            (c3 + exact("1/10") <= 583),
+            (768 * 583 * 50 <= P0**2),
+            (768 * 583 <= 447744 + 0),
         ]
     )
 
@@ -162,11 +162,11 @@ def closure_of_B_tolerance_in_the_inner_zone():
     P0 = exact("30000")
     return all(
         [
-            show(exact("1432/1000") ** 2 >= exact("205/100")),
-            show(exact("5/2") ** 9 <= exact("618/10") ** 2),
-            show(exact("1432/1000") * exact("373/10") * exact("618/10") + 1 <= 3310),
-            show(768 * 3310 <= 2_550_000),
-            show(320 * 2_550_000 <= P0**2),
+            (exact("1432/1000") ** 2 >= exact("205/100")),
+            (exact("5/2") ** 9 <= exact("618/10") ** 2),
+            (exact("1432/1000") * exact("373/10") * exact("618/10") + 1 <= 3310),
+            (768 * 3310 <= 2_550_000),
+            (320 * 2_550_000 <= P0**2),
         ]
     )
 
@@ -178,10 +178,10 @@ def closure_of_B_tolerance_outside_the_inner_zone():
     and <= 1.6e4 K R^-3 once R <= S/4. So the whole is <= 10^6 K R^-3 <= K/(40R) iff R^2 >= 4e7."""
     return all(
         [
-            show(768 * exact("1432/1000") / 3 <= 367),
-            show(2 * exact("1432/1000") * 768 * 256 * exact("175/100") <= 1_000_000),
-            show(exact("1000000") / 64 + 367 <= 16_400),
-            show(40 * 1_000_000 <= exact("240000") ** 2),
+            (768 * exact("1432/1000") / 3 <= 367),
+            (2 * exact("1432/1000") * 768 * 256 * exact("175/100") <= 1_000_000),
+            (exact("1000000") / 64 + 367 <= 16_400),
+            (40 * 1_000_000 <= exact("240000") ** 2),
         ]
     )
 
@@ -193,9 +193,9 @@ def closure_of_inner_energy():
     Psi: 8 gamma r^2/R^3 with r <= 8, R >= 0.4 P: 8*64/0.064 = 8000."""
     return all(
         [
-            show(exact("8") * 64 / exact("64/1000") == 8000),
-            show(8 * 8001 <= 70000),
-            show(8 * 2_550_000 <= 21_000_000),
+            (exact("8") * 64 / exact("64/1000") == 8000),
+            (8 * 8001 <= 70000),
+            (8 * 2_550_000 <= 21_000_000),
         ]
     )
 
@@ -207,9 +207,9 @@ def final_constant_for_pericentre():
     (sqrt(1+x)-1)/2 <= 0.26 |x| for |x| <= 0.01 gives <= 1.4e6 P^-2; the Kepler factor 1/(1-T/2K) adds P/S."""
     return all(
         [
-            show(2 * 447744 + exact("447744") ** 2 / exact("30000") ** 2 <= 900_000),
-            show(exact("26/100") * 5_400_000 <= 1_410_000),
-            show(900_000 + 1_410_000 + 100_000 <= 3_000_000),
+            (2 * 447744 + exact("447744") ** 2 / exact("30000") ** 2 <= 900_000),
+            (exact("26/100") * 5_400_000 <= 1_410_000),
+            (900_000 + 1_410_000 + 100_000 <= 3_000_000),
         ]
     )
 

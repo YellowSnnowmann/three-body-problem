@@ -113,7 +113,7 @@ def the_margin_loss_has_the_required_inverse_square():
 def the_first_four_margin_losses_leave_a_fixed_tube():
     """The first four losses total 205 rho/576<rho/2; after all steps the total remains
     below rho/2 because sum_{k>=1}k^-2=pi^2/6<2, proved in the markdown."""
-    return show(Rat(1, 4) * (1 + Rat(1, 4) + Rat(1, 9) + Rat(1, 16)) < Rat(1, 2))
+    return (Rat(1, 4) * (1 + Rat(1, 4) + Rat(1, 9) + Rat(1, 16)) < Rat(1, 2))
 
 
 @theorem
@@ -136,13 +136,13 @@ def the_geometric_recursion_preserves_mu_times_q_to_the_j():
 def the_polynomial_geometric_peak_value_is_81_halves():
     """The peak of (j+1)^4 2^-j occurs at j=5, where its value is 81/2.  The ratio
     test and the five earlier values are in the markdown."""
-    return show(6**4 * Rat(1, 2)**5 == Rat(81, 2))
+    return (6**4 * Rat(1, 2)**5 == Rat(81, 2))
 
 
 @theorem
 def the_tail_after_geometric_decay_is_dominated_by_the_first_term():
     """For q=1/2, the sum of q^j is at most two times its first term."""
-    return show(sum(Rat(1, 2)**j for j in range(12)) <= 2 * sum(Rat(1, 2)**j for j in range(11)))
+    return (sum(Rat(1, 2)**j for j in range(12)) <= 2 * sum(Rat(1, 2)**j for j in range(11)))
 
 
 @theorem
@@ -236,13 +236,13 @@ def the_apocentre_integral_exponent_is_the_comparison_loss():
 @theorem
 def the_c5_comparison_loss_is_fifteen_halves():
     """The exact order-r longitude loss is 5/2+r.  At r=5 this is 15/2."""
-    return show(Rat(5, 2) + 5 == Rat(15, 2))
+    return (Rat(5, 2) + 5 == Rat(15, 2))
 
 
 @theorem
 def the_c1_comparison_loss_is_seven_halves():
     """At r=1 the full relative loss is 7/2."""
-    return show(Rat(5, 2) + 1 == Rat(7, 2))
+    return (Rat(5, 2) + 1 == Rat(7, 2))
 
 
 @theorem

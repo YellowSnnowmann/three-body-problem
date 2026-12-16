@@ -48,4 +48,4 @@ def an_exact_instance_satisfies_the_hypotheses_and_conclusion():
     With m = 2, A = 3 and I = 7, the hypotheses m > 0, A > 0 and I >= m A hold
     (7 >= 6) and the conclusion I > 0 holds. This rests on no assumption.
     """
-    return show(2 > 0) and show(3 > 0) and show(7 >= 2 * 3) and show(7 > 0)
+    return (2 > 0) and (3 > 0) and (7 >= 2 * 3) and (7 > 0)

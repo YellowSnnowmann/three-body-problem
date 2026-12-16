@@ -112,8 +112,8 @@ def an_exact_instance_satisfies_the_hypotheses_and_conclusion():
     """
     P = Q(2)
     return (
-        show(P > 0)
-        and show(P**12 / P**3 == P**9)
-        and show(P * P**12 / P**3 == P**10)
-        and show(P**9 / P**2 == P**7)
+        (P > 0)
+        and (P**12 / P**3 == P**9)
+        and (P * P**12 / P**3 == P**10)
+        and (P**9 / P**2 == P**7)
     )

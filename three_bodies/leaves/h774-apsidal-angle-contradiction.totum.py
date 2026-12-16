@@ -293,9 +293,9 @@ def example_binary_frame():
     qh = (2 / 3, 1 / 3, -2 / 3)
     uh = cross(k, qh)
     return (
-        show(uh[0] == -2 / 3) and show(uh[1] == 2 / 3) and show(uh[2] == -1 / 3)
-        and show(dot(k, k) == 1) and show(dot(qh, qh) == 1) and show(dot(uh, uh) == 1)
-        and show(dot(k, qh) == 0) and show(dot(qh, uh) == 0)
+        (uh[0] == -2 / 3) and (uh[1] == 2 / 3) and (uh[2] == -1 / 3)
+        and (dot(k, k) == 1) and (dot(qh, qh) == 1) and (dot(uh, uh) == 1)
+        and (dot(k, qh) == 0) and (dot(qh, uh) == 0)
         and all(a == b for a, b in zip(cross(qh, uh), k))
     )
 

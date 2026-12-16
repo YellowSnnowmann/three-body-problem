@@ -65,7 +65,7 @@ def third_derivative_norm_identity():
 def first_derivative_norm_is_two():
     """DF(z)=(Id-3nn^T)/rho^3 has eigenvalue -(1+1+4)^(1/2)... its operator norm is 2/rho^3:
     the squared singular values are 1,1,4, so the largest is 4."""
-    return show(4 == 2**2) and show(1 <= 4) and show(1 <= 4)
+    return (4 == 2**2) and (1 <= 4) and (1 <= 4)
 
 
 # ---------------------------------------------------------------------------
@@ -77,7 +77,7 @@ def first_derivative_norm_is_two():
 def segment_distance_and_remainder_coefficients():
     """|Y+sq| >= R-r >= R-2a_hi for |s| < 1, r <= 2a_hi. Taylor remainders give 1/2*6=3 and
     1/6*24=4 on |F(Y+h)-F(Y)-DF(Y)h| and the next order."""
-    return show(exact("1/2") * 6 == 3) and show(exact("1/6") * 24 == 4)
+    return (exact("1/2") * 6 == 3) and (exact("1/6") * 24 == 4)
 
 
 @theorem
@@ -135,7 +135,7 @@ def outer_remainder_constant():
 @theorem
 def potential_bounds_constant():
     """|Psi*| <= m3 r^2/(R-r)^3 and |grad_Y Psi*| <= 3 m3 r^2/(R-r)^4 (C1/2, C1*3/2)."""
-    return show(exact("1/2") * 2 == 1) and show(exact("3/2") * 2 == 3)
+    return (exact("1/2") * 2 == 1) and (exact("3/2") * 2 == 3)
 
 
 @theorem
@@ -241,7 +241,7 @@ def projected_primitive_identity():
 def primitive_coefficient_bound():
     """The sum of absolute coefficient bounds in P is 1/2+2+4+1+5/3 < 10, so |P| <= 10 a^2 and
     |W1| = a^(3/2)|P|/sqrt(kappa) <= 10 a^(7/2)/sqrt(kappa)."""
-    return show(exact("1/2") + 2 + 4 + 1 + exact("5/3") <= 10)
+    return (exact("1/2") + 2 + 4 + 1 + exact("5/3") <= 10)
 
 
 @theorem
@@ -249,14 +249,14 @@ def mean_primitive_perturbation_constant():
     """Product rule under the tide: |X'_p|,|c'_p| <= 12 a delta, |Z'_p| <= 6 a delta, and
     |X|,|Z|,|c| <= a give |M'| <= (12+6+48) a^2 delta = 66 a^2 delta <= 72 a^2 delta;
     and (36+6)*10 = 420 gives |W1'-(qq-M)| <= 420 a^(7/2) delta/sqrt(kappa)."""
-    return show(12 + 6 + 48 == 66) and show(66 <= 72) and show((36 + 6) * 10 == 420)
+    return (12 + 6 + 48 == 66) and (66 <= 72) and ((36 + 6) * 10 == 420)
 
 
 @theorem
 def tidal_delta_definition():
     """delta = 5 mu a^(3/2)/(sqrt(kappa) R^3), from |T| <= 5 mu r/R^3 with r <= 2a and
     r|u| <= sqrt(kappa a)."""
-    return show(5 * 2 <= 10)
+    return (5 * 2 <= 10)
 
 
 # ---------------------------------------------------------------------------
@@ -310,14 +310,14 @@ def note_87_force_constants_recovered():
     |h'|<=24/R^3<=60/R^3, |eps'|<=8/R^3<=240/R^3; H2: |Psi*|<=16(10/9)^3/R^3<=32/R^3,
     |grad_Y Psi*|<=48(10/9)^4/R^4<=300/R^4."""
     return (
-        show(2 * 1 * 4 * (exact("10/9")) ** 3 <= 12)
-        and show(3 * 1 * 1 * 16 * (exact("10/9")) ** 4 <= 300)
-        and show(exact("3/4") * 1 * 16 * (exact("10/9")) ** 4 <= 60)
-        and show(2 * 1 * 16 * (exact("10/9")) ** 3 <= 48)
-        and show(exact("3/2") * 1 * 16 <= 60)
-        and show(2 * 2 * (exact("10/9")) ** 3 <= 240)
-        and show(1 * 16 * (exact("10/9")) ** 3 <= 32)
-        and show(3 * 16 * (exact("10/9")) ** 4 <= 300)
+        (2 * 1 * 4 * (exact("10/9")) ** 3 <= 12)
+        and (3 * 1 * 1 * 16 * (exact("10/9")) ** 4 <= 300)
+        and (exact("3/4") * 1 * 16 * (exact("10/9")) ** 4 <= 60)
+        and (2 * 1 * 16 * (exact("10/9")) ** 3 <= 48)
+        and (exact("3/2") * 1 * 16 <= 60)
+        and (2 * 2 * (exact("10/9")) ** 3 <= 240)
+        and (1 * 16 * (exact("10/9")) ** 3 <= 32)
+        and (3 * 16 * (exact("10/9")) ** 4 <= 300)
     )
 
 

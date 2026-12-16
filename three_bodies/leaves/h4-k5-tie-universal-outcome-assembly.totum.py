@@ -57,13 +57,13 @@ def the_tie_sum_factor_is_one_plus_q_times_the_net_parity():
 @theorem
 def doubling_is_the_even_net_count_case():
     """q = 1 (reality/parity on Sigma) and even net count e + m: factor 1 + 1 = 2."""
-    return show(1 + 1 * 1 == 2) and show(1 + (-1) * (-1) == 2)
+    return (1 + 1 * 1 == 2) and (1 + (-1) * (-1) == 2)
 
 
 @theorem
 def cancellation_is_the_odd_net_count_case():
     """Even a unit phase cannot cancel an even net count; an odd net count gives factor 0."""
-    return show(1 + 1 * (-1) == 0) and show(1 + (-1) * 1 == 0)
+    return (1 + 1 * (-1) == 0) and (1 + (-1) * 1 == 0)
 
 
 # ---- 2. the scaling that turns "no formal arc" into a power margin ------------------------

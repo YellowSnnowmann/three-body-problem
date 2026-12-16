@@ -82,9 +82,9 @@ def the_b2_start_can_part():
     energy enough to leave, and a fence is needed.
     """
     return (
-        show(_ENERGY < 0)
-        and show(exact("-22627/26250") == 4 * _ENERGY * _SPIN**2)
-        and show(4 * _ENERGY * _SPIN**2 > -1)
+        (_ENERGY < 0)
+        and (exact("-22627/26250") == 4 * _ENERGY * _SPIN**2)
+        and (4 * _ENERGY * _SPIN**2 > -1)
     )
 
 
@@ -219,10 +219,10 @@ def the_two_proposed_rotation_numbers_differ():
     """(405 - sqrt(5))/1390 is below 3/10 and (5 + sqrt(5))/10 is above 7/10, so they differ by
     more than 2/5. They cannot both be the rotation number of one invariant curve of P."""
     return (
-        show((405 - sqrt(5 * _ONE)) / 1390 < exact("3/10"))
-        and show((5 + sqrt(5 * _ONE)) / 10 > exact("7/10"))
-        and show(exact("7/10") == exact("3/10") + exact("2/5"))
-        and show((5 + sqrt(5 * _ONE)) / 10 - (405 - sqrt(5 * _ONE)) / 1390 > exact("2/5"))
+        ((405 - sqrt(5 * _ONE)) / 1390 < exact("3/10"))
+        and ((5 + sqrt(5 * _ONE)) / 10 > exact("7/10"))
+        and (exact("7/10") == exact("3/10") + exact("2/5"))
+        and ((5 + sqrt(5 * _ONE)) / 10 - (405 - sqrt(5 * _ONE)) / 1390 > exact("2/5"))
     )
 
 
@@ -257,9 +257,7 @@ def the_pair_gap_is_below_787_over_100():
     `with_energy_below_zero_the_two_stay_between_these` of `for_ever_after` and carries no sorry;
     this theorem checks only the arithmetic at the B2 data.
     """
-    return show(exact("14/10") / exact("187/1050") == exact("1470/187")) and show(
-        exact("1470/187") < exact("787/100")
-    )
+    return (exact("14/10") / exact("187/1050") == exact("1470/187")) and (exact("1470/187") < exact("787/100"))
 
 
 @theorem
@@ -275,11 +273,11 @@ def the_third_stays_within_four_and_a_sixth_of_the_pair():
     gap, high = exact("1470/187"), exact("5/4")
     reach = (gap / 2) ** 2 + high**2
     return (
-        show(reach < exact("171/10"))
-        and show(exact("171/10") < exact("414/100") ** 2)
-        and show(reach < exact("414/100") ** 2)
-        and show(sqrt(reach) < exact("414/100"))
-        and show(exact("414/100") < 8)
+        (reach < exact("171/10"))
+        and (exact("171/10") < exact("414/100") ** 2)
+        and (reach < exact("414/100") ** 2)
+        and (sqrt(reach) < exact("414/100"))
+        and (exact("414/100") < 8)
     )
 
 
@@ -588,10 +586,10 @@ def the_b2_start_lies_inside_the_curve():
     """
     low_v = 1 - exact("4719/100000")
     return (
-        show(exact("9/10") > _B2_START_J)
-        and show(low_v > _B2_START_J)
-        and show(exact("9/10") < low_v)
-        and show(low_v == exact("95281/100000"))
+        (exact("9/10") > _B2_START_J)
+        and (low_v > _B2_START_J)
+        and (exact("9/10") < low_v)
+        and (low_v == exact("95281/100000"))
     )
 
 

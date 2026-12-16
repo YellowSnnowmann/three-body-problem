@@ -123,11 +123,11 @@ def a_rational_instance_satisfies_the_identity():
     qq = exact("49/25")
     rr = exact("7/5")
     return (
-        show(qq > 0)
-        and show(rr > 0)
-        and show(rr * rr == qq)
-        and show(1 / rr == rr / qq)
-        and show(1 / rr == exact("5/7"))
+        (qq > 0)
+        and (rr > 0)
+        and (rr * rr == qq)
+        and (1 / rr == rr / qq)
+        and (1 / rr == exact("5/7"))
     )
 
 

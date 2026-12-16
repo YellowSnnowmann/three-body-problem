@@ -195,7 +195,7 @@ def the_chain_index_is_not_the_dynamical_trip_count():
     index counts inner turns, a different event: two S-crossings can bracket many inner turns, so the
     two counts need not agree. A concrete model: 7 inner turns to 2 outward crossings."""
     turns, crossings = 7, 2
-    return show(turns >= crossings) and show(turns - crossings > 0)
+    return (turns >= crossings) and (turns - crossings > 0)
 
 
 _s, _h = unknown("s"), unknown("h")
@@ -300,11 +300,11 @@ def the_periapse_identity_on_an_exact_example():
         return 2 * kap * x + 2 * eps * x**2
 
     return (
-        show(-2 * eps * 1 * 3 == 3)
-        and show(g(1) == 3)
-        and show(g(3) == 3)
-        and show(g(2) == 4)
-        and show(g(2) != 3)
+        (-2 * eps * 1 * 3 == 3)
+        and (g(1) == 3)
+        and (g(3) == 3)
+        and (g(2) == 4)
+        and (g(2) != 3)
     )
 
 

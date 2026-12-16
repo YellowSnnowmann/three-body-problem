@@ -122,15 +122,13 @@ ss = unknown("s comma the third body's x", above=0)
 @theorem
 def the_family_kinetic_energy_is_four():
     """Masses (1,1,1), v = (2,-2,0): T = (1x16 + 1x4 + 1x4)/6 = 4, independent of s."""
-    return show(
-        (
+    return ((
             exact("1") * exact("1") * exact("16")
             + exact("1") * exact("1") * exact("4")
             + exact("1") * exact("1") * exact("4")
         )
         / (2 * 3)
-        == exact("4")
-    )
+        == exact("4"))
 
 
 @theorem
@@ -211,11 +209,11 @@ def the_family_contains_the_first_pass_witness():
     r23 = exact("21/20") - exact("1/4")
     eps12 = exact("16") / 2 - exact("2") / exact("1/2")
     return (
-        show(exact("-1/52") == E)
-        and show(E < 0)
-        and show(r23 == exact("4/5"))
-        and show(r23 >= exact("1/2"))
-        and show(eps12 == exact("4"))
+        (exact("-1/52") == E)
+        and (E < 0)
+        and (r23 == exact("4/5"))
+        and (r23 >= exact("1/2"))
+        and (eps12 == exact("4"))
     )
 
 
@@ -336,7 +334,7 @@ def the_local_tide_budget_need_not_be_summable():
     """Each trip contributes at most 128 a^2 S_n^{-3/2}, and S_n can grow so slowly that
     the series diverges: the block k = 5..10 of sum 1/k already exceeds 1/2."""
     block = sum(exact("1") / k for k in range(5, 11))
-    return show(block >= exact("1/2"))
+    return (block >= exact("1/2"))
 
 
 # ===========================================================================

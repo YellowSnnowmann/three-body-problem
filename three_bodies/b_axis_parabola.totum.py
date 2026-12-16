@@ -55,11 +55,11 @@ def the_quartic_coefficient_has_the_stated_factorization():
 def the_odd_axis_block_has_nonzero_determinant():
     """Columns k=1,...,4 and rows j=1,3,5,7 are independent."""
     rows = tuple(tuple(_entry(k, j) for k in range(1, 5)) for j in (1, 3, 5, 7))
-    return show(_det4(rows) == 13363660800) and show(13363660800 != 0)
+    return (_det4(rows) == 13363660800) and (13363660800 != 0)
 
 
 @theorem
 def the_even_axis_block_has_nonzero_determinant():
     """Columns k=1,...,4 and rows j=2,4,6,8 are independent."""
     rows = tuple(tuple(_entry(k, j) for k in range(1, 5)) for j in (2, 4, 6, 8))
-    return show(_det4(rows) == 61704231321600) and show(61704231321600 != 0)
+    return (_det4(rows) == 61704231321600) and (61704231321600 != 0)

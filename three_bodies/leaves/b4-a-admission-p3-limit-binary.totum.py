@@ -66,7 +66,7 @@ def a_rational_start_has_energy_in_a_field_of_degree_at_most_eight():
     so E lies in a multiquadratic field of degree at most 2^3 = 8 over Q (J-C). Count only: the
     independence of the square classes is INDEP, held in
     b4-a-admission-radical-independence-sign."""
-    return show(2**3 == 8)
+    return (2**3 == 8)
 
 
 # ------------------------------------------------- Part B: the equality fixes e_inf and |s_inf|

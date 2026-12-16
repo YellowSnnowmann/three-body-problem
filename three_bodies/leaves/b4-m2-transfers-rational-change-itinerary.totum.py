@@ -66,14 +66,14 @@ def concrete_start_with_a_change_at_zero():
     """Start (0,0),(1,0),(0,5): squared gaps 1, 25, 26 (g_01 = 1, g_02 = 5, g_12 = sqrt 26).  The
     held pair (0,2) has A = 25, min = 1, and h = 3/2: 25 >= (9/4) * 1, so a change fires at
     t = 0.  Exact."""
-    return show(Q(25) >= Q(3, 2) ** 2 * min(Q(1), Q(25), Q(26)))
+    return (Q(25) >= Q(3, 2) ** 2 * min(Q(1), Q(25), Q(26)))
 
 
 @theorem
 def concrete_start_with_no_change_at_zero():
     """Start (0,0),(1,0),(0,1): squared gaps 1, 1, 2.  The held pair (1,2) has A = 2, min = 1, and
     h = 3/2: 2 >= (9/4) * 1 is false, so no change fires at t = 0.  Exact."""
-    return show(not (Q(2) >= Q(3, 2) ** 2 * min(Q(1), Q(1), Q(2))))
+    return (not (Q(2) >= Q(3, 2) ** 2 * min(Q(1), Q(1), Q(2))))
 
 
 @theorem
@@ -81,7 +81,7 @@ def an_exact_tie_for_the_minimum_is_decided_by_squared_gaps():
     """Start (0,0),(1,0),(0,1) has two equal smallest squared gaps, 1 = 1.  With h = 3/2 the held
     pair (1,2) has A = 2: 2 >= (9/4) * 1 is false, no change; a tie of two minimisers does not by
     itself force a change at t = 0.  Exact comparison of squared gaps."""
-    return show(min(Q(1), Q(1), Q(2)) == Q(1) and not (Q(2) >= Q(3, 2) ** 2 * Q(1)))
+    return (min(Q(1), Q(1), Q(2)) == Q(1) and not (Q(2) >= Q(3, 2) ** 2 * Q(1)))
 
 
 # ==================================================================================================
@@ -143,7 +143,7 @@ def the_level_census_is_seven_plus_five_plus_one_eighty_three():
     """The 195 starts split as 7 fully gated (gate for all three bodies), 5 partly gated (gate for
     one body), and 183 ungated: 7 + 5 + 183 = 195, and 195 - 12 = 183.  The partition the case
     analysis uses."""
-    return show(7 + 5 + 183 == 195 and 12 + 183 == 195 and 195 - 12 == 183)
+    return (7 + 5 + 183 == 195 and 12 + 183 == 195 and 195 - 12 == 183)
 
 
 # ==================================================================================================

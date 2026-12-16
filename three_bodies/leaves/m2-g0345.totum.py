@@ -26,7 +26,7 @@ N = 8
 @theorem
 def the_constants_give_the_stated_exponents():
     """l = 7, k = 5, n = 8: 2n = 16 and l - 2 = 5 = k."""
-    return show(2 * N == 16) and show(L - 2 == 5) and show(K == 5)
+    return (2 * N == 16) and (L - 2 == 5) and (K == 5)
 
 
 @theorem

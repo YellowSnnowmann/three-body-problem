@@ -93,12 +93,12 @@ def p_cubed_much_larger_than_d_does_not_break_the_window():
     nu = p3 * e
     mu_lower = exact("3/224")  # mu^ = m^/2 > (3 G/112)/2, from 5^(5/2) < 56
     return (
-        show(e**2 == d**3)
-        and show(p3 > d)
-        and show(p3 == 10 * d)
-        and show(nu == exact("1/10000"))
-        and show(nu <= mu_lower / 8)
-        and show(mu_lower / 8 == exact("3/1792"))
+        (e**2 == d**3)
+        and (p3 > d)
+        and (p3 == 10 * d)
+        and (nu == exact("1/10000"))
+        and (nu <= mu_lower / 8)
+        and (mu_lower / 8 == exact("3/1792"))
     )
 
 
@@ -112,12 +112,12 @@ def the_twist_constants_in_the_scaled_band():
         c.append(c[-1] * (exact("3/2") + k))
     S = sum(c[k] / 2**k for k in range(6))
     return (
-        show(5**5 < 56**2)
-        and show(exact("3/2") / 56 == exact("3/112"))
-        and show(exact("28/10") ** 2 < 8)
-        and show(S == exact("18607/1024"))
-        and show(S * exact("5/14") == exact("93035/14336"))
-        and show(exact("93035/14336") < exact("13/2"))
+        (5**5 < 56**2)
+        and (exact("3/2") / 56 == exact("3/112"))
+        and (exact("28/10") ** 2 < 8)
+        and (S == exact("18607/1024"))
+        and (S * exact("5/14") == exact("93035/14336"))
+        and (exact("93035/14336") < exact("13/2"))
     )
 
 

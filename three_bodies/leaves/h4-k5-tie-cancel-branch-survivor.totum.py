@@ -97,7 +97,7 @@ def the_class_is_e_plus_m_and_equals_e_minus_m_mod_two():
     ok = True
     for e in range(0, 12):
         for m in range(0, 12):
-            ok = ok and show((e - m) % 2 == (e + m) % 2)
+            ok = ok and ((e - m) % 2 == (e + m) % 2)
     return ok
 
 
@@ -110,7 +110,7 @@ def even_class_doubles_and_odd_class_cancels():
         for m in range(0, 12):
             s = (-1) ** (e + m)
             factor = 2 if (e + m) % 2 == 0 else 0
-            ok = ok and show(1 + s == factor)
+            ok = ok and (1 + s == factor)
     return ok
 
 
@@ -131,8 +131,8 @@ def the_normal_form_bracket_pairs_every_division_with_one_derivative():
     for j in range(1, 21):
         divisions = 1 + (j - 1)
         derivatives = (j - 1) + 1
-        ok = ok and show(divisions == j) and show(derivatives == j)
-        ok = ok and show(divisions == derivatives)
+        ok = ok and (divisions == j) and (derivatives == j)
+        ok = ok and (divisions == derivatives)
     return ok
 
 
@@ -147,7 +147,7 @@ def no_normal_form_term_has_odd_class():
     for j in range(0, 21):
         e = j
         m = j
-        ok = ok and show((e + m) % 2 == 0) and show(1 + (-1) ** (e + m) == 2)
+        ok = ok and ((e + m) % 2 == 0) and (1 + (-1) ** (e + m) == 2)
     return ok
 
 
@@ -167,8 +167,8 @@ def a_class_flip_needs_an_unpaired_derivative():
             base = 1 + (-1) ** (e + m)
             more_derivative = 1 + (-1) ** (e + (m + 1))
             more_division = 1 + (-1) ** ((e + 1) + m)
-            ok = ok and show(more_derivative == 2 - base)
-            ok = ok and show(more_division == 2 - base)
+            ok = ok and (more_derivative == 2 - base)
+            ok = ok and (more_division == 2 - base)
     return ok
 
 
@@ -187,7 +187,7 @@ def reality_parity_forces_even_class_on_sigma():
     for e in range(0, 12):
         for m in range(0, 12):
             r = (-1) ** (e + m)
-            ok = ok and show((r == 1) == ((e + m) % 2 == 0))
+            ok = ok and ((r == 1) == ((e + m) % 2 == 0))
     return ok
 
 
@@ -201,7 +201,7 @@ def an_odd_class_row_contributes_nothing_on_sigma():
         for m in range(0, 12):
             odd = (e + m) % 2 == 1
             pair = 0 if odd else 2
-            ok = ok and show(1 + (-1) ** (e + m) == pair)
+            ok = ok and (1 + (-1) ** (e + m) == pair)
     return ok
 
 
@@ -317,10 +317,10 @@ def inequality_two_admits_nothing_above_six():
     half = exact("1/2")
     got = _admissible(half, 3, 9, 9)
     expected = {2 + k * half for k in range(0, 9)}
-    ok = show(got == expected)
+    ok = (got == expected)
     for lam in (exact("1/3"), exact("1")):
         box = _admissible(lam, 3, 9, 9)
-        ok = ok and show(min(box) == 2) and show(max(box) == 6)
+        ok = ok and (min(box) == 2) and (max(box) == 6)
     return ok
 
 
@@ -336,9 +336,9 @@ def the_b_positive_columns_vanish():
     129 sec 3: the mean quadrupole preserves the ideal of functions vanishing at zero
     eccentricity).  A vanishing row has zero scalar, so it supplies no survivor.  The arithmetic
     recorded here is their difference: each satisfies (2)."""
-    ok = show(_difference(1, 1, 0, 0, 1, 0, exact("1/2")) <= 6)
-    ok = ok and show(_difference(2, 1, 0, 0, 0, 0, exact("1/2")) <= 6)
-    ok = ok and show(_difference(2, 2, 0, 0, 0, 0, exact("1/2")) <= 6)
+    ok = (_difference(1, 1, 0, 0, 1, 0, exact("1/2")) <= 6)
+    ok = ok and (_difference(2, 1, 0, 0, 0, 0, exact("1/2")) <= 6)
+    ok = ok and (_difference(2, 2, 0, 0, 0, 0, exact("1/2")) <= 6)
     return ok and sorry("VAN: the b >= 1 columns of note 130 sec 1 vanish on evaluation")
 
 
@@ -353,7 +353,7 @@ def r7c_has_the_same_class_as_the_listed_rows():
     ok = True
     for j in range(0, 12):
         e, m = j + 1, j + 1
-        ok = ok and show(e == m) and show((e + m) % 2 == 0)
+        ok = ok and (e == m) and ((e + m) % 2 == 0)
     return ok
 
 
@@ -371,11 +371,11 @@ def the_antisymmetric_phase_parity_is_the_g_degree_sign():
     DIFFERENT parity from the (e + m) mod 2 of Sigma; the cancel branch is realized here, not on
     Sigma, and {nl = 0, N1 = 0} is outside note 187's hypotheses |nl| >= mu."""
     p = 7  # an odd prime; the sign only depends on the parity of p
-    ok = show((-1) ** (p + 0) == -1)  # radial d = 0 cancels
-    ok = ok and show((-1) ** (p + 3) == 1)  # row one d = 3 adds
-    ok = ok and show((-1) ** (p + 1) == 1)  # row two d = 1 adds
-    ok = ok and show((-1) ** (p + 2) == -1)  # A_a with a = 2 cancels
-    ok = ok and show((-1) ** (p + 1) == (-1) ** (1 + 1))  # for odd p, (-1)^(p+d) = (-1)^(1+d)
+    ok = ((-1) ** (p + 0) == -1)  # radial d = 0 cancels
+    ok = ok and ((-1) ** (p + 3) == 1)  # row one d = 3 adds
+    ok = ok and ((-1) ** (p + 1) == 1)  # row two d = 1 adds
+    ok = ok and ((-1) ** (p + 2) == -1)  # A_a with a = 2 cancels
+    ok = ok and ((-1) ** (p + 1) == (-1) ** (1 + 1))  # for odd p, (-1)^(p+d) = (-1)^(1+d)
     return ok
 
 
@@ -391,12 +391,12 @@ def the_note_181_class_flip_costs_two_or_four():
     Measured from the listed rows at difference 5 or 6, a class-flipped term would sit at
     difference 7, 8, 9 or 10 (join W)."""
     return (
-        show(5 + 2 == 7)
-        and show(5 + 4 == 9)
-        and show(6 + 2 == 8)
-        and show(6 + 4 == 10)
-        and show(5 + 3 == 8)
-        and show(6 + 3 == 9)
+        (5 + 2 == 7)
+        and (5 + 4 == 9)
+        and (6 + 2 == 8)
+        and (6 + 4 == 10)
+        and (5 + 3 == 8)
+        and (6 + 3 == 9)
     )
 
 

@@ -337,9 +337,9 @@ def a_one_over_w_correction_would_cost_the_inverse_width():
     (1/2 - 3) - (1/2 - 2) = -1.  This is why the derived
     divisibility (no xi^-1) is what makes the centred error O(p^4) rather than O(p^4/d)."""
     return (
-        show((exact("1/2") - 3) - (exact("1/2") - 2) == -1)
-        and show(exact("1/2") - 3 == -exact("5/2"))
-        and show(exact("1/2") - 2 == -exact("3/2"))
+        ((exact("1/2") - 3) - (exact("1/2") - 2) == -1)
+        and (exact("1/2") - 3 == -exact("5/2"))
+        and (exact("1/2") - 2 == -exact("3/2"))
     )
 
 

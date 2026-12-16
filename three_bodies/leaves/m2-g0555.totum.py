@@ -29,7 +29,7 @@ def g0555():
     14 * (1/4)^2 = 14/16 = 7/8.  No desired conclusion appears in any given, because there is
     no given: the antecedent list of this micro-implication is empty.
     """
-    return show(14 * exact("1/4") ** 2 == exact("7/8"))
+    return (14 * exact("1/4") ** 2 == exact("7/8"))
 
 
 @theorem
@@ -40,4 +40,4 @@ def the_single_step_in_two_exact_halves():
     one quarter, then divide fourteen by sixteen.  It pins the two halves of `g0555` so that
     the single step is visible, not merely its result.
     """
-    return show(exact("1/4") ** 2 == exact("1/16")) and show(14 * exact("1/16") == exact("7/8"))
+    return (exact("1/4") ** 2 == exact("1/16")) and (14 * exact("1/16") == exact("7/8"))

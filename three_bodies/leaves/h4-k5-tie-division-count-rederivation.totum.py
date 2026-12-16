@@ -125,7 +125,7 @@ def frequency_sigma_p_part_of_the_tide_is_the_top_monomial():
         lam = Fraction(comb(2 * p, p), 2**p)
         ok = ok and _freq_component(p, 1) == {(p, 0): lam}
         ok = ok and _freq_component(p, -1) == {(0, p): lam}
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -136,7 +136,7 @@ def top_legendre_coefficient_is_one_mod_p():
     for p in (13, 17, 29, 101, 1009, 10007):
         ok = ok and comb(2 * p, p) % p == 2 and pow(2, p, p) == 2
         ok = ok and comb(2 * p, p) * pow(2, p - 2, p) % p == 1
-    return show(ok)
+    return (ok)
 
 
 # -------------------------- 2. the recurrence model of the normal-form pairing NF
@@ -260,7 +260,7 @@ def recurrence_pairs_every_division_with_one_flow_derivative():
                             )
                             ok = ok and got == _scale(_Dn(H, j + 1), const)
                             ok = ok and e == j + 1 and m == j + 1 and T == 0
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -303,7 +303,7 @@ def net_count_is_the_tide_bracket_count():
                         _, ea, ma, _ = _residue_mixed(H, p, sigma, f, ds, bs, a)
                         _, eb, mb, _ = _residue_mixed(H, p, sigma, f, ds, bs, b)
                         ok = ok and ((eb - mb) - (ea - ma)) == 1
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -325,7 +325,7 @@ def division_count_equals_derivative_count_independent_of_the_input():
     for sigma in (1, -1):
         s_i = (Fraction(0), Fraction(sigma))
         ok = ok and _gm((Fraction(-1), Fraction(0)), _ginv(s_i)) == s_i
-    return show(ok)
+    return (ok)
 
 
 # -------------------------------------- 3. the order count leaves no tide bracket
@@ -371,7 +371,7 @@ def inequality_two_of_note_129_follows_from_the_two_counts():
         for j in (4, 7):
             for r, b, a, _k, dL, _dJ, d, loss, _ in _rows(p, j, 0):
                 ok = ok and 2 * r + b + 3 * a + 2 * (dL + b + a) + 3 * loss + d <= 6
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -402,7 +402,7 @@ def the_notes_order_count_leaves_no_tide_bracket():
             b0 = {row for row in rows if row[1] == 0 and row[6] == 0}
             ok = ok and b0 == b0_want
             ok = ok and all(row[1] >= 1 for row in rows if row not in b0)
-    return show(ok) and inequality_two_of_note_129_follows_from_the_two_counts()
+    return (ok) and inequality_two_of_note_129_follows_from_the_two_counts()
 
 
 # -------------------------------------- 4. the presentation lemma: e - m = p0 - s
@@ -420,9 +420,9 @@ def parity_equals_intrinsic_divisions_minus_intrinsic_derivatives():
         for p0 in range(4):
             for s in range(4):
                 e, m = n + p0, n + s
-                ok = ok and show((e - m) == (p0 - s))
-                ok = ok and show(((e - m) % 2) == ((p0 - s) % 2))
-    return show(ok)
+                ok = ok and ((e - m) == (p0 - s))
+                ok = ok and (((e - m) % 2) == ((p0 - s) % 2))
+    return (ok)
 
 
 # Each listed row: (name, function, intrinsic B0 s, intrinsic divisions p0, bracket count n, T).
@@ -456,8 +456,8 @@ def every_listed_row_has_e_equal_to_m():
     for _name, _func, s, p0, _n in LISTED_ROWS:
         for n in range(10):
             e, m = n + p0, n + s
-            ok = ok and show(e == m) and show((e - m) % 2 == 0)
-    return show(ok)
+            ok = ok and (e == m) and ((e - m) % 2 == 0)
+    return (ok)
 
 
 @theorem
@@ -469,9 +469,9 @@ def no_listed_row_has_odd_parity_class():
     listed rows."""
     ok = True
     for s, p0 in ((0, 0), (1, 1)):
-        ok = ok and show((p0 - s) % 2 == 0)
-    ok = ok and show((0 - 1) % 2 == 1)  # p0 = 0, s = 1: odd -- this is NOT a listed row
-    return show(ok)
+        ok = ok and ((p0 - s) % 2 == 0)
+    ok = ok and ((0 - 1) % 2 == 1)  # p0 = 0, s = 1: odd -- this is NOT a listed row
+    return (ok)
 
 
 # -------------------------------------- 5. the scalar is sigma-independent on Sigma (the tie sign)
@@ -494,13 +494,13 @@ def sigma_scalar_is_independent_of_sigma_on_the_symmetric_set():
     ok = True
     flat = (Fraction(3, 5), Fraction(5, 13), Fraction(1))
     for n1 in flat:
-        ok = ok and show(_edotg(n1, Fraction(0), 1) == _edotg(n1, Fraction(0), -1))
+        ok = ok and (_edotg(n1, Fraction(0), 1) == _edotg(n1, Fraction(0), -1))
     # off Sigma the two differ, by exactly -i N2
     n1, n2 = Fraction(2, 7), Fraction(5, 9)
     a1, a2 = _edotg(n1, n2, 1), _edotg(n1, n2, -1)
     diff = (a1[0] - a2[0], a1[1] - a2[1])
-    ok = ok and show(diff == (Fraction(0), -n2)) and show(diff != (Fraction(0), Fraction(0)))
-    return show(ok)
+    ok = ok and (diff == (Fraction(0), -n2)) and (diff != (Fraction(0), Fraction(0)))
+    return (ok)
 
 
 @theorem
@@ -515,10 +515,10 @@ def pair_factor_is_one_plus_q_times_minus_one_to_the_e_plus_m():
     ok = True
     for e in range(0, 10):
         for m in range(0, 10):
-            ok = ok and show((-1) ** e * (-1) ** m == (-1) ** (e + m))
+            ok = ok and ((-1) ** e * (-1) ** m == (-1) ** (e + m))
         for m in range(0, 10, 2):
-            ok = ok and show(1 + (-1) ** e == 1 + (-1) ** (e + m))
-    return show(ok)
+            ok = ok and (1 + (-1) ** e == 1 + (-1) ** (e + m))
+    return (ok)
 
 
 @theorem
@@ -533,11 +533,11 @@ def a_vector_row_with_odd_mirror_is_outside_the_common_class():
     ok = True
     for e in range(0, 10):
         for m in range(0, 10):
-            ok = ok and show(-((-1) ** e) * ((-1) ** m) == (-1) ** (e + m + 1))
+            ok = ok and (-((-1) ** e) * ((-1) ** m) == (-1) ** (e + m + 1))
     for m in range(0, 10):
-        ok = ok and show((m + 1 + m) % 2 == 1)
-        ok = ok and show(1 + (-1) ** (m + 1 + m + 1) == 2)
-    return show(ok)
+        ok = ok and ((m + 1 + m) % 2 == 1)
+        ok = ok and (1 + (-1) ** (m + 1 + m + 1) == 2)
+    return (ok)
 
 
 @theorem
@@ -547,9 +547,9 @@ def even_net_count_doubles_and_odd_net_count_cancels():
     case. Checked m = 0..9."""
     ok = True
     for m in range(0, 10):
-        ok = ok and show(1 + (-1) ** (m + m) == 2)
-        ok = ok and show(1 + (-1) ** (m + 1 + m) == 0)
-    return show(ok)
+        ok = ok and (1 + (-1) ** (m + m) == 2)
+        ok = ok and (1 + (-1) ** (m + 1 + m) == 0)
+    return (ok)
 
 
 # -------------------------------------- 6. the order-six pole in both branches (consequences)
@@ -596,8 +596,8 @@ def order_six_pole_doubling_gives_8A_n2_minus_l2_and_cancel_gives_16_i_A_nl():
     sq_mi = _gpoly_mul(n_at_mi, n_at_mi)
     doubling = _gpoly_add(sq_i, sq_mi)
     cancel = _gpoly_add(sq_i, sq_mi, -1)
-    ok = show(doubling == {(2, 0): (Fraction(8), Fraction(0)), (0, 2): (Fraction(-8), Fraction(0))})
-    ok = ok and show(cancel == {(1, 1): (Fraction(0), Fraction(16))})
+    ok = (doubling == {(2, 0): (Fraction(8), Fraction(0)), (0, 2): (Fraction(-8), Fraction(0))})
+    ok = ok and (cancel == {(1, 1): (Fraction(0), Fraction(16))})
 
     def at(poly, nv, lv):
         re = im = Fraction(0)
@@ -607,8 +607,8 @@ def order_six_pole_doubling_gives_8A_n2_minus_l2_and_cancel_gives_16_i_A_nl():
         return (re, im)
 
     for nv, lv in ((Fraction(3, 5), Fraction(0)), (Fraction(0), Fraction(4, 5))):
-        ok = ok and show(at(cancel, nv, lv) == (Fraction(0), Fraction(0)))
-    return show(ok)
+        ok = ok and (at(cancel, nv, lv) == (Fraction(0), Fraction(0)))
+    return (ok)
 
 
 # ------------------------------- 7. the obstruction that does NOT occur, and the ambiguity
@@ -662,8 +662,8 @@ def a_bare_primitive_would_have_one_more_division_than_derivative():
         Fp = list(F) + [(Fraction(0), Fraction(0))] * (len(lhs) - len(F))
         ok = ok and lhs == Fp
     for m in range(6):
-        ok = ok and show((m + 1) - m == 1) and show(((m + 1) - m) % 2 == 1)
-    return show(ok)
+        ok = ok and ((m + 1) - m == 1) and (((m + 1) - m) % 2 == 1)
+    return (ok)
 
 
 @theorem
@@ -684,10 +684,10 @@ def a_row_function_does_not_determine_its_derivative_count():
         (Fraction(1, 2), Fraction(0)),
         (Fraction(1, 3), Fraction(0)),
     ]
-    ok = show(_polyder(Phi) == F)
-    ok = ok and show(list(F) == list(F))
-    ok = ok and show(0 - 0 == 0) and show(1 - 1 == 0) and show(1 - 0 == 1)
-    return show(ok)
+    ok = (_polyder(Phi) == F)
+    ok = ok and (list(F) == list(F))
+    ok = ok and (0 - 0 == 0) and (1 - 1 == 0) and (1 - 0 == 1)
+    return (ok)
 
 
 # ------------------------------- 8. the joins that are not shown here

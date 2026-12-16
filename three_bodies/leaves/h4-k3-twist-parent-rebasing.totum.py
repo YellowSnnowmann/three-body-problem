@@ -439,7 +439,7 @@ def the_centred_drift_is_below_half_d():
 def the_c8_t_derivative_loses_one_d_per_derivative():
     """Section 7.  Rem = 2 pi Omega~ R, Omega~^{(k)}_t = O(d^{-3/2-k}), R^{(k)}_t = O(p^4 d^{-k}),
     so every Leibniz term is O(p^4 d^{-3/2-k}); at k = 8 this is d^{-19/2}.  Exponent count only."""
-    return show(exact("3/2") + 8 == exact("19/2"))
+    return (exact("3/2") + 8 == exact("19/2"))
 
 
 # ------------------------------------- section 8: centred TWIST-ERR and sharpness

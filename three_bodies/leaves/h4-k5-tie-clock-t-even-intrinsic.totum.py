@@ -209,7 +209,7 @@ def bracket_table_obeys_the_parity_rule():
             for b in rights:
                 want = -GENERATOR_PARITY[a] * GENERATOR_PARITY[b]
                 for term in terms:
-                    ok = ok and show(GENERATOR_PARITY[term] == want)
+                    ok = ok and (GENERATOR_PARITY[term] == want)
     return ok
 
 

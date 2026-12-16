@@ -208,10 +208,10 @@ def equal_masses_attain_the_lower_end():
     w2 = 25 * d2 / 16
     lam = (15 - 35 * nu + w2) / 32
     return (
-        show(d2 == 0)
-        and show(w2 == 0)
-        and show(lam == 25 / 128)
-        and show((265 - 660 * nu) / 512 == 25 / 128)
+        (d2 == 0)
+        and (w2 == 0)
+        and (lam == 25 / 128)
+        and ((265 - 660 * nu) / 512 == 25 / 128)
     )
 
 
@@ -225,10 +225,10 @@ def a_vanishing_mass_attains_the_upper_end():
     w2 = 25 * d2 / 16
     lam = (15 - 35 * nu + w2) / 32
     return (
-        show(d2 == 1)
-        and show(w2 == 25 / 16)
-        and show(lam == 265 / 512)
-        and show((265 - 660 * nu) / 512 == 265 / 512)
+        (d2 == 1)
+        and (w2 == 25 / 16)
+        and (lam == 265 / 512)
+        and ((265 - 660 * nu) / 512 == 265 / 512)
     )
 
 

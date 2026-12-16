@@ -111,14 +111,14 @@ def third_derivative_norm_identity():
 @theorem
 def the_third_derivative_factor_is_six():
     """|D^3F[h,h,h]| = 6 sqrt(C3^2 + 2c C3 C2 + C2^2): the factor 6 times the <= 4 gives 24."""
-    return show(6 * 6 == 36) and show(6 * 4 == 24) and show(36 == 6**2)
+    return (6 * 6 == 36) and (6 * 4 == 24) and (36 == 6**2)
 
 
 @theorem
 def taylor_remainder_constants_are_three_and_four():
     """int_0^1 (1-t) dt = 1/2, int_0^1 (1-t)^2/2 dt = 1/6: the remainders (1/2)*6 = 3 and
     (1/6)*24 = 4, per unit |h|^2/(sR)^4 and |h|^3/(sR)^5."""
-    return show(exact("1/2") * 6 == 3) and show(exact("1/6") * 24 == 4)
+    return (exact("1/2") * 6 == 3) and (exact("1/6") * 24 == 4)
 
 
 r, R, theta = unknown("r"), unknown("R"), unknown("theta")

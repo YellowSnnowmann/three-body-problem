@@ -122,10 +122,10 @@ def pooled_existence_bound_is_0_1925():
     C2 = exact("0.154")
     c = exact(5)
     Gamma = exact("1/4")
-    return show(C2 * c * Gamma == exact("0.1925"))
+    return (C2 * c * Gamma == exact("0.1925"))
 
 
 @theorem
 def the_w_norm_bound_feeds_the_sup_bound_below_0_0023():
     """6 sqrt 210 > 84, so sup|psi| < 0.1925 / 84 < 0.0023."""
-    return show(36 * 210 > 84**2) and show(exact("0.1925") / 84 < exact("0.0023"))
+    return (36 * 210 > 84**2) and (exact("0.1925") / 84 < exact("0.0023"))

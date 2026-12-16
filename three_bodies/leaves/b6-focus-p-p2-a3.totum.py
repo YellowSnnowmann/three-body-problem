@@ -179,7 +179,7 @@ def a_cubic_remainder_gives_a_linear_threshold():
 def an_even_rung_gains_half_a_power_and_no_more():
     """The a-priori denominator of P_N carries S^(N/2) and the rung condition S^((N+1)/2).
     Their quotient is S^(1/2) for every N; the even examples N = 4, 6 are checked."""
-    return show((4 + 1) / 2 - 4 / 2 == 1 / 2) and show((6 + 1) / 2 - 6 / 2 == 1 / 2)
+    return ((4 + 1) / 2 - 4 / 2 == 1 / 2) and ((6 + 1) / 2 - 6 / 2 == 1 / 2)
 
 
 @theorem

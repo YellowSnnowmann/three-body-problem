@@ -422,9 +422,7 @@ def T_radial_Rminus4_integral():
     """On the radial Kepler leg (R'^2 = 2 gamma/R), integral R^-4 dt = 2 integral_S^inf R^-4
     sqrt(R/(2 gamma)) dR = (2/sqrt(2 gamma)) (2/5) S^-5/2 = (2 sqrt 2/(5 sqrt gamma)) S^-5/2.
     Coefficient checked by its square at gamma = 1: (4/(5 sqrt 2))^2 = 8/25 = (2 sqrt 2/5)^2."""
-    return show(Fraction(4, 5) ** 2 / 2 == Fraction(8, 25)) and show(
-        Fraction(2, 5) ** 2 * 2 == Fraction(8, 25)
-    )
+    return (Fraction(4, 5) ** 2 / 2 == Fraction(8, 25)) and (Fraction(2, 5) ** 2 * 2 == Fraction(8, 25))
 
 
 # =============================================================================================

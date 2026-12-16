@@ -117,4 +117,4 @@ def the_antecedents_have_a_model():
     """
     R = exact("2")
     x = exact("8")
-    return show(x >= 1) and show(R > 0) and show(x == R**3) and show(R >= 1)
+    return (x >= 1) and (R > 0) and (x == R**3) and (R >= 1)

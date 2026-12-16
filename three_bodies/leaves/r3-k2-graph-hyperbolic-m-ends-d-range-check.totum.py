@@ -57,7 +57,7 @@ def uniform_continuity_on_the_compact_band():
 @theorem
 def the_chart_domain_is_inside_the_band_but_not_all_of_it():
     """U = {|j - 7/2| <= 2/5} is [3.1, 3.9], B = [2, 5]: U is inside B, and B is larger, so one step from U to B is needed."""
-    return show(7 / 2 - 2 / 5 > 2) and show(7 / 2 + 2 / 5 < 5)
+    return (7 / 2 - 2 / 5 > 2) and (7 / 2 + 2 / 5 < 5)
 
 
 # ---------------------------------------------------------------- section 3: the d-range

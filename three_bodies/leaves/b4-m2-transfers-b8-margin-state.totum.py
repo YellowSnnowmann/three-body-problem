@@ -430,10 +430,10 @@ def the_sandwich_constants_are_ordered():
     """0 < 2/21 < 275/686 < 1 < 345/343: the coarse pinch and the c2-m1-a1 sandwich, equal across a
     change of pair since only B_min, B_max enter (join J4)."""
     return (
-        show(Fraction(0) < Fraction(2, 21))
-        and show(Fraction(2, 21) < Fraction(275, 686))
-        and show(Fraction(275, 686) < Fraction(1))
-        and show(Fraction(1) < Fraction(345, 343))
+        (Fraction(0) < Fraction(2, 21))
+        and (Fraction(2, 21) < Fraction(275, 686))
+        and (Fraction(275, 686) < Fraction(1))
+        and (Fraction(1) < Fraction(345, 343))
     )
 
 

@@ -34,7 +34,7 @@ from totum import *
 @theorem
 def the_enlarged_band_is_two_plus_one_over_240():
     """B0 = 2 + 1/240 = 481/240, and the buffer over |r| <= 2 is exactly 1/240."""
-    return show(2 + 1 / 240 == 481 / 240) and show(481 / 240 - 2 == 1 / 240)
+    return (2 + 1 / 240 == 481 / 240) and (481 / 240 - 2 == 1 / 240)
 
 
 @theorem
@@ -104,14 +104,14 @@ def the_image_of_the_enlarged_strip_lies_inside_the_chart():
 def the_chart_margin_around_the_enlarged_strip_exceeds_one_sixth():
     """The preimage stops at 431/1884; the chart reaches 2/5.  The margin is above
     1/6, so a one-circuit drift below 1/6 cannot leave the chart."""
-    return show(2 / 5 - 431 / 1884 == 1613 / 9420) and show(1613 / 9420 > 1 / 6)
+    return (2 / 5 - 431 / 1884 == 1613 / 9420) and (1613 / 9420 > 1 / 6)
 
 
 @theorem
 def the_enlarged_strip_lies_inside_the_working_band():
     """431/1884 < 2/5 < 7/2 - 1, so |r| <= 481/240 corresponds in j to a range
     strictly inside the band 1 <= j <= 6 where the graph and map are defined."""
-    return show(431 / 1884 < 7 / 2 - 1) and show(7 / 2 - 1 == 5 / 2)
+    return (431 / 1884 < 7 / 2 - 1) and (7 / 2 - 1 == 5 / 2)
 
 
 # ----------------------------------------------------------- strip placement

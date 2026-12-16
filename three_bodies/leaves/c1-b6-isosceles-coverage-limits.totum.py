@@ -162,7 +162,7 @@ def below_the_pair_threshold_zeta_is_bounded_by_the_integrals():
 def the_symmetric_family_has_six_of_twelve_dimensions():
     """Three bodies, centre of mass at rest: 12 dimensions. Symmetric data: (rho cos th, rho sin th, zeta)
     and its three momenta: 6 dimensions. A linear subspace of positive codimension: Lebesgue measure 0."""
-    return show(12 - 6 == 6) and show(6 > 0)
+    return (12 - 6 == 6) and (6 > 0)
 
 
 # ------------------------------------------------------------------ named sorries

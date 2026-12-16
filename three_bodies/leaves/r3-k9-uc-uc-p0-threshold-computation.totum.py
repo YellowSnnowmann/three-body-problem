@@ -21,7 +21,7 @@ def witness_margin_over_the_floor():
     a = exact("48/37")
     e = exact("5/32")
     mu = a * (1 - e) - 1
-    return all([show(mu == exact("7/74")), show(mu > 0), show(mu < exact("1/10"))])
+    return all([(mu == exact("7/74")), (mu > 0), (mu < exact("1/10"))])
 
 
 @theorem
@@ -31,8 +31,8 @@ def launch_energy_violates_the_stated_criterion():
     eps = exact("-37/96")
     return all(
         [
-            show(eps == exact("-1/4") - exact("13/96")),
-            show(eps < exact("-1/4")),
+            (eps == exact("-1/4") - exact("13/96")),
+            (eps < exact("-1/4")),
         ]
     )
 
@@ -46,7 +46,7 @@ def launch_data_of_the_scan():
     P = exact("12")
     T = K * P / S
     rp = S * T / (2 * K - T)
-    return all([show(T == exact("6/25")), show(rp > 6), show(rp < exact("6.4"))])
+    return all([(T == exact("6/25")), (rp > 6), (rp < exact("6.4"))])
 
 
 @theorem

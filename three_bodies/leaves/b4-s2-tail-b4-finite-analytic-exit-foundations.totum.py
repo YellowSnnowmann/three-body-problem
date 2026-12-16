@@ -421,7 +421,7 @@ def an_exact_state_with_zero_margin_and_a_wide_enough_floor():
     U = 1 / 1 + 1 / 2 + 1 / 1         # potential: 1 + 1/2 + 1 = 5/2
     E = T - U
     E_P = (1 / 2) * (1 / 2) * 1 - 1 / 1   # pair (1,2): (1/2) mu |w|^2 - m1 m2 / r = 1/4 - 1
-    return show(pxc == 0) and show(pyc == 0) and show(E == -3 / 4) and show(E_P == -3 / 4) and show(E_P - E == 0)
+    return (pxc == 0) and (pyc == 0) and (E == -3 / 4) and (E_P == -3 / 4) and (E_P - E == 0)
 
 
 @theorem

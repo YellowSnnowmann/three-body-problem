@@ -105,13 +105,13 @@ def the_monotonicity_is_not_optional():
     So `r0 > 0` and `r0 * p <= mu` alone do not give `r0 * q <= mu` for unrelated symbols.
     The monotonicity `q <= p` is exactly the missing ingredient of HMS-14.
     """
-    return show(2 * 2 <= 4 and not (2 * 3 <= 4))
+    return (2 * 2 <= 4 and not (2 * 3 <= 4))
 
 
 @theorem
 def an_exact_instance_meets_the_reduced_core():
     """p = 1/2, q = 1/4, r0 = 4, mu = 2 meets every core antecedent and the conclusion."""
-    return show(4 > 0 and 1 / 4 <= 1 / 2 and 4 * (1 / 2) <= 2 and 4 * (1 / 4) <= 2)
+    return (4 > 0 and 1 / 4 <= 1 / 2 and 4 * (1 / 2) <= 2 and 4 * (1 / 4) <= 2)
 
 
 @theorem

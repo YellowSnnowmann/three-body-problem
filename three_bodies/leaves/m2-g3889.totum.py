@@ -62,4 +62,4 @@ def the_exponents_of_these_rows_add_up():
     Whole-number arithmetic only, no assumption.  It pins the particular instance and
     shows the three exponent counts of g3889 are p^3, p, p^3 and no other case.
     """
-    return show(7 - (3 + 1) == 3) and show(7 - (3 + 4 + 1 - 2) == 1) and show(9 - (3 + 3) == 3)
+    return (7 - (3 + 1) == 3) and (7 - (3 + 4 + 1 - 2) == 1) and (9 - (3 + 3) == 3)

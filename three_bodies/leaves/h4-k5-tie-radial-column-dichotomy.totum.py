@@ -124,7 +124,7 @@ def tide_mass_moment_and_dipole():
         ok = ok and a * (-g) + g * a == 0
         for ell in range(3, 30, 2):
             ok = ok and a * (-g) ** ell + g * a**ell == (a * g * (a ** (ell - 1) - g ** (ell - 1)))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -137,7 +137,7 @@ def top_coefficient_of_legendre_p_is_one_mod_p():
         ok = ok and _legendre(p)[p] == Fraction(comb(2 * p, p), 2**p)
     for p in _primes(3, 3000):
         ok = ok and _mod(Fraction(comb(2 * p, p), 2**p), p) == 1
-    return show(ok)
+    return (ok)
 
 
 def _freq_component(p, sigma):
@@ -166,7 +166,7 @@ def single_tide_sigma_p_part_is_exactly_lambda_G_sigma_to_the_p():
         lam = Fraction(comb(2 * p, p), 2**p)
         ok = ok and _freq_component(p, 1) == {(p, 0): lam}
         ok = ok and _freq_component(p, -1) == {(0, p): lam}
-    return show(ok)
+    return (ok)
 
 
 # ==================================================================== 2. the losses (OR)
@@ -184,7 +184,7 @@ def legendre_below_p_drops_degree_mod_p():
             red = [_mod(c, p) for c in _legendre(n)]
             deg = max([d for d, c in enumerate(red) if c] or [-1])
             ok = ok and deg <= p - 1 - n and deg >= 0
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -203,7 +203,7 @@ def losses_for_the_count():
         for l1 in range((p + 1) // 2, p - 1):
             l2 = p - l1
             ok = ok and (p - 1 - l1) + l2 <= p - 2
-    return show(ok) and tide_mass_moment_and_dipole()
+    return (ok) and tide_mass_moment_and_dipole()
 
 
 # ==== 3. the recurrence and the divisions (S2)
@@ -300,7 +300,7 @@ def recurrence_gives_j_plus_one_divisions_and_flow_derivatives():
                                 _gpow(_ginv(lam), j + 1),
                             )
                             ok = ok and got == _scale(_Dn(H, j + 1), const)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -327,7 +327,7 @@ def column_ratio_is_minus_one_to_the_j_plus_one():
         for sigma in (1, -1):
             s_i = (Fraction(0), Fraction(sigma))
             ok = ok and _gm((Fraction(-1), Fraction(0)), _ginv(s_i)) == s_i
-    return show(ok)
+    return (ok)
 
 
 def _weight(mono):
@@ -345,7 +345,7 @@ def each_flow_derivative_raises_the_order_by_three():
     for m in range(1, 11):
         P = _D(P)
         ok = ok and all(_weight(mono) == 2 + 3 * m for mono in P)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -385,7 +385,7 @@ def pth_power_leaves_the_brackets_mod_p():
                 gp = mul(gp, g)
             for m in range(1, 5):
                 ok = ok and red(_Dn(mul(gp, F), m), p) == red(mul(gp, _Dn(F, m)), p)
-    return show(ok)
+    return (ok)
 
 
 # ==== 4. the order count, reduced to ID and OR
@@ -426,7 +426,7 @@ def inequality_two_from_the_two_counts():
         for j in (4, 7):
             for r, b, a, _k, dL, _dJ, d, loss, _ in _rows(p, j, 0):
                 ok = ok and 2 * r + b + 3 * a + 2 * (dL + b + a) + 3 * loss + d <= 6
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -444,7 +444,7 @@ def hand_bound_on_the_row_data():
                         ok = ok and b + 3 * a <= 1
                     if r == 1:
                         ok = ok and b + 3 * a <= 3
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -460,7 +460,7 @@ def only_two_rows_at_order_N_minus_one():
     for p in (101, 103, 107):
         for j in range(3, 9):
             ok = ok and set(_rows(p, j, 1)) == want
-    return show(ok) and inequality_two_from_the_two_counts() and hand_bound_on_the_row_data()
+    return (ok) and inequality_two_from_the_two_counts() and hand_bound_on_the_row_data()
 
 
 # ==== 5. parity of the radial function (w = 0)
@@ -487,7 +487,7 @@ def odd_flow_derivatives_of_one_over_R_vanish_where_h_is_zero():
         ok = ok and all(mono[1] % 2 == m % 2 for mono in P)
         at_h0 = {mono: c for mono, c in P.items() if mono[1] == 0}
         ok = ok and ((not at_h0) if m % 2 else bool(at_h0))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -505,7 +505,7 @@ def the_flow_flips_the_h_parity_of_every_monomial():
                 for d in range(3):
                     P = _Dint({(a, b, c, d): 1})
                     ok = ok and all((m[1] - b) % 2 == 1 for m in P)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -523,7 +523,7 @@ def second_and_third_derivatives_match_note_129():
         for w in range(-2, 3):
             ok = ok and ev(d2, K, w) == 3 * w * w - K
             ok = ok and ev(d3, K, w) == 5 * w * (2 * K - 3 * w * w)
-    return show(ok)
+    return (ok)
 
 
 # ==== 6. Lemma Q: the constant-point radial derivative
@@ -569,7 +569,7 @@ def constant_point_radial_derivative_is_c_n_K_to_the_n():
         else:
             n = m // 2
             ok = ok and ev == {n: _c_n(n)} and _c_n(n) != 0
-    return show(ok)
+    return (ok)
 
 
 def _lagrange_b(n):
@@ -602,7 +602,7 @@ def lagrange_coefficient_has_alternating_sign_and_matches_c_n():
             S += Fraction((i + 1) * comb(2 * n + j - 1, j), 3**j)
         ok = ok and b == Fraction((-1) ** n) * S / n and S > 0 and b != 0
         ok = ok and Fraction(factorial(2 * n), 2**n) * b == _c_n(n)
-    return show(ok)
+    return (ok)
 
 
 # ==== 7. signs, Frobenius, the dichotomy
@@ -635,7 +635,7 @@ def schur_step_gives_a_new_prime_with_a_root():
     for p in _primes(3, 2000):
         has = any((x * x + 1) % p == 0 for x in range(p))
         ok = ok and has == (p % 4 == 1)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -648,7 +648,7 @@ def bad_set_from_a_nonzero_integer_is_finite_and_small():
         bad = [p for p in _primes(2, abs(m) + 1) if m % p == 0]
         ok = ok and all(abs(m) % p == 0 for p in bad)
         ok = ok and len(bad) <= 16
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -660,7 +660,7 @@ def a_selected_prime_outside_a_finite_bad_set_exists():
     for bad in ([5, 13], [13, 17, 29], [1093], [5, 13, 17, 29, 37, 41]):
         found = next(p for p in _primes(5, 400) if p % 4 == 1 and p not in bad)
         ok = ok and found % 4 == 1 and found not in bad
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -684,7 +684,7 @@ def sign_convention_signed_time_is_the_row_sum():
                     )
                     c = pow(i, m, p) * (hp + hm) * fm % p
                     ok = ok and a == c and b == c
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -699,7 +699,7 @@ def sigma_squared_makes_the_signed_time_difference_a_sum():
                 for hm in range(0, p, 4):
                     cp, cm = kappa * i * hp % p, -kappa * i * hm % p
                     ok = ok and (cp - cm) % p == kappa * i * (hp + hm) % p
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -716,7 +716,7 @@ def two_projections_add_to_the_first_component():
                 gm = (e1 + i * e2) * inv2 % p
                 ok = ok and (gp + gm) % p == e1 and (gp - gm) % p == (-i * e2) % p
                 ok = ok and gp * gm % p == (e1 * e1 + e2 * e2) * pow(4, -1, p) % p
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -743,7 +743,7 @@ def sigma_sum_parities_on_the_arc():
                     s = (pow(i, m, p) * gp + pow(-i, m, p) * gm) % p
                     target = (pow(i, m, p) * e1 if m % 2 == 0 else (-i) * pow(i, m, p) * e2) % p
                     ok = ok and s == target
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -768,7 +768,7 @@ def odd_row_is_annihilated_by_the_launch_h_parity():
                 ok = ok and (sigma_sum * 0) % p == 0
                 if e2 % p:
                     ok = ok and sigma_sum != 0
-    return show(ok)
+    return (ok)
 
 
 def _series_pow(coeffs, p, n):
@@ -796,7 +796,7 @@ def pth_power_of_a_prime_field_series_is_its_value_at_t_to_the_p():
             for k, c in enumerate(h):
                 rhs[p * k] = c
             ok = ok and _series_pow(h, p, 4 * p) == rhs
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -818,7 +818,7 @@ def radial_scalar_present_at_zero_or_absent_below_p():
             for ell in (1, 2, 3, 5, 6):
                 if p > ell:
                     ok = ok and 5 + Fraction(p, ell) > 6
-    return show(ok)
+    return (ok)
 
 
 def _mp_over_p_mod_p(a1, a2, p):
@@ -856,7 +856,7 @@ def mass_quotient_is_a1_a2_times_difference_of_fermat_quotients():
                 % p
             )
             ok = ok and lhs is not None and lhs == rhs
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -870,7 +870,7 @@ def quotient_vanishes_exactly_at_wieferich_primes():
                 continue
             wief = (pow(a1, p - 1, p * p) - pow(a2, p - 1, p * p)) % (p * p) == 0
             ok = ok and ((_mp_over_p_mod_p(a1, a2, p) == 0) == wief)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -879,7 +879,7 @@ def named_wieferich_cases():
     (= 3 mod 4, not selected) below 4000.  alpha = 1/8 (base 7): p = 5 is one."""
     bad = [p for p in _primes(5, 4000) if _mp_over_p_mod_p(1, 2, p) == 0]
     bad7 = [p for p in _primes(5, 600) if p != 7 and _mp_over_p_mod_p(1, 7, p) == 0]
-    return show(bad == [1093, 3511] and 1093 % 4 == 1 and 3511 % 4 == 3 and 5 in bad7)
+    return (bad == [1093, 3511] and 1093 % 4 == 1 and 3511 % 4 == 3 and 5 in bad7)
 
 
 @theorem
@@ -903,7 +903,7 @@ def dichotomy_is_the_only_radial_input_besides_the_killing_row():
             ok = ok and (present == (first == 0))
             if not present:
                 ok = ok and (first is None or first >= p)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -918,7 +918,7 @@ def dichotomy_covers_n1_zero_and_wieferich():
             for N1 in (0, 1):
                 present = (kappa % p != 0) and (N1 % p != 0)
                 ok = ok and (present == (kappa * N1 % p != 0))
-    return show(ok)
+    return (ok)
 
 
 # ==== 8. the joins that are not shown here
@@ -1044,7 +1044,7 @@ def an_e_odd_function_lies_in_the_eccentricity_ideal():
         ok = ok and e_odd(P) and in_I(P) and at_e_zero(P) == {}
     ok = ok and not e_odd({(2, 0, 0): 1, (0, 0, 1): 1})
     ok = ok and not e_odd({(1, 1, 0): 1})  # total (u,v)-degree 2 is even
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -1074,7 +1074,7 @@ def inner_inversion_reverses_the_eccentricity_vector():
             ok = ok and (u[0] ** 2 + u[1] ** 2 + u[2] ** 2) == (
                 (-u[0]) ** 2 + (-u[1]) ** 2 + (-u[2]) ** 2
             )
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -1113,7 +1113,7 @@ def a_bracket_whose_e_entries_lie_in_the_ideal_preserves_it():
         for mono in [(1, 0, 0), (0, 1, 0)]:
             g = _pmul({mono: 1}, h)
             ok = ok and in_I(brk(f, g))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -1128,7 +1128,7 @@ def tidal_legendre_factor_has_parity_l():
             pl = sum(c * x**k for k, c in enumerate(P))
             pln = sum(c * (-x) ** k for k, c in enumerate(P))
             ok = ok and pln == Fraction((-1) ** ell) * pl
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -1153,7 +1153,7 @@ def mean_quadrupole_is_even_in_the_eccentricity():
     even in eps.  Together with the e-coupling closure (B) this makes {Qbar, eps_i} lie in I, so
     {Qbar, .} preserves I."""
     return (
-        show(tidal_legendre_factor_has_parity_l())
+        (tidal_legendre_factor_has_parity_l())
         and half_period_shift_makes_the_quadrupole_mean_even()
     )
 
@@ -1178,12 +1178,10 @@ def the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal():
     {Qbar, eps_i} is sigma-odd.  It is also theta-independent by POISSON, so a theta-independent
     sigma-odd function of (a, n, eps) is odd in eps, hence in I (fact (A)).  No individual
     Poisson-matrix entry is needed, only its theta-independence (POISSON)."""
-    return show(
-        inner_inversion_reverses_the_eccentricity_vector()
+    return (inner_inversion_reverses_the_eccentricity_vector()
         and an_e_odd_function_lies_in_the_eccentricity_ideal()
         and mean_quadrupole_is_even_in_the_eccentricity()
-        and inner_poisson_matrix_is_theta_independent()
-    )
+        and inner_poisson_matrix_is_theta_independent())
 
 
 @theorem

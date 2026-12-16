@@ -281,12 +281,12 @@ def the_five_directions_are_independent():
     the module W has dimension five over C(u), independent of the launch datum."""
     seen = set(characters)
     return (
-        show(len(seen) == 5)
-        and show(characters[0] == (0, 0, 0, 0))
-        and show(characters[1] == (1, 0, 0, 0))
-        and show(characters[2] == (0, 1, 0, 0))
-        and show(characters[3] == (0, 0, 1, 0))
-        and show(characters[4] == (0, 0, 0, 1))
+        (len(seen) == 5)
+        and (characters[0] == (0, 0, 0, 0))
+        and (characters[1] == (1, 0, 0, 0))
+        and (characters[2] == (0, 1, 0, 0))
+        and (characters[3] == (0, 0, 1, 0))
+        and (characters[4] == (0, 0, 0, 1))
     )
 
 
@@ -296,7 +296,7 @@ def membership_in_the_module_does_not_give_single_valuedness():
     So W is not contained in the single-valued functions: membership in W alone cannot
     supply the trivial monodromy the contradiction needs.  (The needed single-valuedness of
     the specific generating function is the separate read join J-LIFT.)"""
-    return show(characters[1] != (0, 0, 0, 0)) and show(characters[1] in set(characters))
+    return (characters[1] != (0, 0, 0, 0)) and (characters[1] in set(characters))
 
 
 @theorem
@@ -306,7 +306,7 @@ def the_singular_locus_is_the_zeros_of_g_and_f_and_the_collisions():
     point is an ordinary point.  So the singular locus is exactly
     Sigma = {zeros of G} U {zeros of F} U {+-i}, six points on exact U_b (section 1), and
     every point of Sigma is a regular singular point (the poles are simple)."""
-    return show(2 + 2 + 2 == 6) and show(1 + 1 + 1 + 1 == 4)
+    return (2 + 2 + 2 == 6) and (1 + 1 + 1 + 1 == 4)
 
 
 # ---- 4. the local monodromy is unipotent with a nonzero nilpotent part --------------------
@@ -490,14 +490,12 @@ def the_branch_scalar_ratio_is_minus_one_to_the_n():
     modulus one and i^n / (-i)^n = i^n * conj((-i)^n) = i^(2n) = (-1)^n.  So, up to the
     nonzero weight ratio (e.g_+)^p / (e.g_-)^p, the two leading scalars agree in sign for
     even n and differ for odd n."""
-    z = unknown("z")
-    with given(z == 0, example=[z == 0]):
-        ok = True
-        for k in range(0, 6):
-            a = cpow((0, 1), k)  # i^k
-            ratio = (a[0] * a[0] - a[1] * a[1], 2 * a[0] * a[1])  # i^k * i^k = i^(2k)
-            ok = ok and show(ratio == ((-1) ** k, 0))
-        return ok
+    ok = True
+    for k in range(0, 6):
+        a = cpow((0, 1), k)  # i^k
+        ratio = (a[0] * a[0] - a[1] * a[1], 2 * a[0] * a[1])  # i^k * i^k = i^(2k)
+        ok = ok and (ratio == ((-1) ** k, 0))
+    return ok
 
 
 # ---- 6. the a > 0 exponent bookkeeping (a bookkeeping identity, not a closure) --------------

@@ -35,12 +35,12 @@ def the_exact_endpoint_values():
     use. Exact algebraic numbers, not floats.
     """
     return (
-        show(turn(0).re == 1)
-        and show(turn(0).im == 0)
-        and show(turn(1 / 4).re == 0)
-        and show(turn(1 / 4).im == 1)
-        and show(turn(1 / 2).re == -1)
-        and show(turn(1 / 2).im == 0)
+        (turn(0).re == 1)
+        and (turn(0).im == 0)
+        and (turn(1 / 4).re == 0)
+        and (turn(1 / 4).im == 1)
+        and (turn(1 / 2).re == -1)
+        and (turn(1 / 2).im == 0)
     )
 
 

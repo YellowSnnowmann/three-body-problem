@@ -209,9 +209,9 @@ def the_extension_of_the_window_is_negligible():
     (as 170^2 <= 3*10^4) and 584 * 3*10^4 * 170 = 2.978*10^9 >= 800."""
     return all(
         [
-            show(51 * 125 <= 800 * 8),
-            show(170 * 170 <= 30000),
-            show(800 <= 584 * 30000 * 170),
+            (51 * 125 <= 800 * 8),
+            (170 * 170 <= 30000),
+            (800 <= 584 * 30000 * 170),
         ]
     )
 
@@ -303,8 +303,8 @@ def the_certified_threshold_is_far_above_the_float_edge():
     is near 12.)"""
     return all(
         [
-            show((7 / 74) ** 2 * 10**12 < 1794048 * 1794048 / 2),
-            show(1794048 * 1794048 / 2 > (7 / 74) ** 2 * 10**12),
+            ((7 / 74) ** 2 * 10**12 < 1794048 * 1794048 / 2),
+            (1794048 * 1794048 / 2 > (7 / 74) ** 2 * 10**12),
         ]
     )
 
@@ -349,7 +349,7 @@ def two_half_terms_below_half_the_margin_keep_the_deficit_below_the_margin():
 def the_general_S_constants_are_3072_times_584_and_111():
     """The two pass-deficit coefficients, from I3 <= 584 P^(-3/2)/sqrt K + 111 S^(-3/2)/sqrt K and
     delta <= 3072 m3 I3, are 3072*584 = 1794048 (P-part) and 3072*111 = 340992 (S-part)."""
-    return all([show(3072 * 584 == 1794048), show(3072 * 111 == 340992)])
+    return all([(3072 * 584 == 1794048), (3072 * 111 == 340992)])
 
 
 @theorem
@@ -396,8 +396,8 @@ def the_boundary_term_is_of_order_gamma_over_P_cubed():
     Constants: 128*125 = 2000*8 and 2128 = 2000 + 128."""
     return all(
         [
-            show(128 * 125 == 2000 * 8),
-            show(2128 == 2000 + 128),
+            (128 * 125 == 2000 * 8),
+            (2128 == 2000 + 128),
         ]
     )
 
@@ -408,7 +408,7 @@ def the_explicit_term_has_the_flux_power():
     |d_t Phi| <= 18 gamma r^2 sqrt(K) R^(-9/2).  With r <= 8 and J = int R^(-9/2) dt
     <= 2310 P^-3/sqrt(K): |int d_t Phi dt| <= 18 * 64 * 2310 gamma P^-3.  Constants 18 = 12*3/2
     and 64 = 8^2."""
-    return all([show(12 * 3 / 2 == 18), show(8 * 8 == 64)])
+    return all([(12 * 3 / 2 == 18), (8 * 8 == 64)])
 
 
 @theorem
@@ -449,9 +449,9 @@ def the_new_energy_bound_beats_the_old_at_large_P():
     (and for all larger P)."""
     return all(
         [
-            show(2663248 * 2663248 <= 18688 * 18688 * 30000**3),
-            show(2663248 > 0),
-            show(18688 > 0),
+            (2663248 * 2663248 <= 18688 * 18688 * 30000**3),
+            (2663248 > 0),
+            (18688 > 0),
         ]
     )
 
@@ -501,14 +501,14 @@ def the_angular_momentum_rate_is_minus_the_angular_gradient():
 @theorem
 def the_second_harmonic_vanishes_at_zero_eccentricity():
     """<r^2 sin 2 Delta> = (5/2) a^2 e^2 sin 2(varpi - Theta) is zero at e = 0."""
-    return show((5 / 2) * 1 * 1 * 0 * 0 * 1 == 0)
+    return ((5 / 2) * 1 * 1 * 0 * 0 * 1 == 0)
 
 
 @theorem
 def the_second_harmonic_is_quadratic_in_eccentricity():
     """Doubling the eccentricity quadruples the second-harmonic average: it carries a factor e^2.
     At a = c = 1, e = 1: (5/2)(2)^2 = 4 * ((5/2))."""
-    return show((5 / 2) * 1 * 1 * (2 * 1) * (2 * 1) * 1 == 4 * ((5 / 2) * 1 * 1 * 1 * 1 * 1))
+    return ((5 / 2) * 1 * 1 * (2 * 1) * (2 * 1) * 1 == 4 * ((5 / 2) * 1 * 1 * 1 * 1 * 1))
 
 
 @theorem

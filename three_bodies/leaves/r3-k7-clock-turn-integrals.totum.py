@@ -49,14 +49,14 @@ def four_times_39_2_below_157():
 def two_pi_clock_time_below_7_with_pi_3_1416():
     """2 * 3.1416 * (1 + 39.2 * .001) = 6.52950... < 6.53 < 7 (so 2 pi (1 + .0392) < 6.53)."""
     t = 2 * PI_HI * (1 + exact("392/10") * LAM)
-    return show(t < exact("653/100")) and show(exact("653/100") < 7)
+    return (t < exact("653/100")) and (exact("653/100") < 7)
 
 
 @theorem
 def two_pi_clock_time_below_7_with_pi_22_over_7():
     """With 22/7 the product is 6.5322... < 7 (it is not below 6.53; 6.53 needs 3.1416)."""
     t = 2 * PI_HI_ARCH * (1 + exact("392/10") * LAM)
-    return show(t < 7) and show(t > exact("653/100"))
+    return (t < 7) and (t > exact("653/100"))
 
 
 @theorem

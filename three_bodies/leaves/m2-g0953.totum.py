@@ -148,7 +148,7 @@ def a_concrete_set_has_distance_lo_minus_c():
     c = exact("1")
     lo = min(B)
     dist = min(abs(b - c) for b in B)
-    return show(lo > c) and show(dist == lo - c) and show(dist >= lo - c) and show(dist > 0)
+    return (lo > c) and (dist == lo - c) and (dist >= lo - c) and (dist > 0)
 
 
 # Prints:

@@ -15,7 +15,7 @@ from totum import *
 @theorem
 def the_exponents_subtract_to_eight():
     """41 - 6 - 27 = 8, the single arithmetic step of the obligation."""
-    return show(41 - 6 - 27 == 8)
+    return (41 - 6 - 27 == 8)
 
 
 @theorem

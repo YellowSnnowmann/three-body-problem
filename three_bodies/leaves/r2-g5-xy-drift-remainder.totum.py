@@ -161,7 +161,7 @@ def _ring_gradient_at_tilt():
 def the_tilted_ring_force_has_in_plane_part_even_in_c_and_m_part_linear_in_c():
     """T1_c, T2_c, T3_c are the exact force components at z = 0 for any tilt c (l^2 = 1 - c^2)."""
     g1, g2, g3 = _ring_gradient_at_tilt()
-    return show(_equal(g1, T1_C)) and show(_equal(g2, T2_C)) and show(_equal(g3, T3_C))
+    return (_equal(g1, T1_C)) and (_equal(g2, T2_C)) and (_equal(g3, T3_C))
 
 
 @theorem
@@ -170,14 +170,14 @@ def the_in_plane_tilt_correction_is_c_squared_times_a_fixed_polynomial():
     c2 = _pow(c, 2)
     d1 = _mul(c2, _add(_scale(x, 6), _scale(_pow(x, 3), -15)))
     d2 = _scale(_mul(c2, _mul(_pow(x, 2), y)), -15)
-    return show(_equal(T1_C, _add(T1_0, d1))) and show(_equal(T2_C, _add(T2_0, d2)))
+    return (_equal(T1_C, _add(T1_0, d1))) and (_equal(T2_C, _add(T2_0, d2)))
 
 
 @theorem
 def the_cross_product_x_T2_minus_y_T1_is_6_l_squared_x_y():
     """r x a has m component R (x a_r - y a_q); at tilt c it is 6 (1 - c^2) x y / R^3 (times K nu/4)."""
     cross = _add(_mul(x, T2_C), _scale(_mul(y, T1_C), -1))
-    return show(_equal(cross, _scale(_mul(L2, _mul(x, y)), 6)))
+    return (_equal(cross, _scale(_mul(L2, _mul(x, y)), 6)))
 
 
 @theorem
@@ -198,7 +198,7 @@ def the_in_plane_eccentricity_rate_depends_on_a_q_and_a_r_only():
     ok1 = _equal(a_x_m[0], ar) and _equal(a_x_m[1], _scale(aq, -1)) and _equal(a_x_m[2], {})
     ok2 = _equal(vv[0], _mul(t, _add(X, x))) and _equal(vv[1], _mul(t, _add(Y, y)))
     ok3 = _equal(vv[2], _mul(az, _add(_mul(x, Y), _scale(_mul(y, X), -1))))
-    return show(ok1) and show(ok2) and show(ok3)
+    return (ok1) and (ok2) and (ok3)
 
 
 @theorem
@@ -250,9 +250,7 @@ def the_tilted_bracket_minus_the_flat_bracket_is_c_squared_times_a_polynomial():
         -1,
     )
     zero = {}
-    return show(_equal(_add(_four_F(c2), _scale(_four_F(zero), -1)), dF)) and show(
-        _equal(_add(_four_G(c2), _scale(_four_G(zero), -1)), dG)
-    )
+    return (_equal(_add(_four_F(c2), _scale(_four_F(zero), -1)), dF)) and (_equal(_add(_four_G(c2), _scale(_four_G(zero), -1)), dG))
 
 
 @theorem
@@ -270,9 +268,7 @@ def the_flat_bracket_plus_frame_term_is_the_note_F_and_G():
     t = _add(_mul(x, T2_0), _scale(_mul(y, T1_0), -1))
     fx = _add(_mul(_pow(W, 2), T2_0), _mul(_mul(W, t), _add(X, x)))
     fy = _add(_scale(_mul(_pow(W, 2), T1_0), -1), _mul(_mul(W, t), _add(Y, y)))
-    return show(_equal(_add(_scale(fx, exact("1/4")), _mul(O0, Y)), F_note)) and show(
-        _equal(_add(_scale(fy, exact("1/4")), _scale(_mul(O0, X), -1)), G_note)
-    )
+    return (_equal(_add(_scale(fx, exact("1/4")), _mul(O0, Y)), F_note)) and (_equal(_add(_scale(fy, exact("1/4")), _scale(_mul(O0, X), -1)), G_note))
 
 
 @theorem
@@ -332,11 +328,11 @@ def the_real_inner_ellipse_quadrupole_differs_from_the_ring_by_order_e_squared()
     # yy: (1 - e^2)(1 - cos^2)(1 - e cos) = (1 - e^2)(1 - cos^2 - e cos + e cos^3)
     base = [(1, 0, 0), (-1, 2, 0), (-1, 1, 1), (1, 3, 1)]
     yy = _poly_e(base + [(-co, k, ep + 2) for co, k, ep in base])
-    ok_xx = show(xx == {0: Fraction(1, 2), 2: Fraction(2)})
-    ok_yy = show(yy == {0: Fraction(1, 2), 2: Fraction(-1, 2)})
+    ok_xx = (xx == {0: Fraction(1, 2), 2: Fraction(2)})
+    ok_yy = (yy == {0: Fraction(1, 2), 2: Fraction(-1, 2)})
     # trace: 1 + 3 e^2/2
     tr = {k: xx.get(k, 0) + yy.get(k, 0) for k in set(xx) | set(yy)}
-    ok_tr = show({k: v for k, v in tr.items() if v != 0} == {0: Fraction(1), 2: Fraction(3, 2)})
+    ok_tr = ({k: v for k, v in tr.items() if v != 0} == {0: Fraction(1), 2: Fraction(3, 2)})
     return ok_xx and ok_yy and ok_tr
 
 

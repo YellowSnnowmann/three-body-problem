@@ -55,12 +55,12 @@ def the_inner_state_is_a_kepler_ellipse_of_axis_one_and_eccentricity_three_fifth
     eps = u2 / 2 - 1 / r
     e2 = 1 + 2 * eps * s**2
     return (
-        show(r * r == QX**2 + QY**2)
-        and show(u2 == exact("1/4"))
-        and show(eps == exact("-1/2"))
-        and show(s == exact("-4/5"))
-        and show(e2 == exact("9/25"))
-        and show(exact("9/25") == exact("3/5") ** 2)
+        (r * r == QX**2 + QY**2)
+        and (u2 == exact("1/4"))
+        and (eps == exact("-1/2"))
+        and (s == exact("-4/5"))
+        and (e2 == exact("9/25"))
+        and (exact("9/25") == exact("3/5") ** 2)
     )
 
 
@@ -237,11 +237,11 @@ def the_band_family_at_n_equal_1000_shows_the_numbers():
     """The member n = 1000, exact: R = 10**9, w = 501/10**9, L = 1000, p**2 = 8/10**6,
     x = 399974959984/(8*10**14), so 15 x p**2 < 6*10**-7 and e = 3/5."""
     return (
-        show(exact("1000") ** 3 == 10**9)
-        and show((5 * exact("1000") + 4) / (10 * exact("1000") ** 3) == exact("1251") / 2500000000)
-        and show(p2f(exact("1000")) == exact("8") / 10**6)
-        and show(xf(exact("1000")) == exact("399974959984") / (8 * 10**14))
-        and show(15 * xf(exact("1000")) * p2f(exact("1000")) < exact("6") / 10**7)
+        (exact("1000") ** 3 == 10**9)
+        and ((5 * exact("1000") + 4) / (10 * exact("1000") ** 3) == exact("1251") / 2500000000)
+        and (p2f(exact("1000")) == exact("8") / 10**6)
+        and (xf(exact("1000")) == exact("399974959984") / (8 * 10**14))
+        and (15 * xf(exact("1000")) * p2f(exact("1000")) < exact("6") / 10**7)
     )
 
 
@@ -415,7 +415,7 @@ def the_kepler_arc_with_r_at_least_one_is_shorter_than_the_window():
     """a = 1, e = 3/5: r = 1 - (3/5) cos E >= 1 iff cos E <= 0, so from apoapsis the pair
     reaches r = 1 after pi/2 + 3/5 < 11/7 + 3/5 < 7 inner units (pi < 22/7).  W = 7, so the
     band family's start has no one-sided window of length W: the window clause bites."""
-    return show(pi / 2 + exact("3/5") < 7)
+    return (pi / 2 + exact("3/5") < 7)
 
 
 @theorem

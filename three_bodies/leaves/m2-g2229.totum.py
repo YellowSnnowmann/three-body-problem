@@ -25,7 +25,7 @@ L = 7
 @theorem
 def the_constants_give_the_stated_exponents():
     """4 + 1 = 5 and l - 2 = 5 for the fixed whole number l = 7."""
-    return show(4 + 1 == 5) and show(L - 2 == 5)
+    return (4 + 1 == 5) and (L - 2 == 5)
 
 
 @theorem
@@ -57,9 +57,9 @@ def g2229_fourth_power_times_x_is_the_l_minus_two_power():
 def an_exact_instance_satisfies_the_antecedents_and_conclusion():
     """x = 2, l = 7: 2**4 * 2 = 32 = 2**5 = 2**(7-2), all antecedents and the conclusion hold."""
     return (
-        show(2 > 0)
-        and show(L == 7)
-        and show(2**4 * 2 == 32)
-        and show(2**4 * 2 == 2**5)
-        and show(2 ** (L - 2) == 2**5)
+        (2 > 0)
+        and (L == 7)
+        and (2**4 * 2 == 32)
+        and (2**4 * 2 == 2**5)
+        and (2 ** (L - 2) == 2**5)
     )

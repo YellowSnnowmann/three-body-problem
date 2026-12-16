@@ -30,7 +30,7 @@ def the_exponents_subtract_to_twelve():
     This holds with no hypothesis.  It is the exponent bookkeeping that the power identity
     below carries out on p.
     """
-    return show(17 - 3 - 2 == 12)
+    return (17 - 3 - 2 == 12)
 
 
 @theorem

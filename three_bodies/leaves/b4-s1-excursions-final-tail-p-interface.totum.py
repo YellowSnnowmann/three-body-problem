@@ -160,7 +160,7 @@ def parabolic_tail_dominates_hyperbolic():
 @theorem
 def parabolic_tail_antiderivative():
     """int R^(-5/2) dR = -(2/3) R^(-3/2): 5/2 - 1 = 3/2 and 1/(5/2 - 1) = 2/3."""
-    return show(exact("5/2") - 1 == exact("3/2")) and show(exact("2/3") == 1 / exact("3/2"))
+    return (exact("5/2") - 1 == exact("3/2")) and (exact("2/3") == 1 / exact("3/2"))
 
 
 # ---------------------------------------------------------------------------

@@ -31,34 +31,34 @@ from totum import *
 @theorem
 def the_denominator_is_seven_cubed():
     """343 = 7^3, the power of seven carried by the two correction terms."""
-    return show(7**3 == 343)
+    return (7**3 == 343)
 
 
 @theorem
 def the_common_denominator_is_686():
     """686 = 2 * 343, so 686 is a common denominator for 1/2, 32/343 and 2/343."""
-    return show(2 * 343 == 686)
+    return (2 * 343 == 686)
 
 
 @theorem
 def the_terms_over_the_common_denominator():
     """Over 686 the three terms are 1/2 = 343/686, 32/343 = 64/686 and 2/343 = 4/686."""
-    return show(1 / 2 == 343 / 686) and show(32 / 343 == 64 / 686) and show(2 / 343 == 4 / 686)
+    return (1 / 2 == 343 / 686) and (32 / 343 == 64 / 686) and (2 / 343 == 4 / 686)
 
 
 @theorem
 def the_difference_evaluates_to_275_over_686():
     """1/2 - 32/343 - 2/343 = 275/686: over 686 the numerator is 343 - 64 - 4 = 275."""
-    return show(343 - 64 - 4 == 275) and show(1 / 2 - 32 / 343 - 2 / 343 == 275 / 686)
+    return (343 - 64 - 4 == 275) and (1 / 2 - 32 / 343 - 2 / 343 == 275 / 686)
 
 
 @theorem
 def the_sum_evaluates_to_345_over_343():
     """1 + 2/343 = 345/343: over 343 the numerator is 343 + 2 = 345."""
-    return show(1 == 343 / 343) and show(1 + 2 / 343 == 345 / 343)
+    return (1 == 343 / 343) and (1 + 2 / 343 == 345 / 343)
 
 
 @theorem
 def the_difference_is_positive():
     """275/686 > 0: a positive numerator over a positive denominator."""
-    return show(275 > 0) and show(686 > 0) and show(275 / 686 > 0)
+    return (275 > 0) and (686 > 0) and (275 / 686 > 0)

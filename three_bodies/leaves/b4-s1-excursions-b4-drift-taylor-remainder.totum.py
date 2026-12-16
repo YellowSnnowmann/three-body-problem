@@ -42,7 +42,7 @@ m_tot = unknown("m_tot", above=0)
 def first_derivative_operator_norm_is_two():
     """DF(z) = (Id - 3 n n^T)/rho^3 has eigenvalues 1, 1, -2 over rho^3, so its operator norm is
     2/rho^3: the squared singular values are 1, 1, 4 and the largest is 4 = 2^2."""
-    return show(4 == 2**2) and show(1 <= 4) and show(1 <= 4)
+    return (4 == 2**2) and (1 <= 4) and (1 <= 4)
 
 
 @theorem
@@ -109,7 +109,7 @@ def segment_parameter_is_below_one():
 def taylor_remainder_coefficients():
     """int_0^1 (1-t) dt = 1/2 and int_0^1 (1-t)^2 dt = 1/3; with the norms 6 and 24 of D^2F, D^3F
     these give 1/2 * 6 = 3 and 1/2 * 1/3 * 24 = 4 for the two remainder bounds (A) and (B)."""
-    return show(exact("1/2") * 6 == 3) and show(exact("1/2") * exact("1/3") * 24 == 4)
+    return (exact("1/2") * 6 == 3) and (exact("1/2") * exact("1/3") * 24 == 4)
 
 
 # ---------------------------------------------------------------------------
@@ -222,10 +222,10 @@ def constants_at_theta_one_half():
     C3 <= (3/4)/s^4 = 12 -- all times m3 or m_tot."""
     s = 1 - exact("1/2")
     return (
-        show(2 / s**3 == 16)
-        and show(3 / s**4 == 48)
-        and show(4 / s**5 == 128)
-        and show(exact("3/4") / s**4 == 12)
+        (2 / s**3 == 16)
+        and (3 / s**4 == 48)
+        and (4 / s**5 == 128)
+        and (exact("3/4") / s**4 == 12)
     )
 
 

@@ -212,7 +212,7 @@ def thresholds_for_gamma_one_quarter():
     """c Gamma^2 at Gamma = 1/4: 14 -> 7/8 (needs phi periodic in r), 5.8 -> 29/80 (intersection property),
     5 -> 5/16 (no intersection property, pair of `a_pair_without_the_intersection_property_c_5_and_c2_0_154`)."""
     q = exact("1/4") ** 2
-    return show(14 * q == exact("7/8")) and show(exact("5.8") * q == exact("29/80")) and show(5 * q == exact("5/16"))
+    return (14 * q == exact("7/8")) and (exact("5.8") * q == exact("29/80")) and (5 * q == exact("5/16"))
 
 
 @theorem

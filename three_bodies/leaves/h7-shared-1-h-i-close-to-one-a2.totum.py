@@ -285,9 +285,7 @@ def the_total_energy_is_negative():
 def the_transfer_slack_is_exact():
     """The slack between the proved 1/39 and the required 1/20 is exactly 19/780:
     1/20 - 1/39 = 19/780 and 1/39 + 19/780 = 1/20."""
-    return show(exact("1/20") - exact("1/39") == exact("19/780")) and show(
-        exact("1/39") + exact("19/780") == exact("1/20")
-    )
+    return (exact("1/20") - exact("1/39") == exact("19/780")) and (exact("1/39") + exact("19/780") == exact("1/20"))
 
 
 @theorem

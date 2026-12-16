@@ -96,11 +96,11 @@ def the_kepler_part_of_the_runge_lenz_derivative_cancels():
 def the_tide_and_quadrupole_constants_are_the_stated_ones():
     """2 (4/3)^3 = 128/27 <= 19/4; 256/27 <= 19/2; 19/4 * 4 = 19; 19/4 * 2 * 2 = 19."""
     return (
-        show(2 * Q(4, 3) ** 3 == Q(128, 27))
-        and show(Q(128, 27) <= Q(19, 4))
-        and show(Q(256, 27) <= Q(19, 2))
-        and show(Q(19, 4) * 4 == 19)
-        and show(Q(19, 4) * 2 * 2 == 19)
+        (2 * Q(4, 3) ** 3 == Q(128, 27))
+        and (Q(128, 27) <= Q(19, 4))
+        and (Q(256, 27) <= Q(19, 2))
+        and (Q(19, 4) * 4 == 19)
+        and (Q(19, 4) * 2 * 2 == 19)
     )
 
 

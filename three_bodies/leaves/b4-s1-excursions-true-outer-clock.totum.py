@@ -153,13 +153,13 @@ def powers_from_I2():
 def W_constant():
     """int |R'| R^-4 dt <= (2/3) S^-3 and int |N'| R^-3 dt <= 7 S^-3 give
     W <= (23/3) S^-3 <= 8 S^-3."""
-    return show(exact("2/3") + 7 <= 8) and show(exact("23/3") <= 8)
+    return (exact("2/3") + 7 <= 8) and (exact("23/3") <= 8)
 
 
 @theorem
 def constant_headroom():
     """The case-A bound I_2^2 mt S <= 48 is below the stated K^2 = 784."""
-    return show(48 <= 784)
+    return (48 <= 784)
 
 
 @main

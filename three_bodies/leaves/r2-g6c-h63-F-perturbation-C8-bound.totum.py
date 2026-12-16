@@ -71,9 +71,9 @@ def a_derivative_in_the_scaled_lift_costs_eps_to_minus_m():
 def total_exponent_is_nine_m_plus_B2():
     """B = 9 m + B2. With m = 11 this is 99 + B2. Checked for B2 = 0, 3, 10."""
     return (
-        show(9 * 11 + 0 == 99)
-        and show(9 * 11 + 3 == 102)
-        and show(9 * 11 + 10 == 109)
+        (9 * 11 + 0 == 99)
+        and (9 * 11 + 3 == 102)
+        and (9 * 11 + 10 == 109)
     )
 
 

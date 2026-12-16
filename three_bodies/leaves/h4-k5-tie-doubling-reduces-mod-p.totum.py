@@ -264,7 +264,7 @@ def reduction_on_qi_is_a_ring_homomorphism():
                             == _red_qi((x1, x2), r, p) * _red_qi((y1, y2), r, p) % p
                         )
         ok = ok and _red_qi(ONE, r, p) == 1
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -282,7 +282,7 @@ def reduction_on_number_fields_extends_to_the_prime_field():
     for p in (11, 31, 41, 61):
         z = _primitive_fifth_root(p)
         ok = ok and z is not None and (z**4 + z**3 + z**2 + z + 1) % p == 0
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -307,7 +307,7 @@ def a_ring_map_extends_to_a_power_series_ring_homomorphism():
             for j in range(n + 1 - i):
                 prod[i + j] = _cadd(prod[i + j], _cmul(a[i], b[j]))
         ok = ok and [(x[0] + x[1] * r) % p for x in prod] == mulred
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -330,7 +330,7 @@ def reduction_preserves_polynomial_identities():
                     ok = ok and _red_qi(_csub(lhs2, rhs2), r, p) == 0
                     diff = _cmul((a[0] + b[0], a[1] + b[1]), (a[0] - b[0], a[1] - b[1]))
                     ok = ok and _red_qi(_csub(diff, _csub(aa, bb)), r, p) == 0
-    return show(ok)
+    return (ok)
 
 
 def _subst_linear(f, m):
@@ -379,7 +379,7 @@ def reduction_commutes_with_an_integer_linear_substitution():
                 lhs = _red_poly(_subst_linear(g, m), r, p)
                 rhs = _red_poly(_subst_linear(_as_complex_ints(_red_poly(g, r, p)), m), r, p)
                 ok = ok and lhs == rhs
-    return show(ok)
+    return (ok)
 
 
 # ------------------------------------------- 2. T-integrality: ONE column suffices (NEW in v5)
@@ -407,7 +407,7 @@ def time_reversal_preserves_every_denominator():
         f = _seed_poly(seed)
         ok = ok and _coeff_den(f) == _coeff_den(_psub_T(f))
         ok = ok and _psub_T(_psub_T(f)) == f
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -422,7 +422,7 @@ def the_two_frequency_parts_have_equal_denominator_ideals():
         gm = _ppow(_gminus(), p)
         ok = ok and _psub_T(gp) == gm
         ok = ok and _coeff_den(gp) == _coeff_den(gm)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -453,7 +453,7 @@ def one_sided_integrality_suffices_for_the_whole_swap():
             ok = ok and r is not None
             ok = ok and s % q != 0
             ok = ok and _red_poly(gm_c, r, q) == _fp_psub_T(_red_poly(gp_c, r, q), q)
-    return show(ok)
+    return (ok)
 
 
 # ------------------------------------------- 3. the frequency split uses only 2 and i
@@ -489,7 +489,7 @@ def the_frequency_split_uses_only_powers_of_two_and_i():
             for i in range(2)
         )
         ok = ok and mat2 == mat
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -511,7 +511,7 @@ def the_frequency_spectrum_has_only_one_p_multiple():
     p = 5
     ok = ok and not (p + 6 < 2 * p)
     ok = ok and [k for k in range(1, p + 7) if k % p == 0] == [5, 10]
-    return show(ok)
+    return (ok)
 
 
 # ------------------------------------------- 4. the T-even model, split and reduced
@@ -530,7 +530,7 @@ def a_teven_element_has_swapped_frequency_parts():
         ok = ok and _psub_T(_ppow(gp, p)) == _ppow(gm, p)
         ok = ok and _delta(_gvec_plus()) == _vscale((Fraction(0), Fraction(1)), _gvec_plus())
         ok = ok and _delta(_gvec_minus()) == _vscale((Fraction(0), Fraction(-1)), _gvec_minus())
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -554,7 +554,7 @@ def the_covariance_descends_to_fp():
     for p in (5, 13, 17, 29):
         r = _sqrt_mod(-1, p)
         ok = ok and _red_poly(_subst_linear(inv2, m), r, p) == _red_poly(inv2, r, p)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -568,7 +568,7 @@ def on_sigma_the_two_columns_coincide():
         ok = ok and cp == cm
         half_x = {(1, 0): (Fraction(1, 2), Fraction(0))}
         ok = ok and cp == _ppow(half_x, p)
-    return show(ok)
+    return (ok)
 
 
 def _cser_mul(a, b, n):
@@ -632,7 +632,7 @@ def the_two_columns_reduce_to_the_same_fp_series():
                 xp[p * k] = xser[k][0] % p
         inv2 = _inv(2, p)
         ok = ok and red_sig_plus == [c * inv2 % p for c in xp]
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -666,7 +666,7 @@ def the_sigma_sign_structure_reduces_faithfully():
                 total = _padd(total, {k: _cmul(fac, v) for k, v in g.items()})
             ok = ok and total == targets[j - 1]
             ok = ok and _red_poly(total, r, p) == _red_poly(targets[j - 1], r, p)
-    return show(ok)
+    return (ok)
 
 
 # ------------------------------------------- 5. Fermat and Frobenius
@@ -681,7 +681,7 @@ def fermat_little_theorem_for_the_columns():
     for p in (5, 7, 11, 13, 17, 101):
         for h in range(p):
             ok = ok and pow(h, p - 1, p) == (0 if h == 0 else 1)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -693,7 +693,7 @@ def frobenius_power_is_additive():
             for y in range(p):
                 ok = ok and (x + y) ** p % p == (pow(x, p, p) + pow(y, p, p)) % p
                 ok = ok and (x * y) ** p % p == pow(x * y, p, p)
-    return show(ok)
+    return (ok)
 
 
 def _series_pow_int(coeffs, k, n, p):
@@ -720,7 +720,7 @@ def pth_power_of_a_series_is_its_value_at_t_to_the_p():
             for k, c in enumerate(h):
                 rhs[p * k] = c
             ok = ok and _series_pow_int(h, p, 4 * p, p) == rhs
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -742,7 +742,7 @@ def the_two_columns_carry_the_same_primitive_denominator():
                 fac = _cmul(fac, inv)
                 ok = ok and fac[0] * fac[0] + fac[1] * fac[1] == 1
                 ok = ok and _red_qi(fac, r, p) % p != 0
-    return show(ok)
+    return (ok)
 
 
 # ------------------------------------------- 6. the bad sets, and the separation
@@ -771,7 +771,7 @@ def the_corrected_polynomial_bad_set_excludes_the_frequency_prime():
         ok = ok and _fact(2 * p) % p == 0
     ok = ok and 5 <= 6
     ok = ok and 2 * 5 <= 5 + 6
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -801,7 +801,7 @@ def the_span_component_of_the_arc_bad_set_is_a_fixed_finite_set():
     ww = sum(a * a for a in w)
     vw = sum(a * b for a, b in zip(v, w, strict=True))
     ok = ok and vv * ww - vw * vw == 0
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -825,7 +825,7 @@ def the_polynomial_identity_bad_set_is_free_of_tilt_and_scalars():
     h, p = 13, 13
     ok = ok and h % p == 0
     ok = ok and pow(h, p - 1, p) == 0
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -858,7 +858,7 @@ def selected_primes_are_infinite_by_the_elementary_argument():
             found = g
         ok = ok and found not in primes
         ok = ok and (arg * arg - 2) % found == 0
-    return show(ok)
+    return (ok)
 
 
 # ------------------------------------------- 7. joins (named sorries, read)

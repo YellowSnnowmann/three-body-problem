@@ -174,11 +174,11 @@ def wieferich_dichotomy_at_named_primes():
     4000 are 1093 and 3511 (Williamson/known); the others tested are not. No infinitude is used."""
     ok = True
     for p in (1093, 3511):
-        ok = ok and show(pow(2, p - 1, p * p) == 1)
+        ok = ok and (pow(2, p - 1, p * p) == 1)
     for p in (5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
-        ok = ok and show(pow(2, p - 1, p * p) != 1)
+        ok = ok and (pow(2, p - 1, p * p) != 1)
     # base 7 at p = 5 (alpha = 1/8, gamma = 7/8): a second Wieferich case, for the cross-check.
-    ok = ok and show(pow(7, 4, 25) == 1)
+    ok = ok and (pow(7, 4, 25) == 1)
     return ok
 
 
@@ -186,7 +186,7 @@ def wieferich_dichotomy_at_named_primes():
 def selected_prime_is_one_mod_four_when_i_reduces():
     """Every selected prime carries a root of x^2 + 1 (since i is in the number field), so
     p = 1 mod 4. 1093 = 1 mod 4; 3511 = 3 mod 4 is therefore not selected. Checked."""
-    return show(1093 % 4 == 1) and show(3511 % 4 == 3) and show(pow(2, 1092, 1093 * 1093) == 1)
+    return (1093 % 4 == 1) and (3511 % 4 == 3) and (pow(2, 1092, 1093 * 1093) == 1)
 
 
 # --- 6. the U_b stratum

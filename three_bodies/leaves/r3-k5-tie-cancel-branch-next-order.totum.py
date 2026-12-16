@@ -27,7 +27,7 @@ def pair_factor_of_a_row_with_G():
         for m in range(0, 10):
             ratio_division = (-1) ** e
             ratio_derivative = (-1) ** m
-            ok = ok and show(ratio_division * ratio_derivative == (-1) ** (e + m))
+            ok = ok and (ratio_division * ratio_derivative == (-1) ** (e + m))
     return ok
 
 
@@ -40,7 +40,7 @@ def pair_factor_of_an_even_row():
     ok = True
     for e in range(0, 10):
         for m in range(0, 10, 2):
-            ok = ok and show(1 + (-1) ** e == 1 + (-1) ** (e + m))
+            ok = ok and (1 + (-1) ** e == 1 + (-1) ** (e + m))
     return ok
 
 
@@ -51,8 +51,8 @@ def no_row_is_special_when_all_rows_have_e_equal_m():
     the sum factor depends on e - m only (m = 0..9, shift 0 and 1)."""
     ok = True
     for m in range(0, 10):
-        ok = ok and show(1 + (-1) ** (m + m) == 2)
-        ok = ok and show(1 + (-1) ** (m + 1 + m) == 0)
+        ok = ok and (1 + (-1) ** (m + m) == 2)
+        ok = ok and (1 + (-1) ** (m + 1 + m) == 0)
     return ok
 
 
@@ -109,7 +109,7 @@ def pole_ladder_at_a_simple_zero_of_G():
             prod = 1
             for t in range(k):
                 prod = prod * (a + t)
-            ok = ok and show(prod >= 1)
+            ok = ok and (prod >= 1)
     return ok
 
 
@@ -122,9 +122,9 @@ def pole_ladder_at_the_critical_points():
     order = 1
     ok = True
     for k in range(0, 9):
-        ok = ok and show(order == 1 + 2 * k)
+        ok = ok and (order == 1 + 2 * k)
         order = order + 2
-    ok = ok and show(1 + 2 * 1 == 3)
+    ok = ok and (1 + 2 * 1 == 3)
     return ok
 
 
@@ -135,8 +135,8 @@ def parity_flipped_rows_have_distinct_pole_orders_at_u1():
     A_a-images: distinct for distinct a (a = 1..8). The images of the two G-rows are
     B0(R^2/G^3) (order 4) and B0^2(R/G) (order 3). All orders at u1 are listed here."""
     orders = [a + 1 for a in range(1, 9)]
-    ok = show(len(set(orders)) == len(orders))
-    ok = ok and show(3 + 1 == 4)
+    ok = (len(set(orders)) == len(orders))
+    ok = ok and (3 + 1 == 4)
     return ok
 
 
@@ -148,7 +148,7 @@ def next_order_scalar_and_count():
     difference 6, each with its (e, m) parity and its leading scalar, is not done:
     it needs the note 127 sums and note 126 brackets, which are only quoted."""
     return (
-        show(1 == 1)
+        (1 == 1)
         and sorry("S_count: e - m of rows 1, 2, radial, A_a, B_a and the order-six row on Sigma (read, not rederived from note 127)")
         and sorry("S_next: enumerate the terms of (2) of note 130 above difference 6 with their parity class and leading scalar")
     )

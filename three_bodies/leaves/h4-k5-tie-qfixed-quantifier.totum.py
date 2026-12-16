@@ -133,7 +133,7 @@ def schur_step_quotient_is_integral_and_one_mod_each_listed_prime():
         ok = ok and n == 1 + 210 * k + 22050 * k * k
         ok = ok and n % 3 == 1 and n % 5 == 1 and n % 7 == 1
         ok = ok and n > 1
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -151,7 +151,7 @@ def schur_step_yields_a_new_prime_that_is_a_root_prime():
     new = [q for q in facs if q not in (3, 5, 7)]
     ok = ok and len(new) >= 1
     ok = ok and all(value % q == 0 for q in new)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -170,7 +170,7 @@ def the_root_primes_of_x_squared_plus_one_are_infinite_in_a_window():
     ok = ok and len(seen) >= 10
     ok = ok and all(_is_prime(q) for q in seen)
     ok = ok and all(len(_prime_divisors(q)) == 1 for q in seen)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -188,7 +188,7 @@ def a_selected_prime_outside_a_finite_bad_set_exists():
     outside = [q for q in seen if q not in bad]
     ok = len(outside) >= 1
     ok = ok and all(_is_prime(q) and q not in bad for q in outside)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -238,7 +238,7 @@ def arc_denominators_stay_in_a_fixed_finite_prime_set():
         for q in _prime_divisors(den):
             ok = ok and q in (2, 3)
         ok = ok and den > 0
-    return show(ok) and show(len(coeffs) > len(gens))
+    return (ok) and (len(coeffs) > len(gens))
 
 
 @theorem
@@ -253,7 +253,7 @@ def the_factorial_part_of_the_bad_set_is_the_primes_below_the_order():
             fact *= i
         ok = ok and all(q <= n for q in _prime_divisors(fact))
     ok = ok and _prime_divisors(479001600) == [2, 3, 5, 7, 11]
-    return show(ok)
+    return (ok)
 
 
 # ============================================================================================
@@ -271,7 +271,7 @@ def the_specialization_truncation_is_fixed_by_the_arc():
     for j in range(1, 7):
         k = j + 1
         ok = ok and k > j and k == j + 1
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -286,7 +286,7 @@ def the_defining_truncation_is_fixed_but_the_read_off_degree_grows():
     ps = (5, 7, 11, 101, 1009)
     read_off = [2 * p + 2 + 3 for p in ps]
     grows = all(read_off[i] < read_off[i + 1] for i in range(len(read_off) - 1))
-    return show(fixed) and show(grows)
+    return (fixed) and (grows)
 
 
 @theorem
@@ -301,7 +301,7 @@ def one_coefficient_array_read_at_many_p_dependent_degrees():
     ok = all(d < len(coeff) for d in ds)
     ok = ok and all(coeff[d] == d + 1 for d in ds)
     ok = ok and all(ds[i] < ds[i + 1] for i in range(len(ds) - 1))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -317,7 +317,7 @@ def the_bad_set_is_fixed_exactly_when_the_truncation_is():
     ps = [5, 7, 11, 13, 101, 10007]
     ds = [2 * p + 5 for p in ps]
     grows = all(ds[i] < ds[i + 1] for i in range(len(ds) - 1))
-    return show(does_not_move) and show(grows)
+    return (does_not_move) and (grows)
 
 
 # ============================================================================================
@@ -337,7 +337,7 @@ def the_moving_bad_set_contains_every_candidate_prime():
         d = 2 * q + 5
         ok = ok and _is_prime(q) and q <= d and q not in _prime_divisors(q + 1)
         ok = ok and d > q
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -352,7 +352,7 @@ def no_polynomial_bound_S_to_the_four_makes_the_moving_bad_set_bounded():
     q = 10007
     d = 2 * q + 5
     ok = _is_prime(q) and q > bound and q <= d
-    return show(ok)
+    return (ok)
 
 
 # ============================================================================================

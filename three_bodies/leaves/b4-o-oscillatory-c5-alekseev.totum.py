@@ -55,14 +55,14 @@ from totum import *
 def the_first_regular_phase_is_zero():
     """tau = 0 is fixed by the reversal s -> -s (mod 1): turn(0) = 1 is real."""
     z = turn(0)
-    return show(z == z.conjugate) and show(z.im == 0) and show(z.re == 1)
+    return (z == z.conjugate) and (z.im == 0) and (z.re == 1)
 
 
 @theorem
 def the_second_regular_phase_is_pi():
     """tau = pi is the second reversal-fixed phase: turn(1/2) = -1 is real."""
     z = turn(1 / 2)
-    return show(z == z.conjugate) and show(z.im == 0) and show(z.re == -1)
+    return (z == z.conjugate) and (z.im == 0) and (z.re == -1)
 
 
 @theorem
@@ -77,10 +77,10 @@ def the_reversal_negates_the_phase():
     c = turn(1 / 4)
     d = turn(-1 / 4)
     return (
-        show(b == a.conjugate)
-        and show(d == c.conjugate)
-        and show(b.im == -a.im)
-        and show(d.im == -c.im)
+        (b == a.conjugate)
+        and (d == c.conjugate)
+        and (b.im == -a.im)
+        and (d.im == -c.im)
     )
 
 
@@ -92,10 +92,10 @@ def the_odd_splitting_vanishes_at_the_fixed_points():
     by the odd profile Im(turn(s)) = sin(2 pi s): zero at the fixed shares 0 and 1/2, nonzero at
     1/4."""
     return (
-        show(turn(0).im == 0)
-        and show(turn(1 / 2).im == 0)
-        and show(turn(1 / 4).im != 0)
-        and show(turn(-1 / 4).im == -turn(1 / 4).im)
+        (turn(0).im == 0)
+        and (turn(1 / 2).im == 0)
+        and (turn(1 / 4).im != 0)
+        and (turn(-1 / 4).im == -turn(1 / 4).im)
     )
 
 
@@ -110,11 +110,11 @@ def the_reversal_fixed_phases_are_exactly_zero_and_half():
     quarter = turn(1 / 4)
     sixth = turn(1 / 6)
     return (
-        show(z == z.conjugate)
-        and show(h == h.conjugate)
-        and show(third != third.conjugate)
-        and show(quarter != quarter.conjugate)
-        and show(sixth != sixth.conjugate)
+        (z == z.conjugate)
+        and (h == h.conjugate)
+        and (third != third.conjugate)
+        and (quarter != quarter.conjugate)
+        and (sixth != sixth.conjugate)
     )
 
 
@@ -128,7 +128,7 @@ def the_melnikov_profile_has_two_simple_zeros():
     crossings of Pi^+ and Pi^- are transverse."""
     a = turn(0).re  # cos(0)
     b = turn(1 / 2).re  # cos(pi)
-    return show(a == 1) and show(b == -1) and show(a != 0) and show(b != 0) and show(a * b < 0)
+    return (a == 1) and (b == -1) and (a != 0) and (b != 0) and (a * b < 0)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -211,7 +211,7 @@ def the_planar_reduced_section_has_four_dimensions():
     """Planar 3-body: 12 - 4 (centre of mass) - 2 (rotation and angular momentum) - 1 (energy)
     - 1 (section) = 4.  So the extra directions beyond the Sitnikov section (2) are two."""
     planar = 12 - 4 - 2 - 1 - 1
-    return show(planar == 4)
+    return (planar == 4)
 
 
 @theorem
@@ -219,7 +219,7 @@ def the_spatial_reduced_section_has_six_dimensions():
     """Spatial 3-body: 18 - 6 (centre of mass) - 4 (rotation and angular momentum) - 1 (energy)
     - 1 (section) = 6.  So the extra directions beyond Sitnikov (2) are four in space."""
     spatial = 18 - 6 - 4 - 1 - 1
-    return show(spatial == 6) and show(spatial - 2 == 4)
+    return (spatial == 6) and (spatial - 2 == 4)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -234,7 +234,7 @@ def the_one_sided_shift_is_not_injective():
     image).  The correct object is a semiconjugacy or a two-sided shift."""
     first = (0, 1, 2, 3)
     second = (9, 1, 2, 3)
-    return show(first[1:] == second[1:]) and show(first != second)
+    return (first[1:] == second[1:]) and (first != second)
 
 
 @theorem

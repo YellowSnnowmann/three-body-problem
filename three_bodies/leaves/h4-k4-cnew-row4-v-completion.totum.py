@@ -382,9 +382,7 @@ def the_primitives_of_the_integration_by_parts():
     vanish at theta = 2 pi). These two antiderivative facts are checked here."""
     prim_x = _add({(0, 0): 1 / 3}, {(3, 0): -1 / 3})  # (1 - x^3)/3
     prim_y = {(0, 3): 1 / 3}  # y^3/3
-    return show(_mean(_add(_d(prim_x), _scale({(2, 1): 1}, -1))) == 0) and show(
-        _mean(_add(_d(prim_y), _scale({(1, 2): 1}, -1))) == 0
-    )
+    return (_mean(_add(_d(prim_x), _scale({(2, 1): 1}, -1))) == 0) and (_mean(_add(_d(prim_y), _scale({(1, 2): 1}, -1))) == 0)
 
 
 @theorem

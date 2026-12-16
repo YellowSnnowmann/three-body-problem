@@ -191,7 +191,7 @@ def the_inner_block_keeps_exactly_xi_cubed():
     and d_w F = xi^3 d_w f, of weight exactly 3.  So the ideal member is xi^3-divisible, and the
     lowest degree attained is 3 (generically not xi^4)."""
     degrees = (4, 4, 4, 3)
-    return show(min(degrees) == 3) and show(all(d - 3 >= 0 for d in degrees))
+    return (min(degrees) == 3) and (all(d - 3 >= 0 for d in degrees))
 
 
 @theorem
@@ -199,7 +199,7 @@ def the_field_of_a_xi_cubed_generator_has_weights_five_four_three():
     """chi = xi^3 h in the ideal.  Its field is X_chi^xi = O(xi^2 . xi^3) = O(xi^5),
     X_chi^N = O(xi . xi^3) = O(xi^4), the inner block O(xi^3): positive powers only.  So the flow
     of chi fixes xi = 0 and moves xi by xi^5 s."""
-    return show(2 + 3 == 5) and show(1 + 3 == 4) and show(0 + 3 == 3)
+    return (2 + 3 == 5) and (1 + 3 == 4) and (0 + 3 == 3)
 
 
 @theorem
@@ -248,9 +248,7 @@ def the_recursion_mean_defect_sums_geometrically():
     last (mu <= 1/2).  So the accumulated mean defect is at most (1 + mu + mu^2 + ...) times the
     first one: the geometric series with ratio 1/2 sums to 2, i.e. the total is O(p^12), not
     N . p^12.  Checked with the exact partial sums of ratio 1/2."""
-    return show(1 / 2 + 1 / 4 + 1 / 8 + 1 / 16 + 1 / 16 == 1) and show(
-        1 + 1 / 2 + 1 / 4 + 1 / 8 + 1 / 8 == 2
-    )
+    return (1 / 2 + 1 / 4 + 1 / 8 + 1 / 16 + 1 / 16 == 1) and (1 + 1 / 2 + 1 / 4 + 1 / 8 + 1 / 8 == 2)
 
 
 @theorem
@@ -276,7 +274,7 @@ def the_eccentric_quadrupole_coefficient_is_nonzero():
     K2 = 2 * (3 * cM - Fraction(21, 4) * (1 - kn2) - Fraction(3, 2))
     cM2, kn2b = Fraction(5, 2), Fraction(0)
     K2b = 2 * (3 * cM2 - Fraction(21, 4) * (1 - kn2b) - Fraction(3, 2))
-    return show(K2 == 9) and show(K2 != 0) and show(K2b == Fraction(3, 2)) and show(K2b != 0)
+    return (K2 == 9) and (K2 != 0) and (K2b == Fraction(3, 2)) and (K2b != 0)
 
 
 @theorem
@@ -353,10 +351,10 @@ def the_halving_factor_at_the_exact_cases():
     """The halving count: for mu = 1/8, N = floor(1/(4 mu)) = 2; for mu = 1/4, N = 1.  The factor
     2^(-N) is 1/4 and 1/2.  The arithmetic half of EXP-DEF."""
     return (
-        show(2 ** (-2) == 1 / 4)
-        and show(2 ** (-1) == 1 / 2)
-        and show(1 / (4 * (1 / 8)) == 2)
-        and show(1 / (4 * (1 / 4)) == 1)
+        (2 ** (-2) == 1 / 4)
+        and (2 ** (-1) == 1 / 2)
+        and (1 / (4 * (1 / 8)) == 2)
+        and (1 / (4 * (1 / 4)) == 1)
     )
 
 
@@ -455,7 +453,7 @@ def the_collision_floor_is_positive():
     compact family K and the masses (no p, no d).  Sample l_0 = 1, a_max = 3 gives c_0 = 1/3."""
     l0, a_max = Fraction(1), Fraction(3)
     c0 = l0 * l0 / a_max
-    return show(c0 == Fraction(1, 3)) and show(c0 > 0)
+    return (c0 == Fraction(1, 3)) and (c0 > 0)
 
 
 @theorem
@@ -465,7 +463,7 @@ def the_picard_map_is_a_half_contraction():
     X = {|Psi - z| <= rho/4}, and T maps X into itself since tau0*M = rho/4."""
     rho, M = Fraction(1), Fraction(10)
     tau0 = rho / (4 * M)
-    return show(tau0 * (2 * M / rho) == Fraction(1, 2)) and show(tau0 * M == rho / 4)
+    return (tau0 * (2 * M / rho) == Fraction(1, 2)) and (tau0 * M == rho / 4)
 
 
 @theorem
@@ -473,7 +471,7 @@ def the_local_flow_keeps_the_variation_bounded():
     """The variational equation D_tau D_z Phi = DZ(Phi) D_z Phi, D_z Phi_0 = I, gives
     |D_z Phi - I| <= (1/2) sup|D_z Phi|, and Gronwall gives sup|D_z Phi| <= exp(1/2), whence
     |D_z Phi - I| <= (1/2) exp(1/2) < 1."""
-    return show(Fraction(1, 2) < 1)
+    return (Fraction(1, 2) < 1)
 
 
 @theorem
@@ -483,7 +481,7 @@ def one_period_is_covered_by_finitely_many_steps():
     integer free of p and d."""
     T_max, tau0 = Fraction(100), Fraction(1, 40)
     N = 4000
-    return show(N * tau0 >= T_max) and show(N >= 1)
+    return (N * tau0 >= T_max) and (N >= 1)
 
 
 @theorem
@@ -504,9 +502,7 @@ def a_full_turn_is_the_identity_on_each_mode():
     def cmul(a, b):
         return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])
 
-    return show(cmul(cmul(e2pii, e2pii), e2pii) == (Fraction(1), Fraction(0))) and show(
-        cmul(e2pii, (Fraction(7), Fraction(0))) == (Fraction(7), Fraction(0))
-    )
+    return (cmul(cmul(e2pii, e2pii), e2pii) == (Fraction(1), Fraction(0))) and (cmul(e2pii, (Fraction(7), Fraction(0))) == (Fraction(7), Fraction(0)))
 
 
 @theorem
@@ -519,9 +515,7 @@ def the_invariant_tube_is_carried_to_itself():
     def cmul(a, b):
         return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])
 
-    return show(cmul(cmul(e2pii, e2pii), e2pii) == (Fraction(1), Fraction(0))) and show(
-        cmul(e2pii, (Fraction(5), Fraction(0))) == (Fraction(5), Fraction(0))
-    )
+    return (cmul(cmul(e2pii, e2pii), e2pii) == (Fraction(1), Fraction(0))) and (cmul(e2pii, (Fraction(5), Fraction(0))) == (Fraction(5), Fraction(0)))
 
 
 @theorem
@@ -592,7 +586,7 @@ def the_pullback_condition_keeps_the_flow_in_the_domain():
     the displacement is at most delta/K <= delta, so the flow maps the delta-shrunk tube into the
     current tube."""
     K, chi, delta = Fraction(3), Fraction(1, 12), Fraction(1, 4)
-    return show(K * chi <= delta) and show(chi <= delta)
+    return (K * chi <= delta) and (chi <= delta)
 
 
 @theorem
@@ -602,7 +596,7 @@ def the_pullback_bound_has_one_inverse_width():
     With |v| <= 1 the combined norm is at most (K/delta)||chi|| m(G) for K = max(C_J, C_J^2), which
     absorbs the function part since delta <= 1."""
     delta, K = Fraction(1, 4), Fraction(3)
-    return show(K / delta == 12) and show(K / delta >= 1)
+    return (K / delta == 12) and (K / delta >= 1)
 
 
 @theorem
@@ -626,7 +620,7 @@ def the_contraction_estimate_uses_one_inverse_width():
     """sup_{T''}|P_vG - G| <= (K/delta)||chi||_{C^1(T')} m(G): the only Cauchy cost is d{G,chi} on
     the margin delta, one inverse width, not iterated."""
     delta, K = Fraction(1, 4), Fraction(3)
-    return show(K / delta == 12) and show(K / delta >= 1)
+    return (K / delta == 12) and (K / delta >= 1)
 
 
 @theorem

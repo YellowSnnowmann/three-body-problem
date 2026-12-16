@@ -110,14 +110,14 @@ def euler_re_energy():
     """T = 1, U = 2, E = -1. (Masses 1, separated 5/4, 5/4, 5/2.)"""
     T = 1 / 2 * (1**2 + 0**2 + 1**2)
     U = 1 / (5 / 4) + 1 / (5 / 4) + 1 / (5 / 2)
-    return show(T == 1) and show(U == 2) and show(T - U == -1)
+    return (T == 1) and (U == 2) and (T - U == -1)
 
 
 @theorem
 def euler_re_spin():
     """L_z = sum m_i (x_i vy_i - y_i vx_i) = (-5/4)(-1) + 0 + (5/4)(1) = 5/2; L_x = L_y = 0."""
     Lz = (-5 / 4) * (-1) + 0 * 0 + (5 / 4) * 1
-    return show(Lz == 5 / 2)
+    return (Lz == 5 / 2)
 
 
 @theorem
@@ -126,7 +126,7 @@ def euler_re_is_a_relative_equilibrium():
     (q1-q3)/r13^3 + (q2-q3)/r23^3 = (-5/2)/(5/2)^3 + (-5/4)/(5/4)^3 = -4/5 = -(4/5)^2 (5/4).
     (Body 3 at the centre feels zero net force, checked by symmetry.)"""
     f3 = (-5 / 2) / (5 / 2)**3 + (-5 / 4) / (5 / 4)**3
-    return show(f3 == -4 / 5) and show(-(4 / 5)**2 * (5 / 4) == -4 / 5)
+    return (f3 == -4 / 5) and (-(4 / 5)**2 * (5 / 4) == -4 / 5)
 
 
 @theorem
@@ -134,7 +134,7 @@ def euler_re_gaps_and_diameter():
     """Gaps are 5/4, 5/4, 5/2: min gap 5/4, diameter 5/2. With d = 5/4 and S1 = 5/2 the start
     is in R(5/4, 5/2); every pair gap equals d exactly, so the infimum is attained."""
     g12, g23, g13 = 5 / 4, 5 / 4, 5 / 2
-    return show(g12 == 5 / 4) and show(g13 == 5 / 2) and show(g12 >= 5 / 4) and show(g13 <= 5 / 2)
+    return (g12 == 5 / 4) and (g13 == 5 / 2) and (g12 >= 5 / 4) and (g13 <= 5 / 2)
 
 
 @theorem
@@ -161,7 +161,7 @@ def spatial_isosceles_energy():
     T = 1/4, U = 1/2 + 2/(5/4) = 21/10, E = -37/20."""
     T = 1 / 2 * (1 * (0**2 + (1 / 2)**2 + 0**2) + 1 * (0**2 + (-1 / 2)**2 + 0**2) + 0)
     U = 1 * 1 / (2 * 1) + 1 * 1 / (5 / 4) + 1 * 1 / (5 / 4)
-    return show(T == 1 / 4) and show(U == 21 / 10) and show(T - U == -37 / 20)
+    return (T == 1 / 4) and (U == 21 / 10) and (T - U == -37 / 20)
 
 
 @theorem
@@ -169,7 +169,7 @@ def spatial_isosceles_spin():
     """L = (0, 0, 1): L_z = (1)(1/2) + (-1)(-1/2) + 0 = 1; L_x = L_y = 0."""
     Lz = 1 * (1 / 2) + (-1) * (-1 / 2) + 0 * 0
     Lx = 0 * 0 - (1 / 4) * (1 / 2) + 0 * 0 - (1 / 4) * (-1 / 2) + 0
-    return show(Lz == 1) and show(Lx == 0)
+    return (Lz == 1) and (Lx == 0)
 
 
 @theorem
@@ -183,10 +183,10 @@ def spatial_isosceles_barrier_applies():
     Pi = 5 / 2
     k = m**5 / (4 * c**2)
     e = 37 / 20
-    return (show(k == 1 / 4) and show(e > k)
-            and show(B / (e - k) == 5 / 4) and show(Pi / e == 50 / 37)
-            and show(c**2 / (4 * m * Pi) == 1 / 10)
-            and show(1**2 + (3 / 4)**2 == (5 / 4)**2))
+    return ((k == 1 / 4) and (e > k)
+            and (B / (e - k) == 5 / 4) and (Pi / e == 50 / 37)
+            and (c**2 / (4 * m * Pi) == 1 / 10)
+            and (1**2 + (3 / 4)**2 == (5 / 4)**2))
 
 
 @theorem
@@ -197,8 +197,8 @@ def spatial_isosceles_gaps_and_diameter():
     rmin = 1 / 10
     smax = 5 / 4
     dmax = 100 / 37
-    return (show(2 * rmin == 1 / 5) and show(2 * rmin >= rmin) and show(smax <= 3)
-            and show(dmax <= 3) and show(rmin > 0))
+    return ((2 * rmin == 1 / 5) and (2 * rmin >= rmin) and (smax <= 3)
+            and (dmax <= 3) and (rmin > 0))
 
 
 @theorem
@@ -207,7 +207,7 @@ def spatial_isosceles_is_not_homographic():
     (4 != 25/16), not collinear (the three places (1,0,1/4), (-1,0,1/4), (0,0,-1/2) are not on
     one line). So it is not a central configuration; the orbit is not homographic (J-central)."""
     r12_sq, r13_sq, r23_sq = 4, 25 / 16, 25 / 16
-    return show(r12_sq != r13_sq) and show(r12_sq == 2**2)
+    return (r12_sq != r13_sq) and (r12_sq == 2**2)
 
 
 @theorem

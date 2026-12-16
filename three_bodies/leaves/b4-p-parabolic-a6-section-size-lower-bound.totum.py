@@ -55,7 +55,7 @@ def the_root_bounds_are_rational():
 
 @theorem
 def pi_is_between_three_and_four():
-    return show(pi < 4) and show(pi > 3)
+    return (pi < 4) and (pi > 3)
 
 
 @theorem
@@ -421,7 +421,7 @@ def the_sample_data_lies_in_the_effective_section():
     """delta = w1 h1^2/kappa^2 = 3/800 and 2 delta = 3/400 <= 1, so D' is nonempty; and
     1/5 < 1/(2 sqrt 6) since 25 > 24, so the sample h1 is a valid lower bound."""
     delta0 = SAMPLE_W1 * SAMPLE_H1**2 / SAMPLE_KAPPA**2
-    return show(2 * delta0 <= 1) and show(25 > 24)
+    return (2 * delta0 <= 1) and (25 > 24)
 
 
 @theorem
@@ -431,7 +431,7 @@ def the_sample_bound_beats_the_gronwall_bound():
     item 4 in p1-effective-section is > 10^780 (2^2624 > 10^780).  The comparison is item 4
     against item 4; it says nothing about the other eight S0 items.  All comparisons are exact
     rationals; no float is used."""
-    return show(B_SAMPLE < 10**60) and show(ITEM4_SAMPLE < 10**780) and show(2**2624 > 10**780)
+    return (B_SAMPLE < 10**60) and (ITEM4_SAMPLE < 10**780) and (2**2624 > 10**780)
 
 
 @theorem
@@ -440,7 +440,7 @@ def the_sample_bound_is_small_and_above_the_chart_derivative():
     dominates the chart derivative bound), and Gc_sample < 10^13.  These are checks at one
     concrete data point; the claim that B is a power of M = max(kappa, 1/w1, 1/h1, 1) is carried
     by every_primitive_is_a_power_of_M, not by this theorem."""
-    return show(B_SAMPLE < 10**60) and show(B_SAMPLE >= B1_SAMPLE) and show(GC_SAMPLE < 10**13)
+    return (B_SAMPLE < 10**60) and (B_SAMPLE >= B1_SAMPLE) and (GC_SAMPLE < 10**13)
 
 
 # ------------------------------------------------------------------ what is not shown

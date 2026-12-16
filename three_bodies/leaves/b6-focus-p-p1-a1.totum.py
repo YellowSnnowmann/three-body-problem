@@ -38,7 +38,7 @@ from totum import *
 @theorem
 def the_counterexample_has_a_zero_centre_of_mass():
     """m = (1, 3/4, 1) at x = (-1, 0, 0), (0, 0, 0), (1, 0, 0): the x-centre of mass is 0."""
-    return show((1 * (-1) + Frac(3, 4) * 0 + 1 * 1) / (1 + Frac(3, 4) + 1) == 0)
+    return ((1 * (-1) + Frac(3, 4) * 0 + 1 * 1) / (1 + Frac(3, 4) + 1) == 0)
 
 
 @theorem
@@ -46,11 +46,11 @@ def the_counterexample_accelerations_are_centripetal():
     """With G = 1 and omega = 1, each body's gravitational acceleration is -x_i, the
     centripetal value for unit angular velocity.  The gaps are 1, 2, 1."""
     return (
-        show(Frac(3, 4) * (0 - (-1)) / 1**3 + 1 * (1 - (-1)) / 2**3 == 1)
-        and show(1 * (-1 - 0) / 1**3 + 1 * (1 - 0) / 1**3 == 0)
-        and show(1 * (-1 - 1) / 2**3 + Frac(3, 4) * (0 - 1) / 1**3 == -1)
-        and show(1 * 1 == 1 * 1)
-        and show(1**2 * 1 == 1)
+        (Frac(3, 4) * (0 - (-1)) / 1**3 + 1 * (1 - (-1)) / 2**3 == 1)
+        and (1 * (-1 - 0) / 1**3 + 1 * (1 - 0) / 1**3 == 0)
+        and (1 * (-1 - 1) / 2**3 + Frac(3, 4) * (0 - 1) / 1**3 == -1)
+        and (1 * 1 == 1 * 1)
+        and (1**2 * 1 == 1)
     )
 
 
@@ -58,10 +58,10 @@ def the_counterexample_accelerations_are_centripetal():
 def the_counterexample_energy_is_minus_one():
     """T = (1/2)(1*1 + (3/4)*0 + 1*1) = 1; U = -(3/4 + 1/2 + 3/4) = -2; E = -1 < 0."""
     return (
-        show(Frac(1, 2) * (1 * 1 + Frac(3, 4) * 0 + 1 * 1) == 1)
-        and show(1 * Frac(3, 4) / 1 + 1 * 1 / 2 + Frac(3, 4) * 1 / 1 == 2)
-        and show(1 - 2 == -1)
-        and show(-1 < 0)
+        (Frac(1, 2) * (1 * 1 + Frac(3, 4) * 0 + 1 * 1) == 1)
+        and (1 * Frac(3, 4) / 1 + 1 * 1 / 2 + Frac(3, 4) * 1 / 1 == 2)
+        and (1 - 2 == -1)
+        and (-1 < 0)
     )
 
 
@@ -69,10 +69,10 @@ def the_counterexample_energy_is_minus_one():
 def the_counterexample_has_no_gap_below_one():
     """r12^2 = 1, r13^2 = 4, r23^2 = 1: the smallest gap is 1, so NOHIT holds for d = 1/2."""
     return (
-        show((0 - (-1)) ** 2 == 1)
-        and show((1 - (-1)) ** 2 == 4)
-        and show((1 - 0) ** 2 == 1)
-        and show(Frac(1, 2) < 1)
+        ((0 - (-1)) ** 2 == 1)
+        and ((1 - (-1)) ** 2 == 4)
+        and ((1 - 0) ** 2 == 1)
+        and (Frac(1, 2) < 1)
     )
 
 
@@ -81,13 +81,13 @@ def the_counterexample_far_body_radii_are_bounded():
     """R_1 = |x_1 - cm(2,3)| = 11/7, R_2 = |x_2 - cm(1,3)| = 0, R_3 = 11/7.
     All are below 2, so R_k = S has no crossing for every S >= 2."""
     return (
-        show(0 - (Frac(3, 4) * 0 + 1 * 1) / (Frac(3, 4) + 1) == Frac(-4, 7))
-        and show(-1 - Frac(4, 7) == Frac(-11, 7))
-        and show((1 * (-1) + 1 * 1) / (1 + 1) == 0)
-        and show((1 * (-1) + Frac(3, 4) * 0) / (1 + Frac(3, 4)) == Frac(-4, 7))
-        and show(1 - Frac(-4, 7) == Frac(11, 7))
-        and show(Frac(11, 7) < 2)
-        and show(0 < 2)
+        (0 - (Frac(3, 4) * 0 + 1 * 1) / (Frac(3, 4) + 1) == Frac(-4, 7))
+        and (-1 - Frac(4, 7) == Frac(-11, 7))
+        and ((1 * (-1) + 1 * 1) / (1 + 1) == 0)
+        and ((1 * (-1) + Frac(3, 4) * 0) / (1 + Frac(3, 4)) == Frac(-4, 7))
+        and (1 - Frac(-4, 7) == Frac(11, 7))
+        and (Frac(11, 7) < 2)
+        and (0 < 2)
     )
 
 
@@ -211,7 +211,7 @@ def the_interval_newton_test_is_a_sign_change():
 def a_tangent_crossing_has_no_strict_derivative_sign():
     """At a periapse exactly on the section, g' = 0, so the interval-Newton hypothesis g' > 0
     fails: transversality is an independent hypothesis of the certified crossing."""
-    return show(not (0 > 0))
+    return (not (0 > 0))
 
 
 # ---------------------------------------------------------------------------

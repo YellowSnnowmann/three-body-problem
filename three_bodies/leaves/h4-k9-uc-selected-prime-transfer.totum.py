@@ -171,10 +171,10 @@ def window_one_third_two_thirds():
     a, g = 1, 2
     ps = [p for p in primes_below(200) if p >= 11]
     return (
-        show(all(mass_moment_mod_p(a, g, p, 4) == fixed_scalar_mod_p(a, g, p, 4) for p in ps))
-        and show(all(mass_moment_mod_p(a, g, p, 4) != 0 for p in ps))
-        and show(mass_moment_mod_p(a, g, p=5, exponent=4) == 0)
-        and show(a * g * (a - g) * (a * a + g * g) == -10)
+        (all(mass_moment_mod_p(a, g, p, 4) == fixed_scalar_mod_p(a, g, p, 4) for p in ps))
+        and (all(mass_moment_mod_p(a, g, p, 4) != 0 for p in ps))
+        and (mass_moment_mod_p(a, g, p=5, exponent=4) == 0)
+        and (a * g * (a - g) * (a * a + g * g) == -10)
     )
 
 
@@ -186,9 +186,9 @@ def window_two_fifths_three_fifths():
     a, g = 2, 3
     ps = [p for p in primes_below(200) if p >= 11 and p not in (13, 5)]
     return (
-        show(mass_moment_mod_p(a, g, 13, 4) == 0)
-        and show(all(mass_moment_mod_p(a, g, p, 4) == fixed_scalar_mod_p(a, g, p, 4) for p in ps))
-        and show(all(mass_moment_mod_p(a, g, p, 4) != 0 for p in ps))
+        (mass_moment_mod_p(a, g, 13, 4) == 0)
+        and (all(mass_moment_mod_p(a, g, p, 4) == fixed_scalar_mod_p(a, g, p, 4) for p in ps))
+        and (all(mass_moment_mod_p(a, g, p, 4) != 0 for p in ps))
     )
 
 
@@ -200,9 +200,9 @@ def mass_moment_p_plus_two_window():
     a, g = 1, 2
     ps = [p for p in primes_below(200) if p >= 7]
     return (
-        show(all(mass_moment_mod_p(a, g, p, 2) == fixed_scalar_mod_p(a, g, p, 2) for p in ps))
-        and show(all(mass_moment_mod_p(a, g, p, 2) != 0 for p in ps))
-        and show(a * g * (a - g) == -2)
+        (all(mass_moment_mod_p(a, g, p, 2) == fixed_scalar_mod_p(a, g, p, 2) for p in ps))
+        and (all(mass_moment_mod_p(a, g, p, 2) != 0 for p in ps))
+        and (a * g * (a - g) == -2)
     )
 
 
@@ -252,7 +252,7 @@ def the_concrete_scalar_product_is_nonzero():
     s6 = (64, 1)
     num = s0[0] * s1[0] * s2[0] * s3[0] * s4[0] * s5[0] * s6[0]
     den = s0[1] * s1[1] * s2[1] * s3[1] * s4[1] * s5[1] * s6[1]
-    return show(num != 0 and den != 0)
+    return (num != 0 and den != 0)
 
 
 @theorem
@@ -276,7 +276,7 @@ def every_prime_in_the_window_outside_the_bad_set_makes_all_scalars_nonzero():
             m % p,
         ]
         ok = ok and all(v != 0 for v in vals)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -286,14 +286,14 @@ def the_bad_set_is_exactly_the_stated_prime_divisors():
     s5 contributes 3, 5, 7; s6 contributes 2; m contributes 3.  The union is {2, 3, 5, 7}.
     This is the explicit finite bad set for this arc, before the rank minors are adjoined."""
     pairs = [(-10, 243), (-2, 27), (-1, 18), (5184, 625), (1, 5), (105, 1), (64, 1), (3, 1)]
-    return show(prime_divisors_of_product(pairs) == {2, 3, 5, 7})
+    return (prime_divisors_of_product(pairs) == {2, 3, 5, 7})
 
 
 @theorem
 def at_an_excluded_prime_a_scalar_vanishes():
     """The bad set is real: at p = 5 the M_(p+4) scalar is 0 mod 5 (and at p = 3, 2 the mass
     denominator is not invertible).  So the excluded set cannot be dropped."""
-    return show(mass_moment_mod_p(1, 2, 5, 4) == 0)
+    return (mass_moment_mod_p(1, 2, 5, 4) == 0)
 
 
 # ---------------------------------------------------------- 3. the field fact behind one stage
@@ -352,9 +352,9 @@ def determinant_rank_transfer_window():
     det = 8
     ps = primes_below(200)
     return (
-        show(rank_mod_p(M, 2) < 3)
-        and show(all(rank_mod_p(M, p) == 3 for p in ps if p != 2))
-        and show(det == 8)
+        (rank_mod_p(M, 2) < 3)
+        and (all(rank_mod_p(M, p) == 3 for p in ps if p != 2))
+        and (det == 8)
     )
 
 
@@ -374,9 +374,9 @@ def augmented_minor_transfer_window():
         return rank_mod_p(aug, p) > rank_mod_p(M, p)
 
     return (
-        show(all(inconsistent(p) for p in ps if p != 3))
-        and show(not inconsistent(3))
-        and show(rank_mod_p(M, 3) < rank_mod_p(M, 5))
+        (all(inconsistent(p) for p in ps if p != 3))
+        and (not inconsistent(3))
+        and (rank_mod_p(M, 3) < rank_mod_p(M, 5))
     )
 
 
@@ -394,13 +394,11 @@ def integral_consistent_system_has_a_minor_bounded_solution():
     s1_num = b[0] * M[1][1] - M[0][1] * b[1]  # Cramer numerator 3 - 1 = 2
     s2_num = M[0][0] * b[1] - b[0] * M[1][0]  # 2 - 1 = 1
     # check M s = b with s = (2/5, 1/5): 2*(2/5) + 1*(1/5) = 1, 1*(2/5) + 3*(1/5) = 1
-    return show(
-        det == 5
+    return (det == 5
         and s1_num == 2
         and s2_num == 1
         and 2 * s1_num + 1 * s2_num == det
-        and 1 * s1_num + 3 * s2_num == det
-    )
+        and 1 * s1_num + 3 * s2_num == det)
 
 
 @theorem
@@ -414,7 +412,7 @@ def a_char_zero_solution_reduces_to_a_mod_p_solution():
             for n in (False, True):
                 contradicts = (not c or r) and (not r or not n) and n
                 ok = ok and (not contradicts or not c)
-    return show(ok)
+    return (ok)
 
 
 # ------------------------------------------------------------- 5. the quantifier structure
@@ -433,7 +431,7 @@ def one_selected_prime_outside_a_finite_bad_set_suffices():
                 usable = s and g
                 rule = (not usable) or x
                 ok = ok and (not (usable and rule) or x)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -443,7 +441,7 @@ def finite_bad_set_excludes_only_finitely_many():
     Checked on the concrete product of section 2 (its bad set has four elements)."""
     pairs = [(-10, 243), (-2, 27), (-1, 18), (5184, 625), (1, 5), (105, 1), (64, 1), (3, 1)]
     bad = prime_divisors_of_product(pairs)
-    return show(len(bad) == 4 and bad == {2, 3, 5, 7})
+    return (len(bad) == 4 and bad == {2, 3, 5, 7})
 
 
 # ---------------------------------------------------------------- 6. named sorries (unshown)

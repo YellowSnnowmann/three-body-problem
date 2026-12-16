@@ -133,7 +133,7 @@ def the_derivative_of_the_remainder_is_below_a_quarter_of_the_shear_with_no_d():
 @theorem
 def six_to_the_five_halves_is_below_eighty_nine():
     """6^5 = 7776 < 89^2 = 7921, so 6^(5/2) < 89."""
-    return show(6**5 < 89**2)
+    return (6**5 < 89**2)
 
 
 # ------------------------------------------------------------ the exponentially small error against the width
@@ -158,7 +158,7 @@ def the_twist_scale_makes_the_threshold_a_times_b_minus_three_halves_below_b0():
 @theorem
 def eight_t_derivatives_cost_d_to_the_minus_eight_and_the_prefactor_three_halves():
     """t = d j: a C^8(j) bound e4 is a C^8(t) bound e4 d^(-8); with the prefactor d^(-3/2), B_R = 19/2."""
-    return show(8 + 3 / 2 == 19 / 2)
+    return (8 + 3 / 2 == 19 / 2)
 
 
 # ------------------------------------------------------------ named inputs: pointwise facts about the field

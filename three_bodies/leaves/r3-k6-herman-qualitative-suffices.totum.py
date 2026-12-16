@@ -45,7 +45,7 @@ def the_circle_and_the_shift_stay_in_the_strip():
 def the_square_root_of_five_is_pinned():
     """s = sqrt 5 satisfies 2.236 < s < 2.237 because 2.236^2 = 4.999696 < 5 < 5.004169 = 2.237^2 and squaring is
     increasing on positives. The programs below use only this interval, since the prover wants rational cases."""
-    return show(exact("2236/1000") ** 2 < 5) and show(5 < exact("2237/1000") ** 2)
+    return (exact("2236/1000") ** 2 < 5) and (5 < exact("2237/1000") ** 2)
 
 
 @theorem

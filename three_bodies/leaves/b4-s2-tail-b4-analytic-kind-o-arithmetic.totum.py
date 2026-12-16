@@ -98,7 +98,7 @@ def the_two_sided_pinch():
 def the_sharp_pinch_constant_is_104_over_441():
     """8/9 - 32/49 = 104/441 exactly. The two terms are the potential bound 8B/(9R) (d_i, d_j <= 9R/8)
     and the outer kinetic bound 32B/(49R) (at a turn, f h^2/R^3 <= B/(R-r)^2)."""
-    return show(Fraction(8, 9) - Fraction(32, 49) == Fraction(104, 441))
+    return (Fraction(8, 9) - Fraction(32, 49) == Fraction(104, 441))
 
 
 @theorem
@@ -287,7 +287,7 @@ def the_local_flow_of_a_polynomial_field_has_rational_taylor_coefficients():
     rational_tan = all(isinstance(c, Fraction) for c in a)
     # a_1=1, a_3=1/3, a_5=2/15 are the tan coefficients
     return (
-        show(Fraction(1) == Fraction(1)) and rational_x2 and rational_tan and a[3] == Fraction(1, 3)
+        (Fraction(1) == Fraction(1)) and rational_x2 and rational_tan and a[3] == Fraction(1, 3)
     )
 
 

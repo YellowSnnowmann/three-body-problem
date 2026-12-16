@@ -113,11 +113,11 @@ def the_epsilon_bound_closes():
 def the_numeric_windows_are_consistent():
     """1/840 <= 1/100, 1/450 <= 1/100, 1/420 <= 1/100; 2/840 = 1/420; 3/450 = 1/150."""
     return (
-        show(1 / 840 <= 1 / 100)
-        and show(1 / 450 <= 1 / 100)
-        and show(1 / 420 <= 1 / 100)
-        and show(2 * (1 / 840) == 1 / 420)
-        and show(3 * (1 / 450) == 1 / 150)
+        (1 / 840 <= 1 / 100)
+        and (1 / 450 <= 1 / 100)
+        and (1 / 420 <= 1 / 100)
+        and (2 * (1 / 840) == 1 / 420)
+        and (3 * (1 / 450) == 1 / 150)
     )
 
 
@@ -189,17 +189,17 @@ def the_twist_power_thresholds():
     """The sharper comparison loss is 7/2. Adding k times the twist loss 3/2 gives
     7/2, 19/2, 103/2 for k=0,4,32. The old 17/2 ledger gives 17/2,29/2,113/2."""
     return (
-        show(7 / 2 + 3 * 0 / 2 == 7 / 2)
-        and show(7 / 2 + 3 * 4 / 2 == 19 / 2)
-        and show(7 / 2 + 3 * 32 / 2 == 103 / 2)
-        and show(17 / 2 + 3 * 0 / 2 == 17 / 2)
-        and show(17 / 2 + 3 * 4 / 2 == 29 / 2)
-        and show(17 / 2 + 3 * 32 / 2 == 113 / 2)
-        and show(2 / 7 > 2 / 19)
-        and show(2 / 19 > 2 / 103)
-        and show(2 / 7 > 2 / 17)
-        and show(2 / 19 > 2 / 29)
-        and show(2 / 103 > 2 / 113)
+        (7 / 2 + 3 * 0 / 2 == 7 / 2)
+        and (7 / 2 + 3 * 4 / 2 == 19 / 2)
+        and (7 / 2 + 3 * 32 / 2 == 103 / 2)
+        and (17 / 2 + 3 * 0 / 2 == 17 / 2)
+        and (17 / 2 + 3 * 4 / 2 == 29 / 2)
+        and (17 / 2 + 3 * 32 / 2 == 113 / 2)
+        and (2 / 7 > 2 / 19)
+        and (2 / 19 > 2 / 103)
+        and (2 / 7 > 2 / 17)
+        and (2 / 19 > 2 / 29)
+        and (2 / 103 > 2 / 113)
     )
 
 

@@ -77,7 +77,7 @@ def a_non_canonical_map_breaks_the_pullback_field_identity():
     """A = diag(2,1) has determinant 2, so it is not canonical.  For F(u,v) = uv at z = (1,1),
     X_{F o A}(z) = (2,-2), while A^{-1} X_F(A z) = (1/2,2).  The two differ, so the canonicality
     hypothesis cannot be dropped."""
-    return show(Fraction(2) != Fraction(1, 2)) and show(Fraction(-2) != Fraction(2))
+    return (Fraction(2) != Fraction(1, 2)) and (Fraction(-2) != Fraction(2))
 
 
 @theorem

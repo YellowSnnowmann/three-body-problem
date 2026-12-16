@@ -55,4 +55,4 @@ def an_exact_instance_meets_the_hypotheses_and_the_conclusion():
     Then 3 >= 2 and 2 > 1 = m/2, and 3 > 1 = m/2.  The antecedent set is not
     empty, and the implication is not vacuous.
     """
-    return show(3 >= 2) and show(2 > 2 / 2) and show(3 > 2 / 2)
+    return (3 >= 2) and (2 > 2 / 2) and (3 > 2 / 2)

@@ -48,7 +48,7 @@ def the_exact_twist_ratio_gives_one_over_four_hundred():
 @theorem
 def one_over_420_is_below_one_over_hundred():
     """The chart also needs N <= 1/100; 1/420 <= 1/100."""
-    return show(1 / 420 <= 1 / 100)
+    return (1 / 420 <= 1 / 100)
 
 
 @theorem
@@ -175,7 +175,7 @@ def the_prefactor_is_below_the_target_for_small_p():
 @theorem
 def the_threshold_power_is_nine():
     """24 * 420 = 10080, so the threshold is p^9 <= beta^4/(10080 C)."""
-    return show(24 * 420 == 10080)
+    return (24 * 420 == 10080)
 
 
 @theorem

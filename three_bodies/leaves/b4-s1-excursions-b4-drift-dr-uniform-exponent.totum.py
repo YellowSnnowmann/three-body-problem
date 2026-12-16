@@ -109,7 +109,7 @@ def axis_drift_bound():
 @theorem
 def axis_constant_box():
     """In the box C_e = 270, so C_a = 2 ahi^2 * 270 / kappa = 540 ahi^2 / kappa."""
-    return show(exact("540") == 2 * 270)
+    return (exact("540") == 2 * 270)
 
 
 @theorem
@@ -169,7 +169,7 @@ def spin_drift_upper():
 @theorem
 def spin_constant_box():
     """In the box CF = 48 (note 87 s.2: |s'| <= 48/R^3), so (33/10)(48) = 158.4 <= 160."""
-    return show(exact("33/10") * 48 <= 160)
+    return (exact("33/10") * 48 <= 160)
 
 
 # ---------------------------------------------------------------------------
@@ -223,8 +223,7 @@ def three_halves_attained():
 def i3_lower_constant():
     """On a turn radius B >= 2S each leg crosses [S,2S], so I3 >= 2 (3/8) S^-2/(1.52 y), which is
     >= 0.49 y^3."""
-    with given(y > 0, example=[y == exact("1e-7")]):
-        return show(2 * exact("3/8") / exact("152/100") >= exact("49/100"))
+    return (2 * exact("3/8") / exact("152/100") >= exact("49/100"))
 
 
 # ---------------------------------------------------------------------------

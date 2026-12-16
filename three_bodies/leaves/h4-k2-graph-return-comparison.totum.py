@@ -13,19 +13,19 @@ from totum import *
 @theorem
 def a_the_u_squared_integral_has_exponent_minus_three_halves():
     """int (d+y^2)^-2 dy scales as d^(1/2-2)."""
-    return show(1 / 2 - 2 == -3 / 2)
+    return (1 / 2 - 2 == -3 / 2)
 
 
 @theorem
 def a_the_u_fourth_integral_has_exponent_minus_seven_halves():
     """int (d+y^2)^-4 dy scales as d^(1/2-4)."""
-    return show(1 / 2 - 4 == -7 / 2)
+    return (1 / 2 - 4 == -7 / 2)
 
 
 @theorem
 def a_the_cross_term_has_exponent_minus_five():
     """The slow error d^-3/2 times the return integral d^-7/2 gives d^-5."""
-    return show(3 / 2 + 7 / 2 == 5)
+    return (3 / 2 + 7 / 2 == 5)
 
 
 @theorem

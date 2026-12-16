@@ -90,11 +90,11 @@ def constants_of_the_time_and_rate_integration():
     0.9^(-3) <= 1.372; 800 * 1.372 * 15 <= 1.7e4; 714 * 1.372 * 15 <= 1.7e4.
     """
     return (
-        show(exact("1.154") * exact("1.154") >= exact("1.1") ** 3)
-        and show(exact("12.6") * exact("1.154") <= 15)
-        and show(exact("0.9") ** 3 * exact("1.372") >= 1)
-        and show(800 * exact("1.372") * 15 <= 17000)
-        and show(714 * exact("1.372") * 15 <= 17000)
+        (exact("1.154") * exact("1.154") >= exact("1.1") ** 3)
+        and (exact("12.6") * exact("1.154") <= 15)
+        and (exact("0.9") ** 3 * exact("1.372") >= 1)
+        and (800 * exact("1.372") * 15 <= 17000)
+        and (714 * exact("1.372") * 15 <= 17000)
     )
 
 
@@ -112,7 +112,7 @@ def change_of_c_over_the_segment():
     """|k(t)-k(0)| <= 2 ds/|s0|, |m(t)-m(0)| <= 2 ds/(rho H0), |s0| >= 0.95, rho H0 >= 20:
     |c(t)-c(0)| <= 2 ds (1/0.95 + 1/20) <= 2.21 ds.
     """
-    return show(2 * (1 / exact("0.95") + exact("1/20")) <= exact("2.21"))
+    return (2 * (1 / exact("0.95") + exact("1/20")) <= exact("2.21"))
 
 
 @theorem
@@ -122,7 +122,7 @@ def pi_versus_p():
     If 1.05 p <= rho sqrt K / 21 then pi <= 1.05 p and pi^3 <= 1.158 p^3.
     Scalar part: 1/(1 - 1/21) = 21/20 = 1.05; 1.05^3 = 1.157625 <= 1.158.
     """
-    return show(1 / (1 - exact("1/21")) == exact("21/20")) and show(exact("21/20") ** 3 <= exact("1.158"))
+    return (1 / (1 - exact("1/21")) == exact("21/20")) and (exact("21/20") ** 3 <= exact("1.158"))
 
 
 @theorem

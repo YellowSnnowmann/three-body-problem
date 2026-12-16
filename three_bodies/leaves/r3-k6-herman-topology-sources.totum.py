@@ -78,7 +78,7 @@ def lee_outward_normal_first_matches_the_orientation_used_in_r2():
     omega((0, -1), (1, 0)) = 0 * 0 - (-1) * 1 = 1 > 0, so the boundary runs in the direction of growing x.
     This is the 'side rule' of r2: a region on the +n side of an upward-oriented curve gives sign +1.
     """
-    return show(0 * 0 - (-1) * 1 == 1)
+    return (0 * 0 - (-1) * 1 == 1)
 
 
 @theorem

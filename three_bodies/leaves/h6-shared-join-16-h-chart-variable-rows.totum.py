@@ -56,7 +56,7 @@ def the_prefactor_derivative_keeps_xi4():
     """d(xi^3)/dYt = 3 xi^2 . (dxi/dYt) and dxi/dYt = -xi^2 N, so d(xi^3)/dYt = -3 xi^4 N.
     Together with dN/dYt = O(xi) inside dg/dYt, both terms of d(xi^3 g)/dYt are xi^4: 2 + 2 = 4
     and 3 + 1 = 4.  Neither term may be dropped."""
-    return show(2 + 2 == 4) and show(3 + 1 == 4) and show(3 + 1 + 1 == 5)
+    return (2 + 2 == 4) and (3 + 1 == 4) and (3 + 1 + 1 == 5)
 
 
 @theorem

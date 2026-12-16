@@ -88,7 +88,7 @@ def the_taylor_bound_constant_is_ninety_six():
     """The bracket of the Taylor remainder is at most (1/2) sup|D^2 g| beta_i^2 a^2 with
     sup|D^2 g| <= 12/(R/2)^4 = 192/R^4 for R >= 2a, so the bracket is at most
     96 beta_i^2 a^2 / R^4.  The arithmetic (1/2)(12)(16) = 96 is exact."""
-    return show(Frac(1, 2) * 12 * 16 == 96)
+    return (Frac(1, 2) * 12 * 16 == 96)
 
 
 @theorem
@@ -109,10 +109,10 @@ def the_two_integrals_have_the_power_rule_antiderivatives():
     gives -2/(7 R^(7/2)).  The exponents and coefficients are checked exactly."""
     p4, p9 = Frac(4), Frac(9, 2)
     return (
-        show(p4 - 1 == 3)
-        and show(p9 - 1 == Frac(7, 2))
-        and show(-1 / (p4 - 1) == Frac(-1, 3))
-        and show(-1 / (p9 - 1) == Frac(-2, 7))
+        (p4 - 1 == 3)
+        and (p9 - 1 == Frac(7, 2))
+        and (-1 / (p4 - 1) == Frac(-1, 3))
+        and (-1 / (p9 - 1) == Frac(-2, 7))
     )
 
 
@@ -130,7 +130,7 @@ def the_work_bound_constant_is_explicit():
 def the_work_bound_constant_doubles_for_D():
     """E = D/(2S) (D = S w - 2K, E = w/2 - K/S), so |D| = 2 S |E| <= 2 C_E / S^2.  Hence
     C_W = 2 C_E and 2 * 96 = 192."""
-    return show(2 * 96 == 192)
+    return (2 * 96 == 192)
 
 
 # ============================================================= 2. Theorem D, exact arithmetic

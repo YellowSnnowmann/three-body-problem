@@ -185,7 +185,7 @@ def the_quadratic_remainder_is_order_p_to_the_twelve():
     """D0 C* = -(rho + C*/H) D0 H + (D0 H)^2 Delta M / (2 rho H^2 H'). rho = gamma/(K nu) and
     a0 = 3 gamma/(4 sqrt K) are O(1), so Delta = 2 pi a0 p^3. With D0 H = O(p^4) and the
     quadratic factor M/(2 rho H^2 H') = O(p), the quadratic term is O(p^(2*4 + 3 + 1)) = O(p^12)."""
-    return show(2 * 4 + 3 + 1 == 12) and show(12 > 4)
+    return (2 * 4 + 3 + 1 == 12) and (12 > 4)
 
 
 @theorem
@@ -230,7 +230,7 @@ def the_explicit_low_order_circle_cancellation():
     the combination -5 mean(x^4 y^2) + mean(x^6) vanishes. It records that the low-order circle
     moments of the scalar row are not generic, so the frozen-then-corrected expansion cancels
     further than a single term; the row's leading coefficient is not visible at the first orders."""
-    return show(-5 * _mean({(4, 2): 1}) + _mean({(6, 0): 1}) == 0)
+    return (-5 * _mean({(4, 2): 1}) + _mean({(6, 0): 1}) == 0)
 
 
 @theorem
@@ -240,7 +240,7 @@ def the_row_increment_is_order_p_to_the_seven_and_needs_the_drift():
     Delta * D0 C* = O(p^3 * p^4) = O(p^7): the p^7 must come from the within-circuit drift of the
     slow state and of dt/dtheta (the changes within a circuit of note 183 section 3). Checked:
     4 + 3 = 7, and 7 - 3 = 4."""
-    return show(4 + 3 == 7) and show(7 - 3 == 4) and show(3 + 1 == 4)
+    return (4 + 3 == 7) and (7 - 3 == 4) and (3 + 1 == 4)
 
 
 # ---- D. The analyticity radius (J-map reduced to the read J-analytic) and the C^j bounds.
@@ -288,7 +288,7 @@ def the_error_of_the_row_keeps_its_order_under_differentiation():
     rho_1 < rho_0 (part of the J-Cauchy read, as above), so Cauchy gives ||E||_{C^j} <= C_j p^5
     directly. Hence ||D0 C* - p^4 T||_{C^j} <= C_j p^5 and ||D0 C*||_{C^j} <= C_j' p^4 for every
     fixed j."""
-    return show(5 + 0 == 5) and show(5 >= 4) and show(4 >= 4)
+    return (5 + 0 == 5) and (5 >= 4) and (4 >= 4)
 
 
 # ---- E. The contrast: a lam-oscillating weight-12 function loses p^3 per derivative.
@@ -302,11 +302,11 @@ def the_fast_oscillation_loses_three_powers_per_derivative():
     so ||D0 R||_{C^j} = O(p^(9-3j)). At j = 2 it is p^3, and p^3 > p^5 (the row's allowed error):
     the row fails for the task's C_new at two derivatives, but not for C* (which is lam-free)."""
     return (
-        show(12 - 3 * 0 - 3 == 9)
-        and show(12 - 3 * 1 - 3 == 6)
-        and show(12 - 3 * 2 - 3 == 3)
-        and show(9 - 3 * 2 == 3)
-        and show(3 < 5)
+        (12 - 3 * 0 - 3 == 9)
+        and (12 - 3 * 1 - 3 == 6)
+        and (12 - 3 * 2 - 3 == 3)
+        and (9 - 3 * 2 == 3)
+        and (3 < 5)
     )
 
 
@@ -316,7 +316,7 @@ def the_fast_phase_stays_bounded_on_a_disc_of_radius_p_cubed():
     radius rho its imaginary part is at most |d_z T| rho = p^-3 rho. Choosing rho = c p^3 keeps
     |Im T| <= c, so the phase is O(1) there: the effective radius is O(p^3). For C*, d_lam C* = 0,
     so this phase is absent and the radius is O(1) (the theorem above)."""
-    return show(-3 + 3 == 0) and show(3 >= 3)
+    return (-3 + 3 == 0) and (3 >= 3)
 
 
 # ---- F. The discrepancy and the equivalence to the H row.
@@ -349,7 +349,7 @@ def the_discrepancy_is_O_p_six_without_a_section_shift_input():
     |H_true - H_avg| = O(p^9), and the two flows cross theta = 0 at points differing by O(p^9) with
     |grad H| = O(1). Hence Delta (D0_true H - D0_avg H) = O(p^9) and D0_true H - D0_avg H =
     O(p^9)/Delta = O(p^9)/O(p^3) = O(p^6). No separate O(p^10) section-shift input is used."""
-    return show(9 - 3 == 6) and show(6 >= 5) and show(12 - 3 == 9)
+    return (9 - 3 == 6) and (6 >= 5) and (12 - 3 == 9)
 
 
 @theorem

@@ -300,7 +300,7 @@ def the_tidal_form_is_at_most_six():
 @theorem
 def the_tidal_form_on_the_axis_is_six():
     """T(n,n,n) = 3(1+1+1) - 15 = -6, so the bound 6 is attained."""
-    return show(3 * (1 + 1 + 1) - 15 == -6)
+    return (3 * (1 + 1 + 1) - 15 == -6)
 
 
 # ------------------------------------------------------------- 3. tidal arithmetic
@@ -386,8 +386,8 @@ def the_tail_integral_constant_is_two_thirds():
 def the_antiderivative_of_rho_to_the_minus_five_halves():
     """d/drho (-(2/3) rho^(-3/2)) = rho^(-5/2): the exponent drops by 1 (-3/2 - 1 = -5/2)
     and the coefficient is -(2/3)(-3/2) = 1."""
-    drops = show(exact("-3/2") - 1 == exact("-5/2"))
-    coefficient = show((exact("-2/3")) * (exact("-3/2")) == 1)
+    drops = (exact("-3/2") - 1 == exact("-5/2"))
+    coefficient = ((exact("-2/3")) * (exact("-3/2")) == 1)
     return drops and coefficient
 
 

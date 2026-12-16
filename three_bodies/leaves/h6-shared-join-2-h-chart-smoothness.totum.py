@@ -134,7 +134,7 @@ def the_normalisation_derivative_bound_is_one_over_the_length():
     |u| >= r > 0 this is at most 1/r.  Sample r = 2, |u| = 4: 1/4 <= 1/2."""
     r = Fraction(2)
     u = Fraction(4)
-    return show(Fraction(1) / u <= Fraction(1) / r) and show(Fraction(1) / u == Fraction(1, 4))
+    return (Fraction(1) / u <= Fraction(1) / r) and (Fraction(1) / u == Fraction(1, 4))
 
 
 @theorem

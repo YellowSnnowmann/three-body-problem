@@ -110,7 +110,7 @@ def the_oscillation_never_vanishes_in_the_plane():
 @theorem
 def the_old_constant_is_valid_but_not_sharp():
     """(3/2)^2 = 9/4 < 32/9 = (4 sqrt2/3)^2 < 9 = 3^2."""
-    return show(Fraction(9, 4) < Fraction(32, 9)) and show(Fraction(32, 9) < 9)
+    return (Fraction(9, 4) < Fraction(32, 9)) and (Fraction(32, 9) < 9)
 
 
 @theorem
@@ -139,16 +139,16 @@ def the_constant_harmonic_is_even_and_forbidden_for_the_e_component():
     +1, so the constant term of the E-component is forbidden; the first allowed total
     degree a + b is 1, and the next is 3.  The parity arithmetic is exact here."""
     return (
-        show((-1) ** (0 + 0 + 0) == 1)
-        and show((-1) ** (0 + 1 + 0) == -1)
-        and show((-1) ** (0 + 0 + 1) == -1)
-        and show((-1) ** (0 + 1 + 1) == 1)
-        and show((-1) ** (0 + 2 + 1) == -1)
-        and show((-1) ** (0 + 3 + 0) == -1)
-        and show(1 % 2 == 1)
-        and show(3 % 2 == 1)
-        and show(0 % 2 == 0)
-        and show(2 % 2 == 0)
+        ((-1) ** (0 + 0 + 0) == 1)
+        and ((-1) ** (0 + 1 + 0) == -1)
+        and ((-1) ** (0 + 0 + 1) == -1)
+        and ((-1) ** (0 + 1 + 1) == 1)
+        and ((-1) ** (0 + 2 + 1) == -1)
+        and ((-1) ** (0 + 3 + 0) == -1)
+        and (1 % 2 == 1)
+        and (3 % 2 == 1)
+        and (0 % 2 == 0)
+        and (2 % 2 == 0)
     )
 
 
@@ -235,7 +235,7 @@ def the_time_radius_conversion_gives_three_halves():
 def the_oscillation_exponent_is_three():
     """The forced oscillation E_osc is of order R^-3: this is the exponent all mean bounds
     are compared with."""
-    return show(Fraction(3, 2) * 2 == 3)
+    return (Fraction(3, 2) * 2 == 3)
 
 
 @theorem
@@ -284,7 +284,7 @@ def a_small_mean_gives_the_upper_bound():
 @theorem
 def the_two_sharp_constants_are_ordered():
     """4 sqrt2/3 < 3, and both are positive."""
-    return show(Fraction(32, 9) < 9) and show(Fraction(32, 9) > 0) and show(9 > 0)
+    return (Fraction(32, 9) < 9) and (Fraction(32, 9) > 0) and (9 > 0)
 
 
 # =====================================================================================
@@ -307,16 +307,16 @@ def the_octupole_tail_order_is_five_halves():
     """The rate is R^-4 and dt = R^(1/2) dR / sqrt(2K), so the tail is R^-5/2.  This is the
     unequal-mass order; it is larger than the equal-mass R^-3."""
     return (
-        show(-4 + Fraction(1, 2) == Fraction(-7, 2))
-        and show(Fraction(-7, 2) + 1 == Fraction(-5, 2))
-        and show(Fraction(-5, 2) > -3)
+        (-4 + Fraction(1, 2) == Fraction(-7, 2))
+        and (Fraction(-7, 2) + 1 == Fraction(-5, 2))
+        and (Fraction(-5, 2) > -3)
     )
 
 
 @theorem
 def the_octupole_tail_constant_is_nine_over_128():
     """((15/16)(2/5))^2 / 2 = 9/128, the squared coefficient of the unequal-mass order."""
-    return show((Fraction(15, 16) * Fraction(2, 5)) ** 2 / 2 == Fraction(9, 128))
+    return ((Fraction(15, 16) * Fraction(2, 5)) ** 2 / 2 == Fraction(9, 128))
 
 
 # =====================================================================================
@@ -391,9 +391,9 @@ def the_finite_order_remainder_beats_the_oscillation():
     relative O(R^-3/2) correction the child needs, without N1 and N2.  It is a finite-order
     statement, not the all-orders form."""
     return (
-        show(Fraction(9, 2) > 3)
-        and show(Fraction(9, 2) - 3 == Fraction(3, 2))
-        and show(Fraction(9, 2) == Fraction(3, 2) + 3)
+        (Fraction(9, 2) > 3)
+        and (Fraction(9, 2) - 3 == Fraction(3, 2))
+        and (Fraction(9, 2) == Fraction(3, 2) + 3)
     )
 
 

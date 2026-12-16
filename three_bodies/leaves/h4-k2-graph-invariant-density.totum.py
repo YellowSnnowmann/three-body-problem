@@ -127,7 +127,7 @@ def the_density_spread_is_two_eps_over_one_minus_eps():
 def one_four_hundredth_meets_the_one_one_hundred_fiftieth_budget():
     """At eps=1/400, 2 eps/(1-eps)=2/399<1/150 because 300<399."""
     eps = 1 / 400
-    return show(2 * eps / (1 - eps) <= 1 / 150) and show(300 < 399)
+    return (2 * eps / (1 - eps) <= 1 / 150) and (300 < 399)
 
 
 @theorem

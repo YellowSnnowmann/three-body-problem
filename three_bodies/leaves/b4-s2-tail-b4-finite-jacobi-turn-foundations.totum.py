@@ -221,7 +221,7 @@ def the_turn_margin_lower_bound():
 def the_two_margin_constants_agree():
     """104/441 = 8/9 - 32/49 and 104/441 > 2/21: the 104/441 of B2 and K3 is above the
     2/21 of B4's weaker reading.  One constant, consistent across the leaves."""
-    return show(8 / 9 - 32 / 49 == 104 / 441) and show(104 / 441 > 2 / 21)
+    return (8 / 9 - 32 / 49 == 104 / 441) and (104 / 441 > 2 / 21)
 
 
 # ---------------------------------------------------------------------------------------------

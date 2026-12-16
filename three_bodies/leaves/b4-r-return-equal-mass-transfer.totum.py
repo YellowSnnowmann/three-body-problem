@@ -141,7 +141,7 @@ def six_germ_determinant_is_nonzero_mod_p_above_29():
     for i in range(n):
         piv = next((r for r in range(i, n) if M[r][i] != 0), None)
         if piv is None:
-            return show(1 == 0)
+            return (1 == 0)
         if piv != i:
             M[i], M[piv] = M[piv], M[i]
             d = -d
@@ -151,7 +151,7 @@ def six_germ_determinant_is_nonzero_mod_p_above_29():
             for c in range(i, n):
                 M[r][c] -= f * M[i][c]
     val = int(d)
-    return show(val == 276406566912000)
+    return (val == 276406566912000)
 
 
 # ---------------------------------------------------------------------------
@@ -268,7 +268,7 @@ def comparison_exponents_planar_and_spatial():
     planar = all(1 - (p + 3) < -(p - 2) / 2 for p in range(5, 401))
     spatial = all(1 - (p + 4) < -(p - 2) / 2 for p in range(5, 401))
     scaled = all(1 - (p + 4) / 2 < -(p - 2) / 2 for p in range(5, 401))
-    return show(planar) and show(spatial) and show(scaled)
+    return (planar) and (spatial) and (scaled)
 
 
 # ---------------------------------------------------------------------------
@@ -343,9 +343,7 @@ def descent_from_rational_to_bounded_degree_algebraic_input():
     """Sub-lemma A (leaf section 6): FL-eq for admissible states with bounded-degree algebraic
     coordinates follows from the same descent as for rational states, because note 125 uses the
     input arithmetic only through the lower bound (4) (proved here, exponent C0 = 2 B D')."""
-    return show(descent_height_exponent_is_linear_in_degree()) and show(
-        conjugate_factor_at_most_two_powers_of_R()
-    )
+    return (descent_height_exponent_is_linear_in_degree()) and (conjugate_factor_at_most_two_powers_of_R())
 
 
 @theorem

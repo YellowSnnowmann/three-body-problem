@@ -40,7 +40,7 @@ def the_kepler_orbit_is_still_outside_the_floor_two_time_units_from_apoapsis():
 @theorem
 def e_to_the_eight_is_below_3000():
     """e < 2.7183 (classical), and 2.7183^8 < 3000, so e^8 < 3000."""
-    return show(exact("27183/10000") ** 8 < 3000)
+    return (exact("27183/10000") ** 8 < 3000)
 
 
 @theorem

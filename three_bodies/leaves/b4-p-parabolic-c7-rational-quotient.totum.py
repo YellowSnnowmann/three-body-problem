@@ -339,7 +339,7 @@ def every_g_invariant_that_is_also_tau_invariant_is_weight_zero():
     w = 0.  Exact check at mu = 2: 2^w = 1 exactly when w = 0.  So the G'-invariants are
     exactly the weight-zero G-invariants, and pi (all weight zero) is G'-invariant."""
     ok = all(Q(2) ** w != 1 for w in (1, 2, 3, 4, 5, 6, -1, -2, -3, -4))
-    return must(ok) and show(Q(2) ** 0 == 1)
+    return must(ok) and (Q(2) ** 0 == 1)
 
 
 @theorem
@@ -351,7 +351,7 @@ def the_scaling_normalises_the_outer_norm_squared():
     n0 = y[0] ** 2 + y[1] ** 2
     y2 = _scale(y, Q(2), True)
     n1 = y2[0] ** 2 + y2[1] ** 2
-    return show(n0 == Q(1, 16)) and show(n1 == 1) and show(Q(2) ** 4 * n0 == n1)
+    return (n0 == Q(1, 16)) and (n1 == 1) and (Q(2) ** 4 * n0 == n1)
 
 
 # =====================================================================================
@@ -446,7 +446,7 @@ def dimension_count_planar():
     8 - 2 = 6 generically, and dim B = dim Sigma_red = 7 - 2 = 5."""
     n, dim_g = 8, 2
     base = n - 1
-    return show(base == 7) and must(base - dim_g == 5) and must(n - dim_g == 6)
+    return (base == 7) and must(base - dim_g == 5) and must(n - dim_g == 6)
 
 
 # =====================================================================================
@@ -710,7 +710,7 @@ def the_spatial_dimension_window():
     dimension 11.  So the generic pi-image has dimension 12 - 4 = 8 and B has dimension
     11 - 4 = 7.  The enlarged group SO(3) x R^* has the same dimension 4."""
     n, base, dim_g = 12, 11, 4
-    return show(n - dim_g == 8) and must(base - dim_g == 7)
+    return (n - dim_g == 8) and must(base - dim_g == 7)
 
 
 @theorem

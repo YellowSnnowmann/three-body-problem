@@ -75,9 +75,9 @@ def the_delaunay_energy_instance_is_exact():
     a = Fraction(9, 4)
     I2 = mu * mu * a
     return (
-        show(Fraction(9) == I2)
-        and show(-mu / (2 * a) == Fraction(-4, 9))
-        and show(-(mu**3) / (2 * I2) == Fraction(-4, 9))
+        (Fraction(9) == I2)
+        and (-mu / (2 * a) == Fraction(-4, 9))
+        and (-(mu**3) / (2 * I2) == Fraction(-4, 9))
     )
 
 
@@ -179,7 +179,7 @@ def the_opposite_orientation_flips_the_sign():
 @theorem
 def the_imaginary_unit_and_its_reciprocal_are_exact():
     """`i^2 = -1` and `1/i = -i`, the two exact facts the mode coefficient uses."""
-    return show(cmul(IU, IU) == cx(-1)) and show(cdiv(cx(1), IU) == cx(0, -1))
+    return (cmul(IU, IU) == cx(-1)) and (cdiv(cx(1), IU) == cx(0, -1))
 
 
 @theorem
@@ -196,7 +196,7 @@ def the_action_generator_is_the_angle_derivative_on_each_mode():
         rates[k] = rate
         primitives[k] = cdiv(cx(1), rate)
     recovered = {k: cmul(rates[k], primitives[k]) for k in rates}
-    return show(recovered == {k: cx(1) for k in rates})
+    return (recovered == {k: cx(1) for k in rates})
 
 
 # ---------------------------------------------------------------- sharpness
@@ -208,10 +208,10 @@ def a_critical_point_gives_two_action_branches_for_one_energy():
     So `I` is not a function of `H` at a critical point, and `dI/dH = 1/omega` has no meaning
     there.  The hypothesis `omega != 0` is necessary, not decorative."""
     return (
-        show(Fraction(1, 2) * Fraction(1, 2) == Fraction(1, 4))
-        and show(Fraction(-1, 2) * Fraction(-1, 2) == Fraction(1, 4))
-        and show(Fraction(1, 2) != Fraction(-1, 2))
-        and show(2 * Fraction(0) == Fraction(0))
+        (Fraction(1, 2) * Fraction(1, 2) == Fraction(1, 4))
+        and (Fraction(-1, 2) * Fraction(-1, 2) == Fraction(1, 4))
+        and (Fraction(1, 2) != Fraction(-1, 2))
+        and (2 * Fraction(0) == Fraction(0))
     )
 
 

@@ -77,7 +77,7 @@ def a_negative_limit_energy_turns_at_the_larger_kepler_root():
     must(2 * b * Rp * Rp - 2 * K * Rp + h * h == 0)
     must(-2 * b + 2 * K / Rp - h * h / (Rp * Rp) == 0)
     must(-2 * b + 2 * K / (Rp + 1) - h * h / ((Rp + 1) ** 2) < 0)
-    return show(-2 * b + 2 * K / Rp - h * h / (Rp * Rp) == 0)
+    return (-2 * b + 2 * K / Rp - h * h / (Rp * Rp) == 0)
 
 
 @theorem
@@ -91,7 +91,7 @@ def a_nonnegative_limit_energy_escapes():
             if h * h / (2 * K) <= R:
                 ok = ok and 2 * Bv + 2 * K / R - h * h / (R * R) >= 0
     must(ok)
-    return show(Q(3) > 0)
+    return (Q(3) > 0)
 
 
 # =====================================================================================
@@ -223,7 +223,7 @@ def the_first_three_tie_conditions_are_simultaneously_inhabited():
     must(K <= z2 <= 3 * K)
     must(0 < e3sq < 1)
     must(D == 0 and b6 == 0 and Psi == 0)
-    return show(D == 0 and b6 == 0 and Psi == 0)
+    return (D == 0 and b6 == 0 and Psi == 0)
 
 
 @theorem
@@ -247,7 +247,7 @@ def the_quadrupole_coefficient_is_exactly_computable_on_two_mass_samples():
     b6b = -Cb * (1 - 3 * Q(0) ** 2)
     must(mb == 2 and mub == Q(1, 2) and mu3b == Q(6, 5) and Cb == Q(5, 16))
     must(b6b == Q(-5, 16))
-    return show(b6 == Q(2, 75) and b6b == Q(-5, 16))
+    return (b6 == Q(2, 75) and b6b == Q(-5, 16))
 
 
 # =====================================================================================
@@ -335,7 +335,7 @@ def a_nested_chain_of_nonempty_finite_tie_sets_has_a_common_point():
     must(T2 >= T6 and T6 >= T9)
     must(len(T2) > 0 and len(T6) > 0 and len(T9) > 0)
     must(len(T2 & T6 & T9) > 0)
-    return show(len(T2 & T6 & T9) == 2)
+    return (len(T2 & T6 & T9) == 2)
 
 
 @theorem
@@ -351,7 +351,7 @@ def the_exactly_parabolic_and_circular_product_ansatz_has_a_nonzero_tidal_term()
     val2 = m3**2 * a**2 / rho2**3
     must(rho2 == Q(401, 4))
     must(val2 > 0)
-    return show(val2 > 0)
+    return (val2 > 0)
 
 
 # =====================================================================================

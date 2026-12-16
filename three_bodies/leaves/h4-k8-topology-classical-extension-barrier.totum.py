@@ -52,7 +52,7 @@ def the_edge_test_with_the_step_bound_s_places_both_edge_circles():
 @theorem
 def the_sharp_edge_condition_is_thirteen_tenths():
     """The edge test is sharp: 5 - 13/10 = 37/10 and 2 + 13/10 = 33/10."""
-    return show(5 - 13 / 10 == 37 / 10) and show(2 + 13 / 10 == 33 / 10)
+    return (5 - 13 / 10 == 37 / 10) and (2 + 13 / 10 == 33 / 10)
 
 
 @theorem
@@ -66,13 +66,13 @@ def a_high_level_test_needs_no_step_bound():
 @theorem
 def the_graph_location_constants_are_inside_the_strip():
     """|j - 7/2| <= 3/20 gives 3.3 < j < 3.7: 67/20 > 33/10 and 73/20 < 37/10."""
-    return show(7 / 2 - 3 / 20 > 33 / 10) and show(7 / 2 + 3 / 20 < 37 / 10)
+    return (7 / 2 - 3 / 20 > 33 / 10) and (7 / 2 + 3 / 20 < 37 / 10)
 
 
 @theorem
 def the_shadow_endpoints_are_on_opposite_sides():
     """g_0 has j >= 39/10 > 37/10 (in U+); g_n has j <= 31/10 < 33/10 (in U-)."""
-    return show(4 - 1 / 10 > 37 / 10) and show(3 + 1 / 10 < 33 / 10)
+    return (4 - 1 / 10 > 37 / 10) and (3 + 1 / 10 < 33 / 10)
 
 
 @theorem

@@ -731,7 +731,7 @@ def the_floor_chain_on_one_exact_instance():
         return lhs > 0 and lhs * lhs > 4 * d * d * dsq
 
     return (
-        show(dsq == Q(77, 4))
+        (dsq == Q(77, 4))
         and dsq > 0
         and (nohit(Q(1, 50)) is True)
         and (nohit(Q(1, 10)) is False)

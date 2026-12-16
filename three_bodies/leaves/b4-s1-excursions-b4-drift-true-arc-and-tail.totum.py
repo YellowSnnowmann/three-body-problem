@@ -314,8 +314,8 @@ def powers_from_I2():
 def two_case_constants():
     """Case A gives I_2^2 mt S <= 64; case B gives <= 3136 = 56^2. So K = 56/sqrt(mt)
     covers both, and the two cases overlap at |h(t0)|^2 = mt S/16, covering every launch."""
-    a = show(64 <= 3136)
-    b = show(3136 == 56**2)
+    a = (64 <= 3136)
+    b = (3136 == 56**2)
     return a and b
 
 
@@ -324,7 +324,7 @@ def exact_kepler_specialization():
     """With U = 0 (so C3 = 0, C_U = 0) the estimates are unchanged: Lambda >= 1 - 1/4
     = 3/4 >= 1/2, and case B does not involve C3. The exact-Kepler arcs of
     r2-g1-drift-hyperbolic-and-no-return are the special case C3 = 0 of these constants."""
-    return show(1 - 1 / 4 >= 1 / 2)
+    return (1 - 1 / 4 >= 1 / 2)
 
 
 # ==============================================================================

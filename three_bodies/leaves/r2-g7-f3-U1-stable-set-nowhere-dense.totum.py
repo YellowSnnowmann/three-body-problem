@@ -208,16 +208,16 @@ def codimension_one_everywhere():
     """dim X - (dim N + number of stable roots) = 1 in every slice."""
     # planar:   rot 1, line 1, bend 1: X has dim 2 * 3 = 6.
     z, u, s = count(1, 1, 1)
-    plane = show(z == 1) and show(u == 1) and show(s == 4) and show(z + u + s == 6) and show(6 - (z + s) == 1)
+    plane = (z == 1) and (u == 1) and (s == 4) and (z + u + s == 6) and (6 - (z + s) == 1)
     # planar, L = 0 (omega along J s* removed): dim Y = 5.
     zY, uY, sY = z, u, s - 1
-    slice_L0 = show(zY + uY + sY == 5) and show(5 - (zY + sY) == 1)
+    slice_L0 = (zY + uY + sY == 5) and (5 - (zY + sY) == 1)
     # collinear: only the line block: dim 2, hyperbolic saddle, no zero.
     zC, uC, sC = 0, 1, 1
-    collinear = show(zC + uC + sC == 2) and show(2 - (zC + sC) == 1)
+    collinear = (zC + uC + sC == 2) and (2 - (zC + sC) == 1)
     # spatial: rot 2, line 1, bend 2: dim X = 2 * 5 = 10.
     zS, uS, sS = count(2, 1, 2)
-    space = show(zS == 2) and show(uS == 1) and show(sS == 7) and show(zS + uS + sS == 10) and show(10 - (zS + sS) == 1)
+    space = (zS == 2) and (uS == 1) and (sS == 7) and (zS + uS + sS == 10) and (10 - (zS + sS) == 1)
     return plane and slice_L0 and collinear and space
 
 
@@ -227,7 +227,7 @@ def unstable_direction_is_transverse():
     has no eigenvector in TN: if A v = 0 and A v = x v then x v = 0, x != 0 gives v = 0.
     In the blocks the kernel is exactly the rotation direction, 1 dimensional (h=0 simple zero).
     The unstable eigenvector (y, x y) has sigma = y a line direction, orthogonal to (0, x_line)."""
-    return rotation_block_has_simple_zero() and show(1 - 1 == 0)
+    return rotation_block_has_simple_zero() and (1 - 1 == 0)
 
 
 # ---------------------------------------------------------------------------------------------

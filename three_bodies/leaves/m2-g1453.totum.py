@@ -117,7 +117,7 @@ def the_min_scale_inequalities_are_needed():
     `Mj <= max(mu, r0 S)` fails (`3 <= 1` is false).  So dropping `P <= S` (here `4 <= 1`,
     false) breaks the implication; the exponent comparison is exactly the missing premise.
     """
-    return show(max(0, 1 * 4, 1 * 0) >= 3 and not (max(0, 1 * 1) >= 3))
+    return (max(0, 1 * 4, 1 * 0) >= 3 and not (max(0, 1 * 1) >= 3))
 
 
 @theorem
@@ -129,11 +129,9 @@ def the_exponents_are_ordered_for_a_sample_index_pair():
     computed correctly.  This is one pair, exact fraction arithmetic; it is a check of the gap
     facts, not a proof of them for all pairs.
     """
-    return show(
-        min(2, 5 - 2) == 2
+    return (min(2, 5 - 2) == 2
         and 2 ** (-min(2, 5 - 2)) >= 2 ** (-(5 - 2))
-        and 2 ** (-min(2, 5 - 2)) >= 2 ** (-2)
-    )
+        and 2 ** (-min(2, 5 - 2)) >= 2 ** (-2))
 
 
 @theorem

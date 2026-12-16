@@ -130,10 +130,10 @@ def the_pair_factor_law_on_sigma():
     coefficient at u = +i, which carries (wbar/w)^(2m) as well and is nonzero for O7;
     the same global sign is evaluated at a different point (section 4e)."""
     return (
-        show(1 + 1 * (-1) ** (2 * 0) == 2)  # e = m = j: e+m even -> 2
-        and show(1 + 1 * (-1) ** (2 * 1) == 2)  # e = m = j+1: even -> 2
-        and show(1 + 1 * (-1) ** (2 * 0 + 1) == 0)  # e = m+1: odd -> 0
-        and show(1 + 1 * (-1) ** (2 * 1 + 1) == 0)  # e = m+1: odd -> 0
+        (1 + 1 * (-1) ** (2 * 0) == 2)  # e = m = j: e+m even -> 2
+        and (1 + 1 * (-1) ** (2 * 1) == 2)  # e = m = j+1: even -> 2
+        and (1 + 1 * (-1) ** (2 * 0 + 1) == 0)  # e = m+1: odd -> 0
+        and (1 + 1 * (-1) ** (2 * 1 + 1) == 0)  # e = m+1: odd -> 0
     )
 
 
@@ -147,20 +147,20 @@ def the_count_gives_the_branch_parity():
     in the conclusion comes from the direct reflection (section 4e), not from this count."""
     return (
         # T = 0: e = m, e+m = 2m even, sign +1
-        show((-1) ** (0 + 0) == 1)
-        and show((-1) ** (1 + 1) == 1)
-        and show((-1) ** (2 + 2) == 1)
-        and show((-1) ** (3 + 3) == 1)
-        and show((-1) ** (4 + 4) == 1)
+        ((-1) ** (0 + 0) == 1)
+        and ((-1) ** (1 + 1) == 1)
+        and ((-1) ** (2 + 2) == 1)
+        and ((-1) ** (3 + 3) == 1)
+        and ((-1) ** (4 + 4) == 1)
         # T = 1: e = m+1, e+m = 2m+1 odd, sign -1
-        and show((-1) ** (1 + 0) == -1)
-        and show((-1) ** (2 + 1) == -1)
-        and show((-1) ** (3 + 2) == -1)
-        and show((-1) ** (4 + 3) == -1)
-        and show((-1) ** (5 + 4) == -1)
+        and ((-1) ** (1 + 0) == -1)
+        and ((-1) ** (2 + 1) == -1)
+        and ((-1) ** (3 + 2) == -1)
+        and ((-1) ** (4 + 3) == -1)
+        and ((-1) ** (5 + 4) == -1)
         # the parity matches (-1)^T in both cases (2m = (m+m+0) keeps the parity)
-        and show((-1) ** (0 + 0) == (-1) ** 0)
-        and show((-1) ** (1 + 0) == (-1) ** 1)
+        and ((-1) ** (0 + 0) == (-1) ** 0)
+        and ((-1) ** (1 + 0) == (-1) ** 1)
     )
 
 
@@ -180,21 +180,21 @@ def every_row_has_k_plus_q_congruent_to_e_plus_m():
     real-time count are one sign.  Values at j = 0 (R7c/O7: e = m = 1 resp. e = 1, m = 0)."""
     return (
         # order six: k=q=5 (plain), e=m=j -> j=0: e+m=0 even; k+q=10 even
-        show((-1) ** (5 + 5) == 1)
-        and show((-1) ** (0 + 0) == 1)
+        ((-1) ** (5 + 5) == 1)
+        and ((-1) ** (0 + 0) == 1)
         # Q10: k=q=9 (plain), e=m=j -> k+q=18 even, e+m=0 even
-        and show((-1) ** (9 + 9) == 1)
+        and ((-1) ** (9 + 9) == 1)
         # R7c: k=q=4 (pole coefficient -4 a u R^-4), plain, e=m=j+1 -> j=0: e+m=2 even
-        and show((-1) ** (4 + 4) == 1)
-        and show((-1) ** (1 + 1) == 1)
+        and ((-1) ** (4 + 4) == 1)
+        and ((-1) ** (1 + 1) == 1)
         # O7: k=6, q=5 (integral: k = q+1); e=m+1 -> j=0: e+m=1 odd; k+q=11 odd
-        and show((-1) ** (6 + 5) == -1)
-        and show((-1) ** (1 + 0) == -1)
+        and ((-1) ** (6 + 5) == -1)
+        and ((-1) ** (1 + 0) == -1)
         # the two parities agree on every row
-        and show((-1) ** (5 + 5) == (-1) ** (0 + 0))
-        and show((-1) ** (9 + 9) == (-1) ** (0 + 0))
-        and show((-1) ** (4 + 4) == (-1) ** (1 + 1))
-        and show((-1) ** (6 + 5) == (-1) ** (1 + 0))
+        and ((-1) ** (5 + 5) == (-1) ** (0 + 0))
+        and ((-1) ** (9 + 9) == (-1) ** (0 + 0))
+        and ((-1) ** (4 + 4) == (-1) ** (1 + 1))
+        and ((-1) ** (6 + 5) == (-1) ** (1 + 0))
     )
 
 
@@ -204,12 +204,12 @@ def a_plain_row_has_k_equal_q_an_integral_row_has_k_equal_q_plus_one():
     pole q = k and T = 0; an integral row (1/G) int f R^-k dt has pole q = k-1 and T = 1
     (the bare primitive has one more division than derivative).  Checked on the row data."""
     return (
-        show(5 == 5)  # order six: k=5, q=5, plain
-        and show(9 == 9)  # Q10: k=9, q=9, plain
-        and show(4 == 4)  # R7c: k=4 (R^-4), q=4, plain
-        and show(6 - 1 == 5)  # O7: k=6, q=k-1=5
-        and show(5 - 5 == 0)  # plain: k - q = T = 0
-        and show(6 - 5 == 1)  # integral: k - q = T = 1
+        (5 == 5)  # order six: k=5, q=5, plain
+        and (9 == 9)  # Q10: k=9, q=9, plain
+        and (4 == 4)  # R7c: k=4 (R^-4), q=4, plain
+        and (6 - 1 == 5)  # O7: k=6, q=k-1=5
+        and (5 - 5 == 0)  # plain: k - q = T = 0
+        and (6 - 5 == 1)  # integral: k - q = T = 1
     )
 
 
@@ -223,12 +223,12 @@ def the_reflection_arithmetic():
     there is no R-power factor and k = q gives s = +1.  Checked: O7 (k=6,q=5) net -1;
     order six (k=q=5) net +1.  This is the (-1)^(-q) the previous pass dropped."""
     return (
-        show((-1) ** (-5) == -1)  # (-1)^(-q), q = 5
-        and show((-1) ** (-6) == 1)  # (-1)^(-k), k = 6
-        and show((-1) ** (-6) * (-1) ** (-5) == -1)  # O7 net (-1)^(-k-q)
-        and show((-1) ** (6 + 5) == -1)  # = (-1)^(k+q)
-        and show((-1) ** (-5) * (-1) ** (-5) == 1)  # plain row k = q = 5: net +1
-        and show((-1) ** (5 + 5) == 1)  # = (-1)^(k+q)
+        ((-1) ** (-5) == -1)  # (-1)^(-q), q = 5
+        and ((-1) ** (-6) == 1)  # (-1)^(-k), k = 6
+        and ((-1) ** (-6) * (-1) ** (-5) == -1)  # O7 net (-1)^(-k-q)
+        and ((-1) ** (6 + 5) == -1)  # = (-1)^(k+q)
+        and ((-1) ** (-5) * (-1) ** (-5) == 1)  # plain row k = q = 5: net +1
+        and ((-1) ** (5 + 5) == 1)  # = (-1)^(k+q)
     )
 
 
@@ -240,9 +240,9 @@ def the_row_coefficient_rule():
     of the order-seven row), where the sigma i division factors and the odd u combine to
     s=+1; it is not derived from this rule."""
     return (
-        show((-1) ** (5 + 5) == 1)  # order six: ADD
-        and show((-1) ** (9 + 9) == 1)  # Q10: ADD
-        and show((-1) ** (6 + 5) == -1)  # O7: SUBTRACT
+        ((-1) ** (5 + 5) == 1)  # order six: ADD
+        and ((-1) ** (9 + 9) == 1)  # Q10: ADD
+        and ((-1) ** (6 + 5) == -1)  # O7: SUBTRACT
     )
 
 
@@ -290,10 +290,10 @@ def the_two_pole_layers_see_disjoint_rows():
     """O7 has pole 5, R7c pole 4, A_1 pole 0 at u = +-i.  The x^-5 layer sees O7 alone and
     the x^-4 layer R7c alone, so the vanishing is sequential and independent."""
     return (
-        show(5 > 4)
-        and show(4 > 0)
-        and show(2 * (2 + 1) == 6)  # O7 integrand pole 6 -> integral pole 5
-        and show(2 + 2 == 4)  # R7c B0(R^-2) = -4 a u R^-4 -> pole 4
+        (5 > 4)
+        and (4 > 0)
+        and (2 * (2 + 1) == 6)  # O7 integrand pole 6 -> integral pole 5
+        and (2 + 2 == 4)  # R7c B0(R^-2) = -4 a u R^-4 -> pole 4
     )
 
 

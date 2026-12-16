@@ -68,8 +68,8 @@ def the_spin_floor_is_four_fifths_of_root_kd():
 @theorem
 def the_slack_numbers_are_consistent():
     """(37/40)^2 < 15/16, and 37/40 - 1/8 = 4/5."""
-    first = show(exact("37/40") ** 2 < exact("15/16"))
-    second = show(exact("37/40") - exact("1/8") == exact("4/5"))
+    first = (exact("37/40") ** 2 < exact("15/16"))
+    second = (exact("37/40") - exact("1/8") == exact("4/5"))
     return first and second
 
 

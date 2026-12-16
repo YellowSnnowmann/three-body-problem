@@ -103,7 +103,7 @@ def m_p_over_p_counterexample_at_five():
     it holds only at the Wieferich primes of the mass ratio (1093, 3511 here)."""
     q = 1 / 3
     M = q * (-(2 / 3)) ** 5 + (2 / 3) * q**5
-    return show(M * 3**5 == -10) and show((M / 5) * 3**5 == -2)
+    return (M * 3**5 == -10) and ((M / 5) * 3**5 == -2)
 
 
 @theorem
@@ -119,10 +119,10 @@ def sign_sums_are_e1_and_e2():
         return (-1 / i) ** m * gp + (-1 / (-i)) ** m * gm
 
     return (
-        show(s(2, 1, 0) == -1)
-        and show(s(2, 0, 1) == 0)
-        and show(s(3, 1, 0) == 0)
-        and show(s(3, 0, 1) == -1)
+        (s(2, 1, 0) == -1)
+        and (s(2, 0, 1) == 0)
+        and (s(3, 1, 0) == 0)
+        and (s(3, 0, 1) == -1)
     )
 
 
@@ -135,7 +135,7 @@ def product_of_signed_forms_is_e1_squared_plus_e2_squared_over_four():
     for e1, e2 in ((1, 0), (0, 1), (3 / 5, 4 / 5)):
         gp = (e1 - i * e2) / 2
         gm = (e1 + i * e2) / 2
-        ok = ok and show(gp * gm == (e1 * e1 + e2 * e2) / 4)
+        ok = ok and (gp * gm == (e1 * e1 + e2 * e2) / 4)
     return ok
 
 

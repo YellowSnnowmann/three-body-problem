@@ -207,13 +207,13 @@ def witness_inner_energy_and_floor():
     e = exact("5/32")
     return all(
             [
-                show(eps == exact("-37/96")),
-                show(eps <= exact("-1/4")),
-                show(s == exact("9/8")),
-                show(e2 == e**2),
-                show(a * (1 - e) == exact("81/74")),
-                show(a * (1 - e) >= 1),
-                show(r == a * (1 + e)),
+                (eps == exact("-37/96")),
+                (eps <= exact("-1/4")),
+                (s == exact("9/8")),
+                (e2 == e**2),
+                (a * (1 - e) == exact("81/74")),
+                (a * (1 - e) >= 1),
+                (r == a * (1 + e)),
             ]
         )
 
@@ -232,11 +232,11 @@ def witness_outer_data():
     rp = S * T / (2 * K - T)
     return all(
             [
-                show(P == 8),
-                show(T == exact("16/10000")),
-                show(rp > 4),
-                show(rp < exact("4.002")),
-                show(T / 2 - K < 0),
+                (P == 8),
+                (T == exact("16/10000")),
+                (rp > 4),
+                (rp < exact("4.002")),
+                (T / 2 - K < 0),
             ]
         )
 

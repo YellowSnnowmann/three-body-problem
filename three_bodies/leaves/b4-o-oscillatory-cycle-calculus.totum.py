@@ -122,19 +122,19 @@ def the_radical_identity():
 
     Links c1 = pi / 4 to the coefficient pi sqrt2 / 2 of C0.
     """
-    return show(mat.root(8) == 2 * mat.root(2)) and show((1 / 4) * mat.root(8) == mat.root(2) / 2)
+    return (mat.root(8) == 2 * mat.root(2)) and ((1 / 4) * mat.root(8) == mat.root(2) / 2)
 
 
 @theorem
 def the_radical_identity_squared():
     """root(2)^2 = 2 and root(8)^2 = 8, so squaring the constant comparison is exact."""
-    return show(mat.root(2) ** 2 == 2) and show(mat.root(8) ** 2 == 8)
+    return (mat.root(2) ** 2 == 2) and (mat.root(8) ** 2 == 8)
 
 
 @theorem
 def pi_lies_between_three_and_four():
     """3 < pi < 4 and pi > 0 (numeric, from the library's pi bounds)."""
-    return show(pi > 3) and show(pi < 4) and show(pi > 0)
+    return (pi > 3) and (pi < 4) and (pi > 0)
 
 
 # --- 4. Monotone power comparison (cleared, rational) -----------------------------------------

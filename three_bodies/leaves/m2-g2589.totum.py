@@ -95,4 +95,4 @@ def the_antecedents_have_a_model():
     b = exact("2")
     et = exact("3")
     ee = exact("2")
-    return show(et == r) and show(r >= b) and show(ee == b) and show(et >= ee)
+    return (et == r) and (r >= b) and (ee == b) and (et >= ee)

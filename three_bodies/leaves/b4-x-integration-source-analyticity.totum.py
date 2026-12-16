@@ -187,7 +187,7 @@ def the_section_9_plan_matches_the_bfdl_lm2007_setting():
     Ba = 4  # B_p / a_p = N a / a = 4
     ell0 = 7
     cond = all(ell - N + 1 - Ba > 0 for ell in range(ell0 + 1, 40))
-    return show(n_stable == 1) and show(ell0 == 7) and show(cond)
+    return (n_stable == 1) and (ell0 == 7) and (cond)
 
 
 # ------------------------------------------------------------------------------------------------

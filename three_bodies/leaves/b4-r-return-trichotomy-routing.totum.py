@@ -95,9 +95,9 @@ def the_margin_is_the_negated_outer_energy():
 def the_turn_sandwich_constant_is_what_the_md_says():
     """8/9 - 32/49 = 104/441, and 104/441 > 0. The lower constant of the turn sandwich (K3)."""
     return (
-        show(Q(8, 9) - Q(32, 49) == Q(104, 441))
-        and show(Q(104, 441) > 0)
-        and show(Q(104, 441) > Q(2358, 10000))
+        (Q(8, 9) - Q(32, 49) == Q(104, 441))
+        and (Q(104, 441) > 0)
+        and (Q(104, 441) > Q(2358, 10000))
     )
 
 

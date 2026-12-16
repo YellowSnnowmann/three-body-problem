@@ -146,11 +146,11 @@ def the_start_band_at_an_exact_sample():
     K = 4
     B = -1
     return (
-        show(b0 > 0)
-        and show(-B / p**2 >= b0)
-        and show(-B / p**2 <= b1)
-        and show(b1 < K / 2)
-        and show(-rho * B / p**2 >= rho * b0)
-        and show(-rho * B / p**2 < rho * K / 2)
-        and show(-rho * B / p**2 == 2)
+        (b0 > 0)
+        and (-B / p**2 >= b0)
+        and (-B / p**2 <= b1)
+        and (b1 < K / 2)
+        and (-rho * B / p**2 >= rho * b0)
+        and (-rho * B / p**2 < rho * K / 2)
+        and (-rho * B / p**2 == 2)
     )

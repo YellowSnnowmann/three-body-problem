@@ -282,7 +282,7 @@ def threshold_5_gamma_squared_is_5_16():
     """c Gamma^2 at Gamma = 1/4 and c = 5: 5 (1/4)^2 = 5/16. (The lambda-free threshold is the stronger
     demand on phi: 5/16 < 29/80, the A.2 threshold that needs the intersection property.)"""
     q = exact("1/4") ** 2
-    return show(5 * q == exact("5/16")) and show(exact("5/16") < exact("29/80"))
+    return (5 * q == exact("5/16")) and (exact("5/16") < exact("29/80"))
 
 
 @theorem

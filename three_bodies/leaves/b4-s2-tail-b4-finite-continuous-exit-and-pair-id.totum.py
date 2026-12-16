@@ -327,10 +327,10 @@ def the_rational_start_is_an_outward_launch_of_ab_with_negative_energy():
     kinetic = ((2 / 5) ** 2 + (1 / 150) ** 2) / 2 * 2 + (1 / 75) ** 2 / 2
     potential = -(1 / 16) - 2 * (1 / 17)  # r_ab=16, r_ca=r_cb=17
     return (
-        show(8**2 + 15**2 == 17**2)
-        and show(16**2 < 17**2)
-        and show(kinetic + potential < 0)
-        and show(1 / 75 + 1 / 150 == 1 / 50)
+        (8**2 + 15**2 == 17**2)
+        and (16**2 < 17**2)
+        and (kinetic + potential < 0)
+        and (1 / 75 + 1 / 150 == 1 / 50)
     )
 
 
@@ -340,7 +340,7 @@ def at_the_re_entry_the_equal_pair_gaps_are_the_two_smallest():
     two equal pair gaps are the two smallest, and 4S^2 <= 3 r^2 (the re-entry of the L4 start)."""
     r_re = 19  # a rational lower bound on r_ab at the re-entry (L4 section 6)
     rca2 = 15**2 + r_re**2 / 4
-    return show(rca2 < r_re**2) and show(3 * r_re**2 >= 4 * 15**2)
+    return (rca2 < r_re**2) and (3 * r_re**2 >= 4 * 15**2)
 
 
 @theorem

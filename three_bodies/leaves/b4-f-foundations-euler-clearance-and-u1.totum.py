@@ -599,13 +599,13 @@ def codimension_one_everywhere():
     """dim(space) - (dim N + number of stable roots) = 1 in every slice: plane 6, L = 0 slice 5,
     collinear 2, spatial 10. So the stable set of the Euler circle is codimension one."""
     z, u, s = count(1, 1, 1)
-    plane = show(z == 1) and show(u == 1) and show(s == 4) and show(z + u + s == 6) and show(6 - (z + s) == 1)
+    plane = (z == 1) and (u == 1) and (s == 4) and (z + u + s == 6) and (6 - (z + s) == 1)
     zY, uY, sY = z, u, s - 1
-    slice_L0 = show(zY + uY + sY == 5) and show(5 - (zY + sY) == 1)
+    slice_L0 = (zY + uY + sY == 5) and (5 - (zY + sY) == 1)
     zC, uC, sC = 0, 1, 1
-    collinear = show(zC + uC + sC == 2) and show(2 - (zC + sC) == 1)
+    collinear = (zC + uC + sC == 2) and (2 - (zC + sC) == 1)
     zS, uS, sS = count(2, 1, 2)
-    space = show(zS == 2) and show(uS == 1) and show(sS == 7) and show(zS + uS + sS == 10) and show(10 - (zS + sS) == 1)
+    space = (zS == 2) and (uS == 1) and (sS == 7) and (zS + uS + sS == 10) and (10 - (zS + sS) == 1)
     return plane and slice_L0 and collinear and space
 
 
@@ -613,7 +613,7 @@ def codimension_one_everywhere():
 def unstable_direction_is_transverse():
     """The tangent of the equilibrium circle is in the kernel, so an eigenvector with nonzero
     root is not tangent to it. The kernel is exactly that direction (simple zero)."""
-    return rotation_block_has_simple_zero() and show(1 - 1 == 0)
+    return rotation_block_has_simple_zero() and (1 - 1 == 0)
 
 
 # =============================================================================================

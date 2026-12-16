@@ -34,14 +34,14 @@ def legendre_fourier_coefficients_are_positive_and_sum_to_one():
     for n in range(61):
         terms = [a[k] * a[n - k] for k in range(n + 1)]
         ok = ok and all(t > 0 for t in terms) and sum(terms) == 1
-    return show(ok)
+    return (ok)
 
 
 @theorem
 def legendre_series_matches_the_fourier_form_at_low_degree():
     """P_2(cos phi) = (3 cos 2phi + 1)/4: a_0 a_2 = 3/8 twice, a_1^2 = 1/4."""
     a = _half_coefficients(3)
-    return show(a[0] * a[2] == Rat(3, 8)) and show(a[1] * a[1] == Rat(1, 4))
+    return (a[0] * a[2] == Rat(3, 8)) and (a[1] * a[1] == Rat(1, 4))
 
 
 def _series_product(left, right, order):
@@ -74,12 +74,12 @@ def the_tail_sums_have_closed_forms():
     plus = [Rat(1), Rat(1)] + [Rat(0)] * (order - 2)
     half = Rat(1, 2)
     return (
-        show(p1 == unit)
-        and show(p2 == unit)
-        and show(p3 == plus)
-        and show(Rat(1) / (1 - half) == 2)
-        and show(Rat(1) / (1 - half) ** 2 == 4)
-        and show((1 + half) / (1 - half) ** 3 == 12)
+        (p1 == unit)
+        and (p2 == unit)
+        and (p3 == plus)
+        and (Rat(1) / (1 - half) == 2)
+        and (Rat(1) / (1 - half) ** 2 == 4)
+        and ((1 + half) / (1 - half) ** 3 == 12)
     )
 
 
@@ -92,7 +92,7 @@ def the_index_shift_inequality():
         for k in range(0, 80)
         for j in range(3)
     )
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -108,7 +108,7 @@ def the_corrected_geometric_constant_is_attained_at_M_equals_5():
         for m in range(5, 201)
         for j in range(3)
     )
-    return show(ratio_ok) and show(ok)
+    return (ratio_ok) and (ok)
 
 
 @theorem
@@ -116,7 +116,7 @@ def the_original_form_needs_a_polynomial_factor():
     """The claimed C_M <= C (2/R0)^(M-5) is not implied: M^j (2/R0)^(M-2) / (2/R0)^(M-5)
     = M^j (2/R0)^3 grows without bound in M for j >= 1. With ratio 4/R0 it is bounded."""
     r0 = Rat(100)
-    return show(Rat(10**6) * (2 / r0) ** 3 == 8) and show(Rat(10**9) * (2 / r0) ** 3 > 7000)
+    return (Rat(10**6) * (2 / r0) ** 3 == 8) and (Rat(10**9) * (2 / r0) ** 3 > 7000)
 
 
 @theorem
@@ -125,9 +125,7 @@ def the_relative_order_count_of_the_n_th_term():
 
     So n = 4 is relative p^4, n = 5 is p^6, n = 7 is p^10. Exponent 2(n-2) = 2n-4.
     """
-    return show(all(2 * (n - 2) == 2 * n - 4 for n in range(2, 50))) and show(
-        [2 * n - 4 for n in (4, 5, 6, 7)] == [4, 6, 8, 10]
-    )
+    return (all(2 * (n - 2) == 2 * n - 4 for n in range(2, 50))) and ([2 * n - 4 for n in (4, 5, 6, 7)] == [4, 6, 8, 10])
 
 
 @theorem

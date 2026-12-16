@@ -77,7 +77,7 @@ def delta_at_a_tie_is_one_over_a_minus_one():
 @theorem
 def tie_example_lambda_one_half_a_three():
     """lambda = 1/2, a = 3, d = 1/2: 4 + 3/2 = 5 + 1/2 = 11/2 < 6 and a*lambda = 3/2 < 2."""
-    return show(4 + 3 * (1 / 2) == 5 + 1 / 2) and show(5 + 1 / 2 < 6) and show(3 * (1 / 2) < 2)
+    return (4 + 3 * (1 / 2) == 5 + 1 / 2) and (5 + 1 / 2 < 6) and (3 * (1 / 2) < 2)
 
 
 @theorem
@@ -151,7 +151,7 @@ def legendre_top_coefficient_has_one_p_and_cofactor_minus_one():
     for p in PRIMES:
         b = comb(2 * p - 2, p - 1)
         ok = ok and b % p == 0 and b % (p * p) != 0 and (b // p) % p == p - 1
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -164,7 +164,7 @@ def b_one_multiplier_is_one_half_mod_p_at_named_primes():
         b = (comb(2 * p - 2, p - 1) // p) % p
         mult = m * b * _inv(pow(2, p - 1, p), p) * (p - 1) * _inv(2, p) % p
         ok = ok and m == 1 and mult == _inv(2, p)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -211,16 +211,16 @@ def apsidal_launch_with_first_component_zero_meets_note_187():
     j_ = (p1 - i * p2) / 2
     d_ = (p1 + i * p2) / 2
     return (
-        show(n1**2 + n2**2 + n3**2 == 1)
-        and show(p1**2 + p2**2 + p3**2 == 1)
-        and show(n1 * p1 + n2 * p2 + n3 * p3 == 0)
-        and show(n * l == 48 / 125)
-        and show(n**2 - l**2 == 256 / 625)
-        and show(a_ * c_ == 9 / 100)
-        and show(a_ + c_ == 0)
-        and show(a_ * d_ + j_ * c_ == -n * l / 2)
-        and show((a_ * a_ + j_ * j_).im != 0)
-        and show((c_ * c_ + d_ * d_).im != 0)
+        (n1**2 + n2**2 + n3**2 == 1)
+        and (p1**2 + p2**2 + p3**2 == 1)
+        and (n1 * p1 + n2 * p2 + n3 * p3 == 0)
+        and (n * l == 48 / 125)
+        and (n**2 - l**2 == 256 / 625)
+        and (a_ * c_ == 9 / 100)
+        and (a_ + c_ == 0)
+        and (a_ * d_ + j_ * c_ == -n * l / 2)
+        and ((a_ * a_ + j_ * j_).im != 0)
+        and ((c_ * c_ + d_ * d_).im != 0)
     )
 
 
@@ -235,7 +235,7 @@ def mass_moment_quotient_vanishes_at_wieferich_primes():
         num = (-2) ** p + 2
         hit = num % (p * p) == 0
         ok = ok and hit == (p in vanish) and (pow(2, p - 1, p * p) == 1) == (p in vanish)
-    return show(ok)
+    return (ok)
 
 
 @theorem

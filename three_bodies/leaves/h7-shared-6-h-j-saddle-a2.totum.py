@@ -58,7 +58,7 @@ def the_cross_term_vanishes_at_every_quarter_turn():
     ok = True
     for k in range(-8, 9):
         t = turn(Fraction(k, 4))
-        ok = ok and show(t.re * t.im == 0)
+        ok = ok and (t.re * t.im == 0)
     return ok
 
 

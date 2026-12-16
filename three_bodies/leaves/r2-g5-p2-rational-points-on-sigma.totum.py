@@ -61,7 +61,7 @@ def a_rational_zero_tide_start_with_zero_outer_energy_exists():
     """K = 5 (m1 = m2 = 1, m3 = 3), S = 10, v = 3/5, b/S = 4/5: F(0) = v^2 + (b/S)^2 - 2K/S
     = 9/25 + 16/25 - 1 = 0. The Kepler level has rational parabolic starts. This is NOT a point
     of Sigma: Sigma needs F(0) = -int F', which the tide makes nonzero in general."""
-    return show(Q(3, 5) ** 2 + Q(4, 5) ** 2 - 2 * Q(1 + 1 + 3, 10) == 0)
+    return (Q(3, 5) ** 2 + Q(4, 5) ** 2 - 2 * Q(1 + 1 + 3, 10) == 0)
 
 
 @theorem

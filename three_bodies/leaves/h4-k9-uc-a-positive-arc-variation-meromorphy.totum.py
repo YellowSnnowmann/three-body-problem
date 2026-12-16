@@ -283,10 +283,10 @@ def the_radius_factor_is_not_zero_at_a_zero_of_g():
     R_i = cadd((1, 0), cmul(i, i))
     R_mi = cadd((1, 0), cmul(mi, mi))
     return (
-        show(R_i[0] == 0)
-        and show(R_i[1] == 0)
-        and show(R_mi[0] == 0)
-        and show(R_mi[1] == 0)
+        (R_i[0] == 0)
+        and (R_i[1] == 0)
+        and (R_mi[0] == 0)
+        and (R_mi[1] == 0)
         and a_zero_at_plus_i_forces_nl_zero()
         and a_zero_at_minus_i_forces_nl_zero()
     )
@@ -384,7 +384,7 @@ def the_wider_band_rows_from_the_budget():
             (2, 1, 1, -2, 0, 0),
         ]
     )
-    return show(sorted(rows) == expected) and show(len(rows) == 4)
+    return (sorted(rows) == expected) and (len(rows) == 4)
 
 
 # ---- 4. the arc-variation pole ledger at u = i -----------------------------------------

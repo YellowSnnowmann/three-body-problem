@@ -45,7 +45,7 @@ def the_hamiltonian_field_of_a_xi_power_keeps_that_power_and_gains_one():
     coefficients of W1 gives the field powers: xi-component degree (n-1)+2 = n+1, sphere/momentum
     degree n+1, inner degree n."""
     n = 3
-    return show((n - 1) + 2 == n + 1) and show(n + 1 == n + 1) and show(n == n)
+    return ((n - 1) + 2 == n + 1) and (n + 1 == n + 1) and (n == n)
 
 
 # ---------------------------------------------------------------- bracket preserves the class (W3)
@@ -73,7 +73,7 @@ def the_inner_term_of_a_bracket_only_keeps_xi3():
     and sphere terms have degree >= 4.  Hence {F, G} = O(xi^3), t^3-divisible, and the quotient
     is bounded by the C^{k+1} norms of f and G."""
     inner_term = 3
-    return show(inner_term >= 3) and show(3 + 1 >= 3) and show(2 + 2 >= 3) and show(1 + 3 >= 3)
+    return (inner_term >= 3) and (3 + 1 >= 3) and (2 + 2 >= 3) and (1 + 3 >= 3)
 
 
 # ---------------------------------------------------------------- averaging and generator (W4, W5)
@@ -115,7 +115,7 @@ def the_displacement_table_has_p_power_seven_and_xi_powers_four_four_five():
     X_chi^{inner} = O(p^m xi^3).  Integrating |v| <= 1: Delta xi = O(p^7 xi^5),
     Delta N = Delta zeta = O(p^7 xi^4), and the inner change O(p^6 xi^3)."""
     m = 6
-    return show(m + 1 == 7) and show(5 == 2 + 3) and show(4 == 1 + 3) and show(3 == 0 + 3)
+    return (m + 1 == 7) and (5 == 2 + 3) and (4 == 1 + 3) and (3 == 0 + 3)
 
 
 @theorem
@@ -161,7 +161,7 @@ def no_operation_carries_a_negative_xi_power():
     xi-degree at least 3 in every term.  The lowest xi-degree among the four bracket terms is 3
     (the inner term), still non-negative.  Hence no operation manufactures a xi^{-1}."""
     degrees = (4, 4, 4, 3)
-    return show(min(degrees) >= 3) and show(all(d - 3 >= 0 for d in degrees))
+    return (min(degrees) >= 3) and (all(d - 3 >= 0 for d in degrees))
 
 
 # ---------------------------------------------------------------- the open reads (named sorries)

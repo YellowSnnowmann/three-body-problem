@@ -137,10 +137,10 @@ def an_exact_instance_satisfies_the_conclusion():
     One exact rational instance meeting every antecedent and the conclusion.
     """
     return (
-        show(2 * (3 - 1) == 2 * (1 + 1))
-        and show((2 / 2) * (3**2 - 3) - 1 * 3 == 3)
-        and show(0 + (2 / 2) * (3**2 - 3) - 1 * 3 == 3)
-        and show(3 >= 3)
+        (2 * (3 - 1) == 2 * (1 + 1))
+        and ((2 / 2) * (3**2 - 3) - 1 * 3 == 3)
+        and (0 + (2 / 2) * (3**2 - 3) - 1 * 3 == 3)
+        and (3 >= 3)
     )
 
 

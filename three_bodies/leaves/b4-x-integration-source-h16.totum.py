@@ -71,7 +71,7 @@ def the_transport_closure_has_two_thousandfold_room():
     """Section 3. With sqrt(S) >= 20000 C the closure D <= C(11 z + 8 D)/sqrt(S)
     forces D <= 11*2500/(20000*2499) z. The exact slack is positive:
     11 * 2500 * 1000 < 20000 * 2499."""
-    return show(11 * 2500 * 1000 < 20000 * 2499)
+    return (11 * 2500 * 1000 < 20000 * 2499)
 
 
 @theorem
@@ -143,7 +143,7 @@ def the_transport_closure_sharp_constant():
     """Section 3, sharp form. From D <= C (11 z + 8 D)/sqrt(S) and
     sqrt(S) >= 20000 C one gets D <= (11/20000)/(1 - 8/20000) z = 11 z/19992,
     and 11 z/19992 < z/1000, so the note's D <= z/1000 has room to spare."""
-    return show(11 * 1000 < 19992)
+    return (11 * 1000 < 19992)
 
 
 @main

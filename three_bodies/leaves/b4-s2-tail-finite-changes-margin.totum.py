@@ -58,10 +58,10 @@ def the_lower_and_upper_multiples_are_exact():
     """M2f.  The turn-margin formula reads u between (1 - 1/100 - 1/4) w and (1 + 1/100) w,
     w = B_k/R.  1 - 1/100 - 1/4 = 37/50 = 0.74, and 1 + 1/100 = 101/100 = 1.01; both are exact."""
     return (
-        show(1 - Fraction(1, 100) - Fraction(1, 4) == Fraction(37, 50))
-        and show(1 + Fraction(1, 100) == Fraction(101, 100))
-        and show(Fraction(37, 50) > 0)
-        and show(Fraction(37, 50) < Fraction(101, 100))
+        (1 - Fraction(1, 100) - Fraction(1, 4) == Fraction(37, 50))
+        and (1 + Fraction(1, 100) == Fraction(101, 100))
+        and (Fraction(37, 50) > 0)
+        and (Fraction(37, 50) < Fraction(101, 100))
     )
 
 
@@ -70,9 +70,7 @@ def the_tide_is_within_a_hundredth_of_the_kepler_term():
     """Under R >= 8r the tide bound is B_k r^2/(4 (R - r)^3).  R - r >= 7R/8 and r <= R/8 give
     r^2/(R-r)^3 <= (1/64)(512/343)/R = 8/(343 R), so the tide is <= 2 B_k/(343 R), and 2/343 <=
     1/100.  This is the constant of m2-turn-margin-formula (T2)."""
-    return show(Fraction(1, 64) * Fraction(512, 343) == Fraction(8, 343)) and show(
-        Fraction(2, 343) <= Fraction(1, 100)
-    )
+    return (Fraction(1, 64) * Fraction(512, 343) == Fraction(8, 343)) and (Fraction(2, 343) <= Fraction(1, 100))
 
 
 @theorem
@@ -97,18 +95,14 @@ def the_turn_margin_is_between_two_multiples_of_the_kepler_term():
 def the_turn_margin_formula_sharpens_the_k3_edge():
     """The tide-based lower edge 37/50 is at least K3's crude edge 104/441, and the ceiling 101/100
     is at most K3's crude ceiling 8/7.  So M2f is the tighter of the two two-sided pinches."""
-    return show(Fraction(37, 50) >= Fraction(104, 441)) and show(
-        Fraction(101, 100) <= Fraction(8, 7)
-    )
+    return (Fraction(37, 50) >= Fraction(104, 441)) and (Fraction(101, 100) <= Fraction(8, 7))
 
 
 @theorem
 def the_sharp_turn_lower_edge_is_104_over_441():
     """K3 section 3.  At a far turn the potential edge is 8 B/(9 R) and the kinetic edge is
     32 B/(49 R); so the margin edge is (8/9 - 32/49) B/R, and the exact value is 104/441 > 0."""
-    return show(Fraction(8, 9) - Fraction(32, 49) == Fraction(104, 441)) and show(
-        Fraction(104, 441) > 0
-    )
+    return (Fraction(8, 9) - Fraction(32, 49) == Fraction(104, 441)) and (Fraction(104, 441) > 0)
 
 
 @theorem

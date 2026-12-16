@@ -110,7 +110,7 @@ def b_one_scalar_does_not_contain_the_mass_quotient():
         mult = m * b * pow(pow(2, p - 1, p), p - 2, p) * (p - 1) * pow(2, p - 2, p) % p
         ok = ok and m == 1 and mult == pow(2, p - 2, p)
         n += 1
-    return show(ok and n > 100)
+    return (ok and n > 100)
 
 
 @theorem
@@ -124,7 +124,7 @@ def mass_quotient_cases_in_a_window():
             continue
         if ((-2) ** p + 2) % (p * p) == 0:
             bad.append(p)
-    return show(bad == [1093])
+    return (bad == [1093])
 
 
 # ------------------------------------- 3. independence of any present subset, by peeling poles
@@ -180,7 +180,7 @@ def every_present_subset_below_six_peels():
                         ok = ok and not _peels(funcs, sub)
                     else:
                         ok = ok and _peels(funcs, sub)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -201,7 +201,7 @@ def radial_function_is_free_in_the_independence():
                     if tie:
                         continue
                     ok = ok and _peels(funcs, list(sub) + ["rad"]) and _peels(funcs, list(sub) or ["rad"])
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -232,7 +232,7 @@ def one_usable_prime_gives_the_contradiction():
             for x in (False, True):
                 if (not u or x) and (not lift or not x) and u and lift:
                     ok = False
-    return show(ok)
+    return (ok)
 
 
 @theorem

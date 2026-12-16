@@ -189,13 +189,13 @@ def _all_pairs():
 
 @theorem
 def the_angular_momentum_brackets_are_the_so3_brackets():
-    return all(show(pb(JV[i], JV[j]) == reduce_rel(_eps_comp(JV, i, j))) for i, j in _all_pairs())
+    return all((pb(JV[i], JV[j]) == reduce_rel(_eps_comp(JV, i, j))) for i, j in _all_pairs())
 
 
 @theorem
 def the_angular_momentum_rotates_the_eccentricity_vector():
     """{J_i, E_j} = eps_ijk E_k."""
-    return all(show(pb(JV[i], EV[j]) == reduce_rel(_eps_comp(EV, i, j))) for i, j in _all_pairs())
+    return all((pb(JV[i], EV[j]) == reduce_rel(_eps_comp(EV, i, j))) for i, j in _all_pairs())
 
 
 @theorem
@@ -203,13 +203,13 @@ def the_eccentricity_brackets_are_minus_two_H_times_J():
     """{E_i, E_j} = -2 H0 eps_ijk J_k. At H0 = -1/2 (a = 1) this is eps_ijk J_k."""
     m2h = scale(H0, -2)
     return all(
-        show(pb(EV[i], EV[j]) == reduce_rel(mul(m2h, _eps_comp(JV, i, j)))) for i, j in _all_pairs()
+        (pb(EV[i], EV[j]) == reduce_rel(mul(m2h, _eps_comp(JV, i, j)))) for i, j in _all_pairs()
     )
 
 
 @theorem
 def J_and_E_are_first_integrals_of_the_kepler_flow():
-    return all(show(pb(c, H0) == {}) for c in JV + EV)
+    return all((pb(c, H0) == {}) for c in JV + EV)
 
 
 # ---- 2. The swap on the inner phase space: (q, p) -> (-q, -p).
@@ -227,19 +227,19 @@ def the_swap_is_a_symplectic_involution():
     ok = True
     for a in range(3):
         for b in range(3):
-            ok = ok and show(pb(qs[a], ps[b]) == (const(1) if a == b else {}))
-            ok = ok and show(pb(qs[a], qs[b]) == {}) and show(pb(ps[a], ps[b]) == {})
+            ok = ok and (pb(qs[a], ps[b]) == (const(1) if a == b else {}))
+            ok = ok and (pb(qs[a], qs[b]) == {}) and (pb(ps[a], ps[b]) == {})
     twice = {k: subs(v, SWAP_QP) for k, v in SWAP_QP.items()}
-    return ok and show(all(twice[k] == var(k) for k in twice))
+    return ok and (all(twice[k] == var(k) for k in twice))
 
 
 @theorem
 def the_swap_fixes_J_negates_E_and_fixes_the_kepler_hamiltonian():
     """J o S = J, E o S = -E, H0 o S = H0, so S maps Kepler orbits to Kepler orbits."""
     return (
-        all(show(reduce_rel(subs(JV[i], SWAP_QP)) == reduce_rel(JV[i])) for i in range(3))
-        and all(show(reduce_rel(subs(EV[i], SWAP_QP)) == reduce_rel(scale(EV[i], -1))) for i in range(3))
-        and show(reduce_rel(subs(H0, SWAP_QP)) == reduce_rel(H0))
+        all((reduce_rel(subs(JV[i], SWAP_QP)) == reduce_rel(JV[i])) for i in range(3))
+        and all((reduce_rel(subs(EV[i], SWAP_QP)) == reduce_rel(scale(EV[i], -1))) for i in range(3))
+        and (reduce_rel(subs(H0, SWAP_QP)) == reduce_rel(H0))
     )
 
 
@@ -280,10 +280,10 @@ def the_lie_poisson_table_is_the_table_of_the_kepler_brackets_at_a_equal_one():
     ok = True
     for i in range(3):
         for j in range(3):
-            ok = ok and show(lp(JL[i], JL[j]) == _eps_comp(JL, i, j))
-            ok = ok and show(lp(JL[i], EL[j]) == _eps_comp(EL, i, j))
-            ok = ok and show(lp(EL[i], JL[j]) == _eps_comp(EL, i, j))
-            ok = ok and show(lp(EL[i], EL[j]) == _eps_comp(JL, i, j))
+            ok = ok and (lp(JL[i], JL[j]) == _eps_comp(JL, i, j))
+            ok = ok and (lp(JL[i], EL[j]) == _eps_comp(EL, i, j))
+            ok = ok and (lp(EL[i], JL[j]) == _eps_comp(EL, i, j))
+            ok = ok and (lp(EL[i], EL[j]) == _eps_comp(JL, i, j))
     return ok
 
 
@@ -294,9 +294,9 @@ def sigma_is_a_poisson_involution_of_the_lie_poisson_space():
     for a in COORD:
         for b in COORD:
             fa, fb = subs(var(a), SIGMA), subs(var(b), SIGMA)
-            ok = ok and show(lp(fa, fb) == subs(lp(var(a), var(b)), SIGMA))
+            ok = ok and (lp(fa, fb) == subs(lp(var(a), var(b)), SIGMA))
     twice = [subs(subs(var(a), SIGMA), SIGMA) for a in COORD]
-    return ok and show(all(twice[k] == var(COORD[k]) for k in range(6)))
+    return ok and (all(twice[k] == var(COORD[k]) for k in range(6)))
 
 
 C1 = dot(JL, EL)
@@ -308,9 +308,9 @@ def the_casimirs_are_J_dot_E_and_J2_plus_E2_and_sigma_keeps_the_leaf():
     """Both have zero brackets with every coordinate. Sigma fixes C2 and flips C1,
     so it maps the leaf C1 = 0, C2 = 1 (the Kepler orbits at a = 1) to itself."""
     return (
-        all(show(lp(c, var(a)) == {}) for c in (C1, C2) for a in COORD)
-        and show(subs(C2, SIGMA) == C2)
-        and show(subs(C1, SIGMA) == scale(C1, -1))
+        all((lp(c, var(a)) == {}) for c in (C1, C2) for a in COORD)
+        and (subs(C2, SIGMA) == C2)
+        and (subs(C1, SIGMA) == scale(C1, -1))
     )
 
 
@@ -334,8 +334,8 @@ def the_secular_flow_is_the_vector_formula_of_the_earlier_leaf():
     """dE/dt = E x grad_J F + J x grad_E F,  dJ/dt = J x grad_J F + E x grad_E F."""
     dE = vadd(cross(EL, GJ), cross(JL, GE))
     dJ = vadd(cross(JL, GJ), cross(EL, GE))
-    return all(show(lp_flow(f"E{i + 1}") == dE[i]) for i in range(3)) and all(
-        show(lp_flow(f"J{i + 1}") == dJ[i]) for i in range(3)
+    return all((lp_flow(f"E{i + 1}") == dE[i]) for i in range(3)) and all(
+        (lp_flow(f"J{i + 1}") == dJ[i]) for i in range(3)
     )
 
 
@@ -351,8 +351,8 @@ DJ = vadd(cross(JL, GJ), cross(EL, GE))
 def the_flow_of_a_sigma_invariant_hamiltonian_is_sigma_related_to_itself():
     """Field at Sigma(z) with the transformed gradient equals Sigma_* of the field at z."""
     at_sigma = {**SIGMA, **NEG_GE}
-    return all(show(subs(DE[i], at_sigma) == scale(DE[i], -1)) for i in range(3)) and all(
-        show(subs(DJ[i], at_sigma) == DJ[i]) for i in range(3)
+    return all((subs(DE[i], at_sigma) == scale(DE[i], -1)) for i in range(3)) and all(
+        (subs(DJ[i], at_sigma) == DJ[i]) for i in range(3)
     )
 
 
@@ -367,11 +367,11 @@ def the_frame_rotation_is_the_flow_of_minus_omega_dot_J_and_is_sigma_invariant()
     omega depends on (s, h) only."""
     f = scale(dot(OM, JL), -1)
     gj = {f"GJ{i + 1}": scale(OM[i], -1) for i in range(3)} | {f"GE{i + 1}": const(0) for i in range(3)}
-    eq = all(show(subs(DE[i], gj) == FRAME_E[i]) for i in range(3)) and all(
-        show(subs(DJ[i], gj) == FRAME_J[i]) for i in range(3)
+    eq = all((subs(DE[i], gj) == FRAME_E[i]) for i in range(3)) and all(
+        (subs(DJ[i], gj) == FRAME_J[i]) for i in range(3)
     )
-    return eq and show(subs(f, SIGMA) == f) and all(
-        show(subs(FRAME_E[i], SIGMA) == scale(FRAME_E[i], -1)) for i in range(3)
+    return eq and (subs(f, SIGMA) == f) and all(
+        (subs(FRAME_E[i], SIGMA) == scale(FRAME_E[i], -1)) for i in range(3)
     )
 
 
@@ -388,7 +388,7 @@ def the_mass_factors_change_by_minus_one_to_the_n_when_alpha_and_beta_are_swappe
     al = var("al")
     swapped = sub(const(1), al)
     return all(
-        show(c_n(n, swapped) == scale(c_n(n, al), (-1) ** n)) for n in range(0, 13)
+        (c_n(n, swapped) == scale(c_n(n, al), (-1) ** n)) for n in range(0, 13)
     )
 
 
@@ -406,7 +406,7 @@ def h_n(n):
 def the_multipole_polynomials_have_the_parity_of_n_under_q_to_minus_q():
     """q -> -q sends d to -d and fixes s = |q|^2."""
     neg = {"d": scale(var("d"), -1)}
-    return all(show(subs(h_n(n), neg) == scale(h_n(n), (-1) ** n)) for n in range(0, 13))
+    return all((subs(h_n(n), neg) == scale(h_n(n), (-1) ** n)) for n in range(0, 13))
 
 
 @theorem
@@ -415,7 +415,7 @@ def the_swapped_potential_term_equals_the_old_one_at_minus_q():
     al = var("al")
     neg = {"d": scale(var("d"), -1)}
     return all(
-        show(mul(c_n(n, sub(const(1), al)), subs(h_n(n), neg)) == mul(c_n(n, al), h_n(n)))
+        (mul(c_n(n, sub(const(1), al)), subs(h_n(n), neg)) == mul(c_n(n, al), h_n(n)))
         for n in range(0, 13)
     )
 
@@ -442,7 +442,7 @@ def the_second_and_third_averages_are_even_and_odd_in_E_so_the_potential_is_inva
     c2, c3 = var("al"), mul(var("kap"), var("al"))
     pot = add(mul(c2, a2(JL, EL, NV3)), mul(c3, a3(JL, EL, NV3)))
     swapped = subs(pot, {**SIGMA, "kap": scale(var("kap"), -1)})
-    return show(swapped == pot)
+    return (swapped == pot)
 
 
 # ---- 8. The rows of (2) in the frame (k, i, g): U and the rows (inherited from the earlier leaf,
@@ -458,9 +458,9 @@ FLIP = {"u1": scale(U1, -1), "u2": scale(U2, -1), "w": scale(W_, -1)}
 @theorem
 def U_is_invariant_and_rows_one_and_two_are_odd_under_the_swap_of_b_and_w():
     return (
-        show(subs(U_POT, FLIP) == U_POT)
-        and show(subs(ROW1, FLIP) == scale(ROW1, -1))
-        and show(subs(ROW2, FLIP) == scale(ROW2, -1))
+        (subs(U_POT, FLIP) == U_POT)
+        and (subs(ROW1, FLIP) == scale(ROW1, -1))
+        and (subs(ROW2, FLIP) == scale(ROW2, -1))
     )
 
 
@@ -469,17 +469,13 @@ def the_rows_are_the_hamilton_equations_of_U_for_the_constant_bracket_of_the_fra
     """With b = p^2 (u1 i + u2 g), J = k, the bracket {E_i, E_g} = -J_k gives {u1, u2} = const,
     D0 u1 = dU/du2, D0 u2 = -dU/du1. ROW1, ROW2 and U_POT are typed in (inherited), not derived here; this only checks that they
     are Hamilton equations of U_POT and that {E3, E2} = -J1."""
-    return show(ROW1 == diff(U_POT, "u2")) and show(ROW2 == scale(diff(U_POT, "u1"), -1)) and show(
-        lp(var("E3"), var("E2")) == scale(var("J1"), -1)
-    )
+    return (ROW1 == diff(U_POT, "u2")) and (ROW2 == scale(diff(U_POT, "u1"), -1)) and (lp(var("E3"), var("E2")) == scale(var("J1"), -1))
 
 
 @theorem
 def the_equilibrium_graph_z_is_minus_w_Y1_over_eight_and_flips_with_w():
     z = scale(mul(W_, Y1), -1 / 8)
-    return show(subs(ROW1, {"u2": z}) == {}) and show(
-        subs(z, {"w": scale(W_, -1)}) == scale(z, -1)
-    )
+    return (subs(ROW1, {"u2": z}) == {}) and (subs(z, {"w": scale(W_, -1)}) == scale(z, -1))
 
 
 # ---- 9. What is not shown.

@@ -133,8 +133,8 @@ def the_bound_is_sharp_at_zero_velocity():
     at_rest = p**2 * (0**2 / 2 - K * xi)
     moving = p**2 * (1**2 / 2 - K * xi)
     return (
-        show(xi * p**2 * R == 1)
-        and show(at_rest == -K / R)
-        and show(moving > -K / R)
-        and show(moving == -1 / 2)
+        (xi * p**2 * R == 1)
+        and (at_rest == -K / R)
+        and (moving > -K / R)
+        and (moving == -1 / 2)
     )

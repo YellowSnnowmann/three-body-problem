@@ -380,9 +380,9 @@ def the_envelope_worked_through_a_concrete_section():
     """A concrete instance: C_rho = 9, m = 9/2, Y = 1/4 gives R_* <= 9 (1/4)^3 = 9/64 < 9/2, and
     y = 1/8 gives 9/512 < 9/2. So S_* = 16 clears the margin exactly, with no root."""
     return (
-        show(exact("9") * exact("1/4") ** 3 == exact("9/64"))
-        and show(exact("9/64") < exact("9/2"))
-        and show(exact("9") * exact("1/8") ** 3 < exact("9/2"))
+        (exact("9") * exact("1/4") ** 3 == exact("9/64"))
+        and (exact("9/64") < exact("9/2"))
+        and (exact("9") * exact("1/8") ** 3 < exact("9/2"))
     )
 
 

@@ -345,7 +345,7 @@ def outcome_one_implies_bounded_motion():
     compact connected level set through x0, confines x0 to that compact set: sup_t R(t) < infinity.
     (A compact level set of a continuous first integral is forward invariant under the map.) Hand
     step: the level set is compact and invariant, so it bounds R; no program check."""
-    return show(0 <= 0) and sorry(
+    return (0 <= 0) and sorry(
         "outcome (1) => bounded: a compact invariant level set of an exact integral bounds the orbit; "
         "elementary (md section 5)"
     )
@@ -357,7 +357,7 @@ def outcome_two_implies_bounded_motion():
     invariant torus with exact frequencies) confines x0: sup_t R(t) < infinity, so by
     b4-m1-margin-positive-01 (the H-free direction) there is a common turn margin u_* = c B_min / D.
     Hand step; no program check."""
-    return show(0 <= 0) and sorry(
+    return (0 <= 0) and sorry(
         "outcome (2) => bounded: a compact invariant set bounds the orbit; then positive-01 gives the "
         "margin (md section 5)"
     )
@@ -369,7 +369,7 @@ def outcome_three_is_the_only_unbounded_one():
     it is exclusive of outcomes (1) and (2), both of which give sup_t R(t) < infinity. So the three
     outcomes cover the two fates and the bounded fate splits into the two certificate shapes.
     Hand step; no program check."""
-    return show(0 <= 0) and sorry(
+    return (0 <= 0) and sorry(
         "outcomes (1),(2) bounded vs (3) unbounded: exhaustive and exclusive by the (ls,li) table "
         "(md section 5)"
     )

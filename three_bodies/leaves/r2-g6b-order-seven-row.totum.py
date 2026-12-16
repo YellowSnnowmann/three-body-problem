@@ -227,14 +227,14 @@ def at_order_seven_exactly_one_row_survives_at_a_zero():
     k 1) of the first pass are removed: R7a by parity, R7b mod p (and its loss form costs 10)."""
     r7a_like = [row for row in rows(7) if row[0] == 1]
     r7b_like = [row for row in rows(7) if row[0] == 2 and row[1] == 1]
-    return show(len(SEVEN) == 1) and show(len(r7a_like) == 0) and show(len(r7b_like) == 0)
+    return (len(SEVEN) == 1) and (len(r7a_like) == 0) and (len(r7b_like) == 0)
 
 
 @theorem
 def the_old_rule_v2_removed_a_live_row():
     """Note 129 sec 3 says 'use loss = 1 for r = 2, L = p, k = 0'.  The first pass removed that row
     for both values of loss.  With loss = 1 it costs exactly 7 and survives."""
-    return show((2, 0, 0, 0, 1, 0, 0) in rows(7))
+    return ((2, 0, 0, 0, 1, 0, 0) in rows(7))
 
 
 # ---- 5. what is not shown ------------------------------------------------------------------

@@ -179,7 +179,7 @@ def the_one_sided_shift_is_not_injective():
     correct object is a semiconjugacy or a two-sided shift."""
     first = (0, 1, 2, 3)
     second = (9, 1, 2, 3)
-    return show(first[1:] == second[1:]) and show(first != second)
+    return (first[1:] == second[1:]) and (first != second)
 
 
 # --- 5. The specialization arithmetic (the transfer to the rational start) --------------------

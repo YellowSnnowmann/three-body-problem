@@ -67,7 +67,7 @@ def hadamard_exponent_is_minus_a_quarter():
 def conjugacy_exponent_is_one_fifth():
     """IX.(1.8): if |Df^{q_n} - 1|_0 = O(q_n^{-delta}) then f is C^{1+eps}-conjugate for
     eps < delta/(1+delta).  With delta = 1/4 this is (1/4)/(1 + 1/4) = 1/5, below 1/4."""
-    return show((1 / 4) / (1 + 1 / 4) == 1 / 5) and show(1 / 5 < 1 / 4) and show(1 / 5 < 1 / 2)
+    return ((1 / 4) / (1 + 1 / 4) == 1 / 5) and (1 / 5 < 1 / 4) and (1 / 5 < 1 / 2)
 
 
 @theorem
@@ -83,9 +83,7 @@ def hadamard_inequality_gives_the_bound():
 def derivative_exponents_combine_to_one_quarter():
     """B.1.3/B.1.4: the exponent of |D^2 f^{q_n}|_0 is 1/2 + eps (IX.2.3) and of
     |f^{q_n} - Id - p_n|_0 is -1 + eps (VIII.2.4); adding and halving gives -1/4 + eps."""
-    e = unknown("e")
-    with given(e >= 0):
-        return show(((-1) + 1 / 2) / 2 == -1 / 4) and show((1 / 2) + 1 / 2 == 1)
+    return (((-1) + 1 / 2) / 2 == -1 / 4) and ((1 / 2) + 1 / 2 == 1)
 
 
 @theorem
@@ -138,7 +136,7 @@ def golden_ratio_satisfies_condition_A():
     """Join J-A: for alpha of constant type the partial quotients a_i are bounded by K, so with
     B = (1+K)^2 every factor (1+a_i)(1+a_{i+1}) <= B and the product of condition A (*) is empty.
     For the golden ratio a_i = 1 and B = 4: (1+1)(1+1) = 4 <= 4."""
-    return show((1 + 1) * (1 + 1) == 4) and show((1 + 1) * (1 + 1) <= 4)
+    return ((1 + 1) * (1 + 1) == 4) and ((1 + 1) * (1 + 1) <= 4)
 
 
 # ------------------------------------------------------- the steps read but not machine-checked

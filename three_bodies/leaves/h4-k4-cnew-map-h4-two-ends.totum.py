@@ -103,8 +103,8 @@ def the_powers_of_xi_in_every_term():
     p^9 xi^4 and rho beta/p^2 has p^7 xi^4. Mean tide 1/R^3 = p^6 xi^3, so Pm/p^2 has p^4 xi^3.
     The O(p^12 xi^3) part of U gives p^10 xi^3. Exponent check only."""
     p_beta, xi_beta = 9, 4
-    return (show(p_beta - 2 == 7) and show(xi_beta == 4)
-            and show(6 - 2 == 4) and show(12 - 2 == 10))
+    return ((p_beta - 2 == 7) and (xi_beta == 4)
+            and (6 - 2 == 4) and (12 - 2 == 10))
 
 
 @theorem
@@ -122,7 +122,7 @@ def the_F_term_is_below_p4_xi3_once_p_is_small():
     free of d. At p = 1/2 and b0 = 1: exp(-8) <= 1/64 = p^6. The same holds for every smaller p, since
     1/p^3 grows faster than 6 log(1/p) (8 >= 6 log 2 at p = 1/2)."""
     p = exact("1/2")
-    return show(exp(-8) <= p**6)
+    return (exp(-8) <= p**6)
 
 
 @theorem
@@ -130,7 +130,7 @@ def from_the_identity_to_A_p4_xi3():
     """The four terms rho beta/p^2, Pm/p^2, S12/p^2, F/p^2 are each at most (C/4) p^4 xi^3 for p <= p_A.
     Summing: |D - (-rho Bp/p^2)| <= A xi^3 with A = C p^4. Exponent check: superseded terms carry extra
     powers of p, so the maximum is the mean tide p^4 xi^3."""
-    return show(min([7, 10]) >= 4) and show(6 >= 4)
+    return (min([7, 10]) >= 4) and (6 >= 4)
 
 
 # ---------------------------------------------------------------- 4. the multipole domination
@@ -195,7 +195,7 @@ def high_end_hit_test_at_the_start():
 @theorem
 def relative_low_end_error_is_free_of_d():
     """At the low end the error p^4 xi^3 against the size xi is p^4 xi^2, no d in it."""
-    return show(3 - 1 == 2)
+    return (3 - 1 == 2)
 
 
 # ---------------------------------------------------------------- 6. no ceiling on s
@@ -217,7 +217,7 @@ def a_ceiling_would_come_from_an_unweighted_p6_reading():
     """Testing at a point with xi of order 1 and an unweighted O(p^6) shift in E or B: p^4 <= d/10, s < 4.
     That ceiling comes from the place of the test, not from Phi."""
     p = 1 / 10**6
-    return show(10 * p**4 <= p**3) and show(not (10 * p**4 <= p**4))
+    return (10 * p**4 <= p**3) and (not (10 * p**4 <= p**4))
 
 
 # ---------------------------------------------------------------- 7. the p^M tube cannot be pulled back
@@ -228,14 +228,14 @@ def the_pM_tube_is_below_any_shift():
     """The change moves the scaled outer variables by at least p^5 (v units). The tube of h44 is radius
     p^M with M > 12, so p^M <= p^13 < p^5 for 0 < p < 1. No physical comparison with the tube is possible."""
     p = 1 / 10**3
-    return show(p**13 < p**5) and show(13 > 12)
+    return (p**13 < p**5) and (13 > 12)
 
 
 @theorem
 def class_C_uses_must_read_the_orbit_in_the_section_chart():
     """h5 Z1, Z2 read "the actual orbit". They must say the orbit is the true orbit written in the
     coordinates of note 183 (1). The physical reading is prohibited by the_pM_tube_is_below_any_shift."""
-    return show(13 - 5 == 8) and show(8 > 0)
+    return (13 - 5 == 8) and (8 > 0)
 
 
 # ---------------------------------------------------------------- joins no program checks

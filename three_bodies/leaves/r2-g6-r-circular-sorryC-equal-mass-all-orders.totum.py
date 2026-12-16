@@ -55,7 +55,7 @@ def the_upper_bound_is_9_for_the_square_and_the_constants_are_right():
 @theorem
 def the_old_constant_three_halves_is_valid_but_below_the_true_minimum():
     """(3/2)^2 = 9/4 < 32/9: the old lower constant is not sharp."""
-    return show(Fraction(9, 4) < Fraction(32, 9))
+    return (Fraction(9, 4) < Fraction(32, 9))
 
 
 @theorem

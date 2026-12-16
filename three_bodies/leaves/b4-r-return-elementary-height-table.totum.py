@@ -284,13 +284,13 @@ def table_v1():
 @theorem
 def final_v1_constant():
     """2 e^{h(V1)} has coefficient 2 * 2^(25/4) = 2^(29/4): 1 + 25/4 = 29/4."""
-    return show(1 + exact("25/4") == exact("29/4"))
+    return (1 + exact("25/4") == exact("29/4"))
 
 
 @theorem
 def final_v2_constant():
     """2 e^{h(V2)} = 2 * 4 = 8, since e^{2 c} = e^{2 log 2} = 4."""
-    return show(2 * 4 == 8)
+    return (2 * 4 == 8)
 
 
 # Denominator positivity: every denominator in the reconstruction is nonzero.

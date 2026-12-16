@@ -77,7 +77,7 @@ def twist_survives_a_small_P():
 @theorem
 def the_square_root_of_five_is_pinned():
     """s = sqrt 5 satisfies 2.236 < s < 2.237 (2.236^2 = 4.999696 < 5 < 5.004169 = 2.237^2)."""
-    return show(exact("2236/1000") ** 2 < 5) and show(exact("2237/1000") ** 2 > 5)
+    return (exact("2236/1000") ** 2 < 5) and (exact("2237/1000") ** 2 > 5)
 
 
 @theorem

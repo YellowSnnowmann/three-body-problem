@@ -50,7 +50,7 @@ def a_constant_shift_has_no_invariant_graph():
 @theorem
 def the_derivative_orders_counted_in_the_maximum():
     """Pairs (i, j) with i, j >= 0 and 1 <= i + j <= 4: 2 + 3 + 4 + 5 = 14 of them (orders 1, 2, 3, 4)."""
-    return show(2 + 3 + 4 + 5 == 14)
+    return (2 + 3 + 4 + 5 == 14)
 
 
 @theorem
@@ -83,7 +83,7 @@ def euler_sum_gives_the_lms_embedding_constant():
     So K = 1 / (12 sqrt 210), the constant LMS print after (3.55). pi^6 cancels; only Euler's value of
     the sum of k^-6 (textbook, not looked up) is used.
     """
-    return show(2 * exact("1/945") / 64 == exact("1") / (144 * 210))
+    return (2 * exact("1/945") / 64 == exact("1") / (144 * 210))
 
 
 @theorem
@@ -94,7 +94,7 @@ def the_sum_of_inverse_sixth_powers_is_below_1_018():
     convex, so k^-6 is at most its mean over [k - 1/2, k + 1/2] (Hermite-Hadamard, textbook).
     """
     tail = exact("2/5") ** 5 / 5
-    return show(tail == exact("32/15625")) and show(1 + exact("1/64") + tail <= exact("1.018"))
+    return (tail == exact("32/15625")) and (1 + exact("1/64") + tail <= exact("1.018"))
 
 
 @theorem
@@ -141,7 +141,7 @@ def the_lift_integer_is_zero():
 @theorem
 def the_threshold_for_the_note_gamma():
     """Gamma = 1/4 (the golden-ratio case of leaf h43): c1 Gamma^2 is 7/8 with LMS's 14, 29/80 with A.2's 5.8."""
-    return show(14 * exact("1/4") ** 2 == exact("7/8")) and show(exact("5.8") * exact("1/4") ** 2 == exact("29/80"))
+    return (14 * exact("1/4") ** 2 == exact("7/8")) and (exact("5.8") * exact("1/4") ** 2 == exact("29/80"))
 
 
 @theorem

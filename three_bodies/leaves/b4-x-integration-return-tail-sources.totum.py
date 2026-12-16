@@ -237,7 +237,7 @@ def positive_product_measure_does_not_give_a_nonempty_fibre():
     and that set may miss any prescribed mass (e.g. every rational mass vector)."""
     E = [(0, 0)]
     fs = fibres(E, 2, 2)
-    return show(4 * len(E) > 0) and show(fs[1] == 0) and show(fs[0] == 1)
+    return (4 * len(E) > 0) and (fs[1] == 0) and (fs[0] == 1)
 
 
 @theorem

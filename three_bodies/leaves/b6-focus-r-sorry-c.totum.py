@@ -160,7 +160,7 @@ def the_oscillation_never_vanishes_in_the_plane():
 @theorem
 def the_old_constant_is_valid_but_not_sharp():
     """(3/2)^2 = 9/4 < 32/9 = (4 sqrt2/3)^2 < 9 = 3^2."""
-    return show(Fraction(9, 4) < Fraction(32, 9)) and show(Fraction(32, 9) < 9)
+    return (Fraction(9, 4) < Fraction(32, 9)) and (Fraction(32, 9) < 9)
 
 
 @theorem
@@ -287,16 +287,16 @@ def a_rate_of_order_minus_six_has_a_tail_of_order_minus_nine_halves():
     second-order quadrupole (R^-3 tidal times R^-3 oscillation) and the Taylor remainder
     both give rate R^-6, so the physical leftover after Z0 is R^-9/2."""
     return (
-        show(-6 + Fraction(3, 2) == Fraction(-9, 2))
-        and show(-3 + -3 == -6)
-        and show(Fraction(9, 2) - 3 == Fraction(3, 2))
+        (-6 + Fraction(3, 2) == Fraction(-9, 2))
+        and (-3 + -3 == -6)
+        and (Fraction(9, 2) - 3 == Fraction(3, 2))
     )
 
 
 @theorem
 def a_remainder_of_order_minus_nine_halves_is_relative_order_minus_three_halves():
     """|Z0| is order R^-3 and bounded below, so O(R^-9/2)/|Z0| = O(R^-3/2)."""
-    return show(Fraction(9, 2) - 3 == Fraction(3, 2)) and show(Fraction(9, 2) > 3)
+    return (Fraction(9, 2) - 3 == Fraction(3, 2)) and (Fraction(9, 2) > 3)
 
 
 @theorem
@@ -313,7 +313,7 @@ def no_fixed_exponent_is_beyond_every_M():
 def the_a_in_correction_is_inside_the_relative_error():
     """a_in/a_inf - 1 = O(R^-3) by (O5), and 3 > 3/2, so the a_in vs a_inf change is inside
     the relative O(R^-3/2) error of the order."""
-    return show(Fraction(3) > Fraction(3, 2)) and show(Fraction(3, 2) < 3)
+    return (Fraction(3) > Fraction(3, 2)) and (Fraction(3, 2) < 3)
 
 
 # =====================================================================================
@@ -444,10 +444,10 @@ def the_unequal_mass_octupole_order_is_five_halves_and_larger_than_r_minus_3():
     """The rate is R^-4; with dt = R^(1/2) dR / sqrt(2K) the tail is R^(-7/2+1) = R^-5/2,
     which is larger than the equal-mass R^-3.  Constant: ((15/16)(2/5))^2/2 = 9/128."""
     return (
-        show(-4 + Fraction(1, 2) == Fraction(-7, 2))
-        and show(Fraction(-7, 2) + 1 == Fraction(-5, 2))
-        and show(Fraction(-5, 2) > -3)
-        and show((Fraction(15, 16) * Fraction(2, 5)) ** 2 / 2 == Fraction(9, 128))
+        (-4 + Fraction(1, 2) == Fraction(-7, 2))
+        and (Fraction(-7, 2) + 1 == Fraction(-5, 2))
+        and (Fraction(-5, 2) > -3)
+        and ((Fraction(15, 16) * Fraction(2, 5)) ** 2 / 2 == Fraction(9, 128))
     )
 
 
@@ -531,7 +531,7 @@ def a_relative_remainder_keeps_the_leading_range():
 @theorem
 def the_two_sharp_constants_are_ordered():
     """4 sqrt2/3 < 3, and both are positive."""
-    return show(Fraction(32, 9) < 9) and show(Fraction(32, 9) > 0) and show(9 > 0)
+    return (Fraction(32, 9) < 9) and (Fraction(32, 9) > 0) and (9 > 0)
 
 
 # Prints:

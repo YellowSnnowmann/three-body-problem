@@ -818,7 +818,7 @@ def three_is_a_sum_of_two_real_squares():
     without integrality: totum's real-arithmetic prover cannot state or prove the rational
     version at all. The integer statement needs a proof rule totum lacks (well-ordering),
     which is the obstruction named in section 2, not a gap of this leaf."""
-    return show(SQRT3 * SQRT3 + 0 * 0 == 3) and show(SQRT3 > 0)
+    return (SQRT3 * SQRT3 + 0 * 0 == 3) and (SQRT3 > 0)
 
 
 @theorem

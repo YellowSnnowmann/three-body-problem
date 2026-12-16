@@ -184,7 +184,7 @@ def the_circular_one_three_shift_is_d4_over_two_S_cubed():
     d4_c = Frac(9, 16)
     C_c = Frac(9, 32)  # C = G mu a^2 K/(4 m), circular 1:3, a = 1
     b6_c = -C_c
-    return show(-2 * b6_c == d4_c) and show(b6_c != 0) and show(d4_c / 2 == Frac(9, 32))
+    return (-2 * b6_c == d4_c) and (b6_c != 0) and (d4_c / 2 == Frac(9, 32))
 
 
 # =============================================================== 6. the circular condition

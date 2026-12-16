@@ -37,11 +37,11 @@ def the_collar_radius_is_delta_over_two():
     displacement = chi
     remaining = delta - displacement
     return (
-        show(K * chi == delta)
-        and show(displacement <= delta / 2)
-        and show(remaining == delta / 2)
-        and show(remaining > 0)
-        and show(delta / 2 < delta)
+        (K * chi == delta)
+        and (displacement <= delta / 2)
+        and (remaining == delta / 2)
+        and (remaining > 0)
+        and (delta / 2 < delta)
     )
 
 
@@ -54,10 +54,10 @@ def the_honest_cauchy_bound_has_the_factor_two():
     chi = Fraction(1, 4)
     radius = delta / 2
     return (
-        show(1 / radius == 2 / delta)
-        and show(2 * chi / delta == 1)
-        and show(chi / delta == Fraction(1, 2))
-        and show(2 * chi / delta == 2 * (chi / delta))
+        (1 / radius == 2 / delta)
+        and (2 * chi / delta == 1)
+        and (chi / delta == Fraction(1, 2))
+        and (2 * chi / delta == 2 * (chi / delta))
     )
 
 
@@ -78,7 +78,7 @@ def the_exponential_bound_survives_the_factor_two():
     e^{a|s|} <= e.  Sample a = 1, s = 1 gives exponent 1; e^{1/2} is below e."""
     a = Fraction(1)
     s = Fraction(1)
-    return show(a * s == 1) and show(exp(Fraction(1, 2)) <= exp(Fraction(1)))
+    return (a * s == 1) and (exp(Fraction(1, 2)) <= exp(Fraction(1)))
 
 
 @theorem
@@ -104,4 +104,4 @@ def the_old_factor_free_radius_does_not_fit():
     the remaining distance, so no disc of radius delta is guaranteed to stay in T."""
     delta = Fraction(1, 2)
     remaining = Fraction(1, 4)
-    return show(remaining < delta) and show(delta - remaining == delta / 2)
+    return (remaining < delta) and (delta - remaining == delta / 2)

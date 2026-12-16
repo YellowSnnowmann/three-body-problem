@@ -208,11 +208,11 @@ def the_endpoint_bases_at_the_exact_sample_d_equals_a_quarter():
     ordering is not an artefact of free variables and the spread is not zero."""
     d = exact("1/4")
     return (
-        show(d > 0)
-        and show(d < 1 / 2)
-        and show(1 - d**2 == exact("15/16"))
-        and show(d * (2 - d) == exact("7/16"))
-        and show((1 - d**2) - d * (2 - d) == exact("1/2"))
-        and show(d * (2 - d) < 1 - d**2)
-        and show(1 - 2 * d == exact("1/2"))
+        (d > 0)
+        and (d < 1 / 2)
+        and (1 - d**2 == exact("15/16"))
+        and (d * (2 - d) == exact("7/16"))
+        and ((1 - d**2) - d * (2 - d) == exact("1/2"))
+        and (d * (2 - d) < 1 - d**2)
+        and (1 - 2 * d == exact("1/2"))
     )

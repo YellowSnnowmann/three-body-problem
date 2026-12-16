@@ -111,7 +111,7 @@ def order_seven_row_is_empty_at_a_zero():
     """With V1 to V5, no row survives at Delta = 7, a = 0. R7a dies by parity (L = p+1),
     R7b by the Legendre drop (two tides, L = p). So every pole coefficient of the a = 0
     order-seven row, Q7(+i) and Q7(-i) included, is zero at every point, U_b or not."""
-    return outer_bracket_rule_v4() and show(survivors(7, alive5) == [])
+    return outer_bracket_rule_v4() and (survivors(7, alive5) == [])
 
 
 @theorem
@@ -119,10 +119,10 @@ def r7a_dies_by_parity_and_r7b_by_the_drop():
     """The two rows of the order-seven leaf are exactly the two V5 removes."""
     r7a, r7b = (1, 1, 0, 1, 1, 0, 0, 0, 0), (2, 1, 0, 0, 1, 0, 0, 0, 0)
     return (
-        show(alive(r7a) and not alive5(r7a))
-        and show(r7a[3] % 2 == 1)
-        and show(alive(r7b) and not alive5(r7b))
-        and show(r7b[0] == 2 and r7b[3] == 0)
+        (alive(r7a) and not alive5(r7a))
+        and (r7a[3] % 2 == 1)
+        and (alive(r7b) and not alive5(r7b))
+        and (r7b[0] == 2 and r7b[3] == 0)
     )
 
 
@@ -149,13 +149,11 @@ SMALL_PRIMES = (7, 11, 13, 17, 19, 23)
 @theorem
 def lucas_congruence_for_legendre_small_primes():
     """P_(p+m) = X^p P_m modulo p for 0 <= m < p, every p <= 23 (finite check, evidence)."""
-    return show(
-        all(
+    return (all(
             legendre_mod(p + m, p) == {d + p: v for d, v in legendre_mod(m, p).items()}
             for p in SMALL_PRIMES
             for m in range(p)
-        )
-    )
+        ))
 
 
 @theorem
@@ -165,13 +163,11 @@ def legendre_drop_small_primes():
     def same_up_to_sign(f, g, p):
         return f == g or f == {d: (-v) % p for d, v in g.items()}
 
-    return show(
-        all(
+    return (all(
             same_up_to_sign(legendre_mod(l, p), legendre_mod(p - 1 - l, p), p)
             for p in SMALL_PRIMES
             for l in range((p + 1) // 2, p)
-        )
-    )
+        ))
 
 
 @theorem
@@ -205,12 +201,12 @@ def a_point_of_u_b_with_nl_equal_nine_over_twenty_five():
     N1, N2, P1, P2sq = exact("4/5"), 0, exact("-9/20"), exact("175/400")
     x, y = n**2 - l**2, 2 * n * l
     return (
-        show(N1**2 + N2**2 + n**2 == 1)
-        and show(P1**2 + P2sq + l**2 == 1)
-        and show(N1 * P1 + n * l == 0)
-        and show(x * N1 + y * N2 == 0)
-        and show(x * N1 - y * N2 == 0)
-        and show(n * l == exact("9/25"))
+        (N1**2 + N2**2 + n**2 == 1)
+        and (P1**2 + P2sq + l**2 == 1)
+        and (N1 * P1 + n * l == 0)
+        and (x * N1 + y * N2 == 0)
+        and (x * N1 - y * N2 == 0)
+        and (n * l == exact("9/25"))
     )
 
 

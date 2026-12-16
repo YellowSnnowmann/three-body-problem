@@ -97,13 +97,13 @@ def C2_kappa_threshold_and_vanishing_umin():
     kap3 = v3 * v3 * (-E3)
     umin3 = (-E3) - 1 / (4 * v3 * v3)
     return (
-        show(kap1 == exact("1") / 4)
-        and show(umin1 == 0)
-        and show(kap2 == exact("1") / 4)
-        and show(umin2 == 0)
-        and show(kap3 == exact("1") / 2)
-        and show(umin3 == exact("1") / 4)
-        and show(umin3 > 0)
+        (kap1 == exact("1") / 4)
+        and (umin1 == 0)
+        and (kap2 == exact("1") / 4)
+        and (umin2 == 0)
+        and (kap3 == exact("1") / 2)
+        and (umin3 == exact("1") / 4)
+        and (umin3 > 0)
     )
 
 
@@ -311,7 +311,7 @@ def C15_known_collar_never_launches():
     trapped orbits are bounded but not M1.  (The bounds r+ <= 5/2, Z_T <= 1 are float evidence; the
     arithmetic is exact.)"""
     rp2, ZT2, S0 = exact("5") / 2, exact("1"), exact("12")
-    return show(rp2**2 + ZT2**2 < S0**2)
+    return (rp2**2 + ZT2**2 < S0**2)
 
 
 # ------------------------------------------------------------------------------------------------

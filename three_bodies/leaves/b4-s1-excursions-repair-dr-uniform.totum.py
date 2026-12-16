@@ -414,10 +414,7 @@ def constants_matched():
 def count_matching():
     """The matched constants are exactly those of Theorem A (270) and Lemma I (3.3): the
     coefficients in CL are 33/5 = 2 * 33/10 (from Lemmas I) and 540 = 2 * 270 (from Theorem A)."""
-    with given(
-        example=[exact("33/5") == 2 * exact("33/10"), 540 == 2 * 270],
-    ):
-        return show(exact("33/5") == 2 * exact("33/10")) and show(540 == 2 * 270)
+    return (exact("33/5") == 2 * exact("33/10")) and (540 == 2 * 270)
 
 
 # ---------------------------------------------------------------------------

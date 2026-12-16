@@ -157,9 +157,7 @@ def bracketing_with_an_ideal_element_returns_an_ideal_element():
     """If G = t^3 a then {G, F} = t^3 * (analytic) for every analytic F, because the coefficient
     on d/dt in the exterior tensor is O(t^2).  Checked as the exponent count
     t^3 * t^2 = t^5 = t^3 * t^2, so the d/dt piece keeps at least a factor t^3."""
-    a, F = (unknown(n) for n in ("a", "F"))
-    with given(example=[a == 0, F == 0]):
-        return show(3 + 2 >= 3)
+    return (3 + 2 >= 3)
 
 
 @theorem

@@ -51,7 +51,7 @@ def the_sandwich_constants_are_what_the_md_says():
     2/343 (the tide) are the c2-m1-a1 values."""
     lower = 1 / 2 - 32 / 343 - 2 / 343
     upper = 1 + 2 / 343
-    return show(lower == 275 / 686) and show(upper == 345 / 343) and show(lower > 0)
+    return (lower == 275 / 686) and (upper == 345 / 343) and (lower > 0)
 
 
 # ================================================================================================

@@ -45,9 +45,9 @@ def the_lagrange_level_of_these_masses_is_rational():
     spin = inertia * omega
     energy = inertia * omega * omega / 2 - sigma / side
     return (
-        show(omega * omega * side ** 3 == M)
-        and show(spin == sigma * s)
-        and show(energy == -sigma / (2 * M * s * s))
+        (omega * omega * side ** 3 == M)
+        and (spin == sigma * s)
+        and (energy == -sigma / (2 * M * s * s))
         and M > 0
         and sigma > 0
     )
@@ -77,7 +77,7 @@ def the_lagrange_circle_sits_inside_the_open_floored_region():
     a = M  # s = 1
     d, S1 = QQ(1), QQ(2)
     eps = min(a - d, S1 - a)
-    return show(d < a) and show(a < S1) and show(eps == QQ(11, 1000)) and eps > 0
+    return (d < a) and (a < S1) and (eps == QQ(11, 1000)) and eps > 0
 
 
 @theorem
@@ -104,7 +104,7 @@ def the_mass_laplacian_of_one_over_inertia_vanishes_in_the_plane():
     In R^n, Lap |x|^{-2} = 2 (4 - n) |x|^{-4}, which vanishes exactly at n = 4."""
     per_body = 2  # a planar position
     com_dim = 3 * per_body - 2  # three bodies, minus the two centre-of-mass translations
-    return show(com_dim == 4) and show(2 * (4 - com_dim) == 0)
+    return (com_dim == 4) and (2 * (4 - com_dim) == 0)
 
 
 @theorem

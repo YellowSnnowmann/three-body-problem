@@ -59,7 +59,7 @@ def rising_factorial_is_nonzero():
             prod = 1
             for t in range(k):
                 prod = prod * (a + t)
-            ok = ok and show(prod >= 1)
+            ok = ok and (prod >= 1)
     return ok
 
 
@@ -184,8 +184,8 @@ def previous_formula_holds_only_if_rho1_equals_rho2():
     def prevval(alpha, rho, g1, g2, aa):
         return -aa * alpha * rho ** (4 * aa - 3) * (g1 - g2) / (g1 ** (aa + 1) * g2 ** (aa + 1))
 
-    equal_data = show(detval(1, 1, 1, 1, 3, 2) == prevval(1, 1, 1, 3, 2))
-    distinct_data = show(detval(1, 1, 2, 1, 3, 2) != prevval(1, 1, 1, 3, 2))
+    equal_data = (detval(1, 1, 1, 1, 3, 2) == prevval(1, 1, 1, 3, 2))
+    distinct_data = (detval(1, 1, 2, 1, 3, 2) != prevval(1, 1, 1, 3, 2))
     return equal_data and distinct_data
 
 
@@ -500,7 +500,7 @@ def orders_at_the_critical_points_are_as_claimed():
     ok = True
     f = r0()
     for k in range(0, 5):
-        ok = ok and show(_rat_order_at_i(f) == -(1 + 2 * k))
+        ok = ok and (_rat_order_at_i(f) == -(1 + 2 * k))
         f = B0(f)
     for a in range(1, 7):
         if a == 1:
@@ -509,11 +509,11 @@ def orders_at_the_critical_points_are_as_claimed():
             expected = 0
         else:
             expected = 2 * a - 4
-        ok = ok and show(_rat_order_at_i(B0(Aa(a))) == expected)
-        ok = ok and show(_rat_order_at_i(Aa(a + 1)) == 2 * a)
-    ok = ok and show(_rat_order_at_i(B0(f3())) == 0)
-    ok = ok and show(_rat_order_at_i(B0(B0(f1()))) == -3)
-    ok = ok and show(_rat_order_at_i(B0(B0(r0()))) == -5)
+        ok = ok and (_rat_order_at_i(B0(Aa(a))) == expected)
+        ok = ok and (_rat_order_at_i(Aa(a + 1)) == 2 * a)
+    ok = ok and (_rat_order_at_i(B0(f3())) == 0)
+    ok = ok and (_rat_order_at_i(B0(B0(f1()))) == -3)
+    ok = ok and (_rat_order_at_i(B0(B0(r0()))) == -5)
     return ok
 
 
@@ -529,7 +529,7 @@ def named_tie_orders_differ_at_the_critical_points():
     B0, _f3, _f1, _r0, Aa, _Ba = _make(R, G)
     ok = True
     for a in range(1, 7):
-        ok = ok and show(_rat_order_at_i(B0(Aa(a))) != _rat_order_at_i(Aa(a + 1)))
+        ok = ok and (_rat_order_at_i(B0(Aa(a))) != _rat_order_at_i(Aa(a + 1)))
     return ok
 
 
@@ -545,8 +545,8 @@ def cross_family_ties_are_separated_by_i_orders():
     R, G = _field(3 * (1 / 5), -2 * (1 / 5))
     B0, f3, f1, _r0, Aa, _Ba = _make(R, G)
     ok = True
-    ok = ok and show(_rat_order_at_i(B0(Aa(3))) != _rat_order_at_i(B0(f3())))
-    ok = ok and show(_rat_order_at_i(B0(Aa(2))) != _rat_order_at_i(B0(B0(f1()))))
+    ok = ok and (_rat_order_at_i(B0(Aa(3))) != _rat_order_at_i(B0(f3())))
+    ok = ok and (_rat_order_at_i(B0(Aa(2))) != _rat_order_at_i(B0(B0(f1()))))
     return ok
 
 
@@ -567,17 +567,17 @@ def u1_orders_and_the_cross_family_ties():
     ok = True
     for x in (u1, u2):
         for a in range(1, 7):
-            ok = ok and show(_rat_order_at(B0(Aa(a)), x) == -(a + 1))
-            ok = ok and show(_rat_order_at(Aa(a + 1), x) == -(a + 1))
-        ok = ok and show(_rat_order_at(B0(f3()), x) == -4)
-        ok = ok and show(_rat_order_at(B0(B0(f1())), x) == -3)
-        ok = ok and show(_rat_order_at(B0(r0()), x) == 0)
-        ok = ok and show(_rat_order_at(B0(B0(r0())), x) == 0)
-        ok = ok and show(_rat_order_at(B0(f1()), x) == -2)
+            ok = ok and (_rat_order_at(B0(Aa(a)), x) == -(a + 1))
+            ok = ok and (_rat_order_at(Aa(a + 1), x) == -(a + 1))
+        ok = ok and (_rat_order_at(B0(f3()), x) == -4)
+        ok = ok and (_rat_order_at(B0(B0(f1())), x) == -3)
+        ok = ok and (_rat_order_at(B0(r0()), x) == 0)
+        ok = ok and (_rat_order_at(B0(B0(r0())), x) == 0)
+        ok = ok and (_rat_order_at(B0(f1()), x) == -2)
     # the identified ties: equal orders, then separated at i (checked above)
-    ok = ok and show(_rat_order_at(B0(Aa(3)), u1) == _rat_order_at(B0(f3()), u1))
-    ok = ok and show(_rat_order_at(B0(Aa(2)), u1) == _rat_order_at(B0(B0(f1())), u1))
-    ok = ok and show(_rat_order_at(B0(Aa(1)), u1) == _rat_order_at(B0(f1()), u1))
+    ok = ok and (_rat_order_at(B0(Aa(3)), u1) == _rat_order_at(B0(f3()), u1))
+    ok = ok and (_rat_order_at(B0(Aa(2)), u1) == _rat_order_at(B0(B0(f1())), u1))
+    ok = ok and (_rat_order_at(B0(Aa(1)), u1) == _rat_order_at(B0(f1()), u1))
     return ok
 
 
@@ -597,17 +597,17 @@ def the_bare_B1_tie_and_the_J_zero_merge():
     u1 = 3
     ok = True
     # orders tie at u1 and at i
-    ok = ok and show(_rat_order_at(B0(f1()), u1) == _rat_order_at(B0(Aa(1)), u1))
-    ok = ok and show(_rat_order_at_i(B0(f1())) == _rat_order_at_i(B0(Aa(1))))
+    ok = ok and (_rat_order_at(B0(f1()), u1) == _rat_order_at(B0(Aa(1)), u1))
+    ok = ok and (_rat_order_at_i(B0(f1())) == _rat_order_at_i(B0(Aa(1))))
     # leading-coefficient ratio: R(u1) at u1, 2 at i
-    ok = ok and show(_leading_at(B0(f1()), u1) / _leading_at(B0(Aa(1)), u1) == _peval(R[0], u1))
-    ok = ok and show(_peval(R[0], u1) == 10)
-    ok = ok and show(_gdiv(_leading_at_i(B0(f1())), _leading_at_i(B0(Aa(1)))) == (2, 0))
+    ok = ok and (_leading_at(B0(f1()), u1) / _leading_at(B0(Aa(1)), u1) == _peval(R[0], u1))
+    ok = ok and (_peval(R[0], u1) == 10)
+    ok = ok and (_gdiv(_leading_at_i(B0(f1())), _leading_at_i(B0(Aa(1)))) == (2, 0))
     # the J = 0 merge: B_1 - 2 B0(A_1) is the zero rational function
     R0, G0 = _field(3 * (1 / 5), 0)
     B00, _f30, f10, _r00, Aa0, _Ba0 = _make(R0, G0)
     difference = _rsub(B00(f10()), _rmul(({0: 2}, _ONE), B00(Aa0(1))))
-    ok = ok and show(_is_zero_rational_function(difference))
+    ok = ok and (_is_zero_rational_function(difference))
     return ok
 
 
@@ -625,11 +625,11 @@ def survivor_family_is_independent_mod_constants():
         fam = [B0(f3()), B0(B0(f1())), B0(B0(r0()))]
         for a in range(1, a_max + 1):
             fam.append(B0(Aa(a)))
-        ok = ok and show(_nullity_mod_constants(fam) == 0)
+        ok = ok and (_nullity_mod_constants(fam) == 0)
     with_base = [B0(f3()), B0(B0(f1())), B0(B0(r0()))]
     with_base += [B0(Aa(a)) for a in range(1, 7)]
     with_base += [Aa(a) for a in range(1, 7)] + [r0()]
-    ok = ok and show(_nullity_mod_constants(with_base) == 0)
+    ok = ok and (_nullity_mod_constants(with_base) == 0)
     return ok
 
 
@@ -647,7 +647,7 @@ def full_survivor_family_is_independent():
     fam += [Aa(a) for a in range(1, 7)]
     fam += [r0()]
     fam += [B0(Ba(a)) for a in range(1, 5)]
-    return show(_nullity_mod_constants(fam) == 0)
+    return (_nullity_mod_constants(fam) == 0)
 
 
 @theorem
@@ -663,7 +663,7 @@ def larger_row_form_family_is_dependent():
     fs += [B0(f3()), B0(f1()), B0(r0()), *[B0(Aa(a)) for a in range(1, 6)]]
     fs += [B0(B0(f3())), B0(B0(f1())), B0(B0(r0()))]
     fs += [B0(B0(Aa(a))) for a in range(1, 6)]
-    return show(_nullity_mod_constants(fs) == 2)
+    return (_nullity_mod_constants(fs) == 2)
 
 
 @theorem
@@ -726,8 +726,8 @@ def the_listed_rows_have_e_equal_to_m():
     ]
     ok = True
     for _name, e, m in rows:
-        ok = ok and show(e - m == 0)
-        ok = ok and show((e + m) % 2 == 0)
+        ok = ok and (e - m == 0)
+        ok = ok and ((e + m) % 2 == 0)
     return ok
 
 

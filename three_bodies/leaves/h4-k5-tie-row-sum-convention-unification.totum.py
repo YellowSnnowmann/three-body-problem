@@ -192,7 +192,7 @@ def the_weight_is_sigma_i_to_the_minus_m_on_the_real_B0():
                     ok = ok and _mul(cf, _gpow(_sig_i(1), bp)) == _mul(cmf, _gpow(_sig_i(-1), bm))
                     # ... and real (a sigma-free rational)
                     ok = ok and _is_real(_mul(cf, _gpow(_sig_i(1), bp)))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -210,7 +210,7 @@ def the_signed_derivative_reading_is_a_different_weight():
         wrong_p = _gpow(_g(-1), m)  # signed: sigma^m (sigma i)^(-m) = i^(-m), sigma-free
         wrong_m = _gpow(_g(-1), m)
         ok = ok and wrong_p == wrong_m  # no ratio: the signed reading is sigma-free
-    return show(ok)
+    return (ok)
 
 
 # --- 2. The two conventions agree (section 4) ----------------------------------------------------
@@ -231,7 +231,7 @@ def the_two_conventions_agree_on_every_row():
             signed_time = _mul(_weight(1, m), _gpow(_g(s), m))  # i^(-m) * sigma^m
             ok = ok and real_time == signed_time
             ok = ok and _inv(_gpow(_g(s), m)) == _gpow(_g(s), m)  # sigma^(-m) = sigma^m
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -255,7 +255,7 @@ def the_radial_pair_sum_in_both_conventions():
                     ok = ok and pair == _scale(2, _mul(_mul(kappa, f), _weight(1, m)))
                 else:
                     ok = ok and _is_zero(pair)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -281,7 +281,7 @@ def the_model_scalar_difference_is_i_times_the_real_pair_sum():
         ok = ok and diff[0] == 0 and _is_real(pair_sum)  # purely imaginary
         ok = ok and _is_zero(_add(cp, cm))  # c_+ + c_- = 0
         ok = ok and (_is_zero(diff) == (a == 0))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -305,7 +305,7 @@ def the_model_coefficient_is_the_m_one_weight_not_the_contributing_coefficient()
     for m in (1, 3, 5):
         d = _Dn(even_series, m)
         ok = ok and _is_zero(d.get(0, _g(0)))
-    return show(ok)
+    return (ok)
 
 
 # --- 3. The three factors tie on Sigma, and (TIE) (join SIG) -------------------------------------
@@ -323,7 +323,7 @@ def signed_inner_factor_ties_exactly_when_D_vanishes():
                 hp = _g(Frac(r - ac, 2), Frac(-d, 2))
                 hm = _g(Frac(r - ac, 2), Frac(d, 2))
                 ok = ok and ((hp == hm and _is_real(hp)) == (d == 0))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -336,7 +336,7 @@ def signed_eccentricity_factor_ties_exactly_at_an_apsis():
             plus = _g(e1, -e2)
             minus = _g(e1, e2)
             ok = ok and ((plus == minus and _is_real(plus)) == (e2 == 0))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -350,7 +350,7 @@ def outer_projection_ties_exactly_when_N2_vanishes():
             plus = _g(Frac(e1, 2), Frac(-e2, 2))
             minus = _g(Frac(e1, 2), Frac(e2, 2))
             ok = ok and ((plus == minus and _is_real(plus)) == (e2 == 0))
-    return show(ok)
+    return (ok)
 
 
 def _signed_factors(r, ac, d, e1, e2, ee1, e2p):
@@ -398,7 +398,7 @@ def row_scalar_is_real_and_equal_on_sigma():
                                 kp = _row_scalar_monomial(plus, a, b, c, 3)
                                 km = _row_scalar_monomial(minus, a, b, c, 3)
                                 ok = ok and kp == km and _is_real(kp)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -417,7 +417,7 @@ def each_signed_factor_is_needed_for_the_tie():
                     kp = _row_scalar_monomial(plus, 1, 1, 1, 3)
                     km = _row_scalar_monomial(minus, 1, 1, 1, 3)
                     ok = ok and not (kp == km and _is_real(kp))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -438,7 +438,7 @@ def the_row_scalar_has_no_residual_sigma_odd_factor():
     for e in range(9):
         for s in (1, -1):
             ok = ok and _inv(_gpow(_g(s), e)) == _gpow(_g(s), e)  # sigma^(-e) = sigma^e
-    return show(ok)
+    return (ok)
 
 
 # --- 4. The count: the tie parity, and the raw-count non-invariant -------------------------------
@@ -493,7 +493,7 @@ def tie_parity_is_even_for_every_listed_row():
             ok = ok and (e + m + mu) % 2 == 0
             # negative control: the neighbouring parity cancels, so the parity decides it
             ok = ok and _is_zero(_pair_sum(e + 1, m, mu, kappa, fval))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -509,7 +509,7 @@ def the_raw_count_is_not_the_invariant():
                 g_row = 1 + (-1) ** (e + m)  # mu = 0
                 v_row = 1 - (-1) ** (e + m)  # mu = 1
                 ok = ok and g_row == 0 and v_row == 2
-    return show(ok)
+    return (ok)
 
 
 # --- 5. The cancel branch and its consequences ---------------------------------------------------
@@ -535,7 +535,7 @@ def order_six_pole_doubling_vs_cancelling_on_sigma():
                 ok = ok and diff_col == _g(0, 16 * a * n * ll)  # 16 i A n l
                 if ll == 0 or n == 0:
                     ok = ok and _is_zero(diff_col)  # dies on Sigma
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -551,7 +551,7 @@ def n1_zero_and_wieferich_scale_the_real_signal():
             ok = ok and _is_real(kappa) and _is_real(_add(kappa, kappa))
             diff = _sub(_mul(_sig_i(1), kappa), _mul(_sig_i(-1), kappa))
             ok = ok and diff == _mul(_sig_i(1), _add(kappa, kappa)) and diff[0] == 0
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -579,7 +579,7 @@ def degenerate_launches_use_only_the_sigma_conditions():
                     jp = _row_scalar_monomial(bp, 1, 1, 1, 3)
                     jm = _row_scalar_monomial(bm, 1, 1, 1, 3)
                     ok = ok and not (jp == jm and _is_real(jp))
-    return show(ok)
+    return (ok)
 
 
 # --- 6. The joins that are not shown here --------------------------------------------------------

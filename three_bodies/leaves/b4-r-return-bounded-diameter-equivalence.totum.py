@@ -273,7 +273,7 @@ def the_upper_sandwich_holds_at_every_far_time():
 @theorem
 def the_turn_sandwich_constant_is_positive():
     """8/9 - 1/4 = 23/36, and 23/36 > 0."""
-    return show(8 / 9 - 1 / 4 == 23 / 36) and show(23 / 36 > 0)
+    return (8 / 9 - 1 / 4 == 23 / 36) and (23 / 36 > 0)
 
 
 @theorem

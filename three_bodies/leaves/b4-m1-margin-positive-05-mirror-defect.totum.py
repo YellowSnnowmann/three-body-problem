@@ -51,10 +51,10 @@ def T1_leg_drift_is_the_coboundary_at_order_minus_three():
     residual_1 = eps + delta
     residual_2 = 2 * eps + Texp
     return (
-        show(residual_1 == exact("-9/2"))
-        and show(residual_2 == exact("-9/2"))
-        and show(eps + Texp == delta)  # eps * T = delta, the adiabatic identity
-        and show(exact("-9/2") < eps)  # the residual is smaller than the first-order drift
+        (residual_1 == exact("-9/2"))
+        and (residual_2 == exact("-9/2"))
+        and (eps + Texp == delta)  # eps * T = delta, the adiabatic identity
+        and (exact("-9/2") < eps)  # the residual is smaller than the first-order drift
     )
 
 
@@ -159,7 +159,7 @@ def T8_pendulum_amplitude_and_period_scale():
     DB = exact("-3/2") - exact("-1/2")
     # B*D exponent: (-1/2) + (-3/2) = -2 ; sqrt ~ S^-1 ; period ~ S
     BD = exact("-1/2") + exact("-3/2")
-    return show(DB == -1) and show(DB / 2 == exact("-1/2")) and show(BD == -2)
+    return (DB == -1) and (DB / 2 == exact("-1/2")) and (BD == -2)
 
 
 # ---------------------------------------------------------------- 7. the wall model reaches e = 1 (T9)
@@ -196,7 +196,7 @@ def T11_conditional_confinement_arithmetic():
     G9 = exact("-9/2")  # the telescoped residual
     Gh = exact("-1/2")  # the pendulum amplitude
     # for S large the sum is dominated by the S^-1/2 term; -1/2 > -3 > -9/2, so the floor is positive
-    return show(Gh > G3) and show(G3 > G9)
+    return (Gh > G3) and (G3 > G9)
 
 
 @theorem

@@ -265,7 +265,7 @@ def legendre_series_gives_the_multipoles():
         _mul(_scale(_add(_scale(_pow(x, 2), 3), _const(-1)), Fraction(1, 2)), _pow(u, 2)),
         _mul(_scale(_add(_scale(_pow(x, 3), 5), _scale(x, -3)), Fraction(1, 2)), _pow(u, 3)),
     )
-    return show(_same(series, want))
+    return (_same(series, want))
 
 
 @theorem
@@ -283,13 +283,11 @@ def the_two_inner_masses_enter_through_nu_and_delta():
     def weight(k):
         return _add(_mul(a, _pow(_scale(b, -1), k)), _mul(b, _pow(a, k)))
 
-    return show(
-        _same(weight(0), one)
+    return (_same(weight(0), one)
         and _same(weight(1), {})
         and _same(weight(2), nu)
         and _same(weight(3), _mul(nu, delta))
-        and _same(weight(4), _mul(nu, _add(one, _scale(nu, -3))))
-    )
+        and _same(weight(4), _mul(nu, _add(one, _scale(nu, -3)))))
 
 
 @theorem
@@ -322,12 +320,10 @@ def the_inner_average_of_the_quadrupole_is_linear_in_b():
         {},
         _scale(_mul(n2, n1), Fraction(3, 2)),
     ]
-    return show(
-        _same(QUAD_E[0], _unit_circle_reduce(want_i))
+    return (_same(QUAD_E[0], _unit_circle_reduce(want_i))
         and _same(QUAD_E[1], _unit_circle_reduce(want_k))
         and _same(QUAD_E[2], _unit_circle_reduce(want_g))
-        and all(_same(QUAD_S[j], _unit_circle_reduce(want_s[j])) for j in range(3))
-    )
+        and all(_same(QUAD_S[j], _unit_circle_reduce(want_s[j])) for j in range(3)))
 
 
 @theorem
@@ -340,12 +336,10 @@ def the_inner_average_of_the_octupole_does_not_need_b():
     common = _sum(_scale(_pow(n1, 2), 5), _scale(_pow(n3, 2), 5), _const(-4))
     want_i = _scale(_mul(n3, common), Fraction(-15, 16))
     want_g = _scale(_mul(n1, common), Fraction(15, 16))
-    return show(
-        _same(OCT_E[0], _unit_circle_reduce(want_i))
+    return (_same(OCT_E[0], _unit_circle_reduce(want_i))
         and OCT_E[1] == {}
         and _same(OCT_E[2], _unit_circle_reduce(want_g))
-        and all(comp == {} for comp in OCT_S)
-    )
+        and all(comp == {} for comp in OCT_S))
 
 
 # The outer revolution. N = x f + y g, with f = l k - cc i and cc = k.m, so that in the
@@ -380,7 +374,7 @@ def one_revolution_turns_b_by_the_two_two_by_two_rates():
     rate_g = _rate_of(QUAD_E[2], W, QUAD_FACTOR)
     want_i = _times(_const(2), _add(one, _scale(_pow(cc, 2), Fraction(-1, 2))), bg)
     want_g = _times(_add(_const(3), _scale(_pow(cc, 2), -4)), bi)
-    return show(_same(rate_i, want_i) and _same(rate_g, want_g))
+    return (_same(rate_i, want_i) and _same(rate_g, want_g))
 
 
 @theorem
@@ -388,7 +382,7 @@ def at_the_quadrupole_level_the_rows_are_two_and_three():
     """At cc = 0 the b_i rate is 2 b_g and the b_g rate is 3 b_i. These are the 2 and 3 of (2)."""
     rate_i = _subst(_rate_of(QUAD_E[0], W, QUAD_FACTOR), {"cc": {}})
     rate_g = _subst(_rate_of(QUAD_E[2], W, QUAD_FACTOR), {"cc": {}})
-    return show(_same(rate_i, _scale(bg, 2)) and _same(rate_g, _scale(bi, 3)))
+    return (_same(rate_i, _scale(bg, 2)) and _same(rate_g, _scale(bi, 3)))
 
 
 @theorem
@@ -400,7 +394,7 @@ def the_octupole_forcing_is_five_sixteenths_delta_Y():
     w = _scale(delta, Fraction(5, 4))
     rate_i = _subst(_rate_of(OCT_E[0], _pow(W, 2), OCT_FACTOR), {"cc": {}})
     rate_g = _subst(_rate_of(OCT_E[2], _pow(W, 2), OCT_FACTOR), {"cc": {}})
-    return show(_same(_mul(delta, rate_i), _scale(_times(w, Y), Fraction(1, 4))) and rate_g == {})
+    return (_same(_mul(delta, rate_i), _scale(_times(w, Y), Fraction(1, 4))) and rate_g == {})
 
 
 @theorem
@@ -415,7 +409,7 @@ def the_octupole_forcing_of_the_second_row_is_of_order_cc():
     rate_g = _rate_of(OCT_E[2], _pow(W, 2), OCT_FACTOR)
     linear = {m: co for m, co in rate_g.items() if dict(m).get("cc", 0) == 1}
     want = _scale(_times(w, cc, X), Fraction(11, 4))
-    return show(_same(_mul(delta, linear), want))
+    return (_same(_mul(delta, linear), want))
 
 
 @theorem
@@ -428,7 +422,7 @@ def the_frame_does_not_turn_at_the_leading_order():
     """
     rate = [_rate_of(QUAD_S[j], W, QUAD_FACTOR) for j in range(3)]
     want_g = _scale(_mul(cc, _var("l")), -1)
-    return show(rate[0] == {} and rate[1] == {} and _same(rate[2], want_g))
+    return (rate[0] == {} and rate[1] == {} and _same(rate[2], want_g))
 
 
 @theorem
@@ -437,11 +431,9 @@ def the_signs_of_the_frame_at_cc_zero():
     i_vec = [one, {}, {}]
     k_vec = [{}, one, {}]
     g_vec = [{}, {}, one]
-    return show(
-        all(_same(a, b) for a, b in zip(_cross(k_vec, i_vec), _vec_scale(g_vec, _const(-1))))
+    return (all(_same(a, b) for a, b in zip(_cross(k_vec, i_vec), _vec_scale(g_vec, _const(-1))))
         and all(_same(a, b) for a, b in zip(_cross(k_vec, g_vec), i_vec))
-        and all(_same(a, b) for a, b in zip(_cross(i_vec, g_vec), _vec_scale(k_vec, _const(-1))))
-    )
+        and all(_same(a, b) for a, b in zip(_cross(i_vec, g_vec), _vec_scale(k_vec, _const(-1)))))
 
 
 @theorem
@@ -455,7 +447,7 @@ def the_fast_part_has_roots_sqrt_6_and_the_stated_equilibrium():
     u1, u2 = {}, _scale(_mul(w, Yv), Fraction(-1, 8))
     first = _add(_scale(u2, 2), _scale(_mul(w, Yv), Fraction(1, 4)))
     second = _scale(u1, 3)
-    return show(_same(char, _add(_pow(t, 2), _const(-6))) and first == {} and second == {})
+    return (_same(char, _add(_pow(t, 2), _const(-6))) and first == {} and second == {})
 
 
 @theorem

@@ -112,12 +112,12 @@ def the_twist_constants_in_the_scaled_band():
         c.append(c[-1] * (exact("3/2") + k))
     S = sum(c[k] / 2**k for k in range(6))
     return (
-        show(5**5 < 56**2)
-        and show(exact("3/2") / 56 == exact("3/112"))
-        and show(exact("28/10") ** 2 < 8)
-        and show(S == exact("18607/1024"))
-        and show(S * exact("5/14") == exact("93035/14336"))
-        and show(exact("93035/14336") < exact("13/2"))
+        (5**5 < 56**2)
+        and (exact("3/2") / 56 == exact("3/112"))
+        and (exact("28/10") ** 2 < 8)
+        and (S == exact("18607/1024"))
+        and (S * exact("5/14") == exact("93035/14336"))
+        and (exact("93035/14336") < exact("13/2"))
     )
 
 
@@ -160,7 +160,7 @@ def composition_constants_recursion_a_k():
     A = [exact(1)]
     for k in range(1, 5):
         A.append(1 + 2 ** (k - 1) * A[-1])
-    return show(A[1] == 2) and show(A[2] == 5) and show(A[3] == 21) and show(A[4] == 169)
+    return (A[1] == 2) and (A[2] == 5) and (A[3] == 21) and (A[4] == 169)
 
 
 @theorem
@@ -190,9 +190,7 @@ def inverse_recursion_d_k():
 def the_split_constants_are_explicit_and_d_free():
     """A1 = 169 (1+D1)^4 * 16 * (M/mu) and A2 = 169 (1+D2)^4 * 32 * (1+M/mu) are explicit polynomials in
     (M^, 1/mu^, D1, D2), free of p and d. Check the structural factors: A_4 = 169, Leibniz 2^4 = 16, 2^5 = 32."""
-    D1, D2, M, mu = (unknown(n) for n in ("D1", "D2", "M", "mu"))
-    with given(D1 >= 0, D2 >= 0, M > 0, mu > 0):
-        return show(169 == 169) and show(2**4 == 16) and show(2**5 == 32)
+    return (169 == 169) and (2**4 == 16) and (2**5 == 32)
 
 
 # ---------------------------------------------------------------- E. The two exact derivative identities
@@ -242,7 +240,7 @@ def the_split_budget_gives_the_herman_threshold_at_five_sixteenths():
 @theorem
 def the_two_budgets_are_equal():
     """The task asks for two equal budgets: A1 t4 <= 5/32 and A2 (tl + be) <= (5/32) nu. 5/32 + 5/32 = 5/16."""
-    return show(exact("5/32") + exact("5/32") == exact("5/16"))
+    return (exact("5/32") + exact("5/32") == exact("5/16"))
 
 
 # ---------------------------------------------------------------- G. Zero flux -> a zero on every circle

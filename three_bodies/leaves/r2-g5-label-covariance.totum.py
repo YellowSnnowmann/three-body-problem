@@ -174,11 +174,11 @@ def _flip(poly):
 def the_reversal_of_the_pericentre_fixes_r_and_q2_q4_and_negates_q3():
     """The substitution (e, c) -> (-e, -c): q.N -> -q.N, r -> r, so n = 2, 4 even and n = 3 odd."""
     return (
-        show(_flip(KQN) == _kscale(KQN, -1))
-        and show(_flip(KR) == KR)
-        and show(_flip(KQ2) == KQ2)
-        and show(_flip(KQ3) == _kscale(KQ3, -1))
-        and show(_flip(KQ4) == KQ4)
+        (_flip(KQN) == _kscale(KQN, -1))
+        and (_flip(KR) == KR)
+        and (_flip(KQ2) == KQ2)
+        and (_flip(KQ3) == _kscale(KQ3, -1))
+        and (_flip(KQ4) == KQ4)
     )
 
 
@@ -203,9 +203,9 @@ def the_kepler_means_have_the_parity_in_e_that_the_potentials_need():
     """The exact means (h24) are even in e for n = 2, 4 and odd in e for n = 3."""
     m2, m3, m4 = _kepler_mean(KQ2), _kepler_mean(KQ3), _kepler_mean(KQ4)
     return (
-        show(all(e % 2 == 0 for (e, y) in m2))
-        and show(all(e % 2 == 1 for (e, y) in m3))
-        and show(all(e % 2 == 0 for (e, y) in m4))
+        (all(e % 2 == 0 for (e, y) in m2))
+        and (all(e % 2 == 1 for (e, y) in m3))
+        and (all(e % 2 == 0 for (e, y) in m4))
     )
 
 
@@ -290,7 +290,7 @@ def with_opposite_signs_lambda_could_be_negative():
     """If s_row s_pot = -1 the coefficient is (15 - 35 nu - w^2)/32, which is negative at w^2 = 25."""
     nu = exact("1/4")
     w2 = 25
-    return show((15 - 35 * nu - w2) / 32 < 0) and show((15 - 35 * nu + w2) / 32 > 0)
+    return ((15 - 35 * nu - w2) / 32 < 0) and ((15 - 35 * nu + w2) / 32 > 0)
 
 
 @theorem

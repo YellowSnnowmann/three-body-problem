@@ -21,4 +21,4 @@ def g1946_the_two_curves_and_the_region_between_lie_in_the_chart():
 
     The first is 2 - 1 = 1; the second is -1 + 2 = 1. Both are exact whole-number arithmetic.
     """
-    return show(2 - 1 == 1) and show(-1 - (-2) == 1)
+    return (2 - 1 == 1) and (-1 - (-2) == 1)

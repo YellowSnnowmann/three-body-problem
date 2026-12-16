@@ -93,7 +93,7 @@ def order_ten_function_on_u_b():
 def order_ten_leading_coefficient():
     """At R = 0 the factor (R-1)(R-2)^2 equals -4, so the R^-9 coefficient of the U_b function is
     1680 * (-4) / 64 = -105 times N1 n^4 (after dividing by N1)."""
-    return show(1680 * (-4) / 64 == -105)
+    return (1680 * (-4) / 64 == -105)
 
 
 # ---- B. Q10 is nonzero on all of U_b -----------------------------------------------------------
@@ -125,7 +125,7 @@ def mass_moment_nonzero_example():
     = (3/5)(2/5)(1/5)(13/25) is nonzero, so the order-ten fixed scalar is nonzero for this ratio
     (off the finitely many excluded primes)."""
     a, g = 3 / 5, 2 / 5
-    return show(a * g * (a**2 - g**2) * (a**2 + g**2) != 0)
+    return (a * g * (a**2 - g**2) * (a**2 + g**2) != 0)
 
 
 @theorem
@@ -133,7 +133,7 @@ def double_tide_pole_below_ten():
     """The rivals of the top pole sit strictly below it.  The single tide has pole 9; the b = 1,
     d = 1 fixed rows have pole at most 8 (J7 sec 8); R7c has pole 4 and O7 has pole 5 (J7 sec 7).
     So 9 is above every rival: 8 < 9, 5 < 9, 4 < 9."""
-    return show(8 < 9) and show(5 < 9) and show(4 < 9)
+    return (8 < 9) and (5 < 9) and (4 < 9)
 
 
 # ---- C. the rescaled descent coordinate is bounded ---------------------------------------------
@@ -151,7 +151,7 @@ def rescaled_coordinate_is_bounded():
 def height_scaling_concrete():
     """Note 125 has S = s^(-2).  For s = 1/2, S = 4 and S^(-1) = 1/4 = s^2; a height exponent c
     in S-units becomes 2c in s-units.  So eps = 2 c_H."""
-    return show((4) ** -1 == (1 / 2) ** 2) and show((1 / 4) ** -1 == 2**2)
+    return ((4) ** -1 == (1 / 2) ** 2) and ((1 / 4) ** -1 == 2**2)
 
 
 @theorem
@@ -170,10 +170,10 @@ def toy_tie_for_reciprocal():
     One division by s^2 costs one w, so eps * gamma = 2 * (1/2) = 1 and the net exponent is zero.
     This is why (R2) fails when the reciprocal sits inside the series; by J-Rec it does not."""
     return (
-        show((1 / 2) ** 2 == 1 / 4)
-        and show((1 / 4) * 4 == 1)
-        and show((1 / 2) ** 2 * 4 == 1)
-        and show(2 * (1 / 2) == 1)
+        ((1 / 2) ** 2 == 1 / 4)
+        and ((1 / 4) * 4 == 1)
+        and ((1 / 2) ** 2 * 4 == 1)
+        and (2 * (1 / 2) == 1)
     )
 
 
@@ -192,7 +192,7 @@ def level_shift_order_ten():
 def pole_order_ordering():
     """At u = +-i the order-ten pole (9) is above the order-seven O7 pole (5), which is above
     R7c's pole (4)."""
-    return show(9 > 5) and show(5 > 4)
+    return (9 > 5) and (5 > 4)
 
 
 # ---- E. what is not shown ----------------------------------------------------------------------

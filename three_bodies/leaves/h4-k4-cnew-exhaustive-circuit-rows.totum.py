@@ -156,14 +156,14 @@ def the_frozen_torque_mean_vanishes():
     """mean(x y W) = 0 for every X, Y1 (odd powers of x or y). This is why the
     leading p^3 of dC/dtheta has zero circuit mean, so D0 C is one p smaller."""
     X, Y = unknown("X"), unknown("Y")
-    return show(_mean(_mul({(1, 1): 1}, _W(X, Y))) == 0)
+    return (_mean(_mul({(1, 1): 1}, _W(X, Y))) == 0)
 
 
 @theorem
 def the_second_moment_is_a_half():
     """mean(W x^2) = 1/2 for every X, Y1 (only the constant term x^2 survives)."""
     X, Y = unknown("X"), unknown("Y")
-    return show(_mean(_mul(_W(X, Y), {(2, 0): 1})) == 1 / 2)
+    return (_mean(_mul(_W(X, Y), {(2, 0): 1})) == 1 / 2)
 
 
 @theorem
@@ -179,7 +179,7 @@ def the_odd_integrand_x_cubed_y_does_not_survive():
     """mean(x^3 y) = mean(x^5 y) = 0 (odd in y). The v-part of 1/(1-Omega) enters
     dC/dtheta as a constant multiple of W_frozen x^3 y, whose frozen mean vanishes:
     so the Omega weight contributes nothing to the p^5 v coefficient."""
-    return show(_mean({(3, 1): 1}) == 0) and show(_mean({(5, 1): 1}) == 0)
+    return (_mean({(3, 1): 1}) == 0) and (_mean({(5, 1): 1}) == 0)
 
 
 # ---- 3. The p^4 coefficient T.
@@ -324,7 +324,7 @@ def nu_over_sigma_is_two_gamma_over_sqrt_K():
 def Theta_is_not_identically_zero():
     """At X = 0, Y1 = 1/2 the bracket 3X/8 - 1/4 is -1/8, so Theta is not zero on the band.
     Hence row 4 is not uniform in v: the O(p) error grows linearly with the bound V on |v|."""
-    return show((3 * 0 / 8 - 1 / 4) * (1 / 2) == -1 / 8)
+    return ((3 * 0 / 8 - 1 / 4) * (1 / 2) == -1 / 8)
 
 
 # ---- 5. Exhaustion bookkeeping: relative orders and the two coarse rates.

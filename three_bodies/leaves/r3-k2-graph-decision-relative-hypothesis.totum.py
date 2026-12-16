@@ -136,7 +136,7 @@ def the_signed_area_bounds_the_mean_displacement():
 def the_mean_distance_to_a_point_of_the_circle_is_a_quarter():
     """int_0^1 min(x, 1 - x) dx = 2 * (area of a triangle with legs 1/2) = 2 * (1/2)(1/2)(1/2) = 1/4.
     So |f(x) - mean f| <= int |f(x) - f(y)| dy <= L/4 for a 1-periodic f with |f'| <= L."""
-    return show(2 * (1 / 2) * (1 / 2) * (1 / 2) == 1 / 4)
+    return (2 * (1 / 2) * (1 / 2) * (1 / 2) == 1 / 4)
 
 
 @theorem
@@ -272,7 +272,7 @@ def the_twelve_is_not_necessary():
     """omega0 = 100 j, e2 = 1/600 constant, e1 = 0: phi = 1/6 <= 1/4 and D phi = 0, so (c) holds,
     yet sup|e2| = 1/600 > 1/(12 M) = 1/1200."""
     return (
-        show(100 * (1 / 600) == 1 / 6) and show(1 / 6 <= 1 / 4) and show(1 / 600 > 1 / (12 * 100))
+        (100 * (1 / 600) == 1 / 6) and (1 / 6 <= 1 / 4) and (1 / 600 > 1 / (12 * 100))
     )
 
 

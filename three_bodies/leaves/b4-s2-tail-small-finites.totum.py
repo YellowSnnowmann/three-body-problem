@@ -333,13 +333,13 @@ def a_margin_can_stay_positive_with_losses_that_do_not_sum():
     a0, a1, a2, a3, a4 = exact("3/2"), exact("1/2"), exact("3/2"), exact("1/2"), exact("3/2")
     c0, c1, c2, c3 = a0 - a1, a1 - a2, a2 - a3, a3 - a4
     return (
-        show(c0 == 1)
-        and show(c1 == -1)
-        and show(c2 == 1)
-        and show(c3 == -1)
-        and show(c0 - c1 + c2 - c3 == 4)  # sum of |c_k| = 4 = N
-        and show(a0 - (c0 + c1 + c2 + c3) == a4)  # partial sum of c_k is 0 after 4 steps
-        and show(a1 == exact("1/2"))
+        (c0 == 1)
+        and (c1 == -1)
+        and (c2 == 1)
+        and (c3 == -1)
+        and (c0 - c1 + c2 - c3 == 4)  # sum of |c_k| = 4 = N
+        and (a0 - (c0 + c1 + c2 + c3) == a4)  # partial sum of c_k is 0 after 4 steps
+        and (a1 == exact("1/2"))
     )
 
 
@@ -365,13 +365,13 @@ def an_exact_state_with_zero_margin_and_a_wide_enough_floor():
     Ee = T - U
     E_P = (1 / 2) * (1 / 2) * 1 - 1 / 1  # pair (1,2): (1/2) n |w|^2 - m1 m2 / r = 1/4 - 1
     return (
-        show(pxc == 0)
-        and show(pyc == 0)
-        and show(Ee == -3 / 4)
-        and show(E_P == -3 / 4)
-        and show(E_P - Ee == 0)
-        and show(T == 7 / 4)
-        and show(U == 5 / 2)
+        (pxc == 0)
+        and (pyc == 0)
+        and (Ee == -3 / 4)
+        and (E_P == -3 / 4)
+        and (E_P - Ee == 0)
+        and (T == 7 / 4)
+        and (U == 5 / 2)
     )
 
 

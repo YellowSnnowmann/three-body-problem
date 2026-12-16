@@ -20,7 +20,7 @@ def the_exponents_subtract_to_seventeen_and_twenty_seven():
 
     This is the whole-number subtraction of the obligation.
     """
-    return show(59 - 6 - 24 - 12 == 17) and show(69 - 6 - 24 - 12 == 27)
+    return (59 - 6 - 24 - 12 == 17) and (69 - 6 - 24 - 12 == 27)
 
 
 @theorem

@@ -173,7 +173,7 @@ def the_hessian_norm_is_at_most_two_over_r_cubed():
 @theorem
 def the_third_derivative_form_on_the_axis_is_six():
     """T(n,n,n) = 3(1+1+1) - 15 = -6, so |T| attains 6."""
-    return show(3 * (1 + 1 + 1) - 15 == -6)
+    return (3 * (1 + 1 + 1) - 15 == -6)
 
 
 @theorem
@@ -277,8 +277,8 @@ def the_spin_floor_is_four_fifths_of_root_kd():
 @theorem
 def the_slack_numbers_are_consistent():
     """(37/40)^2 < 15/16, and 37/40 - 1/8 = 4/5."""
-    first = show(exact("37/40") ** 2 < exact("15/16"))
-    second = show(exact("37/40") - exact("1/8") == exact("4/5"))
+    first = (exact("37/40") ** 2 < exact("15/16"))
+    second = (exact("37/40") - exact("1/8") == exact("4/5"))
     return first and second
 
 

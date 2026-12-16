@@ -275,7 +275,7 @@ def the_circular_one_three_gap_has_the_rational_lower_bound_nine_over_224():
     must(9 * 9 == 81 and 16 * 2 * 7 == 224)
     must(Q(9, 16) / (2 * 7) == Q(9, 224))
     must(12 < 4**2 and 4 > 0)
-    return show(Q(9, 224) > 0)
+    return (Q(9, 224) > 0)
 
 
 # ====================================== 5. the first rung, its threshold and its zero set
@@ -312,10 +312,10 @@ def the_first_rung_coefficient_has_a_nonempty_zero_set():
     magic = prefactor * (1 - 3 * Q(1, 3))
     pole = prefactor * (1 - 3 * Q(1))
     return (
-        show(prefactor == Q(9, 16))
-        and show(in_plane == Q(9, 16))
-        and show(magic == 0)
-        and show(pole == Q(-9, 8))
+        (prefactor == Q(9, 16))
+        and (in_plane == Q(9, 16))
+        and (magic == 0)
+        and (pole == Q(-9, 8))
     )
 
 
@@ -351,7 +351,7 @@ def the_l5_cancelling_spin_is_irrational():
     must(58**2 < 3456 < 59**2)
     must(squarefree_part(3456) == 6)
     must(is_rational_square(49, 3456) is False)
-    return show(Q(49, 3456) == Q(7) ** 2 / Q(3456))
+    return (Q(49, 3456) == Q(7) ** 2 / Q(3456))
 
 
 # ==================================== 7. the product ansatz, energy, ladder and margins
@@ -366,7 +366,7 @@ def the_circular_product_ansatz_has_a_nonzero_tidal_perturbation():
     val2 = m3**2 * a**2 / rho2**3
     must(rho2 == Q(401, 4))
     must(val2 > 0)
-    return show(val2 > 0)
+    return (val2 > 0)
 
 
 @theorem
@@ -379,7 +379,7 @@ def a_negative_energy_allows_both_a_zero_and_a_positive_asymptotic_speed():
     E_fast = M_in * eps_inf + (M_out / 2) * Q(1) ** 2
     must(E_slow == Q(-2) and E_slow < 0)
     must(E_fast == Q(-1) and E_fast < 0)
-    return show(E_slow < 0 and E_fast < 0)
+    return (E_slow < 0 and E_fast < 0)
 
 
 @theorem
@@ -387,7 +387,7 @@ def an_even_rung_gains_half_a_power_and_no_more():
     """The a-priori denominator of P_N carries S^(N/2) and the rung condition S^((N+1)/2).
     Their quotient is S^(1/2) for every N; the even examples N = 4, 6 are checked.  No rung
     certifies equality; each only excludes."""
-    return show((4 + 1) / 2 - 4 / 2 == 1 / 2) and show((6 + 1) / 2 - 6 / 2 == 1 / 2)
+    return ((4 + 1) / 2 - 4 / 2 == 1 / 2) and ((6 + 1) / 2 - 6 / 2 == 1 / 2)
 
 
 @theorem

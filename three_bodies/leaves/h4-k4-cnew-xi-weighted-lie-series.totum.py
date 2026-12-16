@@ -90,7 +90,7 @@ def the_multipole_series_constant_is_free_of_d():
     is at most 50/49 < 2."""
     ratio = exact("1") / exact("50")
     total = 1 / (1 - ratio)
-    return show(ratio == exact("1/50")) and show(total <= exact("2")) and show(total > 1)
+    return (ratio == exact("1/50")) and (total <= exact("2")) and (total > 1)
 
 
 @theorem
@@ -100,7 +100,7 @@ def the_circular_mean_of_P2_is_a_quarter():
     is generally nonzero, and the mean of the perturbation is -<Psi>: the previous attack's
     "zero inner mean" for D_1 = -rho Psi_osc is false, and the generator must remove the
     oscillation D_1 - A D_1, not D_1."""
-    return show((3 * exact("1/2") - 1) / 2 == exact("1/4")) and show(exact("1/4") > 0)
+    return ((3 * exact("1/2") - 1) / 2 == exact("1/4")) and (exact("1/4") > 0)
 
 
 # ------------------------------------------------------------- G. xi^3 divisibility
@@ -112,7 +112,7 @@ def the_generator_factor_xi_cubed_is_preserved():
     xi^3. d/dYt (xi^3 f) = xi^3 d f/dYt + f d(xi^3)/dYt and d(xi^3)/dYt = 3 xi^2 (-xi^2 N) =
     -3 xi^4 N, so the bracket with rho B keeps xi^3 and the outer derivative carries xi^4."""
     # xi^2 from dxi/dYt has weight 2, squared in d(xi^3) gives 3 + 1 = 4
-    return show(2 + 2 == 4) and show(3 + 1 == 4) and show(min(3, 4) == 3)
+    return (2 + 2 == 4) and (3 + 1 == 4) and (min(3, 4) == 3)
 
 
 @theorem
@@ -121,7 +121,7 @@ def the_prefactor_derivative_also_carries_xi_squared_twice():
     (g depends on Yt only through N, xi with derivatives O(xi), O(xi^2)); the second is
     O(xi^4). So dG/dYt = O(p^s xi^4), and {zeta, G} = (p/rho) O(p^s xi^4) = O(p^{s+1} xi^4).
     Both terms are xi^4; the first attack kept only the first and reached the same order."""
-    return show(3 + 1 == 4) and show(4 == 4) and show(3 + 1 + 1 == 5)
+    return (3 + 1 == 4) and (4 == 4) and (3 + 1 + 1 == 5)
 
 
 # ------------------------------------------------------------- W. bracket and displacement
@@ -131,7 +131,7 @@ def the_prefactor_derivative_also_carries_xi_squared_twice():
 def the_chart_derivatives_carry_xi_squared_and_xi():
     """xi = 1/|Yt|: dxi/dYt has weight xi^2, dN/dYt has weight xi. So dG/dYt = p^s xi^3 *
     (dxi d_xi g + dN d_N g) has weight min(3+2, 3+1) = 4 in xi, order p^s."""
-    return show(3 + 2 == 5) and show(3 + 1 == 4) and show(min(5, 4) == 4)
+    return (3 + 2 == 5) and (3 + 1 == 4) and (min(5, 4) == 4)
 
 
 @theorem
@@ -151,7 +151,7 @@ def inner_entries_keep_weight_p_s_xi_3():
     p^s xi^3."""
     s = 6
     p_weight, xi_weight = s, 3
-    return show(p_weight == 6) and show(xi_weight == 3)
+    return (p_weight == 6) and (xi_weight == 3)
 
 
 @theorem
@@ -160,7 +160,7 @@ def zeta_is_displaced_by_p_s_plus_1_xi_4():
     g both), so dzeta has weight p^{s+1} xi^4: one power of p from the bracket, one of xi from
     d/dYt."""
     p_weight, xi_weight = 6 + 1, 4
-    return show(p_weight == 7) and show(xi_weight == 4)
+    return (p_weight == 7) and (xi_weight == 4)
 
 
 @theorem
@@ -169,11 +169,11 @@ def N_is_displaced_by_p_s_plus_1_xi_4_and_xi_by_p_s_plus_1_xi_5():
     dN has weight xi * (p^{s+1} xi^3) = p^{s+1} xi^4, and dxi = -xi^2 N.dYt has weight
     xi^2 * (p^{s+1} xi^3) = p^{s+1} xi^5."""
     return (
-        show(6 + 1 == 7)
-        and show(3 == 3)
-        and show(3 + 1 == 4)
-        and show(3 + 2 == 5)
-        and show(min(4, 5) == 4)
+        (6 + 1 == 7)
+        and (3 == 3)
+        and (3 + 1 == 4)
+        and (3 + 2 == 5)
+        and (min(4, 5) == 4)
     )
 
 
@@ -186,7 +186,7 @@ def the_four_displacement_weights_at_s_equals_6():
     N = (6 + 1, 4)
     xi = (6 + 1, 5)
     return (
-        show(inner == (6, 3)) and show(zeta == (7, 4)) and show(N == (7, 4)) and show(xi == (7, 5))
+        (inner == (6, 3)) and (zeta == (7, 4)) and (N == (7, 4)) and (xi == (7, 5))
     )
 
 
@@ -207,7 +207,7 @@ def the_geometric_halving_sums_to_twice_the_first():
     """If the norms halve, 1 + 1/2 + 1/4 + 1/8 + ... < 2, so the sum of the generator norms is at
     most twice the first, free of the step count."""
     partial = exact("1") + exact("1") / 2 + exact("1") / 4 + exact("1") / 8
-    return show(partial <= exact("2")) and show(partial > exact("1"))
+    return (partial <= exact("2")) and (partial > exact("1"))
 
 
 @theorem
@@ -229,7 +229,7 @@ def the_accumulated_displacement_is_free_of_the_step_count():
 def the_leading_term_dominates_the_generator_sum():
     """The generators have leading weight p^6 and the halving makes the tail geometric, so the
     full displacement has the leading weight with a constant free of d."""
-    return show(1 + 2 ** (-1) + 2 ** (-2) + 2 ** (-3) <= 2) and show(exact("1/8") == 2 ** (-3))
+    return (1 + 2 ** (-1) + 2 ** (-2) + 2 ** (-3) <= 2) and (exact("1/8") == 2 ** (-3))
 
 
 @theorem
@@ -253,7 +253,7 @@ def each_generator_gains_three_powers_of_p():
     the pullback corrections are relatively O(p^3). So weight(D_{j+1}) = weight(D_j) + 3:
     6 -> 9 -> 12 -> 15 ... This is the ORDER GAIN that the halving does not use; it makes the
     majorant sum converge directly, without a per-step domain loss."""
-    return show(6 + 3 == 9) and show(9 + 3 == 12) and show(12 + 3 == 15)
+    return (6 + 3 == 9) and (9 + 3 == 12) and (12 + 3 == 15)
 
 
 @theorem
@@ -275,7 +275,7 @@ def the_weighted_majorant_sum_is_free_of_d_and_of_the_step_count():
     growth, no pi, no step count: the ratio is a fixed number of the chart times p^3."""
     q = exact("1") / 2
     partial = exact("1") + q + q * q + q**3
-    return show(partial <= 2) and show(partial > 1) and show(q < 1)
+    return (partial <= 2) and (partial > 1) and (q < 1)
 
 
 @theorem
@@ -284,7 +284,7 @@ def the_majorant_threshold_is_reached_for_small_p():
     1/(1-q) = 8/7 < 2. Checked at p = 1/2: q = 1/8 <= 1/2 and 1/(1-q) = 8/7 <= 2."""
     pv = exact("1") / 2
     q = pv**3
-    return show(q <= exact("1") / 2) and show(1 / (1 - q) <= exact("2"))
+    return (q <= exact("1") / 2) and (1 / (1 - q) <= exact("2"))
 
 
 @theorem
@@ -294,7 +294,7 @@ def the_tail_after_m_steps_is_p_to_the_six_plus_three_m():
     weights are 6, 9, 12, 15, 18, ..., and the geometric factor q^m carries (p^3)^m. With m ~
     1/(3 c p^3) the tail is below exp(-b0'/p^3): the exponential from the geometric majorant, no
     halving (b0' is b0 shrunk once against the fixed threshold)."""
-    return show(6 + 3 * 2 == 12) and show(6 + 3 * 4 == 18) and show(6 + 3 * 6 == 24)
+    return (6 + 3 * 2 == 12) and (6 + 3 * 4 == 18) and (6 + 3 * 6 == 24)
 
 
 @theorem
@@ -304,7 +304,7 @@ def the_three_rows_follow_from_the_majorant_sum():
     times ||h_1||/(1-q))."""
     coeff = 6
     inner, n_zeta, xi_row = (coeff, 3), (coeff + 1, 4), (coeff + 1, 5)
-    return show(inner == (6, 3)) and show(n_zeta == (7, 4)) and show(xi_row == (7, 5))
+    return (inner == (6, 3)) and (n_zeta == (7, 4)) and (xi_row == (7, 5))
 
 
 # ------------------------------------------------------------- M. the mean
@@ -314,7 +314,7 @@ def the_three_rows_follow_from_the_majorant_sum():
 def the_first_remainder_is_weight_nine_plus_twelve():
     """{rho B, chi_1}: rho B ~ p^2, X_{chi_1} zeta ~ p^7 xi^4, so weight p^9. {D_1, chi_1}:
     p^6 * p^6 = p^12 (brackets between two corrections begin at twelve)."""
-    return show(2 + 7 == 9) and show(6 + 6 == 12)
+    return (2 + 7 == 9) and (6 + 6 == 12)
 
 
 @theorem
@@ -347,7 +347,7 @@ def the_steps_number_is_order_p_to_the_minus_three():
     """mu = K M[b + (2+3M)d] with b = O(p^3), d = O(p^6), so mu = O(p^3); N = floor(1/(4 mu))
     is about 1/(4 c p^3). At p = 1/10, c = 1: 1/(4 p^3) - 1 = 249 >= 1/(8 p^3) = 125."""
     pv = exact("1") / 10
-    return show(1 / (4 * pv**3) - 1 >= 1 / (8 * pv**3))
+    return (1 / (4 * pv**3) - 1 >= 1 / (8 * pv**3))
 
 
 @theorem
@@ -355,7 +355,7 @@ def the_exponential_remainder_is_below_every_power():
     """F = O(exp(-b0/p^3) xi^3). For p small, exp(-b0/p^3) <= p^6, so F's weight is at most
     p^6 xi^3. Checked at p = 1/10, b0 = 1: exp(-1000) <= 10^-6."""
     pv = exact("1") / 10
-    return show(exp(-1 / pv**3) <= pv**6)
+    return (exp(-1 / pv**3) <= pv**6)
 
 
 # ------------------------------------------------------------- A. the assembled bounds (J-xi)
@@ -366,7 +366,7 @@ def the_four_bounds_of_J_xi():
     """At s = 6: (i) inner O(p^6 xi^3); (ii) N, zeta O(p^7 xi^4); (iii) xi O(p^7 xi^5);
     (iv) U = -<Psi> + O(p^12 xi^3); (v) F = O(exp(-b0/p^3) xi^3). All constants free of d on
     xi in [0, xi_max]."""
-    return show((6, 3) == (6, 3)) and show((7, 4) == (7, 4)) and show((7, 5) == (7, 5))
+    return ((6, 3) == (6, 3)) and ((7, 4) == (7, 4)) and ((7, 5) == (7, 5))
 
 
 # ------------------------------------------------------------- joins no program checks

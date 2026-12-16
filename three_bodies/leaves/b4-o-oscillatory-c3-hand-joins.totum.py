@@ -291,12 +291,12 @@ def the_exact_turn_endpoints():
     evaluate to at t = 0 and t = pi/2. All exact, not float.
     """
     return (
-        show(turn(1 / 4).im == 1)
-        and show(turn(1 / 4).re == 0)
-        and show(turn(1 / 2).im == 0)
-        and show(turn(1 / 2).re == -1)
-        and show(turn(0).im == 0)
-        and show(turn(0).re == 1)
+        (turn(1 / 4).im == 1)
+        and (turn(1 / 4).re == 0)
+        and (turn(1 / 2).im == 0)
+        and (turn(1 / 2).re == -1)
+        and (turn(0).im == 0)
+        and (turn(0).re == 1)
     )
 
 
@@ -323,7 +323,7 @@ def the_antiderivative_difference_is_the_half_turn():
     The only non-rational input in the antiderivative collapses (sin pi = 0); the analytic
     integral itself is the hand proof in the .md, not this check.
     """
-    return show(turn(1 / 2).im == 0) and show(turn(0).im == 0)
+    return (turn(1 / 2).im == 0) and (turn(0).im == 0)
 
 
 # --- E. The duration constants (O1 leaf) ------------------------------------------------------
@@ -337,7 +337,7 @@ def the_duration_coefficients_are_one_quarter_and_one_half():
     2 c1 == pi/2 would rest on an agreement, not a proof); only the rational coefficients are
     checked exactly.
     """
-    return show(2 * (1 / 4) == 1 / 2) and show(2 * (1 / 2) == 1)
+    return (2 * (1 / 4) == 1 / 2) and (2 * (1 / 2) == 1)
 
 
 @theorem
@@ -347,13 +347,13 @@ def the_radical_identity_for_C0():
     Links c1 = pi/4 to the coefficient pi sqrt2 / 2 = pi root(8) / 4 of C0: (pi/4) 2^(3/2) =
     (pi/4) root(8) = pi root(2) / 2. Exact radical, no float.
     """
-    return show((1 / 4) * mat.root(8) == mat.root(2) / 2) and show(mat.root(8) == 2 * mat.root(2))
+    return ((1 / 4) * mat.root(8) == mat.root(2) / 2) and (mat.root(8) == 2 * mat.root(2))
 
 
 @theorem
 def pi_is_positive_and_between_three_and_four():
     """3 < pi < 4 and pi > 0, so every constant c1, c2, C0 above is positive."""
-    return show(pi > 3) and show(pi < 4) and show(pi > 0)
+    return (pi > 3) and (pi < 4) and (pi > 0)
 
 
 # --- F. The monotone power comparison (non-Zeno) ----------------------------------------------

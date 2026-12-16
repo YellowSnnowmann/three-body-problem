@@ -149,11 +149,11 @@ def the_grid_bound_is_too_coarse_at_an_exact_instance():
     exclusion = exact("1") / 2**5
     witness = exact("1") / 2
     return (
-        show(grid_bound == 1)
-        and show(exclusion == exact("1") / 32)
-        and show(witness <= grid_bound)
-        and show(witness > exclusion)
-        and show(exact("1") < 5)
+        (grid_bound == 1)
+        and (exclusion == exact("1") / 32)
+        and (witness <= grid_bound)
+        and (witness > exclusion)
+        and (exact("1") < 5)
     )
 
 
@@ -224,12 +224,12 @@ def the_notes_leave_the_large_degree_comparison_undecided():
     threshold = (5 + 1) * 2 + 1
     chain = 2 * 2 + 5
     return (
-        show(threshold == 13)
-        and show(chain == 9)
-        and show(low > chain)
-        and show(low < threshold)
-        and show(high > threshold)
-        and show(high > chain)
+        (threshold == 13)
+        and (chain == 9)
+        and (low > chain)
+        and (low < threshold)
+        and (high > threshold)
+        and (high > chain)
     )
 
 

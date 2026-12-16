@@ -153,7 +153,7 @@ def per_row_k1_needs_row_independence():
     """Per-row conclusion c_s = 1 for each of rows one, two and radial uses (I): the
     six functions term^row_s are independent, so a T-even sum splits row by row.
     The total (Theorem A) does not need it."""
-    return show(1 == 1) and sorry(
+    return (1 == 1) and sorry(
         "I: the row functions of note 181 sec 2 (both signs) are linearly independent "
         "on states, read from note 181 sec 5 and not re-derived"
     )

@@ -225,9 +225,7 @@ def the_task_44_is_not_reached():
 def target_6_53_is_two_pi_times_39_25_lambda():
     """2 pi (1 + 39.25 lambda) with pi < 3.1416 and lambda = 1/1000 is below 6.53; the target
     6.53 allows a relative time error of 39.25 lambda.  (39.25/1000 = 157/4000.)"""
-    return show(2 * PI_HI * (1 + exact("157/4000")) < T653) and show(
-        exact("157/4000") == exact("3925/100000")
-    )
+    return (2 * PI_HI * (1 + exact("157/4000")) < T653) and (exact("157/4000") == exact("3925/100000"))
 
 
 @theorem
@@ -236,14 +234,14 @@ def comparison_constant_46_exceeds_the_target():
     estimate 2 pi (1 + 46 lambda) = 6.572... > 6.53.  So the crude comparison exceeds the target;
     this is why the timing step T is open (md section 6)."""
     t = 2 * PI_HI * (1 + 46 * LAM)
-    return show(t > T653) and show(exact("46/1000") == 46 * LAM)
+    return (t > T653) and (exact("46/1000") == 46 * LAM)
 
 
 @theorem
 def comparison_constant_reaches_the_weaker_7():
     """The same comparison stays below the weaker 7 of note 89: 2 pi (1 + 110 lambda) < 7."""
     t = 2 * PI_HI * (1 + 110 * LAM)
-    return show(t < 7) and show(t > T653)
+    return (t < 7) and (t > T653)
 
 
 @theorem
@@ -264,7 +262,7 @@ def circular_case_constant():
     i.e. 1 - e0 + 45 lambda.  Check at lam = 1/1000: (1 + 29/1000)/(1 - 15/1000) =
     (1029/1000)/(985/1000) = 1029/985 = 1.04467... < 1.045."""
     v = (1 + 29 * LAM) / (1 - 15 * LAM)
-    return show(v == exact("1029/985")) and show(v < 1 + 45 * LAM)
+    return (v == exact("1029/985")) and (v < 1 + 45 * LAM)
 
 
 @theorem

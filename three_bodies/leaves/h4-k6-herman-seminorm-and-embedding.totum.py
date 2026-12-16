@@ -45,18 +45,18 @@ def the_seminorm_ranges_over_fourteen_mixed_partials():
     """The seminorm takes the sup over i+j in {1,2,3,4}; there are n+1 pairs at order n, so
     2+3+4+5 = 14."""
     return (
-        show(1 + 1 == 2)
-        and show(2 + 1 == 3)
-        and show(3 + 1 == 4)
-        and show(4 + 1 == 5)
-        and show(2 + 3 + 4 + 5 == 14)
+        (1 + 1 == 2)
+        and (2 + 1 == 3)
+        and (3 + 1 == 4)
+        and (4 + 1 == 5)
+        and (2 + 3 + 4 + 5 == 14)
     )
 
 
 @theorem
 def the_order_one_terms_are_two_of_the_fourteen():
     """d_theta phi and d_r phi are both of order 1 (0+1 and 1+0), so both are in the sup."""
-    return show(0 + 1 == 1) and show(1 + 0 == 1) and show(1 + 1 == 2)
+    return (0 + 1 == 1) and (1 + 0 == 1) and (1 + 1 == 2)
 
 
 @theorem
@@ -141,9 +141,9 @@ def five_sixteenths_lies_inside_the_printed_a4_threshold():
     is 5.04/16 = 0.315 = 63/200, and the conservative 5/16 = 0.3125 is at most it. So imposing
     5/16 is a demand strictly inside the printed one at Gamma = 1/4, a fortiori at gamma = g0."""
     return (
-        show(exact("5.04") / 16 >= 5 / 16)
-        and show(exact("5.04") / 16 == exact("0.315"))
-        and show(exact("0.315") < 1)
+        (exact("5.04") / 16 >= 5 / 16)
+        and (exact("5.04") / 16 == exact("0.315"))
+        and (exact("0.315") < 1)
     )
 
 
@@ -158,9 +158,9 @@ def the_theorem_hypothesis_alone_misses_join_e_at_the_markoff_gamma():
     N_4 <= c gamma^2; that stronger statement is not claimed here."""
     g0 = (3 - sqrt(5)) / 2
     return (
-        show(2 * exact("5.04") * (1 / 4) ** 2 == exact("0.63"))
-        and show(exact("0.63") < 1)
-        and show(2 * exact("5.04") * g0**2 > 1)
+        (2 * exact("5.04") * (1 / 4) ** 2 == exact("0.63"))
+        and (exact("0.63") < 1)
+        and (2 * exact("5.04") * g0**2 > 1)
     )
 
 
@@ -168,7 +168,7 @@ def the_theorem_hypothesis_alone_misses_join_e_at_the_markoff_gamma():
 def two_times_the_a2_threshold_is_below_one():
     """With the A.2 pair (5.8, 0.081) the threshold is 29/80; twice it is 29/40 < 1. Used only to
     show the max-threshold implies injectivity, NOT to compare 1/4 with 29/80."""
-    return show(2 * (29 / 80) == 29 / 40) and show(29 / 40 < 1)
+    return (2 * (29 / 80) == 29 / 40) and (29 / 40 < 1)
 
 
 @theorem
@@ -178,10 +178,10 @@ def the_printed_headline_pair_is_licensed_here():
     c = 5 and the larger C2 = 0.154: 5 is at most 5.04 (a smaller threshold is a stronger demand
     on phi) and 0.153 is at most 0.154 (a larger C2 bounds ||psi||, so the bound still holds)."""
     return (
-        show(exact("5.04") >= 5)
-        and show(exact("0.153") <= exact("0.154"))
-        and show(exact("5.04") / 16 == exact("63/200"))
-        and show(exact("63/200") >= 5 / 16)
+        (exact("5.04") >= 5)
+        and (exact("0.153") <= exact("0.154"))
+        and (exact("5.04") / 16 == exact("63/200"))
+        and (exact("63/200") >= 5 / 16)
     )
 
 
@@ -190,7 +190,7 @@ def the_a1_periodic_threshold_is_seven_eighths():
     """Row A.1 (phi periodic in r, k = (1/4,1/32,1/192), lambda = 1): c = 14.0, C2 = 0.097, so
     c Gamma^2 = 14/16 = 7/8 at Gamma = 1/4. Not licensed: the physical phi is not periodic in r, so
     this row is the one h43 must stop citing."""
-    return show(14 / 16 == 7 / 8)
+    return (14 / 16 == 7 / 8)
 
 
 @theorem
@@ -199,7 +199,7 @@ def the_a2_threshold_is_29_over_80():
     Gamma = 1/4. Not licensed as a general row: it needs the lambda = 1 constant of formula (15) on
     all of the Schauder set K_x (step L); 11.10 remark 1 gives lambda = 1 only for a map with the
     intersection property, at the fixed point."""
-    return show(exact("5.8") / 16 == 29 / 80)
+    return (exact("5.8") / 16 == 29 / 80)
 
 
 @theorem
@@ -208,12 +208,12 @@ def the_quartic_counterexample_has_small_first_derivative_and_large_fourth():
     d_r^4 phi = 3/2. So the injectivity bound (order-1 sum <= 1/4) does not bound the order-4
     seminorm."""
     return (
-        show(4 / 16 == 1 / 4)
-        and show(24 / 16 == 3 / 2)
-        and show(exact("1/16") * 4 == 1 / 4)
-        and show(exact("1/16") * 24 == 3 / 2)
-        and show(3 / 2 > 5 / 16)
-        and show(3 / 2 > 1)
+        (4 / 16 == 1 / 4)
+        and (24 / 16 == 3 / 2)
+        and (exact("1/16") * 4 == 1 / 4)
+        and (exact("1/16") * 24 == 3 / 2)
+        and (3 / 2 > 5 / 16)
+        and (3 / 2 > 1)
     )
 
 

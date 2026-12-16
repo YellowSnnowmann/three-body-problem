@@ -137,7 +137,7 @@ def picard_inclusion_needs_the_start_radius_too():
     """Exact witness that h F <= rho is not enough: eps = F = rho = h = 1 gives hF = 1 <= rho
     but eps + hF = 2 > rho."""
     eps, F, rho, h = Q(1), Q(1), Q(1), Q(1)
-    return show(h * F <= rho) and show(not (eps + h * F <= rho))
+    return (h * F <= rho) and (not (eps + h * F <= rho))
 
 
 @theorem
@@ -172,7 +172,7 @@ def the_section_threshold_grows_as_the_crossing_energy_shrinks():
     A, n, e1, e2 = Q(1), Q(1), Q(1, 2), Q(1, 4)
     a1 = 4 * A / (n * e1)
     a2 = 4 * A / (n * e2)
-    return show(a1 == 8) and show(a2 == 16) and show(a2 > a1)
+    return (a1 == 8) and (a2 == 16) and (a2 > a1)
 
 
 @theorem

@@ -235,7 +235,7 @@ def the_planar_regularised_homological_operator_has_a_minimal_polynomial_over_q_
     for d in range(1, 9):
         for mono in monomials(2, d):
             ok = ok and apply_minimal({mono: Frac(1)}, 2, d) == {}
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -246,7 +246,7 @@ def the_spatial_ks_homological_operator_has_a_minimal_polynomial_over_q_of_nu():
     for d in range(1, 5):
         for mono in monomials(4, d):
             ok = ok and apply_minimal({mono: Frac(1)}, 4, d) == {}
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -649,7 +649,7 @@ def the_irrational_r0_start_has_d4_and_d6_in_q_of_sqrt_two():
     Q(r0), of degree at most 2 here."""
     ok4 = A4.same(Q2(Frac(210573, 76880), Frac(4113, 19220)))
     ok6 = D6.y != 0
-    return show(ok4) and show(ok6)
+    return (ok4) and (ok6)
 
 
 @theorem
@@ -682,7 +682,7 @@ def the_rational_r0_start_has_rational_octupole_mean():
     a2 = big_a[0] ** 2 + big_a[1] ** 2
     ae = big_a[0] * E1 + big_a[1] * E2
     q3_closed = a**3 * Frac(5, 16) * ae * (24 * a2 - 35 * ae * ae - 3 * kap * kap) / kap**3
-    return show(mean_q3 == q3_closed) and show(mean_q3 == Frac(241300, 49))
+    return (mean_q3 == q3_closed) and (mean_q3 == Frac(241300, 49))
 
 
 # ------------------------------------------------------------------ heights

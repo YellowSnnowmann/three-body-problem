@@ -27,14 +27,14 @@ def _entry(k, j):
 def the_odd_axis_columns_have_nonzero_determinant():
     """The columns k=1,2,3 and rows j=1,3,5 are independent."""
     rows = tuple(tuple(_entry(k, j) for k in (1, 2, 3)) for j in (1, 3, 5))
-    return show(_det3(rows) == -44640) and show(-44640 != 0)
+    return (_det3(rows) == -44640) and (-44640 != 0)
 
 
 @theorem
 def the_even_axis_columns_have_nonzero_determinant():
     """The columns k=1,2,3 and rows j=2,4,6 are independent."""
     rows = tuple(tuple(_entry(k, j) for k in (1, 2, 3)) for j in (2, 4, 6))
-    return show(_det3(rows) == 14549760) and show(14549760 != 0)
+    return (_det3(rows) == 14549760) and (14549760 != 0)
 
 
 @theorem

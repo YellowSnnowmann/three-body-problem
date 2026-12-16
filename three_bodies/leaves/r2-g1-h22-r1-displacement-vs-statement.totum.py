@@ -215,7 +215,7 @@ def the_orbit_to_first_order_in_b_is_kepler_with_eccentricity_vector_beta():
     # r^2 = z zb = 1 - (T^-1 B + T Bb)
     r2 = _mul(Z, ZB)
     r2_want = _add(ONE, _sc(_sum(_mul(Tinv, B), _mul(T, Bb)), -1))
-    return show(zdd == kepler and bcomplex == B and r2 == r2_want and bvec[2] == {})
+    return (zdd == kepler and bcomplex == B and r2 == r2_want and bvec[2] == {})
 
 
 @theorem
@@ -228,7 +228,7 @@ def the_quadrupole_rate_on_the_circle_has_no_mean_and_three_odd_harmonics():
         _sc(_mul(_mul(NUB, NUB), _mono(T=3)), (Fraction(0), Fraction(3, 4))),
     )
     harmonics = sorted({m[0] for m in g0})
-    return show(g0 == want and _mean(g0) == {} and harmonics == [-1, 1, 3] and _order(G_QUAD[2], 0) == {})
+    return (g0 == want and _mean(g0) == {} and harmonics == [-1, 1, 3] and _order(G_QUAD[2], 0) == {})
 
 
 @theorem
@@ -237,7 +237,7 @@ def the_quadrupole_displacement_at_b_zero_is_a_nonzero_trigonometric_polynomial_
     f0 = _prim(_order(GC_QUAD, 0))
     # At N = k (nx = ny = 0, nz = 1): keep the monomials without nx, ny. Then f0 = T.
     pole_value = {m: c for m, c in f0.items() if m[3] == 0 and m[4] == 0}
-    return show(f0 == F0_QUAD_CLOSED and pole_value == {(1, 0, 0, 0, 0, 0): ONE_C})
+    return (f0 == F0_QUAD_CLOSED and pole_value == {(1, 0, 0, 0, 0, 0): ONE_C})
 
 
 @theorem
@@ -254,7 +254,7 @@ def the_displacement_never_vanishes_whatever_the_outer_direction():
         Fraction(59, 8) * t * t - 3 * t + 1 == Fraction(59, 8) * (t - Fraction(12, 59)) ** 2 + Fraction(41, 59)
         for t in [Fraction(k, 17) for k in range(0, 18)]
     )
-    return show(prod == want and ok)
+    return (prod == want and ok)
 
 
 @theorem
@@ -290,7 +290,7 @@ def the_quadrupole_mean_rate_at_first_order_in_b_is_the_h22_matrix():
     bk_rate = _sc(_mul(n2, _add(_sc(_mul(bi, n3), -1), _mul(n1, bg))), Fraction(-3, 2))
     want_c = _add(bi_rate, _sc(_sc(bg_rate, -1), I_))  # g_x + i g_y, g_y = -b_g'
     gz = _mean(_order(g[2], 1))
-    return show(gm == want_c and gz == bk_rate)
+    return (gm == want_c and gz == bk_rate)
 
 
 @theorem
@@ -302,7 +302,7 @@ def the_octupole_mean_rate_on_the_circle_is_the_h22_vector():
     bi_rate = _sc(_mul(n3, core), Fraction(-15, 16))
     bg_rate = _sc(_mul(n1, core), Fraction(15, 16))
     want = _add(bi_rate, _sc(_sc(bg_rate, -1), I_))
-    return show(gm == want and _order(G_OCT[2], 0) == {})
+    return (gm == want and _order(G_OCT[2], 0) == {})
 
 
 @theorem
@@ -310,7 +310,7 @@ def the_octupole_displacement_at_b_zero_is_nonzero_with_harmonics_minus_two_two_
     """The weight 8 generator moves b by O(1) p^8 (P/R)^4 as well. Its harmonics are -2, 2, 4."""
     f7 = _prim(_order(GC_OCT, 0))
     harmonics = sorted({m[0] for m in f7})
-    return show(f7 != {} and harmonics == [-2, 2, 4])
+    return (f7 != {} and harmonics == [-2, 2, 4])
 
 
 @theorem
@@ -319,7 +319,7 @@ def the_quadrupole_displacement_has_a_part_linear_in_b_of_the_size_of_b():
     f1 = _prim(_order(GC_QUAD, 1))
     fz = _prim(_order(G_QUAD[2], 1))
     homogeneous = all(m[1] + m[2] == 1 for m in f1) and all(m[1] + m[2] == 1 for m in fz)
-    return show(f1 != {} and fz != {} and homogeneous and _order(G_QUAD[2], 0) == {})
+    return (f1 != {} and fz != {} and homogeneous and _order(G_QUAD[2], 0) == {})
 
 
 @theorem

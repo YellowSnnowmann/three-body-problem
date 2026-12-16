@@ -227,7 +227,7 @@ def third_moment_corrector_solves_the_homological_equation():
 def third_moment_corrector_entries_are_bounded():
     """Every G3 component is bounded by 12 for 0 <= e <= 1, |c|, |s| <= 1 (arithmetic, md section 2:
     the sum of absolute coefficients of the largest component, xxx, is at most 139/12 < 12)."""
-    return show(Fraction(139, 12) <= 12)
+    return (Fraction(139, 12) <= 12)
 
 
 # ====================================================================== C. the octupole mean torque
@@ -292,7 +292,7 @@ def R_minus_four_integral_is_order_S_minus_five_halves():
     (2/sqrt(2 gamma)) S^-5/2 (2/15) sqrt(1-rho)(3+4rho+8rho^2), which tends to (2 sqrt2/(5 sqrt gamma)) S^-5/2
     as rho -> 0 (its value 2/5 at rho = 0, times 2/sqrt(2 gamma) = 2 sqrt2/(5 sqrt gamma): the square of the
     coefficient is (2/5)^2 * 2 = 8/25).  Exact exponent count: R^-4 times leg time S^-3/2 = S^-5/2."""
-    return show((Fraction(-4) + Fraction(3, 2)) == Fraction(-5, 2)) and show(Fraction(2, 15) * 3 == Fraction(2, 5)) and show(Fraction(2, 5) ** 2 * 2 == Fraction(8, 25))
+    return ((Fraction(-4) + Fraction(3, 2)) == Fraction(-5, 2)) and (Fraction(2, 15) * 3 == Fraction(2, 5)) and (Fraction(2, 5) ** 2 * 2 == Fraction(8, 25))
 
 
 # ====================================================================== E. the outer deviation
@@ -388,10 +388,10 @@ def level_component_gap_floor_constants():
     return (
         D > 0
         and member
-        and show(5 * Th > 3 * kappa * kappa)
-        and show(F_low < F)
-        and show(sq > D)
-        and show(1 - rho ** 2 == kappa)  # r_- > kappa is exactly a(1-e_max) > d
+        and (5 * Th > 3 * kappa * kappa)
+        and (F_low < F)
+        and (sq > D)
+        and (1 - rho ** 2 == kappa)  # r_- > kappa is exactly a(1-e_max) > d
     )
 
 
@@ -423,7 +423,7 @@ def true_planar_spin_vanishes_exactly():
     # s = q x u (three components); both q and u lie in z = 0, so s is along z.
     s = (q[1] * u[2] - q[2] * u[1], q[2] * u[0] - q[0] * u[2], q[0] * u[1] - q[1] * u[0])
     sdotY = s[0] * Y[0] + s[1] * Y[1] + s[2] * Y[2]  # s.N = s.Y/|Y|
-    return show(s == (0, 0, -7)) and show(sdotY == 0)
+    return (s == (0, 0, -7)) and (sdotY == 0)
 
 
 # ====================================================================== named sorries

@@ -400,14 +400,14 @@ def _det3(rows):
 def the_odd_extreme_rows_have_nonzero_determinant():
     """Rows j = 1,3,5, powers k = 1,2,3: determinant -44640 != 0 (note 177 section 4)."""
     rows = tuple(tuple(_entry(k, j) for k in (1, 2, 3)) for j in (1, 3, 5))
-    return show(_det3(rows) == -44640) and show(-44640 != 0)
+    return (_det3(rows) == -44640) and (-44640 != 0)
 
 
 @theorem
 def the_even_extreme_rows_have_nonzero_determinant():
     """Rows j = 2,4,6, powers k = 1,2,3: determinant 14549760 != 0 (note 177 section 4)."""
     rows = tuple(tuple(_entry(k, j) for k in (1, 2, 3)) for j in (2, 4, 6))
-    return show(_det3(rows) == 14549760) and show(14549760 != 0)
+    return (_det3(rows) == 14549760) and (14549760 != 0)
 
 
 # ---------------------------------------------------------------------------

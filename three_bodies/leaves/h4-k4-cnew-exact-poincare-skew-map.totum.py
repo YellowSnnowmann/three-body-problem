@@ -40,7 +40,7 @@ def the_inner_action_primitive_has_gap_one():
     1/(2 pi i k), of modulus 1/(2 pi |k|) <= 1/(2 pi). In the integer normalisation the gap is 1:
     min over nonzero integers k of |k| is 1, and 1/|k| <= 1 for every nonzero integer. So the
     inner-action primitive has no small divisor. Checked for |k| <= 500."""
-    return show(all(Fraction(1, abs(k)) <= 1 for k in range(-500, 501) if k != 0))
+    return (all(Fraction(1, abs(k)) <= 1 for k in range(-500, 501) if k != 0))
 
 
 @theorem
@@ -53,7 +53,7 @@ def the_return_rotation_multiplier_vanishes_at_resonance():
     ok = True
     for p, q in ((1, 3), (3, 4), (2, 5), (1, 7)):
         omega = Fraction(p, q)
-        ok = ok and show(turn(q * omega) - 1 == 0)
+        ok = ok and (turn(q * omega) - 1 == 0)
     return ok
 
 
@@ -62,7 +62,7 @@ def the_two_operators_differ_in_kind():
     """The inner-action multiplier 1/(2 pi i k) is never zero for k != 0; the return-rotation
     multiplier e^{2 pi i k omega} - 1 is zero at k = q whenever omega = p/q is rational. So only
     the second has divisors. Checked: 1/(2 pi i 1) != 0 is the statement 1 != 0; turn(1) - 1 = 0."""
-    return show(1 != 0) and show(turn(1) - 1 == 0)
+    return (1 != 0) and (turn(1) - 1 == 0)
 
 
 # ---------------------------------------------------------------- B. Return-time root.
@@ -126,7 +126,7 @@ def a_hamiltonian_perturbation_is_symplectic_to_first_order():
     S = {(2, 1): 3, (1, 2): -5, (0, 3): 7, (3, 0): 11, (1, 0): 2, (0, 1): 13, (0, 0): 4}
     a = _dr(S)
     b = {m: -v for m, v in _dlam(S).items()}
-    return show(all(v == 0 for v in _add(_dlam(a), _dr(b)).values()))
+    return (all(v == 0 for v in _add(_dlam(a), _dr(b)).values()))
 
 
 @theorem
@@ -136,7 +136,7 @@ def transversality_makes_the_restricted_form_nondegenerate():
     nondegenerate. Checked on the model: omega = dq ^ dp with X_H = (p, -q) and T Sigma = {(u, v) :
     u = 0}; the restricted matrix [[0, 1], [-1, 0]] has determinant 1 != 0."""
     det = 0 * 0 - 1 * (-1)
-    return show(det == 1)
+    return (det == 1)
 
 
 # ---------------------------------------------------------------- D. The frame and theta.
@@ -214,7 +214,7 @@ def a_nonconstant_fourier_mode_has_zero_inner_mean():
     ok = True
     for n in (3, 4, 5, 6, 8, 12):
         for k in range(1, n):
-            ok = ok and show(sum(turn(Fraction(k * j, n)) for j in range(n)) == 0)
+            ok = ok and (sum(turn(Fraction(k * j, n)) for j in range(n)) == 0)
     return ok
 
 
@@ -225,7 +225,7 @@ def the_mean_projection_kills_the_fast_part():
     n = 8
     # f = the sum of modes 1, 2, 3; its mean is 0, so f~ = f and <f> = 0
     fast = [sum(turn(Fraction(m * j, n)) for m in (1, 2, 3)) for j in range(n)]
-    return show(sum(fast) == 0)
+    return (sum(fast) == 0)
 
 
 # ---------------------------------------------------------------- F. Exterior-chart weights.
@@ -246,7 +246,7 @@ def the_exterior_chart_weights_and_the_lambda_loss():
         # the p-power of the j-th lam-derivative; the xi-weight is 3 always
         ok = ok and (p_power + 3 * j == 6) and (xi_power == 3)
     # the pullback error is p^4 xi^3 (note 185 (2)); compare with the section sizes p^k xi^3
-    return show(ok) and show(6 - 3 * 2 == 0) and show(4 - 3 == 1)
+    return (ok) and (6 - 3 * 2 == 0) and (4 - 3 == 1)
 
 
 # ---------------------------------------------------------------- G. Periapsis patch.

@@ -70,7 +70,7 @@ def tide_mass_moment_and_dipole():
         ok = ok and a * (-g) + g * a == 0
         for l in range(3, 30, 2):
             ok = ok and a * (-g) ** l + g * a**l == a * g * (a ** (l - 1) - g ** (l - 1))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -82,7 +82,7 @@ def top_coefficient_of_legendre_p_is_one_mod_p():
         ok = ok and _legendre(p)[p] == Fraction(comb(2 * p, p), 2**p)
     for p in _primes(3, 3000):
         ok = ok and _mod(Fraction(comb(2 * p, p), 2**p), p) == 1
-    return show(ok)
+    return (ok)
 
 
 def _freq_component(p, sigma):
@@ -112,7 +112,7 @@ def single_tide_sigma_p_part_is_exactly_lambda_G_sigma_to_the_p():
         lam = Fraction(comb(2 * p, p), 2**p)
         ok = ok and _freq_component(p, 1) == {(p, 0): lam}
         ok = ok and _freq_component(p, -1) == {(0, p): lam}
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -126,7 +126,7 @@ def legendre_below_p_drops_degree_mod_p():
             red = [_mod(c, p) for c in _legendre(n)]
             deg = max([d for d, c in enumerate(red) if c] or [-1])
             ok = ok and deg <= p - 1 - n and deg >= 0
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -144,7 +144,7 @@ def losses_for_one_tide_below_p_and_two_tides_summing_to_p():
         for l1 in range((p + 1) // 2, p - 1):
             l2 = p - l1
             ok = ok and (p - 1 - l1) + l2 <= p - 2
-    return show(ok) and tide_mass_moment_and_dipole()
+    return (ok) and tide_mass_moment_and_dipole()
 
 
 # ---------------------------------------------------------------- 2. the recurrence and the divisions (S2)
@@ -241,7 +241,7 @@ def recurrence_gives_j_plus_one_divisions_and_j_plus_one_flow_derivatives():
                                 _gpow(_ginv(lam), j + 1),
                             )
                             ok = ok and got == _scale(_Dn(H, j + 1), const)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -264,7 +264,7 @@ def column_ratio_is_minus_one_to_the_j_plus_one_whatever_the_conventions():
         for sigma in (1, -1):
             s_i = (Fraction(0), Fraction(sigma))
             ok = ok and _gm((Fraction(-1), Fraction(0)), _ginv(s_i)) == s_i
-    return show(ok)
+    return (ok)
 
 
 def _weight(mono):
@@ -282,7 +282,7 @@ def each_flow_derivative_raises_the_order_by_three():
     for m in range(1, 11):
         P = _D(P)
         ok = ok and all(_weight(mono) == 2 + 3 * m for mono in P)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -317,7 +317,7 @@ def pth_power_leaves_the_flow_brackets_mod_p():
                 gp = mul(gp, g)
             for m in range(1, 5):
                 ok = ok and red(_Dn(mul(gp, F), m), p) == red(mul(gp, _Dn(F, m)), p)
-    return show(ok)
+    return (ok)
 
 
 # ---------------------------------------------------------------- 3. the order count (S3)
@@ -358,7 +358,7 @@ def inequality_two_of_note_129_follows_from_the_two_counts():
         for j in (4, 7):
             for r, b, a, k, dL, dJ, d, loss, _ in _rows(p, j, 0):
                 ok = ok and 2 * r + b + 3 * a + 2 * (dL + b + a) + 3 * loss + d <= 6
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -373,7 +373,7 @@ def rows_at_order_N_minus_one_and_below():
     for p in (101, 103, 107):
         for j in range(3, 9):
             ok = ok and set(_rows(p, j, 1)) == want
-    return show(ok) and inequality_two_of_note_129_follows_from_the_two_counts()
+    return (ok) and inequality_two_of_note_129_follows_from_the_two_counts()
 
 
 # ---------------------------------------------------------------- 4. parity of the radial function
@@ -398,7 +398,7 @@ def odd_flow_derivatives_of_one_over_R_vanish_where_h_is_zero():
         ok = ok and all(mono[1] % 2 == m % 2 for mono in P)
         at_h0 = {mono: c for mono, c in P.items() if mono[1] == 0}
         ok = ok and ((not at_h0) if m % 2 else bool(at_h0))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -415,7 +415,7 @@ def second_and_third_derivatives_match_note_129():
         for w in range(-2, 3):
             ok = ok and ev(d2, K, w) == 3 * w * w - K
             ok = ok and ev(d3, K, w) == 5 * w * (2 * K - 3 * w * w)
-    return show(ok)
+    return (ok)
 
 
 # ---------------------------------------------------------------- 5. selected primes, signs, Frobenius
@@ -445,7 +445,7 @@ def schur_step_gives_a_new_prime_with_a_root():
     for p in _primes(3, 2000):
         has = any((x * x + 1) % p == 0 for x in range(p))
         ok = ok and has == (p % 4 == 1)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -464,7 +464,7 @@ def sign_convention_signed_time_equals_row_sum_for_even_rows():
                     b = pow(i, j, p) * sum(i * s * h * (s**j) * fm for s, h in ((1, hp), (-1, hm))) % p
                     c = pow(i, m, p) * (hp + hm) * fm % p
                     ok = ok and a == c and b == c
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -479,7 +479,7 @@ def sigma_squared_makes_the_signed_time_difference_a_sum():
                 for hm in range(0, p, 4):
                     cp, cm = kappa * i * hp % p, -kappa * i * hm % p
                     ok = ok and (cp - cm) % p == kappa * i * (hp + hm) % p
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -495,7 +495,7 @@ def the_two_projections_add_to_the_first_component():
                 gm = (e1 + i * e2) * inv2 % p
                 ok = ok and (gp + gm) % p == e1 and (gp - gm) % p == (-i * e2) % p
                 ok = ok and gp * gm % p == (e1 * e1 + e2 * e2) * pow(4, -1, p) % p
-    return show(ok)
+    return (ok)
 
 
 def _series_pow(coeffs, p, n):
@@ -522,7 +522,7 @@ def pth_power_of_a_prime_field_series_is_its_value_at_t_to_the_p():
             for k, c in enumerate(h):
                 rhs[p * k] = c
             ok = ok and _series_pow(h, p, 4 * p) == rhs
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -541,7 +541,7 @@ def radial_scalar_series_is_present_at_zero_or_absent_below_p():
             for l in (1, 2, 3, 5, 6):
                 if p > l:
                     ok = ok and 5 + Fraction(p, l) > 6
-    return show(ok)
+    return (ok)
 
 
 # ---------------------------------------------------------------- 6. the mass quotient and Wieferich primes
@@ -575,7 +575,7 @@ def mass_quotient_is_a1_a2_times_difference_of_fermat_quotients():
             lhs = _mp_over_p_mod_p(a1, a2, p)
             rhs = a1 * a2 * (_fermat_quotient(a1, p) - _fermat_quotient(a2, p)) * pow(s, -(p + 1), p) % p
             ok = ok and lhs is not None and lhs == rhs
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -589,7 +589,7 @@ def quotient_vanishes_exactly_at_wieferich_primes_to_base_a1_over_a2():
                 continue
             wief = (pow(a1, p - 1, p * p) - pow(a2, p - 1, p * p)) % (p * p) == 0
             ok = ok and ((_mp_over_p_mod_p(a1, a2, p) == 0) == wief)
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -598,7 +598,7 @@ def named_wieferich_cases():
     selected) below 4000. alpha = 1/8 (base 7): p = 5 is one."""
     bad = [p for p in _primes(5, 4000) if _mp_over_p_mod_p(1, 2, p) == 0]
     bad7 = [p for p in _primes(5, 600) if p != 7 and _mp_over_p_mod_p(1, 7, p) == 0]
-    return show(bad == [1093, 3511] and 1093 % 4 == 1 and 3511 % 4 == 3 and 5 in bad7)
+    return (bad == [1093, 3511] and 1093 % 4 == 1 and 3511 % 4 == 3 and 5 in bad7)
 
 
 # ---------------------------------------------------------------- 7. the joins that are not shown here

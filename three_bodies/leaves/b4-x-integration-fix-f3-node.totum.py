@@ -60,19 +60,19 @@ from totum import *
 @theorem
 def euler_pull_at_plus_one():
     """Body at +1 feels (-1 - 1)/2^3 + (0 - 1)/1^3 = -5/4 = -kappa * 1, kappa = 5/4."""
-    return show(-exact("5/4") == (-1 - 1) / 2**3 + (0 - 1) / 1**3)
+    return (-exact("5/4") == (-1 - 1) / 2**3 + (0 - 1) / 1**3)
 
 
 @theorem
 def euler_pull_at_the_middle():
     """Body at 0 feels (-1 - 0)/1^3 + (1 - 0)/1^3 = 0."""
-    return show(-exact("1") / 1**3 + exact("1") / 1**3 == 0)
+    return (-exact("1") / 1**3 + exact("1") / 1**3 == 0)
 
 
 @theorem
 def euler_pull_at_minus_one():
     """Body at -1 feels (0 - (-1))/1^3 + (1 - (-1))/2^3 = 5/4 = -kappa * (-1)."""
-    return show(exact("5/4") == (0 - (-1)) / 1**3 + (1 - (-1)) / 2**3)
+    return (exact("5/4") == (0 - (-1)) / 1**3 + (1 - (-1)) / 2**3)
 
 
 @theorem
@@ -208,14 +208,14 @@ def timeout_witness_is_at_zero_energy():
 @theorem
 def timeout_witness_speed_matches_the_parabolic_law():
     """v^2 = 5 / (2 a) at a = 10 is 1/4."""
-    return show(exact("5") / (2 * a0) == v0**2)
+    return (exact("5") / (2 * a0) == v0**2)
 
 
 @theorem
 def timeout_witness_hits_at_forty_thirds():
     """(3 T / 2)^2 (5/2) = a^3 holds at T = 40/3 (the exact first hit, not before)."""
     t = exact("40/3")
-    return show((exact("3") * t / 2) ** 2 * exact("5/2") == a0**3)
+    return ((exact("3") * t / 2) ** 2 * exact("5/2") == a0**3)
 
 
 @theorem
@@ -234,7 +234,7 @@ def scaled_witness_hit_time_is_cubic():
     mu = exact("2")
     t = exact("40/3") * mu**3
     a_s = exact("10") * mu**2
-    return show((exact("3") * t / 2) ** 2 * exact("5/2") == a_s**3)
+    return ((exact("3") * t / 2) ** 2 * exact("5/2") == a_s**3)
 
 
 mu_scale = unknown("mu", above=0)

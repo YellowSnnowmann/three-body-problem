@@ -152,7 +152,7 @@ def positive_product_measure_does_not_give_a_nonempty_fibre():
     total = 1
     fibre_y0 = 1
     fibre_y1 = 0
-    return show(total > 0) and show(fibre_y1 == 0) and show(fibre_y0 + fibre_y1 == total)
+    return (total > 0) and (fibre_y1 == 0) and (fibre_y0 + fibre_y1 == total)
 
 
 @theorem
@@ -165,7 +165,7 @@ def uniformity_in_the_parameter_gives_every_fibre():
     total = x_size
     fibre_y0 = x_size
     fibre_y1 = 0
-    return show(total > 0) and show(fibre_y0 == x_size) and show(fibre_y0 + fibre_y1 == total)
+    return (total > 0) and (fibre_y0 == x_size) and (fibre_y0 + fibre_y1 == total)
 
 
 # ---------------------------------------------------------------------------------------------

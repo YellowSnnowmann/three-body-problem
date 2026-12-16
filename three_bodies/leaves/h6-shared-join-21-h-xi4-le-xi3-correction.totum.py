@@ -69,9 +69,9 @@ def a_large_xi_breaks_the_old_line():
     no float is used."""
     p, xi = Fraction(1), Fraction(2)
     return (
-        show(p**7 * xi**4 == Fraction(16))
-        and show(p**4 * xi**3 == Fraction(8))
-        and show(p**7 * xi**4 > p**4 * xi**3)
+        (p**7 * xi**4 == Fraction(16))
+        and (p**4 * xi**3 == Fraction(8))
+        and (p**7 * xi**4 > p**4 * xi**3)
     )
 
 
@@ -223,7 +223,7 @@ def the_X_factor_is_attained_at_the_endpoint():
     Exact rationals at X = 2; no float."""
     X, Cb = Fraction(2), Fraction(1)
     return (
-        show(Cb * X**4 == Fraction(16))
-        and show(Cb * X * X**3 == Fraction(16))
-        and show(Cb * X**4 == Cb * X * X**3)
+        (Cb * X**4 == Fraction(16))
+        and (Cb * X * X**3 == Fraction(16))
+        and (Cb * X**4 == Cb * X * X**3)
     )

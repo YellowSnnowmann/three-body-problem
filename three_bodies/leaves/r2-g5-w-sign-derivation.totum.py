@@ -200,12 +200,12 @@ def the_frame_has_the_signs_of_note_183_and_is_right_handed_as_f_g_i():
 
     neg_g = (0, -1, 0)
     return (
-        show(cr(m, f) == g)  # g = m x f
-        and show(cr(k, i) == neg_g)  # k x i = -g
-        and show(cr(k, g) == i)  # k x g = i
-        and show(cr(f, g) == i)  # (f, g, i) is right-handed
-        and show(cr(i, k) == g)  # (i, k, g) is right-handed
-        and show(cr(k, i) != g)  # so (k, i, g) is NOT right-handed
+        (cr(m, f) == g)  # g = m x f
+        and (cr(k, i) == neg_g)  # k x i = -g
+        and (cr(k, g) == i)  # k x g = i
+        and (cr(f, g) == i)  # (f, g, i) is right-handed
+        and (cr(i, k) == g)  # (i, k, g) is right-handed
+        and (cr(k, i) != g)  # so (k, i, g) is NOT right-handed
     )
 
 
@@ -283,7 +283,7 @@ def _psi3(J, E, N):
 def the_kepler_mean_of_the_second_moment_is_the_vector_formula_exactly():
     kep = _kepler_mean(MOM2)
     vec = _reduce_kepler(_psi2(J_K, E_K, N_K))
-    return show(kep == vec)
+    return (kep == vec)
 
 
 @theorem
@@ -291,7 +291,7 @@ def the_kepler_mean_of_the_third_moment_is_the_vector_formula_to_order_e_squared
     """Equal through e^2, for every direction N. The first term after is e^3."""
     kep = _truncate(_kepler_mean(MOM3), "e", 2)
     vec = _truncate(_reduce_kepler(_psi3(J_K, E_K, N_K)), "e", 2)
-    return show(kep == vec) and show(kep != {})
+    return (kep == vec) and (kep != {})
 
 
 # ---- 3. The secular flow. With H = H_Kepler - Psi and the Lie-Poisson brackets
@@ -347,7 +347,7 @@ def _row(i):
 @theorem
 def the_rows_start_at_order_p_squared_in_the_scaled_entries():
     """dE = p^2 du, so the means of the E-flow must have no p^0 or p^1 part."""
-    return all(show(min_power(_row(i), "p") >= 2) for i in range(3))
+    return all((min_power(_row(i), "p") >= 2) for i in range(3))
 
 
 ROW_U1 = scale(coeff(_row(2), "p", 2), 4 / 3)  # E3 = p^2 u1 : Z component
@@ -361,25 +361,25 @@ W_NOTE = scale(KAP, 5 / 4)  # w = 5 kappa / 4
 @theorem
 def the_first_row_is_two_u2_plus_w_Y1_over_four_with_a_plus_sign():
     expected = add(scale(U2, 2), scale(mul(W_NOTE, YY), 1 / 4))
-    return show(ROW_U1 == expected)
+    return (ROW_U1 == expected)
 
 
 @theorem
 def the_second_row_is_three_u1_and_has_no_w_term():
-    return show(ROW_U2 == scale(U1, 3))
+    return (ROW_U2 == scale(U1, 3))
 
 
 @theorem
 def the_component_of_the_flow_along_k_has_zero_mean_at_this_order():
     """It is the frame term: E must stay perpendicular to J, and k moves by O(p)."""
-    return show(ROW_X == {})
+    return (ROW_X == {})
 
 
 @theorem
 def the_cross_term_E_cross_grad_J_of_the_octupole_is_two_orders_smaller():
     """This is d/dk acting on b.N through (5 (k.N)^2 - 1). b.N does not depend on k
     at fixed b, so the derivative falls on the factor with k.N. It enters dE at p^4."""
-    return show(min_power(F3_FROM_J[1], "p") >= 2) and show(min_power(F3_FROM_J[2], "p") >= 2)
+    return (min_power(F3_FROM_J[1], "p") >= 2) and (min_power(F3_FROM_J[2], "p") >= 2)
 
 
 @theorem
@@ -387,7 +387,7 @@ def the_octupole_flow_from_the_derivative_in_E_is_of_order_one_and_has_the_plus_
     """J x grad_E Psi3 at the frame: Z component = (15/16)(5x^2-1) y, no p."""
     f3z = coeff(F3[2], "p", 0)
     expected = scale(mul(add(scale(pw(var("x"), 2), 5), const(-1)), var("y")), 15 / 16)
-    return show(f3z == expected)
+    return (f3z == expected)
 
 
 # ---- 4. One potential for both rows. The restricted potential has |J|^2 = 1 - |E|^2.
@@ -421,18 +421,18 @@ def the_averaged_potential_in_the_entries_is_the_one_of_h24_with_plus_w():
         mul(U2, U2),
         scale(mul(W_NOTE, YY, U2), 1 / 4),
     )
-    return show(POT == expected)
+    return (POT == expected)
 
 
 @theorem
 def the_rows_are_dU_du2_and_minus_dU_du1_with_the_same_w_in_row_and_potential():
-    return show(ROW_U1 == diff(POT, "u2")) and show(ROW_U2 == scale(diff(POT, "u1"), -1))
+    return (ROW_U1 == diff(POT, "u2")) and (ROW_U2 == scale(diff(POT, "u1"), -1))
 
 
 @theorem
 def the_equilibrium_of_the_rows_is_z_equal_minus_w_Y1_over_eight():
     z = scale(mul(W_NOTE, YY), -1 / 8)
-    return show(subs(ROW_U1, {"u2": z}) == {}) and show(subs(ROW_U2, {"u1": const(0)}) == {})
+    return (subs(ROW_U1, {"u2": z}) == {}) and (subs(ROW_U2, {"u1": const(0)}) == {})
 
 
 # ---- 5. Why the sign matters: the mean m3 of h24 with the right and the wrong sign of z.
@@ -449,14 +449,14 @@ def _m3(z):
 def with_equal_signs_m3_is_plus_w_squared_X_Y1_over_32():
     z = scale(mul(W_NOTE, YY), -1 / 8)
     expected = scale(mul(W_NOTE, W_NOTE, XX, YY), 1 / 32)
-    return show(_m3(z) == expected)
+    return (_m3(z) == expected)
 
 
 @theorem
 def with_a_sign_mismatch_m3_would_be_minus_w_squared_X_Y1_over_32():
     z = scale(mul(W_NOTE, YY), 1 / 8)
     expected = scale(mul(W_NOTE, W_NOTE, XX, YY), -1 / 32)
-    return show(_m3(z) == expected)
+    return (_m3(z) == expected)
 
 
 # ---- 6. The steps that are not shown.

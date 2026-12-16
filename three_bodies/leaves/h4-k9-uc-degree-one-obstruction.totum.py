@@ -438,10 +438,10 @@ def the_budget_at_a_zero_has_a_fixed_finite_row_vocabulary():
     over n the family gives the n-th DERIVATIVE at T = 0 of one fixed function (the
     exponential generating function), not the n-th Taylor coefficient."""
     return (
-        show(len(ROWS6) == 23)
-        and show((max(r[0] for r in ROWS6), max(r[1] for r in ROWS6)) == (3, 4))
-        and show((min(r[2] for r in ROWS6), max(r[2] for r in ROWS6)) == (-4, 2))
-        and show(COST6_B0 == [(1, 0, 2, 0, 0), (2, 0, 1, 0, 0), (3, 0, 0, 0, 0)])
+        (len(ROWS6) == 23)
+        and ((max(r[0] for r in ROWS6), max(r[1] for r in ROWS6)) == (3, 4))
+        and ((min(r[2] for r in ROWS6), max(r[2] for r in ROWS6)) == (-4, 2))
+        and (COST6_B0 == [(1, 0, 2, 0, 0), (2, 0, 1, 0, 0), (3, 0, 0, 0, 0)])
     )
 
 

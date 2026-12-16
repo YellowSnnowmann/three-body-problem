@@ -361,7 +361,7 @@ def the_between_sections_slack_is_even_larger():
     than p^M for M > 12. Exponents: section slack in v is 5, between-sections slack in v is
     6 - 2 = 4, and 5 > 4 > 0, so the off-section shift is larger still and no comparison is
     possible off the sections."""
-    return show(6 - 2 == 4) and show(5 > 4) and show(4 > 0)
+    return (6 - 2 == 4) and (5 > 4) and (4 > 0)
 
 
 # ---- 7. Named sorries: the inputs taken from other leaves. -------------------------------------

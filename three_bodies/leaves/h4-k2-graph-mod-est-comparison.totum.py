@@ -38,19 +38,19 @@ from totum import *
 @theorem
 def the_u_cubed_integral_has_exponent_minus_five_halves():
     """int (d+s^2)^-3 ds = d^(1/2-3) = d^-5/2: the lambda-row piece from the slow-error deltax."""
-    return show(1 / 2 - 3 == -5 / 2)
+    return (1 / 2 - 3 == -5 / 2)
 
 
 @theorem
 def the_u_squared_integral_has_exponent_minus_three_halves():
     """int (d+s^2)^-2 ds = d^(1/2-2) = d^-3/2: the lambda-row piece from the explicit remainder."""
-    return show(1 / 2 - 2 == -3 / 2)
+    return (1 / 2 - 2 == -3 / 2)
 
 
 @theorem
 def the_u_fourth_integral_has_exponent_minus_seven_halves():
     """int (d+s^2)^-4 ds = d^(1/2-4) = d^-7/2: one t-derivative of the u^-3 integrand."""
-    return show(1 / 2 - 4 == -7 / 2)
+    return (1 / 2 - 4 == -7 / 2)
 
 
 @theorem
@@ -123,7 +123,7 @@ def the_full_relative_loss_is_below_the_assigned_loss():
 def the_assigned_loss_is_seventeen_halves():
     """q = 1 + (5/2 + 5): one d^-1 for the j unit, and d^(-5/2-5) for the lambda row if its
     derivatives were charged to the section slow variable rather than reimbursed by j."""
-    return show(1 + (5 / 2 + 5) == 17 / 2)
+    return (1 + (5 / 2 + 5) == 17 / 2)
 
 
 # --- the floor d >= exp(-a/p^3) turns the d-power into an exponent ---------------------------

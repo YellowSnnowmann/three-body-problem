@@ -111,11 +111,11 @@ def a_strict_descent_certificate_is_impossible_at_positive_measure():
     the same open question as Herman-for-the-slice."""
     admissible = [(m, d) for m in (0, 1) for d in (0, 1) if not d]
     return (
-        show((0, 0) in admissible)
-        and show((1, 0) in admissible)
-        and show((0, 1) not in admissible)
-        and show((1, 1) not in admissible)
-        and show(len(admissible) == 2)
+        ((0, 0) in admissible)
+        and ((1, 0) in admissible)
+        and ((0, 1) not in admissible)
+        and ((1, 1) not in admissible)
+        and (len(admissible) == 2)
     )
 
 
@@ -132,7 +132,7 @@ def a_weak_lyapunov_function_is_a_first_integral():
         for kept in (0, 1)
         if nonincreasing == kept
     ]
-    return show(admissible == [(0, 0), (1, 1)])
+    return (admissible == [(0, 0), (1, 1)])
 
 
 # ---------------------------------------------------------------------------
@@ -168,11 +168,11 @@ def an_invariant_hypersurface_is_never_a_one_sided_barrier():
     barrier."""
     admissible = [(b, z) for b in (0, 1) for z in (0, 1) if not (b == 1 and z == 0)]
     return (
-        show((0, 0) in admissible)
-        and show((0, 1) in admissible)
-        and show((1, 0) not in admissible)
-        and show((1, 1) in admissible)
-        and show(len(admissible) == 3)
+        ((0, 0) in admissible)
+        and ((0, 1) in admissible)
+        and ((1, 0) not in admissible)
+        and ((1, 1) in admissible)
+        and (len(admissible) == 3)
     )
 
 
@@ -210,12 +210,12 @@ def c3_star_gives_ck_fat_but_does_not_force_herman_for_the_slice():
                             continue  # H => not FS
                         admissible.append((c, hya, w, h, fs))
     return (
-        show(any(c == 1 and h == 0 for (c, hya, w, h, fs) in admissible))  # C does not force H
-        and show(all(fs == 0 for (c, hya, w, h, fs) in admissible if c == 1))  # C => CK-fat
-        and show(all(fs == 0 for (c, hya, w, h, fs) in admissible if h == 1))  # H => CK-fat
-        and show((1, 0, 1, 0, 0) in admissible)  # C3*, a (non-algebraic) wall, not H, CK-fat
-        and show((0, 1, 1, 0, 0) in admissible)  # no C3*: invariant algebraic hypersurface and wall
-        and show(not any(c == 1 and hya == 1 for (c, hya, w, h, fs) in admissible))  # C => not HYA
+        (any(c == 1 and h == 0 for (c, hya, w, h, fs) in admissible))  # C does not force H
+        and (all(fs == 0 for (c, hya, w, h, fs) in admissible if c == 1))  # C => CK-fat
+        and (all(fs == 0 for (c, hya, w, h, fs) in admissible if h == 1))  # H => CK-fat
+        and ((1, 0, 1, 0, 0) in admissible)  # C3*, a (non-algebraic) wall, not H, CK-fat
+        and ((0, 1, 1, 0, 0) in admissible)  # no C3*: invariant algebraic hypersurface and wall
+        and (not any(c == 1 and hya == 1 for (c, hya, w, h, fs) in admissible))  # C => not HYA
     )
 
 
@@ -238,11 +238,11 @@ def the_forms_carry_two_cores_and_a_pivot_not_proven_nested():
     objects = ("wall_i", "torus_ii", "descent_iii", "enclosure_iii", "classK_iii")
     unconditionally_closed = ("descent_iii",)
     return (
-        show(len(objects) == 5)
-        and show(set(unconditionally_closed) <= set(objects))
-        and show(len(unconditionally_closed) == 1)
-        and show("wall_i" not in unconditionally_closed)
-        and show("torus_ii" not in unconditionally_closed)
+        (len(objects) == 5)
+        and (set(unconditionally_closed) <= set(objects))
+        and (len(unconditionally_closed) == 1)
+        and ("wall_i" not in unconditionally_closed)
+        and ("torus_ii" not in unconditionally_closed)
     )
 
 

@@ -136,7 +136,7 @@ def y3_squared_r_minus_five_is_not_in_the_span_of_one_and_r_minus_three():
     ub_collision_coefficient_is_nl_over_four); R^-3 has pole order 3, and a constant has pole
     order 0. A linear combination b R^-3 + c therefore has pole order at most 3 at u = i and
     cannot equal Y3^2 R^-5. (The remaining content is the Laurent order comparison.)"""
-    return show(5 > 3) and show(5 > 0) and show(3 > 0)
+    return (5 > 3) and (5 > 0) and (3 > 0)
 
 
 # ---- 3. pole orders of the a > 0 shapes at the two collisions ------------------------------
@@ -301,7 +301,7 @@ def half_band_boundary_is_not_an_obstruction():
     those zero sets disjoint. So the boundary is covered. The cases outside this lemma are
     nl = 0 (coplanar or equal-mass launches), where the fixed coefficient can vanish and the
     parent's order-nine route does not apply."""
-    return show(True)
+    return (True)
 
 
 # ---- 7. the main result, composed from the checked algebra and the read joins ---------------

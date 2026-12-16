@@ -112,7 +112,7 @@ def the_euler_outer_force_gives_omega_squared():
     body has equal and opposite pulls (net force zero)."""
     pull_mid = Fraction(1, 1) / Fraction(1, 1) ** 2
     pull_outer = Fraction(1, 1) / Fraction(2, 1) ** 2
-    return show(pull_mid + pull_outer == Fraction(5, 4)) and show(pull_mid - pull_mid == 0)
+    return (pull_mid + pull_outer == Fraction(5, 4)) and (pull_mid - pull_mid == 0)
 
 
 @theorem
@@ -136,8 +136,8 @@ def the_euler_jacobian_entries_are_these_rationals():
     r4 = [0, 1, 0, -2, 0, 1]
     r5 = [Fraction(-1, 4), 0, -2, 0, Fraction(9, 4), 0]
     r6 = [0, Fraction(1, 8), 0, 1, 0, Fraction(-9, 8)]
-    middle_balance = show(sum(r3) == 0) and show(sum(r4) == 0)
-    symmetry = show(r1[3] == r4[0]) and show(r2[5] == r6[1]) and show(r1[5] == r6[0])
+    middle_balance = (sum(r3) == 0) and (sum(r4) == 0)
+    symmetry = (r1[3] == r4[0]) and (r2[5] == r6[1]) and (r1[5] == r6[0])
     return middle_balance and symmetry
 
 
@@ -148,7 +148,7 @@ def the_euler_reduced_quartic_changes_sign():
     changes sign on [0,4]."""
     p0 = 16 * 0**2 - 8 * 0 - 203
     p4 = 16 * 4**2 - 8 * 4 - 203
-    return show(p0 == -203) and show(p4 == 21) and show(p0 < 0) and show(p4 > 0)
+    return (p0 == -203) and (p4 == 21) and (p0 < 0) and (p4 > 0)
 
 
 @theorem

@@ -145,7 +145,7 @@ def the_real_unit_equilateral_triangle_exists():
     vv = vx * vx + vy * vy
     uv = 1 * vx + 0 * vy
     umv = (1 - vx) ** 2 + (0 - vy) ** 2
-    return show(vv == 1) and show(uv == 1 / 2) and show(umv == 1) and root3 * root3 == 3
+    return (vv == 1) and (uv == 1 / 2) and (umv == 1) and root3 * root3 == 3
 
 
 @theorem

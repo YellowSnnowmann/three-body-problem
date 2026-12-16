@@ -156,7 +156,7 @@ def the_antecedents_have_a_model():
     proof, which is `g0411` and its two halves.
     """
     rp, bp, c = exact("2"), exact("8"), exact("3")
-    return show(rp > 0) and show(rp <= bp) and show(c > 0) and show(c / rp >= c / bp)
+    return (rp > 0) and (rp <= bp) and (c > 0) and (c / rp >= c / bp)
 
 
 @main

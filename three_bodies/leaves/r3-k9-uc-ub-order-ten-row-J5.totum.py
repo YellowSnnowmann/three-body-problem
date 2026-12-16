@@ -46,12 +46,10 @@ SMALL_PRIMES = (11, 13, 17, 19, 23)
 def lucas_p_plus_four_small_primes():
     """P_(p+4) = X^p P_4 modulo p, for every prime 11 <= p <= 23 (finite check). The proof for all
     p is by hand in the markdown (generating function), so this is only a test of it."""
-    return show(
-        all(
+    return (all(
             legendre_mod(p + 4, p) == {d + p: v for d, v in legendre_mod(4, p).items()}
             for p in SMALL_PRIMES
-        )
-    )
+        ))
 
 
 def padd(f, g, p):
@@ -104,7 +102,7 @@ def frobenius_step_holds(p):
 def frobenius_step_and_circle_mean_small_primes():
     """The sigma = +1 part of the frequency-p component of X^p P_4(X) mod p is
     g1^p (9 - 90 Y3^2/R^2 + 105 Y3^4/R^4)/64, for p = 11, 13, 17 (finite check of the hand step)."""
-    return show(all(frobenius_step_holds(p) for p in (11, 13, 17)))
+    return (all(frobenius_step_holds(p) for p in (11, 13, 17)))
 
 
 # ---- 2. the mean of P_4 over a circle, the mass moment, the excluded primes ---------------
@@ -126,7 +124,7 @@ def circle_moments_by_binomial_constant_term():
     """The constant term of (g1 z + g2/z)^k is C(k,k/2) (g1 g2)^(k/2) for even k: 2 and 6 for k = 2, 4."""
     from math import comb
 
-    return show(comb(2, 1) == 2) and show(comb(4, 2) == 6)
+    return (comb(2, 1) == 2) and (comb(4, 2) == 6)
 
 
 @theorem
@@ -187,10 +185,10 @@ def mass_moment_formula_and_excluded_primes_small_case():
     a, g = 1, 2
     ps = [p for p in primes_below(200) if p >= 11]
     return (
-        show(all(mass_moment_mod_p(a, g, p) == reduced_formula_mod_p(a, g, p) for p in ps))
-        and show(all(mass_moment_mod_p(a, g, p) != 0 for p in ps))
-        and show(mass_moment_mod_p(a, g, 5) == 0)
-        and show(a * g * (a - g) * (a * a + g * g) == -10)
+        (all(mass_moment_mod_p(a, g, p) == reduced_formula_mod_p(a, g, p) for p in ps))
+        and (all(mass_moment_mod_p(a, g, p) != 0 for p in ps))
+        and (mass_moment_mod_p(a, g, 5) == 0)
+        and (a * g * (a - g) * (a * a + g * g) == -10)
     )
 
 
@@ -201,8 +199,8 @@ def another_mass_pair_has_a_second_excluded_prime():
     a, g = 2, 3
     ps = [p for p in primes_below(200) if p >= 11 and p not in (13, 5)]
     return (
-        show(mass_moment_mod_p(a, g, 13) == 0)
-        and show(all(mass_moment_mod_p(a, g, p) != 0 for p in ps))
+        (mass_moment_mod_p(a, g, 13) == 0)
+        and (all(mass_moment_mod_p(a, g, p) != 0 for p in ps))
     )
 
 
@@ -214,7 +212,7 @@ def leading_numerator_at_the_collision():
     """F10 = [9 R^4 - 90 Y3^2 R^2 + 105 Y3^4] / (64 R^9). With R = 0 and Y3(u) = 2 w at u = +i,
     Y3(-u) = 2 wbar there, the R^-9 coefficient of A F10(u) + C F10(-u) is (105/64)(16 A w^4 +
     16 C wbar^4) = (105/4)(A w^4 + C wbar^4). Here shown as: 105 * 16 / 64 = 105 / 4."""
-    return show(exact("105") * 16 / 64 == exact("105/4"))
+    return (exact("105") * 16 / 64 == exact("105/4"))
 
 
 @theorem
@@ -324,13 +322,11 @@ def a_pth_power_is_constant_in_time_below_degree_p():
     """Why B0 'kills' G^p R^-2p: along the flow, (G R^-2)(T)^p = (G R^-2)(0)^p modulo p and T^p
     (Frobenius is a ring map in characteristic p; checked here for p = 5, 7, 11 and two series).
     So every row is, up to T^p, the constant (e.g_sigma)^p times its stripped time function."""
-    return show(
-        all(
+    return (all(
             pth_power_is_frozen(p, cs)
             for p in (5, 7, 11)
             for cs in ([3, 1, 4, 1, 5], [2, 7, 1, 8, 2, 8])
-        )
-    )
+        ))
 
 
 # ---- 4. the rows at Delta = 10 and their pole orders at u = +-i ----------------------------
@@ -458,9 +454,9 @@ def the_level_above_has_exactly_two_rows():
     (two tides of multipole (p-1)/2 each, eccentricity degree one, one mean-octupole bracket). O7 was
     missed by the parent leaf and by leaf r2-g6b-order-seven-row: V1 and V5a assume even remaining tides."""
     return (
-        show(survivors(4) == [] and octupole_rows(4) == [])
-        and show(survivors(7) == [R7C])
-        and show(octupole_rows(7) == [O7])
+        (survivors(4) == [] and octupole_rows(4) == [])
+        and (survivors(7) == [R7C])
+        and (octupole_rows(7) == [O7])
     )
 
 
@@ -518,9 +514,7 @@ def the_mean_octupole_is_odd_in_the_eccentricity():
     so agreement on the grid {0,1,2,3}^3 proves the identity (interpolation, hand step). It is not zero,
     so Z3 = -c M_3 (this) e / R^7 + O(e^3) breaks the ideal rule that V1 and V5a rest on."""
     grid = range(4)
-    return show(
-        all(octupole_e_derivative_matches(Frac(a), Frac(b), Frac(y)) for a in grid for b in grid for y in grid)
-    ) and show(Frac(15, 16) * 1 * (5 * 1 - 2) != 0)  # value at A = Y3 = 1, B = 0
+    return (all(octupole_e_derivative_matches(Frac(a), Frac(b), Frac(y)) for a in grid for b in grid for y in grid)) and (Frac(15, 16) * 1 * (5 * 1 - 2) != 0)  # value at A = Y3 = 1, B = 0
 
 
 @theorem
@@ -577,11 +571,11 @@ def rows_without_brackets_have_exact_shape_bounds():
     """For the rows with b = d = x = 0 the pole order is 2(L-p)+r: 9 for the single tide, 7 for three
     tides at L = p+2, 5 for five tides at L = p. R7c's function d/dT R^-2 has pole 4, its next digit 6."""
     return (
-        show(shape_pole(1, 4) == 9)
-        and show(shape_pole(3, 2) == 7)
-        and show(shape_pole(5, 0) == 5)
-        and show(shape_pole(2, 0, 1) == 4)
-        and show(shape_pole(2, 0, 2) == 6)
+        (shape_pole(1, 4) == 9)
+        and (shape_pole(3, 2) == 7)
+        and (shape_pole(5, 0) == 5)
+        and (shape_pole(2, 0, 1) == 4)
+        and (shape_pole(2, 0, 2) == 6)
     )
 
 
@@ -590,7 +584,7 @@ def the_octupole_integral_has_pole_five():
     """O7 by Duhamel (markdown sec 7): its time function is (1/G_sigma)(T) times the integral over [0, T] of
     W_sigma = G_sigma (5 Y3^2 - R^2) R^-7 (times its scalar). With dT = R du, the integrand W R du has pole
     6 at u = +-i, so the integral has pole 5; 1/G_sigma is regular and nonzero there (G+ G- = -Y3^2/4)."""
-    return show(7 - 1 - 1 == 5) and show(5 + 2 == 7) and show(2 + 5 == 7)
+    return (7 - 1 - 1 == 5) and (5 + 2 == 7) and (2 + 5 == 7)
 
 
 @theorem
@@ -602,10 +596,10 @@ def only_the_single_tide_reaches_order_nine():
     others = [v[0] for row, v in BOUND.items() if row != TEN[0] and v[0] is not None]
     others += [v[0] for v in OCT_BOUND.values()]
     return (
-        show(max(others) <= 8)
-        and show(BOUND[TEN[0]][0] == 9)
-        and show(sorted(BOUND) == sorted(TEN))
-        and show(sorted(OCT_BOUND) == OCT10)
+        (max(others) <= 8)
+        and (BOUND[TEN[0]][0] == 9)
+        and (sorted(BOUND) == sorted(TEN))
+        and (sorted(OCT_BOUND) == OCT10)
     )
 
 
@@ -868,7 +862,7 @@ def the_two_test_points_are_orthonormal_frames():
     for N, P in ((N_UB, P_UB), (N_GEN, P_GEN)):
         ok = ok and dot3(N, N).a.re == 1 and dot3(P, P).a.re == 1
         ok = ok and dot3(N, P).z() and dot3(N, N).b.z() and dot3(P, P).b.z()
-    return show(ok) and show(N_UB[2].a.re == P_UB[2].a.re == Frac(3, 5)) and show(N_UB[1].z())
+    return (ok) and (N_UB[2].a.re == P_UB[2].a.re == Frac(3, 5)) and (N_UB[1].z())
 
 
 RESULTS = {}
@@ -895,7 +889,7 @@ def variation_under_the_mean_quadrupole_has_pole_at_most_eight():
         ok = ok and r["consistent"] and r["ypole"] == 3 and r["hom_lowest"] == -1
         ok = ok and all(is_zero(r["dg"][e]) for e in (-12, -11, -10, -9))
         ok = ok and not is_zero(r["dg"][-8])
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -907,7 +901,7 @@ def variation_of_the_radial_function_has_pole_at_most_six():
     for key in ("ub", "gen"):
         r = results()[key]
         ok = ok and all(is_zero(r["dR3"][e]) for e in range(-12, -6))
-    return show(ok)
+    return (ok)
 
 
 # ---- 6. what is not shown ------------------------------------------------------------------

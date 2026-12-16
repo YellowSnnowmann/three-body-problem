@@ -91,25 +91,25 @@ def the_factor_below_one_is_forced():
 @theorem
 def an_instance_with_a_halved_factor():
     """(1/2)*3 < 3: an exact instance with 0 < t < 1."""
-    return show(Q(1, 2) * 3 < 3)
+    return (Q(1, 2) * 3 < 3)
 
 
 @theorem
 def an_instance_with_a_negative_factor():
     """(-2)*3 < 3: an exact instance with t < 0, the other sign of a factor below one."""
-    return show((-2) * 3 < 3)
+    return ((-2) * 3 < 3)
 
 
 @theorem
 def an_instance_with_a_zero_factor():
     """0*3 < 3: an exact instance at the boundary t = 0 of the branch t <= 0."""
-    return show(0 * 3 < 3)
+    return (0 * 3 < 3)
 
 
 @theorem
 def at_the_endpoint_the_product_is_equal():
     """1*3 == 3: at t = 1 the product is not strict, so the hypothesis must be t < 1."""
-    return show(1 * 3 == 3)
+    return (1 * 3 == 3)
 
 
 # Prints:

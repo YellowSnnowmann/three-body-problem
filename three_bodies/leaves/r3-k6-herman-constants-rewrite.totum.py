@@ -38,16 +38,16 @@ DELTA = exact(1)
 @theorem
 def threshold_is_29_over_80():
     """(a) c1 Gamma^2 = 5.8/16 = 29/80."""
-    return show(C1 * GAM**2 == exact("29/80"))
+    return (C1 * GAM**2 == exact("29/80"))
 
 
 @theorem
 def threshold_values_compared():
     """29/80 = 0.3625 against the old 7/8: the new threshold is 29/70 of the old one; 29/80 < 1/2."""
     return (
-        show(exact("29/80") == exact("0.3625"))
-        and show(exact("29/80") / exact("7/8") == exact("29/70"))
-        and show(exact("29/80") < exact("1/2"))
+        (exact("29/80") == exact("0.3625"))
+        and (exact("29/80") / exact("7/8") == exact("29/70"))
+        and (exact("29/80") < exact("1/2"))
     )
 
 
@@ -104,9 +104,9 @@ def the_factor_6_sqrt_210_is_twice_the_zeta_6_constant():
     2/sqrt(30240) = 1/sqrt(7560) = 1/(6 sqrt 210). So (3.56) is exactly the Cauchy-Schwarz bound, doubled because psi
     has a zero. The analytic steps are the join (Z)."""
     return (
-        show(exact(945) * 64 / 2 == 30240)
-        and show(exact(30240) / 4 == 7560)
-        and show(exact(36) * 210 == 7560)
+        (exact(945) * 64 / 2 == 30240)
+        and (exact(30240) / 4 == 7560)
+        and (exact(36) * 210 == 7560)
     )
 
 
@@ -116,13 +116,13 @@ def the_factor_6_sqrt_210_is_twice_the_zeta_6_constant():
 @theorem
 def the_pair_is_in_the_regime_delta_over_gamma():
     """(c) as the task words it: delta/Gamma = 4 >= 0.123."""
-    return show(DELTA / GAM == 4) and show(DELTA / GAM >= exact("0.123"))
+    return (DELTA / GAM == 4) and (DELTA / GAM >= exact("0.123"))
 
 
 @theorem
 def the_square_root_of_five_is_pinned():
     """s = sqrt 5 lies in (2.23606, 2.23607): 2.23606^2 < 5 < 2.23607^2, and squaring is increasing on positives."""
-    return show(exact("2.23606") ** 2 < 5) and show(5 < exact("2.23607") ** 2)
+    return (exact("2.23606") ** 2 < 5) and (5 < exact("2.23607") ** 2)
 
 
 @theorem
@@ -221,9 +221,7 @@ def fallback_pair_sup_norm_below_0_0023():
 def the_window_0_0046_holds_for_either_pair():
     """Whichever pair is used (A.2 or the replacement), with Gamma = 1/4 and M at most that pair's threshold,
     sup |psi| < 0.0046. The larger product C2 c is 0.77 (replacement) against 0.4698 (A.2)."""
-    return show(exact("0.154") * 5 == exact("0.77")) and show(exact("0.77") * GAM / 84 < exact("0.0046")) and show(
-        exact("0.4698") < exact("0.77")
-    )
+    return (exact("0.154") * 5 == exact("0.77")) and (exact("0.77") * GAM / 84 < exact("0.0046")) and (exact("0.4698") < exact("0.77"))
 
 
 # ---------------------------------------------------------------- the N4 check of h43 lines 292-294
@@ -242,7 +240,7 @@ def a_narrower_r_window_lies_in_the_wider_one():
 def old_values_for_the_record():
     """The values of h43 and why they stay out: 14/16 = 7/8, 0.097*14 = 1.358. They need k = (1/4, 1/32, 1/192)
     (phi periodic in r, Herman 11.1 and 3.8); our phi is not periodic in r."""
-    return show(14 * GAM**2 == exact("7/8")) and show(exact("0.097") * 14 == exact("1.358"))
+    return (14 * GAM**2 == exact("7/8")) and (exact("0.097") * 14 == exact("1.358"))
 
 
 # ---------------------------------------------------------------- the steps not shown

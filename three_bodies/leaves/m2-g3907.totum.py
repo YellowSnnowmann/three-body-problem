@@ -61,7 +61,7 @@ def the_square_of_the_scaled_product_is_sixteen_times_the_squares():
 @theorem
 def sixteen_is_positive():
     """16 > 0, the constant factor of the step."""
-    return show(16 > 0)
+    return (16 > 0)
 
 
 @theorem

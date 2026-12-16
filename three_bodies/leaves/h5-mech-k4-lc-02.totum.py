@@ -31,13 +31,13 @@ from totum import *
 @theorem
 def the_quoted_pi_bound_is_below_four():
     """31416/10000 < 4, exactly: 31416 < 40000."""
-    return show(exact("31416/10000") < 4) and show(31416 < 40000)
+    return (exact("31416/10000") < 4) and (31416 < 40000)
 
 
 @theorem
 def two_over_pi_at_the_quoted_bound_is_at_least_one_half():
     """2/(31416/10000) >= 1/2, equivalently 40000 >= 31416."""
-    return show(2 / exact("31416/10000") >= exact("1/2")) and show(40000 >= 31416)
+    return (2 / exact("31416/10000") >= exact("1/2")) and (40000 >= 31416)
 
 
 @theorem

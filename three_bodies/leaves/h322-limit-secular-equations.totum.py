@@ -141,10 +141,10 @@ def the_chord_of_one_radian():
     and 4 - chord^2 >= 3 so the antipodal distance is >= 1.7."""
     s = sin(exact("0.5"))
     return (
-        show(2 * s > exact("0.958"))
-        and show(2 * s < exact("0.959"))
-        and show(exact("0.958") * exact("0.99") > exact("0.94"))
-        and show(4 - exact("0.959") ** 2 >= 3)
+        (2 * s > exact("0.958"))
+        and (2 * s < exact("0.959"))
+        and (exact("0.958") * exact("0.99") > exact("0.94"))
+        and (4 - exact("0.959") ** 2 >= 3)
     )
 
 

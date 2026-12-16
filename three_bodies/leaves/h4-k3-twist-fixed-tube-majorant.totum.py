@@ -61,7 +61,7 @@ def the_ellipse_invariant_uses_mu_squared():
     a = Fraction(3)
     e = Fraction(0)
     L2 = mu * mu * a * (1 - e * e)
-    return show(L2 == 12) and show(mu * a * (1 - e * e) == 6)
+    return (L2 == 12) and (mu * a * (1 - e * e) == 6)
 
 
 @theorem
@@ -73,7 +73,7 @@ def the_collision_floor_is_positive_with_mu_squared():
     mu = Fraction(2)
     a_max = Fraction(3)
     c0 = l0 * l0 / (mu * mu * a_max)
-    return show(c0 == Fraction(1, 12)) and show(c0 > 0) and show(mu * a_max > 0)
+    return (c0 == Fraction(1, 12)) and (c0 > 0) and (mu * a_max > 0)
 
 
 # ---------------------------------------------------------------- exact complex pairs (Q(i))
@@ -132,14 +132,14 @@ MODE_DATA = {
 def the_average_keeps_only_the_mean():
     """A D = average of D over the circle action is the zero mode; every nonzero mode averages to
     zero.  On the sample data A D = {0: 2/3}."""
-    return show(mode_mean(MODE_DATA) == {0: cx(Fraction(2, 3))})
+    return (mode_mean(MODE_DATA) == {0: cx(Fraction(2, 3))})
 
 
 @theorem
 def the_primitive_has_the_homological_coefficient():
     """The integration by parts (1/2pi)int_0^{2pi}(s-pi)e^{iks}ds = 1/(ik) for k != 0 gives the
     exact coefficient 1/(i k).  The exact imaginary unit satisfies i*i = -1 and 1/i = -i."""
-    return show(cmul(IU, IU) == cx(-1)) and show(cdiv(cx(1), IU) == cx(0, -1))
+    return (cmul(IU, IU) == cx(-1)) and (cdiv(cx(1), IU) == cx(0, -1))
 
 
 @theorem
@@ -153,7 +153,7 @@ def the_generator_reconstructs_D_minus_AD():
         for k, w in modewise_derivative(mode_primitive(MODE_DATA, omega)).items()
     }
     d_minus_mean = {k: c for k, c in MODE_DATA.items() if k != 0}
-    return show(reconstructed == d_minus_mean)
+    return (reconstructed == d_minus_mean)
 
 
 @theorem
@@ -203,7 +203,7 @@ def the_picard_map_is_a_half_contraction():
     M = Fraction(10, 1)
     tau0 = rho / (4 * M)
     ratio = tau0 * (2 * M / rho)
-    return show(ratio == Fraction(1, 2)) and show(tau0 * M == rho / 4) and show(tau0 * M <= rho / 4)
+    return (ratio == Fraction(1, 2)) and (tau0 * M == rho / 4) and (tau0 * M <= rho / 4)
 
 
 @theorem
@@ -211,7 +211,7 @@ def the_local_flow_keeps_the_variation_bounded():
     """The variational equation D_tau D_z Phi = DZ(Phi) D_z Phi, D_z Phi_0 = I, integrates to
     D_z Phi - I = int_0^tau DZ(Phi) D_z Phi ds, so |D_z Phi - I| <= tau0*(2M/rho)*sup|D_z Phi| and
     Gronwall gives sup|D_z Phi| <= exp(1/2), whence |D_z Phi - I| <= (1/2) exp(1/2) < 1."""
-    return show(Fraction(1, 2) <= 1) and show(Fraction(1, 2) < 1)
+    return (Fraction(1, 2) <= 1) and (Fraction(1, 2) < 1)
 
 
 # ---------------------------------------------------------------- finite composition (section 4)
@@ -225,7 +225,7 @@ def one_period_is_covered_by_finitely_many_steps():
     T_max = Fraction(100, 1)
     tau0 = Fraction(1, 40)
     N = 4000
-    return show(N * tau0 >= T_max) and show(N >= 1)
+    return (N * tau0 >= T_max) and (N >= 1)
 
 
 @theorem
@@ -246,7 +246,7 @@ def the_invariant_tube_is_carried_to_itself():
     = sup_{u in [0,2pi]} dist(g_u z,K) = phi(z), because g_{u+2pi}=g_u and g_{2pi}=id.  In mode
     language the folded window is the same: e^{2pi i k}=1 for every integer k."""
     e2pii = cx(1)
-    return show(cmul(cmul(e2pii, e2pii), e2pii) == cx(1)) and show(cmul(e2pii, cx(5)) == cx(5))
+    return (cmul(cmul(e2pii, e2pii), e2pii) == cx(1)) and (cmul(e2pii, cx(5)) == cx(5))
 
 
 # ---------------------------------------------------------------- Lie pullback (section 8)
@@ -260,7 +260,7 @@ def the_pullback_condition_keeps_the_flow_in_the_domain():
     K = Fraction(3, 1)
     chi = Fraction(1, 12)
     delta = Fraction(1, 4)
-    return show(K * chi <= delta) and show(chi * 1 <= delta)
+    return (K * chi <= delta) and (chi * 1 <= delta)
 
 
 @theorem
@@ -272,7 +272,7 @@ def the_pullback_bound_has_one_inverse_width():
     delta = Fraction(1, 4)
     K = Fraction(3, 1)
     one_over_delta = K / delta
-    return show(one_over_delta == Fraction(12, 1)) and show(one_over_delta >= 1)
+    return (one_over_delta == Fraction(12, 1)) and (one_over_delta >= 1)
 
 
 @theorem
@@ -293,7 +293,7 @@ def a_full_turn_is_the_identity_on_each_mode():
     omega is the mean motion and the Kepler ellipse closes after one period.  In mode language the
     2pi shift multiplies e^{ik lambda} by e^{2pi i k} = 1 for every integer k."""
     e2pii = cx(1)  # e^{2 pi i} = 1, so any power of it is 1
-    return show(cmul(cmul(e2pii, e2pii), e2pii) == cx(1)) and show(cmul(e2pii, cx(7)) == cx(7))
+    return (cmul(cmul(e2pii, e2pii), e2pii) == cx(1)) and (cmul(e2pii, cx(7)) == cx(7))
 
 
 # ----------------------------------- this pass: corrected identity form,
@@ -308,7 +308,7 @@ def vanishing_on_a_limit_set_does_not_force_zero():
     f(0,1)=1."""
     f_at_0_0 = cx(0)
     f_at_0_1 = cx(1)
-    return show(f_at_0_0 == cx(0)) and show(f_at_0_1 != cx(0))
+    return (f_at_0_0 == cx(0)) and (f_at_0_1 != cx(0))
 
 
 @theorem
@@ -322,7 +322,7 @@ def the_inverse_jacobian_is_the_group_law_reciprocal():
     j = Fraction(3)
     h = Fraction(1, 3)
     C1 = Fraction(4)
-    return show(j * h == 1) and show(h == 1 / j) and show(abs(h) <= C1)
+    return (j * h == 1) and (h == 1 / j) and (abs(h) <= C1)
 
 
 @theorem
@@ -345,7 +345,7 @@ def the_folding_window_is_two_pi_periodic():
     2pi-periodic, from g_{2pi}=id and the group law.  In mode language
     e^{2pi i k}=1 for every integer k."""
     e2pii = cx(1)
-    return show(cmul(e2pii, e2pii) == cx(1)) and show(cmul(cmul(e2pii, e2pii), cx(9)) == cx(9))
+    return (cmul(e2pii, e2pii) == cx(1)) and (cmul(cmul(e2pii, e2pii), cx(9)) == cx(9))
 
 
 # ----------------------------------- this pass: the two proof corrections
@@ -434,11 +434,11 @@ def the_cauchy_radius_fits_the_displacement():
     chi = Fraction(1, 4)
     displacement = chi  # |Phi_s z - z| <= |s| sup|X_chi| <= ||chi||
     return (
-        show(K * chi == delta)
-        and show(displacement <= delta / 2)
-        and show(delta - displacement == delta / 2)
-        and show(delta - displacement > 0)
-        and show(1 / (delta / 2) == 2 / delta)
-        and show(2 / delta == 4)
-        and show(K >= 2)
+        (K * chi == delta)
+        and (displacement <= delta / 2)
+        and (delta - displacement == delta / 2)
+        and (delta - displacement > 0)
+        and (1 / (delta / 2) == 2 / delta)
+        and (2 / delta == 4)
+        and (K >= 2)
     )

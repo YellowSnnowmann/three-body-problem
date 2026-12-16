@@ -97,7 +97,7 @@ def exponent_c_exceeds_h_by_more_than_h_small_eccentricity():
 def the_grid_ratio_is_below_the_needed_ratio():
     """Need approximants at error exponent C > 2H + 5, ratio C/H > 2.  Dirichlet gives ratio 5/4 for
     four numbers (error N^-(1 + 1/4) at height N), below 2."""
-    return show(1 + 1 / 4 < 2) and show(2 * 1 + 5 > 1)
+    return (1 + 1 / 4 < 2) and (2 * 1 + 5 > 1)
 
 
 # 4. Named unshown steps.

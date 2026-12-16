@@ -79,14 +79,14 @@ def the_frame_identities_at_twelve_points():
         c, l, k, m, f, g, i = _frame(t)
         ok = (
             ok
-            and show(_dot(f, i) == -c)
-            and show(_dot(g, i) == 0)
-            and show(_dot(f, k) == l)
-            and show(_dot(i, k) == 0)
-            and show(_cross(k, i) == (0, -1, 0))
-            and show(_cross(k, g) == i)
-            and show(_cross(i, g) == tuple(-x for x in k))
-            and show(_cross(f, g) == m)
+            and (_dot(f, i) == -c)
+            and (_dot(g, i) == 0)
+            and (_dot(f, k) == l)
+            and (_dot(i, k) == 0)
+            and (_cross(k, i) == (0, -1, 0))
+            and (_cross(k, g) == i)
+            and (_cross(i, g) == tuple(-x for x in k))
+            and (_cross(f, g) == m)
         )
     return ok
 
@@ -106,7 +106,7 @@ def the_inner_orbit_runs_from_g_to_i_so_the_longitude_from_i_to_g_decreases():
     along +k, hence dlam/dt = -n < 0 (n = 1/I^3 > 0). Checked as i x g = -k above; here the sign."""
     c, l, k, m, f, g, i = _frame(1 / 2)
     ig = _cross(i, g)
-    return show(ig == tuple(-x for x in k)) and show(_dot(ig, k) == -1)
+    return (ig == tuple(-x for x in k)) and (_dot(ig, k) == -1)
 
 
 # ---- 2. A0, B0 at the section.
@@ -272,7 +272,7 @@ def the_derivative_of_the_ripple_matches_the_torque_for_either_sign_of_eps():
 def the_crossing_shift_is_the_product_of_two_small_sizes():
     """Delta theta = O(p^7) and dC_new/dtheta = O(p^5) at y = 0 give p^7 * p^5 = p^12 in C, which is
     p^10 in v. Exponent arithmetic only."""
-    return show(7 + 5 == 12) and show(12 - 2 == 10) and show(6 + 1 == 7) and show(7 - 2 == 5)
+    return (7 + 5 == 12) and (12 - 2 == 10) and (6 + 1 == 7) and (7 - 2 == 5)
 
 
 # ---- 5. Named sorries: the size estimates and the identifications that no program here checks.

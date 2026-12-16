@@ -120,8 +120,8 @@ def the_two_special_points_are_covered():
     f1^2 = (1-5u)^2 (1-u)/16 is (8/3)^2 (4/15)/16 = 0.1185...: both exceed 1/25, so neither zero survives a half turn."""
     u1, u2 = exact("1/5"), exact("11/15")
     return (
-        show(u1 * (11 - 15 * u1) ** 2 / 16 == exact("4/5"))
-        and show((1 - 5 * u2) ** 2 * (1 - u2) / 16 > 1 / 25)
+        (u1 * (11 - 15 * u1) ** 2 / 16 == exact("4/5"))
+        and ((1 - 5 * u2) ** 2 * (1 - u2) / 16 > 1 / 25)
     )
 
 

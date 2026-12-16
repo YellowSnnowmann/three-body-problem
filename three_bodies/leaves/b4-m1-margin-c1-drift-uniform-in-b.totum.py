@@ -90,10 +90,10 @@ def tidal_constants_at_half():
     record the s-factors: 2/s^3 = 16, 1/s^3 = 8 (C4 = C1/2), 3/s^4 = 48 (C5),
     3/s^4 <= 12 (C3/mt). So C1 = 16 m3, C4 = 8 m3, C5 = 48 m3, C3 <= 12 mt."""
     return (
-        show(2 / (1 / 2) ** 3 == 16)
-        and show(1 / (1 / 2) ** 3 == 8)
-        and show(3 / (1 / 2) ** 4 == 48)
-        and show((3 / 4) * (1 / (1 / 2) ** 4) == 12)
+        (2 / (1 / 2) ** 3 == 16)
+        and (1 / (1 / 2) ** 3 == 8)
+        and (3 / (1 / 2) ** 4 == 48)
+        and ((3 / 4) * (1 / (1 / 2) ** 4) == 12)
     )
 
 
@@ -148,7 +148,7 @@ def energy_drift_constant():
 def outer_radial_integral():
     """One monotone leg: int |R'| R^-4 dt = int |dR| R^-4 <= (1/3) S^-3. Two legs
     (out and back, or a final leg), at most (2/3) S^-3; independent of the turn radius B."""
-    return show(2 * (1 / 3) == 2 / 3)
+    return (2 * (1 / 3) == 2 / 3)
 
 
 @theorem
@@ -242,9 +242,9 @@ def radial_acceleration_sign():
     hence R'' <= -mt/(2 R^2) < 0: R' falls, R turns at most once, every leg is monotone.
     S_geo = max(14 ah, 16 hm^2/mt) is this."""
     return (
-        show(4 * (1 / 16) == 1 / 4)
-        and show(48 / 196 <= 1 / 4)
-        and show(1 - (1 / 4) - (1 / 4) == 1 / 2)
+        (4 * (1 / 16) == 1 / 4)
+        and (48 / 196 <= 1 / 4)
+        and (1 - (1 / 4) - (1 / 4) == 1 / 2)
     )
 
 
@@ -287,7 +287,7 @@ def beta_integral_split_arithmetic():
     is <= m_tot^(-1/2)[(2 sqrt 2/3) S^(-3/2) + 8 B^(-3/2)] <= (2 sqrt 2/3 + 8) S^(-3/2)
     <= 9 S^(-3/2) since B >= S. The scalar facts checked here are
     2^(5/2) * 2 sqrt(1/2) = 8 and 2 sqrt 2 / 3 + 8 <= 9."""
-    return agrees(4 * sqrt(2) * 2 * sqrt(1 / 2), 8) and show(2 * sqrt(2) / 3 + 8 <= 9)
+    return agrees(4 * sqrt(2) * 2 * sqrt(1 / 2), 8) and (2 * sqrt(2) / 3 + 8 <= 9)
 
 
 @theorem

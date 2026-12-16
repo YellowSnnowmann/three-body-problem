@@ -114,7 +114,7 @@ def the_squared_amplitude_of_the_displacement_is_four_times_c2_plus_t_times_one_
             da = _eval(_d({(2, 0): c**2, (0, 2): Fraction(-1)}), x, y)
             db = _eval(_d({(1, 1): -2 * c}), x, y)
             ok = ok and (da**2 + db**2 == 4 * (c**2 + x**2 * y**2 * (1 - c**2) ** 2))
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -172,7 +172,7 @@ def the_weights_of_G_below_twelve():
     osc = {6, 8, 10}
     chain = {w + 3 for w in osc}
     below = sorted(w for w in osc | chain if w < 12)
-    return show(below == [6, 8, 9, 10, 11]) and show(min(2 * w for w in osc) == 12)
+    return (below == [6, 8, 9, 10, 11]) and (min(2 * w for w in osc) == 12)
 
 
 # ---- D. The circular part of the second-order term has no lam.
@@ -211,7 +211,7 @@ def the_three_rotation_fields_on_the_complex_position():
     ok2 = _ccross(E2, QC) == ((0, 0, -1), ZERO)
     ok3 = _ccross(E3, QC) == _neg(_times_i(QC))
     ok4 = _ccross(E2, QC) == _times_i(_ccross(E1, QC))
-    return show(ok1 and ok2 and ok3 and ok4)
+    return (ok1 and ok2 and ok3 and ok4)
 
 
 @theorem

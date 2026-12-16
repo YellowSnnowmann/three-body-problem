@@ -94,7 +94,7 @@ def one_step_already_breaks_S_to_minus_K():
 def a_modified_conserved_quantity_close_to_H_cannot_help():
     """If |F - H| <= 1/16 then F rises by at least 3/8 - 2/16 = 1/4 between G = 1/2 and G = 1.
     Arithmetic of that step."""
-    return show(Fraction(3, 8) - 2 * Fraction(1, 16) == Fraction(1, 4))
+    return (Fraction(3, 8) - 2 * Fraction(1, 16) == Fraction(1, 4))
 
 
 # ------------------------------------------------------------------ 2. a convergent sequence still drifts

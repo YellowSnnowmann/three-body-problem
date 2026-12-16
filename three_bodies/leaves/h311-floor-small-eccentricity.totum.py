@@ -49,7 +49,7 @@ def eccentricity_is_order_d_p_squared():
 def the_note_89_constants_fit():
     """15*2.04 + 2.04^3 < 157/4 and 16*157 = 2512."""
     c = exact("2.04")
-    return show(15 * c + c**3 < exact("157/4")) and show(16 * 157 == 2512)
+    return (15 * c + c**3 < exact("157/4")) and (16 * 157 == 2512)
 
 
 @theorem

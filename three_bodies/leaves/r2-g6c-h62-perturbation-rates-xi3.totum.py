@@ -103,16 +103,16 @@ def physical_time_rates_have_the_stated_powers():
     dN = mul(dY, inv(R))
     return all(
         [
-            show(dY == (-1, 3)),
-            show(dV_a == (2, 4)),
-            show(dV_b == (2, 4)),
-            show(dh_a == (0, 3)),
-            show(dh_b == (0, 3)),
-            show(inner == (0, 3)),
-            show(dA_a == (1, 3)),
-            show(dA_b == (1, 3)),
-            show(dA_c == (1, 3)),
-            show(dN == (1, 4)),
+            (dY == (-1, 3)),
+            (dV_a == (2, 4)),
+            (dV_b == (2, 4)),
+            (dh_a == (0, 3)),
+            (dh_b == (0, 3)),
+            (inner == (0, 3)),
+            (dA_a == (1, 3)),
+            (dA_b == (1, 3)),
+            (dA_c == (1, 3)),
+            (dN == (1, 4)),
         ]
     )
 
@@ -123,7 +123,7 @@ chi_rate = (3, 2)  # dchi/dtime = sqrt(K q0) p^3 xi^2
 @theorem
 def hamiltonian_rate_of_chi_is_p3_xi2():
     """dchi/dtime = |h|/R^2 with |h| = sqrt(K q0)/p, R^-2 = p^4 xi^2."""
-    return show(mul(Hsize, (4, 2)) == chi_rate)
+    return (mul(Hsize, (4, 2)) == chi_rate)
 
 
 @theorem
@@ -132,9 +132,9 @@ def dividing_by_chi_rate_leaves_a_factor_xi():
     q = lambda a: mul(a, inv(chi_rate))
     return all(
         [
-            show(q((0, 3)) == (-3, 1)),
-            show(q((1, 3)) == (-2, 1)),
-            show(q((1, 4)) == (-2, 2)),
+            (q((0, 3)) == (-3, 1)),
+            (q((1, 3)) == (-2, 1)),
+            (q((1, 4)) == (-2, 2)),
         ]
     )
 
@@ -143,11 +143,11 @@ def dividing_by_chi_rate_leaves_a_factor_xi():
 def clock_rate_of_t_per_chi_is_p_minus_5_xi():
     """t = (I - Iinf)/p^2, dI/dtime = O(xi^3): dt/dchi = xi / p^5."""
     t_rate = mul((0, 3), (-2, 0))
-    return show(mul(t_rate, inv(chi_rate)) == (-5, 1))
+    return (mul(t_rate, inv(chi_rate)) == (-5, 1))
 
 
 @theorem
 def exterior_derivative_of_xi_cubed_keeps_smoothness():
     """d/dxi (xi^3 g) = xi^2 (3 g + xi g'): the loss of one power of xi is
     repaid by dxi/dY = p^2 xi^2 (one more xi than G itself needs)."""
-    return show(mul((0, 2), dxi_dY) == mul((0, 3), dN_dY))
+    return (mul((0, 2), dxi_dY) == mul((0, 3), dN_dY))

@@ -97,11 +97,11 @@ def the_three_layers_at_order_N_plus_four():
     """Delta = 10 has x = 2 (Delta0 = 4), x = 1 (Delta0 = 7) and x = 0 (Delta0 = 10).
     The p^0 equation at that t-degree is the last one; the x = 1 layer is the first live one."""
     return (
-        show(4 + 3 * 2 == 10)
-        and show(7 + 3 * 1 == 10)
-        and show(10 + 3 * 0 == 10)
-        and show(2 > 1)
-        and show(1 > 0)
+        (4 + 3 * 2 == 10)
+        and (7 + 3 * 1 == 10)
+        and (10 + 3 * 0 == 10)
+        and (2 > 1)
+        and (1 > 0)
     )
 
 
@@ -275,16 +275,16 @@ def the_census_reproduces_the_order_ten_leaf_and_adds_the_missed_classes():
     nine even rows of the order-ten leaf, two octupole rows, the a > 0 rows, and the two b = 2
     octupole rows."""
     return (
-        show(len([t for t in EVEN if t[0] == 5]) == 1)
-        and show(len([t for t in EVEN if t[0] == 6]) == 2)
-        and show(len([t for t in EVEN if t[0] == 7]) == 1)
-        and show(len([t for t in OCT if t[0] == 7]) == 1)
-        and show((8, 1, 0, 0, 0, 2, 0, 0) in EVEN)
-        and show(len([t for t in EVEN if t[0] == 10]) == 9)
-        and show(len([t for t in OCT if t[0] == 10]) == 4)
-        and show(len([t for t in APOS if t[0] == 7]) == 1)
-        and show(len([t for t in APOS if t[0] == 8]) == 1)
-        and show(len([t for t in APOS if t[0] == 10]) == 2)
+        (len([t for t in EVEN if t[0] == 5]) == 1)
+        and (len([t for t in EVEN if t[0] == 6]) == 2)
+        and (len([t for t in EVEN if t[0] == 7]) == 1)
+        and (len([t for t in OCT if t[0] == 7]) == 1)
+        and ((8, 1, 0, 0, 0, 2, 0, 0) in EVEN)
+        and (len([t for t in EVEN if t[0] == 10]) == 9)
+        and (len([t for t in OCT if t[0] == 10]) == 4)
+        and (len([t for t in APOS if t[0] == 7]) == 1)
+        and (len([t for t in APOS if t[0] == 8]) == 1)
+        and (len([t for t in APOS if t[0] == 10]) == 2)
     )
 
 
@@ -301,12 +301,12 @@ def the_census_contains_every_row_note_129_lists():
     even-quadrupole ideal of note 129 sec 3 is the load-bearing assertion, and it fails for an
     odd octupole remaining tide)."""
     return (
-        show((5, 1, 0, 0, 0, 1, 0, 0) in EVEN)
-        and show((6, 1, 0, 2, 0, 0, 0, 0) in EVEN)
-        and show((6, 3, 0, 0, 0, 0, 0, 0) in EVEN)
-        and show((7, 2, 1, -1, 1, 0, 0, 0, 0) in OCT)
-        and show((8, 1, 1, -1, 1, 0, 1, 0, 0) in OCT)
-        and show((10, 2, 2, -2, 2, 0, 0, 0, 0) in OCT)
+        ((5, 1, 0, 0, 0, 1, 0, 0) in EVEN)
+        and ((6, 1, 0, 2, 0, 0, 0, 0) in EVEN)
+        and ((6, 3, 0, 0, 0, 0, 0, 0) in EVEN)
+        and ((7, 2, 1, -1, 1, 0, 0, 0, 0) in OCT)
+        and ((8, 1, 1, -1, 1, 0, 1, 0, 0) in OCT)
+        and ((10, 2, 2, -2, 2, 0, 0, 0, 0) in OCT)
     )
 
 
@@ -320,10 +320,10 @@ def v2_corrected_the_loss_zero_row_dies_and_the_loss_one_row_is_r7c():
     component is zero mod p.  With loss = 1 the row costs exactly 7 and is R7c.  So the first
     pass's V2 (remove both loss values) was wrong; the row with loss = 1 is live."""
     return (
-        show(2 * 0 + 2 * 2 + 3 * 0 + 3 * 0 + 0 == 4)
-        and show(2 * 0 + 2 * 2 + 3 * 1 + 3 * 0 + 0 == 7)
-        and show((7, 2, 0, 0, 0, 1, 0, 0) in EVEN)
-        and show(len([t for t in EVEN if t[1] == 2 and t[3] == 0 and t[4] == 0 and t[5] == 0]) == 0)
+        (2 * 0 + 2 * 2 + 3 * 0 + 3 * 0 + 0 == 4)
+        and (2 * 0 + 2 * 2 + 3 * 1 + 3 * 0 + 0 == 7)
+        and ((7, 2, 0, 0, 0, 1, 0, 0) in EVEN)
+        and (len([t for t in EVEN if t[1] == 2 and t[3] == 0 and t[4] == 0 and t[5] == 0]) == 0)
     )
 
 

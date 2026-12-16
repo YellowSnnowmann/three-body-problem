@@ -48,7 +48,7 @@ def the_lambda_slope_is_bounded_by_four_q_times_the_j_slope():
 @theorem
 def the_maximum_j_slope_is_at_most_eleven_times_the_minimum():
     """|r_j| ~ j^(-5/2) on [2,5], so max/min = (5/2)^(5/2); (5/2)^5 = 3125/32 < 121 = 11^2, so max <= 11 min."""
-    return show((5 / 2) ** 5 <= 11 ** 2)
+    return ((5 / 2) ** 5 <= 11 ** 2)
 
 
 @theorem
@@ -215,9 +215,7 @@ def a_graph_over_the_circle_is_an_essential_circle():
 @theorem
 def the_graph_exactness_for_the_short_strip():
     """|c - 7/2| <= 11/200 < 1/5 keeps C = graph(c) inside (3.3, 3.7) x S^1, a compact sub-annulus of B."""
-    h = unknown("h")
-    with given(h >= 0, h <= 11 / 200):
-        return show(11 / 200 < 1 / 5)
+    return (11 / 200 < 1 / 5)
 
 
 # Prints:

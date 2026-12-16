@@ -101,7 +101,7 @@ def mono(i, j):
 def same(P, Q):
     ok = True
     for k in set(P) | set(Q):
-        ok = ok and show(P.get(k, Rat(0)) == Q.get(k, Rat(0)))
+        ok = ok and P.get(k, Rat(0)) == Q.get(k, Rat(0))
     return ok
 
 
@@ -215,7 +215,7 @@ def lin(**kw):
 def lsame(P, Q):
     ok = True
     for k in set(P) | set(Q):
-        ok = ok and show(P.get(k, (Rat(0), Rat(0))) == Q.get(k, (Rat(0), Rat(0))))
+        ok = ok and P.get(k, (Rat(0), Rat(0))) == Q.get(k, (Rat(0), Rat(0)))
     return ok
 
 

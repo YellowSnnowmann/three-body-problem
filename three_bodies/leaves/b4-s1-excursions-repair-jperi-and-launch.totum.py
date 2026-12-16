@@ -332,9 +332,7 @@ def the_sharper_constant_needs_three_quarters_S():
     27/8 times the R >= 3 S/4 one.  So the first version's tau_0 = (1024/9) m_k a_hi S^-3
     and C_T = (512/9) ... are the sharper route's constants, correct under R >= 3 S/4
     (route b, or route a with the larger threshold 4 V T_m), and NOT under R >= S/2."""
-    return show(exact("27") / 8 * (exact("1024") / 9) == exact("384")) and show(
-        exact("27") / 8 * (exact("512") / 9) == exact("192")
-    )
+    return (exact("27") / 8 * (exact("1024") / 9) == exact("384")) and (exact("27") / 8 * (exact("512") / 9) == exact("192"))
 
 
 # ===========================================================================

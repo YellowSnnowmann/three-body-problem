@@ -646,9 +646,9 @@ def the_rational_square_test_is_exact_on_a_grid():
 def twelve_is_not_a_rational_square_but_16_is():
     """2 K_M S = 12 is not a rational square (3-adic parity, hand J7); 16 = 4^2 and 36 = 6^2 are."""
     return (
-        show(not is_rational_square(12, 1))
-        and show(is_rational_square(16, 1))
-        and show(is_rational_square(36, 1))
+        (not is_rational_square(12, 1))
+        and (is_rational_square(16, 1))
+        and (is_rational_square(36, 1))
     )
 
 
@@ -661,7 +661,7 @@ def a_square_locus_state_has_F_zero():
     F = Q(4) * Q(1) - 2 * K
     must(K == 2)
     must(is_rational_square(16, 1))  # 2 K_M S = 4 * 4 = 16
-    return show(F == 0)
+    return (F == 0)
 
 
 @theorem
@@ -681,7 +681,7 @@ def off_the_locus_start_is_excluded_above_the_threshold():
     must(not is_rational_square(2 * 6 * 36 * 1, 1))  # 2 K_M S = 432
     must(N == 24 and abs(F) == 24)
     must(Q(1, b2 * d * q) == 1 and C / Q(n, d) ** 2 == Q(850, 1521))
-    return show(abs(F) > C / Q(n, d) ** 2 and Q(n, d) ** 2 > C * b2 * d * q)
+    return (abs(F) > C / Q(n, d) ** 2 and Q(n, d) ** 2 > C * b2 * d * q)
 
 
 # ================================================================ 6. the open steps (P2 core)

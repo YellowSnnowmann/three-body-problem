@@ -175,7 +175,7 @@ def the_tail_constant_squares_to_eight_over_twenty_seven_K():
 def the_inner_energy_rate_is_at_least_the_momentum_rate():
     """L/Q: |E_in - E| <= c3 R^(-2) and |s-s_inf|,|A-A_inf|,|h-h_inf| <= c R^(-3/2).
     The energy is the faster one: 2 >= 3/2."""
-    return show(Frac(2) >= Frac(3, 2))
+    return (Frac(2) >= Frac(3, 2))
 
 
 # ------------------------------- 4. Kepler identity and algebraicity of the circular tuple
@@ -242,7 +242,7 @@ def the_reduced_record_distance_exponents():
     """In the reduced (e,h,s,A) record the circular tuple (0, h_inf, s_inf, 0) differs by
     e ~ R^(-5/2) in the e-component and by O(R^(-3/2)) in h, s, A (Q).  The max-norm distance
     is therefore R^(-3/2); the e-component alone is R^(-5/2).  Checked: 3/2 < 5/2."""
-    return show(Frac(3, 2) < Frac(5, 2))
+    return (Frac(3, 2) < Frac(5, 2))
 
 
 # ---------------- 5. the section-energy stratum {B_s = 0} = {D = 0} is the b4-x functional

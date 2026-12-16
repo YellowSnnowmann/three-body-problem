@@ -74,7 +74,7 @@ def the_twist_is_bounded_below_by_m_app_over_beta_nu():
 def the_twist_scaling_is_nu_inverse_that_is_p_minus_three_d_minus_three_halves():
     """nu = p^3 d^3/2, so the twist Theta(nu^-1) = Theta(p^-3 d^-3/2). The exponents add up:
     3 = 3*1 and 3/2 = 3*(1/2). Matches the centred chart twist Theta(p^-3 d^-3/2)."""
-    return show(3 == 3 * 1) and show(3 / 2 == 3 * (1 / 2)) and show(3 / 2 == 1 + 1 / 2)
+    return (3 == 3 * 1) and (3 / 2 == 3 * (1 / 2)) and (3 / 2 == 1 + 1 / 2)
 
 
 @theorem

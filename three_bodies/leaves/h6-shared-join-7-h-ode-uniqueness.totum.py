@@ -39,9 +39,9 @@ def the_disconnected_interval_is_a_counterexample():
     z1_minus_three_halves = Fraction(0)
     z2_minus_three_halves = Fraction(1)
     return (
-        show(z1_three_halves == z2_three_halves)
-        and show(z1_minus_three_halves != z2_minus_three_halves)
-        and show(z2_minus_three_halves == 1)
+        (z1_three_halves == z2_three_halves)
+        and (z1_minus_three_halves != z2_minus_three_halves)
+        and (z2_minus_three_halves == 1)
     )
 
 
@@ -54,10 +54,10 @@ def the_square_root_field_is_not_lipschitz():
     half = Fraction(1, 2)
     two = Fraction(2)
     return (
-        show(2 * sqrt(half**2) == 2 * half)
-        and show(2 * sqrt(two**2) == 2 * two)
-        and show(half**2 == Fraction(1, 4))
-        and show(half**2 != 0)
+        (2 * sqrt(half**2) == 2 * half)
+        and (2 * sqrt(two**2) == 2 * two)
+        and (half**2 == Fraction(1, 4))
+        and (half**2 != 0)
     )
 
 

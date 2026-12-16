@@ -190,7 +190,7 @@ def the_tie_equation_takes_the_value_zero_and_a_nonzero_value():
     equation is not identically zero: the tie set has codimension 1. It is the same polynomial
     whether it is read at the re-entry or at the L1 exit crossing (this is the "instant-free" part
     of the routing)."""
-    return show(on_tie == 0) and show(off_tie != 0)
+    return (on_tie == 0) and (off_tie != 0)
 
 
 # The equilateral algebra below is a true standalone fact about the all-gaps-equal shape, and with
@@ -263,10 +263,10 @@ def the_rational_start_is_an_outward_launch_of_ab_with_negative_energy():
     kinetic = ((2 / 5) ** 2 + (1 / 150) ** 2) / 2 * 2 + (1 / 75) ** 2 / 2
     potential = -(1 / 16) - 2 * (1 / 17)
     return (
-        show(8**2 + 15**2 == 17**2)
-        and show(16**2 < 17**2)
-        and show(kinetic + potential < 0)
-        and show(1 / 75 + 1 / 150 == 1 / 50)
+        (8**2 + 15**2 == 17**2)
+        and (16**2 < 17**2)
+        and (kinetic + potential < 0)
+        and (1 / 75 + 1 / 150 == 1 / 50)
     )
 
 
@@ -276,7 +276,7 @@ def at_the_re_entry_the_equal_pair_gaps_are_the_two_smallest():
     the two equal pair gaps are the two smallest and 4 S^2 <= 3 r^2 (the L4 re-entry)."""
     r_re = 19
     rca2 = 15**2 + r_re**2 / 4
-    return show(rca2 < r_re**2) and show(3 * r_re**2 >= 4 * 15**2)
+    return (rca2 < r_re**2) and (3 * r_re**2 >= 4 * 15**2)
 
 
 rr, RR = [unknown(n) for n in ("rr", "RR")]

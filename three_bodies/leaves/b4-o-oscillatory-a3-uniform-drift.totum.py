@@ -122,7 +122,7 @@ def leg_bound_algebra():
 def leg_piece_constants():
     # The split at x = 1/2 gives (2 sqrt2/3) <= 1 from the left piece and 2^(5/2) sqrt2 = 8 from
     # the right piece; 1 + 8 = 9.
-    return show(2 * sqrt(2) / 3 <= 1) and show(8 + 1 == 9)
+    return (2 * sqrt(2) / 3 <= 1) and (8 + 1 == 9)
 
 
 @theorem
@@ -145,7 +145,7 @@ def two_legs_give_c3():
 @theorem
 def archimedes_pi_sqrt2():
     # pi/4 >= 3/4 (Archimedes) and (pi sqrt2/2) <= 5/2 (Archimedes, sqrt2 < 3/2).
-    return show(pi >= 3) and show(pi * sqrt(2) / 2 <= 5 / 2)
+    return (pi >= 3) and (pi * sqrt(2) / 2 <= 5 / 2)
 
 
 _kepler_area = _calculus.integral(
@@ -157,7 +157,7 @@ _kepler_area = _calculus.integral(
 def kepler_area_is_at_least_three_halves():
     # integral_0^(pi/2) 2 sin^2 t dt >= 3/2, with totum's guaranteed error bound.  Substituting
     # x = sin^2 t (hand join J6), this is integral_0^1 sqrt(x/(1-x)) dx >= 3/2.
-    return show(_kepler_area >= 3 / 2) and show(_kepler_area <= 2)
+    return (_kepler_area >= 3 / 2) and (_kepler_area <= 2)
 
 
 @theorem

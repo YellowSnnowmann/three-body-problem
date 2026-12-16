@@ -13,24 +13,24 @@ from totum import *
 @theorem
 def taylor_residual_constant():
     """The Taylor residual coefficient is below 1200, giving 14400 after 3*4."""
-    return show(204 * 8 / (6 * (3 / 4) ** 5) < 1200) and show(1200 * 3 * 4 == 14400)
+    return (204 * 8 / (6 * (3 / 4) ** 5) < 1200) and (1200 * 3 * 4 == 14400)
 
 
 @theorem
 def tidal_and_g_derivative_constants():
     """The tidal, Q-dot, and Q-double-dot coefficients are 5, 36, and 942."""
-    tidal = show(2 / (3 / 4) ** 3 <= 5)
-    g_dot = show(24 / 2 * 3 == 36)
-    g_double_dot = show(204 / 2 * 9 + 24 / 2 * 2 == 942)
+    tidal = (2 / (3 / 4) ** 3 <= 5)
+    g_dot = (24 / 2 * 3 == 36)
+    g_double_dot = (204 / 2 * 9 + 24 / 2 * 2 == 942)
     return tidal and g_dot and g_double_dot
 
 
 @theorem
 def P_norm_and_perturbation_constants():
     """P<=10 gives W-perturbation coefficient 420 and M-prime coefficient 72."""
-    p_norm = show(1 / 2 + 2 + 4 + 1 + 5 / 3 <= 10)
-    w_perturbation = show((36 + 6) * 10 == 420)
-    m_prime = show(3 * 24 == 72)
+    p_norm = (1 / 2 + 2 + 4 + 1 + 5 / 3 <= 10)
+    w_perturbation = ((36 + 6) * 10 == 420)
+    m_prime = (3 * 24 == 72)
     return p_norm and w_perturbation and m_prime
 
 
@@ -38,10 +38,10 @@ def P_norm_and_perturbation_constants():
 def z_error_cost_constants():
     """Endpoint, G-double-dot, M-drift, and W-perturbation costs are exact."""
     return (
-        show(2 * 36 * 10 == 720)
-        and show(942 * 10 * 4 == 37680)
-        and show(72 * 5 * 4 == 1440)
-        and show(36 * 420 * 5 * 4 == 302400)
+        (2 * 36 * 10 == 720)
+        and (942 * 10 * 4 == 37680)
+        and (72 * 5 * 4 == 1440)
+        and (36 * 420 * 5 * 4 == 302400)
     )
 
 

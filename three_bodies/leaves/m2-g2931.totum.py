@@ -43,13 +43,13 @@ x = unknown("x")
 @theorem
 def instance_k3_j5_exponent_arithmetic():
     """k = 3, j = 5: 5 = 3 + 2 and 5 >= 3."""
-    return show(5 == 3 + 2) and show(5 >= 3)
+    return (5 == 3 + 2) and (5 >= 3)
 
 
 @theorem
 def instance_k5_j7_exponent_arithmetic():
     """k = 5, j = 7: 7 = 5 + 2 and 7 >= 5."""
-    return show(7 == 5 + 2) and show(7 >= 5)
+    return (7 == 5 + 2) and (7 >= 5)
 
 
 @theorem

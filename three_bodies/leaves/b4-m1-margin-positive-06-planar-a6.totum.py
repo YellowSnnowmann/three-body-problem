@@ -200,7 +200,7 @@ def T_Mos1_the_kick_then_shear_orbit_drifts():
 def T_Mos2_no_close_conserved_quantity_can_help():
     """After the orbit reaches G >= 1, H = G^2/2 has risen by at least 3/8 - 1/8 = 1/4 from G = 1/2.
     So no F with |F - H| <= 1/16 is conserved: it rises by >= 1/4 - 2/16 = 1/4. Arithmetic of the step."""
-    return show(Fraction(3, 8) - 2 * Fraction(1, 16) == Fraction(1, 4)) and show(Fraction(1, 4) > 0)
+    return (Fraction(3, 8) - 2 * Fraction(1, 16) == Fraction(1, 4)) and (Fraction(1, 4) > 0)
 
 
 # =============================================================================================
@@ -210,7 +210,7 @@ def T_Mos2_no_close_conserved_quantity_can_help():
 def T_NS_two_pi_is_less_than_seven():
     """pi < 22/7 (Archimedes, recalled) gives 2 pi < 44/7 < 7. With k = N e_i, N = ceil(7/|delta|),
     |k.(omega_b - omega_a)| >= 7 > 2 pi, so a connected frequency image hits a resonant 2 pi m."""
-    return show(Fraction(44, 7) < 7) and show(Fraction(44, 7) < 7)
+    return (Fraction(44, 7) < 7) and (Fraction(44, 7) < 7)
 
 
 # =============================================================================================

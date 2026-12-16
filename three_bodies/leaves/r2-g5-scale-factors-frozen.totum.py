@@ -222,7 +222,7 @@ def every_first_order_taylor_term_is_p4_and_every_second_order_term_is_p6_or_sma
     """val(dS/da) + val(Delta a) = 4 for each slow variable; second order terms are >= 6."""
     first = all(D1[k] + DISP[k] == 4 for k in DISP)
     second = all(v + DISP[a] + DISP[b] >= 6 for (a, b), v in D2.items())
-    return show(first) and show(second)
+    return (first) and (second)
 
 
 @theorem

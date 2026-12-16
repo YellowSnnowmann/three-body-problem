@@ -79,7 +79,7 @@ def the_concrete_exponential_bound_is_below_p_six():
     """The exact instance b0 = 1, p = 1/2: exp(-b0/p^3) = exp(-8) <= (1/2)^6 = p^6.  Evidence
     only; the general proof is the hand step B1 plus the threshold algebra above."""
     b0, p = exact(1), exact("1/2")
-    return show(exp(-b0 / p**3) <= p**6)
+    return (exp(-b0 / p**3) <= p**6)
 
 
 @theorem
@@ -87,4 +87,4 @@ def the_concrete_absorption_holds():
     """The exact instance b0 = 1, p = 1/2, xi = 3, C = 7: C exp(-b0/p^3) xi^3 / p^2 <= C p^4 xi^3.
     Evidence only, not the proof."""
     b0, p, C, xi = exact(1), exact("1/2"), exact(7), exact(3)
-    return show(C * exp(-b0 / p**3) * xi**3 / p**2 <= C * p**4 * xi**3)
+    return (C * exp(-b0 / p**3) * xi**3 / p**2 <= C * p**4 * xi**3)

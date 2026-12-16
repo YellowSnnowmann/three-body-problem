@@ -40,7 +40,7 @@ def the_sine_vanishes_at_every_integer_alignment():
     ok = True
     for k in range(-6, 7):
         t = turn(Fraction(k, 2))
-        ok = ok and show(t.im == 0) and show(t.re == (1 if k % 2 == 0 else -1))
+        ok = ok and (t.im == 0) and (t.re == (1 if k % 2 == 0 else -1))
     return ok
 
 

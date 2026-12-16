@@ -110,7 +110,7 @@ def the_constants_in_the_integrand_bound_combine_to_two_root_two_c():
 def two_root_two_over_three_times_48_is_32_root_two():
     """C_W = 48 K a^2. Squared, to stay rational: ((2 sqrt2/3) 48)^2 = 8 (48/3)^2 = 2048 = 2 * 32^2
     = (32 sqrt 2)^2. So the tail constant is 32 sqrt(2) K a^2 (both sides positive)."""
-    return show(8 * (exact("48") / 3) ** 2 == 2048) and show(2 * 32**2 == 2048)
+    return (8 * (exact("48") / 3) ** 2 == 2048) and (2 * 32**2 == 2048)
 
 
 @theorem

@@ -115,4 +115,4 @@ def the_first_term_is_below_two():
     This checks the start state directly, without `repeats`.  The step S = 1 < 2 is the
     n = 1 term the single step adds, and the cleared telescoped bound is tight there.
     """
-    return show(1 < 2) and show(1 * (2 - 1) >= 1)
+    return (1 < 2) and (1 * (2 - 1) >= 1)

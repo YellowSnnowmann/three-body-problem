@@ -348,7 +348,7 @@ def remaining_reads():
     is proved by hand in the .md.  W (Witt / Zariski density) is NOT here: the real
     case is elementary and the complex case is the nondegenerate-span hypothesis."""
     return (
-        show(1 == 1)
+        (1 == 1)
         and sorry(
             "ARC: the descent's algebraic arc carries the four Gram equations (S) of "
             "Sigma as identities (read from the Sigma leaf sec 4 and note 187 sec 2)"

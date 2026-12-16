@@ -200,7 +200,7 @@ def the_one_period_tide_integral_is_the_closed_form():
     integral_0^M dR/sqrt(1/R - 1/M) = (pi/2) M^{3/2} is the m1o substitution; here the scalar
     arithmetic of the constant (8 sqrt2 / sqrt(M0/2) = 16/sqrt M0, so 8 sqrt2 * sqrt 2 = 16) is
     checked."""
-    return show(Q(8) * 2 == 16) and show(Q(2) * Q(8, 3) == Q(16, 3)) and show(Q(16, 3) == Q(16, 3))
+    return (Q(8) * 2 == 16) and (Q(2) * Q(8, 3) == Q(16, 3)) and (Q(16, 3) == Q(16, 3))
 
 
 @theorem
@@ -209,7 +209,7 @@ def the_element_drifts_are_the_m1o_constants_De_and_DI():
     DI = mu a0^2 S^{-3} (2304 + 16384 H_B M0^{-1/2} S^{-1/2}); both O(S^{-3/2}) or better, so
     eps0 = 4 a0^2 DI/kappa + a_hi De = O(S^{-3/2}). Checked: the energy exponent
     -3 + (-1/2) = -7/2 is below -3/2, so the eccentricity drift dominates."""
-    return show(Q(-3) + Q(-1, 2) < Q(-3, 2)) and show(Q(-3, 2) == Q(-3, 2))
+    return (Q(-3) + Q(-1, 2) < Q(-3, 2)) and (Q(-3, 2) == Q(-3, 2))
 
 
 # ================================================================================================
@@ -237,7 +237,7 @@ def the_trip_time_is_bounded_by_the_peak():
     """t* <= pi M_max^{3/2}/sqrt(2 gamma) for a trip with peak M <= M_max (m1o section 3): the
     integral_0^M dR/sqrt(1/R - 1/M) = (pi/2) M^{3/2}, and R >= S/2 gives the bound. Scalar check
     of the (pi/2) factor and of the substitution R = M sin^2."""
-    return show(Q(1, 2) * 2 == 1) and show(Q(1) - Q(1, 2) == Q(1, 2))
+    return (Q(1, 2) * 2 == 1) and (Q(1) - Q(1, 2) == Q(1, 2))
 
 
 @theorem

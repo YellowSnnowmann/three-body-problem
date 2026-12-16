@@ -59,7 +59,7 @@ def the_cross_multiplication_holds():
     Left side 3,395,000 and right side 3,402,000; the gap is 7,000.  This is whole-number
     arithmetic with no hypothesis.
     """
-    return show(679 * 5000 <= 81 * 42000)
+    return (679 * 5000 <= 81 * 42000)
 
 
 @theorem
@@ -68,7 +68,7 @@ def the_constant_ratio_is_below_the_target():
 
     1.358/84 = 679/42000 and 0.0162 = 81/5000, and 679 * 5000 < 81 * 42000.  No hypothesis.
     """
-    return show(exact("1.358") / 84 < exact("0.0162"))
+    return (exact("1.358") / 84 < exact("0.0162"))
 
 
 @theorem
@@ -78,7 +78,7 @@ def the_constant_ratio_as_the_ledger_states_it():
     This names the numerators and denominators used in the cross-multiplication so that the
     integer comparison above is seen to be the same claim, not a different one.
     """
-    return show(exact("1.358") / 84 == Q(679, 42000)) and show(exact("0.0162") == Q(81, 5000))
+    return (exact("1.358") / 84 == Q(679, 42000)) and (exact("0.0162") == Q(81, 5000))
 
 
 @theorem

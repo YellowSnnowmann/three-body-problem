@@ -20,7 +20,7 @@ def j_to_the_minus_three_halves_has_five_bounded_derivatives_on_two_to_five():
     (since 2^(3/2) >= 2) and j^(-k) <= 2^(-k). So the k-th derivative is at most c_k / 2^(k+1)."""
     c = [1, 3 / 2, 3 / 2 * 5 / 2, 3 / 2 * 5 / 2 * 7 / 2, 3 / 2 * 5 / 2 * 7 / 2 * 9 / 2, 3 / 2 * 5 / 2 * 7 / 2 * 9 / 2 * 11 / 2]
     bound = [c[k] / 2 ** (k + 1) for k in range(6)]
-    return show(max(bound) <= 6) and show(c[5] == 10395 / 32)
+    return (max(bound) <= 6) and (c[5] == 10395 / 32)
 
 
 @theorem

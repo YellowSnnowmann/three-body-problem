@@ -119,7 +119,7 @@ def the_exponent_budget_for_d_at_least_p_to_the_s():
 def injectivity_needs_only_a_c1_bound_below_one():
     """r2-g4-embedding-injective: eps <= 1/4 is stated, but any eps < 1 works. So 1/4 < 1 and the bound
     1/4 is a sufficient special case. Whether Herman's 29/80 implies it is not checked (norm unread)."""
-    return show(exact("1/4") < 1)
+    return (exact("1/4") < 1)
 
 
 @theorem

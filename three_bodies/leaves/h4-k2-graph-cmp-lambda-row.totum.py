@@ -19,19 +19,19 @@ from totum import *
 @theorem
 def the_u_squared_integral_has_exponent_minus_three_halves():
     """int u^-2 ~ int (d+psi^2)^-2 dpsi scales as d^(1/2-2) = d^-3/2 (the Rhat^theta piece)."""
-    return show(exact("1/2") - 2 == -exact("3/2"))
+    return (exact("1/2") - 2 == -exact("3/2"))
 
 
 @theorem
 def the_u_cubed_integral_has_exponent_minus_five_halves():
     """int u^-3 scales as d^(1/2-3) = d^-5/2 (the deltax piece; the total loss)."""
-    return show(exact("1/2") - 3 == -exact("5/2"))
+    return (exact("1/2") - 3 == -exact("5/2"))
 
 
 @theorem
 def the_u_fourth_integral_has_exponent_minus_seven_halves():
     """int u^-4 scales as d^(1/2-4) = d^-7/2 (one t-derivative of the deltax piece)."""
-    return show(exact("1/2") - 4 == -exact("7/2"))
+    return (exact("1/2") - 4 == -exact("7/2"))
 
 
 @theorem
@@ -107,7 +107,7 @@ def the_apocentre_integral_is_attained_to_order():
 @theorem
 def the_sharp_lambda_row_loss_is_minus_five_halves():
     """One j-derivative reimburses one d against d^-7/2, so |d_j e1| ~ d^-5/2: the loss is sharp."""
-    return show(-exact("7/2") + 1 == -exact("5/2"))
+    return (-exact("7/2") + 1 == -exact("5/2"))
 
 
 # ------------------------------------------------------------------------------------------------
@@ -118,7 +118,7 @@ def the_sharp_lambda_row_loss_is_minus_five_halves():
 @theorem
 def the_z_derivative_loses_one_power_each():
     """Five charged z-derivatives give d^(-5/2-5) = d^-15/2."""
-    return show(exact("1/2") - 3 - 5 == -exact("15/2"))
+    return (exact("1/2") - 3 - 5 == -exact("15/2"))
 
 
 @theorem
@@ -176,13 +176,13 @@ def the_h6_cutoff_meets_all_thresholds():
 def a_power_small_remainder_cannot_reach_the_floor():
     """M_tw <= C0 p^-3 exp(3a/(2p^3)), so M_tw^4 e1 carries exp((5a/2 + 6a)/p^3) = exp(17a/(2p^3)),
     which beats every fixed power of p: the rate c0 must be free of d and exceed 17a/2."""
-    return show(exact("5/2") + 6 == exact("17/2"))
+    return (exact("5/2") + 6 == exact("17/2"))
 
 
 @theorem
 def the_twist_fourth_power_carries_exponent_six_a():
     """M_tw^4 <= C0^4 p^-12 exp(6a/p^3): four times the apocentre exponent 3/2."""
-    return show(4 * exact("3/2") == 6)
+    return (4 * exact("3/2") == 6)
 
 
 # ------------------------------------------------------------------------------------------------

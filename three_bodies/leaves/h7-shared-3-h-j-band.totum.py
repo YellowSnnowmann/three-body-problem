@@ -147,9 +147,9 @@ def the_excluded_endpoint_d_half_has_zero_base_spread():
     band point has d = 1/2."""
     d = exact("1/2")
     return (
-        show(d * (2 - d) == exact("3/4"))
-        and show(1 - d**2 == exact("3/4"))
-        and show(d * (2 - d) == 1 - d**2)
+        (d * (2 - d) == exact("3/4"))
+        and (1 - d**2 == exact("3/4"))
+        and (d * (2 - d) == 1 - d**2)
     )
 
 
@@ -275,15 +275,15 @@ def the_window_at_the_upper_end_exact_sample():
     t = exact(-1)
     W = 1 + e * t
     return (
-        show(d > 0)
-        and show(d < 1 / 2)
-        and show(d <= e)
-        and show(e <= 1 - d)
-        and show(e**2 == exact("9/16"))
-        and show(1 - e**2 == exact("7/16"))
-        and show(d * (2 - d) == exact("7/16"))
-        and show(1 - d**2 == exact("15/16"))
-        and show(d == W)
+        (d > 0)
+        and (d < 1 / 2)
+        and (d <= e)
+        and (e <= 1 - d)
+        and (e**2 == exact("9/16"))
+        and (1 - e**2 == exact("7/16"))
+        and (d * (2 - d) == exact("7/16"))
+        and (1 - d**2 == exact("15/16"))
+        and (d == W)
     )
 
 
@@ -297,17 +297,17 @@ def the_window_at_an_interior_exact_sample():
     t = exact(-1)
     W = 1 + e * t
     return (
-        show(d > 0)
-        and show(d < 1 / 2)
-        and show(d <= e)
-        and show(e <= 1 - d)
-        and show(1 - e**2 == exact("3/4"))
-        and show(d * (2 - d) == exact("5/9"))
-        and show(1 - d**2 == exact("8/9"))
-        and show(d * (2 - d) < 1 - e**2)
-        and show(1 - e**2 < 1 - d**2)
-        and show(d < W)
-        and show(2 - d > W)
+        (d > 0)
+        and (d < 1 / 2)
+        and (d <= e)
+        and (e <= 1 - d)
+        and (1 - e**2 == exact("3/4"))
+        and (d * (2 - d) == exact("5/9"))
+        and (1 - d**2 == exact("8/9"))
+        and (d * (2 - d) < 1 - e**2)
+        and (1 - e**2 < 1 - d**2)
+        and (d < W)
+        and (2 - d > W)
     )
 
 
@@ -324,16 +324,16 @@ def the_derived_window_at_an_exact_sample():
     U = 1 - 2 * b0 / K + eta
     d = exact("1/8")
     return (
-        show(exact("1/10") == L)
-        and show(exact("3/5") == U)
-        and show(L > 0)
-        and show(U < 1)
-        and show(L <= U)
-        and show(d > 0)
-        and show(d < 1 / 2)
-        and show(d**2 <= L)
-        and show((1 - d) ** 2 >= U)
-        and show(d < 1 - d)
+        (exact("1/10") == L)
+        and (exact("3/5") == U)
+        and (L > 0)
+        and (U < 1)
+        and (L <= U)
+        and (d > 0)
+        and (d < 1 / 2)
+        and (d**2 <= L)
+        and ((1 - d) ** 2 >= U)
+        and (d < 1 - d)
     )
 
 

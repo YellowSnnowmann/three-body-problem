@@ -89,9 +89,9 @@ def the_log_has_a_nonzero_order_five_pole_at_u_equals_i():
     N0i = DD * Y3i**2
     ell = N0i / (2 * i) ** 5
     return (
-        show(ell == DD * nn * ll / 4)
-        and show(ell == -(1 / 200))
-        and show(DD * nn * ll / 4 != 0)
+        (ell == DD * nn * ll / 4)
+        and (ell == -(1 / 200))
+        and (DD * nn * ll / 4 != 0)
     )
 
 
@@ -110,12 +110,12 @@ def the_fermat_second_digit_is_not_a_fixed_function_of_the_base():
         return (pow(base, prime) - base) // prime % prime
 
     return (
-        show(second_digit(2, 5) == 1)
-        and show(second_digit(3, 5) == 3)
-        and show(second_digit(2, 7) == 4)
-        and show(second_digit(2, 1093) == 0)
-        and show(second_digit(2, 3511) == 0)
-        and show(not (second_digit(2, 5) == second_digit(2, 7)))
+        (second_digit(2, 5) == 1)
+        and (second_digit(3, 5) == 3)
+        and (second_digit(2, 7) == 4)
+        and (second_digit(2, 1093) == 0)
+        and (second_digit(2, 3511) == 0)
+        and (not (second_digit(2, 5) == second_digit(2, 7)))
     )
 
 
@@ -155,10 +155,10 @@ def a_finite_minor_fixes_the_rank_off_its_prime_divisors():
     matrix = [[2, 1], [4, 3]]
     determinant = matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
     return (
-        show(determinant == 2)
-        and show(rank_mod(matrix, 2) == 1)
-        and show(rank_mod(matrix, 3) == 2)
-        and show(rank_mod(matrix, 5) == 2)
+        (determinant == 2)
+        and (rank_mod(matrix, 2) == 1)
+        and (rank_mod(matrix, 3) == 2)
+        and (rank_mod(matrix, 5) == 2)
     )
 
 
@@ -171,10 +171,10 @@ def an_infinite_matrix_rank_is_attained_finitely_and_transfers():
     base = [[1, 0], [0, 2]]
     augmented = base + [[0, 2 * m] for m in range(1, 40)]
     return (
-        show(rank_mod(base, 3) == 2)
-        and show(rank_mod(augmented, 3) == 2)
-        and show(rank_mod(augmented, 5) == 2)
-        and show(rank_mod(augmented, 2) == 1)
+        (rank_mod(base, 3) == 2)
+        and (rank_mod(augmented, 3) == 2)
+        and (rank_mod(augmented, 5) == 2)
+        and (rank_mod(augmented, 2) == 1)
     )
 
 
@@ -202,10 +202,10 @@ def nested_affine_solution_sets_stabilize_or_empty_at_a_finite_stage():
     s2 = affine_solutions([(1, 1), (2, 2)])
     s3 = affine_solutions([(1, 1), (2, 2), (2, 4)])
     return (
-        show(s1 == {1})
-        and show(s2 == {1})
-        and show(s3 == set())
-        and show(len(s1) == 1)
+        (s1 == {1})
+        and (s2 == {1})
+        and (s3 == set())
+        and (len(s1) == 1)
     )
 
 
@@ -237,10 +237,10 @@ def the_surviving_row_types_form_a_fixed_finite_set():
     digit is a fixed finite set, independent of j and of p, on the reading R1."""
     types = a_zero_census()
     return (
-        show(len(types) == 33)
-        and show(max(abs(t[2]) for t in types) == 4)
-        and show(max(t[0] for t in types) == 3)
-        and show(max(t[1] for t in types) == 4)
+        (len(types) == 33)
+        and (max(abs(t[2]) for t in types) == 4)
+        and (max(t[0] for t in types) == 3)
+        and (max(t[1] for t in types) == 4)
     )
 
 

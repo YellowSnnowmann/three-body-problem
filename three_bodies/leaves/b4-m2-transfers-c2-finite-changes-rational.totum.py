@@ -89,7 +89,7 @@ def a_concrete_no_change_regime():
     """h = 2, d = 1/2, S1 = 3/4: h d = 1 > 3/4 = S1, so every orbit with diameter <= 3/4 and floor
     1/2 has N_ch = 0.  Exact."""
     h, d, S1 = Q(2), Q(1, 2), Q(3, 4)
-    return show(h * d == 1) and show(Q(3, 4) == S1) and show(h * d > S1)
+    return (h * d == 1) and (Q(3, 4) == S1) and (h * d > S1)
 
 
 # ==================================================================================================
@@ -155,7 +155,7 @@ def the_count_after_a_trap_is_bounded():
 @theorem
 def a_concrete_trap_count():
     """T = 10, tau = 1/2: N_ch <= 2 + 10/(1/2) = 22.  Exact."""
-    return show(2 + Q(10) / Q(1, 2) == 22)
+    return (2 + Q(10) / Q(1, 2) == 22)
 
 
 # ==================================================================================================
@@ -208,7 +208,7 @@ def _f1(mi, mj, mk, h):
 def the_explicit_start_is_an_euler_central_configuration():
     """104 m0 + 63 m1 - 19 m2 = 104*19 + 63*38 - 19*230 = 0: the collinear places 0, 1, 3 are a
     central configuration for these masses.  Exact."""
-    return show(104 * _m0 + 63 * _m1 - 19 * _m2 == 0)
+    return (104 * _m0 + 63 * _m1 - 19 * _m2 == 0)
 
 
 @theorem
@@ -216,7 +216,7 @@ def the_explicit_start_has_negative_energy_and_nonzero_spin():
     """U = 19646/3, I = 10716/41, E = I/2 - U = -789412/123 < 0, L = 10716/41 != 0.  Exact."""
     U = _m0 * _m1 / 1 + _m0 * _m2 / 3 + _m1 * _m2 / 2
     E = _I / 2 - U
-    return show(E == -_W) and show(E < 0) and show(_L != 0)
+    return (E == -_W) and (E < 0) and (_L != 0)
 
 
 @theorem
@@ -224,10 +224,10 @@ def the_explicit_start_keeps_the_floor_and_the_size_bound():
     """The Kepler ellipse of the reduced motion has apsis quadratic 442 r^2 - 451 r + 9 = 0 with
     roots 9/442 and 1.  So every gap lies in [9/442, 3]: NOHIT with d = 9/442, diameter 3."""
     return (
-        show(442 * 1**2 - 451 * 1 + 9 == 0)
-        and show(442 * Q(9, 442) ** 2 - 451 * Q(9, 442) + 9 == 0)
-        and show(Q(9, 442) > 0)
-        and show(Q(9, 442) < 1)
+        (442 * 1**2 - 451 * 1 + 9 == 0)
+        and (442 * Q(9, 442) ** 2 - 451 * Q(9, 442) + 9 == 0)
+        and (Q(9, 442) > 0)
+        and (Q(9, 442) < 1)
     )
 
 
@@ -242,12 +242,12 @@ def the_explicit_start_gate_fails_for_every_middle_body():
         _f1(_m2, _m0, _m1, Q(501, 500)),
     ]
     return (
-        show(F1[0] > _K)
-        and show(F1[1] > _K)
-        and show(F1[2] > _K)
-        and show(F2[0] > _K)
-        and show(F2[1] > _K)
-        and show(F2[2] > _K)
+        (F1[0] > _K)
+        and (F1[1] > _K)
+        and (F1[2] > _K)
+        and (F2[0] > _K)
+        and (F2[1] > _K)
+        and (F2[2] > _K)
     )
 
 

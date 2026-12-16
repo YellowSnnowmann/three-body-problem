@@ -133,9 +133,9 @@ def the_boundary_d_half_has_zero_base_spread():
     not a dropped case: no band point has d = 1/2."""
     d = exact("1/2")
     return (
-        show(d * (2 - d) == exact("3/4"))
-        and show(1 - d**2 == exact("3/4"))
-        and show(d * (2 - d) == 1 - d**2)
+        (d * (2 - d) == exact("3/4"))
+        and (1 - d**2 == exact("3/4"))
+        and (d * (2 - d) == 1 - d**2)
     )
 
 
@@ -151,15 +151,15 @@ def the_window_at_the_upper_end_exact_sample():
     t = exact(-1)
     W = 1 + e * t
     return (
-        show(d > 0)
-        and show(d < 1 / 2)
-        and show(d <= e)
-        and show(e <= 1 - d)
-        and show(e**2 == exact("9/16"))
-        and show(1 - e**2 == exact("7/16"))
-        and show(d * (2 - d) == exact("7/16"))
-        and show(1 - d**2 == exact("15/16"))
-        and show(d == W)
+        (d > 0)
+        and (d < 1 / 2)
+        and (d <= e)
+        and (e <= 1 - d)
+        and (e**2 == exact("9/16"))
+        and (1 - e**2 == exact("7/16"))
+        and (d * (2 - d) == exact("7/16"))
+        and (1 - d**2 == exact("15/16"))
+        and (d == W)
     )
 
 
@@ -174,15 +174,15 @@ def the_window_at_an_interior_exact_sample():
     t = exact(-1)
     W = 1 + e * t
     return (
-        show(d > 0)
-        and show(d < 1 / 2)
-        and show(d <= e)
-        and show(e <= 1 - d)
-        and show(1 - e**2 == exact("3/4"))
-        and show(d * (2 - d) == exact("5/9"))
-        and show(1 - d**2 == exact("8/9"))
-        and show(d * (2 - d) < 1 - e**2)
-        and show(1 - e**2 < 1 - d**2)
-        and show(d < W)
-        and show(2 - d > W)
+        (d > 0)
+        and (d < 1 / 2)
+        and (d <= e)
+        and (e <= 1 - d)
+        and (1 - e**2 == exact("3/4"))
+        and (d * (2 - d) == exact("5/9"))
+        and (1 - d**2 == exact("8/9"))
+        and (d * (2 - d) < 1 - e**2)
+        and (1 - e**2 < 1 - d**2)
+        and (d < W)
+        and (2 - d > W)
     )

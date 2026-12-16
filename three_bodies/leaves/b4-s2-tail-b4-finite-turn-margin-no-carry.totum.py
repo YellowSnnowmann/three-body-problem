@@ -68,7 +68,7 @@ def the_turn_margin_lower_bound_from_six_b0():
 def the_sharp_far_turn_lower_edge_is_104_over_441():
     """At a far turn the potential edge is 8 B/(9 R) and the kinetic edge is 32 B/(49 R), so the
     margin edge is (8/9 - 32/49) B/R. The exact value is 104/441 > 0."""
-    return show(Fraction(8, 9) - Fraction(32, 49) == Fraction(104, 441)) and show(Fraction(104, 441) > 0)
+    return (Fraction(8, 9) - Fraction(32, 49) == Fraction(104, 441)) and (Fraction(104, 441) > 0)
 
 
 @theorem

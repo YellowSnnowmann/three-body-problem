@@ -178,13 +178,13 @@ D4_PLANE = (K_TOT * MU_IN / M_IN) * Frac(1, 2)  # (K mu/m)(a^2/2), a = 1, circul
 @theorem
 def the_circular_one_three_binary_is_nine_sixteenths():
     """In the orbit plane: d_4 = (K mu/m)(a^2/2) = 6 (3/4)/4 (1/2) = 9/16. The stated sign, +."""
-    return show(Frac(9, 16) == D4_PLANE) and show(D4_PLANE > 0)
+    return (Frac(9, 16) == D4_PLANE) and (D4_PLANE > 0)
 
 
 @theorem
 def in_e0_units_that_is_plus_three_sixty_fourths():
     """e0 = S F(0)/(2K) = d_4/(2K) S^-2 = (9/16)/12 S^-2 = +3/64 S^-2. The sign is plus."""
-    return show(Frac(3, 64) == D4_PLANE / (2 * K_TOT)) and show(D4_PLANE / (2 * K_TOT) > 0)
+    return (Frac(3, 64) == D4_PLANE / (2 * K_TOT)) and (D4_PLANE / (2 * K_TOT) > 0)
 
 
 @theorem
@@ -192,7 +192,7 @@ def the_polar_view_of_the_same_binary_is_negative():
     """Seen from the pole: (s.e)^2 = m a, so the bracket is 1 - 3 = -2 and d_4 = -9/8."""
     polar_bracket = 1 - 3
     d4_polar = (K_TOT * MU_IN / M_IN) * Frac(1, 2) * polar_bracket
-    return show(polar_bracket == -2) and show(d4_polar == Frac(-9, 8)) and show(d4_polar < 0)
+    return (polar_bracket == -2) and (d4_polar == Frac(-9, 8)) and (d4_polar < 0)
 
 
 # ================================================================== 4. the order table
@@ -203,7 +203,7 @@ def the_multipole_indices_in_S_F_are_even_from_four():
     """W_n = O(R^-(n+1)) enters F(0) at S^-(n+1) and S F(0) at S^-n, i.e. index k = 2n. For
     n = 2, 3, 4, ... the multipole indices are 4, 6, 8, ... ."""
     indices = sorted(2 * n for n in range(2, 9))
-    return show(indices == [4, 6, 8, 10, 12, 14, 16])
+    return (indices == [4, 6, 8, 10, 12, 14, 16])
 
 
 @theorem
@@ -217,11 +217,11 @@ def d_five_vanishes_and_the_phase_first_enters_at_seven():
     perp = {8 + 3 * j for j in range(0, 6)}
     allk = multipole | phase | perp
     return (
-        show(5 not in allk)
-        and show(min(k for k in allk if k > 4) == 6)
-        and show(min(phase) == 7)
-        and show(6 not in phase)
-        and show({4, 6, 7, 8} <= allk)
+        (5 not in allk)
+        and (min(k for k in allk if k > 4) == 6)
+        and (min(phase) == 7)
+        and (6 not in phase)
+        and ({4, 6, 7, 8} <= allk)
     )
 
 
@@ -232,9 +232,9 @@ def the_circular_phase_term_is_twenty_seven_over_128_in_e0_units():
     81/32/(2K) = 27/128 in e0 units."""
     in_F = (K_TOT * MU_IN / M_IN) * Frac(9, 2) / NU
     return (
-        show(in_F == Frac(81, 32))
-        and show(in_F / (2 * K_TOT) == Frac(27, 128))
-        and show(Frac(27, 128) == Frac(81, 32) / 12)
+        (in_F == Frac(81, 32))
+        and (in_F / (2 * K_TOT) == Frac(27, 128))
+        and (Frac(27, 128) == Frac(81, 32) / 12)
     )
 
 
@@ -259,7 +259,7 @@ def the_phase_drifts_like_log_R_but_never_enters_a_coefficient():
     coefficient d_k evaluated at the section."""
     rate = Frac(-3, 2)
     jacobian = Frac(1, 2)
-    return show(rate + jacobian == -1)
+    return (rate + jacobian == -1)
 
 
 # ================================================================== 6. the coefficient ring
@@ -269,7 +269,7 @@ def the_phase_drifts_like_log_R_but_never_enters_a_coefficient():
 def the_circular_one_three_binary_has_nu_squared_a_cubed_m():
     """nu = 2, a = 1, m = 4: nu^2 a^3 = 4 = m. So 1/nu = a^(3/2)/sqrt(m) is algebraic in the
     invariants; for this subfamily it is rational."""
-    return show(NU**2 * 1**3 == M_IN) and show(Frac(1, NU) == Frac(1, 2))
+    return (NU**2 * 1**3 == M_IN) and (Frac(1, NU) == Frac(1, 2))
 
 
 @theorem
@@ -351,7 +351,7 @@ def the_adiabatic_parameter_is_R_prime_over_R_nu():
     exponent -3/2 is the gain that makes each bracket raise k by 3 (7 = 4 + 3, etc.)."""
     Rprime_exp, R_exp = Frac(-1, 2), Frac(1)
     gain = Rprime_exp - R_exp
-    return show(gain == Frac(-3, 2)) and show(4 + 3 == 7)
+    return (gain == Frac(-3, 2)) and (4 + 3 == 7)
 
 
 # ================================================================== 8. CHART (new)

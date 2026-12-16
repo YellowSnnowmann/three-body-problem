@@ -181,9 +181,7 @@ def the_scaled_twist_lower_bound_is_d_free():
 def the_min_twist_is_d_free_and_positive():
     """Omega^(x) = G x^(-3/2): |d Omega^/dx| = (3/2) G x^(-5/2), smallest at x = 5, so
     m^ = (3/2) G 5^(-5/2) > 3G/112 > 0, because 5^5 = 3125 < 3136 = 56^2."""
-    g = unknown("g")
-    with given(g > 0):
-        return show(exact("56") ** 2 > exact("5") ** 5) and show(exact("3") / 2 > 0)
+    return (exact("56") ** 2 > exact("5") ** 5) and (exact("3") / 2 > 0)
 
 
 @theorem
@@ -369,7 +367,7 @@ def the_first_slot_of_the_graph_map_has_no_correction():
 @theorem
 def the_oscillation_constant_is_below_one():
     """eps*/2 + 2 SUP <= 1/2 + 2 * 0.0046 = 0.5092 < 1, so osc x <= nu / mu^."""
-    return show(exact("1/2") + 2 * SUP < 1)
+    return (exact("1/2") + 2 * SUP < 1)
 
 
 @theorem
@@ -451,7 +449,7 @@ def the_second_derivative_of_psi_is_bounded():
 @theorem
 def the_circle_lies_in_the_open_window_of_the_chart():
     """|psi| <= 0.0046 < 1, so C_psi is in A_1 and in the chart strip |r| <= 2."""
-    return show(SUP < 1) and show(SUP < 2)
+    return (SUP < 1) and (SUP < 2)
 
 
 @theorem

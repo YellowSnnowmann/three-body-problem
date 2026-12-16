@@ -36,7 +36,7 @@ def u_part_cost_per_revolution():
     b_c = M_EXP - CHI_RATE_P  # inner elements, h  (b and C)
     a = 1 + M_EXP - CHI_RATE_P  # A
     n_extra = 1 + M_EXP - CHI_RATE_P  # extra N rate (with one more xi)
-    return all([show(b_c == 9), show(a == 10), show(n_extra == 10)])
+    return all([(b_c == 9), (a == 10), (n_extra == 10)])
 
 
 @theorem
@@ -51,11 +51,11 @@ def u_part_in_divided_rows_is_far_below_O_p():
     row_phi = dA - DELTA_P - 2
     return all(
         [
-            show(row_u == 4),
-            show(row_C == 2),
-            show(row_v == 2),
-            show(row_phi == 5),
-            show(min(row_u, row_C, row_v, row_phi) >= 1),
+            (row_u == 4),
+            (row_C == 2),
+            (row_v == 2),
+            (row_phi == 5),
+            (min(row_u, row_C, row_v, row_phi) >= 1),
         ]
     )
 
@@ -67,9 +67,9 @@ def pointwise_rates_are_consistent_with_the_rows():
     dv/dchi = O(p) since v = (C - sigma p)/p^2."""
     return all(
         [
-            show(5 - 2 == 3),
-            show(3 - DELTA_P == 0),
-            show(3 - 2 == 1),
+            (5 - 2 == 3),
+            (3 - DELTA_P == 0),
+            (3 - 2 == 1),
         ]
     )
 
@@ -80,14 +80,14 @@ def the_C_row_needs_cancellation_not_only_a_bound():
     must cancel.  They do by the zero frozen mean of x y W (section 3 of the
     markdown); a bound alone is not enough, and the cancellation must hold with
     every derivative in z and t."""
-    return show(3 + 4 == 7)
+    return (3 + 4 == 7)
 
 
 @theorem
 def pointwise_rate_of_A_is_p4_and_its_mean_is_p5():
     """d(X,Y1)/dtheta = nu p^4 (F,G) + O(p^5); the phi row needs Delta p^2 = p^5
     per revolution, so the p^4 part must have zero mean, as F, G do."""
-    return show(DELTA_P + 2 == 5)
+    return (DELTA_P + 2 == 5)
 
 
 # ---- (b) circle moments.  mean(x^i y^j), x = cos, y = sin, exact.
@@ -105,10 +105,10 @@ def moment(i, j):
 def moment_formula_matches_known_values():
     return all(
         [
-            show(moment(2, 0) == Fraction(1, 2)),
-            show(moment(4, 0) == Fraction(3, 8)),
-            show(moment(2, 2) == Fraction(1, 8)),
-            show(moment(0, 0) == 1),
+            (moment(2, 0) == Fraction(1, 2)),
+            (moment(4, 0) == Fraction(3, 8)),
+            (moment(2, 2) == Fraction(1, 8)),
+            (moment(0, 0) == 1),
         ]
     )
 
@@ -117,7 +117,7 @@ def moment_formula_matches_known_values():
 def frozen_mean_of_xyW_is_zero_for_every_X_Y():
     """mean(x y W) with W = 1 + X x + Y y is mean(xy) + X mean(x^2 y) + Y mean(x y^2).
     Each coefficient is zero, so the mean is zero for EVERY X, Y."""
-    return all([show(moment(1, 1) == 0), show(moment(2, 1) == 0), show(moment(1, 2) == 0)])
+    return all([(moment(1, 1) == 0), (moment(2, 1) == 0), (moment(1, 2) == 0)])
 
 
 @theorem
@@ -127,9 +127,9 @@ def derivatives_of_the_frozen_integrand_have_zero_mean():
     These are the coefficients that multiply the constant of a primitive."""
     return all(
         [
-            show(moment(2, 1) == 0),
-            show(moment(1, 2) == 0),
-            show(moment(1, 1) + 0 * moment(2, 1) == 0),
+            (moment(2, 1) == 0),
+            (moment(1, 2) == 0),
+            (moment(1, 1) + 0 * moment(2, 1) == 0),
         ]
     )
 
@@ -150,7 +150,7 @@ def odd_degree_moments_vanish_up_to_degree_six():
     for i in range(0, 7):
         for j in range(0, 7):
             if i % 2 == 1 or j % 2 == 1:
-                ok = ok and show(moment(i, j) == 0)
+                ok = ok and (moment(i, j) == 0)
     return ok
 
 

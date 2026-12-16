@@ -103,7 +103,7 @@ def d_at_least_p_fourth_implies_the_unweighted_p_six_error():
 def the_exponent_bookkeeping_of_the_three_readings():
     """Converted: C-shift exponent 7 minus chart exponent 2 is 5; tube exponent 2 minus 2 is 0.
     Literal: 5 minus 2 is 3. Unweighted p^6: 6 minus 2 is 4."""
-    return show(7 - 2 == 5) and show(2 - 2 == 0) and show(5 - 2 == 3) and show(6 - 2 == 4)
+    return (7 - 2 == 5) and (2 - 2 == 0) and (5 - 2 == 3) and (6 - 2 == 4)
 
 
 @theorem

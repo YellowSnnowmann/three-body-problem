@@ -66,7 +66,7 @@ def the_constants():
 def pi_is_below_3_1416():
     """totum's pi carries a certified bound that settles pi < 3.1416 and pi < 22/7.  The
     former named sorry `sorry_pi_below_3_1416` is therefore discharged by the checker."""
-    return show(pi < PI_HI) and show(pi < PI_227)
+    return (pi < PI_HI) and (pi < PI_227)
 
 
 # ---------------------------------------------------------------- 1. the forcing bound
@@ -141,7 +141,7 @@ def total_time_of_one_turn_is_below_6_53():
     """The worst case lambda = 1/1000 (the bound 1 + 39.2 lambda is increasing in lambda, an exact
     polynomial step), evaluated with totum's own pi: 2 pi (1 + 39.2/1000) < 6.53 < 7.  No pi
     quote is assumed."""
-    return show(2 * pi * (1 + F392 * LAM_MAX) < T653)
+    return (2 * pi * (1 + F392 * LAM_MAX) < T653)
 
 
 @theorem
@@ -158,9 +158,9 @@ def the_time_bound_is_within_two_hundredths_of_the_constant():
     """6.52 < 2 pi (1 + 39.2/1000) < 6.53: the printed 6.53 is essentially tight (6.52 is not
     enough), and 6.53 < 7 with room to spare."""
     return (
-        show(2 * pi * (1 + F392 * LAM_MAX) > T652)
-        and show(2 * pi * (1 + F392 * LAM_MAX) < T653)
-        and show(2 * pi * (1 + F392 * LAM_MAX) < 7)
+        (2 * pi * (1 + F392 * LAM_MAX) > T652)
+        and (2 * pi * (1 + F392 * LAM_MAX) < T653)
+        and (2 * pi * (1 + F392 * LAM_MAX) < 7)
     )
 
 
@@ -168,7 +168,7 @@ def the_time_bound_is_within_two_hundredths_of_the_constant():
 def continuation_survives_the_weaker_pi_bound():
     """With only pi < 22/7 (Archimedes), 2 pi (1 + 39.2/1000) < 7 still holds, so T* > 2 pi does
     not depend on the sharper pi < 3.1416 used for the printed 6.53."""
-    return show(2 * PI_227 * (1 + F392 * LAM_MAX) < 7)
+    return (2 * PI_227 * (1 + F392 * LAM_MAX) < 7)
 
 
 @theorem
@@ -176,7 +176,7 @@ def the_two_surrogate_time_bounds():
     """The two rational surrogates: TBOUND_HI = 2*(31416/10000)*(1+39.2/1000) < 6.53 and
     TBOUND_227 = 2*(22/7)*(1+39.2/1000) < 7.  They carry the real inequality pi < surrogate
     into the scalar steps (pi_is_below_3_1416)."""
-    return show(TBOUND_HI < T653) and show(TBOUND_227 < 7)
+    return (TBOUND_HI < T653) and (TBOUND_227 < 7)
 
 
 @theorem
@@ -296,7 +296,7 @@ def hit_test_contrapositive_axis_units():
 def trig_values_at_zero():
     """sin(0) = 0 and cos(0) = 1, certified by the checker (the other evaluation points of the
     turn integrals, sin(2 pi) and cos(2 pi), are instances of base B)."""
-    return show(sin(0) == 0) and show(cos(0) == 1)
+    return (sin(0) == 0) and (cos(0) == 1)
 
 
 @theorem

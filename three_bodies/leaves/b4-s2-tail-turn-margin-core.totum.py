@@ -372,7 +372,7 @@ def the_margin_relaxes_to_two_over_twentyone():
 def the_two_margin_constants_agree():
     """104/441 = 8/9 - 32/49 and 104/441 >= 2/21.  The sharp S1-section constant is above the
     relaxed 6 b0 constant; both are the same pinch at two sections."""
-    return show(8 / 9 - 32 / 49 == 104 / 441) and show(104 / 441 >= 2 / 21)
+    return (8 / 9 - 32 / 49 == 104 / 441) and (104 / 441 >= 2 / 21)
 
 
 # ---------------------------------------------------------------------------------------------

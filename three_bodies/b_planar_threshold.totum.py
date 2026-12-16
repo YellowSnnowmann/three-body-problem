@@ -51,8 +51,8 @@ def quadratic_norm():
 def the_two_error_allowances():
     """In units of the uniform bound on the mean energy scale."""
     return (
-        show(14400 + 43000 == 57400)
-        and show(57400 / 100000 < 1)
-        and show(14 * 4 / 3 < 20)
-        and show(4 * 3 / 32 == 3 / 8)
+        (14400 + 43000 == 57400)
+        and (57400 / 100000 < 1)
+        and (14 * 4 / 3 < 20)
+        and (4 * 3 / 32 == 3 / 8)
     )

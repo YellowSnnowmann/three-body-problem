@@ -91,11 +91,11 @@ def false_branch_point_has_J_positive_and_r_min_below_d():
     dd = exact("7/4")
     J = k * aa * (1 - ee**2) - k * dd * (2 - dd / aa)
     return (
-        show(dd > P)
-        and show(dd < 2 * aa)
-        and show(exact("5/16") == J)
-        and show(J > 0)
-        and show(p < dd)
+        (dd > P)
+        and (dd < 2 * aa)
+        and (exact("5/16") == J)
+        and (J > 0)
+        and (p < dd)
     )
 
 
@@ -106,7 +106,7 @@ def round1_counterexample_at_the_apocentre():
     p, P = aa * (1 - ee), aa * (1 + ee)
     dd = P
     J = k * aa * (1 - ee**2) - k * dd * (2 - dd / aa)
-    return show(J == 0) and show(p < dd) and show(dd <= 2 * aa) and show(dd == P)
+    return (J == 0) and (p < dd) and (dd <= 2 * aa) and (dd == P)
 
 
 # ---------------------------------------------------------------- 2. M1 re-entry loss
@@ -136,7 +136,7 @@ def corrected_floor_is_lower_than_the_claimed_floor():
     claimed = -1 / S**2  # -S^-2  = -1/16
     tfloor = -1 / (k**3)  # -S^-3/2 = -1/8  (S^(1/2) = k = 2)
     return (
-        show(tfloor < claimed) and show(tfloor == exact("-1/8")) and show(claimed == exact("-1/16"))
+        (tfloor < claimed) and (tfloor == exact("-1/8")) and (claimed == exact("-1/16"))
     )
 
 
@@ -169,7 +169,7 @@ def both_sandwich_constants_are_positive_and_below_a_half():
 def the_two_constants_agree_within_a_factor_two():
     # 2325/4802 : 275/686 = 93/77, which lies strictly between 1 and 2.
     ratio = exact("2325/4802") / exact("275/686")
-    return show(ratio == exact("93/77")) and show(ratio > 1) and show(ratio < 2)
+    return (ratio == exact("93/77")) and (ratio > 1) and (ratio < 2)
 
 
 @theorem

@@ -198,26 +198,26 @@ assert all(v4(r) for r in POS)
 @theorem
 def at_difference_seven_and_a_zero_the_rows_are_r7a_r7b_and_one_extra_row():
     """Before V4: exactly R7a, R7b and (r,b,L-p,loss,x,d) = (3,0,0,0,0,1)."""
-    return show([r for r in rows(7) if v123(r)] == [R7A, R7B, EXTRA])
+    return ([r for r in rows(7) if v123(r)] == [R7A, R7B, EXTRA])
 
 
 @theorem
 def x_at_least_one_costs_at_least_eight():
     """No row alive under V1 to V3 with x >= 1 has Delta <= 7.  The first is (1,0,0,0,loss 1,x 1) at 8."""
-    return show(all(not [r for r in rows(D) if v123(r) and r[6] >= 1] for D in range(0, 8)))
+    return (all(not [r for r in rows(D) if v123(r) and r[6] >= 1] for D in range(0, 8)))
 
 
 @theorem
 def with_v4_exactly_r7a_and_r7b_remain_at_a_zero():
     """The conclusion asked for, given rule V4 (proved above; hand steps S2, S3 and joins R1 to R3)."""
-    return rule_v4_in_the_tree_model() and show([r for r in rows(7) if v123(r) and v4(r)] == [R7A, R7B])
+    return rule_v4_in_the_tree_model() and ([r for r in rows(7) if v123(r) and v4(r)] == [R7A, R7B])
 
 
 @theorem
 def the_a_positive_row_is_the_second_row_of_note_129_sec_7():
     """The only a > 0 row at Delta 7 (Taylor cost 5) is (r 2, b 0, a 1, L-p -1, k 1, loss 0).  Its
     function is E/G_sigma (R4); section 5 shows G_sigma has no zero at u = +-i."""
-    return show(POS == [(2, 0, 1, -1, 1, 0, 0, 0, 0)])
+    return (POS == [(2, 0, 1, -1, 1, 0, 0, 0, 0)])
 
 
 # ---- 5. G and F have no zero at u = +-i when n l != 0 ----------------------------------------

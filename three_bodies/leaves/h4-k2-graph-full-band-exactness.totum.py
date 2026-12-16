@@ -45,7 +45,7 @@ from totum import *
 @theorem
 def the_enlarged_half_width_is_two_plus_one_over_240():
     """B0 = 2 + 1/240 = 481/240, and the buffer over |r| <= 2 is exactly 1/240."""
-    return show(2 + 1 / 240 == 481 / 240) and show(481 / 240 - 2 == 1 / 240)
+    return (2 + 1 / 240 == 481 / 240) and (481 / 240 - 2 == 1 / 240)
 
 
 @theorem
@@ -115,7 +115,7 @@ def the_image_of_the_enlarged_strip_lies_inside_the_chart():
 def the_chart_margin_around_the_enlarged_strip_exceeds_one_sixth():
     """The strip's preimage stops at 431/1884; the chart reaches 2/5 = 0.4.  The margin
     2/5 - 431/1884 = 1613/9420 is above 1/6.  A segment drift below 1/6 cannot leave the chart."""
-    return show(2 / 5 - 431 / 1884 == 1613 / 9420) and show(1613 / 9420 > 1 / 6)
+    return (2 / 5 - 431 / 1884 == 1613 / 9420) and (1613 / 9420 > 1 / 6)
 
 
 @theorem

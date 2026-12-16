@@ -253,12 +253,12 @@ def an_exact_instance_meets_every_antecedent_and_the_conclusion():
         Fraction(5),
     )
     return (
-        show(floor0 <= budget0 / (2 * eps0))
-        and show(budget0 / (2 * eps0) < floor0 + 1)
-        and show(total0 >= count0 * eps0)
-        and show(total0 <= budget0 / 2)
-        and show(count0 <= budget0 / (2 * eps0))
-        and show(count0 <= floor0)
+        (floor0 <= budget0 / (2 * eps0))
+        and (budget0 / (2 * eps0) < floor0 + 1)
+        and (total0 >= count0 * eps0)
+        and (total0 <= budget0 / 2)
+        and (count0 <= budget0 / (2 * eps0))
+        and (count0 <= floor0)
     )
 
 

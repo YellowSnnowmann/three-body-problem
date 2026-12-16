@@ -53,6 +53,9 @@ except (AttributeError, ChemError):
     _a_symbolic_body_is_built = False
 
 _symbolic = unknown("a fixed symbolic number", "m", above=0)
+# A fact about the language, not a claim about a number: read here, so the theorem below speaks
+# of no unknown (totum ADR 67).
+_symbolic_has_no_bounds = not any(hasattr(_symbolic, word) for word in ("error", "least", "most"))
 
 
 @theorem
@@ -65,9 +68,7 @@ def the_tests_do_not_take_a_symbolic_body():
     """
     return (
         not _a_symbolic_body_is_built
-        and not hasattr(_symbolic, "error")
-        and not hasattr(_symbolic, "least")
-        and not hasattr(_symbolic, "most")
+        and _symbolic_has_no_bounds
         and hasattr(quantity("1 m"), "least")
         and hasattr(quantity("1 m"), "most")
     )

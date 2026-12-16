@@ -264,7 +264,7 @@ def the_one_sided_shift_is_not_injective():
     the correct object (r2-g8-o-autonomous-shift section 2a)."""
     a = (1, 2, 3)
     b = (4, 2, 3)
-    return show(a != b) and show(shift(a) == shift(b)) and show(shift(a) == (2, 3))
+    return (a != b) and (shift(a) == shift(b)) and (shift(a) == (2, 3))
 
 
 # --- named sorries: the open steps, and the joins by reading -------------------------------

@@ -112,9 +112,9 @@ def exponent_count_matches_gmps():
     octupole circular (l, m) = (3, 1) -> -1 / 2; quadrupole eta0 (2, 2) -> 3 / 2;
     quadrupole xi0 (2, 0) -> -3 / 2. These are the three leading powers b5 reads off GMPS."""
     return (
-        show((3 * 1 - 3 - 1) / 2 == -1 / 2)
-        and show((3 * 2 - 2 - 1) / 2 == 3 / 2)
-        and show((3 * 0 - 2 - 1) / 2 == -3 / 2)
+        ((3 * 1 - 3 - 1) / 2 == -1 / 2)
+        and ((3 * 2 - 2 - 1) / 2 == 3 / 2)
+        and ((3 * 0 - 2 - 1) / 2 == -3 / 2)
     )
 
 

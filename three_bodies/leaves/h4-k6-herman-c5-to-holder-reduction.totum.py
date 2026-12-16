@@ -73,16 +73,16 @@ def composition_constants_recursion_a_k():
     sharper convention A'_k = 1 + 2^(k-1) A'_(k-1) gives A'_1..A'_5 = 2, 5, 21, 169, 2705.
     Both are finite and free of p; only finiteness is used."""
     return (
-        show(1 + 4 * 1 * 1 == 5)
-        and show(1 + 4 * 2 * 5 == 41)
-        and show(1 + 4 * 4 * 41 == 657)
-        and show(1 + 4 * 8 * 657 == 21025)
-        and show(1 + 4 * 16 * 21025 == 1345601)
-        and show(1 + 1 * 1 == 2)
-        and show(1 + 2 * 2 == 5)
-        and show(1 + 4 * 5 == 21)
-        and show(1 + 8 * 21 == 169)
-        and show(1 + 16 * 169 == 2705)
+        (1 + 4 * 1 * 1 == 5)
+        and (1 + 4 * 2 * 5 == 41)
+        and (1 + 4 * 4 * 41 == 657)
+        and (1 + 4 * 8 * 657 == 21025)
+        and (1 + 4 * 16 * 21025 == 1345601)
+        and (1 + 1 * 1 == 2)
+        and (1 + 2 * 2 == 5)
+        and (1 + 4 * 5 == 21)
+        and (1 + 8 * 21 == 169)
+        and (1 + 16 * 169 == 2705)
     )
 
 
@@ -90,7 +90,7 @@ def composition_constants_recursion_a_k():
 def leibniz_count_for_a_product_in_c5():
     """Leibniz at k = 5: ||fg||_{C^5} <= 2^5 ||f||_{C^5} ||g||_{C^5}. The factor 2^5 = 32 is
     what a product of two C^5 functions costs (and 2^4 = 16 at k = 4); it is free of p."""
-    return show(2**5 == 32) and show(2**4 == 16)
+    return (2**5 == 32) and (2**4 == 16)
 
 
 @theorem

@@ -246,8 +246,8 @@ def pair_factor_of_a_g_row():
     for e in range(0, 10):
         for m in range(0, 10):
             ratio = ((-1) ** e) * ((-1) ** m)
-            ok = ok and show(1 + ratio == 1 + (-1) ** (e + m + 0))
-            ok = ok and show(ratio == (-1) ** (e + m))
+            ok = ok and (1 + ratio == 1 + (-1) ** (e + m + 0))
+            ok = ok and (ratio == (-1) ** (e + m))
     return ok
 
 
@@ -264,10 +264,10 @@ def pair_factor_of_a_sigma_free_even_row():
     for e in range(0, 10):
         for m in range(0, 10, 2):  # m even: the row can be nonzero
             factor = 1 + (-1) ** e
-            ok = ok and show(factor == 1 + (-1) ** (e + m + 0))
+            ok = ok and (factor == 1 + (-1) ** (e + m + 0))
     # with the count e = m: m even forces e even, and the factor is 2
     for e in range(0, 10, 2):
-        ok = ok and show(1 + (-1) ** e == 2)
+        ok = ok and (1 + (-1) ** e == 2)
     return ok
 
 
@@ -285,9 +285,9 @@ def pair_factor_of_the_vector_row():
     for m in range(1, 10):
         e = m - 1
         ratio = -((-1) ** m) * ((-1) ** e)
-        ok = ok and show(1 + ratio == 1 + (-1) ** (e + m + 1))
-        ok = ok and show(e + m + 1 == 2 * m)
-        ok = ok and show(e - m == -1)
+        ok = ok and (1 + ratio == 1 + (-1) ** (e + m + 1))
+        ok = ok and (e + m + 1 == 2 * m)
+        ok = ok and (e - m == -1)
     return ok
 
 
@@ -305,14 +305,14 @@ def no_listed_display_cancels():
     ok = True
     for j in range(0, 10):
         # note 129 (3), radial: mu = 0, e = m = j+1
-        ok = ok and show((j + 1) + (j + 1) + 0 == 2 * (j + 1))
-        ok = ok and show((j + 1) + (j + 1) + 0 - 2 * (j + 1) == 0)
+        ok = ok and ((j + 1) + (j + 1) + 0 == 2 * (j + 1))
+        ok = ok and ((j + 1) + (j + 1) + 0 - 2 * (j + 1) == 0)
         # note 129 (4) and note 127 (1): mu = 0, e = m = j
-        ok = ok and show(j + j + 0 == 2 * j)
+        ok = ok and (j + j + 0 == 2 * j)
         # vector row: mu = 1, e = j-1, m = j (j >= 1)
         if j >= 1:
-            ok = ok and show((j - 1) + j + 1 == 2 * j)
-            ok = ok and show(((j - 1) - j) % 2 == 1)
+            ok = ok and ((j - 1) + j + 1 == 2 * j)
+            ok = ok and (((j - 1) - j) % 2 == 1)
     return ok
 
 
@@ -331,8 +331,8 @@ def the_raw_count_is_not_the_invariant():
             g_factor = 1 + (-1) ** (e + m + 0)
             v_factor = 1 + (-1) ** (e + m + 1)
             if odd_count:
-                ok = ok and show(g_factor == 0)
-                ok = ok and show(v_factor == 2)
+                ok = ok and (g_factor == 0)
+                ok = ok and (v_factor == 2)
     return ok
 
 
@@ -353,9 +353,9 @@ def cancel_branch_kills_every_listed_row():
     ok = True
     for m in range(0, 10):
         # tau odd <=> e + m + mu odd. Take e = m + 1, mu = 0: tau = 2m+1 odd.
-        ok = ok and show(1 + (-1) ** ((m + 1) + m + 0) == 0)
+        ok = ok and (1 + (-1) ** ((m + 1) + m + 0) == 0)
         # tau even <=> e = m, mu = 0: factor 2.
-        ok = ok and show(1 + (-1) ** (m + m + 0) == 2)
+        ok = ok and (1 + (-1) ** (m + m + 0) == 2)
     return ok
 
 
@@ -396,8 +396,8 @@ def first_survivor_is_at_difference_at_least_seven():
                     for d1 in range(0, 4):
                         Lmp_plus = 0  # L - p + b + a >= 0 allowed to be 0
                         left = 2 * r + b + a + 2 * Lmp_plus + 3 * loss + d1
-                        ok = ok and show(left >= 2)
-    ok = ok and show(6 + 1 == 7)
+                        ok = ok and (left >= 2)
+    ok = ok and (6 + 1 == 7)
     return ok
 
 
@@ -426,7 +426,7 @@ def open_inputs():
     header marks the tie *decision* a round-2 gap, so only the mirror identity is used). It
     is what makes the sign of the pair factor of the vector row negative (mu = 1)."""
     return (
-        show(1 == 1)
+        (1 == 1)
         and sorry(
             "S_next: the first survivor at difference >= 7 in the cancel branch, its (e, m) "
             "parity and leading scalar (B0 of a listed function, carrying B, which dies at "

@@ -58,19 +58,19 @@ def the_counterexample_satisfies_the_three_antecedents():
     B >= 0:     1 >= 0.
     R^H >= 2(B+1) R^C: -4 >= 2 * (1+1) * (-1) = -4.
     """
-    return show(-2 <= 2 * (-1)) and show(1 >= 0) and show(-4 >= 2 * (1 + 1) * (-1))
+    return (-2 <= 2 * (-1)) and (1 >= 0) and (-4 >= 2 * (1 + 1) * (-1))
 
 
 @theorem
 def the_counterexample_falsifies_the_conclusion():
     """At the same point the conclusion Q <= R^H fails: -2 > -4."""
-    return show(-2 > -4)
+    return (-2 > -4)
 
 
 @theorem
 def the_middle_step_needs_a_nonnegative_RC():
     """The proposed middle inequality fails at R^C=-1, B=1: 2(-1) > 2(1+1)(-1)."""
-    return show(2 * (-1) > 2 * (1 + 1) * (-1))
+    return (2 * (-1) > 2 * (1 + 1) * (-1))
 
 
 @theorem

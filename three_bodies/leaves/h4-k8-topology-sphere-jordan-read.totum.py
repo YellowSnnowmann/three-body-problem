@@ -66,7 +66,7 @@ def the_constant_simplex_boundary_alternates():
     the boundary of a constant i-simplex is the alternating sum of its i+1 equal faces: it is
     the identity for i even and zero for i odd, which is what makes H_i(S^0) = 0 for i >= 1.
     The alternating sums are shown at i = 1, 2, 3."""
-    return show(1 + (-1) == 0) and show(1 + (-1) + 1 == 1) and show(1 + (-1) + 1 + (-1) == 0)
+    return (1 + (-1) == 0) and (1 + (-1) + 1 == 1) and (1 + (-1) + 1 + (-1) == 0)
 
 
 @theorem
@@ -122,4 +122,4 @@ def the_prism_face_signs_cancel():
 @theorem
 def the_bisection_lengths_are_positive_and_decreasing():
     """The nested-interval lengths 2^-(m-1) are positive and strictly decreasing."""
-    return show(1 / 2 > 0) and show(1 / 4 > 0) and show(1 / 8 < 1 / 4)
+    return (1 / 2 > 0) and (1 / 4 > 0) and (1 / 8 < 1 / 4)

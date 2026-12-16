@@ -162,7 +162,7 @@ def the_kepler_example_has_a_scaled_copy_with_the_same_zero_outer_energy():
     outer energy is kept; whether the point is on Sigma is not decided by this."""
     lam_side = Frac(1, 4) - 2 * 5 / Frac(40) == 0
     mu_side = 9 - 2 * 45 / Frac(10) == 0
-    return show(lam_side and mu_side)
+    return (lam_side and mu_side)
 
 
 # ============================================== 4. the sign of the radial speed

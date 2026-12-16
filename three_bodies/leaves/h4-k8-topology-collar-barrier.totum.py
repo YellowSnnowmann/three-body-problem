@@ -116,7 +116,7 @@ def the_reversed_band_map_fails_the_edge_condition():
     C = {j = 4} is its own invariant graph. It extends to the homeomorphism
     T of A, which swaps the ends. So an invariant graph, degree +1 edges and a
     homeomorphism extension are together not enough: (E') is needed."""
-    return show(12 - 2 * 2 > 4) and show(12 - 2 * 5 < 4) and show(12 - 2 * 4 == 4)
+    return (12 - 2 * 2 > 4) and (12 - 2 * 5 < 4) and (12 - 2 * 4 == 4)
 
 
 @theorem
@@ -163,7 +163,7 @@ def the_end_test_places_a_high_point_on_the_high_side():
 @theorem
 def the_shadow_endpoints_are_on_opposite_sides():
     """g_0 has j >= 39/10 > 37/10 (in U+); g_n has j <= 31/10 < 33/10 (in U-)."""
-    return show(4 - 1 / 10 > 37 / 10) and show(3 + 1 / 10 < 33 / 10)
+    return (4 - 1 / 10 > 37 / 10) and (3 + 1 / 10 < 33 / 10)
 
 
 @theorem
@@ -180,14 +180,14 @@ def the_shadow_error_is_below_the_side_margin():
 @theorem
 def the_graph_location_constants_are_inside_the_strip():
     """|j - 7/2| <= 3/20 gives 3.3 < j < 3.7: 67/20 > 33/10 and 73/20 < 37/10."""
-    return show(7 / 2 - 3 / 20 > 33 / 10) and show(7 / 2 + 3 / 20 < 37 / 10)
+    return (7 / 2 - 3 / 20 > 33 / 10) and (7 / 2 + 3 / 20 < 37 / 10)
 
 
 @theorem
 def the_fixed_offset_location_is_still_inside_the_strip():
     """With gamma_0 fixed (the golden ratio), the half width is 61/400 < 0.2:
     7/2 - 61/400 > 33/10 and 7/2 + 61/400 < 37/10."""
-    return show(7 / 2 - 61 / 400 > 33 / 10) and show(7 / 2 + 61 / 400 < 37 / 10)
+    return (7 / 2 - 61 / 400 > 33 / 10) and (7 / 2 + 61 / 400 < 37 / 10)
 
 
 @theorem

@@ -118,10 +118,10 @@ def example_of_note_16_has_c_nine_sixteenths_and_the_correction_three_sixty_four
     qbar = 3 * Frac(1, 2) - 1
     a4 = 2 * c * qbar
     return (
-        show(c == Frac(9, 16))
-        and show(qbar == Frac(1, 2))
-        and show(a4 == Frac(9, 16))
-        and show(a4 / (2 * kk) == Frac(3, 64))
+        (c == Frac(9, 16))
+        and (qbar == Frac(1, 2))
+        and (a4 == Frac(9, 16))
+        and (a4 / (2 * kk) == Frac(3, 64))
     )
 
 
@@ -233,7 +233,7 @@ def worked_start_has_irrational_a4_in_q_of_sqrt_two():
     ok2 = SEMI.same(Q2(Frac(4, 31), Frac(16, 31)))
     ok3 = A2.same(Q2(17, -4))
     ok4 = A4.same(Q2(Frac(210573, 76880), Frac(4113, 19220)))
-    return show(ok1 and ok2 and ok3 and ok4 and A4.y != 0)
+    return (ok1 and ok2 and ok3 and ok4 and A4.y != 0)
 
 
 @theorem
@@ -243,7 +243,7 @@ def worked_a4_is_a_root_of_its_integer_polynomial():
     h(alpha) <= (1/2) log(|A| + |B| + |C|). The program prints the integers."""
     big_a, big_b, big_c = MINPOLY
     root_ok = (A4 * A4 * big_a + A4 * big_b + big_c).same(0)
-    return show(root_ok) and show(big_a > 0)
+    return (root_ok) and (big_a > 0)
 
 
 # ------------------------------------------------------------------ the second Lie bracket
@@ -429,7 +429,7 @@ def the_homological_operator_of_the_planar_regularised_kepler_problem_has_a_mini
     for d in range(1, 9):
         for mono in monomials(2, d):
             ok = ok and apply_minimal({mono: Frac(1)}, 2, d) == {}
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -440,7 +440,7 @@ def the_same_holds_for_the_kustaanheimo_stiefel_oscillator_in_eight_variables():
     for d in range(1, 5):
         for mono in monomials(4, d):
             ok = ok and apply_minimal({mono: Frac(1)}, 4, d) == {}
-    return show(ok)
+    return (ok)
 
 
 @theorem
@@ -475,7 +475,7 @@ def the_first_generator_of_the_regularised_tidal_term_is_a_polynomial_over_q_of_
     """g = r Q(q), Q = 3 (q.e)^2 - |q|^2, q = w^2, r = |w|^2. chi = G(L0) g and Pi_0 g satisfy
     L0 chi = g - Pi_0 g and L0 Pi_0 g = 0, exactly, as polynomials in (w, p) over Q[nu, 1/nu].
     No root of nu and no 1/r enters: no equation of the centre can appear."""
-    return show(padd(l0(CHI_G, 2), padd(TIDAL_G, PI0_G, -1), -1) == {}) and show(l0(PI0_G, 2) == {})
+    return (padd(l0(CHI_G, 2), padd(TIDAL_G, PI0_G, -1), -1) == {}) and (l0(PI0_G, 2) == {})
 
 
 @theorem
@@ -483,7 +483,7 @@ def the_orbit_mean_of_r_is_the_semi_major_axis():
     """Pi_0 r = (|p|^2/8 + nu |w|^2) / (2 nu). On Gamma = 0, |p|^2/8 + nu |w|^2 = kappa, and
     nu = kappa / (2 a), so Pi_0 r = a: the s-mean of r is a, as it must be (dt = r ds)."""
     target = pscale(padd(pscale(padd(pmul(P1, P1), pmul(P2, P2)), Frac(1, 8)), pscale(LC_R, 1, 1)), Frac(1, 2), -1)
-    return show(PI0_R == target)
+    return (PI0_R == target)
 
 
 # ------------------------------------------------------------------ the descent to (q, u, r)
@@ -672,7 +672,7 @@ def the_regularised_mean_of_the_tidal_term_equals_the_closed_form_of_a4():
     p, r0, nu, q = lc_point()
     lhs = evaluate(PI0_G, LC_START_W, p, nu) / evaluate(PI0_R, LC_START_W, p, nu)
     rhs = delaunay_qbar_rational_start(q, LC_START_U, LC_KAPPA, (E1, E2))
-    return show(nu > 0) and show(r0 == 5) and show(lhs == rhs)
+    return (nu > 0) and (r0 == 5) and (lhs == rhs)
 
 
 # ------------------------------------------------------------------ fields and parity
@@ -708,7 +708,7 @@ def the_worked_irrational_a4_has_norm_and_trace_with_bounded_denominators():
     big_a, big_b, big_c = MINPOLY
     tr = 2 * A4.x
     nm = A4.x**2 - 2 * A4.y**2
-    return show(tr * big_a == -big_b) and show(nm * big_a == big_c) and show(nm != 0)
+    return (tr * big_a == -big_b) and (nm * big_a == big_c) and (nm != 0)
 
 
 # ------------------------------------------------------------------ what is not shown

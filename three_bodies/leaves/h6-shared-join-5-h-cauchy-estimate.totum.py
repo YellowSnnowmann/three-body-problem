@@ -46,7 +46,7 @@ def the_factorial_is_the_monomial_derivative():
     M = r**2 * s
     alpha_factorial = Fraction(2)  # 2! * 1!
     derivative = Fraction(2)
-    return show(Fraction(45) == M) and show(alpha_factorial * M / (r**2 * s) == derivative)
+    return (Fraction(45) == M) and (alpha_factorial * M / (r**2 * s) == derivative)
 
 
 @theorem
@@ -54,9 +54,9 @@ def the_single_variable_power_keeps_the_factorial():
     """On |z| < r, f(z) = z^k has M = r^k and f^(k)(0) = k!, so the bound k! M/r^k = k!.
     At r=2 and k=2,3,4 the bound is 2,6,24; dropping the factorial would give 1 and fail."""
     return (
-        show(Fraction(2) * Fraction(2) ** 2 / Fraction(2) ** 2 == Fraction(2))
-        and show(Fraction(6) * Fraction(2) ** 3 / Fraction(2) ** 3 == Fraction(6))
-        and show(Fraction(24) * Fraction(2) ** 4 / Fraction(2) ** 4 == Fraction(24))
+        (Fraction(2) * Fraction(2) ** 2 / Fraction(2) ** 2 == Fraction(2))
+        and (Fraction(6) * Fraction(2) ** 3 / Fraction(2) ** 3 == Fraction(6))
+        and (Fraction(24) * Fraction(2) ** 4 / Fraction(2) ** 4 == Fraction(24))
     )
 
 
@@ -68,7 +68,7 @@ def the_consumer_work_ball_fits_the_cauchy_ball():
     rho, M = Fraction(1), Fraction(7)
     reach = rho / 4 + rho / 2
     return (
-        show(reach == Fraction(3, 4)) and show(reach < rho) and show(M / (rho / 2) == 2 * M / rho)
+        (reach == Fraction(3, 4)) and (reach < rho) and (M / (rho / 2) == 2 * M / rho)
     )
 
 
@@ -78,7 +78,7 @@ def the_displaced_ball_gives_two_over_delta():
     delta/2 inside T, where |{G,chi}| <= M.  The gradient bound is M/(delta/2) = 2M/delta.
     Checked at delta = 3/4, M = 5."""
     delta, M = Fraction(3, 4), Fraction(5)
-    return show(M / (delta / 2) == 2 * M / delta)
+    return (M / (delta / 2) == 2 * M / delta)
 
 
 @theorem

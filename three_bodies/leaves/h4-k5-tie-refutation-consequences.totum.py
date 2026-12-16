@@ -135,7 +135,7 @@ def the_pair_factor_is_zero_or_two():
     for ee in (0, 1):
         for mm in (0, 1):
             f = 1 + (-1) ** ((ee + mm) % 2)
-            ok = ok and show(f == 0 or f == 2)
+            ok = ok and (f == 0 or f == 2)
     return ok
 
 
@@ -160,8 +160,8 @@ def the_radial_scalar_has_no_term_between_degree_zero_and_p():
     ok = True
     for p in (5, 7, 11, 13, 101, 1009, 1000003):
         for m in range(1, p):
-            ok = ok and show(m % p != 0)
-        ok = ok and show(p % p == 0) and show(0 % p == 0)
+            ok = ok and (m % p != 0)
+        ok = ok and (p % p == 0) and (0 % p == 0)
     return ok
 
 
@@ -186,7 +186,7 @@ def a_a_divisibility_at_named_primes():
     for p in (13, 17, 29, 37, 101, 1009):
         for a in (1, 2, 3):
             N = p - a
-            ok = ok and show(N % p != 0) and show((p * pow(N, -1, p)) % p == 0)
+            ok = ok and (N % p != 0) and ((p * pow(N, -1, p)) % p == 0)
     return ok
 
 
@@ -220,7 +220,7 @@ def the_method_succeeds_exactly_when_no_loss_mode_holds():
             for L773 in (False, True):
                 for L774 in (False, True):
                     method = not (L771 or L772 or L773 or L774)
-                    ok = ok and show(method == (not L771 and not L772 and not L773 and not L774))
+                    ok = ok and (method == (not L771 and not L772 and not L773 and not L774))
     return ok
 
 
@@ -230,12 +230,12 @@ def the_four_loss_conditions_are_algebraically_distinct():
     the other false, and L774 (U_c, T -> 0) is independent of both. Exact rational witnesses."""
     # L772 witness (U_a): nl = 0, n^2 - l^2 != 0
     n1, l1 = 0, 1 / 2
-    ok = show(n1 * l1 == 0) and show(n1**2 - l1**2 == -1 / 4)
+    ok = (n1 * l1 == 0) and (n1**2 - l1**2 == -1 / 4)
     # L773 witness (U_b): n^2 = l^2, nl != 0
     n2, l2 = 3 / 5, 3 / 5
-    ok = ok and show(n2**2 - l2**2 == 0) and show(n2 * l2 == 9 / 25)
+    ok = ok and (n2**2 - l2**2 == 0) and (n2 * l2 == 9 / 25)
     # L774 witness (U_c): S T small, a different family
-    ok = ok and show(1000000 * (1 / 10000000) == 1 / 10)
+    ok = ok and (1000000 * (1 / 10000000) == 1 / 10)
     return ok
 
 
@@ -248,10 +248,10 @@ def exact_apsidal_launch_meets_section_one():
     positive and separated. A launch inside note 187 section 1."""
     n, l = 2 / 3, 1 / 3
     return (
-        show(n * l == 2 / 9)
-        and show(n**2 - l**2 == 1 / 3)
-        and show(n**2 + l**2 == 5 / 9)
-        and show(1 - n**2 == 5 / 9)
+        (n * l == 2 / 9)
+        and (n**2 - l**2 == 1 / 3)
+        and (n**2 + l**2 == 5 / 9)
+        and (1 - n**2 == 5 / 9)
     )
 
 
@@ -260,7 +260,7 @@ def exact_u_b_witness():
     """The U_b witness n = l = 3/5, N = (4/5, 0, 3/5): n^2 = l^2, N2 = 0, nl = 9/25 != 0,
     P+ = P- = 0. Outside note 187 section 1 because |n^2 - l^2| = 0."""
     n, l, N1 = 3 / 5, 3 / 5, 4 / 5
-    return show(n**2 - l**2 == 0) and show(n * l == 9 / 25) and show(N1 * (n**2 - l**2) == 0)
+    return (n**2 - l**2 == 0) and (n * l == 9 / 25) and (N1 * (n**2 - l**2) == 0)
 
 
 # ---- 9. assembly -----------------------------------------------------------------------------

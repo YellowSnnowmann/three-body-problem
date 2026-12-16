@@ -99,9 +99,9 @@ def the_fifth_order_pole_coefficient_of_the_fixed_term():
     factor is (-2i)^5 = -32 i. So the coefficient of (u - e i)^-5 in T = 8 n l A u(1-u^2)/R^5 is
     (8 n l N2 e) / (32 i e) = n l N2 / (4 i), the SAME at both points. Nonzero iff n l N2 != 0."""
     return (
-        show(cpow((0, 2), 5) == (0, 32))
-        and show(cpow((0, -2), 5) == (0, -32))
-        and show(cpow((0, 1), 2) == (-1, 0))
+        (cpow((0, 2), 5) == (0, 32))
+        and (cpow((0, -2), 5) == (0, -32))
+        and (cpow((0, 1), 2) == (-1, 0))
     )
 
 
@@ -186,13 +186,13 @@ def exact_launch_with_N1_zero_meets_the_hypotheses():
     P = (4 / 5, -12 / 25, 9 / 25)
     n, l = N[2], P[2]
     return (
-        show(sum(x * x for x in N) == 1)
-        and show(sum(x * x for x in P) == 1)
-        and show(sum(x * y for x, y in zip(N, P)) == 0)
-        and show(n * l == 36 / 125)
-        and show(n**2 - l**2 == 319 / 625)
-        and show(8 * n * l * N[1] == 864 / 625)
-        and show(N[1] ** 2 == 1 - n**2)
+        (sum(x * x for x in N) == 1)
+        and (sum(x * x for x in P) == 1)
+        and (sum(x * y for x, y in zip(N, P)) == 0)
+        and (n * l == 36 / 125)
+        and (n**2 - l**2 == 319 / 625)
+        and (8 * n * l * N[1] == 864 / 625)
+        and (N[1] ** 2 == 1 - n**2)
     )
 
 

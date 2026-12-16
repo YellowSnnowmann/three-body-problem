@@ -309,8 +309,8 @@ def the_next_coefficient_can_be_nonzero_when_the_leading_one_vanishes():
     """A concrete witness that G = 0 with n_x = 0 leaves D = (w.e) n_y nonzero: take n_y = 1,
     w.e = 1. So the implication 'G = 0 => D = 0' is false, and the equality face at G = 0 needs
     the next averaged coefficient, which is not derived for an escape."""
-    lead = show(1 * 1 * 1 * 0 * 1 == 0)
-    nxt = show(1 * 1 + 0 * 1 == 1)
+    lead = (1 * 1 * 1 * 0 * 1 == 0)
+    nxt = (1 * 1 + 0 * 1 == 1)
     return lead and nxt
 
 

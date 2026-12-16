@@ -152,7 +152,7 @@ def off_the_locus_alone_does_not_reach_the_threshold():
     so the exact test is silent.  The threshold is a genuine extra hypothesis."""
     a2, b2, n, d, p, q = 12, 1, 1, 1, 1, 1
     N = numerator_N(a2, b2, n, d, p, q)
-    return show(N == -11) and show(N != 0) and show(Q(n, d) ** 2 <= Q(a2, b2))
+    return (N == -11) and (N != 0) and (Q(n, d) ** 2 <= Q(a2, b2))
 
 
 @theorem
@@ -181,10 +181,10 @@ def the_first_rung_coefficient_has_a_nonempty_zero_set():
     magic = prefactor * (1 - 3 * Q(1, 3))
     pole = prefactor * (1 - 3 * Q(1))
     return (
-        show(prefactor == Q(9, 16))
-        and show(in_plane == Q(9, 16))
-        and show(magic == 0)
-        and show(pole == Q(-9, 8))
+        (prefactor == Q(9, 16))
+        and (in_plane == Q(9, 16))
+        and (magic == 0)
+        and (pole == Q(-9, 8))
     )
 
 
@@ -194,7 +194,7 @@ def the_first_rung_gives_a_linear_threshold_and_no_equality():
     S > C_5/|d_4|, and then Phi has the sign of d_4: Delta != 0.  This is an exclusion,
     never an equality.  The arithmetic is checked at S = 4, C_5 = 1, d_4 = 1."""
     S, C5, d4 = Q(4), Q(1), Q(1)
-    return show(d4 / S**2 > C5 / S**3) and show(C5 / sqrt(S**5) < d4 / S**2) and show(C5 / d4 < S)
+    return (d4 / S**2 > C5 / S**3) and (C5 / sqrt(S**5) < d4 / S**2) and (C5 / d4 < S)
 
 
 # ==================================================================== 5. the family margins

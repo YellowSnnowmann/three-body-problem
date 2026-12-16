@@ -52,7 +52,7 @@ def the_three_feasible_patterns_are_exactly_the_q_m01_patterns():
     """
     all_pairs = set(product("fi", repeat=2))
     excluded = {p for p in all_pairs if p[0] == _FINITE and p[1] == _INFINITE}
-    return show(set(_FEASIBLE) == all_pairs - excluded) and show(len(_FEASIBLE) == 3)
+    return (set(_FEASIBLE) == all_pairs - excluded) and (len(_FEASIBLE) == 3)
 
 
 @theorem
@@ -62,7 +62,7 @@ def the_pattern_infinite_sup_infinite_inf_is_a_non_o_witness_for_sup_infinite():
     This supplies the first conjunct: some feasible pattern has sup = 'i' and is not O.
     """
     p = ("i", "i")
-    return show(p in _FEASIBLE) and show(p[0] == _INFINITE) and show(not _is_o(p))
+    return (p in _FEASIBLE) and (p[0] == _INFINITE) and (not _is_o(p))
 
 
 @theorem
@@ -72,7 +72,7 @@ def the_pattern_finite_sup_finite_inf_is_a_non_o_witness_for_inf_finite():
     This supplies the second conjunct: some feasible pattern has inf = 'f' and is not O.
     """
     p = ("f", "f")
-    return show(p in _FEASIBLE) and show(p[1] == _FINITE) and show(not _is_o(p))
+    return (p in _FEASIBLE) and (p[1] == _FINITE) and (not _is_o(p))
 
 
 @theorem
@@ -81,7 +81,7 @@ def exists_a_feasible_pattern_with_infinite_sup_that_is_not_o():
 
     The witness ('i', 'i') is in the domain and is not O, so the existential holds.
     """
-    return show(any(p[0] == _INFINITE and not _is_o(p) for p in _FEASIBLE))
+    return (any(p[0] == _INFINITE and not _is_o(p) for p in _FEASIBLE))
 
 
 @theorem
@@ -90,7 +90,7 @@ def exists_a_feasible_pattern_with_finite_inf_that_is_not_o():
 
     The witness ('f', 'f') is in the domain and is not O, so the existential holds.
     """
-    return show(any(p[1] == _FINITE and not _is_o(p) for p in _FEASIBLE))
+    return (any(p[1] == _FINITE and not _is_o(p) for p in _FEASIBLE))
 
 
 @theorem
@@ -105,7 +105,7 @@ def every_feasible_pattern_records_its_flags_and_its_o_value():
         (("i", "f"), "i", "f", True),
         (("i", "i"), "i", "i", False),
     ]
-    return show(table == expected)
+    return (table == expected)
 
 
 @theorem

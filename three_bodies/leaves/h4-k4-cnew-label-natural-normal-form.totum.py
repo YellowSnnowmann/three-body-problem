@@ -680,7 +680,7 @@ def a_constant_free_part_does_not_change_the_normal_form():
     (label-dependent) free part does."""
     psi = {(2, 0): 1, (0, 2): 2, (0, 0): 3}
     const = {(0, 0): 5}
-    return show(len(_b2_bracket(psi, const)) == 0)
+    return (len(_b2_bracket(psi, const)) == 0)
 
 
 @theorem
@@ -692,7 +692,7 @@ def a_label_odd_free_part_gives_a_label_odd_next_order_normal_form():
     psi = {(2, 0): 1, (0, 2): 1}  # even in b
     f = {(1, 0): 2, (0, 1): 1}  # odd in b
     br = _b2_bracket(psi, f)
-    return show(_b2_odd(br)) and show(len(br) > 0)
+    return (_b2_odd(br)) and (len(br) > 0)
 
 
 # ---------------------------------------------------------------------------------------------

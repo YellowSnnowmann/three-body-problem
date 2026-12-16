@@ -95,7 +95,7 @@ def the_cauchy_derivative_bound_sample():
     r = Fraction(2)
     delta = Fraction(1, 4)
     bound = eps * r / delta**2
-    return show(bound == Fraction(8, 25)) and show(bound > 0)
+    return (bound == Fraction(8, 25)) and (bound > 0)
 
 
 @theorem

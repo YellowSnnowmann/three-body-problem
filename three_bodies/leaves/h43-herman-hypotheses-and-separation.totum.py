@@ -33,13 +33,13 @@ def golden_constant_of_type_is_at_least_one_quarter():
 @theorem
 def the_closeness_threshold_for_gamma_one_quarter():
     """With Gamma = 1/4 the threshold c1 Gamma^2 of the theorem is c1/16 = 7/8 for c1 = 14."""
-    return show(14 * exact("1/4") ** 2 == exact("7/8"))
+    return (14 * exact("1/4") ** 2 == exact("7/8"))
 
 
 @theorem
 def the_regime_delta_over_gamma_is_allowed():
     """delta = 1 and Gamma = 1/4 give delta/Gamma = 4 >= 0.123, so c1 = 14 and C2 = 0.097 are suitable."""
-    return show(1 / exact("1/4") == 4) and show(4 >= exact("0.123"))
+    return (1 / exact("1/4") == 4) and (4 >= exact("0.123"))
 
 
 @theorem
@@ -81,7 +81,7 @@ def the_two_curves_and_the_region_between_lie_in_the_chart():
     The scalar content is the two margins. The topology (connected sets that miss C lie on one side) is the
     sorry below.
     """
-    return show(2 - 1 == 1) and show(-1 - (-2) == 1)
+    return (2 - 1 == 1) and (-1 - (-2) == 1)
 
 
 @theorem

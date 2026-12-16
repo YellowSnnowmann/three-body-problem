@@ -310,13 +310,13 @@ def a_rational_tie_re_entry_start_is_realised():
     pe = -(exact("1/16") + 2 * exact("1/17"))
     e_total = ke + pe
     return (
-        show(e_total == exact("-10207/510000"))
-        and show(e_total < 0)
-        and show(exact("256") < exact("289"))
-        and show(exact("289") - exact("256") == 33)
-        and show(exact("3") * 19**2 > 4 * 15**2)
+        (e_total == exact("-10207/510000"))
+        and (e_total < 0)
+        and (exact("256") < exact("289"))
+        and (exact("289") - exact("256") == 33)
+        and (exact("3") * 19**2 > 4 * 15**2)
         # Y = c - (a+b)/2, so R' = Y'_y = c'_y - (a'_y + b'_y)/2 = 1/75 + 1/150 = 1/50 >= 0
-        and show(exact("1/75") - (exact("-1/150") + exact("-1/150")) / 2 == exact("1/50"))
+        and (exact("1/75") - (exact("-1/150") + exact("-1/150")) / 2 == exact("1/50"))
     )
 
 
@@ -388,13 +388,13 @@ _Ca = unknown("C_a", above=0)
 def energy_drift_constant_adds_up():
     """K1-up energy constant: the boundary terms give 256 and the integral term 2048, so the
     total is 2304 (m1o-reentry Theorem A, section 3)."""
-    return show(256 + 2048 == 2304)
+    return (256 + 2048 == 2304)
 
 
 @theorem
 def eccentricity_drift_constant_adds_up():
     """K1-up eccentricity constant: 4 * 8 * 8 * (16/3) = 4096/3."""
-    return show(4 * 8 * 8 * exact("16/3") == exact("4096/3"))
+    return (4 * 8 * 8 * exact("16/3") == exact("4096/3"))
 
 
 @theorem
@@ -617,7 +617,7 @@ def a_radial_pair_fails_the_spin_slack():
     d = exact("1/4")
     epsb = exact("-2")
     gd = 2 * kappa * d + 2 * epsb * d**2
-    return show(gd == exact("3/4")) and show(exact("0") < gd) and show(-2 * epsb * d <= kappa)
+    return (gd == exact("3/4")) and (exact("0") < gd) and (-2 * epsb * d <= kappa)
 
 
 # ================================================= (v) the final-escape equality case

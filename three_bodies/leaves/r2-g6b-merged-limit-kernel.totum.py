@@ -63,7 +63,7 @@ def difference_column_is_delta_times_a_derivative_in_the_pole_location():
 def pole_order_table_of_the_extended_family():
     """f_a = R^(2a-2)/G^a has pole order a and g_a = u R^(2a-2)/G^(a+1) has a+1. Top order P+1 is
     g_P alone; order k (2 <= k <= P) is f_k and g_(k-1); order 1 is f_1 alone. Arithmetic only."""
-    return show(3 + 1 == 4) and show(2 + 1 == 3) and show(1 + 1 == 2)
+    return (3 + 1 == 4) and (2 + 1 == 3) and (1 + 1 == 2)
 
 
 @theorem

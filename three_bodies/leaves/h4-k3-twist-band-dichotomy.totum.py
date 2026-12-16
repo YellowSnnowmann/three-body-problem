@@ -538,8 +538,7 @@ def the_attained_mismatch_coefficient_is_five_twelfths():
     x = p^4 theta_m/(6d), and (5/2) x = (5/12) theta_m p^4/d.  So the constant 5/12 is the sharp
     asymptotic coefficient as p -> 0, approached as d/p^4 -> oo; at fixed p the proven constant
     keeps the M p^2 loss."""
-    with given(example=[]):
-        return show(exact("5/2") * exact("1/6") == exact("5/12"))
+    return (exact("5/2") * exact("1/6") == exact("5/12"))
 
 
 # ---------------------------------------------------------------------------

@@ -206,7 +206,7 @@ def the_octupole_tail_constant_squares_to_nine_over_128():
     """The r6 main term: the tail integral of R^(-4) gives (2/5)(2K)^(-1/2) R^(-5/2),
     and (15/16) of it over sqrt(2) gives the constant 3 sqrt2/16.  On squares,
     ((15/16)(2/5))^2 / 2 = 9/128."""
-    return show((exact("15") / 16 * exact("2") / 5) ** 2 * exact("1") / 2 == exact("9") / 128)
+    return ((exact("15") / 16 * exact("2") / 5) ** 2 * exact("1") / 2 == exact("9") / 128)
 
 
 @theorem
@@ -216,7 +216,7 @@ def the_forced_eccentricity_coefficient_on_the_sample_masses():
     m1, m2, m3 = exact("1"), exact("2"), exact("3")
     m = m1 + m2
     c2 = exact("9") / 128 * (m1 - m2) ** 2 * m3**2 / (m**3 * (m + m3))
-    return show(c2 == exact("1") / 256)
+    return (c2 == exact("1") / 256)
 
 
 @theorem
@@ -238,9 +238,9 @@ def the_forced_oscillation_range_is_sharp():
     lo = exact("9") / 4 * (exact("5") / 9 - exact("5") / 9) ** 2 + exact("32") / 9
     hi = exact("9") / 4 * (-1 - exact("5") / 9) ** 2 + exact("32") / 9
     return (
-        show(lo == exact("32") / 9)
-        and show(hi == exact("9"))
-        and show((exact("4") ** 2 * 2) / 9 == exact("32") / 9)
+        (lo == exact("32") / 9)
+        and (hi == exact("9"))
+        and ((exact("4") ** 2 * 2) / 9 == exact("32") / 9)
     )
 
 
@@ -368,7 +368,7 @@ def the_cover_of_a_countable_set_has_measure_eps():
     every eps > 0: the set is null.  Completeness ('the balls cover C') is the
     definition C = {c_1, c_2, ...}."""
     lo = exact("1") - exact("1") / 2**5
-    return show(lo > 0) and show(lo < 1)
+    return (lo > 0) and (lo < 1)
 
 
 @theorem
@@ -384,7 +384,7 @@ def insensitivity_is_the_finite_model_of_the_impossibility():
     So no such proof exists; only the arithmetic of Q_data can distinguish it."""
     Z = set()
     Q = {1, 2, 3}
-    return show(len(Z | Q) == len(Q)) and show(len(Q) > 0) and show(len(Z) == 0)
+    return (len(Z | Q) == len(Q)) and (len(Q) > 0) and (len(Z) == 0)
 
 
 # =====================================================================================

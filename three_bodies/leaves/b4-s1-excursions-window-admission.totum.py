@@ -349,7 +349,7 @@ def on_the_line_the_pull_never_turns_outward():
     part is at most 2 r/R^3 <= 2 r/1e9 < kappa/r^2, so r'' < 0: r falls from rest at r = 1 and reaches 0."""
     nearer = _ex_kappa / _ex_r0**2
     tidal = 2 * _ex_r0 / (1000**3)
-    return show(tidal < nearer)
+    return (tidal < nearer)
 
 
 # ---------------------------------------------------------------------------

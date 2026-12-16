@@ -123,7 +123,7 @@ def the_graph_gap_absorbs_into_the_exponential():
         r = (N + 5 + 2) // 3
         if not (3 * r - 5 >= N and r >= 1):
             ok = False
-    return ok and show(b0 > 0) and show(p > 0)
+    return ok and (b0 > 0) and (p > 0)
 
 
 # ---------- B2. The A5 forcing is the NORMAL row; no base-row 1/d (repair)
@@ -253,7 +253,7 @@ def the_withdrawn_base_row_one_over_d_reading_only_overcounts():
     honest = a * (B + 12 + N)
     over = a * (B + 13 + N)
     b0 = exact("35/2")
-    return show(over > honest) and show(b0 > honest) and not (b0 > over)
+    return (over > honest) and (b0 > honest) and not (b0 > over)
 
 
 @theorem
@@ -286,9 +286,9 @@ def J_above_two_alone_does_not_cover_the_graph_threshold():
     a(B+J+10) = 12, and b0 = 13 makes a(B+J+10) < b0 hold, but the graph threshold at N_av = 5 is
     b0 > a(B+N_av+12) = 17, which 13 fails. And J = 2 < N_av+2 = 7."""
     a, B, J, N_av, b0 = exact("1"), exact("0"), exact("2"), exact("5"), exact("13")
-    cutoff_holds = show(a * (B + J + 10) < b0)
-    graph_fails = show(a * (B + N_av + 12) > b0)
-    return cutoff_holds and graph_fails and show(N_av + 2 > J)
+    cutoff_holds = (a * (B + J + 10) < b0)
+    graph_fails = (a * (B + N_av + 12) > b0)
+    return cutoff_holds and graph_fails and (N_av + 2 > J)
 
 
 @theorem
@@ -350,7 +350,7 @@ def the_graph_error_exponent_ledger():
     """Fixed point size rho_* = (4C/kappa) eps^(N-5) is below eps^M once N >= M+6 and
     (4C/kappa) eps <= 1 (eps < 1); the (lambda,j) graph error is C eps^(N-65). Both exponents are
     fixed integers. Checked as integer arithmetic on N, M and the exponent 65 = 5 + 60."""
-    return show(65 == 5 + 60) and show(12 == 5 + 7) and show((5 + 60) - 5 == 60)
+    return (65 == 5 + 60) and (12 == 5 + 7) and ((5 + 60) - 5 == 60)
 
 
 @theorem

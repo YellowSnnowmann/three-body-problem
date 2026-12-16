@@ -336,7 +336,7 @@ def X_Y1_is_half_r2_sin_two_delta():
 def pi_exceeds_eight_thirds():
     """8/3 < pi, so 3 pi/4 > 2: the phase distance |delta| to a both-signs point is below
     3 pi M p/(4 L r2) < 2.36 M p/(L r2), the same order as the window width 2 M p/(L r2)."""
-    return show(pi > 8 / 3)
+    return (pi > 8 / 3)
 
 
 # ---------------------------------------------------------------------------

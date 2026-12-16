@@ -236,10 +236,10 @@ def the_band_is_nonempty_on_a_rational_instance():
         return dd**2 - 2 * dd + Q(1, 2)
 
     return (
-        show(abs(fk(Q(3, 10))) <= Q(1, 100))
+        (abs(fk(Q(3, 10))) <= Q(1, 100))
         and fk(Q(1, 10)) > Q(1, 100)
         and fk(Q(9, 10)) < -Q(1, 100)
-        and show(fk(Q(1, 2)) < 0)
+        and (fk(Q(1, 2)) < 0)
     )
 
 
@@ -255,9 +255,9 @@ def the_band_does_not_shrink_to_empty_under_the_regress():
     mk = Q(1, 2)
     mk1 = Q(1, 2) + Q(1, 1000)
     return (
-        show((mk1 + f0(Q(3, 10))) - f0(Q(3, 10)) == mk1)
-        and show(mk1 - mk == Q(1, 1000))
-        and show(f0(Q(1, 10)) > f0(Q(3, 10)))  # J0 strictly decreasing on d < 1
+        ((mk1 + f0(Q(3, 10))) - f0(Q(3, 10)) == mk1)
+        and (mk1 - mk == Q(1, 1000))
+        and (f0(Q(1, 10)) > f0(Q(3, 10)))  # J0 strictly decreasing on d < 1
     )
 
 

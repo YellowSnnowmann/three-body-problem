@@ -272,7 +272,7 @@ def the_frozen_mean_of_the_quadrupole_torque_is_zero():
     frozen mean of x y W is zero'. So the WHOLE n = 2 quadrupole torque has zero frozen mean: its
     5 nu X Y1/16 in D0 C comes only from the within-circuit drift."""
     X, Y = unknown("X"), unknown("Y")
-    return show(_mean(_mul({(1, 1): 1}, _W(X, Y))) == 0)
+    return (_mean(_mul({(1, 1): 1}, _W(X, Y))) == 0)
 
 
 @theorem
@@ -323,9 +323,9 @@ def the_frozen_constant_fails_the_barrier_threshold_at_nu_quarter():
     """At nu = 1/4 (w = 0): Lambda_frozen = 15/128, below the required 25/128 = Lambda. So an
     averaged-potential-only derivation would not even reach the theorem's positivity bound Lambda >= 25/128."""
     return (
-        show((15 - 45 * (1 / 4)) / 32 == 15 / 128)
-        and show((15 - 35 * (1 / 4)) / 32 == 25 / 128)
-        and show(15 / 128 < 25 / 128)
+        ((15 - 45 * (1 / 4)) / 32 == 15 / 128)
+        and ((15 - 35 * (1 / 4)) / 32 == 25 / 128)
+        and (15 / 128 < 25 / 128)
     )
 
 

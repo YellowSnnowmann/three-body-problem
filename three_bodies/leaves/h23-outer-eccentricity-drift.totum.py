@@ -140,14 +140,14 @@ def _gradient_of_ring_potential():
 def the_ring_quadrupole_acceleration_is_T1_T2():
     """-grad of the axisymmetric quadrupole on the unit circle is (T1, T2)."""
     t1, t2 = _gradient_of_ring_potential()
-    return show(_equal(t1, T1_NOTE)) and show(_equal(t2, T2_NOTE))
+    return (_equal(t1, T1_NOTE)) and (_equal(t2, T2_NOTE))
 
 
 @theorem
 def the_cross_product_x_T2_minus_y_T1_is_6xy():
     """r x a has the single component x T2 - y T1 = 6 x y on the circle."""
     cross = _add(_mul(x, T2_NOTE), _scale(_mul(y, T1_NOTE), -1))
-    return show(_equal(cross, _scale(_mul(x, y), 6)))
+    return (_equal(cross, _scale(_mul(x, y), 6)))
 
 
 @theorem
@@ -169,7 +169,7 @@ def the_eccentricity_rate_with_the_moving_frame_is_F_G():
     # units of nu p^4/4 the frame terms are 4 O0 Y and -4 O0 X.
     fx = _add(_add(a_cross_h[0], v_cross[0]), _scale(_mul(O0, Y), 4))
     fy = _add(_add(a_cross_h[1], v_cross[1]), _scale(_mul(O0, X), -4))
-    return show(_equal(fx, _scale(F_NOTE, 4))) and show(_equal(fy, _scale(G_NOTE, 4)))
+    return (_equal(fx, _scale(F_NOTE, 4))) and (_equal(fy, _scale(G_NOTE, 4)))
 
 
 @theorem

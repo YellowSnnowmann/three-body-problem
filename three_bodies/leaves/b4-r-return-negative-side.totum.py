@@ -90,7 +90,7 @@ def the_middle_body_has_equal_and_opposite_pulls():
     """The middle body at 0 is pulled by (-a, 0) and (a, 0) with equal magnitude 1/a^2 and
     opposite directions, so the net force on it is 0."""
     p = Q(1, 1)  # magnitude of each pull, equal by symmetry
-    return show(p - p == 0)
+    return (p - p == 0)
 
 
 @theorem
@@ -100,7 +100,7 @@ def the_euler_reduced_quartic_changes_sign():
     [3, 4] and any real root mu* lies in (3, 4)."""
     p3 = 16 * 3**2 - 8 * 3 - 203
     p4 = 16 * 4**2 - 8 * 4 - 203
-    return show(p3 == -83) and show(p4 == 21) and show(p3 < 0) and show(p4 > 0)
+    return (p3 == -83) and (p4 == 21) and (p3 < 0) and (p4 > 0)
 
 
 @theorem
@@ -115,7 +115,7 @@ def the_euler_lam_squared_substitution_is_the_quartic():
 def the_exponent_is_between_the_square_root_of_three_and_two():
     """A root mu* in (3, 4) gives lam* = sqrt(mu*) in (sqrt 3, 2), so lam* > 1.  sqrt 3 < 2 is
     exact (3 < 4)."""
-    return show(3 < 4) and show(1 < 2)
+    return (3 < 4) and (1 < 2)
 
 
 @theorem
@@ -219,12 +219,12 @@ def the_section_size_for_the_unit_euler_start_is_this_exact_fraction():
     argument."""
     rho, C, K, s1 = euler_section_size(Q(1))
     return (
-        show(rho == Q(24, 5))
-        and show(Q(3111489, 10) == C)
-        and show(K == 3)
-        and show(Q(1037163, 5) == 2 * C / K)
-        and show(s1 == Q(1037163, 5))
-        and show(s1 > 200000)
+        (rho == Q(24, 5))
+        and (Q(3111489, 10) == C)
+        and (K == 3)
+        and (Q(1037163, 5) == 2 * C / K)
+        and (s1 == Q(1037163, 5))
+        and (s1 > 200000)
     )
 
 
@@ -249,11 +249,11 @@ def the_section_size_for_the_m0_start_is_this_exact_integer():
     (5,0)), S1 = 5184363, about 5.18e6."""
     rho, C, K, s1 = euler_section_size(Q(5))
     return (
-        show(rho == 24)
-        and show(K == 3)
-        and show(Q(5184363) == 2 * C / K)
-        and show(s1 == Q(5184363))
-        and show(s1 > 5000000)
+        (rho == 24)
+        and (K == 3)
+        and (Q(5184363) == 2 * C / K)
+        and (s1 == Q(5184363))
+        and (s1 > 5000000)
     )
 
 
@@ -278,11 +278,9 @@ def the_minimal_excursion_ratio_is_363_over_5():
     above 363/5 = 72.6; for a scale a below (r0 - 363/5)/207360 a ratio r0 suffices.  This
     quantifies the gap: the local linear regime certifies only a ratio of order one, while the
     requirement is above 363/5."""
-    a1 = unknown("a")
-    with given(a1 > 0, example=[a1 == 1, a1 == Q(1, 1000)]):
-        slope = show(207360 > 0)
-        base = show(Q(363, 5) == Q(726, 10))
-        return slope and base and show(Q(363, 5) > 72) and show(Q(363, 5) < 73)
+    slope = (207360 > 0)
+    base = (Q(363, 5) == Q(726, 10))
+    return slope and base and (Q(363, 5) > 72) and (Q(363, 5) < 73)
 
 
 @theorem
@@ -292,7 +290,7 @@ def the_excursion_criterion_scale_window():
     363/5 + 207360/1000000 = 363/5 + 2592/12500 = 907500/12500 + 2592/12500 = 910092/12500 = about
     72.807.  Checked exactly."""
     lo = Q(363, 5) + Q(207360, 1000000)
-    return show(lo == Q(910092, 12500)) and show(lo > Q(363, 5)) and show(lo < Q(365, 5))
+    return (lo == Q(910092, 12500)) and (lo > Q(363, 5)) and (lo < Q(365, 5))
 
 
 # ---------------------------------------------------------------------------
@@ -367,11 +365,11 @@ def the_homothetic_e_neg_start_is_bounded_and_collides():
     s_max = kappa / (-e_rad)
     r_shape = Q(3, 2)
     return (
-        show(energy == Q(-3, 2))
-        and show(e_rad == Q(-3, 4))
-        and show(s_max == Q(5, 3))
-        and show(s_max * r_shape == Q(5, 2))
-        and show(Q(5, 2) < 3)
+        (energy == Q(-3, 2))
+        and (e_rad == Q(-3, 4))
+        and (s_max == Q(5, 3))
+        and (s_max * r_shape == Q(5, 2))
+        and (Q(5, 2) < 3)
     )
 
 
@@ -429,7 +427,7 @@ def the_homothetic_bounded_start_is_non_recurrent():
     # at the same radius S=1 on the way back, S'^2 = 2(E_rad + kappa/1) = 2(-3/4+5/4) = 1, sign -1.
     e_rad = lam**2 / 2 - kappa
     back_speed_sq = 2 * (e_rad + kappa)
-    return show(back_speed_sq == 1) and show(e_rad < 0) and show(lam == 1)
+    return (back_speed_sq == 1) and (e_rad < 0) and (lam == 1)
 
 
 @theorem

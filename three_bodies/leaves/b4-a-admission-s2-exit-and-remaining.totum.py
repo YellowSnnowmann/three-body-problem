@@ -146,7 +146,7 @@ def a_jump_crosses_the_open_interval_and_not_the_endpoints():
     does not exclude the open interval. Scalar core: a = 1, b = 2, S = 3/2 is crossed;
     S = 1, S = 2 are the excluded endpoints."""
     a, b, S = Q(1), Q(2), Q(3, 2)
-    return show(a < S) and show(b > S) and show(a != S) and show(b != S) and show(b - a == 1)
+    return (a < S) and (b > S) and (a != S) and (b != S) and (b - a == 1)
 
 
 @theorem
@@ -164,7 +164,7 @@ def the_rho_section_has_no_jump_values():
     crossed_by_jump = R_after < S and R_before > S
     rho_no_jump = rho_before == rho_after == S
     return (
-        show(R_before != R_after)
+        (R_before != R_after)
         and crossed_by_jump
         and rho_no_jump
         and not (rho_before < S)
@@ -186,7 +186,7 @@ def h_lab_fails_exactly_at_a_constant_gap_ratio_h():
     the label, not of the label-free rho-section."""
     h, x1, x2 = Q(2), Q(1), Q(2)
     x3 = (h * x2 - x1) / (h - 1)
-    return show(x3 == 3) and show((x3 - x1) == h * (x3 - x2)) and show(h > 1)
+    return (x3 == 3) and ((x3 - x1) == h * (x3 - x2)) and (h > 1)
 
 
 @theorem
@@ -209,7 +209,7 @@ def the_exit_pair_is_the_minimal_gap_pair_or_a_decidable_tie():
     function of the state off the tie set."""
     gab, gcd = Q(2), Q(3)
     tie, equal = Q(2), Q(2)
-    return show(gab < gcd) and show(gab != gcd) and show(tie == equal) and show(equal == tie)
+    return (gab < gcd) and (gab != gcd) and (tie == equal) and (equal == tie)
 
 
 # ---------------------------------------------------------------------------
@@ -225,10 +225,10 @@ def the_section_crossing_split_is_three_way():
     (discriminant 28 > 0), never for S^2 = 1 (discriminant -4 < 0), and grazes once for S^2 = 2
     (discriminant 0, the critical value)."""
     return (
-        show(4 - 4 * (3 - 9) == 28)
-        and show(28 > 0)
-        and show(4 - 4 * (3 - 1) < 0)
-        and show(4 - 4 * (3 - 2) == 0)
+        (4 - 4 * (3 - 9) == 28)
+        and (28 > 0)
+        and (4 - 4 * (3 - 1) < 0)
+        and (4 - 4 * (3 - 2) == 0)
     )
 
 
@@ -297,9 +297,9 @@ def s2_launch_certificate_is_per_state_not_a_uniform_family_bound():
     c1, c2 = Q(1, 3), Q(1, 7)
     per_state = (c1, c2)
     return (
-        show(c1 > 0)
-        and show(c2 > 0)
-        and show(c1 != c2)
+        (c1 > 0)
+        and (c2 > 0)
+        and (c1 != c2)
         and min(per_state) == c2
         and max(per_state) == c1
         and all(c > 0 for c in per_state)
@@ -346,11 +346,11 @@ def the_far_gap_threshold_is_d_leq_a_not_d_leq_2a():
     kappa = Q(1)
     J = (kappa / a) * (p - d) * (P - d)
     return (
-        show(d < 2 * a)
-        and show(Q(5, 16) == J)
-        and show(J > 0)
-        and show(p == Q(1, 2))
-        and show(p < d)
+        (d < 2 * a)
+        and (Q(5, 16) == J)
+        and (J > 0)
+        and (p == Q(1, 2))
+        and (p < d)
     )
 
 
@@ -360,10 +360,10 @@ def the_reentry_loss_exponent_is_three_halves_not_two():
     At S = 4, S^(-3/2) = 1/8 > 1/16 = S^(-2), so the S^-2 claim is false and is replaced by the
     sharp S^-3/2 floor."""
     return (
-        show(Q(4) == Q(2) ** 2)
-        and show(Q(1, 2) ** 3 == Q(1, 8))
-        and show(Q(4) ** -2 == Q(1, 16))
-        and show(Q(1, 8) > Q(1, 16))
+        (Q(4) == Q(2) ** 2)
+        and (Q(1, 2) ** 3 == Q(1, 8))
+        and (Q(4) ** -2 == Q(1, 16))
+        and (Q(1, 8) > Q(1, 16))
     )
 
 

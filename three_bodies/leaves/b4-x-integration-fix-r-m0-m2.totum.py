@@ -126,7 +126,7 @@ def the_strict_form_is_false_as_stated():
     kap, rr = exact("1"), exact("2")
     uu = 2 * kap / rr
     ss = rr**2 * uu
-    return show(ss == 2 * kap * rr) and show(rr <= ss / (2 * kap))
+    return (ss == 2 * kap * rr) and (rr <= ss / (2 * kap))
 
 
 # The NEW reduction of the r49 hypothesis.  At a turn, m2-turn-margin-formula gives E_pair = E + u,
@@ -172,10 +172,10 @@ def the_far_turn_sandwich_constants():
     """b4-m1-margin-a1 re-derives c B <= u R <= C B with c = 275/686, C = 345/343.  The two
     constants differ: c != C, so no single threshold makes a fixed-turn iff."""
     return (
-        show(cL < cU)
-        and show(exact("125/256") > cL)
-        and show(exact("197/196") < cU)
-        and show(cU - cL > 0)
+        (cL < cU)
+        and (exact("125/256") > cL)
+        and (exact("197/196") < cU)
+        and (cU - cL > 0)
     )
 
 

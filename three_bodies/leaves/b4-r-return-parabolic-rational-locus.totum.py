@@ -70,9 +70,9 @@ def explicit_rational_witness():
     S_ = exact(4)
     v_ = exact(1)
     return (
-        show(2 * K_ * S_ == (2 * S_) * (2 * S_) / S_)
-        and show(v_ * v_ == 2 * K_ / S_)
-        and show(v_ * v_ / 2 - K_ / S_ == 0)
+        (2 * K_ * S_ == (2 * S_) * (2 * S_) / S_)
+        and (v_ * v_ == 2 * K_ / S_)
+        and (v_ * v_ / 2 - K_ / S_ == 0)
     )
 
 
@@ -85,9 +85,7 @@ def explicit_rational_witness():
 def ladder_constant_d4_circular_1_3():
     """d_4 = 9/16 = (3/4)^2 for the circular 1:3 inner binary, and the e0-unit value 3/64;
     their difference is 9/16 - 3/64 = 33/64 (a different normalisation, both exact)."""
-    return show(exact("9/16") == exact("3/4") * exact("3/4")) and show(
-        exact("9/16") - exact("3/64") == exact("33/64")
-    )
+    return (exact("9/16") == exact("3/4") * exact("3/4")) and (exact("9/16") - exact("3/64") == exact("33/64"))
 
 
 @theorem
@@ -109,7 +107,7 @@ def ladder_leading_terms():
 # ---------------------------------------------------------------------------
 @theorem
 def codimension_counts():
-    return show(12 - 4 == 8) and show(8 - 2 == 6) and show(6 - 1 == 5) and show(5 - 1 == 4)
+    return (12 - 4 == 8) and (8 - 2 == 6) and (6 - 1 == 5) and (5 - 1 == 4)
 
 
 # ---------------------------------------------------------------------------

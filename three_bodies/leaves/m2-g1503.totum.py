@@ -45,7 +45,7 @@ def the_single_addition_is_four():
     This records the single arithmetic step on its own, so a reader sees that the conclusion
     is the sum of the two counts and nothing else.
     """
-    return show(Fraction(2) + Fraction(2) == 4)
+    return (Fraction(2) + Fraction(2) == 4)
 
 
 # --- g1503: the micro-implication -----------------------------------------------------------

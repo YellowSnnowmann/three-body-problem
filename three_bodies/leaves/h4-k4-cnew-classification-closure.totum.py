@@ -99,7 +99,7 @@ def the_quadratic_surplus_is_below_p6():
 def the_outer_scaled_shift_is_p7():
     """In the scaled outer variables the bracket carries the factor p/rho (note 183), so the
     inner O(p^6) becomes O(p^7); this is where NF_SIZES' outer size comes from."""
-    return show(OUTER_SCALED == INNER + 1)
+    return (OUTER_SCALED == INNER + 1)
 
 
 @theorem
@@ -118,7 +118,7 @@ def later_generators_are_below_p6():
 def the_generic_shift_of_v_is_p4():
     """Generic C_old o Phi - C* = O(p^6); v = (C - sigma p)/p^2, so v_old - v* = O(p^4)
     pointwise. This is the class-A transfer cost."""
-    return show(GENERIC_C - V_ZOOM == 4)
+    return (GENERIC_C - V_ZOOM == 4)
 
 
 @theorem
@@ -141,7 +141,7 @@ def the_D0_shift_generic_is_p3_section_is_p4():
     """D0 divides by Delta = p^3. One circuit of the shift: generic p^6/p^3 = p^3, at a section
     p^7/p^3 = p^4. A class-B refined row O(p^4) would need the section value; no consumer asks
     for C_old's row circuit by circuit."""
-    return all([show(GENERIC_C - DELTA == 3), show(SECTION_C - DELTA == 4)])
+    return all([(GENERIC_C - DELTA == 3), (SECTION_C - DELTA == 4)])
 
 
 # ---- Class A: which items carry direction-free, and which need the reading ----
@@ -235,7 +235,7 @@ def the_phase_shift_is_p6():
     """phi = arg(X + i Y1); A = X f + Y1 g moves O(p^7), the frame moves O(p^6), so |phi_old -
     phi*| = O(p^6) with |A| >= 1/sqrt 6 (h332 J4). C2 needs D0 phi to move by O(p^3): p^(6-3)."""
     phi_shift = min(INNER, OUTER_SCALED)
-    return all([show(phi_shift == 6), show(phi_shift - DELTA == 3)])
+    return all([(phi_shift == 6), (phi_shift - DELTA == 3)])
 
 
 @theorem
@@ -243,7 +243,7 @@ def the_u_shift_is_p4_and_its_D0_shift_is_the_u_row_error():
     """b = p^2 u is inner: moves p^6, so u moves p^4 and D0 u moves p^(4-3) = p, the error of the
     u rows of note 183 (2). So the u rows survive with a changed constant and no room."""
     u_shift = INNER - V_ZOOM
-    return all([show(u_shift == 4), show(u_shift - DELTA == 1)])
+    return all([(u_shift == 4), (u_shift - DELTA == 1)])
 
 
 # ---- Class B and class C: the part the reading is confined to ----
@@ -254,7 +254,7 @@ def class_B_gap_beats_the_remainders():
     """The gap kappa p^5 of the return map in the coordinates of (1) is beaten by the perturbations
     p^9 and p^12; margin p^4. This is a property of the map in (1). The label is load-bearing here:
     a row, multiplier or gap of C_old does not survive the p^4 ripple."""
-    return all([show(STRUCT - GAP == 4), show(TAIL > GAP)])
+    return all([(STRUCT - GAP == 4), (TAIL > GAP)])
 
 
 @theorem
@@ -262,7 +262,7 @@ def class_B_refined_row_is_for_C_star():
     """The refined row D0 C = p^4 [Lambda X Y1 + O(p)] needs a shift below p^4 in D0 C. The section
     shift of C_old is p^4, of the size of the signal, and is not a function on the slow phase
     space (p^4 J, note 183 lam). So the row is stated for C*/C_new. This is the reading."""
-    return all([show(SECTION_C - DELTA == ROW4), show(ROW4 == 4)])
+    return all([(SECTION_C - DELTA == ROW4), (ROW4 == 4)])
 
 
 @theorem
@@ -270,7 +270,7 @@ def class_C_tube_cannot_be_pulled_back():
     """The h44 tube has radius p^M, M > 12, in the weighted normal coordinates. Every shift is at
     most p^7 in C (p^5 in v), far above p^M. The tube must stay in the coordinates of (1); only the
     two traverse ends are pulled back (route B). This is the reading."""
-    return all([show(TUBE_MIN > GENERIC_C), show(TUBE_MIN > SECTION_C - V_ZOOM)])
+    return all([(TUBE_MIN > GENERIC_C), (TUBE_MIN > SECTION_C - V_ZOOM)])
 
 
 # ---- R1 is not needed by any positive consumer ----

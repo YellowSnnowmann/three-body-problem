@@ -154,7 +154,7 @@ def the_task_bracket_with_w2_averages_is_not_the_drift():
     one claims Delta I = -(<W>_in - <W>_out). A leg with g_E - g_L = 1/8 - (-1/8) = 1/4 and <W>_in = <W>_out
     (same R, N unturned, slow elements unchanged) has Delta I = 1/4 but the claimed bracket 0 (md section 5)."""
     gE, gL, Win, Wout = Q(1, 8), Q(-1, 8), Q(3, 8), Q(3, 8)
-    return show((gE - gL) - (-(Win - Wout)) == Q(1, 4))
+    return ((gE - gL) - (-(Win - Wout)) == Q(1, 4))
 
 
 @theorem
@@ -164,7 +164,7 @@ def the_task_k_has_the_wrong_sign():
     while K = I + <W> changes by Delta <W> (K - (I - g) = W). Check on numbers: Delta <W> = 1/16."""
     dW = Q(1, 16)
     dI = dW - dW  # the exact identity with the whole integral equal to Delta <W>
-    return show(dI == 0 and dI + dW == Q(1, 16) and dI + dW != dI)
+    return (dI == 0 and dI + dW == Q(1, 16) and dI + dW != dI)
 
 
 # ---------------------------------------------------------------- 4. summation of residuals (what the md says it cannot do)

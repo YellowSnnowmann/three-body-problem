@@ -45,14 +45,14 @@ def the_fast_generator_multiplier_is_nonzero_for_every_nonzero_mode():
     """On the mode e^{i k M} the inner Kepler generator D_M has multiplier i k, so |multiplier|^2 =
     k^2 >= 1 for every nonzero integer mode k = +-1..+-8. No small divisor: the multiplier is
     bounded away from zero by 1, uniformly in the orbit and in p."""
-    return all(show(k**2 >= 1) for k in range(1, 9))
+    return all((k**2 >= 1) for k in range(1, 9))
 
 
 @theorem
 def the_primitive_multiplier_is_a_unit():
     """The inverse chi has multiplier 1/(i k), modulus 1/|k| <= 1: the zero-mean primitive is a
     contraction with constant 1 (no loss of width, no p, no xi)."""
-    return all(show(Fraction(1, k**2) <= 1) for k in range(1, 9))
+    return all((Fraction(1, k**2) <= 1) for k in range(1, 9))
 
 
 @theorem
@@ -63,7 +63,7 @@ def the_return_rotation_coboundary_vanishes_at_resonance():
     at omega = 1/2, k = 1, turn(1/2) - 1 = -2."""
     at_zero = turn(0) - 1
     off = turn(exact("1/2")) - 1
-    return show(at_zero == 0) and show(off == -2)
+    return (at_zero == 0) and (off == -2)
 
 
 # --------------------------------------------------------- 2. the zero-mean primitive kernel
@@ -80,7 +80,7 @@ def the_triangular_kernel_mass_is_pi_squared():
 @theorem
 def the_primitive_constant_pi_over_two_is_between_three_halves_and_eight_fifths():
     """The kernel bound pi/2 is scale-free and of order one: 3/2 < pi/2 < 8/5."""
-    return show(pi / 2 > 3 / 2) and show(pi / 2 < 8 / 5)
+    return (pi / 2 > 3 / 2) and (pi / 2 < 8 / 5)
 
 
 # --------------------------------------------------------- 3. uniqueness of the zero-mean solution
@@ -114,7 +114,7 @@ def the_exact_remainder_of_the_barrier():
 def the_leading_displacement_is_order_p_six():
     """The generator G6 has weight 6, so delta H = {H, G6} = O(p^6); the linear factor
     rho + C/H = O(1), so C_old - C_P = O(p^6) generically. Exponent arithmetic: 6 = 6."""
-    return show(Fraction(6) == 6)
+    return (Fraction(6) == 6)
 
 
 # --------------------------------------------------------- 5. the ripple at sections
@@ -137,7 +137,7 @@ def the_ripple_coefficient_is_three_eighths_nu_sqrt_K():
 def the_section_ripple_is_one_power_better_than_the_displacement():
     """Generic displacement O(p^6); at a section the quadrupole carries a factor c = O(p), so the
     ripple is O(p^7). Exponent arithmetic: 6 + 1 = 7, and 7 > 6."""
-    return show(Fraction(6) + 1 == 7) and show(Fraction(7) > 6)
+    return (Fraction(6) + 1 == 7) and (Fraction(7) > 6)
 
 
 # --------------------------------------------------------- 6. the pullback and no derivative loss
@@ -145,7 +145,7 @@ def the_section_ripple_is_one_power_better_than_the_displacement():
 def the_pullback_costs_are_p_five_at_sections_and_p_four_between():
     """v = (C - sigma p)/p^2, so v_old - v_P = (C_old - C_P)/p^2: O(p^5) at sections, O(p^4)
     between. Exponent arithmetic: 7 - 2 = 5 and 6 - 2 = 4."""
-    return show(Fraction(7) - 2 == 5) and show(Fraction(6) - 2 == 4)
+    return (Fraction(7) - 2 == 5) and (Fraction(6) - 2 == 4)
 
 
 @theorem
@@ -154,7 +154,7 @@ def the_normalisation_is_loss_free_per_derivative():
     for every k: the displacement keeps its power p^j for all k. Contrast with the flow
     remainder's S-D0, ||D0 R||_{C^j} <= K p^{9-3j}, which loses p^3 per derivative: 9 - 3 = 6."""
     return (
-        show(Fraction(9) - 3 * 1 == 6) and show(Fraction(6) < 9) and show(Fraction(9) - 3 * 0 == 9)
+        (Fraction(9) - 3 * 1 == 6) and (Fraction(6) < 9) and (Fraction(9) - 3 * 0 == 9)
     )
 
 

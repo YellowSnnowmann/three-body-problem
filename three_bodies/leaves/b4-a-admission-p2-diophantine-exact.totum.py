@@ -145,7 +145,7 @@ def off_the_locus_alone_does_not_reach_the_threshold():
     N = numerator_N(12, 1, 1, 1, 1, 1)
     must(N == -11 and N != 0)
     must(Q(1) ** 2 <= Q(1) * 1 * 1 * 1)  # S^2 <= C b2 d q at C = 1
-    return show(N != 0)
+    return (N != 0)
 
 
 # ============================================================ 4. the explicit work bound (J-W')
@@ -160,7 +160,7 @@ def off_the_locus_alone_does_not_reach_the_threshold():
 def the_explicit_work_bound_constant_is_32_root_two_K_a_squared():
     """C_W = 48 K a^2, C_F = (2 sqrt2/3) C_W = 32 sqrt2 K a^2: in exact rationals,
     (2 sqrt2/3 * 48)^2 = (32 sqrt2)^2 = 2048.  So |Phi| <= C_F/S^2 (J-W') has an explicit C_F."""
-    return show(Q(2, 3) ** 2 * 2 * Q(48) ** 2 == Q(32) ** 2 * 2) and show(Q(32) ** 2 * 2 == 2048)
+    return (Q(2, 3) ** 2 * 2 * Q(48) ** 2 == Q(32) ** 2 * 2) and (Q(32) ** 2 * 2 == 2048)
 
 
 # ============================================================ 5. F = 0 iff 2 K S is a square
@@ -216,9 +216,9 @@ def the_rational_square_test_is_exact_on_a_grid():
 def twelve_is_not_a_rational_square_but_sixteen_is():
     """2K S = 12 is not a rational square (J-SF, 3-adic parity); 16 and 36 are."""
     return (
-        show(not is_rational_square(12, 1))
-        and show(is_rational_square(16, 1))
-        and show(is_rational_square(36, 1))
+        (not is_rational_square(12, 1))
+        and (is_rational_square(16, 1))
+        and (is_rational_square(36, 1))
     )
 
 
@@ -230,7 +230,7 @@ def on_the_locus_a_rational_start_has_F_zero():
     F = Q(4) * Q(1) - 2 * K
     must(K == 2)
     must(is_rational_square(16, 1))
-    return show(F == 0)
+    return (F == 0)
 
 
 @theorem
@@ -244,7 +244,7 @@ def a_general_rational_speed_can_give_F_zero_off_the_square_locus():
     F = Q(n, d) * Q(p, q) - Q(a2, b2)
     must(N == 0 and F == 0)
     must(not is_rational_square(84, 1))
-    return show(F == 0)
+    return (F == 0)
 
 
 @theorem
@@ -263,7 +263,7 @@ def off_the_locus_the_start_is_excluded_above_the_threshold():
     must(N == 13 and abs(F) == 13)
     must(C * C > 2 * 192**2)  # 272 > 192 sqrt2 = C_F at K = 6, a = 1
     must(Q(1, b2 * d * q) == 1 and C / Q(n, d) ** 2 == Q(272, 625))
-    return show(abs(F) > C / Q(n, d) ** 2 and Q(n, d) ** 2 > C * b2 * d * q)
+    return (abs(F) > C / Q(n, d) ** 2 and Q(n, d) ** 2 > C * b2 * d * q)
 
 
 # ============================================================ 6. the on-locus second-order term
@@ -454,7 +454,7 @@ def the_eccentric_rational_start_has_d4_decidable_in_Q_sqrt5():
     d4 = pref * bracket
     must(not d4.is_zero())
     must(d4.sign() != 0)
-    return show(not d4.is_zero())
+    return (not d4.is_zero())
 
 
 @theorem
@@ -528,7 +528,7 @@ def the_first_section_decision_does_not_reach_later_crossings():
     undefined there.  The first-section decision is complete off the locus above the threshold; the
     later crossing is a different, open problem."""
     N1 = numerator_N(12, 1, 7, 1, 1, 1)
-    return show(N1 == -5) and show(N1 != 0)
+    return (N1 == -5) and (N1 != 0)
 
 
 # ============================================================ 8. the precise obstruction

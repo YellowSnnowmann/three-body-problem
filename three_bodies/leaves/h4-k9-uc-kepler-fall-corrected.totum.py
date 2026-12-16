@@ -109,8 +109,8 @@ def inner_radius_over_outer_radius_is_tiny():
     to bound the third-order Taylor remainder by 1/1500 of the second-order term."""
     return all(
         [
-            show(exact("8") / (exact("4/10") * exact("30000")) <= exact("1/1500")),
-            show(exact("20") / exact("30000") == exact("1/1500")),
+            (exact("8") / (exact("4/10") * exact("30000")) <= exact("1/1500")),
+            (exact("20") / exact("30000") == exact("1/1500")),
         ]
     )
 
@@ -118,7 +118,7 @@ def inner_radius_over_outer_radius_is_tiny():
 @theorem
 def force_at_r_eight_is_768():
     """r <= 8 makes |F| <= 12 K r^2/R^4 <= 768 K R^-4, and |h'| = |Y x F| <= R|F| = 768 K R^-3."""
-    return show(12 * 64 == 768)
+    return (12 * 64 == 768)
 
 
 @theorem
@@ -128,9 +128,9 @@ def item_two_partial_integral_constant():
     784 <= 4.5*10^5, so item 2 holds with the stated constant."""
     return all(
         [
-            show(exact("4/9") / exact("434/1000") <= exact("102/100") ** 2),
-            show(768 * exact("102/100") <= 784),
-            show(784 <= 450_000),
+            (exact("4/9") / exact("434/1000") <= exact("102/100") ** 2),
+            (768 * exact("102/100") <= 784),
+            (784 <= 450_000),
         ]
     )
 
@@ -146,14 +146,14 @@ def h_tolerance_gives_h_squared_window():
     """|h - h0| <= h0/50 gives h^2/h0^2 in [(49/50)^2, (51/50)^2], inside [0.96, 1.05]."""
     lo = exact("49/50") ** 2
     hi = exact("51/50") ** 2
-    return all([show(lo >= exact("96/100")), show(hi <= exact("105/100"))])
+    return all([(lo >= exact("96/100")), (hi <= exact("105/100"))])
 
 
 @theorem
 def radius_stays_above_two_fifths_of_P():
     """R'^2 >= 0 and (a), (b) give h^2 <= 2 K R + 2 B R^2 <= (2 + 1/20) K R,
     so R >= 0.96 P/2.05 >= 0.4 P."""
-    return show(exact("96/100") / exact("205/100") >= exact("4/10"))
+    return (exact("96/100") / exact("205/100") >= exact("4/10"))
 
 
 @theorem
@@ -161,28 +161,28 @@ def apocentre_zone_acceleration_is_negative():
     """For R >= S/4 >= 250 P: R'' <= (1.05 P/R + 768/R^2 - 1) K/R^2 <= -K/(2R^2).
     Worst case P/R = 1/250 and R >= 0.4 P >= 12000."""
     worst = exact("105/100") / 250 + exact("768") / exact("12000") ** 2
-    return show(worst <= exact("1/2"))
+    return (worst <= exact("1/2"))
 
 
 @theorem
 def middle_zone_radial_speed_squared_at_least_K_over_R():
     """8P <= R <= S/4: R'^2 K^-1 R >= 2 - 1/20 (B) - 1/2 (B0) - 105/800 (h) >= 1."""
     margin = 2 - exact("1/20") - exact("1/2") - exact("105/800")
-    return show(margin >= 1)
+    return (margin >= 1)
 
 
 @theorem
 def inner_zone_A_radial_speed_squared():
     """0.7 P <= R <= 8 P, S >= 1000 P: R'^2 R/K >= 2 - 1/20 - 16/1000 - 1.05/0.7 >= 0.434."""
     margin = 2 - exact("1/20") - exact("16/1000") - exact("105/100") / exact("7/10")
-    return show(margin >= exact("434/1000"))
+    return (margin >= exact("434/1000"))
 
 
 @theorem
 def inner_zone_B_convexity():
     """0.4 P <= R <= 0.7 P: R'' R^2/K >= 0.96/0.7 - 1 - 768/R^2 >= 0.3 if R >= 110."""
     m = exact("96/100") / exact("7/10") - 1 - exact("768") / exact("110") ** 2
-    return show(m >= exact("3/10"))
+    return (m >= exact("3/10"))
 
 
 @theorem
@@ -191,9 +191,9 @@ def inner_zone_B_turning_time_constant():
     the time to R' = 0 is at most 1.72/0.612 <= 2.82 P^(3/2)/sqrt(K)."""
     return all(
         [
-            show(exact("3/10") / exact("49/100") >= exact("612/1000")),
-            show(exact("205/100") / exact("7/10") <= exact("172/100") ** 2),
-            show(exact("172/100") / exact("612/1000") <= exact("282/100")),
+            (exact("3/10") / exact("49/100") >= exact("612/1000")),
+            (exact("205/100") / exact("7/10") <= exact("172/100") ** 2),
+            (exact("172/100") / exact("612/1000") <= exact("282/100")),
         ]
     )
 
@@ -204,8 +204,8 @@ def time_in_zones_A_and_B_is_at_most_37_3():
     Sum <= 37.3."""
     return all(
         [
-            show(exact("43/10") ** 2 >= exact("8") / exact("434/1000")),
-            show(8 * exact("43/10") + exact("282/100") <= exact("373/10")),
+            (exact("43/10") ** 2 >= exact("8") / exact("434/1000")),
+            (8 * exact("43/10") + exact("282/100") <= exact("373/10")),
         ]
     )
 
@@ -224,9 +224,9 @@ def closure_of_h_tolerance():
     P0 = exact("30000")
     return all(
         [
-            show(c3 + exact("1/10") <= 583),
-            show(P0**2 >= 768 * 583 * 50),
-            show(768 * 583 <= 450000),
+            (c3 + exact("1/10") <= 583),
+            (P0**2 >= 768 * 583 * 50),
+            (768 * 583 <= 450000),
         ]
     )
 
@@ -239,11 +239,11 @@ def closure_of_B_tolerance_in_the_inner_zone():
     P0 = exact("30000")
     return all(
         [
-            show(exact("1432/1000") ** 2 >= exact("205/100")),
-            show(exact("5/2") ** 9 <= exact("618/10") ** 2),
-            show(exact("1432/1000") * exact("373/10") * exact("618/10") + 1 <= 3310),
-            show(768 * 3310 <= 2_550_000),
-            show(P0**2 >= 320 * 2_550_000),
+            (exact("1432/1000") ** 2 >= exact("205/100")),
+            (exact("5/2") ** 9 <= exact("618/10") ** 2),
+            (exact("1432/1000") * exact("373/10") * exact("618/10") + 1 <= 3310),
+            (768 * 3310 <= 2_550_000),
+            (P0**2 >= 320 * 2_550_000),
         ]
     )
 
@@ -256,10 +256,10 @@ def closure_of_B_tolerance_outside_the_inner_zone():
     <= 10^6 K R^-3 <= K/(40R) iff R^2 >= 4e7."""
     return all(
         [
-            show(768 * exact("1432/1000") / 3 <= 367),
-            show(2 * exact("1432/1000") * 768 * 256 * exact("175/100") <= 1_000_000),
-            show(exact("1000000") / 64 + 367 <= 16_400),
-            show(exact("240000") ** 2 >= 40 * 1_000_000),
+            (768 * exact("1432/1000") / 3 <= 367),
+            (2 * exact("1432/1000") * 768 * 256 * exact("175/100") <= 1_000_000),
+            (exact("1000000") / 64 + 367 <= 16_400),
+            (exact("240000") ** 2 >= 40 * 1_000_000),
         ]
     )
 
@@ -271,9 +271,9 @@ def closure_of_inner_energy():
     The mass condition P0^3 >= 2.1e7 gamma/nu + 7e4 gamma gives the strict margin."""
     return all(
         [
-            show(exact("8") * 64 / exact("64/1000") == 8000),
-            show(8 * 8001 <= 70000),
-            show(8 * 2_550_000 <= 21_000_000),
+            (exact("8") * 64 / exact("64/1000") == 8000),
+            (8 * 8001 <= 70000),
+            (8 * 2_550_000 <= 21_000_000),
         ]
     )
 
@@ -287,9 +287,9 @@ def eccentricity_vector_constant():
     second = exact("1432/1000") * 768 * 922
     return all(
         [
-            show(first <= 1_144_000),
-            show(second <= 1_014_000),
-            show(first + second <= 2_200_000),
+            (first <= 1_144_000),
+            (second <= 1_014_000),
+            (first + second <= 2_200_000),
         ]
     )
 
@@ -302,9 +302,9 @@ def final_constant_for_pericentre():
     1/(1-T/2K) adds at most 1e5 P^-2 (in fact P/S <= P^-2)."""
     return all(
         [
-            show(2 * 447744 + exact("447744") ** 2 / exact("30000") ** 2 <= 900_000),
-            show(exact("26/100") * 5_400_000 <= 1_410_000),
-            show(900_000 + 1_410_000 + 100_000 <= 3_000_000),
+            (2 * 447744 + exact("447744") ** 2 / exact("30000") ** 2 <= 900_000),
+            (exact("26/100") * 5_400_000 <= 1_410_000),
+            (900_000 + 1_410_000 + 100_000 <= 3_000_000),
         ]
     )
 
@@ -348,9 +348,7 @@ def mean_tide_work_is_above_a_sixteenth_nu_over_P_cubed():
     K(3/4)(4/25)(1/3)((0.51 P)^-3 - P^-9) >= (1/16) K nu P^-3. The subtracted P^-9 is at most
     c*(3*10^4)^-6 P^-3 (c = (3/4)(4/25)(1/3) = 1/25), which the exact rational margin covers."""
     c = exact("3") / exact("4") * (exact("2") / exact("5")) ** 2 * exact("1") / exact("3")
-    return show(
-        c * (exact("100") / exact("51")) ** 3 - exact("1") / exact("16") >= c / exact("30000") ** 6
-    )
+    return (c * (exact("100") / exact("51")) ** 3 - exact("1") / exact("16") >= c / exact("30000") ** 6)
 
 
 @theorem
@@ -434,8 +432,8 @@ def p0ref_gives_the_oscillatory_threshold():
     inner_phase_rate_and_outer_term."""
     return all(
         [
-            show((5 * 10**6) ** 3 == 125 * 10**18),
-            show(125 * 10**18 >= 10**20),
+            ((5 * 10**6) ** 3 == 125 * 10**18),
+            (125 * 10**18 >= 10**20),
         ]
     )
 
@@ -444,7 +442,7 @@ def p0ref_gives_the_oscillatory_threshold():
 def first_plunge_drift_is_at_least_a_thirtysecond_nu_over_P_cubed():
     """mean >= 1/16 nu P^-3 and |osc| <= 1/64 nu P^-3 give, with the signed drift
     B(t1) - B0 = mean + osc, the lower bound B(t1) - B0 >= 3/64 nu P^-3 >= (1/32) nu P^-3."""
-    return show(exact("1") / exact("16") - exact("1") / exact("64") >= exact("1") / exact("32"))
+    return (exact("1") / exact("16") - exact("1") / exact("64") >= exact("1") / exact("32"))
 
 
 @theorem
@@ -482,9 +480,9 @@ def inner_eccentricity_drift_constant():
     |Delta e_in| <= 596992 gamma P^{-3/2}/sqrt K <= 6*10^5 sqrt(K) P^{-3/2} (gamma <= K)."""
     return all(
         [
-            show(2 * 512 == 32 * 32),
-            show(32 * 32 * 583 == 596992),
-            show(596992 <= 6 * 10**5),
+            (2 * 512 == 32 * 32),
+            (32 * 32 * 583 == 596992),
+            (596992 <= 6 * 10**5),
         ]
     )
 
@@ -511,7 +509,7 @@ def nohit_threshold_constants():
     """(2*6*10^5)^{2/3} <= 1.2*10^4: 12000^3 = 1.728*10^12 >= (1.2*10^6)^2 = 1.44*10^12. So
     P0N = max(P0, 1.2*10^4 K^{1/3}) gives P^{3/2} >= 1.2*10^6 sqrt(K) >= 2*6*10^5 sqrt(K), and
     for the circular launch (e0 = 0) the NOHIT threshold is 1.2*10^4 K^{1/3} <= P0ref."""
-    return show(12000**3 >= (12 * 10**5) ** 2)
+    return (12000**3 >= (12 * 10**5) ** 2)
 
 
 @theorem
@@ -524,4 +522,4 @@ def total_energy_is_negative_at_launch():
     compactness/continuation argument (bounded state on [0,T_max)), not the sign of E (E < 0 does
     not by itself prevent one body escaping while the other two form a tight binary). A
     finite-time loss of the solution is then a collision, which sec 9 rules out on [0,t1]."""
-    return show(-1 / 4 + 1 / 21_000_000 + 1 / 1_000_000 < 0)
+    return (-1 / 4 + 1 / 21_000_000 + 1 / 1_000_000 < 0)

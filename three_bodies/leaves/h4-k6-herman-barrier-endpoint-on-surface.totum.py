@@ -96,7 +96,7 @@ from totum import *
 @theorem
 def the_location_bound_211_over_4000_comes_from_m_at_least_ten():
     """(1/400 + 1/2)/10 + 1/400 = 201/4000 + 10/4000 = 211/4000."""
-    return show((1 / 400 + 1 / 2) / 10 + 1 / 400 == 211 / 4000)
+    return ((1 / 400 + 1 / 2) / 10 + 1 / 400 == 211 / 4000)
 
 
 @theorem
@@ -193,19 +193,19 @@ def the_shadow_ends_lie_on_the_two_sides_of_the_circle():
 @theorem
 def a_centred_chart_first_T_derivative_is_exactly_p_nine():
     """k = 1: p-exponent 12*1 - 3 = 9, d-exponent 3*(1-1)/2 = 0."""
-    return show(12 * 1 - 3 == 9) and show(3 * (1 - 1) / 2 == 0)
+    return (12 * 1 - 3 == 9) and (3 * (1 - 1) / 2 == 0)
 
 
 @theorem
 def a_centred_chart_higher_T_derivatives_are_d_free():
     """k = 2,3,4: p-exponent 12k-3 >= 9, d-exponent 3(k-1)/2 >= 0."""
     return (
-        show(12 * 2 - 3 >= 9)
-        and show(3 * (2 - 1) / 2 >= 0)
-        and show(12 * 3 - 3 >= 9)
-        and show(3 * (3 - 1) / 2 >= 0)
-        and show(12 * 4 - 3 >= 9)
-        and show(3 * (4 - 1) / 2 >= 0)
+        (12 * 2 - 3 >= 9)
+        and (3 * (2 - 1) / 2 >= 0)
+        and (12 * 3 - 3 >= 9)
+        and (3 * (3 - 1) / 2 >= 0)
+        and (12 * 4 - 3 >= 9)
+        and (3 * (4 - 1) / 2 >= 0)
     )
 
 
@@ -214,7 +214,7 @@ def the_centred_twist_error_has_a_positive_d_exponent_after_rescaling():
     """The centred error O(p^4) has d-exponent 0; in the physical chart
     T = t/p^12 the same row has d-exponent -(3/2) - k < 0, but that chart is
     the non-centred one (note 185 sec 3 centres)."""
-    return show(4 > 0) and show(-(3 / 2 + 1) < 0)
+    return (4 > 0) and (-(3 / 2 + 1) < 0)
 
 
 # ---- Part 5: the lambda row, partially corrected and left open ----
@@ -245,25 +245,25 @@ def the_centred_twist_error_has_a_positive_d_exponent_after_rescaling():
 @theorem
 def the_z_row_of_the_lambda_component_is_p_times_d_to_the_minus_three_halves():
     """d_z omega = p^-3 * d^(-3/2) * O(p^4) = O(p^1 d^(-3/2)): the exponents."""
-    return show(-3 + 4 == 1) and show(-(3 / 2) < 0)
+    return (-3 + 4 == 1) and (-(3 / 2) < 0)
 
 
 @theorem
 def the_note184_z_defect_reads_p_thirteen_d_to_the_minus_three_halves():
     """p^1 d^(-3/2) * p^12 = p^13 d^(-3/2); d-exponent -3/2 < 0."""
-    return show(1 + 12 == 13) and show(-(3 / 2) < 0)
+    return (1 + 12 == 13) and (-(3 / 2) < 0)
 
 
 @theorem
 def the_note185_scaled_chart_reads_p_thirteen_d_to_the_twenty_one_halves():
     """p^1 d^(-3/2) * p^12 d^12 = p^13 d^(21/2); d-exponent 21/2 > 0."""
-    return show(1 + 12 == 13) and show(-(3 / 2) + 12 == 21 / 2) and show(21 / 2 > 0)
+    return (1 + 12 == 13) and (-(3 / 2) + 12 == 21 / 2) and (21 / 2 > 0)
 
 
 @theorem
 def the_note185_scaled_row_is_below_eps_nine():
     """p^13 d^(21/2) <= eps^9 = p^9 d^9 iff p^4 d^(3/2) <= 1: both exponents."""
-    return show(13 - 9 == 4) and show(21 / 2 - 9 == 3 / 2) and show(4 > 0) and show(3 / 2 > 0)
+    return (13 - 9 == 4) and (21 / 2 - 9 == 3 / 2) and (4 > 0) and (3 / 2 > 0)
 
 
 @theorem
@@ -272,7 +272,7 @@ def a_positive_lambda_row_of_the_z_type_would_not_be_d_free():
     the d-exponent is -3/2 < 0; the previous pass's p^1 d^(-3/2) has the same
     sign error.  This is only a statement about what a NONZERO exact lambda row
     would give; whether that row vanishes is OPEN (H6), not assumed."""
-    return show(-(3 / 2) < 0) and show(13 - 9 == 4)
+    return (-(3 / 2) < 0) and (13 - 9 == 4)
 
 
 # ---- Part 6: the chart transfer and the scaled-chart bound ----
@@ -289,21 +289,21 @@ def a_positive_lambda_row_of_the_z_type_would_not_be_d_free():
 def the_chart_transfer_factor_is_d_to_the_thirteen():
     """T_185 = T_184 / d^13, so a bound in T_185 transfers to T_184 with d^-13:
     eps^9 = p^9 d^9 becomes p^9 d^(9-13) = p^9 d^-4, d-exponent -4 < 0."""
-    return show(9 - 13 == -4) and show(-4 < 0)
+    return (9 - 13 == -4) and (-4 < 0)
 
 
 @theorem
 def the_note185_gap_dominates_the_perturbation():
     """eps^9 = p^9 d^9 and kappa p^5: eps^9 <= kappa p^5 iff p^4 d^9 <= kappa,
     whose left side tends to 0; so the gap wins for small p."""
-    return show(9 - 5 == 4) and show(4 > 0) and show(9 > 0)
+    return (9 - 5 == 4) and (4 > 0) and (9 > 0)
 
 
 @theorem
 def the_note185_base_derivative_through_order_seven_is_eps_nine():
     """The note-185 sec 5 exponent: through order seven the base derivative
     minus the identity is O(eps^9) = O(p^9 d^9) <= C p^9 with C free of d."""
-    return show(9 >= 9) and show(9 > 0)
+    return (9 >= 9) and (9 > 0)
 
 
 # ---- Topology, analysis and the two chart facts, named sorry ----

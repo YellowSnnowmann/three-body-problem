@@ -311,7 +311,7 @@ def apocentre_branch_is_a_counterexample():
     # a = 1, e = 1/2, d = 3/2 = a(1+e) <= 2a: J = 0 but r_min = 1/2 < d.
     k, aa, dd, ee = 1, 1, exact("3/2"), exact("1/2")
     J = k * aa * (1 - ee**2) - k * dd * (2 - dd / aa)
-    return show(J == 0) and show(aa * (1 - ee) < dd)
+    return (J == 0) and (aa * (1 - ee) < dd)
 
 
 @theorem
@@ -319,4 +319,4 @@ def strict_counterexample():
     # a = 1, e = 1/2, d = 7/4 < 2a: J = 5/16 > 0 but r_min = 1/2 < d.
     k, aa, dd, ee = 1, 1, exact("7/4"), exact("1/2")
     J = k * aa * (1 - ee**2) - k * dd * (2 - dd / aa)
-    return show(J == exact("5/16")) and show(aa * (1 - ee) < dd) and show(dd < 2 * aa)
+    return (J == exact("5/16")) and (aa * (1 - ee) < dd) and (dd < 2 * aa)

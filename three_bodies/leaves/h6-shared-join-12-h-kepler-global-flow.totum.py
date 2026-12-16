@@ -168,7 +168,7 @@ def the_lower_bound_degenerates_when_l_is_zero():
     mu = Fraction(1)
     A = Fraction(1, 2)
     s = Fraction(1)
-    return show((mu - s) / (2 * A) == 0) and show(s == mu)
+    return ((mu - s) / (2 * A) == 0) and (s == mu)
 
 
 @theorem
@@ -183,7 +183,7 @@ def an_eccentric_sample_has_the_expected_turning_points():
     L2 = mu**2 * a * (1 - e**2)
     D = mu**2 - 2 * A * L2 / mu
     return (
-        show(Fraction(9, 25) == D)
-        and show((mu - Fraction(3, 5)) / (2 * A) == 2)
-        and show((mu + Fraction(3, 5)) / (2 * A) == 8)
+        (Fraction(9, 25) == D)
+        and ((mu - Fraction(3, 5)) / (2 * A) == 2)
+        and ((mu + Fraction(3, 5)) / (2 * A) == 8)
     )

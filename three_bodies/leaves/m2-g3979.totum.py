@@ -59,5 +59,5 @@ def the_exponents_of_this_row_add_up():
     N + 27 = 31, so the smallness entry of g3979 is p^7 <= 1.
     """
     return (
-        show(37 - 6 == 4 + 27) and show(4 + 27 == 31) and show(31 - 24 == 7) and show(3 * 8 == 24)
+        (37 - 6 == 4 + 27) and (4 + 27 == 31) and (31 - 24 == 7) and (3 * 8 == 24)
     )

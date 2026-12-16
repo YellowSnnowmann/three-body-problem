@@ -76,7 +76,7 @@ def rank_two_forces_three_components():
 @theorem
 def the_third_component_is_what_remains():
     """Two components are found by hand among the three; the third is 3 - 2 = 1."""
-    return show(3 - 2 == 1)
+    return (3 - 2 == 1)
 
 
 @theorem
@@ -113,4 +113,4 @@ def the_cone_formula_cancels():
 @theorem
 def the_bisection_lengths_are_positive_and_decreasing():
     """The nesting lengths 2^-(m-1) are positive and strictly decreasing."""
-    return show(1 / 2 > 0) and show(1 / 4 > 0) and show(1 / 8 < 1 / 4)
+    return (1 / 2 > 0) and (1 / 4 > 0) and (1 / 8 < 1 / 4)

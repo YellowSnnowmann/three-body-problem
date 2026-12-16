@@ -314,7 +314,7 @@ def _d2(p, q):
 
 @theorem
 def the_symmetric_rational_state_has_a_tie_below_the_third_gap():
-    return show(_d2(_c, _a) == _d2(_c, _b)) and show(_d2(_c, _a) < _d2(_a, _b))
+    return (_d2(_c, _a) == _d2(_c, _b)) and (_d2(_c, _a) < _d2(_a, _b))
 
 
 # --------------------------------------------------------------- 5b. isosceles plane
@@ -372,10 +372,10 @@ def the_start_is_an_outward_launch_of_ab_with_negative_energy():
     kinetic = ((2 / 5) ** 2 + (1 / 150) ** 2) / 2 * 2 + (1 / 75) ** 2 / 2
     potential = -(1 / 16) - 2 * (1 / 17)  # r_ab = 16, r_ca = r_cb = sqrt(64 + 225) = 17
     return (
-        show(8**2 + 15**2 == 17**2)
-        and show(kinetic + potential < 0)
-        and show(16**2 < 17**2)
-        and show(1 / 75 + 1 / 150 == 1 / 50)
+        (8**2 + 15**2 == 17**2)
+        and (kinetic + potential < 0)
+        and (16**2 < 17**2)
+        and (1 / 75 + 1 / 150 == 1 / 50)
     )
 
 
@@ -428,7 +428,7 @@ def the_pull_on_r_is_at_most_B_HI():
 
 @theorem
 def the_return_time_is_between_s_LO_and_s_HI_and_before_T():
-    return show(s_LO > 4) and show(s_HI < 28 / 5) and show(s_HI < T6)
+    return (s_LO > 4) and (s_HI < 28 / 5) and (s_HI < T6)
 
 
 @theorem

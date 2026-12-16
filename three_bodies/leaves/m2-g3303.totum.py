@@ -22,7 +22,7 @@ L = 5
 @theorem
 def the_constants_give_the_stated_exponents():
     """l = 5: 2 + 1 = 3 and l - 2 = 3, the two exponents the obligation names."""
-    return show(2 + 1 == 3) and show(L - 2 == 3)
+    return (2 + 1 == 3) and (L - 2 == 3)
 
 
 @theorem
