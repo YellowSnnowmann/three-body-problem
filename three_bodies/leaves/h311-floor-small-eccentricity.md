@@ -2,12 +2,15 @@
 
 Leaf of H31 in [LEAF_B.md](../../LEAF_B.md), used by
 [note 184](../notes/184-b-polar-band.md) section 1.
-Status: **proved conditional** on two named joins (J1, J4). J4 was
+Status: **proved conditional** on one named join (J1). J4 was
 added in review: the first draft was circular without it (see J4).
 J2 and J3 are checked in totum since 2026-12-17, with the joins by
-reading listed at the top of the program.
+reading listed at the top of the program. Also since 2026-12-17,
+J1 is shared: leaf h14's J1 and leaf h12's part (b) call it (the same
+lemma), and J4 is leaf h11's lemma.
 Scalar checks: [h311-floor-small-eccentricity.totum.py](h311-floor-small-eccentricity.totum.py)
-(27 theorems; two of them are the named sorries J1 and J4).
+(29 theorems; one named sorry, J1; J4 calls h11, which rests on the
+intermediate value theorem).
 
 ## Joins made by reading, and sources
 
@@ -15,20 +18,33 @@ Scalar checks: [h311-floor-small-eccentricity.totum.py](h311-floor-small-eccentr
   section 5 there. I read notes 89 sections 1 to 5 in this session.
   I did not re-derive the proof of (3), and I did not run it. The
   constants 157 and 2512 are as printed. Only the arithmetic
-  15*2.04 + 2.04^3 < 157/4 is checked (chem file).
+  15*2.04 + 2.04^3 < 157/4 is checked (program). Since 2026-12-17
+  leaf h14's J1 (the same reading of note 89 (3) at D = R/(2a)) and
+  leaf h12's part (b) call this J1, so it is named once; its text
+  names both forms.
 * J2. The tide and the rate of B, for r <= R/2. Checked
   (2026-12-17): |Psi| <= (58/9) gamma r^2/R^3 and
   |B'| <= (1803/18) K alpha beta |V| r^2/R^4, for every masses. What
   is read: the scalar names are the sizes and products of Y, q, V,
   and the instantiations, items J2 (a) to (d) of the program.
-* J3. The traverse lasts longer than 14 inner time units. Checked
-  (2026-12-17): T >= c d p^-7 with c = 5/(rho C_B), and > 14 for p
-  below (5 C/(14 rho C_B))^(1/3). What is read: B along the traverse
-  is the B of the `lasts` theorem, with |B'| <= C_B p^9 (J2').
+* J3. The traverse lasts longer than 40 time units. Checked
+  (2026-12-17): T >= c d p^-7 with c = 5/(rho C_B), > 14 for p below
+  (5 C/(14 rho C_B))^(1/3) and, since a later fix the same day, > 40
+  for p below p1 = (C/(8 rho C_B))^(1/3). What is read: B along the
+  traverse is the B of the `lasts` theorem, with |B'| <= C_B p^9
+  (J2'). The window of 7 inner units is 7 a^(3/2) time units, with
+  a <= 2 at the point by (A) of section 3, so at most 20 (checked:
+  49 a^3 <= 400); T > 40 gives every point 20 units on one side
+  (checked). T > 14 was too short: one side of every point needs
+  T >= 14 a^(3/2), more than 14 for every a > 1.
 * J4. A priori bounds r <= C0 and |s| <= C0 at the point, from
   [note 184](../notes/184-b-polar-band.md) section 1 ("the weak
-  floor bounds all speeds ... r and |s| stay bounded"), read, not
-  re-derived. Without J4 sections 2 and 3 are circular: R >= 1/(2p^2)
+  floor bounds all speeds ... r and |s| stay bounded"). Since
+  2026-12-17 this is leaf [h11](h11-diameter-from-spin.md), which
+  proves it with C0 = 3W sqrt(2W), W = 1 + lambda, from the floor
+  and the energy alone (its items 1, 2 and 4). Read: h11's
+  hypotheses hold here, |E + 1/2| <= d p^2 <= 1/6 for p^2 <= 1/6
+  (checked), and its p0 depends only on the masses. Without J4 sections 2 and 3 are circular: R >= 1/(2p^2)
   needs |s| bounded; the tide bound O(p^6) needs r <= R/2 and r bounded;
   the bounds a <= 2 and |s|^2 <= a(1-e^2) <= 2 needed in section 2 come
   from the tide bound of section 3. J4 supplies r, |s| <= C0 first,
@@ -205,14 +221,19 @@ Hence:
   hold on the whole traverse, nor does a failure of the floor
   outside the window matter.
 
-(J3) A point of the traverse is at distance more than 14 inner
-units from both ends. Indeed -rho B moves from 6 d p^2 down to
+(J3) Every point of the traverse is more than 20 time units from
+one of its ends. Indeed -rho B moves from 6 d p^2 down to
 d p^2, a change of at least 5 d p^2, with |B'| = O(p^9) (J2'). So
 the traverse takes at least c d p^-7 time units. For fixed d and
-p small this exceeds 14, so every point **of the traverse** has
-a window on at least one side (in fact on both). For the points
-within 7 units of an end of the traverse the other end is far,
-and the prefix is longer than the traverse. Take interior points.
+p small this exceeds 40: explicitly, for p^4 <= d/C and p below
+(C/(8 rho C_B))^(1/3). The window of 7 inner units is 7 a^(3/2)
+time units, with a the osculating axis at the point and a <= 2 by
+(A) of section 3 (which uses the energy and the tide, not J1 or
+J3). So it is at most 20 units, and every point **of the
+traverse** has a window on at least one side, inside the traverse
+and so inside the safe prefix. (An earlier text said "more than
+14": that is too short, since one side of every point needs
+14 a^(3/2) units, more than 14 when a > 1.)
 
 ## 6. What is and is not shown
 
@@ -221,18 +242,21 @@ exact identity |b|^2 = 1 + 2 eps |s|^2; R >= H^2/(2K);
 the arithmetic from a(1-e) >= 1-theta and the energy to
 e <= C d p^2; the independence of C from d.
 
-Conditional (named, in the chem file with --sorries):
+Conditional (named, listed by --sorries):
 
-* J1 note 89 (3), not re-derived.
-* J4 the a priori bounds r, |s| <= C0 (note 184 section 1).
+* J1 note 89 (3), not re-derived (also h14's J1 and h12's (b)).
+* J4 the a priori bounds r, |s| <= C0: since 2026-12-17 leaf h11,
+  which rests on the intermediate value theorem (a named textbook
+  sorry of the validated-tracking leaf).
 
 Checked since 2026-12-17, with joins by reading (program docstring):
 J2 (the O(p^6) tide and the rate of B, with explicit constants;
 Y'' = K grad U and B' = K V . grad(U - 1/R) too) and J3 (the long
-traverse, by the mean value inequality as `lasts`).
+traverse, by the mean value inequality as `lasts`: more than 40 units,
+so a window of 7 inner units fits on one side of every point).
 
 Not shown: the explicit constants C, p1 of the lemma as a whole;
-they rest on J1 and J4. The lemma assumes E + 1/2 = O(d p^2).
+they rest on J1 and J4 (C0 of J4 is explicit). The lemma assumes E + 1/2 = O(d p^2).
 
 Corrections to 184. (i) Add E + 1/2 = O(d p^2) (o(p^2) in the
 sequence). (ii) Cite note 89 (3) with the **window** hypothesis,

@@ -7,9 +7,21 @@ variables by O(p^7); that the tide is O(p^6); that I, the conjugate of the
 inner mean longitude, has unit symplectic weight up to a fixed mass factor;
 that an outer revolution lasts O(p^-3). This file checks only the algebra
 and the exponent counts. It proves no dynamical claim.
+
+Since 2026-12-17 the first two (J1 of the markdown, the H21 estimates) are not a sorry of their
+own: `estimates_of_one_h21_remainder` calls the four theorems of the two H21 leaves, which state
+note 183 (1) (the equivariant change of sizes p^6 and p^7, the form of (1), the remainder O(p^n)
+with derivatives) on any compact band 0 < b0 <= -B/p^2 <= b1 < K/2 of note 183, with constants
+that depend on the band, and which rest on their own named sorries in the tree. Read: the band
+[d/4, 24d] in f = -rho B/p^2 is such a band, b0 = d/(4 rho) and b1 = 24 d/rho < K/2 when
+48 d < rho K (`the_wider_band_is_a_band_of_note_183`, section 5 of the markdown); the constants
+then depend on d, which the O_d of (A) allows.
 """
 
 from totum import *
+
+_h21_normal_form = use("h21-equivariant-normal-form")
+_h21_return_map = use("h21-return-map-differentiated")
 
 
 @theorem
@@ -111,6 +123,25 @@ def drift_exponent_general():
 
 
 @theorem
+def the_wider_band_is_a_band_of_note_183():
+    """[d/4, 24 d] in f = -rho B/p^2 is b0 <= -B/p^2 <= b1 with b0 = d/(4 rho) > 0 and
+    b1 = 24 d/rho < K/2, when d > 0 and 48 d < rho K (markdown section 5, items 2 and 4)."""
+    d, rho, k = unknown("d"), unknown("rho"), unknown("K")
+    with given(d > 0, rho > 0, k > 0, 48 * d < rho * k):
+        low, high = d / (4 * rho), 24 * d / rho
+        return show(low > 0) and show(low <= high) and show(high < k / 2)
+
+
+@theorem
 def estimates_of_one_h21_remainder():
-    """(1) with derivatives O(p^n) on the wider band, and the canonical change moving B by O(p^6) at most."""
-    return sorry("the H21 estimates themselves, taken as black boxes from note 183 s.1 (hand, not checked)")
+    """(1) with derivatives O(p^n) on the wider band, and the canonical change moving B by O(p^6) at most.
+
+    These are the H21 estimates: the theorems of the two H21 leaves, which rest on their named
+    sorries. The band is read (top of the program)."""
+    return (
+        _h21_normal_form.h21_order_counts()
+        and _h21_normal_form.the_total_spin_is_kept_exactly()
+        and _h21_return_map.truncated_hamiltonian_is_polynomial_in_p_with_smooth_coefficients()
+        and _h21_return_map.remainder_has_c9_bounds_in_unscaled_inner_and_scaled_outer_variables()
+        and the_wider_band_is_a_band_of_note_183()
+    )

@@ -27,13 +27,31 @@ Joined by reading (no program checks these):
   with Bdot = B' and M = C_B p^9: |B'| = O(p^9) on the traverse is section 2's (J2'), from J2
   with |V| = O(p), R >= 1/(3 p^2) and r <= C0. Its claim at the end T of the traverse is the
   given B1 - B0 <= C_B p^9 T of `the_traverse_takes_time_at_least_c_d_p_to_the_minus_7`, whose
-  ends -rho B = 6 d p^2 and d p^2 are those of the traverse (note 184 section 1).
-- J1 and J4: note 89 (3) and the a priori bounds of note 184 section 1. Their named sorries
-  stand at the end.
+  ends -rho B = 6 d p^2 and d p^2 are those of the traverse (note 184 section 1). The window
+  (since 2026-12-17): 7 inner units are 7 a^(3/2) physical units, a the osculating axis at the
+  point, and a <= 2 there (section 3, (A): `inner_axis_is_one_plus_order_x`, from the energy and
+  the tide alone, not from J1 or J3). So the window is at most 20 units, and T > 40 puts every
+  point t of the traverse at least 20 units from one end
+  (`the_window_fits_on_one_side_of_the_traverse`, with t measured from the start of the
+  traverse); the window on that side lies in the traverse,
+  hence in the safe prefix. T > 14 alone is too short: one side of every point needs
+  T >= 14 a^(3/2), which is more than 14 for every a > 1.
+- J1: note 89 (3), read, in the contrapositive at D = R/(2a). A named sorry. Since 2026-12-17 it
+  is also h14's J1 and the base of h12's part (b), the same lemma: h14's `j1_note_89_3_is_read`
+  calls this one, and the text names both forms.
+- J4: the a priori bounds of note 184 section 1. Since 2026-12-17 they are h11's lemma
+  (`h11_chain`), which states them with C0 = 3 W sqrt(2 W), W = 1 + lambda
+  (`the_pair_size_and_its_spin_are_bounded`). It rests on the intermediate value theorem (J5 of
+  b4-f-foundations-validated-tracking, a named textbook sorry). Read: h11's hypotheses hold
+  here. The safe prefix is h11's (every gap at least 1, pair 12 closest), |E + 1/2| <= d p^2
+  <= 1/6 for p^2 <= 1/6 (`the_energy_hypothesis_of_h11_holds`), and h11's p0 = c/(6 W) (with
+  d <= 1 in place of its eta) depends only on the masses, so p1 can be taken below it.
 The other theorems check the arithmetic that turns J1 and J2 into e = O(d p^2). No float is used.
 """
 
 from totum import *
+
+_h11 = use("h11-diameter-from-spin")
 
 
 @theorem
@@ -100,11 +118,14 @@ def note_89_condition_1_holds_for_large_R():
 
 @theorem
 def j1_periapsis_against_actual_distance():
-    """note 89 (3), contrapositive, on a window of 7 inner units inside the safe prefix."""
+    """note 89 (3), contrapositive, on a window of 7 inner units inside the safe prefix.
+
+    Also h14's J1 (the same lemma, read in full there too), which calls this one."""
     return sorry(
         "J1: note 89 (3) is read, not re-derived: an actual pair distance >= floor on a "
         "window of 7 inner units (forward or backward) forces osculating periapsis >= "
-        "1 - 2512 gamma a^4/R^3 given condition (1)"
+        "1 - 2512 gamma a^4/R^3 given condition (1); as h14 reads it, a sufficient hit "
+        "condition with its hypothesis (1) at D = R/(2a)"
     )
 
 
@@ -567,7 +588,9 @@ def the_traverse_takes_time_at_least_c_d_p_to_the_minus_7():
     """-rho B is 6 d p^2 at t = 0 (B = B0) and d p^2 at t = T (B = B1), and B1 - B0 <= C_B p^9 T
     (the claim above at T, with M = C_B p^9). So T >= c d p^-7 with c = 5/(rho C_B). And
     c d p^-7 > 14 when 14 rho C_B p^7 < 5 d, which holds when p^4 <= d/C (the p of the lemma)
-    and 14 rho C_B p^3 < 5 C, that is for p below p1 = (5 C/(14 rho C_B))^(1/3)."""
+    and 14 rho C_B p^3 < 5 C, that is for p below (5 C/(14 rho C_B))^(1/3). Since 2026-12-17
+    also c d p^-7 > 40 when 8 rho C_B p^7 < d, which holds when p^4 <= d/C and
+    8 rho C_B p^3 < C, that is for p below p1 = (C/(8 rho C_B))^(1/3)."""
     names = ("rho", "C_B", "d", "p", "T", "B0", "B1", "C")
     rho, cb, d, p, span, b0, b1, cc = (unknown(n) for n in names)
     one = [rho == 1, cb == 1, d == 1, p == exact("1/2"), span == 2**12, cc == 1]
@@ -589,29 +612,64 @@ def the_traverse_takes_time_at_least_c_d_p_to_the_minus_7():
         with given(*smaller, example=[*one, b0 == -exact("3/2"), b1 == -exact("1/4")]):
             small_p = show(14 * rho * cb * p**7 < 5 * d)
             longer = show(c * d * p**-7 > 14, using=[14 * rho * cb * p**7 < 5 * d])
-        return long and small_p and longer
+        four = [rho == 1, cb == 1, d == 1, p == exact("1/4"), span == 2**17, cc == 1]
+        four += [b0 == -exact("3/8"), b1 == -exact("1/16")]
+        with given(p**4 * cc <= d, 8 * rho * cb * p**3 < cc, example=four):
+            smaller_p = show(8 * rho * cb * p**7 < d)
+            longest = show(c * d * p**-7 > 40, using=[8 * rho * cb * p**7 < d])
+        return long and small_p and longer and smaller_p and longest
+
+
+@theorem
+def the_window_fits_on_one_side_of_the_traverse():
+    """For 0 < a <= 2: (7 a^(3/2))^2 = 49 a^3 <= 400, so 7 inner units are at most 20 physical
+    units, and (14 a^(3/2))^2 = 196 a^3 < 1600, so 14 a^(3/2) < 40. Every t in a traverse [0, T]
+    with T > 40 has more than 20 units before it or after it."""
+    a, t, span = unknown("a"), unknown("t"), unknown("T")
+    with given(a > 0, a <= 2):
+        short = show(49 * a**3 <= 400) and show(196 * a**3 < 1600)
+    with given(t >= 0, t <= span, span > 40):
+        if t > 20:
+            return short and show(t > 20)
+        return short and show(span - t > 20)
 
 
 @theorem
 def j3_traverse_has_a_seven_unit_window():
-    """J3: the traverse of [d, 6 d] takes time >= c d p^-7 > 14, from |B'| = O(p^9).
+    """J3: the traverse of [d, 6 d] takes time >= c d p^-7 > 40, from |B'| = O(p^9).
 
     Shown above for every case, with c = 5/(rho C_B) and C_B the constant of |B'| <= C_B p^9,
-    and > 14 for p below p1 = (5 C/(14 rho C_B))^(1/3). Joined by reading (module docstring):
-    B along the traverse is the B of `the_binding_moves_at_most_its_rate_bound_times_the_time`,
-    with Bdot = B' and M = C_B p^9; the ends of the traverse are where -rho B = 6 d p^2 and
-    -rho B = d p^2.
+    and > 40 for p below p1 = (C/(8 rho C_B))^(1/3) (> 14 below (5 C/(14 rho C_B))^(1/3)).
+    With a <= 2 at the point, 7 inner units are at most 20 physical units, and every point of
+    the traverse has a window of that length on one side inside it. Joined by reading (module
+    docstring): B along the traverse is the B of
+    `the_binding_moves_at_most_its_rate_bound_times_the_time`, with Bdot = B' and M = C_B p^9;
+    the ends of the traverse are where -rho B = 6 d p^2 and -rho B = d p^2; a <= 2 is (A).
     """
-    return the_binding_moves_at_most_its_rate_bound_times_the_time() and (
-        the_traverse_takes_time_at_least_c_d_p_to_the_minus_7()
+    return (
+        the_binding_moves_at_most_its_rate_bound_times_the_time()
+        and the_traverse_takes_time_at_least_c_d_p_to_the_minus_7()
+        and the_window_fits_on_one_side_of_the_traverse()
     )
 
 
 @theorem
+def the_energy_hypothesis_of_h11_holds():
+    """|E + 1/2| <= d p^2 with 0 < d <= 1 and p^2 <= 1/6 give |E + 1/2| <= 1/6, so E <= -1/3."""
+    e, d, p2 = unknown("E"), unknown("d"), unknown("p2")
+    with given(d > 0, d <= 1, p2 > 0, 6 * p2 <= 1, e + _HALF <= d * p2, -(e + _HALF) <= d * p2):
+        return (
+            show(e + _HALF <= exact("1/6"))
+            and show(-(e + _HALF) <= exact("1/6"))
+            and show(e <= -exact("1/3"))
+        )
+
+
+@theorem
 def j4_a_priori_bounds_on_pair_size_and_spin():
-    """r and |s| are bounded by a constant at every point of a safe prefix."""
-    return sorry(
-        "J4: note 184 section 1 (read): weak floor bounds speeds, energy bounds the nearest "
-        "gap, so r <= C0 and |s| <= C0 on the safe prefix; needed first to avoid circularity "
-        "between R >= 1/(2p^2), the O(p^6) tide and a <= 2"
-    )
+    """r and |s| are bounded by a constant at every point of a safe prefix.
+
+    This is h11's lemma: r <= 3 W and |s| <= 3 W sqrt(2 W) = C0 with W = 1 + lambda (its items
+    1, 2 and 4), from the weak floor and the energy alone, before R, the tide or a. Its energy
+    hypothesis holds here (above); the rest is read (top of the program)."""
+    return _h11.h11_chain() and the_energy_hypothesis_of_h11_holds()

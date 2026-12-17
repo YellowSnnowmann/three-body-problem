@@ -9,13 +9,14 @@ inequalities and the vector inequalities are checked by
 totum in [the program](h312-closest-pair-trap.totum.py).
 The vector part of J1 (the Jacobi split of the kinetic energy,
 the angular-momentum bound, the centre offset) and J2 (the
-three gap triangle inequalities) are mechanized. Two named
-`sorry` steps remain: J1a, the identification of the Jacobi
-formulas with the physical energy and spin, a source join by
-reading; and J3, the persistence of the closest-pair label,
-which needs connectedness and the intermediate value theorem
-and cannot be stated in totum. Run `--sorries` to list
-them. The prose below is exposition and does not count as a
+three gap triangle inequalities) are mechanized. Since
+2026-12-17 the program has no `sorry` of its own. J1a, the
+identification of the Jacobi formulas with the physical energy
+and spin, is h11's checked `jacobi_energy_and_spin_are_the_notes`.
+J3, the persistence of the closest-pair label, is h11's
+`nearest_pair_tie_is_an_interval_crossing`, the same claim. It
+rests on the intermediate value theorem, a named textbook sorry
+(J5 of the validated-tracking leaf). Run `--sorries` to list it. The prose below is exposition and does not count as a
 machine proof. The lemma is exact (no asymptotics) and needs
 no outside paper.
 
@@ -25,8 +26,10 @@ no outside paper.
   E = T - U and L = s + rho h, with Y = al (x3-x1) +
   be (x3-x2) and |q| = r12 (section 1). Matching these
   formulas to the physical quantities is derived in section 2
-  from the units of note 95. It is a source join by reading,
-  not a program check, and stays a named `sorry`.
+  from the units of note 95. Since 2026-12-17 it is checked in
+  leaf h11 for every masses, positions and velocities. Read: the
+  names (lam = lambda, al = alpha, be = beta = 1 - al) and h11's
+  readings (units, centre-of-mass frame, sizes).
 * J1b. The vector bounds: the Jacobi split of the kinetic
   energy, |L| <= D(|u| + rho |V|) from the two cross products,
   and |Y| <= al r13 + be r23. Mechanized in the program by
@@ -36,9 +39,10 @@ no outside paper.
   Mechanized by `gap_triangle`, with the third side the vector
   sum of the other two.
 * J3. Continuity of gaps in time makes the closest-pair label
-  constant. The prose argument is section 5, but totum has
-  no continuity or intermediate-value rule, so this stays a
-  named `sorry`. Section 5 records the exact blocker.
+  constant. The prose argument is section 5. totum has no
+  continuity or intermediate-value rule, so the program calls
+  h11's J3, the same claim, which rests on the intermediate
+  value theorem (a named textbook sorry). Section 5 records it.
 * Units and the definitions of E, L, rho, K, lambda are those of
   [note 95](../notes/95-b-forced-pair.md), section 1, which I read.
   I also read [note 99](../notes/99-b-polar-survival.md) (opening),
@@ -122,8 +126,9 @@ and dividing by mu gives L = s + rho h.
 Geometry: the points x1, x2 and c = alpha x1 + beta x2 lie on one
 segment, so |q| = r12 <= D and
 |Y| = |alpha (x3-x1) + beta (x3-x2)| <= alpha r13 + beta r23 <= D.
-The mass-ratio identities above are the source join J1a. The
-vector inequalities they feed are mechanized in the program:
+The mass-ratio identities above are J1a, checked in leaf h11
+since 2026-12-17. The vector inequalities they feed are
+mechanized in the program:
 `jacobi_kinetic_split` splits the kinetic energy,
 `angular_momentum_bound` gives |q x u + rho Y x V| <=
 D(|u| + rho |V|), and `centre_offset_bound` gives the bound on
@@ -229,8 +234,12 @@ has no rule for continuity, connectedness, or the intermediate
 value theorem. The feature `hits` proves only that a level
 starting below zero reaches zero at a fixed positive rate
 (`docs/specs/first-hits.md`); it cannot say that a continuous
-nonzero level keeps its sign. J3 therefore stays a named
-`sorry`.
+nonzero level keeps its sign. So the program calls h11's
+`nearest_pair_tie_is_an_interval_crossing`. That is this step
+in the form "the nearest pair changes only through a tie of the
+nearest gaps", shown from the intermediate value theorem for
+D = min(r13, r23) - r12, which is continuous. The theorem itself
+is J5 of the validated-tracking leaf, a named textbook sorry.
 
 ## 5b. A floor other than 1
 
@@ -260,8 +269,9 @@ Those remain in note 184, sections 1 and 2.
     uv run totum --proofs /tmp/h312-closest-pair-trap-ba63-proofs.json three_bodies/leaves/h312-closest-pair-trap.totum.py
 
 The first reports no false claim: `not finished (20 theorems;
-resting 1 on sorry, 17 on assumptions)`. The second lists the
-two remaining sorries J1a and J3. `--proofs` writes 19
+resting 1 on sorry, 17 on assumptions)`. The second lists one
+step, the intermediate value theorem of the validated-tracking
+leaf (since 2026-12-17; before, J1a and J3). `--proofs` writes 19
 theorems about every case and checks them again:
 `ok (19 theorems about every case, checked again)`. The
 editable totum checkout is `ba63d6b4`. The exact outputs

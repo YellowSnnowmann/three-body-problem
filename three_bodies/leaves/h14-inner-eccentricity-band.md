@@ -5,9 +5,13 @@ Lemma `h14-inner-eccentricity-band`. It serves H1 of the
 [note 184](../notes/184-b-polar-band.md), section 1.
 Checks: [h14-inner-eccentricity-band.totum.py](h14-inner-eccentricity-band.totum.py).
 
-**Status: proved, conditional on three joins made by reading
-(J1, J2, J4 below).** The totum file checks the arithmetic and
-lists the joins as named `sorry` steps. It proves no dynamics.
+**Status: proved, conditional on one join made by reading
+(J1 below).** The totum file checks the arithmetic. It proves
+no dynamics beyond the rate bound of J4. Since 2026-12-17 J2 is
+checked (the energy form is leaf h11's Jacobi forms, the two
+bounds are checked here), J4 is checked (from leaf h311's tide
+gradient and leaf h15's rate and duration steps), and J1 calls
+leaf h311's J1, the same lemma, named once there.
 
 ## Joins by reading, and sources
 
@@ -28,13 +32,20 @@ Sources, with what I did with each:
 Joins that no program checks:
 
 * **J1.** Note 89 (3) is true as stated, with its hypothesis (1)
-  holding at D = R/(2a). I use only its contrapositive.
+  holding at D = R/(2a). I use only its contrapositive. Leaf h311
+  reads the same lemma in the same form; since 2026-12-17 this J1
+  calls h311's J1, a named sorry there.
 * **J2.** The definitions of note 95 section 1 are the ones in which
   note 183 writes E = -1/(2I^2) + rho B - Psi. In particular E is the
   total energy in the units of note 95 and the closest-gap bound
   r <= (1+Lambda)/(-E) of note 95 section 2 holds. I rederive from
   these definitions every bound used below (section 3), but I take the
-  definitions themselves from the note.
+  definitions themselves from the note. Checked since 2026-12-17:
+  E = eps + rho B - Psi is leaf h11's `jacobi_energy_and_spin_are_the_notes`
+  (for every masses), and r (-E) <= 1 + Lambda and |u|^2/2 <= 1 + Lambda
+  are `the_nearest_gap_is_at_most_the_weight_over_minus_e` and
+  `the_inner_speed_is_bounded_by_the_weight`. Read: the names, and h11's
+  readings (units, centre-of-mass frame).
 * **J4.** Every point of the traverse has a safe window of 20 physical
   time units on one side inside the safe prefix. It follows from
   |dx/dt| = O(p^7) (note 184 section 1: the outer perturbation is
@@ -43,6 +54,20 @@ Joins that no program checks:
   that of a compact band and may depend on d, so J4 holds only for p
   small depending on d. That is why the lemma takes the window as a
   hypothesis. The constant 15 does not use the rate.
+  Checked since 2026-12-17 (`j4_a_window_on_one_side_of_every_point`).
+  x = -rho B/p^2 has rate -V.grad Psi/p^2, so |dx/dt| <= |V| G/p^2
+  with G = |grad Psi|. Leaf h311 checks |grad F| <= (1803/18) alpha beta
+  r^2/R^4 for r <= R/2, so G R^4 <= c = (1803/18) gamma S_0^2. Leaf h15
+  checks G <= 256 c p^8 (R >= 1/(4p^2)), |dx/dt|^2 <= 8K (256 c)^2 p^14
+  (|V|^2 <= 8 K p^2) and, by `lasts`, a traverse time of at least
+  5d/cap, cap = sqrt(8K) 256 c p^7. Here 8 cap <= d once
+  2048 sqrt(8K) c p^3 <= kappa1 (masses only) and kappa1 p^4 <= d, so the
+  traverse lasts at least 40, and each of its points has 20 units on
+  one side, 7 a^(3/2) <= 20 as a <= 2. Read: the names, the bounds of
+  section 3 on the traverse (B < 0 there), and the rate of x (program
+  docstring, J4 (a) to (e)). The rate constant depends only on the
+  masses, and J4 needs only the masses-only bound on p above, beside
+  the lemma's own kappa1 p^4 <= d.
 
 ## 1. Answers to the questions asked
 
@@ -267,9 +292,9 @@ constant independent of small d" by:
 
 ## 8. What remains
 
-* J1, J2, J4: stated above. J4 is the only one that is dynamics of
-  this note; its rate bound is O(p^7) from a force bound of order
-  p^8, not rederived here.
+* J1: stated above (J2 and J4 are checked since 2026-12-17). J4's
+  rate bound O(p^7), from a force bound of order p^8, is now derived
+  from checked theorems of leaves h311 and h15.
 * The existence of p1 is shown by a limit in p for the explicit
   inequalities of sections 3 and 4, none involving d. I did not compute p1.
 * Whether the o(p^2) of the contradiction sequence can be improved to

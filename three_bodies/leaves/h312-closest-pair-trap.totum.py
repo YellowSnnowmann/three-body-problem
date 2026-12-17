@@ -1,14 +1,19 @@
 """Scalar and vector checks for leaf h312-closest-pair-trap (the closest-pair trap of H31).
 
-Joins by reading (no program here checks them; each is a named sorry below):
+Joins by reading (no program here checks them):
   J1a the physical energy and spin are the Jacobi forms
       E = T - U with T = |u|^2/2 + rho |V|^2/2 and U = 1/r12 + lam*a/r13 + lam*b/r23,
       and L = s + rho h with s = q x u, h = Y x V, and the position geometry
-      Y = al (x3 - x1) + be (x3 - x2), |q| = r12. That these formulas equal the
-      physical quantities is a join by reading (section 2 of the markdown).
+      Y = al (x3 - x1) + be (x3 - x2), |q| = r12. Since 2026-12-17 this is h11's checked
+      `jacobi_energy_and_spin_are_the_notes` (the same E, L, weights and Y, for every masses).
+      Read: the names. Here lam = lambda = gamma/nu, al = alpha, be = beta = 1 - al, and h11's
+      own readings (units, centre-of-mass frame, sizes), listed at the top of h11.
   J3 continuity of the gaps in time, so a closest-pair label can change
-      only at a tie of two smallest gaps; the persistence uses the intermediate
-      value theorem / connectedness, which totum cannot state.
+      only at a tie of two smallest gaps. Since 2026-12-17 this is h11's
+      `nearest_pair_tie_is_an_interval_crossing`, the same claim. It rests on the intermediate
+      value theorem, J5 of b4-f-foundations-validated-tracking, a named textbook sorry, with the
+      reading at the top of h11. Here no tie occurs (`no_tie_for_small_p`), so the label is
+      constant on the prefix.
 
 The vector part of J1 is mechanized: the Jacobi split of the kinetic energy,
 the angular-momentum bound |L| <= D (|u| + rho |V|) from cross products, and
@@ -20,6 +25,8 @@ Unknown names: lam = gamma/nu, rho = lam/K, kap = sqrt(K), P = 1/p.
 """
 
 from totum import *
+
+_h11 = use("h11-diameter-from-spin")
 
 lam, rho, kap, P = (unknown(n) for n in ("lam", "rho", "kap", "P"))
 al, be = unknown("al"), unknown("be")
@@ -296,7 +303,7 @@ def gap_triangle():
 
 @theorem
 def the_closest_pair_is_the_same_at_every_time_of_the_prefix():
-    """Chain: the scalar steps above, the mechanized vector joins, then continuity."""
+    """Chain: the scalar steps above, the mechanized vector joins, then J1a and J3 from h11."""
     return (
         potential_is_at_most_one_plus_lam()
         and potential_is_at_most_one_plus_lam_over_the_smallest_gap()
@@ -309,10 +316,6 @@ def the_closest_pair_is_the_same_at_every_time_of_the_prefix():
         and angular_momentum_bound()
         and centre_offset_bound()
         and gap_triangle()
-        and sorry("J1a: the physical energy and spin are the Jacobi forms E = T - U, "
-                  "L = s + rho h, with Y = al (x3-x1) + be (x3-x2) and |q| = r12; "
-                  "matching these formulas to the physical quantities is a source join by reading")
-        and sorry("J3: gaps are continuous in time on the connected prefix, so the label of "
-                  "the unique smallest gap, being locally constant, is constant; persistence needs "
-                  "the intermediate value theorem, which totum cannot state")
+        and _h11.jacobi_energy_and_spin_are_the_notes()
+        and _h11.nearest_pair_tie_is_an_interval_crossing()
     )

@@ -62,8 +62,9 @@ def leaf_h11_diameter_from_spin():
     """h11-diameter-from-spin. Bounded speeds, bounded nearest gap, diameter at least c/p.
 
     Leaf of H1. Proof: [h11-diameter-from-spin.md](../leaves/h11-diameter-from-spin.md). This
-    calls `h11_chain` of its program, which together rest on all 3 named `sorry`s that the
-    program lists.
+    calls `h11_chain` of its program. The program has no named `sorry` of its own (J1 is
+    checked since 2026-12-17); its J3 rests on the intermediate value theorem, the named
+    textbook sorry J5 of b4-f-foundations-validated-tracking, which `--sorries` lists.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -75,8 +76,9 @@ def leaf_h312_closest_pair_trap():
     """h312. The closest-pair trap, with constants.
 
     Leaf of H1. Proof: [h312-closest-pair-trap.md](../leaves/h312-closest-pair-trap.md). This
-    calls `the_closest_pair_is_the_same_at_every_time_of_the_prefix` of its program, which
-    together rest on all 3 named `sorry`s that the program lists.
+    calls `the_closest_pair_is_the_same_at_every_time_of_the_prefix` of its program, which has
+    no named `sorry` of its own: its J1a and J3 call h11's J1 (checked) and J3, which rests on
+    the intermediate value theorem of b4-f-foundations-validated-tracking.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -88,8 +90,9 @@ def leaf_h12_nearest_pair_trapped():
     """h12. The nearest pair is trapped (serves H1).
 
     Leaf of H1. Proof: [h12-nearest-pair-trapped.md](../leaves/h12-nearest-pair-trapped.md). This
-    calls `the_nearest_pair_is_trapped` of its program, which together rest on all 1 named
-    `sorry`s that the program lists.
+    calls `the_nearest_pair_is_trapped` of its program, which has no named `sorry` of its own
+    since 2026-12-17: its part (b) calls h311's J1 (note 89 (3), read) through h14 and checks
+    the rest.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -115,8 +118,9 @@ def leaf_h14_inner_eccentricity_band():
 
     Leaf of H1. Proof:
     [h14-inner-eccentricity-band.md](../leaves/h14-inner-eccentricity-band.md). This calls
-    `band_dynamics_joins_are_open` of its program, which together rest on all 3 named `sorry`s
-    that the program lists.
+    `band_dynamics_joins_are_open` of its program, which has no named `sorry` of its own since
+    2026-12-17: J2 and J4 are checked (with h11's J1, h311's tide gradient and h15's rate steps),
+    and J1 calls h311's J1 (note 89 (3), read), the one step `--sorries` lists.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -131,8 +135,10 @@ def leaf_h311_floor_small_eccentricity():
     [h311-floor-small-eccentricity.md](../leaves/h311-floor-small-eccentricity.md). This calls
     `j1_periapsis_against_actual_distance`, `j2_tide_is_order_p6_and_binding_changes_slowly`,
     `j3_traverse_has_a_seven_unit_window`, `j4_a_priori_bounds_on_pair_size_and_spin` of its
-    program, which together rest on all 2 named `sorry`s that the program lists (J1 and J4; J2
-    and J3 are shown, with the joins by reading at the top of the program).
+    program, which together rest on 1 named `sorry` that the program lists (J1, note 89 (3),
+    also called by h14's J1 and h12's part (b)) and, through J4 (h11's lemma since 2026-12-17),
+    on the intermediate value theorem. J2 and J3 are shown, with the joins by reading at the top
+    of the program.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -149,8 +155,9 @@ def leaf_h15_traverse_selection():
     """h15-traverse-selection: pick the traverse of the band.
 
     Leaf of H1. Proof: [h15-traverse-selection.md](../leaves/h15-traverse-selection.md). This
-    calls `traverse_exists_from_intermediate_values` of its program, which together rest on all 1
-    named `sorry`s that the program lists.
+    calls `traverse_exists_from_intermediate_values` of its program, which has no named `sorry` of
+    its own since 2026-12-17: it calls Claim T of h5-graph-crossing-contradiction, the same lemma
+    (shifted), a named sorry there.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -162,8 +169,9 @@ def leaf_h313_traverse_extraction():
     """h313-traverse-extraction: from unbounded diameter to a long traverse.
 
     Leaf of H1. Proof: [h313-traverse-extraction.md](../leaves/h313-traverse-extraction.md). This
-    calls `intermediate_value_selection_of_endpoints` of its program, which together rest on all
-    1 named `sorry`s that the program lists.
+    calls `intermediate_value_selection_of_endpoints` of its program, which has no named `sorry`
+    of its own since 2026-12-17: it calls h15's `traverse_exists_from_intermediate_values`, the
+    same lemma, which calls Claim T of h5-graph-crossing-contradiction, a named sorry there.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -176,8 +184,8 @@ def leaf_h16_action_coordinate_identity():
 
     Leaf of H1. Proof:
     [h16-action-coordinate-identity.md](../leaves/h16-action-coordinate-identity.md). This calls
-    `estimates_of_one_h21_remainder` of its program, which together rest on all 1 named `sorry`s
-    that the program lists.
+    `estimates_of_one_h21_remainder` of its program, which has no named `sorry` of its own since
+    2026-12-17: it calls the theorems of the two H21 leaves, which rest on their named sorries.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -281,8 +289,8 @@ def leaf_h22_spin_rate_and_frame_lock():
 
     Leaf of H22. Proof:
     [h22-spin-rate-and-frame-lock.md](../leaves/h22-spin-rate-and-frame-lock.md). This calls
-    `the_lock_lemma_given_its_order_estimates` of its program, which together rest on all 5 named
-    `sorry`s that the program lists.
+    `the_lock_lemma_given_its_order_estimates` of its program, which together rest on all 4 named
+    `sorry`s that the program lists (J2 is checked since 2026-12-17).
 
     Joined by reading: that the called theorems state what H22 takes from this leaf.
     """

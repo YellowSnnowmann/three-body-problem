@@ -6,10 +6,17 @@ on a safe prefix (note 184, section 1); diam <= R + r; the outer identity
 1/R = K(1+A.N)/|h|^2 with |A| < 1 when B < 0 (note 95, section 2); the
 quadrupole bound |Psi| <= 8 gamma r^2/R^3; continuity of the flow.
 Checked: only scalar inequalities and identities. The intermediate value
-theorem is a named `sorry`; it is proved in words in the markdown, section 4.
+selection of the endpoints is proved in words in the markdown, section 4. Since
+2026-12-17 it is h15's `traverse_exists_from_intermediate_values`: the same lemma
+(g continuous on [0, S], g(0) > u > l >= g(S), t2 the least time with g <= l, t1
+the greatest earlier time with g >= u), which calls Claim T of
+h5-graph-crossing-contradiction, a named sorry there (completeness of the reals).
+Read: g = f_n, S = s_n, u = 6d, l = d (section 4).
 """
 
 from totum import *
+
+_h15 = use("h15-traverse-selection")
 
 
 @theorem
@@ -97,5 +104,5 @@ def twelve_d_below_rho_K_keeps_eccentricity_real():
 @theorem
 def intermediate_value_selection_of_endpoints():
     """g continuous on [0,T], g(0) > u > l >= g(s): t2 = min{g <= l}, t1 = max{t <= t2 : g >= u}
-    give g(t1) = u, g(t2) = l and l < g < u between."""
-    return sorry("intermediate value theorem for a continuous real function; proved in words in the markdown, section 4")
+    give g(t1) = u, g(t2) = l and l < g < u between. The same lemma as h15's, which is called."""
+    return _h15.traverse_exists_from_intermediate_values()
