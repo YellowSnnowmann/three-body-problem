@@ -27,12 +27,25 @@ into three pieces of unequal strength, and saying which needs what is the point 
 * **Theorem C (the strict floor)** is the compact-phase clause `(i-c)`, which is separate and is the
   S2 obligation.
 
-`strict_closed = false`: DR (a named sorry of another leaf), the one-period proximity (one sorry), the
-sandwich's three textbook calculus facts, and the Kepler-periodicity hand join all stand. **MOD is
-not a step of the equivalence** (section 5): the iff is a statement about real numbers, and it needs
-no computable bound. The polar H subcase is excluded; the H interface is stated (section 6).
+`strict_closed = false`: DR (since 2026-12-17 c1's theorem, resting on its
+`calculus_segment_bounds`), the one-period proximity (one sorry), the sandwich's three textbook
+calculus facts, and the Kepler-periodicity hand join all stand. **MOD is not a step of the
+equivalence** (section 5): the iff is a statement about real numbers, and it needs no computable
+bound. The polar H subcase is excluded; the H interface is stated (section 6).
 
 ## Joins made by reading, and sources
+
+**J-DR (2026-12-17).** The program's `DR_uniform_in_B` now calls `dr_uniform_in_B` of
+[b4-m1-margin-c1-drift-uniform-in-b](b4-m1-margin-c1-drift-uniform-in-b.md), which states the DR
+used here and proves it by hand, its scalar steps and its clock integral checked, up to its named
+`sorry` `calculus_segment_bounds`. The match, read: c1 asks of a launch `R = S`, `R' >= 0`, the
+pair nearest, `a(t0)` in `[a_lo+da, a_hi-da]`, `e(t0) <= 1 - eta` and `|h(t0)| <= h_max`, with
+`S >= S*`. A launch here has `J >= j_* > 0` and `d <= a <= a_hi`, so `1 - e^2 >= d/a` gives
+`e(t0) <= 1 - eta`, `eta = 1 - sqrt(1 - d/a_hi)`; `h_max` comes from the conserved angular
+momentum (c1 section 3); the shrunk interval and `S >= S*` go into the `S_0` assembly. c1's
+conclusion is this DR: `| |s| - |s0| | <= C_s S^-3/2`, `|eps - eps0| <= C_e S^-3` (`I = eps`),
+constants free of `B`, of the launch speed and of the duration, so of the number of inner
+revolutions, and fixed by `|L|` through `h_max`, not by `|h|` at a launch. It needs no NOHIT.
 
 | Source | Read status |
 | --- | --- |
@@ -248,8 +261,9 @@ now split out and proved.
 
 **Open, and where:** (1) `sup diam < infinity` and `inf gap > d` themselves; on the polar band this
 is H's, outside it is `CORE-c2-m1`. (2) The compact-phase floor `(i-c)` = S2. (3) DR, exponent `3/2`
-(`b4-m1-margin-local-05`, 4 sorries). (4) The one-period proximity (one sorry, section 3). (5) MOD,
-open for the flow, conditional on an exact certificate in positive-09.
+(`b4-m1-margin-local-05`, 4 sorries; since 2026-12-17 the program takes it from c1, one `sorry`).
+(4) The one-period proximity (one sorry, section 3). (5) MOD, open for the flow, conditional on an
+exact certificate in positive-09.
 
 ## 8. Sorries and joins, collected
 
@@ -257,7 +271,9 @@ Named `sorry` in the program (each stated in the .md): exactly two, both cited a
 the launch margin (Theorem B):
 
 1. `DR_uniform_in_B` — the one-excursion drift `|Delta s| <= C_s S^-3/2` (section 3;
-   `r2-g1-drift-uniform-S-star`, assembled in `b4-m1-margin-local-05`).
+   `r2-g1-drift-uniform-S-star`, assembled in `b4-m1-margin-local-05`). Since 2026-12-17 it is no
+   `sorry` here: it calls c1's `dr_uniform_in_B` (J-DR), and `--sorries` lists c1's
+   `calculus_segment_bounds` in its place.
 2. `one_period_osculating_proximity` — the single one-period input: `min r <= q0 + eta` and
    `q(t) >= q0 - eps`, `O(S^{-3/2})` (section 3; unifies m1o Lemma PC and Theorem A).
 
@@ -288,6 +304,9 @@ Recorded results, exactly:
 * `uv run totum` -> `not finished (4 assertions, 22 theorems; resting 2 on sorry, 15 on
   assumptions)`. No false claim. The 15 "on assumptions" rest on their `given` hypotheses, not on a
   `sorry`.
+* 2026-12-17, totum 0.6.0: `not finished (4 assertions, 22 theorems; resting 2 on sorry, 16 on
+  assumptions)`, about 12 s with c1 loaded; `--sorries` lists `one_period_osculating_proximity`
+  and c1's `calculus_segment_bounds`, which waits for `DR_uniform_in_B`. Before:
 * `uv run totum --sorries` lists exactly two named steps: `DR_uniform_in_B` (line 289) and
   `one_period_osculating_proximity` (line 303). No other theorem rests on one.
 * `uv run ruff check` and `uv run ruff format --check`: pass on the program.

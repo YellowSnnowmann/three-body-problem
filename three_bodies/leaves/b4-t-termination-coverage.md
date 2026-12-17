@@ -34,15 +34,22 @@ unconditional obstruction for a named verifier class is obtained. `strict_closed
 A **join by reading** is a step no program checks. A source is **read** only if I opened it this
 session; otherwise it is **quoted**, and nothing rests on its wording.
 
+* **J-dup** (2026-12-17). J3, J1 and J2 are the same three steps as `chazy_trichotomy_on_X`,
+  `flow_computable_on_X` and `escape_two_quantifiers` of `t3-necessary-semidecidability`. Both
+  leaves take the same promise set `X` (`E < 0`, no hit at any `t >= 0`, no escape with positive
+  limit speed; section 1 here and there), the same kinds `B, P, O`, and state the same hypotheses
+  and conclusions. So the program calls those three theorems instead of holding its own `sorry`s,
+  and each step is listed once in the tree.
 * **J3.** Chazy trichotomy `X = B ⊔ P ⊔ O`. **Hypothesis** (`r2-g9-t3-chazy-partition`, read:
-  status and its two textbook `sorry`s). Program `sorry` `chazy_trichotomy_on_X`.
+  status and its two textbook `sorry`s). `sorry` `chazy_trichotomy_on_X` of
+  `t3-necessary-semidecidability` (J-dup).
 * **J5.** "`∃ w, V(x,w)`, `V` decidable" = "a program halts on `x`" (run `w = 0, 1, 2, ...`).
   **Textbook.** `sorry` `witness_search_is_semidecision`.
 * **J1.** The orbit size at a rational time is a computable real, uniformly in the start. Read from
-  `t3-necessary-semidecidability` section 3. `sorry` `flow_computable_on_X`.
+  `t3-necessary-semidecidability` section 3. `sorry` `flow_computable_on_X` there (J-dup).
 * **J2.** For `E < 0`, one body escapes iff a pair and a `T` have `r <= a`, `R >= b` for all
   `t >= T`. Read from `t3-necessary-semidecidability` section 3, from note 5 section 4. `sorry`
-  `escape_two_quantifiers`.
+  `escape_two_quantifiers` there (J-dup).
 * **J-S3.** `c4-t3-s3-l1-collapse-off-strata` Theorem 5. **Quoted**, from `CORE-c4-t3` section 2 and
   the citing leaves; I did **not** open `c4-t3-s3-l1` directly. For a Q-irreducible invariant stratum
   `W` with `Her(W)`: `T3-BV(W) <=> H0(W) <=> ` the hit-or-escape dovetail is total on `D(W)`. This is
@@ -281,6 +288,10 @@ No `sorry` of any program in the tree is discharged. No old leaf and no `h-*`, `
   `um_universal_machine_in_flow`, `robust_scheme_incompleteness_input_N27`,
   `a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour`. None is replaced by cases.
   The first pass's separate `zariski_dense_rational_start_exists` is dropped: it is `¬h0_Mc` (P1).
+* 2026-12-17 (J-dup): the program now calls the three steps J3, J1, J2 of
+  `t3-necessary-semidecidability`. totum 0.6.0 `--sorries` still lists eleven gaps: the other
+  eight at their lines here, and these three at lines 108, 117 and 126 of that program. `@main`
+  prints one more line, `3 of them are those of t3-necessary-semidecidability, called here.`
 * `uv run ruff check` and `uv run ruff format --check` on the program: both pass.
 * Not run here (deferred to the final judge): `ruff`/`pytest` over the tree and `--sorries` on
   `general_theorem.totum.py`. This leaf edits no other program, so the general theorem's `sorry` list

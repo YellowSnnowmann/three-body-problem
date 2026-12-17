@@ -18,8 +18,9 @@ fundamental theorem of calculus along a chord. That removes the read-join to the
 leaf: its Taylor-remainder sorry leaves the dependency chain, replaced by the in-file
 sorry `calculus_segment_bounds`, which is the *same* elementary-analysis step (the
 FTC/Taylor integral remainder along the chord) applied here to the explicit derivative
-norms. Two named joins remain on the critical path of DR (`calculus_segment_bounds`,
-`leg_time_integral`); the H3 averaging remainder is a third component, quoted, whose
+norms. Since 2026-12-17 one named join remains on the critical path of DR,
+`calculus_segment_bounds`: `leg_time_integral` is shown in totum without integrals (section 5,
+join J-clock). The H3 averaging remainder is a third component, quoted, whose
 `compact_primitive_W` step is off the DR path (H3 also keeps the note-87 octupole
 constant, not re-derived here).
 
@@ -47,7 +48,11 @@ Joins that no program checks (all listed again where used):
    segment bound `|Y+sq| >= (1-theta)R` on `s in [-l2,l1]`. Elementary one-variable
    calculus; shown by hand in section 2.
 2. **`leg_time_integral`.** The Beta integral over one monotone leg. Elementary calculus;
-   shown by hand in section 5.
+   shown by hand in section 5. Since 2026-12-17 the program shows the time integral itself
+   (section 5); what is left is **J-clock**: `I` is the running integral of `R^-3` (it grows at
+   `R^-3` from 0 at the launch), the true `R, R', R''` on `[t0, tau]` are a motion of `lasts`
+   with `R'' = A`, `A R^2 <= -m_tot/2` (radial_acceleration_sign) and `R >= S`, and the four
+   theorems of section G speak of these same quantities.
 3. **`compact_primitive_W`.** `W` is `C^1` on `{eps<0, s != 0}` and `K` is compact, so
    `|W|, |D_u W|` are bounded on `K`. Standard; only H3 uses it.
 4. Kepler facts for the osculating ellipse with `eps < 0`: `|s|^2 = kappa a (1-e^2)`,
@@ -263,6 +268,24 @@ S^(-3/2)`. (checked: `beta_integral_split_arithmetic`; the bound itself is
 `leg_time_integral`, hand, a sorry only because totum has no integrals.) The exponent
 `3/2` here is sharp (`r2-g1-drift-true-exponent-sharp`).
 
+*Checked without integrals (2026-12-17).* totum 0.6.0 cannot take the integral to `x = 1`,
+where `(1-x)^(-1/2)` has no value. So the program shows the time integral directly, on both
+legs at once. Put `u = R' sqrt(R/m_tot)` and
+
+    P = 2 u / ( sqrt(m_tot) R^(3/2) sqrt(1 + u^2) ) = 2 R' / ( sqrt(m_tot) R sqrt(m_tot + R'^2 R) ).
+
+Along the motion, with `A = R''`,
+`P' = R^-3 [ (2/(1+u^2)^(3/2)) (A R^2/m_tot + u^2/2) - 3 u^2/sqrt(1+u^2) ]`. Where
+`A R^2 <= -m_tot/2` this is at most `-R^-3 (1 + 2u^2 + 3u^4)/(1+u^2)^(3/2) <= -R^-3`, as
+`(1 + 2u^2 + 3u^4)^2 >= (1 + u^2)^3`. So `I + P` never rises, `I' = R^-3`
+(`the_clock_integral_and_its_potential_never_rise`, a `lasts`). At the launch `I = 0` and
+`P <= 2/(sqrt(m_tot) S^(3/2))` for every launch speed (`a_launch_starts_below_the_top`); at any
+later time `P >= -2/(sqrt(m_tot) S^(3/2))` (`the_clock_potential_stays_above_minus_the_top`). So
+`int_{t0}^{tau} R^-3 dt <= 4 S^(-3/2)/sqrt(m_tot) <= c3 S^(-3/2)` for every good `tau`, on a
+returning or a final leg (`the_clock_integral_is_at_most_c3_S_to_the_minus_three_halves`). This
+needs only `R'' <= -m_tot/(2R^2)` and `R >= S`: no Beta integral, no change of variable, no
+end at the turn. The constant `4` is below the `18` of the two Beta legs, so `c3` stands.
+
 ## 6. The pair energy drift is `O(S^-3)` (D4)
 
 This is the step assembled here; `r2-g1-drift-pointwise-from-integrals` stops at
@@ -384,9 +407,16 @@ Not shown; named in the program:
 
 * **`calculus_segment_bounds`** (hand): FTC along the chord, giving items 1, 3, 4, 5 and
   `grad_q Psi* = T`. Elementary one-variable calculus; the only analysis behind the tidal
-  bounds.
-* **`leg_time_integral`** (hand): the Beta integral. Shown in section 5; arithmetic checked;
-  a sorry only because totum has no integrals.
+  bounds. *Tried in totum 0.6.0 on 2026-12-17, not closed.* The route is `mean_value` of
+  `e . F` along the chord (`along_segment`), with the operator bound of `DF` in its rate proof.
+  The first step is refused: for `e, q, z` in space,
+  `show(4 |e|^2 |q|^2 |z|^4 - (e.q |z|^2 - 3 (e.z)(z.q))^2 >= 0)` says "cannot show ... for
+  every case", also with its exact sum of squares `|e x v|^2 + 3 |e|^2 |z|^2 |z x q|^2`
+  (`v = q |z|^2 - 3 z (z.q)`, checked at random points) given in `using`, and even
+  `show(|e x v|^2 >= 0)` alone is refused (degree 8 in 9 unknowns). The scalar form in `c`
+  (`first_derivative_norm`) is checked; the step from vectors to `c` is what totum cannot take.
+* **`leg_time_integral`**: shown in the program since 2026-12-17, up to J-clock (section 5).
+  Before, the Beta integral by hand, a sorry only because totum had no such integral.
 * **`compact_primitive_W`** (hand): `W` is `C^1` on `{eps<0, s != 0}` and `K` is compact, so
   `|W|, |D_u W|` are bounded. Standard; only H3 rests on it.
 
@@ -415,6 +445,11 @@ anything about the next close encounter; that the inner pair stays in `K` beyond
   single radius for every trip. The re-entry margin is at least `3 j_*/4`.
 * It discharges the DR sorry of `s1-escape-and-return-endpoint-hypotheses`, with
   `gamma = 3/2` (not `5/2`), and its TAIL hypothesis for a final departure.
+* Wired 2026-12-17: `dr_uniform_in_B` is called by `DR_uniform_in_B` of
+  `b4-m1-margin-a2-margin-iff-bounded-diameter`, by `drift_over_excursion` of
+  `s1-escape-and-return-endpoint-hypotheses` and by `the_drift_input_DR` of
+  `b4-s1-excursions-parent-assembly`. Each lists its match (J-DR); the three DR steps of the tree
+  now rest on the one `sorry` `calculus_segment_bounds` here.
 * **What it does not do** (the remaining interface to A2 and a closed c1): the fresh launch
   margin `J >= j_*` at every launch, the uniform `a_lo, a_hi`, and a compact-phase floor.
   These are (O1) to (O4) of `r2-g1-drift-uniform-S-star` and belong to S2 and M1
@@ -432,7 +467,11 @@ anything about the next close encounter; that the inner pair stays in `K` beyond
     uv run totum --sorries three_bodies/leaves/b4-m1-margin-c1-drift-uniform-in-b.totum.py
     # -> lists exactly: calculus_segment_bounds, leg_time_integral, compact_primitive_W
 
-`dr_uniform_in_B` waits only on `calculus_segment_bounds` and `leg_time_integral`;
+2026-12-17, totum 0.6.0: `not finished (29 theorems; resting 1 on agreement, 6 on sorry, 19 on
+assumptions)`, about 10 s; `--sorries` lists `calculus_segment_bounds` and
+`compact_primitive_W`. `dr_uniform_in_B` waits only on `calculus_segment_bounds`; it no longer
+calls the Beta arithmetic, a numerical agreement. Before that date,
+`dr_uniform_in_B` waited only on `calculus_segment_bounds` and `leg_time_integral`;
 `compact_primitive_W` is reached only through `averaging_remainder_H3` (the H3 component).
 The program checks the derivative norms `1 + 3 c^2 <= 4` and `45 c^4 - 18 c^2 + 9 <= 36`
 and `C3^2 + 2c C3 C2 + C2^2 <= 16`; the tidal constants at `theta = 1/2`; the energy

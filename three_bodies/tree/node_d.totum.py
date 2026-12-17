@@ -481,10 +481,12 @@ def leaf_b4_t_termination_finite_validation_dovetail():
 
     Leaf of T2, the dovetailed semidecision. Proof:
     [b4-t-termination-finite-validation-dovetail.md](../leaves/b4-t-termination-finite-validation-dovetail.md).
-    This calls `soundness_of_a_verifier_is_the_t1_obligation` of its program, which together rest
-    on all 1 named `sorry`s that the program lists.
+    This calls `soundness_of_a_verifier_is_the_t1_obligation` of its program (H_S), which has no
+    `sorry` of its own: H_S is T1's claim, so it calls the theorems of T1's four leaves and rests
+    on their 6 named `sorry`s, the same steps as under node T1.
 
-    Joined by reading: that the called theorems state what T2 takes from this leaf.
+    Joined by reading: that the called theorems state what T2 takes from this leaf, and the
+    program's J-T1 (H_S is T1's claim for the verifiers of its list).
     """
     return _b4_t_termination_fvd.soundness_of_a_verifier_is_the_t1_obligation()
 
@@ -494,9 +496,9 @@ def leaf_t2_dovetail_semidecision():
     """T2: the dovetailed search is a semi-decision.
 
     Leaf of T2. Proof: [t2-dovetail-semidecision.md](../leaves/t2-dovetail-semidecision.md). This
-    calls `soundness_of_a_verifier_and_exclusivity_of_the_answers` of its program, which rests on
-    one named `sorry`, H_S of b4-t-termination-finite-validation-dovetail (the same step as in
-    that leaf), and takes H_X from that program's theorem
+    calls `soundness_of_a_verifier_and_exclusivity_of_the_answers` of its program, which takes
+    H_S from b4-t-termination-finite-validation-dovetail (the same step as in that leaf, which
+    rests on the 6 named `sorry`s of T1's leaves) and H_X from that program's theorem
     `the_three_kinds_are_pairwise_disjoint_and_cover`.
 
     Joined by reading: that the called theorems state what T2 takes from this leaf.
@@ -569,9 +571,12 @@ def leaf_b4_t_termination_coverage():
     `vx_is_computable_from_the_start`, `no_certificate_outside_kepler_homographic_sitnikov`,
     `um_universal_machine_in_flow`, `robust_scheme_incompleteness_input_N27`,
     `a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour` of its program, which
-    together rest on all 11 named `sorry`s that the program lists.
+    together rest on all 11 named `sorry`s that the program lists: 8 of its own, and the 3 of
+    t3-necessary-semidecidability that `chazy_trichotomy_on_X`, `flow_computable_on_X` and
+    `escape_two_quantifiers` call (the same steps as in that leaf, so each is listed once).
 
-    Joined by reading: that the called theorems state what T3 takes from this leaf.
+    Joined by reading: that the called theorems state what T3 takes from this leaf, and the
+    program's J-dup (the three steps taken from t3-necessary-semidecidability state the same).
     """
     return (
         _b4_t_termination_c.chazy_trichotomy_on_X()

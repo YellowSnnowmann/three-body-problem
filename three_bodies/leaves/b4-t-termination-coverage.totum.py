@@ -35,6 +35,13 @@ from totum import *
 #       blocked. The specific claims of notes 5/27 (unread) are untouched.
 #
 # JOINS BY READING (no program checks them):
+#   J-dup (2026-12-17). J3, J1 and J2 below are the same three steps as the
+#         theorems chazy_trichotomy_on_X, flow_computable_on_X and
+#         escape_two_quantifiers of t3-necessary-semidecidability: the same promise
+#         set X (E < 0, no hit at any t >= 0, no escape with positive limit speed),
+#         the same kinds B, P, O, the same hypotheses and conclusions (both .md
+#         files, section 1 and the joins). This program calls those theorems, so
+#         each step is listed once.
 #   J3. Chazy trichotomy X = B u P u O (hypothesis; r2-g9-t3-chazy-partition).
 #   J5. "exists w V(x,w), V decidable" = "a program halts on x" (textbook).
 #   J1. flow computability on X (t3-necessary-semidecidability section 3).
@@ -56,6 +63,9 @@ from totum import *
 # c4-t3-s1-l3, totum docs/specs/language.md. QUOTED, not read: Herman (ICM
 # 1998), Julliard-Tosel, Bruns, Pila-Wilkie, Chazy, Moore, Smith, GMPS. Nothing
 # rests on an unread source; every dynamic or arithmetic input is a named sorry.
+
+# J1, J2 and J3 are the open steps of this leaf's sibling (J-dup above).
+_t3 = use("t3-necessary-semidecidability")
 
 KINDS = ("B", "P", "O")
 
@@ -160,16 +170,17 @@ def input_size_does_not_determine_a_fixed_rule_s_behaviour():
 
 # ---------------------------------------------------------------------------
 # Named gaps. Each is a dynamic, arithmetic or textbook input. None is a finite
-# combinatorial fact, so no finite model carries it.
+# combinatorial fact, so no finite model carries it. The first, third and fourth
+# are taken from t3-necessary-semidecidability (J-dup); the other 8 are here.
 # ---------------------------------------------------------------------------
 
 
 @theorem
 def chazy_trichotomy_on_X():
-    """X = B u P u O, disjoint (hypothesis J3)."""
-    return sorry(
-        "chazy_trichotomy_on_X: Chazy classification for E < 0, no hit, no positive-speed escape"
-    )
+    """X = B u P u O, disjoint (hypothesis J3): the Chazy classification for E < 0, no hit, no
+    positive-speed escape. The same step as `chazy_trichotomy_on_X` of
+    t3-necessary-semidecidability (J-dup), so it is taken from there and listed once."""
+    return _t3.chazy_trichotomy_on_X()
 
 
 @theorem
@@ -180,16 +191,16 @@ def witness_search_is_semidecision():
 
 @theorem
 def flow_computable_on_X():
-    """The orbit size at a rational time is a computable real, uniformly in the start (J1)."""
-    return sorry(
-        "flow_computable_on_X: validated integration on X; open (t3-necessary-semidecidability)"
-    )
+    """The orbit size at a rational time is a computable real, uniformly in the start (J1). The
+    same step as `flow_computable_on_X` of t3-necessary-semidecidability (J-dup)."""
+    return _t3.flow_computable_on_X()
 
 
 @theorem
 def escape_two_quantifiers():
-    """For E<0, one body escapes iff a pair and a T have r<=a, R>=b for all t>=T (J2)."""
-    return sorry("escape_two_quantifiers: note 5 section 4, constants not re-derived")
+    """For E<0, one body escapes iff a pair and a T have r<=a, R>=b for all t>=T (J2). The same
+    step as `escape_two_quantifiers` of t3-necessary-semidecidability (J-dup)."""
+    return _t3.escape_two_quantifiers()
 
 
 @theorem
@@ -249,6 +260,7 @@ def a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour():
 #         finite_bit_strings_inject_into_dyadic_rationals
 #         input_size_does_not_determine_a_fixed_rule_s_behaviour
 #     11 named gaps stand for the dynamic, arithmetic and textbook inputs.
+#     3 of them are those of t3-necessary-semidecidability, called here.
 @main
 def report():
     proved = [
@@ -260,3 +272,4 @@ def report():
     for name in proved:
         print(f"    {name}")
     print("11 named gaps stand for the dynamic, arithmetic and textbook inputs.")
+    print("3 of them are those of t3-necessary-semidecidability, called here.")

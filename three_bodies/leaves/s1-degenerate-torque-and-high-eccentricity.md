@@ -43,7 +43,8 @@ Hand joins (no program checks them):
 
 Program: `s1-degenerate-torque-and-high-eccentricity.totum.py`. `uv run totum` says: not
 finished, 8 theorems, 3 resting on sorry. `--sorries` lists three, named in part 6. No float
-run was made.
+run was made. 2026-12-17, totum 0.6.0: `not finished (9 theorems; resting 3 on sorry, 2 on
+assumptions)`, about 3 s; still three named sorries, the first narrowed (part 6).
 
 ## 1. The statement, taken apart
 
@@ -78,6 +79,16 @@ identity at sample data). The integral part of `B_k` does not depend on `d`. So
 in `w` plus a strictly decreasing term). Hence it crosses `0` at one `d`, and all `d`
 near it are undecided at order `k`. The same data, with `d` rational, give exact rational
 launches. QED, modulo J4 and the continuity of the min.
+
+**A missing step, found 2026-12-17.** "Hence it crosses `0`" needs more than continuity and a
+strict fall: `min B_k = J0 + c_k` has to change sign on the admitted range of `d`. The program
+now shows, for all data, that `J0` falls strictly on `[0, a]` from `J0(0) = |s0|^2 > 0` through
+`J0(p) = 0` to `J0(a) = -kappa a e0^2` (`J0_falls_strictly_as_the_floor_rises`). So the sign
+changes if `-|s0|^2 < c_k < kappa a e0^2`: for `S` large, as `c_k = O(S^(-3/2))` (note 87, read),
+when `e0` is bounded below, as in note 87's admitted set (`e0 >= 1/10`). It can fail as
+`e0 -> 0`: then `J0 >= 0` on `[0, a]` and a `c_k > 0` leaves no zero. Also `c_k` is free of `d`
+only below order `S^-3`, since the term `kappa d^2 (1/a - 1/a0)` of `J` depends on `d`; it is
+`O(S^-3)` and does not change the conclusion. The sign change is now part of the named sorry.
 
 So no finite order removes the band. The most any expansion can give is a **three-valued
 verdict** (clear, hit, undecided) with an undecided set of width about `S^(-(k+1)/2)` in
@@ -198,7 +209,9 @@ The smaller statements that remain, each precise:
 ## 6. Named sorries (as listed by `--sorries`)
 
 1. `the_band_cannot_be_closed_by_any_finite_order_of_the_same_expansion`: continuity of
-   `min B_k` in `d` and strict monotonicity (J4 above). Elementary but not shown.
+   `min B_k` in `d` (J4 above), and the change of sign of `min B_k` on the admitted range of `d`
+   (part 2). Elementary but not shown. Since 2026-12-17 the strict fall of `J0` in `d` is shown
+   (`J0_falls_strictly_as_the_floor_rises`) and is no longer in this step.
 2. `the_next_order_coefficient_of_J_at_S_to_the_minus_five_halves_with_a_remainder_of_order_S_to_the_minus_three`:
    item (a) above.
 3. `the_equality_J_equals_zero_for_exact_rational_data_is_decided`: item (c) above.

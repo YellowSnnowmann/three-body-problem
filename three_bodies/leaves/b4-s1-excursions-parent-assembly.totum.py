@@ -9,9 +9,12 @@ What this program checks: scalar algebra only (totum has no vectors or integrals
 step below is a real-arithmetic fact about the symbols. The joins (Newton's equations in
 Jacobi variables, the corrected d<=a pericentre identity as a vector statement, the DR
 one-excursion drift, the ODE continuation, the tidal theorem, the Beta integral) are hand
-proofs in the .md and in the leaves it cites. There is NO `sorry` in this program: the two
+proofs in the .md and in the leaves it cites. `admitted_launch_assembly` has no `sorry`: the two
 unproved inputs of the parent (DR the one-excursion drift, and the grazing band GRAZE) enter
 only through the hypotheses of the theorems below, so the assembly is a proven implication.
+Since 2026-12-17 the two inputs are named at the end, for the tree: `the_drift_input_DR` calls
+`dr_uniform_in_B` of b4-m1-margin-c1-drift-uniform-in-b (J-DR), and `the_grazing_band_input` is
+this program's one named `sorry`.
 
 Symbols
   kappa = m1 + m2, m3 the far body; d > 0 the floor; a(t) the osculating pair semi-axis,
@@ -21,6 +24,10 @@ Symbols
   R = |Y| the far distance, S the section radius; r = |q| the pair distance.
 
 Joins (no program checks them; the .md lists them with sources):
+  J-DR     (2026-12-17) c1's `dr_uniform_in_B` is the (DR) of section 2 of the .md: the same
+           launch (A0), (A1) and S >= S* of (A3); its conclusion gives da = C_a S^-3 and
+           ds = C_s S^(-3/2), free of the turn radius B. Its constants depend on the three
+           masses, not on kappa alone. It needs no NOHIT. c1's own joins are relied on.
   J-set    Newton in Jacobi variables q'' = -kappa q/r^3 + T, Y'' + m_tot N/R^2 = U; and
            E = E_pair + (m_tot/2)|Y'|^2 - m_k[m_i/d_i + m_j/d_j].
   J-kepler r lies on its osculating ellipse: r >= p, r <= Q, |s|^2 = kappa a(1-e^2).
@@ -31,6 +38,9 @@ Joins (no program checks them; the .md lists them with sources):
 """
 
 from totum import *
+
+# DR, the one-excursion drift (J-DR).
+_c1 = use("b4-m1-margin-c1-drift-uniform-in-b")
 
 # ---------------------------------------------------------------- symbols
 _kappa = unknown("kappa equals m1 plus m2")
@@ -341,4 +351,28 @@ def admitted_launch_assembly():
         and band_has_no_strict_margin()
         and final_leg_positive_clearance()
         and equality_case_has_no_strict_margin()
+    )
+
+
+# ---------------------------------------------------------------- the two inputs, for the tree
+
+
+@theorem
+def the_drift_input_DR():
+    """(DR) of section 2 of the .md: for an admitted launch, (A0), (A1) and S >= S*, there are
+    da, ds >= 0, not depending on the turn radius B, with |a(t) - a(t0)| <= da and
+    | |s|(t) - |s|(t0) | <= ds on the whole excursion. It is `dr_uniform_in_B` of
+    b4-m1-margin-c1-drift-uniform-in-b, at exponent 3/2 (J-DR)."""
+    return _c1.dr_uniform_in_B()
+
+
+@theorem
+def the_grazing_band_input():
+    """GRAZE: the launches in the band j_l <= Loss(S) of section 6 of the .md, where the
+    one-excursion test gives no strict floor. Open; section 6 hands it to node M."""
+    return sorry(
+        "b4-s1-excursions-parent-assembly: the grazing launch band outside the spin margin "
+        "(j_l <= Loss(S), section 6), which enters the assembly as an assumption; section 6 reads "
+        "it as grazing_launch_band_outside_the_spin_margin of "
+        "s1-compact-launch-set-interval-validation"
     )

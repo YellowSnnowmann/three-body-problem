@@ -3,8 +3,11 @@
 Serves node S1 of `LEAF_B.md`. Kind: reduction.
 
 **Status: proved-conditional.** The hand-over is proved from one named hypothesis, DR (the
-drift lemma). DR is not in the repo. It is a named sorry in the chem file. The statement as
-given is also corrected in four places (section 6).
+drift lemma). DR was not in the repo when this was written, and was a named sorry. Since
+2026-12-17 the program takes DR from `dr_uniform_in_B` of
+[b4-m1-margin-c1-drift-uniform-in-b](b4-m1-margin-c1-drift-uniform-in-b.md), with `gamma = 3/2`
+(join J-DR), which rests on that leaf's one named sorry `calculus_segment_bounds`. The statement
+as given is also corrected in four places (section 6).
 
 ## Joins made by reading, and sources
 
@@ -19,6 +22,15 @@ given is also corrected in four places (section 6).
 
 Joins that no program checks:
 
+0. **J-DR (2026-12-17).** c1's `dr_uniform_in_B` states DR below. For `S >= S*` and a launch
+   (`R = S`, `R' >= 0`, the pair nearest) it gives, up to the first return,
+   `|a(t) - a(t0)| <= C_a S^-3` and `| |s|(t) - |s|(t0) | <= C_s S^-3/2`, constants free of the
+   turn radius `B`: DR with `gamma = 3/2`. Its launch hypotheses follow from an admitted launch
+   (section 3): `a(t0)` in `[a_lo+da, a_hi-da]`; `e(t0) <= 1 - eta` with
+   `eta = 1 - sqrt(1 - d/a_hi)`, as `J >= 0` and `d <= a <= a_hi` give `1 - e^2 >= d/a`
+   (`eccentricity_cap_from_J`); `|h(t0)| <= h_max` from the conserved angular momentum (c1,
+   section 3); and `S >= S*`, the section radius chosen once (section 6, item 4). c1 needs no
+   NOHIT. c1's own joins are relied on.
 1. For the osculating ellipse of the pair at time t: `r(t) >= a(1-e)` and `|s|^2 = kappa a (1-e^2)`.
    Textbook Kepler. The position lies on its own osculating ellipse. Not looked up.
 2. The chem file works with scalars. The step from vectors to magnitudes of `s` is by hand.
@@ -36,6 +48,9 @@ Joins that no program checks:
 Program: `three_bodies/leaves/s1-escape-and-return-endpoint-hypotheses.totum.py`.
 `uv run totum` on it: "not finished", 14 theorems, 2 resting on sorry. `--sorries`: one,
 `drift_over_excursion`. The other 13 theorems rest only on assumptions (their `given`s).
+2026-12-17, totum 0.6.0: `not finished (14 theorems; resting 2 on sorry, 14 on assumptions)`,
+about 24 s with c1 loaded; `--sorries` lists one, c1's `calculus_segment_bounds`, waiting for
+`drift_over_excursion` and `s1_hands_over_margin`.
 
 ## 1. There is no drift lemma yet
 
@@ -162,7 +177,8 @@ gap-from-margin step.
 
 Left, as sublemmas:
 
-* **DR**, uniform in B, with an exponent. Named sorry `drift_over_excursion`.
+* **DR**, uniform in B, with an exponent. Named sorry `drift_over_excursion` until 2026-12-17;
+  now c1's theorem (J-DR), open only through c1's `calculus_segment_bounds`.
 * **TAIL** for the final leg (integrability from the escape speed hypotheses of P1).
 * **S2 delivers a uniform launch margin `j_*`, `a_lo`, `a_hi`** (not in this lemma).
 * The equality case `J_infty = 0` (P2, P3).

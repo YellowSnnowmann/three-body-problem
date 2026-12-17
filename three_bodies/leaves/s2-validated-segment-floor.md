@@ -2,7 +2,8 @@
 
 Serves node S2 of `LEAF_B.md`, kind computation.
 Status: **proved-conditional** (adversarial check: sound-with-fixes; the
-regularised form for the spatial case is not written, only Form 1 covers 3D).
+regularised form for the spatial case was not written, only Form 1 covered 3D; since
+2026-12-17 Part G writes and checks it).
 The algebra of the regularised system is checked
 by `s2-validated-segment-floor.totum.py`. The convergence argument is a hand proof.
 
@@ -13,9 +14,15 @@ by `s2-validated-segment-floor.totum.py`. The convergence argument is a hand pro
   Textbook, not read here.
 - Hand join: Picard-Lindelof a priori enclosure, Lagrange remainder of Taylor
   series, mean value form of an interval extension, Gronwall. Textbook, not read here.
+- Hand join **J-KS** (2026-12-17), for Part G: a rate in t is the KS rate over r (dt/ds = r > 0);
+  the four constraints stay 0 from a start where they are 0 (their rates are 0, or a multiple
+  of themselves), and sg_i > 0 by continuity, so sg_i = 1/rho_i; then P = m3 (B - A) is the
+  tide and -(M/kappa)(m1 A + m2 B) is Y'' by the two Jacobi identities (one component, the same
+  in each); L(u) is the KS matrix of `p1-certified-prefix`, row by row, so its lift of a start
+  applies; no fixed point and monotone time as in Part F.
 - Hand join: Levi-Civita (planar) and Kustaanheimo-Stiefel (spatial) regularisation.
   Textbook, not read here. The planar equations are derived below and checked by the
-  program. The spatial case is stated only, see Part G.
+  program. The spatial system is written and checked in Part G (since 2026-12-17).
 - Hand join: the crossing function f (from `s2-transversal-exit-section.md`) is
   analytic near T* with f' > 0 there. That note was read. Its hypotheses H-lab and
   H-simple are inherited, not checked.
@@ -349,10 +356,34 @@ relation (an antisymmetric bilinear form in u and u' set to 0, for example
 u4 u1' - u3 u2' + u2 u3' - u1 u4' = 0; the sign pattern depends on the chosen map
 and is not checked here; sum of u_i u_i' is not it). The same method gives a polynomial
 field, no fixed points where |u|^2 = r_12 >= m, and monotone t. The explicit system
-is not written here and not checked. It is a named sorry in the program,
-`spatial_ks_equations_with_third_body`, and is listed by `--sorries`. The Form 1 proof covers the spatial claim
-completely, so this does not weaken the lemma, it only leaves the optional
+is not written here and not checked. It was a named sorry in the program,
+`spatial_ks_equations_with_third_body`. The Form 1 proof covers the spatial claim
+completely, so this did not weaken the lemma, it only left the optional
 regularised form for 3D unwritten.
+
+**Written and checked (2026-12-17).** State `u, w` in R^4, `h`, `Y, V` in R^3, `t`, `sigma1`,
+`sigma2`; KS time `s`, `x = L(u) u`, `r = |u|^2`, `a = m2/kappa`, `b = m1/kappa`:
+
+    u'   = w
+    w'   = (h/2) u + (r/2) L(u)^T P
+    h'   = 2 (L(u) w) . P
+    Y'   = r V
+    V'   = - (M/kappa) r (m1 A + m2 B)
+    t'   = r
+    sigma_i' = - sigma_i^3 d_i . d_i',   d1 = Y + a x,  d2 = Y - b x
+
+with `A = d1 sigma1^3`, `B = d2 sigma2^3`, `P = m3 (B - A)`, and `P` written with a fourth entry
+0. In KS time `x' = 2 L(u) w`, so `d1' = r V + 2a L(u) w`, `d2' = r V - 2b L(u) w`. The program
+checks, for every state: `L(u) u` has fourth entry 0 and `d1, d2` move as written
+(`the_spatial_ks_pair_lands_in_space_and_the_far_gaps_move_as_written`); `ell' = 0`, `c0' = 0`
+(`c0 = h r - 2|w|^2 + kappa`), `c_i' = -2 sigma_i^2 (d_i . d_i') c_i` (`c_i = sigma_i^2 |d_i|^2 - 1`)
+(`the_four_constraints_are_kept_with_the_third_body`); and, off a collision, in physical time,
+`x'' = -kappa x/r^3 + P + (c0 x + 4 ell L(u) J w)/r^3`, `Y' = V`,
+`Y'' = -(M/kappa)(m1 A + m2 B)`, `t' = r`
+(`the_spatial_ks_system_is_newton_for_the_pair_and_the_far_body`). With the KS identities and
+the lift of a start of `p1-certified-prefix`, reused, and the two Jacobi identities at the top,
+this is `spatial_ks_equations_with_third_body`, joined by reading J-KS. The field has no
+division but by the constant `kappa`.
 
 ## What is proved and what is not
 
@@ -365,16 +396,19 @@ Proved, as hand proof with textbook joins (C1)-(C3), Gronwall:
 Checked by the program (exact polynomial identities, planar, one component for Jacobi):
 - Jacobi form of the pair and far-body accelerations;
 - the regularised second derivative is the original one when c0 = 0;
-- c0 is conserved; the inverse-distance constraint is conserved.
+- c0 is conserved; the inverse-distance constraint is conserved;
+- (2026-12-17) the spatial KS system with the third body: its constraints are kept and it is
+  Newton for the pair and the far body (Part G).
 
 Hand proof: no fixed point, monotone time (Part F), all because
 dt/dtau = |w|^2 >= m > d.
 
 Not shown, named sorries (`--sorries`):
 - `validated_enclosure_width_tends_to_zero` (the Gronwall estimate, Part E);
-- `exit_time_enclosure_by_interval_newton` (Part D);
-- `spatial_ks_equations_with_third_body` (the Form 2 spatial system; the Form 1
-  proof covers 3D without it, but the task asked for regularised equations).
+- `exit_time_enclosure_by_interval_newton` (Part D).
+- `spatial_ks_equations_with_third_body` (the Form 2 spatial system) was the third until
+  2026-12-17; it is shown in Part G, up to J-KS. totum 0.6.0: `not finished (13 theorems;
+  resting 2 on sorry, 3 on assumptions)`, about 1.5 s.
 
 Does not follow, and is not claimed:
 - a bound on N, or the cost, as a function of the data. The proof is existence of

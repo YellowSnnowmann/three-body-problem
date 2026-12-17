@@ -267,10 +267,12 @@ def leaf_s1_escape_and_return_endpoint_hypotheses():
 
     Leaf of S1. Proof:
     [s1-escape-and-return-endpoint-hypotheses.md](../leaves/s1-escape-and-return-endpoint-hypotheses.md).
-    This calls `s1_hands_over_margin` of its program, which together rest on all 1 named `sorry`s
-    that the program lists.
+    This calls `s1_hands_over_margin` of its program, which rests on the 1 named `sorry` that the
+    program lists: since 2026-12-17 its DR, `drift_over_excursion`, calls `dr_uniform_in_B` of
+    b4-m1-margin-c1-drift-uniform-in-b, and that `sorry` is c1's `calculus_segment_bounds`.
 
-    Joined by reading: that the called theorems state what S1 takes from this leaf.
+    Joined by reading: that the called theorems state what S1 takes from this leaf, and the
+    program's J-DR (c1's theorem is the DR of the hand-over, gamma = 3/2).
     """
     return _s1_escape_and_reh.s1_hands_over_margin()
 
@@ -298,7 +300,9 @@ def leaf_s1_degenerate_torque_and_high_eccentricity():
     This calls `the_band_cannot_be_closed_by_any_finite_order_of_the_same_expansion`,
     `the_next_order_coefficient_of_J_at_S_to_the_minus_five_halves_with_a_remainder_of_order_S_to_the_minus_three`,
     `the_equality_J_equals_zero_for_exact_rational_data_is_decided` of its program, which
-    together rest on all 3 named `sorry`s that the program lists.
+    together rest on all 3 named `sorry`s that the program lists. Since 2026-12-17 the first
+    is split: the strict fall of J0 in d is shown, and the sorry keeps the continuity of
+    min B_k in d and names the change of sign that its intermediate value step needs.
 
     Joined by reading: that the called theorems state what S1 takes from this leaf.
     """
@@ -314,9 +318,10 @@ def leaf_b4_s1_excursions_parent_assembly():
     """b4-s1-excursions-parent-assembly: the S1 parent theorem for one admitted launch.
 
     Leaf of S1, the S1 parent theorem for one admitted launch. Proof:
-    [b4-s1-excursions-parent-assembly.md](../leaves/b4-s1-excursions-parent-assembly.md). Its
-    program lists no `sorry`; this calls `admitted_launch_assembly`. What it leaves open is in
-    its .md, as joins by reading or as a sibling open leaf.
+    [b4-s1-excursions-parent-assembly.md](../leaves/b4-s1-excursions-parent-assembly.md). This
+    calls `admitted_launch_assembly`, which rests on no `sorry`: DR and the grazing band enter it
+    as hypotheses, and are the next leaf. What else it leaves open is in its .md, as joins by
+    reading.
 
     Joined by reading: that the called theorems state what S1 takes from this leaf.
     """
@@ -326,18 +331,22 @@ def leaf_b4_s1_excursions_parent_assembly():
 @theorem
 def leaf_b4_s1_excursions_parent_assembly_assumed_inputs():
     """b4-s1-excursions-parent-assembly, open: DR, the one-excursion drift, uniform in the launch
-    radius (a hand proof at exponent 3/2 is conditional on joins J1 to J5), and the grazing
-    launch band outside the spin margin.
+    radius, and the grazing launch band outside the spin margin; both enter the assembly as
+    assumptions.
 
     Leaf of S1. Source:
-    [b4-s1-excursions-parent-assembly.md](../leaves/b4-s1-excursions-parent-assembly.md). It
-    returns one `sorry` that names the open step in full. To close it, prove it here or in a leaf
-    program and call that instead. To split it, make this a node that calls new leaves.
+    [b4-s1-excursions-parent-assembly.md](../leaves/b4-s1-excursions-parent-assembly.md). This
+    calls `the_drift_input_DR`, `the_grazing_band_input` of its program (until 2026-12-17 it
+    returned one `sorry` for both). DR is `dr_uniform_in_B` of
+    b4-m1-margin-c1-drift-uniform-in-b, a hand proof at exponent 3/2 with its scalar steps and
+    its clock integral checked, which rests on 1 named `sorry` of that program,
+    `calculus_segment_bounds`. The band is the 1 named `sorry` of this leaf's program.
+
+    Joined by reading: that the called theorems state what S1 takes from this leaf, and the
+    program's J-DR (c1's theorem is the (DR) of the assembly).
     """
-    return sorry(
-        "b4-s1-excursions-parent-assembly: DR, the one-excursion drift, uniform in the launch "
-        "radius (a hand proof at exponent 3/2 is conditional on joins J1 to J5), and the "
-        "grazing launch band outside the spin margin; both enter the assembly as assumptions"
+    return (
+        _b4_s1_excursions_pa.the_drift_input_DR() and _b4_s1_excursions_pa.the_grazing_band_input()
     )
 
 
@@ -422,9 +431,11 @@ def leaf_s2_validated_segment_floor():
     Leaf of S2. Proof: [s2-validated-segment-floor.md](../leaves/s2-validated-segment-floor.md).
     This calls `validated_enclosure_width_tends_to_zero`,
     `exit_time_enclosure_by_interval_newton`, `spatial_ks_equations_with_third_body` of its
-    program, which together rest on all 3 named `sorry`s that the program lists.
+    program, which together rest on all 2 named `sorry`s that the program lists: the third,
+    the spatial KS system with the third body, is shown since 2026-12-17.
 
-    Joined by reading: that the called theorems state what S2 takes from this leaf.
+    Joined by reading: that the called theorems state what S2 takes from this leaf, and the
+    program's J-KS (physical time, the constraints at the start, the Jacobi form, p1's lift).
     """
     return (
         _s2_validated_segment_f.validated_enclosure_width_tends_to_zero()
