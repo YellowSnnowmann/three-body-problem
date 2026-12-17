@@ -25,7 +25,13 @@ it rests on.
 Joins that no program checks:
 
 * **J1.** H3 (H31 to H33) puts every node of the safe prefix in the weighted neighbourhood, A1.
-  This is not proved here. It is the interface owed.
+  This is not proved here. It is the interface owed. Since 2026-12-17 the program calls, for it,
+  `traverse_stays_in_the_neighbourhood` of [leaf h5](h5-hyperbolic-max-step.md) (its J2, a sorry
+  there), so one named step stands for both leaves. **J1' (read):** it is the same output of H3,
+  for the same nodes (h5's traverse is the long safe crossing, our safe prefix) and the same
+  weighted maximum norm of the displacement from z_*(t_j) (note 184 section 3), with h5's r0 our
+  rho. A1 takes rho <= 1, and p^M < rho holds for p small. Section 5 below asks the weight
+  w = 24 b_sf / a, so H3 must give the neighbourhood in that norm, for both leaves.
 * **J2.** The form and sizes of A2 to A5 follow from note 184 section 3 (read, not rederived).
   The ones that need a check by their authors are the **cross coupling product** between fast and
   slow blocks in A4, and the bound |d| <= 2 on unstable rows in A3.
@@ -222,7 +228,8 @@ with the budget a/24 shrinking to a/(12 D_max) per term.
   left block" suffices only together with a small upper right block.
 * **No claim about the size of kappa, M, N.** They are those of note 184 section 3.
 
-`--sorries` lists two named joins (J1, J2) and nothing else (J3 is checked, section 8).
+`--sorries` lists two named joins (J1, J2) and nothing else (J3 is checked, section 8). Since
+2026-12-17 the place listed for J1 is leaf h5's step `traverse_stays_in_the_neighbourhood` (J1').
 
 ## 7. What the exp/log and taylor-mvt features check at ba63d6b4
 
@@ -289,4 +296,6 @@ is changed.
   `r(x, .)` along the segment, `g` its rate and `M = L |v - v'|` (J3 above), at `t = 1` this is
   `|r(x, v) - r(x, v')| <= L |v - v'|`. B2 of section 5 is this for its `N`, with `v' = 0`.
 
-So the program's sorries are J1 and J2. Sections 6 and 7 are kept as they were written.
+So the program's sorries are J1 and J2. Sections 6 and 7 are kept as they were written. Since
+2026-12-17 J1 is leaf h5's sorry `traverse_stays_in_the_neighbourhood`, which the program calls
+(J1' in the list of joins), and J2 is the program's one sorry of its own.

@@ -66,6 +66,17 @@ version used it without saying so) `|d_t R| <= C_R / p^3` (so `|d_T R| <= C_R p^
 - **C2 (the crossing).** The real segment has `t_0 >= 4.9 d` and
   `t_n <= 2.1 d` (or the reverse order). This is the hypothesis of a
   traverse: the safe orbit goes from near 5d to near 2d.
+- **V1 to V4 (since 2026-12-17).** How the mean value form of the w map
+  is read from the checked mean value inequality: section 3.
+- **V5 (since 2026-12-17).** The separation step of section 5 is the step
+  `the_circle_separates_the_two_ends_of_the_extended_cylinder` of
+  [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md),
+  which the program calls: an end-preserving homeomorphism of the cylinder
+  that keeps an essential circle maps each side to itself ("preserves the
+  ends" means the same there). Read only for a circle that is a graph, as
+  h5's is, it still covers ours: the circle of C1 is h43's graph
+  r = psi(lambda), and R is strictly monotone in t at each lambda, so it is
+  a graph T = c(lambda) of a continuous function.
 
 The leaf h43-herman-hypotheses-and-separation is now in this checkout
 (its own status line says proved, conditional on named joins; Herman's
@@ -78,9 +89,11 @@ upper bound on d_t R; that is a join by reading.
 - Note 184 sections 3 to 5: read in this worktree.
 - Lazzarini, Marco, Sauzin and Herman's theorem: only through C1. **Not
   read here.**
-- Textbook facts used: the mean value inequality, and the Jordan
-  separation of a cylinder by an essential simple closed curve (named
-  sorry in the program). No outside text was opened for them.
+- Textbook facts used: the mean value inequality (checked since
+  2026-12-17, by `lasts` in leaf h44-tube-entry-growth), and the Jordan
+  separation of a cylinder by an essential simple closed curve (a named
+  sorry, since 2026-12-17 the same step of leaf
+  h5-graph-crossing-contradiction, V5). No outside text was opened for them.
 
 ## Theorem
 
@@ -157,9 +170,21 @@ The error term needs no derivative of h beyond the first. Row inequalities:
 `D` is diagonal, so for the unstable entry i with the largest `|w_i|`,
 `|w_{j+1,i}| >= (1+a) |w_i| - b m_j`; for any stable entry
 `|w_{j+1,i}| <= (1-a)|w_i| + b m_j`. These are the rows of Claim A.
-(Totum names this mean value step as a sorry:
-`mean_value_form_of_the_w_map`. It is the calculus above; it is not a
-checked theorem.)
+(Checked since 2026-12-17: `mean_value_form_of_the_w_map` calls the
+mean value inequality `a_component_with_a_bounded_rate_moves_at_most_the_bound`
+of [h44-tube-entry-growth](h44-tube-entry-growth.md) (`lasts`: if
+`z' = g` with `|g| <= M` at every s, then `|z(s) - z(0)| <= M s`), and
+three scalar theorems: `|dPsi - D| <= c p^12 + p^M c p^9 <= 2 c p^9`, and
+the unstable and the stable row. Read with V1 to V4: (V1) for
+`0 <= s <= 1`, `h + s w = (1 - s) h + s y_j` is in |y| <= 1 (the ball is
+convex), so S2 holds on the segment; (V2) `z(s) = Psi_i(s w) - s D_i w_i`
+has the rate `((dPsi(s w) - D) w)_i` (chain rule); (V3) that rate is at
+most `|dPsi - D| |w|`, and `|dPsi - D| <= |d_y r| + |Dh| |d_y F|`;
+(V4) `z(0) = Psi_i(0) = 0` by S3 and `z(1) = w_{j+1,i} - D_i w_{j,i}`. So
+`|w_{j+1,i} - D_i w_{j,i}| <= b m_j`. With `|D_i| >= 1/(1 - a) >= 1 + a`
+or `|D_i| <= 1 - a` this gives the rows. In matrix form,
+`w_{j+1} = (D + E_j) w_j` with `E_j = e sgn(w_{j,k}) e_k^T / m_j`,
+`e = w_{j+1} - D w_j`, k an entry of largest size.)
 
 *What changed from note 184.* The note has "w' = D w + O(p^9)|w|, since
 the constant term cancels, but only C^5 is available". The cancellation is
@@ -263,7 +288,8 @@ with `f(C) = C`, and by S4 it moves each end into itself. A homeomorphism
 that keeps an essential simple closed curve and both ends maps each of the
 two components of the complement onto itself. (Plane topology. Totum
 names it as the sorry `an_invariant_essential_circle_in_the_strip_
-separates_the_ends`. Proof: f maps components to components since
+separates_the_ends`, which since 2026-12-17 calls the same step of leaf
+h5-graph-crossing-contradiction, V5. Proof: f maps components to components since
 `f(C) = C`; the component of the + end contains a neighbourhood of that
 end, which f maps into a neighbourhood of that end, so the image meets the
 same component, and components are equal or disjoint; the same for f^-1.)
@@ -306,8 +332,10 @@ Nothing of H44 beyond the following is hand-joined here.
    coupling terms that need the weights of note 184 section 3.
 3. **C1.** The invariant circle of the leaf h43.
 4. **R.** The monotone twist coordinate.
-5. Three named sorries in the program: the mean value form of the w map
-   (section 3), the lift and the two Lipschitz constants (section 3),
-   and the separation by an invariant circle (section 5).
+5. One named sorry of the program's own: the lift and the two Lipschitz
+   constants (section 3). The separation by an invariant circle
+   (section 5) is the same step of leaf h5-graph-crossing-contradiction,
+   called since 2026-12-17 (V5). The mean value form of the w map
+   (section 3) is checked since 2026-12-17, with the reading V1 to V4.
 
 No float run is used. Nothing here is a numerical estimate.

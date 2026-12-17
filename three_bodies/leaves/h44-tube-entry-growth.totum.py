@@ -4,7 +4,14 @@ Setting: m is a maximum weighted component, a = kappa p^5 is the diagonal gap, t
 step is at most a/4 times the maximum at the SOURCE node plus a constant delta <= a/4 p^M.
 
 Joins by reading, not checked here (named sorries at the end):
-  J1  H3 (H31 to H33) puts every node of the safe prefix in the weighted neighbourhood.
+  J1  H3 (H31 to H33) puts every node of the safe prefix in the weighted neighbourhood. Since
+      2026-12-17 this is `traverse_stays_in_the_neighbourhood` of leaf h5 (its J2, a sorry
+      there), which `joins_of_the_tube_entry_lemma` calls. Joined by reading (J1'): it is the same
+      output of H3, for the same nodes (h5's traverse is the long safe crossing, our safe
+      prefix) and the same weighted max norm of the normal displacement from z_*(t_j) (note 184
+      sec 3), with h5's r0 our rho; this lemma takes rho <= 1, and p^M < rho holds for p small.
+      Section 5 of the markdown asks the weight w = 24 b_sf / a; H3 must give the neighbourhood
+      in that norm, for both leaves.
   J2  Note 184 section 3 gives the form y+ = D y + r(x,y), the gaps, the weights and the sizes of r.
   J3  is shown now, in two halves. ln(1+x) >= x/2 on (0,1] is `ln_one_plus_x_at_least_half_x`
       of leaf h5 (same hypotheses and claim). The mean value inequality on the convex ball is
@@ -120,10 +127,11 @@ def joins_of_the_tube_entry_lemma():
     The log half of J3, ln(1+x) >= x/2 on (0,1], is `ln_one_plus_x_at_least_half_x` of leaf h5,
     shown there from the rate (`increases`) with the same hypotheses, 0 < x <= 1, and the same
     claim. The mean value half is `a_component_with_a_bounded_rate_moves_at_most_the_bound`, with
-    the reading of the module docstring.
+    the reading of the module docstring. J1 is h5's `traverse_stays_in_the_neighbourhood` (its J2,
+    a sorry there), read as J1' of the module docstring (since 2026-12-17).
     """
     return (
-        sorry("J1: H3 (H31 to H33) puts every node of the safe prefix in the weighted neighbourhood |v| <= rho")
+        _h5.traverse_stays_in_the_neighbourhood()
         and sorry("J2: note 184 section 3: y+ = D(T) y + r(x,y) with gaps kappa p^5, r with C^1 norm O(p^12), r(x,0) = O(p^N), t increments O(p^N_t), weights polynomial in 1/p")
         and _h5.ln_one_plus_x_at_least_half_x()
         and a_component_with_a_bounded_rate_moves_at_most_the_bound()

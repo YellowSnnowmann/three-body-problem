@@ -24,8 +24,9 @@ the condition on g cannot be dropped in general: an orbit segment that
 passes through {g perpendicular part = 0} can give a period of
 2 pi |l| per crossing.
 
-The totum file checks every piece of algebra. Three textbook facts
-it cannot express are named `sorry` (section 8).
+The totum file checks every piece of algebra. The three textbook facts
+that were named `sorry` (section 8) are checked since 2026-12-17, in
+components, with the reading of section 9. The program lists no `sorry`.
 
 ## Joins by reading (no program checks these)
 
@@ -57,12 +58,16 @@ it cannot express are named `sorry` (section 8).
   orbit segments of one circuit stay in the domain where the averaging
   map is defined. Quoted from note 184 section 3 (the slow variables move
   O(p^3) per circuit).
+- **K1, K2, L1 to L4, H1 to H5 (since 2026-12-17).** How the three
+  checked textbook facts are read: section 9.
 
 ## Sources
 
 - Notes 95, 183 (section 2), 184 (sections 3 and 4): read in this worktree.
 - Cartan's formula L_X = d i_X + i_X d and the lifting of paths in the
-  circle: textbook facts, cited from memory, not looked up.
+  circle: textbook facts, cited from memory, not looked up. Since
+  2026-12-17 the cases used here are checked (section 9), so nothing
+  rests on the citation.
 - Poincare-Cartan integral invariant, Arnold, *Mathematical Methods of
   Classical Mechanics*, chapter 9: **not re-read**. Nothing rests on it.
   Section 2 proves the needed statement from Cartan's formula.
@@ -285,7 +290,7 @@ swept by the segments, and the swept cylinders carry no area.
 ## 7. What this leaf shows, and what stays open
 
 Shown by hand, from J1, J4, J5, J6, using the three textbook facts of
-section 8:
+section 8 (checked since 2026-12-17 in the cases used, section 9):
 
 1. Claim A: Phi~*alpha - alpha = dW.
 2. Claim C: the re-rotation angle has the real lift psi^, the integral
@@ -321,9 +326,10 @@ the other leaves of H42 and H43.
     uv run totum three_bodies/leaves/h42-exact-reduced-return.totum.py
     uv run totum --sorries three_bodies/leaves/h42-exact-reduced-return.totum.py
 
-Result: no false claim; "not finished (12 theorems; resting 4 on sorry,
-9 on assumptions)". The `--sorries` run lists three gaps, all textbook
-facts that totum cannot state:
+Result before 2026-12-17: no false claim; "not finished (12 theorems;
+resting 4 on sorry, 9 on assumptions)". The `--sorries` run listed three
+gaps, all textbook facts that totum could not state as such (section 9
+checks each in the case used):
 
 1. `cartan_step`: Cartan's formula d/ds (phi^s)*alpha =
    (phi^s)*(i_X d alpha + d(alpha(X))) for a smooth flow.
@@ -344,3 +350,50 @@ rho = mu2/mu1.
 Not run: ruff, the full test suite, and `--sorries` on
 `general_theorem.totum.py` (the task said not to run the first two, and
 this leaf is not linked from it).
+
+## 9. The three textbook facts, checked (2026-12-17)
+
+Now (totum 0.6.0): "ok (17 theorems; resting 5 on the trig circle, 14 on
+assumptions)". No `sorry` is listed. Each fact is written in components,
+in the case this leaf uses, and is read as follows (joins by reading).
+
+1. **Cartan's formula** (`cartan_formula_for_the_primitive_along_a_hamiltonian_flow`).
+   For alpha = u.dq + rho V.dY on R^12 and the flow of X_H, the rate of
+   alpha(w) = u.wq + rho V.wY, with w carried by the flow, is
+   d alpha(X, w) + d(alpha(X))(w). All parts (the point, w, the first and
+   second derivatives of H) are free unknowns, so it holds for every H,
+   and in the primed chart of section 5. K1: ((phi^s)*alpha)(v) is alpha
+   at phi^s(x) applied to w = D phi^s(x) v; the point moves by Hamilton's
+   equations (J1) and w by the variational equation w' = DX w (mixed
+   partials of the smooth flow commute), whose q and Y parts are D(H_u) w
+   and D(H_V) w / rho. K2: (phi^s)*(i_X d alpha + d(alpha(X))) applied to
+   v is that form at phi^s(x) applied to w, and d(alpha(X))(w) is the
+   change of alpha(X) = u.H_u + V.H_V when the point moves at w.
+2. **The lift** (`a_start_on_the_slice_stays_matched`, by `lift_angle`,
+   totum's ADR 49; it rests on the trig circle). A point (gx, gz) that
+   moves at any rate and stays off 0 keeps gx = e cos(turn),
+   gz = e sin(turn) if it does so at the start, where turn moves at
+   (gx gz' - gz gx')/(gx^2 + gz^2). L1: in a fixed frame of the plane
+   across n = l/|l| (n is kept: J4), theta_g(y) is the angle a, mod 2 pi,
+   with g_perp(y) = |g_perp(y)| (cos a, sin a). L2: along the segment
+   (gx, gz) is C^1 and stays off 0 (J6). L3: f = d theta_g(X_H) is that
+   rate, so turn = integral_0^r f, which is psi^ at r = tau. L4: x is on
+   N, so the start match holds with turn = 0. So psi^ = theta_g(Phi~ x)
+   mod 2 pi: Claim C. That the lift is unique is not used.
+3. **Homotopy invariance** (`the_difference_of_the_two_primitives_is_closed`,
+   `a_closed_form_changes_along_a_homotopy_by_a_differential`). First,
+   d(Psi*alpha')(v, w) = omega'(DPsi v, DPsi w) and d alpha(v, w) =
+   omega(v, w) for constant vectors v, w of R^12, so with J2 dc = 0 for
+   c = Psi*alpha' - alpha. Second, for a closed one-form c on R^12
+   (S_ij = d_j c_i symmetric), d/dr ((h_r)*c)(v) = d_v (c(dh_r/dr) at h_r).
+   H1: h_r of section 5 is smooth in (r, x), h_0 = id, h_1 = Phi, and it
+   stays in V (J7). H2: along r the point moves at a = dh_r/dr and
+   w = D h_r v at b; along v the point moves at w and a at the same b
+   (mixed partials commute); c changes at S a and S w (chain rule); c is
+   closed exactly when S is symmetric. H3: integrating over 0 <= r <= 1
+   (everything is smooth on [0, 1] x U, so d_v passes under the
+   integral) gives Phi*c - c = dK, K = integral_0^1 c(dh_r/dr) dr. H4: for
+   constant v, w, d beta(v, w) = v[beta(w)] - w[beta(v)]; for
+   beta = Psi*alpha', the parts of DPsi w change along v at
+   D^2 Psi(v, w), symmetric in v and w. H5: Phi*(Psi*alpha') -
+   Psi*alpha' = (Phi*alpha - alpha) + (Phi*c - c) = d(F + K), and back.

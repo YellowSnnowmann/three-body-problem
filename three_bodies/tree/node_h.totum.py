@@ -601,7 +601,8 @@ def leaf_h41_graph_transform_gap():
 
     Leaf of H41. Proof: [h41-graph-transform-gap.md](../leaves/h41-graph-transform-gap.md). This
     calls `open_joins` of its program, which together rest on all 6 named `sorry`s that the
-    program lists (its J7 is shown, with no `sorry`).
+    program lists: its J1 to J4 and J6, and the Banach fixed point step of leaf
+    h43-herman-hypotheses-and-separation, which its J5 calls (J5 and J7 are shown).
 
     Joined by reading: that the called theorems state what H41 takes from this leaf.
     """
@@ -631,8 +632,9 @@ def leaf_h42_exact_reduced_return():
     """h42-exact-reduced-return: the reduced return map is exact.
 
     Leaf of H42. Proof: [h42-exact-reduced-return.md](../leaves/h42-exact-reduced-return.md).
-    This calls `averaged_primitive_gives_the_same_periods` of its program, which together rest on
-    all 3 named `sorry`s that the program lists.
+    Its program lists no `sorry` (since 2026-12-17 its three textbook facts are checked in the
+    cases used); this calls `averaged_primitive_gives_the_same_periods`. What it leaves open is in
+    its .md, as joins by reading.
 
     Joined by reading: that the called theorems state what H42 takes from this leaf.
     """
@@ -695,7 +697,8 @@ def leaf_h43_herman_hypotheses_and_separation():
     Leaf of H43. Proof:
     [h43-herman-hypotheses-and-separation.md](../leaves/h43-herman-hypotheses-and-separation.md).
     This calls `the_lemma_h43_herman_hypotheses_and_separation` of its program, which together
-    rest on all 4 named `sorry`s that the program lists.
+    rest on all 5 named `sorry`s that the program lists: 2 of its own and 3 of leaf
+    h42-area-density-and-crossing, the same textbook steps, which it calls since 2026-12-17.
 
     Joined by reading: that the called theorems state what H43 takes from this leaf.
     """
@@ -723,7 +726,8 @@ def leaf_h44_tube_entry_growth():
 
     Leaf of H44. Proof: [h44-tube-entry-growth.md](../leaves/h44-tube-entry-growth.md). This
     calls `joins_of_the_tube_entry_lemma` of its program, which together rest on all 2 named
-    `sorry`s that the program lists (its J3 is shown, half in leaf h5).
+    `sorry`s that the program lists: its J2, and leaf h5's `traverse_stays_in_the_neighbourhood`,
+    which is its J1 (since 2026-12-17). Its J3 is shown, half in leaf h5.
 
     Joined by reading: that the called theorems state what H44 takes from this leaf.
     """
@@ -737,8 +741,10 @@ def leaf_h44_shadow_and_crossing():
     Leaf of H44. Proof: [h44-shadow-and-crossing.md](../leaves/h44-shadow-and-crossing.md). This
     calls `mean_value_form_of_the_w_map`, `the_graph_orbit_and_the_cylinder_lift`,
     `an_invariant_essential_circle_in_the_strip_separates_the_ends`,
-    `the_interface_hypotheses_S_and_C` of its program, which together rest on all 4 named
-    `sorry`s that the program lists.
+    `the_interface_hypotheses_S_and_C` of its program, which together rest on all 3 named
+    `sorry`s that the program lists: 2 of its own and the separation step of leaf
+    h5-graph-crossing-contradiction, which it calls. Its mean value form of the w map is shown,
+    with the mean value inequality of leaf h44-tube-entry-growth (both since 2026-12-17).
 
     Joined by reading: that the called theorems state what H44 takes from this leaf.
     """
