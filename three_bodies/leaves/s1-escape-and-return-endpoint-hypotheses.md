@@ -6,8 +6,9 @@ Serves node S1 of `LEAF_B.md`. Kind: reduction.
 drift lemma). DR was not in the repo when this was written, and was a named sorry. Since
 2026-12-17 the program takes DR from `dr_uniform_in_B` of
 [b4-m1-margin-c1-drift-uniform-in-b](b4-m1-margin-c1-drift-uniform-in-b.md), with `gamma = 3/2`
-(join J-DR), which rests on that leaf's one named sorry `calculus_segment_bounds`. The statement
-as given is also corrected in four places (section 6).
+(join J-DR), which rests on the two named sorries of s1-tidal-force-and-potential-bounds-general
+(lines 193, 205), which c1's `calculus_segment_bounds` calls. The statement as given is also
+corrected in four places (section 6).
 
 ## Joins made by reading, and sources
 
@@ -50,8 +51,9 @@ Program: `three_bodies/leaves/s1-escape-and-return-endpoint-hypotheses.totum.py`
 `uv run totum` on it: "not finished", 14 theorems, 2 resting on sorry. `--sorries`: one,
 `drift_over_excursion`. The other 13 theorems rest only on assumptions (their `given`s).
 2026-12-17, totum 0.6.0: `not finished (14 theorems; resting 2 on sorry, 14 on assumptions)`,
-about 24 s with c1 loaded; `--sorries` lists one, c1's `calculus_segment_bounds`, waiting for
-`drift_over_excursion` and `s1_hands_over_margin`.
+about 30 s with c1 loaded; `--sorries` lists two, the two named sorries of
+s1-tidal-force-and-potential-bounds-general (lines 193, 205), which c1's `calculus_segment_bounds`
+calls, waiting for `drift_over_excursion` and `s1_hands_over_margin`.
 
 ## 1. There is no drift lemma yet
 
@@ -179,7 +181,9 @@ gap-from-margin step.
 Left, as sublemmas:
 
 * **DR**, uniform in B, with an exponent. Named sorry `drift_over_excursion` until 2026-12-17;
-  now c1's theorem (J-DR), open only through c1's `calculus_segment_bounds`.
+  now c1's theorem (J-DR), open only through the two named sorries of
+  s1-tidal-force-and-potential-bounds-general (lines 193, 205), which c1's
+  `calculus_segment_bounds` calls.
 * **TAIL** for the final leg (integrability from the escape speed hypotheses of P1).
 * **S2 delivers a uniform launch margin `j_*`, `a_lo`, `a_hi`** (not in this lemma).
 * The equality case `J_infty = 0` (P2, P3).

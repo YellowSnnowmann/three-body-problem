@@ -16,9 +16,11 @@ Joins made by reading (no program here checks them), all listed in f3-pair-tail-
   "The tidal bound" below), with no mean value inequality. Read: the scalar core
   `the_tide_bound_from_lemma_t_and_the_far_gaps` is used with X = |F(e) - F(g)|^2, a = |e|,
   b = |g|, dd = R - r, cc = r^2, mm = m3, and its givens are the claims of the checked vector
-  pieces; |f| = m3 |F(e) - F(g)| is |k l| = k |l| (checked for every vector) at k = m3; and
-  e = x1 - x3, g = x2 - x3 (the identities x1 - x2 = e - g, x3 - c = -(m1 e + m2 g)/M are
-  checked). Lemma T is s2-compact-spin-bootstrap's `lemma_t_squared` (used, not edited).
+  pieces, with dd > 0 from r < R and X, cc >= 0 as squares of sizes; |f| = m3 |F(e) - F(g)| is
+  |k l| = k |l| (checked for every vector) at k = m3, l = F(g) - F(e); and e = x1 - x3,
+  g = x2 - x3 (the identities x1 - x2 = e - g, x3 - c = -(m1 e + m2 g)/M are checked;
+  |x3 - c| = |m1 e + m2 g| / M by |k l| = k |l| at k = 1/M and |-l| = |l|). Lemma T is
+  s2-compact-spin-bootstrap's `lemma_t_squared` (used, not edited).
 - The integral of a bounded-by-integrand is bounded by the integral of the bound; the fundamental theorem
   of calculus for the primitives checked below; the continuity (open and closed) step of the bootstrap.
 Sources: Brouwer and Clemence, Methods of Celestial Mechanics: NOT read, quoted from the task text only;

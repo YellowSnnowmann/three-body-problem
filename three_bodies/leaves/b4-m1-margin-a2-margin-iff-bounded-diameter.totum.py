@@ -299,8 +299,9 @@ def DR_uniform_in_B():
     radius B, the outer binding |h| and the number of inner revolutions. r2-g1-drift-uniform-S-star;
     assembled with one S* in b4-m1-margin-local-05. A cited sorry until 2026-12-17; now it is
     `dr_uniform_in_B` of b4-m1-margin-c1-drift-uniform-in-b, which proves it by hand with its
-    scalar steps checked, and rests on that program's named sorry `calculus_segment_bounds`
-    (J-DR)."""
+    scalar steps checked, and rests on the two named sorries of
+    s1-tidal-force-and-potential-bounds-general (lines 193, 205), which that program's
+    `calculus_segment_bounds` calls (J-DR)."""
     return _c1.dr_uniform_in_B()
 
 

@@ -50,8 +50,8 @@ session; otherwise it is **quoted**, and nothing rests on its wording.
   `t3-necessary-semidecidability` section 3. `flow_computable_on_X` there (J-dup): since
   2026-12-17 it calls T2's validated Taylor integration and rests on three named `sorry`s of
   `t2-finite-checkability-of-witnesses`, open under T2 (join J1-T2 there).
-* **J2.** For `E < 0`, one body escapes iff a pair and a `T` have `r <= a`, `R >= b` for all
-  `t >= T`. Read from `t3-necessary-semidecidability` section 3, from note 5 section 4.
+* **J2.** For a start in `X` (`E < 0`, no hit), one body escapes iff a pair and a `T` have
+  `r <= a`, `R >= b` for all `t >= T`. Read from `t3-necessary-semidecidability` section 3, from note 5 section 4.
   `escape_two_quantifiers` there (J-dup): since 2026-12-17 re-derived with constants from the
   checked far-body theorems of `fact_what_is_left` (join J2-W there).
 * **J-S3.** `c4-t3-s3-l1-collapse-off-strata` Theorem 5. **Quoted**, from `CORE-c4-t3` section 2 and

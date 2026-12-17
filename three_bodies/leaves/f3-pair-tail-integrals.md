@@ -16,8 +16,10 @@ bound. One named sorry stays (section 6).
    "Checked tidal bound"), with no mean value inequality. Read (J-tide): the scalar core
    `the_tide_bound_from_lemma_t_and_the_far_gaps` is used with `X = |F(e) - F(g)|^2`, `a = |e|`,
    `b = |g|`, `dd = R - r`, `cc = r^2`, `mm = m3`, and its givens are the checked claims of the
-   vector pieces; `|f| = m3 |F(e) - F(g)|` is `|k l| = k |l|` (checked for every vector) with
-   `k = m3`; and `e = x1 - x3`, `g = x2 - x3` (the identities are checked).
+   vector pieces, with `dd > 0` from `r < R` and `X, cc >= 0` as squares of sizes;
+   `|f| = m3 |F(e) - F(g)|` is `|k l| = k |l|` (checked for every vector) with `k = m3`,
+   `l = F(g) - F(e)`; and `e = x1 - x3`, `g = x2 - x3` (the identities are checked;
+   `|x3 - c| = |m1 e + m2 g| / M` by `|k l| = k |l|` at `k = 1/M` and `|-l| = |l|`).
 2. **Rates.** For L = x cross x': `|L|' <= r |f|`, and `h' <= |x'| |f|`. Derived by hand in section 2.
    Since 2026-12-17 both are checked by program (section 2). Read: that the `f` of the checked
    theorems is the tide (they hold for every vector `f`), that `d|L|/dt` is taken where `L != 0`,

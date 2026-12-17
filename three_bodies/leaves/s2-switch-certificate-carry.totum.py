@@ -6,7 +6,8 @@ gate band; (3) a fixed loss c per switch uses up any margin e after e/c switches
 margin identity E_pair - E = U_far - T_far. Joins by reading are listed in the md file. One
 named sorry: the open carry across a compact segment. The gate itself (note 107: y < t in the
 band) is shown for every state by `m2-note-107-gate`; read are its joins J1 (its unknowns are note
-107's state in Jacobi arrows) and J2 (p = min(r_ij, r_ik) and the other named unknowns).
+107's state in Jacobi arrows), J2 (p = min(r_ij, r_ik) and the other named unknowns) and J3 (modus
+ponens from its checked theorems).
 """
 
 from totum import *

@@ -24,11 +24,12 @@ from totum import *
 #       The bracket holds the first zero t* (g < 0 is certified on [0, t-]), and it
 #       holds one zero only (the checked uniqueness of p1-certified-prefix, with VT's
 #       J4 and J2), so the root that interval Newton isolates is t*.
-#   J7. (2026-12-17) The section box is the state box at t- moved over the Newton box:
-#       each coordinate of the state has rate at most M in size there, M the bound of
-#       the field on the a priori box (VT's J2), so the checked `lasts` below applies to
-#       it; the precision is chosen first (state width w <= eps/2) and then the number
-#       of Newton steps (2 M d <= eps/2).
+#   J7. (2026-12-17) The section box is the state box at the left end of the Newton box
+#       moved over it: each coordinate of the state has rate at most M in size there, M
+#       the bound of the field on the a priori box (VT's J2), so the checked `lasts`
+#       below applies to it; the precision is chosen first, fine enough for w <= eps/2
+#       and for g's enclosure at the Newton midpoints to let the boxes reach
+#       2 M d <= eps/2, and then the number of Newton steps that reach it.
 #
 # Sources for J5 to J7: VT's md sections 1 to 3 and p1-certified-prefix (read, repo).
 # Moore, interval analysis: textbook, NOT read; nothing rests on it beyond VT's J2, J4, J5.
@@ -157,10 +158,10 @@ def a_coordinate_with_a_bounded_rate_moves_at_most_the_bound():
 
 @theorem
 def the_section_box_is_as_narrow_as_asked():
-    """A coordinate of the state box at t- is [lo, hi], of width w = hi - lo. Over the Newton
-    box of width d it moves at most M d either way (the theorem above), so the section box
-    [lo - M d, hi + M d] has width w + 2 M d. With w <= eps/2 and 2 M d <= eps/2 that is at
-    most eps."""
+    """A coordinate of the state box at the left end of the Newton box is [lo, hi], of width
+    w = hi - lo. Over the Newton box of width d it moves at most M d either way (the theorem
+    above), so the section box [lo - M d, hi + M d] has width w + 2 M d. With w <= eps/2 and
+    2 M d <= eps/2 that is at most eps."""
     lo, hi, d, m, eps = (unknown(n) for n in ("lo", "hi", "d", "M", "eps"))
     with given(hi >= lo, d >= 0, m >= 0, eps > 0, hi - lo <= eps / 2, 2 * m * d <= eps / 2):
         return show((hi + m * d) - (lo - m * d) <= eps)

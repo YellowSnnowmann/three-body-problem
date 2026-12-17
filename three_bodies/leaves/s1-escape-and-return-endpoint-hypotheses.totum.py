@@ -149,8 +149,9 @@ def drift_over_excursion():
 
     Pointwise drift of the pair semimajor axis and spin over an excursion, uniform in the turn
     radius, under NOHIT on the excursion. A sorry until 2026-12-17; now `dr_uniform_in_B` of
-    b4-m1-margin-c1-drift-uniform-in-b, with gamma = 3/2 (J-DR). It rests on that program's named
-    sorry `calculus_segment_bounds`.
+    b4-m1-margin-c1-drift-uniform-in-b, with gamma = 3/2 (J-DR). It rests on the two named sorries
+    of s1-tidal-force-and-potential-bounds-general (lines 193, 205), which that program's
+    `calculus_segment_bounds` calls.
     """
     return _c1.dr_uniform_in_B()
 

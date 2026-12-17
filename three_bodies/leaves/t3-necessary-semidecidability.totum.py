@@ -141,7 +141,8 @@ def flow_computable_on_X():
 
 @theorem
 def escape_two_quantifiers():
-    """For E < 0, escape iff exists pair and T with r <= a and R >= b for all t >= T.
+    """For a start in X (E < 0, no hit), escape iff exists pair and T with r <= a and R >= b
+    for all t >= T.
 
     As everywhere in this lemma, the start is in X: no hit at any t >= 0 (a motion that hits
     ends there, so "for all t >= T" asks for no hit), and the step is used only on X (md

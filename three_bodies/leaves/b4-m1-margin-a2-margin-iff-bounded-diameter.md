@@ -27,8 +27,9 @@ into three pieces of unequal strength, and saying which needs what is the point 
 * **Theorem C (the strict floor)** is the compact-phase clause `(i-c)`, which is separate and is the
   S2 obligation.
 
-`strict_closed = false`: DR (since 2026-12-17 c1's theorem, resting on its
-`calculus_segment_bounds`), the one-period proximity (one sorry), the sandwich's three textbook
+`strict_closed = false`: DR (since 2026-12-17 c1's theorem, resting on the two named sorries of
+s1-tidal-force-and-potential-bounds-general (lines 193, 205), which c1's `calculus_segment_bounds`
+calls), the one-period proximity (one sorry), the sandwich's three textbook
 calculus facts, and the Kepler-periodicity hand join all stand. **MOD is not a step of the
 equivalence** (section 5): the iff is a statement about real numbers, and it needs no computable
 bound. The polar H subcase is excluded; the H interface is stated (section 6).
@@ -37,8 +38,9 @@ bound. The polar H subcase is excluded; the H interface is stated (section 6).
 
 **J-DR (2026-12-17).** The program's `DR_uniform_in_B` now calls `dr_uniform_in_B` of
 [b4-m1-margin-c1-drift-uniform-in-b](b4-m1-margin-c1-drift-uniform-in-b.md), which states the DR
-used here and proves it by hand, its scalar steps and its clock integral checked, up to its named
-`sorry` `calculus_segment_bounds`. The match, read: c1 asks of a launch `R = S`, `R' >= 0`, the
+used here and proves it by hand, its scalar steps and its clock integral checked, up to the two
+named sorries of s1-tidal-force-and-potential-bounds-general (lines 193, 205), which its
+`calculus_segment_bounds` calls. The match, read: c1 asks of a launch `R = S`, `R' >= 0`, the
 pair nearest, `a(t0)` in `[a_lo+da, a_hi-da]`, `e(t0) <= 1 - eta` and `|h(t0)| <= h_max`, with
 `S >= S*`. A launch here has `J >= j_* > 0` and `d <= a <= a_hi`, so `1 - e^2 >= d/a` gives
 `e(t0) <= 1 - eta`, `eta = 1 - sqrt(1 - d/a_hi)`; `h_max` comes from the conserved angular
@@ -272,8 +274,9 @@ the launch margin (Theorem B):
 
 1. `DR_uniform_in_B` — the one-excursion drift `|Delta s| <= C_s S^-3/2` (section 3;
    `r2-g1-drift-uniform-S-star`, assembled in `b4-m1-margin-local-05`). Since 2026-12-17 it is no
-   `sorry` here: it calls c1's `dr_uniform_in_B` (J-DR), and `--sorries` lists c1's
-   `calculus_segment_bounds` in its place.
+   `sorry` here: it calls c1's `dr_uniform_in_B` (J-DR), and `--sorries` lists in its place the
+   two named sorries of s1-tidal-force-and-potential-bounds-general (lines 193, 205), which c1's
+   `calculus_segment_bounds` calls.
 2. `one_period_osculating_proximity` — the single one-period input: `min r <= q0 + eta` and
    `q(t) >= q0 - eps`, `O(S^{-3/2})` (section 3; unifies m1o Lemma PC and Theorem A).
 
@@ -305,8 +308,9 @@ Recorded results, exactly:
   assumptions)`. No false claim. The 15 "on assumptions" rest on their `given` hypotheses, not on a
   `sorry`.
 * 2026-12-17, totum 0.6.0: `not finished (4 assertions, 22 theorems; resting 2 on sorry, 16 on
-  assumptions)`, about 12 s with c1 loaded; `--sorries` lists `one_period_osculating_proximity`
-  and c1's `calculus_segment_bounds`, which waits for `DR_uniform_in_B`. Before:
+  assumptions)`, about 22 s with c1 loaded; `--sorries` lists `one_period_osculating_proximity`
+  and the two named sorries of s1-tidal-force-and-potential-bounds-general (lines 193, 205), which
+  c1's `calculus_segment_bounds` calls and which wait for `DR_uniform_in_B`. Before:
 * `uv run totum --sorries` lists exactly two named steps: `DR_uniform_in_B` (line 289) and
   `one_period_osculating_proximity` (line 303). No other theorem rests on one.
 * `uv run ruff check` and `uv run ruff format --check`: pass on the program.

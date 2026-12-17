@@ -8,10 +8,12 @@ Joins by reading, not checked by this program (see p3-strict-limit-clearance.md)
 - The hypothesis H_R: R(t) >= S0 for all t >= t_c. Since 2026-12-17 it is a call to
   `p1_zero_speed_iff_gap_zero` of p1-zero-speed-iff-gap-zero, part (a): a crossing with g = 0 at
   a level S >= S0 gives no inward crossing of S0 (a named sorry there, a tree step of P1). Read
-  (J-HR): t_c is the outward crossing with g = 0 that P2 certifies for this departure; S0 (taken
-  >= d + 2 a_hi) is a level at which part (a) holds, as note 16's constants hold for every level
-  above its threshold (the words of that sorry); and no inward crossing of S0 after t_c, with
-  R(t_c) >= S0, is R(t) >= S0 for all t >= t_c (R is continuous).
+  (J-HR): t_c is the outward crossing with g = 0 that P2 certifies for this departure, taken at a
+  level R(t_c) >= S0 with S0 >= d + 2 a_hi (P1 md section 5: any level of the final ascent will
+  do); part (a) is used only through items 1 and 2 of P1 md section 3 at this crossing (R strictly
+  increases after it), which need v* and its uniqueness at t_c's data (note 16 sections 1 to 4)
+  and not NOHIT, which enters only through note 16 section 6; so R(t) >= R(t_c) >= S0 for all
+  t >= t_c.
 - The vector step |x_k - x_i| >= R - r and |x_k - x_j| >= R - r, with c the mass centre of the
   pair, R = |x_k - c| and r = |x_i - x_j|, is checked
   (`the_vector_triangle_inequality_for_the_far_gap`, for every place in space and every pair of

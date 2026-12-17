@@ -27,8 +27,8 @@ Joins that no program checks:
 * **J-gate.** That the test (1) excludes the band y in [t, 1+h] is note 107 sections 1 and 2
   (`L^2 <= 2 T I`, `K <= M I U^2`, the Cauchy step). Shown since 2026-12-17 for every state in
   space by [m2-note-107-gate](m2-note-107-gate.totum.py), with l <= G0 and the binding bound;
-  read are its joins J1 (its unknowns are the state in Jacobi arrows) and J2 (the named unknowns
-  p, z, X). The program uses only
+  read are its joins J1 (its unknowns are the state in Jacobi arrows), J2 (the named unknowns
+  p, z, X) and J3 (modus ponens from its checked theorems). The program uses only
   the arithmetic test `K > max((A+B)^3, (A/2+B)^2 (4A+B))`, which
   [m2-gate-exact-decision](m2-gate-exact-decision.md) proves equivalent to (1) at some t.
 * **J-sand.** The sandwich `0.74 w <= u <= 1.01 w`, `w = B_k / R`, at every turn beyond S1

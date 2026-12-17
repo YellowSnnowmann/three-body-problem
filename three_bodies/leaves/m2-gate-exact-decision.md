@@ -17,7 +17,8 @@ Joins no program checks:
    `the_gate_excludes_the_band` and `the_gap_is_at_most_G0` of
    `m2-note-107-gate`, for every state in space. Read are only its joins
    J1 (its unknowns are note 107's state, in Jacobi arrows of the centre
-   frame) and J2 (p = min(r_ij, r_ik) and the other named unknowns).
+   frame), J2 (p = min(r_ij, r_ik) and the other named unknowns) and J3
+   (modus ponens from its checked theorems).
 2. **Frozen order from d > G0.** A change of order of `r_ij`, `r_ik`
    passes through `r_ij = r_ik`. That is the band at h = 1. There
    `l <= G0 < d`, against a gap of at least d on a safe prefix. This is

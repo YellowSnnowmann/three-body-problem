@@ -13,7 +13,8 @@ hypotheses. One part of the task statement is corrected (Section 5).
   validated Taylor integration (Theorems 1 and 2 of
   t2-finite-checkability-of-witnesses) and rests on their three named sorries,
   open under T2. The search on top of them is the join J1-T2 (section 9).
-- J2. Note 5, section 4, claim in the proof of Theorem 6: for E < 0, one body
+- J2. Note 5, section 4, claim in the proof of Theorem 6: for a start in X
+  (E < 0, no hit; note 5's form for every motion is not claimed), one body
   escapes iff there are a pair and a T with r <= a and R >= b for all t >= T.
   Used only for "P is Sigma_2". `escape_two_quantifiers`. Since 2026-12-17 it
   is re-derived, with constants, from the checked far-body theorems of

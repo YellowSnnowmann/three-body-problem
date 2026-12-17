@@ -301,9 +301,10 @@ def leaf_b4_m1_margin_a2_margin_iff_bounded_diameter():
     Leaf of M1, margin iff bounded diameter. Proof:
     [b4-m1-margin-a2-margin-iff-bounded-diameter.md](../leaves/b4-m1-margin-a2-margin-iff-bounded-diameter.md).
     This calls `DR_uniform_in_B`, `one_period_osculating_proximity` of its program, which
-    together rest on all 2 named `sorry`s that the program lists: since 2026-12-17
-    `DR_uniform_in_B` calls `dr_uniform_in_B` of b4-m1-margin-c1-drift-uniform-in-b, so one of
-    them is c1's `calculus_segment_bounds`.
+    together rest on the 3 named `sorry`s that the program lists: since 2026-12-17
+    `DR_uniform_in_B` calls `dr_uniform_in_B` of b4-m1-margin-c1-drift-uniform-in-b, whose
+    `calculus_segment_bounds` calls s1-tidal-force-and-potential-bounds-general, so two of them
+    are that leaf's (open under S1).
 
     Joined by reading: that the called theorems state what M1 takes from this leaf, and the
     program's J-DR (c1's theorem is the DR of the launch margin).

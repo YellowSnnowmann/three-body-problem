@@ -35,7 +35,8 @@ Joins that no program checks:
 1. Note 107 section 4: the gate freezes the order, r_ij <= b, and 2Wd > m_i m_j gives a
    diameter bound. The narrower sorry of `note_107_gate_and_concavity`. Its sections 1 and 2 (the
    gate, l <= G0, the binding bound) are shown since 2026-12-17 by
-   [m2-note-107-gate](m2-note-107-gate.totum.py) for every state; read are its joins J1 and J2.
+   [m2-note-107-gate](m2-note-107-gate.totum.py) for every state; read are its joins J1, J2 and
+   J3.
 2. The Jacobi equations, the tide bound, the rates of the pair energy and angular momentum, ODE
    continuation, and the continuity argument of section 5. Written out below, by hand. Sorry
    `the_bootstrap_for_the_escaping_start`. Every number it needs is checked exactly.
