@@ -420,8 +420,10 @@ def leaf_h314_slow_drift_per_revolution():
 
     Leaf of H31. Proof:
     [h314-slow-drift-per-revolution.md](../leaves/h314-slow-drift-per-revolution.md). This calls
-    `h314_slow_drift_per_revolution` of its program, which together rest on all 6 named `sorry`s
-    that the program lists (its J6 is shown in leaf h311, with no `sorry`).
+    `h314_slow_drift_per_revolution` of its program, which together rest on all 5 named `sorry`s
+    that the program lists: 4 of its own (J2, J3, J4, J9), and its J5's rotation half, which is
+    leaf h21's `the_total_spin_is_kept_exactly` (2026-12-17). Its J6 is shown in leaf h311, and
+    its J7 from its J2 to J4 (2026-12-17).
 
     Joined by reading: that the called theorems state what H31 takes from this leaf.
     """
@@ -464,8 +466,8 @@ def leaf_h322_limit_secular_equations():
 
     Leaf of H32. Proof:
     [h322-limit-secular-equations.md](../leaves/h322-limit-secular-equations.md). This calls
-    `h322_limit_secular_equations` of its program, which together rest on all 6 named `sorry`s
-    that the program lists.
+    `h322_limit_secular_equations` of its program, which together rest on all 5 named `sorry`s
+    that the program lists (its H2 is shown since 2026-12-17).
 
     Joined by reading: that the called theorems state what H32 takes from this leaf.
     """
@@ -784,8 +786,9 @@ def leaf_h5_hyperbolic_max_step():
     Leaf of H5. Proof: [h5-hyperbolic-max-step.md](../leaves/h5-hyperbolic-max-step.md). This
     calls `induction_closed_forward_for_unstable_type`, `ln_one_plus_x_at_least_half_x`,
     `exact_return_map_has_the_row_form`, `traverse_stays_in_the_neighbourhood` of its program,
-    which together rest on all 3 named `sorry`s that the program lists
-    (`ln_one_plus_x_at_least_half_x` is shown, with no `sorry`).
+    which together rest on all 2 named `sorry`s that the program lists
+    (`ln_one_plus_x_at_least_half_x` is shown, with no `sorry`, and so is the chain induction
+    `induction_closed_forward_for_unstable_type` since 2026-12-17).
 
     Joined by reading: that the called theorems state what H5 takes from this leaf.
     """

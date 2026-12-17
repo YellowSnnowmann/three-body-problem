@@ -25,13 +25,20 @@ No program checks J1 to J3.
   changes by `O_d(p^N)` per revolution). Read, not rechecked.
 * J3. `|b| <= C d p^2` on the wide band: note 184 sec 1 with note 89 (3).
   Read, not rechecked.
+* H2 (a) to (d), the reading around Step H2, which the program checks since
+  2026-12-17 (section 4). (a) The limit of H1 on `[0, T]`, in the frame
+  `m = e_3` of Step 3, is a motion of `k' = c k x m` with `c`, `m`, `A` fixed.
+  (b) `W = 0` at every moment gives `F Q = 0` and `G P = 0` at every moment,
+  by the algebra of Step 3 at each moment. (c) `F`, `G` and
+  `r2 = (1 - c^2)|A|^2` of the program are the numbers of Step 3. (d) A
+  motion with `t = t0` at every moment is a window of no length, not `T > 0`.
 
 Sources, all read in this repository: notes 89 (statement used through note
 184), 95, 100, 183 secs 1 and 2, 184 secs 1 and 2. No outside paper is used.
 Nothing here rests on a quoted source. No float run was made. The program
 `h322-limit-secular-equations.totum.py` checks the real algebra and the budgets
-of the hand proof (13 theorems). Its `--sorries` lists exactly J1 to J3 and
-the three hand steps H1 to H3 of sections 4 and 5.
+of the hand proof, and Step H2 (19 theorems). Its `--sorries` lists exactly
+J1 to J3 and the two hand steps H1 and H3 of sections 4 and 5.
 
 ## 1. What is claimed
 
@@ -175,12 +182,25 @@ with `F = (1-5c^2)/4` and `G = F + (5/2) l^2 = (11-15c^2)/4`. (Program:
 `W = 0` with `c != 0`, `l != 0` gives `F a_g = 0` and `G a_e = 0` on the
 whole window. `G - F = (5/2)(1 - c^2) > 0`, so `F` and `G` are not both zero.
 
-Step H2 (hand; named `sorry`). From `k' = c k x m` the unit vector `e`
+Step H2 (shown since 2026-12-17, with the joins H2 (a) to (d)). From
+`k' = c k x m` the unit vector `e`
 satisfies `e' = -c g` and `g' = c e`. Hence `a_e' = -c a_g` and `a_g' = c
 a_e`, so `(a_e, a_g)` turns at angular speed `c` with constant length `|A| >=
 alpha_- > 0`. If `F != 0`, `a_g = 0` on an interval forces `a_g' = c a_e = 0`,
 so `a_e = 0` and `A = 0`. If `F = 0`, then `G > 0` and `a_e = 0` on an
 interval forces `a_g = 0` the same way. Both are impossible.
+
+The program shows it for every `F`, `G` not both zero, with no derivative of a
+function that is zero on an interval. In the frame `m = e_3`, `x' = c y`,
+`y' = -c x`, so `P' = -c Q` and `Q' = c P`
+(`the_limit_spin_turns_about_m_at_the_speed_c`). Let `s` be the angle turned,
+`s = c (t - t0)`. If `F Q = 0` and `G P = 0` at every moment, then
+`F Q - F P s` and `G P + G Q s` have the rates `c F Q s = 0` and `c G P s = 0`,
+so they stay 0 (`lasts`), and `F P s = G Q s = 0`. Then
+`s^2 (F^2 + G^2)(P^2 + Q^2) = (F P s)^2 + (G Q s)^2 + s^2 (F Q)^2 + s^2 (G P)^2 = 0`
+with `P^2 + Q^2 = l^2 |A|^2 > 0`, so `s = 0` and `c (t - t0) = 0` at every
+moment (`joined`), and `t = t0` as `c != 0`. A window of length `T > 0` has no
+such motion.
 
 All three steps contradict the assumption. QED.
 
@@ -303,6 +323,7 @@ other file; this is a list for the author.
   there are already uniform on the band. This is the weakest join.
 * J2 and J3: they are the output of H1 and H21. When those are closed they
   are consequences, not assumptions.
-* The three hand steps H1 to H3 are routine. They could be turned into
-  program proofs only if totum had compactness and Gronwall. It has
-  neither; they are `sorry`s with the argument in this file.
+* The hand steps H1 and H3 are routine. H1 needs compactness, which totum
+  does not have. totum has `gronwall` for one motion, but H3 compares a
+  node sequence with a rotation; it is a `sorry` with the argument in this
+  file. H2 is shown (section 4).

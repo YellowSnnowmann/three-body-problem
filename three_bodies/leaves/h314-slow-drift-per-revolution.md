@@ -11,9 +11,11 @@ written `p^(N-3)` and is `p^(3-N)` outer periods; `Omega_d` now states the safe-
 near-circular conditions that the proof used.) The claim is true
 once its two quantities are named correctly (section 1). Every step of
 the argument is shown, by hand or by totum, except the analytic
-estimates listed as J2 to J5, J7 and J9 below. Those are read or by hand,
+estimates listed as J2 to J5 and J9 below (J7 is shown from J2 to J4 since
+2026-12-17). Those are read or by hand,
 and no program checks them. `sorry` names each. J6 is checked in leaf
-h311 since 2026-12-17. The correction:
+h311 since 2026-12-17. J5's rotation half is leaf h21's open step, called
+here, and its E half is a definition (2026-12-17). The correction:
 
 - The drift is a statement about the action `t'` of the **new**
   coordinates, not about the osculating `t` of the original ones. The
@@ -55,13 +57,25 @@ h311 since 2026-12-17. The correction:
   the tubes.
 - **J5 (symmetry).** `H` is invariant under simultaneous rotation. So
   are `Hi`, `rho B`, `U`, the circle action, the average and the primitive
-  of note 52 section 2, and thus every generator.
+  of note 52 section 2, and thus every generator. Since 2026-12-17 this
+  half is the open step `the_total_spin_is_kept_exactly` of
+  [leaf h21](h21-equivariant-normal-form.totum.py), which the program calls:
+  the same generators and the same `L o P = L`. The other half, `E = H o P`
+  (section 6), is a definition: `D` is what the steps leave, so
+  `H o P = Hi + rho B + Z + D`, and `(H o P)(x') = H(P(x')) = E`.
 - **J6 (the tide).** `dPsi/dY = O(r^2/R^4)` for `r <= R/2`. Proof in
   section 7. Checked since 2026-12-17 in [leaf h311](h311-floor-small-eccentricity.totum.py):
   `|dF/dY| <= (1803/18) alpha beta r^2/R^4`, so `|dPsi/dY| <= (1803/18) gamma r^2/R^4`,
   with the joins by reading of that program (its items J2 (a), (b), (d)).
 - **J7 (displacement, note 52 (2)).** The composite change moves points
-  by at most `2 M_a d1 p^6` in the ambient norm.
+  by at most `2 M_a d1 p^6` in the ambient norm. Shown since 2026-12-17
+  from J2, J3 and J4 (still open): one step's flow line moves a coordinate
+  by at most `m(chi_k) <= M_a ||D||` and `I` by at most `lip` times that
+  (`lasts`, `lip = sup |dI|`); `||D||` starts at `d` and at least halves, so
+  the lengths add up to at most `2 M_a d` (`repeats`). Then
+  `|I - I'| <= 2 lip M_a d1 p^6` and `|t - t'| <= 2 lip M_a d1 p^4`. Read:
+  `P` is the composition of the flows, the flow lines stay in the tube (J2),
+  and the triangle inequality of the norm (program docstring, J7 (a) to (e)).
 - **J8 (the floor, leaf h313, note 184 section 1).** On a safe prefix with
   pair 12 closest and gaps at least one: `r <= rmax`, `|h|^2 p^2 >= K/2`
   hence `R >= 1/(4 p^2)`, and `R >= 2r` for small p. Quoted.
@@ -395,16 +409,17 @@ that estimate for our compact set `Kd` were not rechecked.
 says `not finished`. It shows the scalar parts: the compact set (two
 theorems), the exponent count, the step condition, the induction, the
 rate `p^7` with constants, the crossing time and the band comparison.
-`--sorries` lists six gaps, all inside `h314_slow_drift_per_revolution`:
+`--sorries` lists four gaps of this leaf, and one of leaf h21:
 
 - J2 the step estimate of note 52 (quoted).
 - J3 the data of the band fit the tubes and the sizes `b1 p^3`, `d1 p^6`.
 - J4 the commutations of `I` and the bound on `dI`.
-- J5 rotation invariance of the generators.
 - J9 the complex flow for bounded time stays in a tube.
-- J7 the displacement bound (note 52 (2)).
+- J5's rotation half: `the_total_spin_is_kept_exactly` of leaf h21, open
+  there, called here since 2026-12-17 (its E half is a definition, J5 above).
 
-That is six gaps in all (J2 to J5, J7 and J9). J6, the tide derivative,
+That is four gaps of this leaf (J2 to J4 and J9) and one of h21. J7, the
+displacement, is shown from J2 to J4 (2026-12-17). J6, the tide derivative,
 is checked in leaf h311 and called here (2026-12-17). J1 and J8 are
 definitions and quoted floor facts, taken as given in the scalar theorems,
 not steps.

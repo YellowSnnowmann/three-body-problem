@@ -154,8 +154,9 @@ mirror image. (Checked: `two_one_step_claims_cannot_reverse`.)
 maximum in some row, so is of type U or of type S (or both). Let j be big of
 type U. By Step 3, j+1 is big of type U, and so on up to n. By induction
 M_n >= c^(n-j) M_j. Likewise if j is big of type S, then all of 0,...,j are
-big of type S and M_0 >= c^j M_j. (This induction is the named `sorry`
-`induction_closed_forward_for_unstable_type`; it is a one-line induction on
+big of type S and M_0 >= c^j M_j. (This induction was the named `sorry`
+`induction_closed_forward_for_unstable_type`. Since 2026-12-17 it is shown with
+`repeats`, see section 5; it is a one-line induction on
 the length of the chain.)
 
 **Step 5. Envelope and tube.** If j is big of type U, then by (N)
@@ -232,12 +233,27 @@ does not use any smallness of M beyond (N).
 ## 5. Checks
 
 `uv run totum three_bodies/leaves/h5-hyperbolic-max-step.totum.py`
-reports 11 theorems, 8 on assumptions only and 3 on `sorry` (totum 0.4.0 and
-main, 2026-12-16). The 8 check: Step 0 (both row types), Step 1, (0'), Step 2,
-Step 3, the node count algebra, and ln(1+x) >= x/2 (J3, from the rate). The 3
-`sorry` are: the chain induction (Step 4), and the joins J1 and J2. No float was used. The whole file is inequalities
-in exact fractions. The lemma, not the file, is the proof of the chain
-induction.
+reports 16 theorems, 13 on assumptions and 2 on `sorry` (totum 0.6.0 and
+main, 2026-12-17). They check: Step 0 (both row types), Step 1, (0'), Step 2,
+Step 3, the node count algebra, ln(1+x) >= x/2 (J3, from the rate), and
+since 2026-12-17 the chain induction of Step 4. The 2 `sorry` are the joins
+J1 and J2. No float was used. The whole file is inequalities in exact
+fractions.
+
+Step 4 in the program. U and S are the largest unstable and the largest
+stable row at a node, so the maximum sits in an unstable row when U >= S.
+Forward (`a_big_unstable_node_starts_a_chain_up_to_n`): from a big node with
+U >= S, each step takes (F) for the row that holds U and for the stable row
+that holds the next S, and keeps U >= S, U > mu and U >= G, with G times
+c = 1 + gamma/2 per node. Backward (`a_big_stable_node_starts_a_chain_down_to_0`):
+from a big node with S >= U, each step takes (F) from the node before, with
+its maximum Mn (Step 0: 3 Mn <= 4 (S + eps)), and keeps S >= U, S > mu,
+S >= G. Two of its step facts, Un <= S and Sn >= (1 + gamma/2) S, are shown
+from (F) by two one-step theorems. G after k nodes is M_j c^k (start and step
+checked with a power of k). Read, not checked: the state after k steps is node
+j + k (or j - k); (F) gives the step facts for the rows named; the two
+one-step theorems apply at each step (their givens are what the step and the
+induction hold).
 
 ## 6. Retry at totum ba63d6b4 (exp/log and encloses)
 
