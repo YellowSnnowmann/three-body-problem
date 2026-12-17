@@ -142,8 +142,9 @@ def leaf_b4_f_foundations_f3_clearance_of_parabolic_orbits():
     [b4-f-foundations-f3-clearance-of-parabolic-orbits.md](../leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.md).
     This calls `the_parabolic_minimum_gap_is_attained`, `conditional_report_is_sound`,
     `no_bounded_orbit_at_zero_energy`, `clearance_on_the_residual_branch_is_the_gap_comparison`,
-    `effective_clearance_on_the_residual_branch` of its program, which together rest on all 5
-    named `sorry`s that the program lists.
+    `effective_clearance_on_the_residual_branch` of its program, which together rest on all 2
+    named `sorry`s that the program lists (since 2026-12-17 its three read joins are calls to
+    fact_what_is_left).
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -189,9 +190,11 @@ def leaf_f3_exact_homothetic_clearance():
     """F3 leaf: exact clearance on a homothetic parabolic orbit.
 
     Leaf of F3. Proof:
-    [f3-exact-homothetic-clearance.md](../leaves/f3-exact-homothetic-clearance.md). This calls
-    `a_is_a_central_configuration` of its program, which together rest on all 1 named `sorry`s
-    that the program lists.
+    [f3-exact-homothetic-clearance.md](../leaves/f3-exact-homothetic-clearance.md). Its program
+    lists no `sorry` (since 2026-12-17); this calls `a_is_a_central_configuration`, which shows
+    which configurations are central: the equilateral ones, Euler's collinear ones (from
+    b4-f-foundations-euler-cc-and-homothetic-clearance, which the program uses), and no others.
+    What it leaves open is in its .md, as joins by reading.
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -265,7 +268,8 @@ def leaf_f3_pair_tail_integrals():
     Leaf of F3. Proof: [f3-pair-tail-integrals.md](../leaves/f3-pair-tail-integrals.md). This
     calls `the_tidal_bound_and_the_spin_and_energy_rates`,
     `the_integral_of_the_bound_bounds_the_drift` of its program, which together rest on all 2
-    named `sorry`s that the program lists.
+    named `sorry`s that the program lists (since 2026-12-17 the spin and energy rates are checked,
+    and the first `sorry` is the tidal bound alone, `the_tidal_bound`).
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -281,8 +285,9 @@ def leaf_f3_verdict_semantics_cp():
 
     Leaf of F3. Proof: [f3-verdict-semantics-cp.md](../leaves/f3-verdict-semantics-cp.md). This
     calls `conditional_report_is_sound`, `no_bounded_orbit_at_zero_energy`,
-    `f3_clearance_of_parabolic_orbits` of its program, which together rest on all 3 named
-    `sorry`s that the program lists.
+    `f3_clearance_of_parabolic_orbits` of its program, which together rest on all 1 named
+    `sorry`s that the program lists (since 2026-12-17 its two read joins are calls to
+    fact_what_is_left).
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -301,7 +306,9 @@ def leaf_f3_no_open_clearance_near_euler_cp():
     [f3-no-open-clearance-near-euler-cp.md](../leaves/f3-no-open-clearance-near-euler-cp.md).
     This calls `euler_equilibrium_is_hyperbolic_in_the_shape_direction`,
     `unstable_branch_leaves_a_bound_pair_with_small_spin`, `no_open_clearance_near_euler_cp` of
-    its program, which together rest on all 3 named `sorry`s that the program lists.
+    its program, which together rest on all 3 named `sorry`s that the program lists (since
+    2026-12-17 the third is `the_pair_returns_to_its_pericentre_after_the_departure`, and the
+    reduction is a join that calls it).
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """

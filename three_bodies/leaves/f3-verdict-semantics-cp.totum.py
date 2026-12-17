@@ -7,12 +7,25 @@ from totum import *
 # family. It is the witness that a timeout cannot certify NOHIT at E = 0.
 #
 # Joins by reading, not checked here:
+#  J0. (2026-12-17) The two hand joins are calls now: F-b and F-c (`what_is_left_at_zero_energy`,
+#      `at_zero_energy_all_speeds_shrink_with_the_distances`) for the report, F-a
+#      (`at_zero_energy_the_size_grows_for_ever`) for boundedness, all of fact_what_is_left, with
+#      no sorry. Read: NOHIT here is no collision (no gap reaches 0, the motion goes on for all
+#      t >= 0), and F-b is stated for gaps that stay at least some d > 0. F-b uses that floor only
+#      for the spin of the far body in its second case, where the pair is bound; the no-floor spin
+#      bound of b4-f-foundations-f3-clearance-of-parabolic-orbits (checked there) takes its place,
+#      and the far-body theorems take any bound on that spin. F-a takes no floor (no theorem it
+#      calls is given anything about d). The words of the report (E = 0, ESC, ALLPART, speeds to 0)
+#      and STAY (all time and bounded) are those of F-a, F-b, F-c.
 #  J1. The ansatz x_i = s_i a(t), s = (-1, 0, 1), closes: body 3 feels 1/(4a^2) + 1/a^2 =
 #      5/(4a^2), body 2 feels 0 by symmetry. So a'' = -5/(4 a^2) and E = 0 gives a'^2 = 5/(2a).
 #  J2. Scaling x -> L x, v -> v / sqrt(L), t -> L^(3/2) t maps solutions to solutions, E = 0 to
 #      E = 0, hits to hits. With L = mu^2 and mu an integer all data stay rational.
 #  J3. Facts (i) and the E = 0 no-bound statement are imported from fact_what_is_left by name,
 #      not re-proved here. See the .md.
+
+_left = use("../fact_what_is_left")
+_parabolic = use("b4-f-foundations-f3-clearance-of-parabolic-orbits")
 
 a0 = exact("10")
 v0 = exact("1/2")
@@ -63,26 +76,28 @@ def hit_time_is_cubic_in_the_data():
         return show(t**2 * 9 == 1600 * (a / 10) ** 3)
 
 
-# Hand joins named as sorries. None of them is a new claim; each stands for a step read, not run.
+# The two hand joins, as calls (J0). None of them is a new claim.
 
 
 @theorem
 def conditional_report_is_sound():
-    """(i): E = 0, NOHIT, no escape with speed to spare => all three part and speeds tend to 0."""
-    return sorry(
-        "hand join: fact_what_is_left.what_is_left_at_zero_energy and at_zero_energy_all_speeds_"
-        "shrink_with_the_distances are `.totum.py` theorems with no sorry; that the hypotheses of"
-        " the program's report are the hypotheses of those theorems is read, not checked"
+    """(i): E = 0, NOHIT, no escape with speed to spare => all three part and speeds tend to 0.
+
+    F-b gives all three part, F-c the speeds; F-b's floor on the gaps is used only for the far
+    body's spin, which the no-floor bound gives here (J0)."""
+    return (
+        _left.what_is_left_at_zero_energy()
+        and _parabolic.a_bound_pair_bounds_the_spin_of_the_far_body_with_no_floor()
+        and _left.at_zero_energy_all_speeds_shrink_with_the_distances()
     )
 
 
 @theorem
 def no_bounded_orbit_at_zero_energy():
-    """E = 0 => not (all-time solution and bounded). Needs only NOHIT, then size -> infinity."""
-    return sorry(
-        "hand join: fact_what_is_left.at_zero_energy_the_size_grows_for_ever (no sorry) gives"
-        " size unbounded under NOHIT; a hit leaves no all-time solution; the case split is read"
-    )
+    """E = 0 => not (all-time solution and bounded). Needs only NOHIT, then size -> infinity.
+
+    A hit leaves no all-time solution; with NOHIT, F-a makes the size pass every bound (J0)."""
+    return _left.at_zero_energy_the_size_grows_for_ever()
 
 
 @theorem
@@ -97,4 +112,4 @@ def f3_clearance_of_parabolic_orbits():
 
 @main
 def show_it():
-    print("example, scaling and timeout witness checked; three hand joins named as sorries")
+    print("example, scaling and timeout witness checked; two joins are calls, one sorry is open")

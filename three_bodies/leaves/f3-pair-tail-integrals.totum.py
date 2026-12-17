@@ -6,8 +6,14 @@ Setting (after time t0, tau = t - t0): pair separation r <= A + u tau, leaver di
 u < w, R0 > A, r >= rmin > 0. Write D0 = R0 - A, d = w - u (both positive), M = m1 + m2.
 
 Joins made by reading (no program here checks them), all listed in f3-pair-tail-integrals.md:
-- TIDAL: |f| <= 2 m3 r / (R - r)^3 (mean value bound on z/|z|^3, operator norm of its derivative is 2/|z|^3).
-- SPIN: |L|' <= r |f| for L = x cross x'.   ENERGY: h' <= |x'| |f|.
+- (2026-12-17) The two rates are checked (section "The tide and the two rates" below), for every
+  place, velocity and positive mass in space and every vector f, along the pair equation
+  x'' = -M x / r^3 + f written as rates for `change`. Read: that this f is the tide of body 3 (the
+  pair equation itself, md section 1), and that d|L|/dt is taken where L != 0 only; through L = 0
+  the integrated form |L(t)| >= |L(s)| - int r |f| uses |L'| <= r |f| and that the norm is
+  1-Lipschitz (join 3).
+- TIDAL: |f| <= 2 m3 r / (R - r)^3 (mean value bound on z/|z|^3, operator norm of its derivative is
+  2/|z|^3). Still a named sorry, `the_tidal_bound`.
 - The integral of a bounded-by-integrand is bounded by the integral of the bound; the fundamental theorem
   of calculus for the primitives checked below; the continuity (open and closed) step of the bootstrap.
 Sources: Brouwer and Clemence, Methods of Celestial Mechanics: NOT read, quoted from the task text only;
@@ -120,10 +126,126 @@ def the_whole_lemma():
     )
 
 
+# --- The tide and the two rates (md section 2), as the site piece 02-pair-tail-tide-and-rates
+# states them. Bodies 1, 2 (the pair) and 3, masses m1, m2, m3 > 0, places x1, x2, x3 in space. The
+# pair vector x = x1 - x2 is q here, its velocity x' is v, r = |q|, M = m1 + m2, and the pair
+# equation is x'' = -M x / r^3 + f, with the tide f = -m3 [F(x1 - x3) - F(x2 - x3)] and
+# F(z) = z / |z|^3. The two rates hold for every vector f, so for the tide too. l, w are any two
+# vectors.
+
+
+def _space(name):
+    """A vector of three numbers that nobody has chosen."""
+    return vector(*(unknown(f"{name}{axis}") for axis in "123"))
+
+
+_pm1, _pm2 = unknown("m1", above=0), unknown("m2", above=0)
+_q, _v, _f = _space("q"), _space("v"), _space("f")
+_el, _wl = _space("l"), _space("w")
+_rt, _e, _s2 = unknown("rt"), unknown("e"), unknown("s2")
+_s1 = unknown("s1", above=0)
+
+
+def _size(z):
+    """The length of a vector."""
+    return sqrt(norm_squared(z))
+
+
+def _two_vectors(lemma, one, other):
+    """The lemma with the entries of two vectors in place of l and w."""
+    pairs = [(_el[n], one[n]) for n in range(3)]
+    return lemma.where(pairs + [(_wl[n], other[n]) for n in range(3)])
+
+
+@theorem
+def the_tidal_bound():
+    """If r < R, then |f| <= 2 m3 r / (R - r)^3 for the tide f = -m3 [F(x1 - x3) - F(x2 - x3)],
+    with r = |x1 - x2|, R = |x3 - c|, c = (m1 x1 + m2 x2) / (m1 + m2), F(z) = z / |z|^3. Not shown
+    here: the .md proves it by hand (section 2), with the mean value inequality for F on the
+    segment from x1 - x3 to x2 - x3, which stays at least R - r from 0."""
+    return sorry(
+        "tidal bound: for places x1 != x2 with r = |x1 - x2| < R = |x3 - c|, c the pair's mass"
+        " centre, the tide f = -m3 [F(x1 - x3) - F(x2 - x3)], F(z) = z / |z|^3, has"
+        " |f| <= 2 m3 r / (R - r)^3; the .md uses the vector mean value inequality on the segment"
+    )
+
+
+@theorem
+def a_dot_is_at_most_the_product_of_the_sizes():
+    """l . w <= |l| |w| (Cauchy and Schwarz)."""
+    return show(dot(_el, _wl) <= _size(_el) * _size(_wl))
+
+
+@theorem
+def a_cross_is_at_most_the_product_of_the_sizes():
+    """|l x w| <= |l| |w|."""
+    return show(_size(cross(_el, _wl)) <= _size(_el) * _size(_wl))
+
+
+@theorem
+def a_number_times_a_positive_one_below_a_product_is_below_the_other_factor():
+    """rt s1 = e and e <= s1 s2 with s1 > 0 give rt <= s2."""
+    with given(_rt * _s1 == _e, _e <= _s1 * _s2):
+        return show(_rt <= _s2)
+
+
+@theorem
+def the_spin_turns_only_by_the_tide():
+    """Along the pair equation, L = x cross x' has L' = x cross f, in each axis: the pull of the
+    pair is along x, and x cross x = 0."""
+    spin = cross(_q, _v)
+    with given(norm_squared(_q) > 0):
+        pull = _q * (-(_pm1 + _pm2) / (norm_squared(_q) * _size(_q))) + _f
+        rates = [(_q[n], _v[n]) for n in range(3)] + [(_v[n], pull[n]) for n in range(3)]
+        torque = cross(_q, _f)
+        return all(show(change(spin[n], rates) == torque[n]) for n in range(3))
+
+
+@theorem
+def the_spin_grows_no_faster_than_r_times_the_tide():
+    """Along the pair equation, where L != 0: d|L|/dt <= r |f|. As |L| d|L|/dt = L . L' and
+    L' = x cross f, d|L|/dt <= |x cross f| <= r |f|."""
+    spin = cross(_q, _v)
+    with given(norm_squared(_q) > 0, norm_squared(spin) > 0):
+        pull = _q * (-(_pm1 + _pm2) / (norm_squared(_q) * _size(_q))) + _f
+        rates = [(_q[n], _v[n]) for n in range(3)] + [(_v[n], pull[n]) for n in range(3)]
+        torque = cross(_q, _f)
+        rate = change(_size(spin), rates)
+        chain = show(rate * _size(spin) == dot(spin, torque))
+        dots = _two_vectors(a_dot_is_at_most_the_product_of_the_sizes, spin, torque)
+        crosses = _two_vectors(a_cross_is_at_most_the_product_of_the_sizes, _q, _f)
+        step = a_number_times_a_positive_one_below_a_product_is_below_the_other_factor.where(
+            [(_rt, rate), (_s1, _size(spin)), (_e, dot(spin, torque)), (_s2, _size(torque))]
+        )
+        return chain and show(rate <= _size(_q) * _size(_f), using=[dots, step, crosses])
+
+
+@theorem
+def the_energy_changes_at_the_speed_times_the_tide():
+    """Along the pair equation, h = |x'|^2 / 2 - M / r has h' = x' . f, so h' <= |x'| |f|: the
+    central terms cancel."""
+    with given(norm_squared(_q) > 0):
+        pull = _q * (-(_pm1 + _pm2) / (norm_squared(_q) * _size(_q))) + _f
+        rates = [(_q[n], _v[n]) for n in range(3)] + [(_v[n], pull[n]) for n in range(3)]
+        energy = norm_squared(_v) / 2 - (_pm1 + _pm2) / _size(_q)
+        dots = _two_vectors(a_dot_is_at_most_the_product_of_the_sizes, _v, _f)
+        return show(change(energy, rates) == dot(_v, _f)) and show(
+            change(energy, rates) <= _size(_v) * _size(_f), using=[dots]
+        )
+
+
 @theorem
 def the_tidal_bound_and_the_spin_and_energy_rates():
-    """Not shown: |f| <= 2 m3 r/(R-r)^3, |L|' <= r|f|, h' <= |x'||f| for the three-body pair equation."""
-    return sorry("tidal bound and the two rate bounds: vector calculus, proved by hand in the .md")
+    """|f| <= 2 m3 r/(R-r)^3, |L|' <= r|f|, h' <= |x'||f| for the three-body pair equation. Since
+    2026-12-17 the spin rate and the energy rate are checked, for every vector f (so for the
+    tide); the tidal bound is the named sorry `the_tidal_bound`. The top of this file lists what is
+    read."""
+    return (
+        the_tidal_bound()
+        and the_spin_turns_only_by_the_tide()
+        and the_spin_grows_no_faster_than_r_times_the_tide()
+        and the_energy_changes_at_the_speed_times_the_tide()
+    )
 
 
 @theorem

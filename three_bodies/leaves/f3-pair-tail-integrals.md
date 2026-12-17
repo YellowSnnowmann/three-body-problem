@@ -12,7 +12,12 @@ divergence inequality, and an exact example. Two named sorries stay (section 6).
 ## Joins made by reading (no program checks them)
 
 1. **Tidal bound** `|f| <= 2 m3 r / (R - r)^3`. Derived by hand in section 2. Not taken from a book.
+   A named `sorry` in the program (`the_tidal_bound`).
 2. **Rates.** For L = x cross x': `|L|' <= r |f|`, and `h' <= |x'| |f|`. Derived by hand in section 2.
+   Since 2026-12-17 both are checked by program (section 2). Read: that the `f` of the checked
+   theorems is the tide (they hold for every vector `f`), that `d|L|/dt` is taken where `L != 0`,
+   and that through `L = 0` the integrated form uses `|L'| <= r |f|` and that the norm is
+   1-Lipschitz (join 3).
 3. Calculus steps: mean value inequality for a vector field, the fundamental theorem of calculus
    for the primitives that the program checks as identities, and the open-closed (continuity)
    argument in section 5.
@@ -57,6 +62,15 @@ Combined: `c(t) >= c0 - 2 m3 integral r^2/(R - r)^3`.
 
 **Energy.** For `h = |x'|^2/2 - M/r`, the central terms cancel and `h' = x' . f <= |x'| |f|`.
 Also `|x'|^2 = 2 (h + M/r)`.
+
+**Checked since 2026-12-17.** The spin rate and the energy rate are checked by program, for every
+place, velocity and positive mass in space and every vector `f`, along the pair equation written
+as rates for `change` (as the site piece `02-pair-tail-tide-and-rates` states them):
+`the_spin_turns_only_by_the_tide` (`L' = x cross f`, each axis),
+`the_spin_grows_no_faster_than_r_times_the_tide` (where `L != 0`, `d|L|/dt <= r |f|`, from
+`|L| d|L|/dt = L . L'`, Cauchy and Schwarz, and `|x cross f| <= r |f|`), and
+`the_energy_changes_at_the_speed_times_the_tide` (`h' = x' . f <= |x'| |f|`). The tidal bound is
+the narrower named `sorry` `the_tidal_bound`.
 
 **On the task's form.** The task writes `r/(R - r)^2` for the spin integrand. That is a valid
 but cruder bound (from `|f| <= 2 m3/(R - r)^2`). It has the same log divergence for u > 0. The
@@ -124,10 +138,13 @@ If H3 is replaced by the bound r >= rmin only after a finite time, shift t0.
 
 Shown by program (exact, on unknowns): affine rewrite, both primitives' derivative identities
 (as fractions), the energy closed form, the strict bootstrap inequality, the envelope comparison,
-the harmonic lower bound, the example K = 5/16.
+the harmonic lower bound, the example K = 5/16, and (since 2026-12-17) the spin and energy rates
+of section 2.
 
 Named sorries (`--sorries`):
-1. `the_tidal_bound_and_the_spin_and_energy_rates`: vector calculus, hand proof in section 2.
+1. `the_tidal_bound`: the tidal bound `|f| <= 2 m3 r / (R - r)^3`, hand proof in section 2. Until
+   2026-12-17 the sorry was `the_tidal_bound_and_the_spin_and_energy_rates`, for the tidal bound
+   and both rates; the rates are checked now, and that theorem calls the four pieces.
 2. `the_integral_of_the_bound_bounds_the_drift`: fundamental theorem of calculus, and the
    open-closed bootstrap step.
 

@@ -17,7 +17,7 @@ count of radial periods and not of angular revolutions, and the claimed
 2. `T = E + U` with `T >= 0` is the energy law (textbook, derived by
    hand). The velocity is taken in the centre-of-mass frame. The centre
    moves with a constant exact rational velocity.
-3. The spatial Kustaanheimo-Stiefel algebra is checked in the chem file
+3. The spatial Kustaanheimo-Stiefel algebra is checked in the program
    (`spatial_kustaanheimo_stiefel_identities`: the map and its radius,
    the KS equation with the tide, the invariants `ell` and `c0`, the
    energy, and the lift into KS). Read for it: the chain rule for
@@ -25,8 +25,14 @@ count of radial periods and not of angular revolutions, and the claimed
    keeps a value, and that its letters are the pair's. The planar
    Levi-Civita algebra is checked in `s2-validated-segment-floor.totum.py`.
    That file was written by another leaf and is used as is.
-4. Picard-Lindelof, Gronwall and the interval Newton method are used as
-   textbook theorems. They are named `sorry`s here.
+4. Picard-Lindelof and Gronwall are used as textbook theorems. They are
+   named `sorry`s here. The interval Newton step (step 3) is a call since
+   2026-12-17, in `p1-certified-prefix-crossing-time.totum.py`: it calls
+   section 3 of `b4-f-foundations-validated-tracking` (checked algebra)
+   and that leaf's J2 (interval inclusion), J4 (mean value theorem) and
+   J5 (intermediate value theorem), which are named `sorry`s there. Read
+   for it: that the letters of step 3 are those of the called theorems,
+   and that the box `J` is symmetric about its midpoint (that leaf's H3).
 5. An implementation must compute with outward rounding or exact
    rationals. That the code does so is not checked by any program here.
    No code is written for this leaf.
@@ -329,7 +335,13 @@ Named `sorry`s (all textbook, none a research problem):
 
 1. `validated_step_existence_and_inclusion` (Picard-Lindelof on a box).
 2. `enclosure_width_tends_to_zero_as_precision_grows` (Gronwall).
-3. `interval_newton_isolates_the_crossing_time`.
+
+`interval_newton_isolates_the_crossing_time` was the third. Since
+2026-12-17 it is a call, in `p1-certified-prefix-crossing-time.totum.py`
+(join 4 above). It is a program of its own because
+`b4-f-foundations-validated-tracking` uses this one (for the KS
+identities), and two programs cannot use each other. It rests on J2, J4
+and J5 of that leaf, which node F1 already lists, so no open step is new.
 
 `spatial_kustaanheimo_stiefel_identities` (KS algebra, spatial) was a
 `sorry` and is now checked (2026-12-16).

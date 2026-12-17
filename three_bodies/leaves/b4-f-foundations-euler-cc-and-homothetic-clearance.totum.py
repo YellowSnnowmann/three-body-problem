@@ -5,6 +5,10 @@ for every central configuration, the Euler one included. The clearance leaf's hy
 `sorry a_is_a_central_configuration` is replaced by the exact derivation of
 `r2-g7-f3-euler-cc-equation-exact`, and the two are spliced.
 
+Since 2026-12-17 the splice itself (the theorem that calls the clearance leaf's radial law) is in
+`f3-exact-homothetic-clearance`, which uses this program for the Euler case. This program no longer
+uses the clearance leaf: two programs cannot use each other.
+
 Covered inventory residuals: f-foundations-r22 (exact homothetic clearance), f-foundations-r29
 (Euler CC existence), f-foundations-r30 (the exact CC equation). Hand proof and joins:
 `b4-f-foundations-euler-cc-and-homothetic-clearance.md` beside this file.
@@ -21,9 +25,10 @@ What this program does:
        `r2-g7-f3-euler-cc-existence`. Uniqueness is strict monotonicity.
   (II) The central-configuration equations for the Euler data (the exact-equation leaf), and the
        radial law for `s'' = -kappa / s^2` at `E = 0` (the clearance leaf).
-  (III) The splice: the root exists; the Euler shape at a root is a central configuration with
-       `kappa = U1 / I > 0`; the radial law turns that into clearance, parting, and speeds to 0.
-       No central-configuration hypothesis is left.
+  (III) The scaling step for the splice: the root exists; the Euler shape at a root is a central
+       configuration with `kappa = U1 / I > 0`; the homothetic curve solves Newton's equations. The
+       splice with the radial law, which turns that into clearance, parting, and speeds to 0, is
+       `exact_homothetic_clearance_for_the_euler_collinear_case` of `f3-exact-homothetic-clearance`.
   (IV) The clearance criterion: on the homothetic orbit every gap is a fixed starting gap times a
        ratio `>= 1`, so "no gap at most d, for all t >= 0" holds iff the smallest starting gap
        exceeds d.
@@ -39,9 +44,9 @@ unknowns of one theorem are those of the next (including `ratio = s(t)/s(0)`, `g
 gap`, so `ratio(0) = 1`), the meaning of parting and of the speeds tending to 0, and the `happens`
 readings of join 9 (`hh` is `h` along the motion, the auxiliary motion lasts, `hh` is continuous).
 
-Sources: only the two repo leaves it `use`s. Moulton (1910) names the quintic and Moeckel names
-central configurations; neither was read, and nothing rests on them, since the quintic is derived
-by identity in the exact-equation leaf.
+Sources: the repo leaf it `use`s, and the clearance leaf, read. Moulton (1910) names the quintic
+and Moeckel names central configurations; neither was read, and nothing rests on them, since the
+quintic is derived by identity in the exact-equation leaf.
 """
 
 from fractions import Fraction as Fx
@@ -49,7 +54,6 @@ from fractions import Fraction as Fx
 from totum import *
 
 exact_leaf = use("r2-g7-f3-euler-cc-equation-exact")
-clearance_leaf = use("f3-exact-homothetic-clearance")
 
 
 # =============================================================================================
@@ -157,7 +161,8 @@ def exactly_one_positive_root():
 
 
 # =============================================================================================
-# (II) The central-configuration equations for the Euler data, and the radial law.
+# (II) The central-configuration equations for the Euler data. (The radial law is in the clearance
+#      leaf, which now uses this program.)
 # =============================================================================================
 
 
@@ -169,23 +174,9 @@ def the_euler_data_is_a_central_configuration():
     return exact_leaf.a_is_a_central_configuration_for_the_euler_data()
 
 
-@theorem
-def the_clearance_radial_law():
-    """The clearance leaf's radial law, unchanged. It takes only a central configuration with
-    kappa > 0, which (III) supplies."""
-    return (
-        clearance_leaf.the_radial_energy_is_kept()
-        and clearance_leaf.the_radial_push_changes_as_w_over_s_times_its_gap()
-        and clearance_leaf.the_radial_motion_at_zero_energy_never_turns_and_never_falls_in()
-        and clearance_leaf.s_cubed_goes_up_at_a_fixed_rate_from_s_at_least_1_m()
-        and clearance_leaf.so_s_passes_every_length_in_time()
-        and clearance_leaf.so_the_speed_tends_to_0()
-    )
-
-
 # =============================================================================================
-# (III) The splice. The root exists; the Euler shape is a central configuration with kappa > 0;
-#       the radial law gives s' > 0, s >= s0 and s -> infinity. No CC hypothesis is left.
+# (III) The scaling step of the splice. The splice itself (root, Euler CC, this step and the radial
+#       law, which gives s' > 0, s >= s0 and s -> infinity) is in f3-exact-homothetic-clearance.
 # =============================================================================================
 
 
@@ -199,21 +190,6 @@ def the_homothetic_ansatz_solves_newton_given_a_central_configuration():
     a_i, pull_i = unknown("a_i"), unknown("pull_i")
     with given(pull_i == -kappa_ * a_i, Spp == -kappa_ / S**2):
         return show(Spp * a_i == pull_i / S**2)
-
-
-@theorem
-def exact_homothetic_clearance_for_the_euler_collinear_case():
-    """THE SPLICE, WHOLE. The root exists (`happens`, no sorry); the Euler shape is a central
-    configuration with kappa > 0 (exact-equation leaf); the scaling ansatz is a Newton solution;
-    the radial law gives s' > 0, s >= s0 and s -> infinity. Hence every gap grows, clearance holds
-    iff the smallest starting gap exceeds d, every pair parts, and every speed tends to 0. No
-    central-configuration hypothesis is left."""
-    return (
-        exactly_one_positive_root()
-        and the_euler_data_is_a_central_configuration()
-        and the_homothetic_ansatz_solves_newton_given_a_central_configuration()
-        and the_clearance_radial_law()
-    )
 
 
 # =============================================================================================
@@ -351,6 +327,6 @@ def the_rational_equal_mass_start_has_energy_zero():
 
 @main
 def say():
-    print("Euler CC splice: clearance leaf + exact-equation leaf + `happens` root (no sorry).")
+    print("Euler CC: exact-equation leaf + `happens` root (no sorry); spliced in f3-exact.")
     print("equal-mass Euler shape (-1, 0, 1): kappa = 5/4, U1 = 5/2, I = 2, lambda^2 = 5/2.")
     print("gap 1 clears d = 1/2 and not d = 3/2; the positive root is a `happens` crossing.")

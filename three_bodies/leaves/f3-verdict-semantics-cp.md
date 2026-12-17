@@ -7,10 +7,19 @@ and is named.
 
 ## Joins made by reading, and sources
 
-- J1. The `.totum.py` checks only the numbers of one example (Section 4). It does
-  not check Sections 2, 3, 5 or 6. Those are hand proofs. Three `sorry`s mark them:
-  `conditional_report_is_sound`, `no_bounded_orbit_at_zero_energy`, and the open
-  `f3_clearance_of_parabolic_orbits`.
+- J0 (2026-12-17). Claims 1 and 2 are calls now, not `sorry`s:
+  `conditional_report_is_sound` calls F-b and F-c, and `no_bounded_orbit_at_zero_energy`
+  calls F-a (all of `fact_what_is_left`, with no `sorry`). Read: NOHIT here is no collision
+  (no gap reaches 0, and the motion goes on for all t >= 0), while F-b is stated for gaps that
+  stay at least some d > 0. F-b uses that floor only for the far body's spin in its second
+  case, where the pair is bound, and the no-floor spin bound of
+  [b4-f-foundations-f3-clearance-of-parabolic-orbits](b4-f-foundations-f3-clearance-of-parabolic-orbits.md)
+  (section 9, checked there) takes its place; the far-body theorems take any bound on that
+  spin. F-a takes no floor (no theorem it calls is given anything about d).
+- J1. The `.totum.py` checks the numbers of one example (Section 4), and calls F-a, F-b
+  and F-c for Sections 2 and 3. It does not check Sections 5 or 6. Those are hand proofs.
+  One `sorry` is left: the open `f3_clearance_of_parabolic_orbits` (until 2026-12-17,
+  `conditional_report_is_sound` and `no_bounded_orbit_at_zero_energy` were `sorry`s too).
 - J2. That the hypotheses of the conditional report are those of
   `fact_what_is_left.what_is_left_at_zero_energy` is read, not checked.
 - J3. The homothetic ansatz and the scaling law (Section 4) are standard and
@@ -65,7 +74,8 @@ limiting speeds are 0".
 **Claim 1.** For every exact E = 0 start, CP(x) is a true statement.
 
 Proof. It is the implication F-b and F-c. The conclusion of F-b is ALLPART.
-F-c adds the speeds. No fact about x beyond E = 0 is used. QED (hand join J2).
+F-c adds the speeds. No fact about x beyond E = 0 is used. QED (hand join J2; since
+2026-12-17 a call, with the floor read as in J0).
 
 Two consequences.
 
@@ -86,7 +96,7 @@ escaping with positive speed to spare": the verdict set is {CP}, as asked.
 
 Proof. Case HIT: the motion does not exist for all time, so not STAY by the
 definition. Case NOHIT: F-a gives SIZE, so the distances pass every bound. Not STAY.
-QED. (hand join: the case split, J4.)
+QED. (hand join: the case split, J4; since 2026-12-17 a call to F-a, J0.)
 
 So the boundedness question at E = 0 has the answer "no". Its inputs are only the
 sign of E (decided by the A-leaves) and Claim 2. No NOHIT certificate is needed,
@@ -218,5 +228,7 @@ suggestion is to add that second named sorry there, or to keep it in this leaf a
 - Also: `totum` reports 1 theorem resting on assumptions, `hit_time_is_cubic_in_the_data`.
   It only restates the hit-time law (read, J3) as algebra; it does not derive it.
 - Checks run: `uv run totum three_bodies/leaves/f3-verdict-semantics-cp.totum.py`
-  passes. `--sorries` on that file lists the three named sorries. `--sorries` on
+  passes. `--sorries` on that file listed the three named sorries. Since 2026-12-17
+  (totum 0.6.0): `not finished (8 theorems; resting 1 on sorry, 3 on assumptions)`, one
+  `sorry` (`f3_clearance_of_parabolic_orbits`); about 11 s, most of it `fact_what_is_left`. `--sorries` on
   `general_theorem.totum.py` was not run (deferred, and I edited no totum or other file).
