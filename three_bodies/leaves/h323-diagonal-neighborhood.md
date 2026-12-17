@@ -363,7 +363,7 @@ sections.
   [h322](h322-limit-secular-equations.totum.py) (forward window of
   secular length `T + 1/(M p)`). This leaf has not rechecked that file
   against the count in J9; the count is read.
-* `--sorries` on this leaf's chem file lists one sorry: the bound
+* `--sorries` on this leaf's program lists one sorry: the bound
   `3 < pi < 16/5` on the exact pi (2026-12-17; it was the sine chord).
   Run on `general_theorem.totum.py` was not done: this leaf does not
   touch it.

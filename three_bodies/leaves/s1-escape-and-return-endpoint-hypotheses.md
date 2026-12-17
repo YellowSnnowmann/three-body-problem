@@ -34,7 +34,8 @@ Joins that no program checks:
 1. For the osculating ellipse of the pair at time t: `r(t) >= a(1-e)` and `|s|^2 = kappa a (1-e^2)`.
    Textbook Kepler. The position lies on its own osculating ellipse. Not looked up.
 2. The chem file works with scalars. The step from vectors to magnitudes of `s` is by hand.
-3. DR below. Not shown. A named sorry.
+3. DR below. Not shown here: since 2026-12-17 it is c1's dr_uniform_in_B (join 0), for S >= S*,
+   the section radius chosen once (section 6, item 4).
 4. The convention that the S1 section radius `S` is the same at launch and at re-entry. It is read from `LEAF_B.md`.
 5. The two-line sum in `J_loss_under_drift` is trivial algebra. The program checks the two parts, not the sum.
 6. `s1_hands_over_margin` joins its parts with `and`. totum does not link the unknowns of
