@@ -247,7 +247,7 @@ def leaf_m1o_outside_band_lyapunov():
 
     Leaf of M1. Proof: [m1o-outside-band-lyapunov.md](../leaves/m1o-outside-band-lyapunov.md).
     This calls `budget_is_exhausted_for_every_budget`, `invariant_circle_exists_in_the_trip_map`,
-    `exact_start_lies_on_such_a_set` of its program, which together rest on all 3 named `sorry`s
+    `exact_start_lies_on_such_a_set` of its program, which together rest on all 2 named `sorry`s
     that the program lists.
 
     Joined by reading: that the called theorems state what M1 takes from this leaf.
@@ -391,7 +391,8 @@ def leaf_m2_gate_exact_decision():
 
     Leaf of M2. Proof: [m2-gate-exact-decision.md](../leaves/m2-gate-exact-decision.md). This
     calls `note_107_mechanics`, `what_is_left_after_the_gate_is_not_shown_here` of its program,
-    which together rest on all 2 named `sorry`s that the program lists.
+    which together rest on the 1 named `sorry` that the program lists (`note_107_mechanics` is
+    shown for every state by `m2-note-107-gate`, with no `sorry`).
 
     Joined by reading: that the called theorems state what M2 takes from this leaf.
     """
@@ -408,7 +409,8 @@ def leaf_m2_frozen_reduces_to_m1():
     Leaf of M2. Proof: [m2-frozen-reduces-to-M1.md](../leaves/m2-frozen-reduces-to-M1.md). This
     calls `note_107_gate_and_concavity`, `case_two_has_no_diameter_bound`,
     `m1_fixed_pair_diameter` of its program, which together rest on all 3 named `sorry`s that the
-    program lists.
+    program lists (sections 1 and 2 of note 107 are shown by `m2-note-107-gate`; its section 4 is
+    the sorry of `note_107_gate_and_concavity`).
 
     Joined by reading: that the called theorems state what M2 takes from this leaf.
     """
@@ -445,7 +447,8 @@ def leaf_m2_band_transfer():
     `the_gate_forces_y_below_t_in_the_band`, `the_sandwich_holds_at_every_turn_beyond_S1`,
     `a_uniform_psi_of_e_over_all_orbits_of_one_level_excludes_unbounded_returns`,
     `the_carry_across_one_compact_stretch_for_a_given_orbit` of its program, which together rest
-    on all 5 named `sorry`s that the program lists.
+    on all 4 named `sorry`s that the program lists (`the_gate_forces_y_below_t_in_the_band` is
+    shown for every state by `m2-note-107-gate`, with no `sorry`).
 
     Joined by reading: that the called theorems state what M2 takes from this leaf.
     """

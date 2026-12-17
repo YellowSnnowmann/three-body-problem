@@ -13,8 +13,11 @@ Joins by reading, and joins no program here checks (the md lists them with sourc
   R >= 2 h^2 / (G M) at every turn beyond S1 are the named sorry
   `the_turn_hypotheses_hold_at_every_turn_beyond_S1`.
 - J-gate. The gate (1) of note 107 is only the arithmetic test K > max((A+B)^3, (A/2+B)^2 (4A+B)) at h = 1.
-  That it forces y < t in the band is note 107 sections 1 and 2 (read, not re-derived). Nothing below uses
-  more than the test itself.
+  That it forces y < t in the band, with l <= G0 and the binding bound for jk, is note 107
+  sections 1 and 2, shown for every state in space by `m2-note-107-gate` (called below). Read are
+  its joins J1 (its unknowns are note 107's state in Jacobi arrows), J2 (p, z and the other named
+  unknowns are fixed by their equations) and J3 (modus ponens from its checked theorems). The
+  example uses only the arithmetic test.
 - J-orbit. That the explicit crossing state below lies on a safe orbit with an earlier turn of margin e is
   NOT shown. The program shows a state, not an orbit.
 - J-O. Whether orbits with unbounded returns exist at negative energy is open (node O). Nothing is claimed.
@@ -31,6 +34,7 @@ from fractions import Fraction as Q
 from totum import *
 
 _turn = use("m2-turn-margin-formula")
+_gate = use("m2-note-107-gate")
 _joule = "kg m^2 s^-2"
 
 
@@ -224,8 +228,15 @@ def the_example_state_lies_on_a_safe_orbit_with_an_earlier_turn_of_margin_e():
 @theorem
 def the_gate_forces_y_below_t_in_the_band():
     """J-gate. Note 107 sections 1 and 2: the arithmetic test excludes y in [t, 1 + h] by L^2 <= 2 T I,
-    K <= M I U^2 and the Cauchy step. Read, not re-derived. The example uses only the arithmetic test."""
-    return sorry("mechanics of note 107 sections 1 and 2")
+    K <= M I U^2 and the Cauchy step; l <= G0; and (1 - y) E_jk <= -eta W, so E_jk < -eta W if
+    eta > 0. Shown for every state in space by `m2-note-107-gate`. The example uses only the
+    arithmetic test."""
+    return (
+        _gate.the_gate_excludes_the_band()
+        and _gate.the_gap_is_at_most_G0()
+        and _gate.the_gate_binds_the_third_pair()
+        and _gate.with_eta_above_zero_the_third_pair_is_bound()
+    )
 
 
 # The unknowns of m2-turn-margin-formula, for its section 3: the margin u, w = B_k / R, the motion

@@ -1,8 +1,8 @@
 # m2-band-transfer: carrying the margin across a change of binary
 
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: new math. Program:
-[m2-band-transfer.totum.py](m2-band-transfer.totum.py) (20 theorems, 5 named `sorry`s, 7 resting on
-`given` assumptions; `--sorries` lists the five). It uses `m2-turn-margin-formula`, so a check of it
+[m2-band-transfer.totum.py](m2-band-transfer.totum.py) (20 theorems, 4 named `sorry`s, 8 resting on
+`given` assumptions; `--sorries` lists the four). It uses `m2-turn-margin-formula`, so a check of it
 alone takes about 5 to 7 minutes (in a tree run that program is checked once anyway).
 
 **Status: reduced, and the statement as written is ill-posed.** Three things are shown.
@@ -25,7 +25,10 @@ an orbit (join J-orbit below).
 Joins that no program checks:
 
 * **J-gate.** That the test (1) excludes the band y in [t, 1+h] is note 107 sections 1 and 2
-  (`L^2 <= 2 T I`, `K <= M I U^2`, the Cauchy step). Read, not re-derived. The program uses only
+  (`L^2 <= 2 T I`, `K <= M I U^2`, the Cauchy step). Shown since 2026-12-17 for every state in
+  space by [m2-note-107-gate](m2-note-107-gate.totum.py), with l <= G0 and the binding bound;
+  read are its joins J1 (its unknowns are the state in Jacobi arrows) and J2 (the named unknowns
+  p, z, X). The program uses only
   the arithmetic test `K > max((A+B)^3, (A/2+B)^2 (4A+B))`, which
   [m2-gate-exact-decision](m2-gate-exact-decision.md) proves equivalent to (1) at some t.
 * **J-sand.** The sandwich `0.74 w <= u <= 1.01 w`, `w = B_k / R`, at every turn beyond S1
@@ -256,8 +259,8 @@ changing from ij to ik between turn n and turn n+1.
   section 4 from `given` facts.
 * Hand: (X) in general (two lines, J-jacobi), the reading of section 4 consequences, the remarks
   of section 5 (note 107, read).
-* Named `sorry`s in the program: J-orbit (the example is on a safe orbit), J-gate (the mechanics),
-  the turn hypotheses of J-sand (the rest of the sandwich is checked), the unbounded-return
+* Named `sorry`s in the program: J-orbit (the example is on a safe orbit), the turn hypotheses
+  of J-sand (the rest of the sandwich is checked), the unbounded-return
   question, and the B step.
 
 ## Verdict

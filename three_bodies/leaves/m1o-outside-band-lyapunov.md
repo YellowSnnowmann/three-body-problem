@@ -25,7 +25,7 @@ open statements, neither of which any repo file proves.
   repo's own definition of T.
 - HAND JOIN 3: that the polar band Z_delta and the margin V are different
   conditions (section 1, item 3). Read from `LEAF_B.md`.
-- The program checks only exact finite arithmetic and lists three `sorry`s.
+- The program checks exact finite arithmetic and Archimedes (`for_each_n`), and lists two `sorry`s.
 - No float is used.
 
 ## 0. The statement
@@ -65,8 +65,10 @@ eta_n = delta(R_max,n).
 *Proof.* On such a trip eta_n = C R^-p >= C B^-p =: e > 0. After N0 = floor(m/(2e)) + 1
 such trips the partial sum is at least N0 e > m/2. Further terms are positive. []
 
-The program checks the numbers for p = 3 on a grid (`bounded_trips_exhaust_any_eta_budget`). The universal case is the
-named sorry `budget_is_exhausted_for_every_budget` (Archimedes, one line above).
+The program checks the numbers for p = 3 on a grid (`bounded_trips_exhaust_any_eta_budget`). The universal case,
+`budget_is_exhausted_for_every_budget`, is shown since 2026-12-17 for every C > 0, B >= 1, m > 0 with
+`for_each_n` (Archimedes): 2^n e <= m/2 for each n would give e = C/B^3 <= 0. That a nonempty set of
+whole numbers has a least member is read (join 0 of the program).
 
 So the clause "sum eta_n <= m/2 unconditional on the number of trips" is
 false for any orbit that stays bounded and keeps returning, and this is the

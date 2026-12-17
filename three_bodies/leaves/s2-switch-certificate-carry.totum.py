@@ -3,11 +3,15 @@
 Checked: (1) under the gate, jk is strictly nearer than the minimal gap, so a switch between
 two pairs that share the gated body cannot happen; (2) the band of the hysteresis h lies in the
 gate band; (3) a fixed loss c per switch uses up any margin e after e/c switches; (4) the
-margin identity E_pair - E = U_far - T_far. Joins by reading are listed in the md file. Two
-named sorries: note 107 (the gate itself) and the open carry across a compact segment.
+margin identity E_pair - E = U_far - T_far. Joins by reading are listed in the md file. One
+named sorry: the open carry across a compact segment. The gate itself (note 107: y < t in the
+band) is shown for every state by `m2-note-107-gate`; read are its joins J1 (its unknowns are note
+107's state in Jacobi arrows) and J2 (p = min(r_ij, r_ik) and the other named unknowns).
 """
 
 from totum import *
+
+_gate = use("m2-note-107-gate")
 
 
 @theorem
@@ -47,10 +51,11 @@ def the_margin_is_the_far_pull_minus_the_far_motion():
 
 @theorem
 def the_gate_itself_is_note_107():
-    """Hand join, named sorry. Note 107 sections 1 and 2: if (1) holds at y = t and y = 1+h
-    for the body i, then throughout the band max(r_ij, r_ik) <= h min(r_ij, r_ik) the ratio
-    y = r_jk / min(r_ij, r_ik) is below t."""
-    return sorry("note_107_gate: y < t throughout the band, read from note 107, not re-derived")
+    """Note 107 sections 1 and 2: if (1) holds at y = t and y = 1+h for the body i, then throughout
+    the band max(r_ij, r_ik) <= h min(r_ij, r_ik) the ratio y = r_jk / min(r_ij, r_ik) is below t.
+    Shown for every state in space, with W > 0 and 0 < t < 1, by `the_gate_excludes_the_band` of
+    `m2-note-107-gate`."""
+    return _gate.the_gate_excludes_the_band()
 
 
 @theorem

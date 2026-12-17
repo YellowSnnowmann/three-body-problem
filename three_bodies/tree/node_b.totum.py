@@ -505,7 +505,8 @@ def leaf_s2_switch_certificate_carry():
     Leaf of S2. Proof:
     [s2-switch-certificate-carry.md](../leaves/s2-switch-certificate-carry.md). This calls
     `the_gate_itself_is_note_107`, `the_margin_across_a_compact_segment_with_switches` of its
-    program, which together rest on all 2 named `sorry`s that the program lists.
+    program, which together rest on the 1 named `sorry` that the program lists
+    (`the_gate_itself_is_note_107` is shown for every state by `m2-note-107-gate`).
 
     Joined by reading: that the called theorems state what S2 takes from this leaf.
     """

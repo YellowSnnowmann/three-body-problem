@@ -2,9 +2,13 @@
 
 Joins made by reading, which no program checks:
 
-- Note 107 sections 1, 2 and 4: that d > G0 freezes the order of r_ij, r_ik, that r_ij <= b, and that
-  2Wd > m_i m_j gives the diameter bound by the concavity estimate. This is the sorry
-  `note_107_gate_and_concavity`. Nothing here re-proves it.
+- Note 107 sections 1 and 2 (the gate, l <= G0 in the band, and the binding bound) are shown
+  for every state in space by `m2-note-107-gate`, which `note_107_gate_and_concavity` calls;
+  read are its joins J1 (its unknowns are note 107's state in Jacobi arrows), J2 (p, z and the
+  other named unknowns) and J3 (modus ponens from its checked theorems). Note 107 section 4: that
+  d > G0 freezes the order of r_ij, r_ik, that r_ij <= b, and that 2Wd > m_i m_j gives the
+  diameter bound by the concavity estimate, is the narrower sorry there.
+  Nothing here re-proves it.
 - The Jacobi equations of motion, the tide bound |DF| <= 2/|x|^3 for F(x) = x/|x|^3, the rates
   e' = q'.tide and c' = q x tide, and the continuity (bootstrap) argument of section 5 of the
   markdown. Written out there in full, by hand. They are the sorry
@@ -20,6 +24,8 @@ re-read, only quoted through note 107); `LEAF_B.md` (read); `the_end_state.totum
 from fractions import Fraction as Q
 
 from totum import *
+
+_gate = use("m2-note-107-gate")
 
 # --- 1. The frozen case and the mass condition ---------------------------------------------------
 
@@ -53,8 +59,21 @@ def the_pair_virial_is_exact():
 @theorem
 def note_107_gate_and_concavity():
     """Note 107 sections 1, 2, 4: d > G0 freezes the order of r_ij, r_ik on every safe prefix, gives
-    r_ij <= b, and if 2Wd > m_i m_j gives a diameter bound. Hand proofs there, not re-derived."""
-    return sorry("note 107 sections 1, 2, 4: the gate, the width b and the concavity diameter bound")
+    r_ij <= b, and if 2Wd > m_i m_j gives a diameter bound.
+
+    Sections 1 and 2 are shown for every state in space by `m2-note-107-gate` (y < t, l <= G0
+    and the binding bound in the band). Section 4 is a hand proof there, not re-derived: the
+    narrower sorry."""
+    return (
+        _gate.the_gate_excludes_the_band()
+        and _gate.the_gap_is_at_most_G0()
+        and _gate.the_gate_binds_the_third_pair()
+        and sorry(
+            "note 107 section 4: d > G0 freezes the order of r_ij, r_ik on every safe prefix "
+            "(a change passes r_ij = r_ik, in the band at h = 1, where l <= G0 < d), r_ij <= b, "
+            "and if 2Wd > m_i m_j the concavity estimate of note 92 bounds the diameter"
+        )
+    )
 
 
 @theorem
