@@ -3,9 +3,15 @@ isosceles undecided set U and the tangency class T_d.
 
 Joins by reading (no program checks them; the .md lists each with read / quoted status):
   J1. The scaling law of the flow, Phi_t(s_lam x) = s_lam Phi_(lam^(-3/2) t)(x), is the chain rule
-      on y(t) = lam q(lam^(-3/2) t) plus uniqueness of solutions. The program checks only its
-      algebraic core: the Newton force is homogeneous of degree -2 on exact rational data (one
-      dimension, unequal masses), and the least gap scales by lam on exact rational gap lists.
+      on y(t) = lam q(lam^(-3/2) t) plus uniqueness of solutions. Since 2026-12-17 the program
+      checks, for every place, mass, G and lam = mu^2 > 0, that each pull scales by lam^(-2) and
+      that the scaled motion has Newton's rates, and takes uniqueness from J1 of
+      b4-f-foundations-validated-tracking (a named sorry there, open under F1). Read (J-scale,
+      .md section 2): the motion read at the time t / mu^3 changes at 1 / mu^3 times its rates
+      (the chain rule for a change of time by a constant factor); Newton's pull on a body is the
+      sum of the pulls of the other two, each a pull term checked below; the three-body field
+      is locally Lipschitz off collisions, so J1 applies. Also checked, on exact rational data:
+      the least gap scales by lam.
   J2. The isosceles (Routh) reduction to (rho, zeta) with integrals E, L is c1-b6 section 1. The
       program checks its algebra: kappa = g S, mu = 2 m M / S, the pair gap 2 rho, the third gap
       sqrt(rho^2 + zeta^2), the pair threshold E* = -g^2 m^5/(4 L^2) as a perfect-square minimum,
@@ -23,6 +29,10 @@ No outside source was read. Nothing here is a float run: all numbers are Fractio
 from fractions import Fraction as Q
 
 from totum import *
+
+# J1 of validated-tracking (Picard-Lindelof: one maximal motion from each collision-free start)
+# is the uniqueness step of the scaling law (J-scale). Nothing that program uses uses this one.
+_vt = use("b4-f-foundations-validated-tracking")
 
 
 def accel_1d(q, m, G=Q(1)):
@@ -215,15 +225,69 @@ def the_lagrange_triangle_force_identity():
     return ok
 
 
+# ---------------------------------------------------------------- J1: the scaling law, every case
+# lam = mu^2 with mu > 0, so lam^(-1/2) = 1 / mu and lam^(-3/2) = 1 / mu^3. A pull term is
+# G m u_c / |u|^3 for the offset u of the pulling body, along an axis c.
+
+_sc_mu, _sc_g, _sc_m = unknown("mu_s", above=0), unknown("G_s", above=0), unknown("m_s", above=0)
+_sc_u = [unknown(f"u_s{c}") for c in "xyz"]
+_sc_r, _sc_rs = unknown("r_s", above=0), unknown("r_scaled", above=0)
+_sc_q, _sc_v, _sc_a = unknown("q_s"), unknown("v_s"), unknown("A_s")
+
+
+@theorem
+def the_scaled_gap_is_lambda_times_the_gap():
+    """If r > 0 is the length of an offset u in space, and r_scaled > 0 that of mu^2 u, then
+    r_scaled = mu^2 r: a positive root of a square is one number."""
+    with given(
+        _sc_r**2 == _sc_u[0] ** 2 + _sc_u[1] ** 2 + _sc_u[2] ** 2,
+        _sc_rs**2 == sum((_sc_mu**2 * x) ** 2 for x in _sc_u),
+    ):
+        return show(_sc_rs == _sc_mu**2 * _sc_r)
+
+
+@theorem
+def each_pull_scales_by_lambda_to_the_minus_two():
+    """A pull term at the scaled offset mu^2 u, with the scaled gap mu^2 r, is 1 / mu^4 = lam^(-2)
+    times the one at u, along each axis, for every mass, G and offset: the Newton field is
+    homogeneous of degree -2 in the places."""
+    with given(_sc_rs == _sc_mu**2 * _sc_r):
+        return all(
+            show(
+                _sc_g * _sc_m * (_sc_mu**2 * _sc_u[c]) / _sc_rs**3
+                == _sc_g * _sc_m * _sc_u[c] / _sc_r**3 / _sc_mu**4
+            )
+            for c in range(3)
+        )
+
+
+@theorem
+def the_scaled_motion_has_the_rates_of_the_flow():
+    """A place q and its speed v, read at the time t / mu^3, change at v / mu^3 and A / mu^3 (A is
+    Newton's pull there). Then y = mu^2 q and w = v / mu change at w and at A / mu^4, which is the
+    pull at the scaled places by the theorem above: (y, w) moves as the flow does."""
+    rates = [(_sc_q, _sc_v / _sc_mu**3), (_sc_v, _sc_a / _sc_mu**3)]
+    return show(change(_sc_mu**2 * _sc_q, rates) == _sc_v / _sc_mu) and show(
+        change(_sc_v / _sc_mu, rates) == _sc_a / _sc_mu**4
+    )
+
+
 # ---------------------------------------------------------------- J5: textbook, named sorries
 
 
 @theorem
 def the_flow_scales_with_the_start():
-    """Phi_t(s_lam x) = s_lam Phi_(lam^(-3/2) t)(x), where s_lam(q, v) = (lam q, lam^(-1/2) v)."""
-    return sorry(
-        "chain rule on y(t) = lam q(lam^(-3/2) t) with the homogeneity checked above, plus "
-        "uniqueness of solutions for the collision-free field. Shown by hand in .md section 2"
+    """Phi_t(s_lam x) = s_lam Phi_(lam^(-3/2) t)(x), where s_lam(q, v) = (lam q, lam^(-1/2) v).
+
+    Since 2026-12-17: the gaps and pulls scale and the scaled motion has the flow's rates
+    (checked above, for every case), so s_lam of the motion from x, read at lam^(-3/2) t, is a
+    motion from s_lam x; by J1 of validated-tracking (Picard-Lindelof, a named sorry there) it is
+    the one motion from s_lam x. The reading is J-scale (.md section 2)."""
+    return (
+        the_scaled_gap_is_lambda_times_the_gap()
+        and each_pull_scales_by_lambda_to_the_minus_two()
+        and the_scaled_motion_has_the_rates_of_the_flow()
+        and _vt.picard_lindelof_local_existence_and_uniqueness()
     )
 
 
@@ -236,10 +300,10 @@ def kepler_orbits_exist_and_are_periodic_for_each_eccentricity():
 
 # Prints:
 #
-#     the boundary family algebra checks ok (two named sorries: flow scaling, Kepler orbits)
+#     the boundary family algebra checks ok (one named sorry here: Kepler orbits)
 #
 
 
 @main
 def boundary_families():
-    print("the boundary family algebra checks ok (two named sorries: flow scaling, Kepler orbits)")
+    print("the boundary family algebra checks ok (one named sorry here: Kepler orbits)")

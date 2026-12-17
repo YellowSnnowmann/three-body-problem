@@ -8,8 +8,13 @@ Program: `t1-sign-and-equality-verifier.totum.py`.
 Joins made by reading (no program checks them):
 
 * J1. The Python in the chem file is the algorithm of section 4. Read, not checked.
-* J2. The independence theorem (section 3) is a hand proof here. Its
-  chem form is the sorry `sqrt_independence_for_zero_test`.
+* J2. The independence theorem (section 3) is a hand proof here. In the
+  program, `sqrt_independence_for_zero_test` calls `sqrt_independence` of
+  a1-sqrt-independence (node A) since 2026-12-17: the same claim (the square
+  roots of distinct squarefree integers are independent over Q, for every
+  finite set), a named sorry there, so the step is listed once (J2-a1). That a
+  nonzero merged sum is then nonzero is the merge of section 4: each square
+  class is one squarefree integer (`split`). Read.
 * J3. `isqrt(n)` is the floor of the square root (Python docs).
 * J4. About P2: that the critical speed of note 16 has no algebraic
   characterisation is read from the definition in note 16, sections 1
@@ -234,9 +239,10 @@ a join by reading, J5.)
 
 Remaining unshown, named:
 
-* `sqrt_independence_for_zero_test` (chem sorry): shown by hand in section 3,
-  not machine-checked.
-* `critical_speed_equality_is_not_algebraic` (chem sorry): a statement of
+* `sqrt_independence_for_zero_test`: shown by hand in section 3, not
+  machine-checked. Since 2026-12-17 it is a call to a1's `sqrt_independence`
+  (the same step, open under node A; J2-a1).
+* `critical_speed_equality_is_not_algebraic` (a sorry): a statement of
   absence of a characterisation, not a theorem. It marks what P2 lacks.
 * J5 (decidability of real algebraic numbers): textbook, only for the
   general Theorem 3; Theorem 2 does not use it.

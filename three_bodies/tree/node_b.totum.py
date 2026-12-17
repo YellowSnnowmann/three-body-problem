@@ -702,7 +702,8 @@ def leaf_b4_r_return_certificate_obstructions_w_torus_wall():
     `the_floored_component_contains_a_separating_compact_invariant_hypersurface`, `hypothesis_W`,
     `the_fibre_has_no_compact_open_and_closed_part`,
     `no_first_integral_lies_beyond_the_classical_ones` of its program, which together rest on all
-    6 named `sorry`s that the program lists.
+    6 named `sorry`s that the program lists. C2 Theorem D's algebra is checked for every mass, and
+    its topology is the sixth (`the_fibre_has_no_compact_open_and_closed_part`, J5-D).
 
     Joined by reading: that the called theorems state what R takes from this leaf.
     """
@@ -758,9 +759,12 @@ def leaf_b4_r_return_boundary_families():
     [b4-r-return-boundary-families.md](../leaves/b4-r-return-boundary-families.md). This calls
     `the_flow_scales_with_the_start`,
     `kepler_orbits_exist_and_are_periodic_for_each_eccentricity` of its program, which together
-    rest on all 2 named `sorry`s that the program lists.
+    rest on the 2 named `sorry`s that the program lists: its own Kepler step, and J1 of
+    b4-f-foundations-validated-tracking (Picard-Lindelof, the same step as under node F1), which
+    `the_flow_scales_with_the_start` calls for uniqueness.
 
-    Joined by reading: that the called theorems state what R takes from this leaf.
+    Joined by reading: that the called theorems state what R takes from this leaf, and the
+    program's J-scale (the change of time and the sum of the pulls, its md section 2).
     """
     return (
         _b4_r_return_bf.the_flow_scales_with_the_start()

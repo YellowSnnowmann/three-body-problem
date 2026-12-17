@@ -56,20 +56,28 @@ What this program checks exactly (no `sorry`):
   * the wall exists iff int R is nonempty; a wall confines x0 iff x0 in int R (so never at a
     W-witness), and a strict barrier is impossible (finite table);
   * the orbit closure is the smallest closed forward-invariant set through the start;
-  * tori cannot separate the section in three degrees of freedom.
+  * tori cannot separate the section in three degrees of freedom;
+  * C2 Theorem D's algebra for every mass (2026-12-17): Lap_m U = G sum (m_a + m_b) / r_ab^3 > 0
+    off collisions, E0 - L0^2 / (2 I) is harmonic, and the Lagrange identity 2 T I - L^2 >= 0.
 
 Named `sorry` (what --sorries lists):
   1. an_a_posteriori_kam_theorem_for_the_flow_with_three_angles  (3-dof KAM, not in the repo);
   2. the_prescribed_rational_point_lies_on_a_true_invariant_torus (the exact anchor);
   3. the_floored_component_contains_a_separating_compact_invariant_hypersurface (Herman wall);
   4. hypothesis_W                                                 (the open question itself);
-  5. the_fibre_has_no_compact_open_and_closed_part                 (C2 Theorem D, quoted);
+  5. the_fibre_has_no_compact_open_and_closed_part                 (C2 Theorem D, its topology);
   6. no_first_integral_lies_beyond_the_classical_ones              (Bruns/Poincare, quoted).
+Since 2026-12-17 the algebra of C2 Theorem D is checked here for every mass, and the sorry of
+`the_fibre_has_no_compact_open_and_closed_part` keeps only its topology (J5-D).
 
 Joins by reading, with no program checking them (listed again in the .md): J-CONT (well-posedness
 of the flow off collisions), J1 Liouville volume on a regular level, J2 dimension non-separation
 (Hurewicz-Wallman / Engelking) and the reduced section facts, J3 reversibility form (J-SYM), J4
-Bruns/Poincare, J5 strict subharmonicity (C2 Theorem D).  Sources: LEAF_B.md, CONTINUE.md,
+Bruns/Poincare, J5-D (2026-12-17; C2 Theorem D: the algebra is checked here for every mass; its
+topology, Steps 1 to 4 of its proof in c5-s2tail-C2 md section 4.4, the translation-invariant
+extension of a local maximum of f and the second derivative test there, is the named sorry of
+`the_fibre_has_no_compact_open_and_closed_part`; read: that Lap_m is linear).
+Sources: LEAF_B.md, CONTINUE.md,
 leaves/README.md, B-NONH-AUDIT.md, the b4-r-return leaves, m0-tail-spin-floor,
 s2-tail-sufficient-invariant, the herman-wall and rational-anchored-tori leaves: read.  Herman ICM
 1998, KAM literature, Levi-Civita/KS, Bruns/Poincare, Hurewicz-Wallman: quoted, not read.  No
@@ -592,6 +600,90 @@ def tori_separate_the_section_only_in_two_degrees_of_freedom():
 
 
 # --------------------------------------------------------------------------------------
+# C2 Theorem D, re-derived for every mass (2026-12-17, join J5-D).
+# --------------------------------------------------------------------------------------
+# Planar places q_a = (x_a, y_a), any masses m_a > 0, any G > 0, any E0 and L0. The mass
+# Laplacian is Lap_m = sum_a (1 / m_a) (d^2 / dx_a^2 + d^2 / dy_a^2); `change` with the rate 1
+# for one coordinate is the derivative along it (the chain rule, roots and quotients included).
+# c5-s2tail-C2 checks the same algebra at the masses 2, 3, 5 only; here it is for every mass.
+
+_dx1, _dy1, _dx2, _dy2, _dx3, _dy3 = [
+    unknown(n) for n in ("qx1", "qy1", "qx2", "qy2", "qx3", "qy3")
+]
+_dm1, _dm2, _dm3 = [unknown(n, above=0) for n in ("mass1", "mass2", "mass3")]
+_dG = unknown("Gd", above=0)
+_dE0, _dL0 = unknown("E0d"), unknown("L0d")
+_dv = [unknown(n) for n in ("vx1", "vy1", "vx2", "vy2", "vx3", "vy3")]
+_DPLACES = {1: (_dx1, _dy1), 2: (_dx2, _dy2), 3: (_dx3, _dy3)}
+_DMASS = {1: _dm1, 2: _dm2, 3: _dm3}
+
+
+def _gap2(i, j):
+    """The squared distance of bodies i and j."""
+    return (_DPLACES[i][0] - _DPLACES[j][0]) ** 2 + (_DPLACES[i][1] - _DPLACES[j][1]) ** 2
+
+
+def _mass_laplacian(f):
+    """sum over bodies a and directions c of (1 / m_a) d^2 f / d q_(a,c)^2."""
+    total = 0
+    for a in (1, 2, 3):
+        for c in (0, 1):
+            along = [(_DPLACES[a][c], 1)]
+            total = total + change(change(f, along), along) / _DMASS[a]
+    return total
+
+
+@theorem
+def the_potential_is_strictly_subharmonic():
+    """U = G sum m_a m_b / r_ab has Lap_m U = G sum (m_a + m_b) / r_ab^3 > 0 off collisions, for
+    every mass and G (in the plane, Lap (1 / r) = 1 / r^3). Step 5 of C2 Theorem D."""
+    with given(_gap2(1, 2) > 0, _gap2(1, 3) > 0, _gap2(2, 3) > 0):
+        r12, r13, r23 = sqrt(_gap2(1, 2)), sqrt(_gap2(1, 3)), sqrt(_gap2(2, 3))
+        pull = _dG * (_dm1 * _dm2 / r12 + _dm1 * _dm3 / r13 + _dm2 * _dm3 / r23)
+        rate = _dG * ((_dm1 + _dm2) / r12**3 + (_dm1 + _dm3) / r13**3 + (_dm2 + _dm3) / r23**3)
+        return show(_mass_laplacian(pull) == rate) and show(rate > 0)
+
+
+@theorem
+def the_spin_term_is_harmonic():
+    """E0 - L0^2 / (2 I), with I = (1 / M) sum m_a m_b r_ab^2 > 0, has Lap_m = 0 for every mass,
+    E0 and L0: 1 / I is harmonic, as the centre-of-mass space has dimension 4. Step 5 of C2
+    Theorem D. With the theorem above, and Lap_m linear (a sum of second derivatives),
+    f = E0 + U - L0^2 / (2 I) has Lap_m f = Lap_m U > 0: f is strictly subharmonic."""
+    moment = (_dm1 * _dm2 * _gap2(1, 2) + _dm1 * _dm3 * _gap2(1, 3) + _dm2 * _dm3 * _gap2(2, 3)) / (
+        _dm1 + _dm2 + _dm3
+    )
+    with given(moment > 0):
+        return show(_mass_laplacian(_dE0 - _dL0**2 / (2 * moment)) == 0)
+
+
+@theorem
+def the_lagrange_identity_puts_the_fibre_over_the_hill_region():
+    """(sum m |q|^2)(sum m |v|^2) - (sum m q x v)^2 = (sum m q . v)^2 + sum_(a<b) m_a m_b
+    |q_a v_b - q_b v_a|^2, with complex products in the plane, for every mass. In the centre-of-
+    mass frame the left side is 2 T I - L^2, so T >= L^2 / (2 I): over a configuration q the fibre
+    is not empty only where f(q) >= 0 (Step 1 of C2 Theorem D, for every mass)."""
+    vs = {1: (_dv[0], _dv[1]), 2: (_dv[2], _dv[3]), 3: (_dv[4], _dv[5])}
+
+    def cprod(z, w):
+        return (z[0] * w[0] - z[1] * w[1], z[0] * w[1] + z[1] * w[0])
+
+    size = sum(_DMASS[a] * (_DPLACES[a][0] ** 2 + _DPLACES[a][1] ** 2) for a in (1, 2, 3))
+    twice_t = sum(_DMASS[a] * (vs[a][0] ** 2 + vs[a][1] ** 2) for a in (1, 2, 3))
+    spin = sum(
+        _DMASS[a] * (_DPLACES[a][0] * vs[a][1] - _DPLACES[a][1] * vs[a][0]) for a in (1, 2, 3)
+    )
+    radial = sum(
+        _DMASS[a] * (_DPLACES[a][0] * vs[a][0] + _DPLACES[a][1] * vs[a][1]) for a in (1, 2, 3)
+    )
+    rest = 0
+    for a, b in ((1, 2), (1, 3), (2, 3)):
+        one, two = cprod(_DPLACES[a], vs[b]), cprod(_DPLACES[b], vs[a])
+        rest = rest + _DMASS[a] * _DMASS[b] * ((one[0] - two[0]) ** 2 + (one[1] - two[1]) ** 2)
+    return show(size * twice_t - spin**2 == radial**2 + rest)
+
+
+# --------------------------------------------------------------------------------------
 # The genuinely open pieces, named.
 # --------------------------------------------------------------------------------------
 
@@ -637,8 +729,26 @@ def hypothesis_W():
 def the_fibre_has_no_compact_open_and_closed_part():
     """f = E0 + U - L0^2 / (2 I) is strictly subharmonic in the planar configuration variables,
     so the collision-free fibre has no non-empty compact open-and-closed subset: the ALGEBRAIC
-    wall is impossible (C2, Theorem D of c5-s2tail-C2). Quoted, not re-derived."""
-    return sorry("C2 Theorem D: strict subharmonicity of the effective potential")
+    wall is impossible (C2, Theorem D of c5-s2tail-C2).
+
+    Since 2026-12-17 its algebra is checked above for every mass: the strict subharmonicity and
+    the Lagrange identity. Its topology (Steps 1 to 4 of C2 Theorem D: the fibres over the Hill
+    region are spheres or points, the projection is proper, a compact open-and-closed piece is
+    saturated and projects to a compact open-and-closed part of the Hill region, where f has a
+    local maximum) and the second derivative test at that maximum are the narrower named sorry
+    (J5-D, md 7.3)."""
+    return (
+        the_potential_is_strictly_subharmonic()
+        and the_spin_term_is_harmonic()
+        and the_lagrange_identity_puts_the_fibre_over_the_hill_region()
+        and sorry(
+            "C2 Theorem D, topology (md 7.3, J5-D): over the Hill region each fibre is a 2-sphere"
+            " or a point, the projection to the configurations is proper, a compact"
+            " open-and-closed piece of the fibre projects to a compact open-and-closed part of"
+            " {f >= 0} where f has a local maximum, and the second derivative test there gives"
+            " Lap_m f <= 0"
+        )
+    )
 
 
 @theorem
@@ -655,7 +765,8 @@ def no_first_integral_lies_beyond_the_classical_ones():
 #     proved: rational start; Diophantine/Cassini; circle-3; Theorem T; Theorem N; N1; Theorem V;
 #             robust-impossibility; wall-existence-and-confinement; named-outcomes;
 #             closure-minimal
-#     open: hypothesis W; the 3-dof KAM; the rational anchor; the Herman wall; C2; Bruns
+#     open: hypothesis W; the 3-dof KAM; the rational anchor; the Herman wall; C2 topology;
+#           Bruns
 #
 @main
 def report():
@@ -665,4 +776,7 @@ def report():
         " Theorem V; robust-impossibility; wall-existence-and-confinement; named-outcomes;"
         " closure-minimal"
     )
-    print("open: hypothesis W; the 3-dof KAM; the rational anchor; the Herman wall; C2; Bruns")
+    print(
+        "open: hypothesis W; the 3-dof KAM; the rational anchor; the Herman wall; C2 topology;"
+        " Bruns"
+    )

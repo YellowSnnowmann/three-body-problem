@@ -415,9 +415,13 @@ def leaf_t1_sign_and_equality_verifier():
     Leaf of T1. Proof:
     [t1-sign-and-equality-verifier.md](../leaves/t1-sign-and-equality-verifier.md). This calls
     `sqrt_independence_for_zero_test`, `critical_speed_equality_is_not_algebraic` of its program,
-    which together rest on all 2 named `sorry`s that the program lists.
+    which together rest on the 2 named `sorry`s that the program lists: its own
+    `critical_speed_equality_is_not_algebraic`, and `sqrt_independence` of a1-sqrt-independence,
+    which `sqrt_independence_for_zero_test` calls (the same step as under node A, so it is listed
+    once).
 
-    Joined by reading: that the called theorems state what T1 takes from this leaf.
+    Joined by reading: that the called theorems state what T1 takes from this leaf, and the
+    program's J2-a1 (a1's `sqrt_independence` states the same independence).
     """
     return (
         _t1_sign_and_ev.sqrt_independence_for_zero_test()
@@ -577,12 +581,15 @@ def leaf_b4_t_termination_coverage():
     `vx_is_computable_from_the_start`, `no_certificate_outside_kepler_homographic_sitnikov`,
     `um_universal_machine_in_flow`, `robust_scheme_incompleteness_input_N27`,
     `a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour` of its program, which
-    together rest on all 11 named `sorry`s that the program lists: 8 of its own, and the 3 of
-    t3-necessary-semidecidability that `chazy_trichotomy_on_X`, `flow_computable_on_X` and
-    `escape_two_quantifiers` call (the same steps as in that leaf, so each is listed once).
+    together rest on all 10 named `sorry`s that the program lists: 7 of its own, and 3 of
+    t2-finite-checkability-of-witnesses that `flow_computable_on_X` reaches through
+    t3-necessary-semidecidability (the same steps as under T2, so each is listed once).
+    `chazy_trichotomy_on_X` and `escape_two_quantifiers` rest on no `sorry`, and
+    `robust_scheme_incompleteness_input_N27` calls `witness_search_is_semidecision`.
 
-    Joined by reading: that the called theorems state what T3 takes from this leaf, and the
-    program's J-dup (the three steps taken from t3-necessary-semidecidability state the same).
+    Joined by reading: that the called theorems state what T3 takes from this leaf, the
+    program's J-dup (the three steps taken from t3-necessary-semidecidability state the same) and
+    J-E (Theorem E of r2-g9-t3-hardness-or-collapse, read and checked in its md, section 9).
     """
     return (
         _b4_t_termination_c.chazy_trichotomy_on_X()
@@ -606,9 +613,12 @@ def leaf_t3_necessary_semidecidability():
     Leaf of T3. Proof:
     [t3-necessary-semidecidability.md](../leaves/t3-necessary-semidecidability.md). This calls
     `flow_computable_on_X`, `escape_two_quantifiers`, `chazy_trichotomy_on_X` of its program,
-    which together rest on all 3 named `sorry`s that the program lists.
+    which has no `sorry` of its own: `flow_computable_on_X` rests on the 3 named `sorry`s of
+    t2-finite-checkability-of-witnesses that it calls (the same steps as under T2), and the other
+    two call checked theorems of `fact_what_is_left`.
 
-    Joined by reading: that the called theorems state what T3 takes from this leaf.
+    Joined by reading: that the called theorems state what T3 takes from this leaf, and the
+    program's J1-T2, J2-W and J3-W (its md, section 9).
     """
     return (
         _t3_necessary_semidecidability_.flow_computable_on_X()

@@ -13,7 +13,7 @@ and a cross-family exclusion against any floored family, in particular the isosc
 (Lemma 3). For `T_d ∩ M1`, and for both properties asked of `U` (interior and rational
 membership), the honest status is **reduced**: the questions are cut to precise open statements
 and **not decided**. `strict_closed` is **false**: no second agent has run the soundness check,
-and the two `sorry`s below are not machine-checked.
+and the `sorry`s below are not machine-checked.
 
 ## Joins made by reading, and sources
 
@@ -36,8 +36,14 @@ Joins made by reading (no program checks them):
    gap `g`, M1, `S1`, a launch and a turn (`c1-a3` section 1, `c1-a4` section 0). They are
    taken as the repo reads them; the "hit" convention is `g < d` (`c1-a4` J4).
 2. **J-scale.** The flow scaling law `Phi_t(s_lam x) = s_lam Phi_(lam^(-3/2) t)(x)` and the
-   corollary `mu(s_lam x) = lam mu(x)`. Hand, section 2. Named `sorry`. The program checks its
-   algebraic core only (the force is homogeneous of degree -2; the least gap scales).
+   corollary `mu(s_lam x) = lam mu(x)`. Hand, section 2. Since 2026-12-17 no longer a named
+   `sorry`: the program checks, for every place, mass, `G` and `lam = mu^2 > 0`, that each pull
+   term scales by `lam^(-2)` and that the scaled motion has Newton's rates, and it calls J1 of
+   `b4-f-foundations-validated-tracking` (Picard-Lindelof, a named `sorry` there) for
+   uniqueness. Read: the motion read at `t / mu^3` changes at `1 / mu^3` times its rates (the
+   chain rule for a change of time by a constant factor); Newton's pull on a body is the sum of
+   the pull terms of the other two; the field is locally Lipschitz off collisions, so J1
+   applies; and the maximal intervals match (scale back by `1 / lam`).
 3. **J-iso.** The isosceles Routh reduction to `(rho, zeta)` with integrals `E, L`, the pair
    threshold `E* = -G^2 m^5/(4 L^2)`, and the all-time floor `rho >= A/B` (`c1-b6` sections 1, 3).
    Hand there; the algebra is re-checked here. The continuous-time floor uses `c1-b6`'s J2
@@ -97,8 +103,11 @@ is. (iv) `T_d` meets the ray `{s_lam x : lam > 0}` in at most the point `lam = 1
 *Proof.* (i) is the chain rule on `y(t) = lam q(lam^(-3/2) t)`: `y'(t) = lam^(-1/2) q'(tau)` and
 `y''(t) = lam^(-2) q''(tau)` with `tau = lam^(-3/2) t`, and the Newton force is homogeneous of
 degree -2 in the positions, so `y` solves the equations from the start `s_lam(q, v)`; uniqueness
-(J-kepler) identifies it with `Phi_t(s_lam x)`. The scalar core, `a(lam q) = lam^(-2) a(q)`, is
-checked (`the_force_is_homogeneous_of_degree_minus_two`). (ii) Gaps scale by `lam` at matched
+(J1 of validated-tracking, Picard-Lindelof) identifies it with `Phi_t(s_lam x)`. Checked for
+every case since 2026-12-17: `the_scaled_gap_is_lambda_times_the_gap`,
+`each_pull_scales_by_lambda_to_the_minus_two` and `the_scaled_motion_has_the_rates_of_the_flow`
+(`lam = mu^2`, in space, every mass and `G`); the older
+`the_force_is_homogeneous_of_degree_minus_two` checks sample rational data only. (ii) Gaps scale by `lam` at matched
 times, and `t = lam^(3/2) tau` runs over all `t >= 0` as `tau` does, so the set of gap values is
 scaled by `lam`; the infimum scales (`the_least_gap_scales_...`). (iii) is immediate from (i),
 (ii) and positions scaling by `lam`. (iv) `mu(s_lam x) = lam d` equals `d` only at `lam = 1`,
@@ -336,13 +345,13 @@ For node R and M0:
 
 `uv run totum three_bodies/leaves/b4-r-return-boundary-families.totum.py` prints
 
-    the boundary family algebra checks ok (two named sorries: flow scaling, Kepler orbits)
-    ... : not finished (12 theorems; resting 2 on sorry)
+    the boundary family algebra checks ok (one named sorry here: Kepler orbits)
+    ... : not finished (15 theorems; resting 2 on sorry, 3 on assumptions)
 
-`uv run totum --sorries ...` lists exactly two:
+`uv run totum --sorries ...` (totum 0.6.0, 2026-12-17) lists exactly two:
 
-1. `the_flow_scales_with_the_start` — the flow scaling law (J-scale, hand, proved in section 2
-   modulo uniqueness).
+1. `picard_lindelof_local_existence_and_uniqueness` of `b4-f-foundations-validated-tracking`
+   (J1 there), which `the_flow_scales_with_the_start` calls for uniqueness (J-scale).
 2. `kepler_orbits_exist_and_are_periodic_for_each_eccentricity` — J-kepler, textbook.
 
 The program checks, on exact fractions: the force homogeneity of degree -2; the least-gap scaling
@@ -351,8 +360,9 @@ constants; the pair threshold `E*` as a perfect-square minimum; the floor closed
 `A/B = L^2/(G m^2(2m+8M))`; the `T_d`-versus-floor implication (Lemma 3); the escape-energy sign
 identity; a rational point of the unit circle; and the Lagrange triangle force identity.
 
-**Strict closure.** `strict_closed` is **false**. Two hand joins (J-scale, J-kepler) are named
-`sorry`s; J-iso, J-sand, J-far and J-mo are joins made by reading; Lemma 2 is conditional on the
+**Strict closure.** `strict_closed` is **false**. J-kepler is a named `sorry`; J-scale rests on
+J1 of validated-tracking (a named `sorry` there) and its reading; J-iso, J-sand, J-far and J-mo
+are joins made by reading; Lemma 2 is conditional on the
 existence of a rational `T_d` start; and `T_d ∩ M1`, `int U`, and rational membership of `U` are
 open reductions, not closures. No node is closed.
 

@@ -41,8 +41,8 @@ soundness of the three named certificate outcomes, the arithmetic no-gos) and ad
 
 What this leaf does **not** do: it does not decide W, and it produces neither a torus nor a wall for
 `x0`. Both constructive branches are open (Herman's question; the anchor). It is **not** `proved`
-and `strict_closed` is **false**: read-only joins J-CONT, J1–J3, quoted facts J4–J5, and the six
-named `sorry`s remain.
+and `strict_closed` is **false**: read-only joins J-CONT, J1–J3, the quoted fact J4, and the six
+named `sorry`s (one of them the topology of C2 Theorem D, J5-D) remain.
 
 This leaf **supersedes** the two earlier r-return leaves by reading and combining them
 ([b4-r-return-hit-closure-test](b4-r-return-hit-closure-test.md), residual r-return-r17;
@@ -62,7 +62,7 @@ as proof.
 | [b4-s2-tail-b4-analytic-herman-wall-dichotomy](b4-s2-tail-b4-analytic-herman-wall-dichotomy.md) (whole) | **read.** Lemma 2.2 / Corollary 2.3 (`wall <=> int R != empty`), Lemma 2.4 (Lyap), Lemma 2.6 (`H_M => CK-fat`). |
 | [b4-s2-tail-b4-analytic-rational-anchored-tori](b4-s2-tail-b4-analytic-rational-anchored-tori.md) (whole) | **read.** The anchored-certificate class, Reduction 1 (valid certificate => floor), Reduction 2 (grid-plus-Lipschitz), Theorem A (reversibility anchors no distinct-mass non-collinear start). |
 | [c1-c3-invariant-tori-cannot-trap-in-the-4D-section](c1-c3-invariant-tori-cannot-trap-in-the-4D-section.md) (§9, Theorem C3) | **read via** the exact-torus-or-wall leaf. A closed set of dimension at most `n-2` in the `n = 4` section does not separate. |
-| [c5-s2tail-C2-no-algebraic-invariant-hypersurface-in-the-floored-set](c5-s2tail-C2-no-algebraic-invariant-hypersurface-in-the-floored-set.md) (Theorem D) | **read via** the two b4-s2-tail leaves (J5). `f = E0 + U - L0^2/(2I)` is strictly subharmonic. Quoted, not re-derived. |
+| [c5-s2tail-C2-no-algebraic-invariant-hypersurface-in-the-floored-set](c5-s2tail-C2-no-algebraic-invariant-hypersurface-in-the-floored-set.md) (Theorem D) | **read directly** (2026-12-17), section 4.4 and the program's Theorem D part. Its algebra is re-checked here for every mass; its topology is a named `sorry` (J5-D, §7.3). |
 | `B-NONH-AUDIT.md` §5, `CORE-c5-s2tail.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md` | **read.** The residual index (r11–r20: NB, Q_II, forward-invariant Y, turn accumulation, pair energy sign, negative side, hypothesis W, finitely specified J, omega-limit, robust certificate forms) and the R/M0 status. |
 | Herman, ICM 1998, §7 | **quoted** by note 9 and the C-leaves; **not read.** Names the open wall statement. Nothing proved rests on it. |
 | Hurewicz–Wallman / Engelking, Bruns / Poincaré, Levi-Civita / Kustaanheimo–Stiefel, Morse–Sard, Smale–Birkhoff, Figueras–Haro–Luque, Fejoz, Meyer / Hasse–Minkowski, Picard–Lindelöf | **quoted, not read.** Named where used. |
@@ -83,7 +83,9 @@ as proof.
   relabelling (Theorem A of the anchored-tori leaf, its J-SYM). Used in §6.3.
 
 **Quoted facts held as named `sorry`s:** **J4** Bruns–Poincaré (no first integral beyond `E`, `L`,
-centre of mass); **J5** strict subharmonicity (C2, Theorem D).
+centre of mass). **J5-D** (2026-12-17, was the quoted fact J5): C2 Theorem D, re-derived in §7.3,
+with its algebra checked for every mass and its topology the narrower named `sorry` of
+`the_fibre_has_no_compact_open_and_closed_part`.
 
 No float run is used; every number in the program is exact rational or integer.
 
@@ -323,10 +325,30 @@ invariant both ways, so `dp_a/dt = 0` on `{p_a = 0}`, contradicting `dp_a/dt > 0
 closed union of invariant 2-tori indexed by a set of dimension 0 has dimension at most `2 = n-2`
 and does **not** separate (J2; Theorem C3 of c1-c3); so a separating wall must have dimension
 `3 = n-1` in the section (`tori_separate_the_section_only_in_two_degrees_of_freedom`). The
-collision-free fibre has no non-empty compact open-and-closed subset (J5, `sorry`
-`the_fibre_has_no_compact_open_and_closed_part`), and a separating invariant hypersurface of
+collision-free fibre has no non-empty compact open-and-closed subset (J5-D, below), and a separating invariant hypersurface of
 dimension 3 would be a first integral beyond `E`, `L`, the centre of mass (J4, `sorry`
 `no_first_integral_lies_beyond_the_classical_ones`). So the algebraic wall is empty.
+
+**J5-D (2026-12-17): C2 Theorem D, re-derived for every mass.** Planar, any masses `m_a > 0`,
+any `G > 0`, any `E0`, `L0`; `M` is the fibre `{E = E0, L = L0}` off collisions, centre of mass at
+rest at 0; `f = E0 + U - L0^2/(2I)` on the configurations `W` with centre of mass 0, minus
+collisions (`W°`); `Lap_m = sum_a (1/m_a) Lap_{q_a}`. Checked by the program, for every mass:
+`Lap_m U = G sum (m_a + m_b)/r_ab^3 > 0` (`the_potential_is_strictly_subharmonic`, true
+distances, no `rho` variables); `Lap_m (E0 - L0^2/(2I)) = 0` (`the_spin_term_is_harmonic`); and
+the Lagrange identity `2TI - L^2 = (sum m q.v)^2 + sum m_a m_b |q_a v_b - q_b v_a|^2`
+(`the_lagrange_identity_puts_the_fibre_over_the_hill_region`). (c5-s2tail-C2 checks the same
+algebra at the masses 2, 3, 5 only.) Not checked, and the narrower named `sorry` of
+`the_fibre_has_no_compact_open_and_closed_part`: the topology, a hand proof from c5-s2tail-C2 md
+section 4.4 (read in full):
+Step 1, over `q` the fibre is an affine 3-plane at squared distance `L0^2/I` from 0 cut by a sphere
+of squared radius `2(E0 + U)`, so a 2-sphere, a point or empty as `f > 0`, `= 0`, `< 0`, and
+connected; Step 2, the projection is proper, so closed; Step 3, a compact open-and-closed `A` is a
+union of whole fibres and projects to a non-empty compact open-and-closed part `K` of `{f >= 0}`;
+Step 4, `f` takes its largest value on `K` at some `q*`, a local maximum of `f` on `W°`. Then, in
+place of C2's J7: `U` and `I` do not change under a translation, so `F(q) = f(q - centre)` on the
+collision-free plane configurations of all six coordinates has a local maximum at `q*` too; each
+second derivative of `F` along a coordinate is at most 0 there (the second derivative test), so
+`Lap_m F (q*) <= 0`; but `Lap_m` is linear and `Lap_m F = Lap_m U > 0`. So no such `A` exists. ∎
 
 **7.4 What is open.** The **analytic** wall — a compact invariant hypersurface that is not a level
 set of a polynomial — is Herman's question (ICM 1998, §7; quoted, not read), equal by Corollary 2.3
@@ -376,11 +398,14 @@ Named `sorry` (what `--sorries` lists):
 2. `the_prescribed_rational_point_lies_on_a_true_invariant_torus` (§6.2, the anchor);
 3. `the_floored_component_contains_a_separating_compact_invariant_hypersurface` (§7.4, Herman);
 4. `hypothesis_W` (the open question itself, §3);
-5. `the_fibre_has_no_compact_open_and_closed_part` (C2 Theorem D, J5);
+5. `the_fibre_has_no_compact_open_and_closed_part` (C2 Theorem D, its topology, J5-D);
 6. `no_first_integral_lies_beyond_the_classical_ones` (Bruns–Poincaré, J4).
 
+Since 2026-12-17 the algebra of C2 Theorem D is checked for every mass (three theorems of §7.3),
+and the `sorry` of `the_fibre_has_no_compact_open_and_closed_part` keeps only its topology.
+
 Theorems T, V, N, N1, N2, R-impossibility, 7.1, Corollary 7.1', 7.2 and the soundness of the three
-named outcomes are proved by hand above, with J-CONT and J1–J5. The arithmetic no-gos (§6.1) are
+named outcomes are proved by hand above, with J-CONT, J1–J4 and J5-D (its topology a `sorry`). The arithmetic no-gos (§6.1) are
 proved exactly by the program.
 
 ## 10. Status: what is proved, what is not
@@ -412,11 +437,13 @@ Not shown, and not claimed:
 * a **finite** certificate for `x0`: Theorem V(a) characterises membership but does not finitely
   describe `R`, and the wall-confining branch is impossible at a W-witness (Corollary 7.1');
 * the closure obligation (C1), a finite description of `K0`, is undecided;
-* the algebraic no-gos rest on quoted facts (J4, J5); J-CONT and J1–J3 are joins by reading;
+* the algebraic no-gos rest on the quoted fact J4 and the topology of J5-D (both named
+  `sorry`s); J-CONT and J1–J3 are joins by reading;
 * no float run and no timeout is used as proof.
 
-`status`: **reduced**. `strict_closed`: **false** — read-only joins J-CONT, J1–J3, quoted facts J4,
-J5, and the six `sorry`s remain. Conditional progress is not closure.
+`status`: **reduced**. `strict_closed`: **false** — read-only joins J-CONT, J1–J3, the quoted
+fact J4, and the six `sorry`s (one the topology of J5-D) remain. Conditional progress is not
+closure.
 
 ## 11. Checks run
 
@@ -434,3 +461,8 @@ version of this section said ruff raised "only stylistic codes"; that was inaccu
 then also carried `E501`. It is now clean. The full test suite and `--sorries` on
 `general_theorem.totum.py` belong to the final judge and were not run. No other file was edited;
 nothing was committed; totum and subtree H were not touched.
+
+2026-12-17 (round 3): totum 0.6.0 `--sorries` gives `not finished (27 theorems; resting 6 on
+sorry, 3 on assumptions)` and lists the six named `sorry`s of §9, the topology of C2 Theorem D
+among them (line 744); the three new theorems of §7.3 rest on assumptions only (no collision,
+`I > 0`).
