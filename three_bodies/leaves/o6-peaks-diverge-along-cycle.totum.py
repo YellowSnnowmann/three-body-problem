@@ -9,30 +9,68 @@ momentum at the peak, H2 = H^2 the bound of note 41 section 1, S the visit radiu
 the outer Kepler energy at the peak with its sign flipped (note 38 section 1, note 39 section 1).
 
 Joins made by reading (no program here checks them):
-- `binding_at_the_peak`: at R' = 0 the outer speed is |h| / M, so -(|V|^2/2 - 1/M) = 1/M - j/(2M^2).
-  It is the definition of the binding coordinate, and the scaling to note 39's scaled units is a
-  hand join (scaled binding = S times this one). Not shown here.
+- `binding_at_the_peak` is shown for every place and velocity in space. What is read: Y is the far
+  body's place from the pair centre and V = Y' its velocity, so the outer Kepler energy of note 41's
+  units is |V|^2/2 - 1/|Y|; a peak of R = |Y| is a turn, R' = Y.V / R = 0; notes 38 and 39 scale by
+  Y = S xi, V = zeta / sqrt(S), and their binding at the maximum is beta = -F = 1/|xi| - |zeta|^2/2
+  (note 38 section 1); and the M, b, j of the theorems below are M = |Y|, b = 1/|Y| - |V|^2/2 and
+  j = |Y x V|^2 at the peak, so their given 2 b M^2 = 2 M - j is what it shows.
 - `visit_hypotheses`: M >= S, j <= H2 and S > 2 H2 on a visit. These are note 41 section 1 (the
   smallness H^2/S + C/S^2 < 1/2 and |h| < H when the pair is nearest). Not shown here.
 Sources: notes 38, 39, 41, 143 (read, in this repository). Nothing outside is used.
 
-What is shown here: from those two joins, 3 / (4 b) <= M <= 1 / b, exact, and the choice of the
-binding bound b0 = 3 / (4 T) that forces the peak above any target T.
+What is shown here: the binding at a turn, 2 b M^2 = 2 M - j, and its scaling by S; from that and
+the visit hypotheses, 3 / (4 b) <= M <= 1 / b, exact, and the choice of the binding bound
+b0 = 3 / (4 T) that forces the peak above any target T.
 """
 
 from totum import *
 
 M, b, j, H2, S, T, b0 = (unknown(n, above=0) for n in ("M", "b", "j", "H2", "S", "T", "b0"))
+# The far body: Y its place from the pair centre and V = Y' its velocity, in note 41's units. And
+# xi, zeta, the same state in the scaled units of notes 38 and 39.
+_Y = vector(*[unknown(f"Y{k}") for k in (1, 2, 3)])
+_V = vector(*[unknown(f"V{k}") for k in (1, 2, 3)])
+_xi = vector(*[unknown(f"xi{k}") for k in (1, 2, 3)])
+_zeta = vector(*[unknown(f"zeta{k}") for k in (1, 2, 3)])
+
+
+@theorem
+def the_binding_at_a_turn_of_R():
+    """At a turn of R = |Y|, that is Y.V = 0, put M = |Y|, b = 1/M - |V|^2/2 and j = |Y x V|^2.
+    Then 2 b M^2 = 2 M - j. For every place Y that is not 0 and every velocity V, in space.
+
+    At the turn the speed is all tangential: |Y x V|^2 = |Y|^2 |V|^2 - (Y.V)^2 = M^2 |V|^2.
+    """
+    with given(norm_squared(_Y) > 0, dot(_Y, _V) == 0):
+        peak = sqrt(norm_squared(_Y))
+        binding = 1 / peak - norm_squared(_V) / 2
+        spin = norm_squared(cross(_Y, _V))
+        return show(2 * binding * peak**2 == 2 * peak - spin)
+
+
+@theorem
+def the_scaled_binding_is_S_times_the_binding():
+    """Notes 38 and 39 scale by the size S > 0: Y = S xi, V = zeta / sqrt(S), with time
+    t = S^(3/2) tau. Their binding beta = 1/|xi| - |zeta|^2/2 is S times the binding
+    b = 1/|Y| - |V|^2/2 of the same state. For every xi that is not 0 and every zeta, in space,
+    at a turn or not."""
+    with given(norm_squared(_xi) > 0):
+        place, speed = _xi * S, _zeta * (1 / sqrt(S))
+        binding = 1 / sqrt(norm_squared(place)) - norm_squared(speed) / 2
+        scaled = 1 / sqrt(norm_squared(_xi)) - norm_squared(_zeta) / 2
+        return show(scaled == S * binding)
 
 
 @theorem
 def binding_at_the_peak():
-    """2 b M^2 = 2 M - j: the binding is the flipped outer Kepler energy at the turn R' = 0.
+    """2 b M^2 = 2 M - j: the binding is the flipped outer Kepler energy at the turn R' = 0; and the
+    scaled binding of notes 38 and 39 is S times it.
 
-    The outer speed at a turn is all tangential, |V| = |h| / M, so the energy is j / (2 M^2) - 1 / M.
-    Not shown here (definition of the coordinate, scaled units a hand join).
+    Both are shown for every state, by the two theorems it calls. That these are the binding,
+    peak and squared spin of the theorems below is read (the first join above).
     """
-    return sorry("outer energy at a turn of R, and the scaling to note 39's scaled binding")
+    return the_binding_at_a_turn_of_R() and the_scaled_binding_is_S_times_the_binding()
 
 
 @theorem

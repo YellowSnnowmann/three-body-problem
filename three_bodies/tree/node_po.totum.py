@@ -376,7 +376,7 @@ def leaf_o6_peaks_diverge_along_cycle():
 
     Leaf of O2. Proof:
     [o6-peaks-diverge-along-cycle.md](../leaves/o6-peaks-diverge-along-cycle.md). This calls
-    `binding_at_the_peak`, `visit_hypotheses` of its program, which together rest on all 2 named
+    `binding_at_the_peak`, `visit_hypotheses` of its program, which together rest on all 1 named
     `sorry`s that the program lists.
 
     Joined by reading: that the called theorems state what O2 takes from this leaf.

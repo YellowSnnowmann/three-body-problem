@@ -36,7 +36,9 @@ Joins that no program checks:
 3. The hypotheses `R >= 8 r` and `R >= 2 h^2/(G M)` hold at every turn beyond S1. This is quoted from
    `fact_what_is_left` through the docstrings of `at_a_turn_the_pair_keeps_back` and
    `a_far_body_has_little_motion_at_a_turn`. It was not re-read there.
-4. The chem file takes the section 3 numbers as `given`s. It checks only the linear steps.
+4. The chem file takes the section 3 numbers as `given`s. It checks only the linear steps. The
+   numbers themselves, from `R >= 8 r`, `R >= 2 h^2/(G M)` and T1 at `rho = R - r`, are checked in
+   `m2-band-transfer.totum.py` (`the_turn_hypotheses_give_the_sandwich`).
 
 ## 1. Setup and the exact formula
 

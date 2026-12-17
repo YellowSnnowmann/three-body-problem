@@ -1,9 +1,17 @@
 """Lemma m2-band-transfer: what is shown, in exact arithmetic.
 
 Joins by reading, and joins no program here checks (the md lists them with sources):
-- J-sand. At every turn beyond S1 the sandwich 0.74 w <= u <= 1.01 w, w = B_k / R, holds. This is
-  `m2-turn-margin-formula`, which itself rests on two named sorries (Jacobi split, tide bound) and on the
-  quoted hypotheses R >= 8 r and R >= 2 h^2 / (G M) at every turn. Not re-read here.
+- J-sand. At every turn beyond S1 the sandwich 0.74 w <= u <= 1.01 w, w = B_k / R, holds. The
+  Jacobi split and the tide bound are `jacobi_split` and `tide_is_small` of
+  `m2-turn-margin-formula`, called below. The numbers of its section 3 are checked here
+  (`the_turn_hypotheses_give_the_sandwich`, with its unknowns u, w, motion, tide, R, f, h, G, B_k
+  and masses). Read: that u = w - motion + tide and motion = f h^2 / (2 R^2) are what
+  `jacobi_split` and its theorems show at a turn; that the tide bound given there is T1 of
+  `tide_is_small` at rho = R - r, r = |q|, which the theorem shows is allowed
+  (0 < R - r <= R - alpha r, R - beta r); and the definitions f = m_k M_p / M, B_k = G m_k M_p,
+  G M = G (m_i + m_j + m_k), w = B_k / R (section 1 of its md). The turn hypotheses R >= 8 r and
+  R >= 2 h^2 / (G M) at every turn beyond S1 are the named sorry
+  `the_turn_hypotheses_hold_at_every_turn_beyond_S1`.
 - J-gate. The gate (1) of note 107 is only the arithmetic test K > max((A+B)^3, (A/2+B)^2 (4A+B)) at h = 1.
   That it forces y < t in the band is note 107 sections 1 and 2 (read, not re-derived). Nothing below uses
   more than the test itself.
@@ -22,6 +30,7 @@ from fractions import Fraction as Q
 
 from totum import *
 
+_turn = use("m2-turn-margin-formula")
 _joule = "kg m^2 s^-2"
 
 
@@ -219,10 +228,144 @@ def the_gate_forces_y_below_t_in_the_band():
     return sorry("mechanics of note 107 sections 1 and 2")
 
 
+# The unknowns of m2-turn-margin-formula, for its section 3: the margin u, w = B_k / R, the motion
+# and the tide at a turn, and the names of the far body's data there.
+_u, _w, _motion, _tide = _turn.u, _turn.w, _turn.motion, _turn.tide
+_R, _f, _h, _G, _bk = _turn.R, _turn.f, _turn.h, _turn.gconst, _turn.bk
+_mi, _mj, _mk, _mp = _turn.mi, _turn.mj, _turn.mk, _turn.mp
+_gap = unknown("r", "m", above=0)  # r = |q|, the distance of the pair
+_gm = unknown("G M", "m^3 s^-2", above=0)  # G times the total mass
+_one_joule = quantity("1 kg m^2 s^-2")
+# A case of the givens below: m_i = m_j = 1, m_k = 1/4, G = 1/5, R = 8, r = 1, h = 1 (SI units).
+_example = [
+    _R == quantity("8 m"),  # noqa: SIM300
+    _gap == quantity("1 m"),
+    _gm == quantity("9 m^3 s^-2") / 20,
+    _h == quantity("1 m^2 s^-1"),
+    _f == quantity("2 kg") / 9,
+    _bk == quantity("1 kg m^3 s^-2") / 10,
+    _G == quantity("1 m^3 kg^-1 s^-2") / 5,  # noqa: SIM300
+    _mk == quantity("1 kg") / 4,
+    _mi == quantity("1 kg"),
+    _mj == quantity("1 kg"),
+    _w == _one_joule / 80,
+    _motion == _one_joule / 576,
+    _tide == 0 * _one_joule,
+    _u == 31 * _one_joule / 2880,
+]
+
+
+@theorem
+def beyond_S1_the_far_body_has_little_motion_at_a_turn():
+    """Section 3 of m2-turn-margin-formula: R G M >= 2 h^2 gives f h^2 / (2 R^2) <= B_k / (4 R).
+
+    With f = m_k M_p / M, G M = G (M_p + m_k), B_k = G m_k M_p and w R = B_k: f G M = B_k, so
+    motion = f h^2 / (2 R^2) <= f G M / (4 R) = w / 4. And motion >= 0."""
+    with given(
+        _R * _gm >= 2 * _h**2,
+        _motion == _f * _h**2 / (2 * _R**2),
+        _f * (_mp + _mk) == _mk * _mp,
+        _gm == _G * (_mp + _mk),
+        _bk == _G * _mk * _mp,
+        _w * _R == _bk,
+        example=_example,
+    ):
+        pull = show(_f * _gm == _bk)
+        little = show(
+            _motion <= _w / 4,
+            using=[pull, _f * _h**2 / (2 * _R**2) <= _f * (_R * _gm / 2) / (2 * _R**2)],
+        )
+        return pull and little and show(_motion >= 0 * _motion)
+
+
+@theorem
+def beyond_S1_the_tide_is_at_most_a_hundredth_of_w():
+    """Section 3 of m2-turn-margin-formula: R >= 8 r and the tide bound T1 at rho = R - r,
+    |tide| <= G m_k n r^2 / (R - r)^3 with n = m_i m_j / M_p, give |tide| <= 2 w / 343 <= w / 100.
+
+    rho = R - r is allowed in T1: 0 < R - r <= R - alpha r and R - r <= R - beta r. Then
+    n <= M_p / 4, r^2 <= R^2 / 64 and (R - r)^3 >= 343 R^3 / 512 give
+    G m_k n r^2 / (R - r)^3 <= (B_k / 4) 8 / (343 R) = 2 w / 343."""
+    with given(8 * _gap <= _R):
+        remainder = _G * _mk * (_mi * _mj / _mp) * _gap**2 / (_R - _gap) ** 3
+        with given(
+            _bk == _G * _mk * _mp,
+            _w * _R == _bk,
+            _tide <= remainder,
+            _tide >= -remainder,
+            example=_example,
+        ):
+            apart = show(_R - _gap > 0 * _R)
+            toward_i = show(_R - _gap <= _R - _turn.alpha * _gap)
+            toward_j = show(_R - _gap <= _R - _turn.beta * _gap)
+            pair = show(_mi * _mj / _mp <= _mp / 4)
+            far = show(_gap**2 / (_R - _gap) ** 3 <= 8 / (343 * _R))
+            small = show(remainder <= 2 * _w / 343, using=[pair, far])
+            above = show(_tide <= 2 * _w / 343, using=[small])
+            below = show(_tide >= -2 * _w / 343, using=[small])
+            up = show(_tide <= _w / 100, using=[above])
+            down = show(_tide >= -_w / 100, using=[below])
+            return apart and toward_i and toward_j and pair and far and small and up and down
+
+
+@theorem
+def the_turn_hypotheses_give_the_sandwich():
+    """The sandwich (S) of m2-turn-margin-formula at a turn, from its exact formula and tide bound.
+
+    Given the turn hypotheses R >= 8 r and R G M >= 2 h^2, u = w - motion + tide with
+    motion = f h^2 / (2 R^2), the definitions of f, G M, B_k and w, and T1 at rho = R - r:
+    0.74 w <= u <= 1.01 w. The two theorems above give the numbers that
+    `with_the_stated_hypotheses_u_is_between_two_multiples_of_the_kepler_term` takes as given; the
+    prover shows its givens here, so this join is checked."""
+    with given(8 * _gap <= _R):
+        remainder = _G * _mk * (_mi * _mj / _mp) * _gap**2 / (_R - _gap) ** 3
+        with given(
+            _R * _gm >= 2 * _h**2,
+            _motion == _f * _h**2 / (2 * _R**2),
+            _f * (_mp + _mk) == _mk * _mp,
+            _gm == _G * (_mp + _mk),
+            _bk == _G * _mk * _mp,
+            _w * _R == _bk,
+            _tide <= remainder,
+            _tide >= -remainder,
+            _u == _w - _motion + _tide,
+            example=_example,
+        ):
+            steps = [
+                beyond_S1_the_far_body_has_little_motion_at_a_turn,
+                beyond_S1_the_tide_is_at_most_a_hundredth_of_w,
+                _turn.with_the_stated_hypotheses_u_is_between_two_multiples_of_the_kepler_term,
+            ]
+            low = show(_u >= 74 * _w / 100, using=steps)
+            return low and show(_u <= 101 * _w / 100, using=steps)
+
+
+@theorem
+def the_turn_hypotheses_hold_at_every_turn_beyond_S1():
+    """R >= 8 r and R >= 2 h^2 / (G M) at every turn beyond S1, for the far body k and its pair,
+    with r = |q| the pair distance and h its spin per unit of f. Quoted in m2-turn-margin-formula
+    (its join 3) from `fact_what_is_left`, through the docstrings of `at_a_turn_the_pair_keeps_back`
+    and `a_far_body_has_little_motion_at_a_turn`. Not re-proved here."""
+    return sorry(
+        "the turn hypotheses of m2-turn-margin-formula: R >= 8 r and R >= 2 h^2 / (G M) "
+        "at every turn beyond S1"
+    )
+
+
 @theorem
 def the_sandwich_holds_at_every_turn_beyond_S1():
-    """J-sand. The two named sorries of m2-turn-margin-formula and the quoted hypotheses R >= 8 r, R >= 2 h^2/(G M)."""
-    return sorry("Jacobi split, tide bound and the turn hypotheses of m2-turn-margin-formula")
+    """J-sand. At every turn beyond S1: 0.74 w <= u <= 1.01 w, w = B_k / R.
+
+    The Jacobi split and the tide bound are proved in m2-turn-margin-formula (`jacobi_split`,
+    `tide_is_small`, called here), and its section 3 here (`the_turn_hypotheses_give_the_sandwich`).
+    What is left open is the turn hypotheses, the sorry of
+    `the_turn_hypotheses_hold_at_every_turn_beyond_S1`. The readings are J-sand above."""
+    return (
+        _turn.jacobi_split()
+        and _turn.tide_is_small()
+        and the_turn_hypotheses_give_the_sandwich()
+        and the_turn_hypotheses_hold_at_every_turn_beyond_S1()
+    )
 
 
 @theorem

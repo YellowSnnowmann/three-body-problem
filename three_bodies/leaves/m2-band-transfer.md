@@ -1,8 +1,9 @@
 # m2-band-transfer: carrying the margin across a change of binary
 
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: new math. Program:
-[m2-band-transfer.totum.py](m2-band-transfer.totum.py) (16 theorems, 5 named `sorry`s, 3 resting on
-`given` assumptions; `--sorries` lists the five).
+[m2-band-transfer.totum.py](m2-band-transfer.totum.py) (20 theorems, 5 named `sorry`s, 7 resting on
+`given` assumptions; `--sorries` lists the five). It uses `m2-turn-margin-formula`, so a check of it
+alone takes about 5 to 7 minutes (in a tree run that program is checked once anyway).
 
 **Status: reduced, and the statement as written is ill-posed.** Three things are shown.
 
@@ -28,8 +29,16 @@ Joins that no program checks:
   the arithmetic test `K > max((A+B)^3, (A/2+B)^2 (4A+B))`, which
   [m2-gate-exact-decision](m2-gate-exact-decision.md) proves equivalent to (1) at some t.
 * **J-sand.** The sandwich `0.74 w <= u <= 1.01 w`, `w = B_k / R`, at every turn beyond S1
-  comes from [m2-turn-margin-formula](m2-turn-margin-formula.md). It rests there on two named
-  `sorry`s and on quoted hypotheses `R >= 8 r`, `R >= 2 h^2/(G M)`. Used only in section 4.
+  comes from [m2-turn-margin-formula](m2-turn-margin-formula.md). Its Jacobi split and tide bound
+  are proved there (`jacobi_split`, `tide_is_small`, called here). The numbers of its section 3
+  are checked here: `beyond_S1_the_far_body_has_little_motion_at_a_turn`,
+  `beyond_S1_the_tide_is_at_most_a_hundredth_of_w` and `the_turn_hypotheses_give_the_sandwich`,
+  which shows the givens of `with_the_stated_hypotheses_u_is_between_two_multiples_of_the_kepler_term`.
+  Read: that `u = w - motion + tide` and `motion = f h^2/(2 R^2)` are what `jacobi_split` shows at
+  a turn; that the tide bound used is T1 of `tide_is_small` at `rho = R - r` (the program shows
+  this `rho` is allowed); the definitions of `f`, `B_k`, `G M` and `w`. Still open, as the named
+  `sorry` `the_turn_hypotheses_hold_at_every_turn_beyond_S1`: `R >= 8 r` and `R >= 2 h^2/(G M)` at
+  every turn beyond S1 (quoted from `fact_what_is_left`). Used only in section 4.
 * **J-orbit.** The state of section 3 is not shown to lie on a hit-free orbit with an earlier
   turn of pair ij and margin at least e. Section 3 refutes a claim about states only.
 * **J-jacobi.** The split of the energy in the centre frame into pair energy, far motion `T`
@@ -248,7 +257,8 @@ changing from ij to ik between turn n and turn n+1.
 * Hand: (X) in general (two lines, J-jacobi), the reading of section 4 consequences, the remarks
   of section 5 (note 107, read).
 * Named `sorry`s in the program: J-orbit (the example is on a safe orbit), J-gate (the mechanics),
-  J-sand (the sandwich), the unbounded-return question, and the B step.
+  the turn hypotheses of J-sand (the rest of the sandwich is checked), the unbounded-return
+  question, and the B step.
 
 ## Verdict
 
