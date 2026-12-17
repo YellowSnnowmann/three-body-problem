@@ -6,13 +6,18 @@ Joins by reading, not checked here (the markdown lists them as J1 to J8):
   * that the data of the band fit the hypotheses b = O(p^3), d = O(p^6) of note 52 section 3;
   * the outer identities 1/R = K (1 + A.N)/|h|^2, B = K^2 (|A|^2 - 1)/(2|h|^2), B >= -K/R;
   * the weak floor bounds r <= rmax, R >= 1/(4 p^2) on a safe prefix (note 184 section 1, leaf h313);
-  * Psi = lambda F(Y, q) with F(Y, 0) = 0, first q-derivative zero at q = 0, and the two derivative bounds
-    |dF/dY| <= c r^2 / R^4 (second q-derivative of dF/dY is O(R^-4)).
+  * Psi = lambda F(Y, q), F = alpha/|Y+beta q| + beta/|Y-alpha q| - 1/R (note 95). J6, the
+    bound |dF/dY| <= c r^2 / R^4 for r <= R/2, is shown in leaf h311 with c = (1803/18) alpha beta
+    (`the_gradient_of_the_tide_is_order_r_squared_over_R_to_the_4`), with the joins J2 (a), (b)
+    and (d) of that program's docstring; so |dPsi/dY| <= (1803/18) gamma r^2/R^4, as
+    lambda alpha beta = gamma.
 Checked here: only scalar inequalities, the weight counts of the iteration, and one induction.
-Not checked: every analytic estimate; each is a named sorry.
+Not checked: the other analytic estimates; each is a named sorry.
 """
 
 from totum import *
+
+_h311 = use("h311-floor-small-eccentricity")
 
 
 @theorem
@@ -202,7 +207,11 @@ def band_in_f_and_band_in_t_differ_by_a_small_constant():
 
 @theorem
 def h314_slow_drift_per_revolution():
-    """The statement of the leaf: the scalar parts shown above, and the analytic parts as named gaps."""
+    """The statement of the leaf: the scalar parts shown above, and the analytic parts.
+
+    J6 (|dF/dY| <= (1803/18) alpha beta r^2/R^4 for r <= R/2) is shown in leaf h311 and called
+    here; the other analytic parts are named gaps.
+    """
     return (
         outer_ellipse_stays_off_the_parabola()
         and scaled_outer_radius_and_speed_are_bounded()
@@ -232,11 +241,7 @@ def h314_slow_drift_per_revolution():
             "J5: every generator chi is rotation invariant, hence {L, chi} = 0 and L o P = L exactly; "
             "H o P = Hi + rho B + Z + D, so E is the value of the new Hamiltonian, exactly"
         )
-        and sorry(
-            "J6: dF/dY = O(r^2/R^4) for F = alpha/|Y+beta q| + beta/|Y-alpha q| - 1/R: F(Y,0) = 0, "
-            "dF/dq(Y,0) = 0 since alpha beta - beta alpha = 0, so Taylor in q to second order with the "
-            "second q-derivative of dF/dY bounded by c/|Y+s q|^4 and |Y + s q| >= R/2 for r <= R/2"
-        )
+        and _h311.the_gradient_of_the_tide_is_order_r_squared_over_R_to_the_4()
         and sorry(
             "J9: for time at most 7 the complex flow of Hi + rho B + Z + D maps a fixed tube into the next larger "
             "one (Hi preserves the invariant tubes; the rest has field O(p^3) on them), so Cauchy gives every "

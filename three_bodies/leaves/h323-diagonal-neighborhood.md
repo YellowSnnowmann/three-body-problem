@@ -7,9 +7,9 @@ section 2, the "diagonal sequence" paragraph.
 **Verdict: proved-conditional, with two corrections to the note.** Every
 step from the stated inputs to the conclusion is shown, by hand here or
 by [totum](h323-diagonal-neighborhood.totum.py). The inputs are the
-joins J1 to J9 below, made by reading. No program checks them. One
-elementary step (concavity of sine) is a named `sorry` in the chem file
-and is proved by hand in section 6.
+joins J1 to J9 below, made by reading. No program checks them. The
+sine step of section 6 is checked in totum (2026-12-17), given the bound
+`3 < pi < 16/5`; that bound on the exact pi is the one named `sorry` left.
 
 Corrections, in short (details in section 2):
 
@@ -92,6 +92,10 @@ Fix the integer order `N = 7` of the normal form once and for all.
   `lambda/(2 pi a0 p^5)` plus `T0/(2 pi a0 p^3)` for the nesting. All are
   at most a constant times `p^-5`. Hand join; the windows themselves are
   in notes 100, 184 and h331.
+* **J10 (the sine step).** Every `phi` is `k pi + e` or `k pi - e`, with
+  `e = dist(phi, pi Z)` in `[0, pi/2]` and `k pi` the nearest multiple
+  of `pi`, and `k` is `2j` or `2j + 1` for a whole `j`. So the four forms
+  of `the_size_of_the_sine_near_a_multiple_of_pi` are every `phi`.
 
 Sources. Notes 95, 183, 184, 185 (sec 5 only for the shape of the
 argument) and the leaves h311, h313, h321, h331 of this repository: all
@@ -308,9 +312,15 @@ needed, only that the steps are shorter than the gap.
 
 **Sine.** For `e` in `[0, pi/2]`, `sin(e) >= 2e/pi`. Indeed `sin` is
 concave there (`sin'' = -sin <= 0`), so it lies above the chord from
-`(0,0)` to `(pi/2, 1)`. The chem file marks this as the named `sorry`
-`the_sine_inequality_is_by_hand`; it stands for this one line and for
-nothing else.
+`(0,0)` to `(pi/2, 1)`. The totum file now shows it with the exact pi and
+exact waves (`the_sine_lies_above_its_chord`): up to `e = 7/5` the Taylor
+bound of the sine gives `sin e >= e - e^3/6 >= 2e/3 >= 2e/pi`; above, the
+chord less the sine does not fall up to `pi/2`, as its rate `2/pi - cos u`
+is not below zero (`cos u <= 1 - u^2/2 + u^3/6 <= 3/5`). It also shows
+`pi |sin phi| >= 2 |phi - k pi|` for the four forms of J10. Both are given
+`3 < pi < 16/5`: totum's exact pi has the values of its waves and no value
+of its own, and with `5 pi` in its place the chord is false at `e = pi`.
+That bound is the named `sorry` `the_exact_pi_is_between_3_and_16_5`.
 
 This proves point 4. The lemma is shown.
 
@@ -353,6 +363,7 @@ sections.
   [h322](h322-limit-secular-equations.totum.py) (forward window of
   secular length `T + 1/(M p)`). This leaf has not rechecked that file
   against the count in J9; the count is read.
-* `--sorries` on this leaf's chem file lists one sorry (the sine
-  chord). Run on `general_theorem.totum.py` was not done: this leaf
-  does not touch it.
+* `--sorries` on this leaf's chem file lists one sorry: the bound
+  `3 < pi < 16/5` on the exact pi (2026-12-17; it was the sine chord).
+  Run on `general_theorem.totum.py` was not done: this leaf does not
+  touch it.

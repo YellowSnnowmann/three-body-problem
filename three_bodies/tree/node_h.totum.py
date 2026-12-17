@@ -131,7 +131,8 @@ def leaf_h311_floor_small_eccentricity():
     [h311-floor-small-eccentricity.md](../leaves/h311-floor-small-eccentricity.md). This calls
     `j1_periapsis_against_actual_distance`, `j2_tide_is_order_p6_and_binding_changes_slowly`,
     `j3_traverse_has_a_seven_unit_window`, `j4_a_priori_bounds_on_pair_size_and_spin` of its
-    program, which together rest on all 4 named `sorry`s that the program lists.
+    program, which together rest on all 2 named `sorry`s that the program lists (J1 and J4; J2
+    and J3 are shown, with the joins by reading at the top of the program).
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -411,8 +412,8 @@ def leaf_h314_slow_drift_per_revolution():
 
     Leaf of H31. Proof:
     [h314-slow-drift-per-revolution.md](../leaves/h314-slow-drift-per-revolution.md). This calls
-    `h314_slow_drift_per_revolution` of its program, which together rest on all 7 named `sorry`s
-    that the program lists.
+    `h314_slow_drift_per_revolution` of its program, which together rest on all 6 named `sorry`s
+    that the program lists (its J6 is shown in leaf h311, with no `sorry`).
 
     Joined by reading: that the called theorems state what H31 takes from this leaf.
     """
@@ -469,7 +470,8 @@ def leaf_h323_diagonal_neighborhood():
 
     Leaf of H32. Proof: [h323-diagonal-neighborhood.md](../leaves/h323-diagonal-neighborhood.md).
     This calls `the_sine_inequality_is_by_hand` of its program, which together rest on all 1
-    named `sorry`s that the program lists.
+    named `sorry`s that the program lists: the bound 3 < pi < 16/5 on the exact pi (the sine
+    inequality itself is shown from it).
 
     Joined by reading: that the called theorems state what H32 takes from this leaf.
     """
@@ -710,8 +712,8 @@ def leaf_h44_tube_entry_growth():
     """h44. A long safe crossing enters the p^M tube.
 
     Leaf of H44. Proof: [h44-tube-entry-growth.md](../leaves/h44-tube-entry-growth.md). This
-    calls `joins_of_the_tube_entry_lemma` of its program, which together rest on all 3 named
-    `sorry`s that the program lists.
+    calls `joins_of_the_tube_entry_lemma` of its program, which together rest on all 2 named
+    `sorry`s that the program lists (its J3 is shown, half in leaf h5).
 
     Joined by reading: that the called theorems state what H44 takes from this leaf.
     """

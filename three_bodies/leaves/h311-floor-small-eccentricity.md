@@ -2,10 +2,12 @@
 
 Leaf of H31 in [LEAF_B.md](../../LEAF_B.md), used by
 [note 184](../notes/184-b-polar-band.md) section 1.
-Status: **proved conditional** on four named joins (J1 to J4). J4 was
+Status: **proved conditional** on two named joins (J1, J4). J4 was
 added in review: the first draft was circular without it (see J4).
+J2 and J3 are checked in totum since 2026-12-17, with the joins by
+reading listed at the top of the program.
 Scalar checks: [h311-floor-small-eccentricity.totum.py](h311-floor-small-eccentricity.totum.py)
-(ten theorems, four of them are the named sorries J1 to J4).
+(27 theorems; two of them are the named sorries J1 and J4).
 
 ## Joins made by reading, and sources
 
@@ -14,10 +16,15 @@ Scalar checks: [h311-floor-small-eccentricity.totum.py](h311-floor-small-eccentr
   I did not re-derive the proof of (3), and I did not run it. The
   constants 157 and 2512 are as printed. Only the arithmetic
   15*2.04 + 2.04^3 < 157/4 is checked (chem file).
-* J2. A Taylor expansion of 1/|x| to second order for the tide.
-  Elementary, written below, constants not computed.
-* J3. The traverse lasts longer than 14 inner time units.
-  Follows from J2, shown below.
+* J2. The tide and the rate of B, for r <= R/2. Checked
+  (2026-12-17): |Psi| <= (58/9) gamma r^2/R^3 and
+  |B'| <= (1803/18) K alpha beta |V| r^2/R^4, for every masses. What
+  is read: the scalar names are the sizes and products of Y, q, V,
+  and the instantiations, items J2 (a) to (d) of the program.
+* J3. The traverse lasts longer than 14 inner time units. Checked
+  (2026-12-17): T >= c d p^-7 with c = 5/(rho C_B), and > 14 for p
+  below (5 C/(14 rho C_B))^(1/3). What is read: B along the traverse
+  is the B of the `lasts` theorem, with |B'| <= C_B p^9 (J2').
 * J4. A priori bounds r <= C0 and |s| <= C0 at the point, from
   [note 184](../notes/184-b-polar-band.md) section 1 ("the weak
   floor bounds all speeds ... r and |s| stay bounded"), read, not
@@ -106,8 +113,15 @@ times nu r^2/R^3 and nu r^2/R^4. So with r <= 2a <= 4, by (R),
 
     |Psi| <= C r^2/R^3 = O(p^6),      |grad Psi| = O(p^8).         (J2)
 
-The constants are not computed (join J2, by reading Taylor's
-formula only). I also get, from the centre-of-mass computation
+The constants are computed in the totum file (2026-12-17). With
+y = R/d and u = (d^2 - R^2)/R^2 >= -3/4 at each distance, so that
+y = (1 + u)^(-1/2), the second-order remainders are bounded exactly:
+0 <= y - 1 + u/2 <= (10/9) u^2 and 0 <= y^3 - 1 + 3u/2 <= (94/9) u^2.
+The dipole terms cancel as alpha u1 + beta u2 = alpha beta r^2/R^2.
+This gives |U - 1/R| <= (58/9) alpha beta r^2/R^3, so
+|Psi| <= (58/9) gamma r^2/R^3, and |grad(U - 1/R)| and
+|V . grad(U - 1/R)|/|V| at most (1803/18) alpha beta r^2/R^4.
+I also get, from the centre-of-mass computation
 Y'' = K grad U (written by hand: x3'' minus the centre's
 acceleration, the pair's own force cancels), that
 
@@ -210,11 +224,15 @@ e <= C d p^2; the independence of C from d.
 Conditional (named, in the chem file with --sorries):
 
 * J1 note 89 (3), not re-derived.
-* J2 the O(p^6) tide and O(p^9) rate of B, by Taylor.
-* J3 the window, from J2' and the traverse of 184 section 1.
+* J4 the a priori bounds r, |s| <= C0 (note 184 section 1).
 
-Not shown: the explicit constants C, p1; they are only
-independent of d. The lemma assumes E + 1/2 = O(d p^2).
+Checked since 2026-12-17, with joins by reading (program docstring):
+J2 (the O(p^6) tide and the rate of B, with explicit constants;
+Y'' = K grad U and B' = K V . grad(U - 1/R) too) and J3 (the long
+traverse, by the mean value inequality as `lasts`).
+
+Not shown: the explicit constants C, p1 of the lemma as a whole;
+they rest on J1 and J4. The lemma assumes E + 1/2 = O(d p^2).
 
 Corrections to 184. (i) Add E + 1/2 = O(d p^2) (o(p^2) in the
 sequence). (ii) Cite note 89 (3) with the **window** hypothesis,

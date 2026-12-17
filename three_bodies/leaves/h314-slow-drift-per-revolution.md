@@ -11,8 +11,9 @@ written `p^(N-3)` and is `p^(3-N)` outer periods; `Omega_d` now states the safe-
 near-circular conditions that the proof used.) The claim is true
 once its two quantities are named correctly (section 1). Every step of
 the argument is shown, by hand or by totum, except the analytic
-estimates listed as J2 and J3 to J9 below. Those are read or by hand,
-and no program checks them. `sorry` names each. The correction:
+estimates listed as J2 to J5, J7 and J9 below. Those are read or by hand,
+and no program checks them. `sorry` names each. J6 is checked in leaf
+h311 since 2026-12-17. The correction:
 
 - The drift is a statement about the action `t'` of the **new**
   coordinates, not about the osculating `t` of the original ones. The
@@ -56,7 +57,9 @@ and no program checks them. `sorry` names each. The correction:
   are `Hi`, `rho B`, `U`, the circle action, the average and the primitive
   of note 52 section 2, and thus every generator.
 - **J6 (the tide).** `dPsi/dY = O(r^2/R^4)` for `r <= R/2`. Proof in
-  section 7. By hand.
+  section 7. Checked since 2026-12-17 in [leaf h311](h311-floor-small-eccentricity.totum.py):
+  `|dF/dY| <= (1803/18) alpha beta r^2/R^4`, so `|dPsi/dY| <= (1803/18) gamma r^2/R^4`,
+  with the joins by reading of that program (its items J2 (a), (b), (d)).
 - **J7 (displacement, note 52 (2)).** The composite change moves points
   by at most `2 M_a d1 p^6` in the ambient norm.
 - **J8 (the floor, leaf h313, note 184 section 1).** On a safe prefix with
@@ -295,6 +298,10 @@ The same holds for `dF/dY`, which is `0` at `q = 0` with zero first
 with `|Y + s q| >= R/2` for `r <= R/2` and
 `|d^2/dq^2 dF/dY| <= c/|Y + s q|^4`, we get
 `|dPsi/dY| <= c lambda r^2/R^4`. This is J6. It uses only r, R.
+Leaf h311 now checks it another way, with `c lambda = (1803/18) gamma`:
+`dF/dY = -(X Y + alpha beta Z q)/R^3` with `X = alpha y1^3 + beta y2^3 - 1`,
+`Z = y1^3 - y2^3`, `y = R/d`, and exact bounds on the second-order
+remainder of `(1 + u)^(-3/2)` (`the_gradient_of_the_tide_is_order_r_squared_over_R_to_the_4`).
 
 *The rate.* On `Omega_d` use J8: `r <= rmax`, `1/R <= 4 p^2` and by
 section 2 `|V|^2 <= 8 K p^2`. Then by Cauchy-Schwarz
@@ -388,18 +395,19 @@ that estimate for our compact set `Kd` were not rechecked.
 says `not finished`. It shows the scalar parts: the compact set (two
 theorems), the exponent count, the step condition, the induction, the
 rate `p^7` with constants, the crossing time and the band comparison.
-`--sorries` lists seven gaps, all inside `h314_slow_drift_per_revolution`:
+`--sorries` lists six gaps, all inside `h314_slow_drift_per_revolution`:
 
 - J2 the step estimate of note 52 (quoted).
 - J3 the data of the band fit the tubes and the sizes `b1 p^3`, `d1 p^6`.
 - J4 the commutations of `I` and the bound on `dI`.
 - J5 rotation invariance of the generators.
-- J6 the tide derivative (shown in section 7 by hand, not by program).
 - J9 the complex flow for bounded time stays in a tube.
 - J7 the displacement bound (note 52 (2)).
 
-That is seven gaps in all (J2 to J7 and J9). J1 and J8 are definitions
-and quoted floor facts, taken as given in the scalar theorems, not steps.
+That is six gaps in all (J2 to J5, J7 and J9). J6, the tide derivative,
+is checked in leaf h311 and called here (2026-12-17). J1 and J8 are
+definitions and quoted floor facts, taken as given in the scalar theorems,
+not steps.
 
 ## 11. Smaller statements this reduces to
 

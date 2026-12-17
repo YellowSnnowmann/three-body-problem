@@ -6,11 +6,10 @@ Checks: [h44-tube-entry-growth.totum.py](h44-tube-entry-growth.totum.py).
 
 **Status: proved, conditional on the interface A1 to A5 below.** The interface is what H3 (H31 to H33)
 and note 184 section 3 must supply. The lemma itself, from the interface, is shown in full by
-hand (sections 2 to 4). The totum file checks the scalar inequalities and lists three joins as
-named `sorry` steps. It proves no dynamics. Section 7 records what the exp/log and taylor-mvt
-features at totum `ba63d6b4` do and do not reach: the log half of J3 is reduced to one missing
-upper bound for `e^u`, the mean value half stays a non-polynomial analytic step, and the resulting
-count algebra is checked.
+hand (sections 2 to 4). The totum file checks the scalar inequalities and lists two joins (J1,
+J2) as named `sorry` steps. It proves no dynamics. Section 7 records what totum `ba63d6b4` did
+and did not reach. Section 8: J3 is checked since 2026-12-17, in two halves, with the reading
+it rests on.
 
 ## Joins by reading, and sources
 
@@ -30,11 +29,11 @@ Joins that no program checks:
 * **J2.** The form and sizes of A2 to A5 follow from note 184 section 3 (read, not rederived).
   The ones that need a check by their authors are the **cross coupling product** between fast and
   slow blocks in A4, and the bound |d| <= 2 on unstable rows in A3.
-* **J3.** Two elementary facts: ln(1+x) >= x - x^2/2 on (0,1], and the mean value inequality on a
-  convex ball. The totum file checks the polynomial step after the first. Section 7 reduces the
-  first fact to the missing upper bound `e^(x/2) <= 1+x` and checks the equivalence; it is still
-  not proved at `ba63d6b4`. The mean value inequality for the analytic `r` is likewise not
-  available, as `mean_value` and `taylor_bound` take polynomials only.
+* **J3.** Two elementary facts: ln(1+x) >= x/2 on (0,1], and the mean value inequality on a
+  convex ball. Both are checked now (section 8). What is read: for v, v' in the ball |v| <= rho
+  the segment v' + t (v - v'), 0 <= t <= 1, lies in the ball (it is convex); along it each
+  component of r(x, .) has the rate of that component of D_v r (v - v') (the chain rule), at
+  most L |v - v'| when the C^1 norm of r on the ball is at most L (weighted max norm).
 
 ## 1. The statement, made precise
 
@@ -223,7 +222,7 @@ with the budget a/24 shrinking to a/(12 D_max) per term.
   left block" suffices only together with a small upper right block.
 * **No claim about the size of kappa, M, N.** They are those of note 184 section 3.
 
-`--sorries` lists three named joins (J1 to J3) and nothing else.
+`--sorries` lists two named joins (J1, J2) and nothing else (J3 is checked, section 8).
 
 ## 7. What the exp/log and taylor-mvt features check at ba63d6b4
 
@@ -277,3 +276,17 @@ So after this pass J3 still stands as one `sorry`, with its log half reduced to 
 upper bound on `e^u` and its mean value half a non-polynomial analytic step. J1 and J2 are
 untouched. The child is not closed, and no count in the audit files, parents, totum or config
 is changed.
+
+## 8. J3 is checked (2026-12-17, totum 0.6.0)
+
+* **The log half.** `joins_of_the_tube_entry_lemma` calls `ln_one_plus_x_at_least_half_x` of
+  [leaf h5](h5-hyperbolic-max-step.md), shown there from the rate of `ln(1+u) - u/2`
+  (`increases`). Its hypotheses, `0 < x <= 1`, and its claim, `log(1+x) >= x/2`, are those of
+  J3. With `x = a/2` it gives `ln(1+a/2) >= a/4`, the step section 4 uses.
+* **The mean value half.** `a_component_with_a_bounded_rate_moves_at_most_the_bound` shows, by
+  `lasts`, that if `z' = g` with `|g| <= M` at every `t`, then `|z(t) - z(0)| <= M t`. Here `g`
+  has no rate of its own, so it may be another number at each `t`. Read with `z` a component of
+  `r(x, .)` along the segment, `g` its rate and `M = L |v - v'|` (J3 above), at `t = 1` this is
+  `|r(x, v) - r(x, v')| <= L |v - v'|`. B2 of section 5 is this for its `N`, with `v' = 0`.
+
+So the program's sorries are J1 and J2. Sections 6 and 7 are kept as they were written.
