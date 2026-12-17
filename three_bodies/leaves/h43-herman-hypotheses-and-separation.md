@@ -359,7 +359,7 @@ Run:
     uv run totum --sorries three_bodies/leaves/h43-herman-hypotheses-and-separation.totum.py
 
 The first reports no false claim (it ends "not finished", because of the
-sorries). The second lists five sorries (the summary line says "5 on sorry": the
+sorries). The second lists five sorries (the summary line says "6 on sorry": the
 theorems of this program that rest on them):
 
 1. the fixed point of a contraction of R^2 (Banach, textbook): the onto half of

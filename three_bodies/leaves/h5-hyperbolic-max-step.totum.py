@@ -98,7 +98,8 @@ def node_count_from_geometric_growth():
 # U and S are the largest unstable and the largest stable row at a node, so M = max(U, S); the
 # maximum sits in an unstable row when U >= S, in a stable one when S >= U. A step of the forward
 # induction goes from node j to j + 1, of the backward one from j to j - 1. G is M at the first node
-# times (1 + g/2)^k after k steps. The constants are those of (F): g = gamma, Gam = Gamma, th = theta.
+# times (1 + g/2)^k after k steps.
+# The constants are those of (F): g = gamma, Gam = Gamma, th = theta.
 
 _cU, _cS, _cG = unknown("U"), unknown("S"), unknown("G")
 _cU0, _cS0 = unknown("U0"), unknown("S0")
@@ -379,5 +380,10 @@ def exact_return_map_has_the_row_form():
 
 @theorem
 def traverse_stays_in_the_neighbourhood():
-    """J2: all nodes of a traverse lie in the weighted neighbourhood M <= r0."""
-    return sorry("H3 (notes 184 section 2): a long safe crossing is forced into the local neighbourhood")
+    """J2: all nodes of a traverse lie in the weighted neighbourhood M <= r0. Also h44-tube's
+    J1, which calls it."""
+    return sorry(
+        "H3 (notes 184 section 2): a long safe crossing is forced into the local neighbourhood;"
+        " as h44-tube reads it (its A1): radius rho <= 1 with p^M < rho, in the weighted norm"
+        " of h44 section 5"
+    )

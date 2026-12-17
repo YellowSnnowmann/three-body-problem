@@ -48,7 +48,7 @@ the proposed bound in note 184, nothing else:
 * at t = 0: pair 12 closest, all gaps ≥ 1, 0 < p < p₀,
   |E + 1/2| ≤ η p², −ρB ≥ b₀ p²;
 * a safe prefix [0,T] in the sense of J3, with T ≥ τ₁ for a constant τ₁
-  (say τ₁ = 20, a few inner periods). A shorter prefix is trivial for H, since
+  (τ₁ = 40 since 2026-12-17, see Part (b)). A shorter prefix is trivial for H, since
   speeds are bounded and the start has R ≤ ρK/(b₀p²).
 
 Only E ≤ −1/4 (and, for (b), |E + 1/2| ≤ ηp²) is used from the energy
@@ -234,6 +234,6 @@ used for parts (i) and (ii). Only (b) needs the floor over a revolution.
 ## Checks run
 
 `uv run totum three_bodies/leaves/h12-nearest-pair-trapped.totum.py` reports
-"not finished (13 theorems; resting 2 on sorry, 13 on assumptions)" (totum
+"not finished (12 theorems; resting 2 on sorry, 12 on assumptions)" (totum
 0.6.0, 2026-12-17). The assumptions are the `with given` blocks. `--sorries`
 lists one gap, h311's J1. The full suite was not run, by instruction.

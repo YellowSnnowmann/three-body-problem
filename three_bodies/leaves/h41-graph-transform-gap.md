@@ -388,7 +388,8 @@ of d_y r, which is what is used. Order 7 of F is not used.
     uv run totum three_bodies/leaves/h41-graph-transform-gap.totum.py
     uv run totum --sorries three_bodies/leaves/h41-graph-transform-gap.totum.py
 
-The first reports one theorem resting on sorries (the open joins)
+The first reports two theorems resting on sorries (the open joins, and J5's theorem
+through h43's Banach step)
 and the others resting on their stated assumptions. The second
 listed six joins J1 to J6 in the totum file. Since 2026-12-17 it
 lists five (J1 to J4 and J6) and the Banach fixed point step of h43,

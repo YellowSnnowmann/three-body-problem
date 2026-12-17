@@ -192,7 +192,7 @@ Two remarks.
    quote the result on [d/2,12d]. This is a hand join (J1). If H21 only
    gives (1) on a band of fixed size independent of d, nothing changes since
    d is small, but the band should then contain [d/2,12d] for each d in the
-   diagonal sequence. Unknown.
+   diagonal sequence. Answered since 2026-12-17: H21 holds on any compact band (J1).
 3. **"O_d(p^6)".** The O(p^6) move is of the inner variables, and the
    effect on B_phys is O(p^9). The note's text is true but not sharp.
 4. **Smallness of d.** Note 183 needs -B/p^2 <= b1 < K/2, and f = -rho B/p^2,
