@@ -228,7 +228,9 @@ def leaf_p3_strict_limit_clearance():
     `the_far_body_stays_beyond_S0_after_the_crossing`,
     `the_vector_triangle_inequality_for_the_far_gap`,
     `the_finite_interval_from_the_crossing_to_the_tail_time` of its program, which together rest
-    on the 3 named `sorry`s that the program lists (the triangle inequality is now shown).
+    on the 3 named `sorry`s that the program lists (the triangle inequality is now shown; since
+    2026-12-17 the far-body step is a call to part (a) of p1-zero-speed-iff-gap-zero, so one of the
+    three is that program's, a step of P1).
 
     Joined by reading: that the called theorems state what P3 takes from this leaf.
     """

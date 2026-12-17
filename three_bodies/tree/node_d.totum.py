@@ -19,6 +19,7 @@ _node_b = use("node_b")
 _node_po = use("node_po")
 _b4_f_foundations_vt = use("../leaves/b4-f-foundations-validated-tracking")
 _b4_f_foundations_tkasj = use("../leaves/b4-f-foundations-three-kinds-and-search-joins")
+_f2_model_to_code = use("../leaves/f2-model-to-code")
 _b4_f_foundations_fcopo = use("../leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits")
 _f3_lagrange_test_gap = use("../leaves/f3-lagrange-test-gap")
 _f3_allpart_fails_aacc = use("../leaves/f3-allpart-fails-at-any-central-config")
@@ -105,15 +106,19 @@ def leaf_f2_model_to_code():
     """F2, open: certify that the executed HIT/ESC search is the checked formula and returns the
     checked witness.
 
-    Leaf of F2. Source: [ASSEMBLY-BLOCKER-TABLE.md](../leaves/ASSEMBLY-BLOCKER-TABLE.md). It
-    returns one `sorry` that names the open step in full. To close it, prove it here or in a leaf
-    program and call that instead. To split it, make this a node that calls new leaves.
+    Leaf of F2. Source: [ASSEMBLY-BLOCKER-TABLE.md](../leaves/ASSEMBLY-BLOCKER-TABLE.md); proof:
+    [f2-model-to-code.md](../leaves/f2-model-to-code.md). This calls
+    `the_floor_arithmetic_of_the_restart_model`, `the_executed_search_is_the_checked_formula` of
+    its program, which together rest on the 1 named `sorry` that the program lists. Since
+    2026-12-17 the integer and floor arithmetic of the restart model is checked there, for every
+    bit count and every number of restarts, and the `sorry` keeps the model-to-code reading and
+    first-event reachability.
+
+    Joined by reading: that the called theorems state what F2 takes from this leaf.
     """
-    return sorry(
-        "F2: certify that the executed HIT/ESC search is the checked formula and returns the "
-        "checked witness; prove first-event reachability and the general integer and floor "
-        "arithmetic of the restart model (blocked on the totum features program-formula, "
-        "events-happen and integers)"
+    return (
+        _f2_model_to_code.the_floor_arithmetic_of_the_restart_model()
+        and _f2_model_to_code.the_executed_search_is_the_checked_formula()
     )
 
 
@@ -208,7 +213,8 @@ def leaf_f3_no_rational_lagrange_cp():
     Leaf of F3. Proof: [f3-no-rational-lagrange-cp.md](../leaves/f3-no-rational-lagrange-cp.md).
     This calls `energy_zero_needs_every_distance_rational_on_examples`,
     `lagrange_start_with_rational_data_never_has_energy_zero` of its program, which together rest
-    on all 2 named `sorry`s that the program lists.
+    on the 2 named `sorry`s that the program lists: its descent, and (since 2026-12-17, a call
+    instead of a copy) `sqrt_independence` of a1-sqrt-independence, a step of node A.
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -267,9 +273,9 @@ def leaf_f3_pair_tail_integrals():
 
     Leaf of F3. Proof: [f3-pair-tail-integrals.md](../leaves/f3-pair-tail-integrals.md). This
     calls `the_tidal_bound_and_the_spin_and_energy_rates`,
-    `the_integral_of_the_bound_bounds_the_drift` of its program, which together rest on all 2
-    named `sorry`s that the program lists (since 2026-12-17 the spin and energy rates are checked,
-    and the first `sorry` is the tidal bound alone, `the_tidal_bound`).
+    `the_integral_of_the_bound_bounds_the_drift` of its program, which together rest on the 1
+    named `sorry` that the program lists (since 2026-12-17 the spin and energy rates are checked,
+    and so is the tidal bound, in pieces joined by reading, J-tide of the program).
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """

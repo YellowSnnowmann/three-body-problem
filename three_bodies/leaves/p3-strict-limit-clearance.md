@@ -15,7 +15,13 @@ that are not shown here (the `sorry`s of that file).
    is the centre of mass of the pair. The vector step itself,
    `|x_k - x_i| >= R - r` and `|x_k - x_j| >= R - r`, is checked
    (`the_vector_triangle_inequality_for_the_far_gap`).
-3. The three hypotheses H_conv, H_R, H_prefix of section 2.
+3. The three hypotheses H_conv, H_R, H_prefix of section 2. Since 2026-12-17 H_R is a call to
+   part (a) of [p1-zero-speed-iff-gap-zero](p1-zero-speed-iff-gap-zero.md) (a crossing with
+   `g = 0` at a level `S >= S0` gives no inward crossing of `S0`; a named sorry there, a tree
+   step of P1). Read (J-HR): `t_c` is the outward crossing with `g = 0` that P2 certifies for
+   this departure; `S0` (taken `>= d + 2 a_hi`) is a level at which (a) holds, as note 16's
+   constants hold for every level above its threshold; and no inward crossing of `S0` after
+   `t_c`, with `R(t_c) >= S0`, is `R(t) >= S0` for all `t >= t_c`, as `R` is continuous.
 4. The input data are rational enclosures. That a program computes them
    with outward rounding is not checked.
 

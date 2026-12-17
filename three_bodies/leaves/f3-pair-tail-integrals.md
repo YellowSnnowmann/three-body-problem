@@ -7,12 +7,17 @@ statements are in section 4.
 
 Checked by `f3-pair-tail-integrals.totum.py` (`uv run totum <file>`): the algebra of the
 primitives, the closed form, the strict bootstrap inequality, the envelope comparison, the
-divergence inequality, and an exact example. Two named sorries stay (section 6).
+divergence inequality, and an exact example; since 2026-12-17 also the two rates and the tidal
+bound. One named sorry stays (section 6).
 
 ## Joins made by reading (no program checks them)
 
-1. **Tidal bound** `|f| <= 2 m3 r / (R - r)^3`. Derived by hand in section 2. Not taken from a book.
-   A named `sorry` in the program (`the_tidal_bound`).
+1. **Tidal bound** `|f| <= 2 m3 r / (R - r)^3`. Since 2026-12-17 checked in pieces (section 2,
+   "Checked tidal bound"), with no mean value inequality. Read (J-tide): the scalar core
+   `the_tide_bound_from_lemma_t_and_the_far_gaps` is used with `X = |F(e) - F(g)|^2`, `a = |e|`,
+   `b = |g|`, `dd = R - r`, `cc = r^2`, `mm = m3`, and its givens are the checked claims of the
+   vector pieces; `|f| = m3 |F(e) - F(g)|` is `|k l| = k |l|` (checked for every vector) with
+   `k = m3`; and `e = x1 - x3`, `g = x2 - x3` (the identities are checked).
 2. **Rates.** For L = x cross x': `|L|' <= r |f|`, and `h' <= |x'| |f|`. Derived by hand in section 2.
    Since 2026-12-17 both are checked by program (section 2). Read: that the `f` of the checked
    theorems is the tide (they hold for every vector `f`), that `d|L|/dt` is taken where `L != 0`,
@@ -69,8 +74,21 @@ as rates for `change` (as the site piece `02-pair-tail-tide-and-rates` states th
 `the_spin_turns_only_by_the_tide` (`L' = x cross f`, each axis),
 `the_spin_grows_no_faster_than_r_times_the_tide` (where `L != 0`, `d|L|/dt <= r |f|`, from
 `|L| d|L|/dt = L . L'`, Cauchy and Schwarz, and `|x cross f| <= r |f|`), and
-`the_energy_changes_at_the_speed_times_the_tide` (`h' = x' . f <= |x'| |f|`). The tidal bound is
-the narrower named `sorry` `the_tidal_bound`.
+`the_energy_changes_at_the_speed_times_the_tide` (`h' = x' . f <= |x'| |f|`).
+
+**Checked tidal bound (2026-12-17).** No mean value inequality is needed. Write `e = x1 - x3`,
+`g = x2 - x3`, `A = |e|`, `B = |g|`. Then `x1 - x2 = e - g`, `c - x3 = (m1 e + m2 g)/M`, and
+`f = -m3 [F(e) - F(g)]` (`the_places_enter_the_tide_only_through_the_two_gaps_from_the_far_body`).
+`e = (m1 e + m2 g)/M + (m2/M)(e - g)`, so `A >= R - (m2/M) r >= R - r`, and the same for `B`
+(the triangle inequality, as in p3-strict-limit-clearance); so `r < R` puts the far body apart
+from both. `A^4 B^4 |F(e) - F(g)|^2 = A^4 + B^4 - A B (A^2 + B^2 - r^2)`, which Lemma T of
+s2-compact-spin-bootstrap (`lemma_t_squared`, used, not edited) bounds by `r^2 (A + B)^2`, as
+`r^2 >= (A - B)^2`. For `A, B >= D = R - r > 0`, `(A + B) D^3 <= 2 A^2 B^2`, so
+`(A + B)^2 D^6 <= 4 A^4 B^4`, `|F(e) - F(g)|^2 D^6 <= 4 r^2`, and `|f| <= 2 m3 r/(R - r)^3`.
+Each step is checked for every pair of vectors and all masses above 0; the scalar steps are
+stated on plain numbers and joined to the vector ones by reading (J-tide, join 1). Fitting the
+scalar core to the vector formulas in one `show` ran for more than 5 minutes in totum 0.6.0, so
+that join is read.
 
 **On the task's form.** The task writes `r/(R - r)^2` for the spin integrand. That is a valid
 but cruder bound (from `|f| <= 2 m3/(R - r)^2`). It has the same log divergence for u > 0. The
@@ -142,11 +160,12 @@ the harmonic lower bound, the example K = 5/16, and (since 2026-12-17) the spin 
 of section 2.
 
 Named sorries (`--sorries`):
-1. `the_tidal_bound`: the tidal bound `|f| <= 2 m3 r / (R - r)^3`, hand proof in section 2. Until
-   2026-12-17 the sorry was `the_tidal_bound_and_the_spin_and_energy_rates`, for the tidal bound
-   and both rates; the rates are checked now, and that theorem calls the four pieces.
-2. `the_integral_of_the_bound_bounds_the_drift`: fundamental theorem of calculus, and the
+1. `the_integral_of_the_bound_bounds_the_drift`: fundamental theorem of calculus, and the
    open-closed bootstrap step.
+
+Closed on 2026-12-17: `the_tidal_bound` (section 2, "Checked tidal bound"). Before that day the
+sorry was `the_tidal_bound_and_the_spin_and_energy_rates`, for the tidal bound and both rates;
+the rates were checked first, and that theorem calls the four pieces.
 
 Not shown: the spin primitive with `ln` for u > 0 (identity not run), and any lower bound for the
 true drift. Whether a loose pair's true spin drift is bounded is not settled here.

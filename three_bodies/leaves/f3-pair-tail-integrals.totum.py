@@ -12,12 +12,18 @@ Joins made by reading (no program here checks them), all listed in f3-pair-tail-
   pair equation itself, md section 1), and that d|L|/dt is taken where L != 0 only; through L = 0
   the integrated form |L(t)| >= |L(s)| - int r |f| uses |L'| <= r |f| and that the norm is
   1-Lipschitz (join 3).
-- TIDAL: |f| <= 2 m3 r / (R - r)^3 (mean value bound on z/|z|^3, operator norm of its derivative is
-  2/|z|^3). Still a named sorry, `the_tidal_bound`.
+- J-tide (2026-12-17): the tidal bound |f| <= 2 m3 r / (R - r)^3 is checked in pieces (section
+  "The tidal bound" below), with no mean value inequality. Read: the scalar core
+  `the_tide_bound_from_lemma_t_and_the_far_gaps` is used with X = |F(e) - F(g)|^2, a = |e|,
+  b = |g|, dd = R - r, cc = r^2, mm = m3, and its givens are the claims of the checked vector
+  pieces; |f| = m3 |F(e) - F(g)| is |k l| = k |l| (checked for every vector) at k = m3; and
+  e = x1 - x3, g = x2 - x3 (the identities x1 - x2 = e - g, x3 - c = -(m1 e + m2 g)/M are
+  checked). Lemma T is s2-compact-spin-bootstrap's `lemma_t_squared` (used, not edited).
 - The integral of a bounded-by-integrand is bounded by the integral of the bound; the fundamental theorem
   of calculus for the primitives checked below; the continuity (open and closed) step of the bootstrap.
 Sources: Brouwer and Clemence, Methods of Celestial Mechanics: NOT read, quoted from the task text only;
-nothing rests on it, the tidal bound is derived by hand in the .md. Everything else is derived there.
+nothing rests on it: the tidal bound is derived in the .md and checked here (J-tide). The rest is
+derived there.
 """
 
 from totum import *
@@ -157,16 +163,227 @@ def _two_vectors(lemma, one, other):
     return lemma.where(pairs + [(_wl[n], other[n]) for n in range(3)])
 
 
+# --- The tidal bound (md section 2). The tide depends on the places only through the two gaps
+# from the far body, e = x1 - x3 and g = x2 - x3: x1 - x2 = e - g, and c - x3 = (m1 e + m2 g) / M.
+# So it is stated for every pair of vectors e, g and every m1, m2, m3 > 0, with r = |e - g| and
+# R = |m1 e + m2 g| / (m1 + m2) = |x3 - c|. Lemma T is s2-compact-spin-bootstrap's.
+
+_bootstrap = use("s2-compact-spin-bootstrap")
+
+_pm3 = unknown("m3", above=0)
+_gap1, _gap2 = _space("e"), _space("g")
+_x1, _x2, _x3 = _space("x1"), _space("x2"), _space("x3")
+_kk = unknown("k", above=0)
+_tx, _ta, _tb = unknown("X"), unknown("a"), unknown("b")
+_tdd, _tc, _tm = unknown("dd"), unknown("cc"), unknown("mm", above=0)
+
+_gap_r = _size(_gap1 - _gap2)
+_gap_big = _size(_gap1 * _pm1 + _gap2 * _pm2) / (_pm1 + _pm2)
+_gaps_apart = [norm_squared(_gap1) > 0, norm_squared(_gap2) > 0, norm_squared(_gap1 - _gap2) > 0]
+
+
+def _pull(z):
+    """F(z) = z / |z|^3. Only called where |z| > 0 is given."""
+    return z / (norm_squared(z) * _size(z))
+
+
+def _lemma_t_left(la, lb, cc):
+    """A^4 + B^4 - A B (A^2 + B^2 - c^2), with c^2 written cc."""
+    return la**4 + lb**4 - la * lb * (la**2 + lb**2 - cc)
+
+
+@theorem
+def the_places_enter_the_tide_only_through_the_two_gaps_from_the_far_body():
+    """With e = x1 - x3 and g = x2 - x3: x1 - x2 = e - g, and x3 - c = -(m1 e + m2 g) / (m1 + m2)
+    for the pair's mass centre c = (m1 x1 + m2 x2) / (m1 + m2). So r = |e - g| and
+    R = |m1 e + m2 g| / (m1 + m2), and the tide is -m3 [F(e) - F(g)]."""
+    e, g = _x1 - _x3, _x2 - _x3
+    centre = (_x1 * _pm1 + _x2 * _pm2) / (_pm1 + _pm2)
+    return (_x1 - _x2 == e - g) and (_x3 - centre == -(e * _pm1 + g * _pm2) / (_pm1 + _pm2))
+
+
+@theorem
+def a_side_is_at_least_the_third_side_less_the_second():
+    """|l| >= |l + w| - |w| (the triangle inequality)."""
+    return show(_size(_el) >= _size(_el + _wl) - _size(_wl))
+
+
+@theorem
+def a_vector_times_k_above_0_has_k_times_its_size():
+    """|k l| = k |l| for k > 0."""
+    return show(_size(_el * _kk) == _kk * _size(_el))
+
+
+@theorem
+def the_first_gap_from_the_far_body_is_at_least_R_less_r():
+    """|e| >= R - r: e = (m1 e + m2 g) / M + (m2 / M)(e - g), and (m2 / M) r <= r."""
+    share = _pm2 / (_pm1 + _pm2)
+    on = _two_vectors(
+        a_side_is_at_least_the_third_side_less_the_second, _gap1, (_gap2 - _gap1) * share
+    )
+    size = a_vector_times_k_above_0_has_k_times_its_size.where(
+        [(_el[n], (_gap2 - _gap1)[n]) for n in range(3)] + [(_kk, share)]
+    )
+    return show(_size(_gap1) >= _gap_big - _gap_r, using=[on, size])
+
+
+@theorem
+def the_second_gap_from_the_far_body_is_at_least_R_less_r():
+    """|g| >= R - r: g = (m1 e + m2 g) / M + (m1 / M)(g - e), and (m1 / M) r <= r."""
+    share = _pm1 / (_pm1 + _pm2)
+    on = _two_vectors(
+        a_side_is_at_least_the_third_side_less_the_second, _gap2, (_gap1 - _gap2) * share
+    )
+    size = a_vector_times_k_above_0_has_k_times_its_size.where(
+        [(_el[n], (_gap1 - _gap2)[n]) for n in range(3)] + [(_kk, share)]
+    )
+    return show(_size(_gap2) >= _gap_big - _gap_r, using=[on, size])
+
+
+@theorem
+def the_far_body_is_apart_from_both_pair_bodies():
+    """r < R gives e != 0 and g != 0 (|e|, |g| >= R - r > 0), so the tide has a value."""
+    with given(_gap_r < _gap_big):
+        first = show(
+            norm_squared(_gap1) > 0, using=[the_first_gap_from_the_far_body_is_at_least_R_less_r]
+        )
+        second = show(
+            norm_squared(_gap2) > 0, using=[the_second_gap_from_the_far_body_is_at_least_R_less_r]
+        )
+        return first and second
+
+
+@theorem
+def the_pull_difference_times_the_fourth_powers():
+    """A^4 B^4 |F(e) - F(g)|^2 = A^4 + B^4 - A B (A^2 + B^2 - r^2), with A = |e|, B = |g| and
+    r = |e - g|."""
+    with given(*_gaps_apart):
+        la, lb, cc = _size(_gap1), _size(_gap2), norm_squared(_gap1 - _gap2)
+        return show(
+            norm_squared(_pull(_gap1) - _pull(_gap2)) * la**4 * lb**4 == _lemma_t_left(la, lb, cc)
+        )
+
+
+@theorem
+def lemma_t_for_the_two_gap_lengths():
+    """A^4 + B^4 - A B (A^2 + B^2 - r^2) <= r^2 (A + B)^2, as r^2 >= (A - B)^2: Lemma T of
+    s2-compact-spin-bootstrap (`lemma_t_squared`) with A = |e|, B = |g|, c^2 = |e - g|^2."""
+    la, lb, cc = _size(_gap1), _size(_gap2), norm_squared(_gap1 - _gap2)
+    with given(*_gaps_apart):
+        lengths = _bootstrap.lemma_t_squared.where(
+            [(_bootstrap.A, la), (_bootstrap.B, lb), (_bootstrap.c2, cc)]
+        )
+        two = show(cc >= (la - lb) ** 2, using=[la * lb - dot(_gap1, _gap2)])
+        return two and show(_lemma_t_left(la, lb, cc) <= cc * (la + lb) ** 2, using=[lengths])
+
+
+@theorem
+def two_far_gaps_at_least_dd_give_two_over_dd_cubed():
+    """a, b >= dd > 0: (a + b) dd^3 <= 2 a^2 b^2."""
+    with given(_tdd > 0, _ta >= _tdd, _tb >= _tdd):
+        one = show(_ta**2 * _tb**2 >= _tdd**3 * _ta, using=[_ta * _tb**2 >= _tdd**3])
+        two = show(_ta**2 * _tb**2 >= _tdd**3 * _tb, using=[_tb * _ta**2 >= _tdd**3])
+        return show(2 * _ta**2 * _tb**2 >= _tdd**3 * (_ta + _tb), using=[one, two])
+
+
+@theorem
+def the_square_of_the_far_gap_bound():
+    """a, b >= dd > 0: (a + b)^2 dd^6 <= 4 a^4 b^4."""
+    with given(_tdd > 0, _ta >= _tdd, _tb >= _tdd):
+        return show(
+            (_ta + _tb) ** 2 * _tdd**6 <= 4 * _ta**4 * _tb**4,
+            using=[two_far_gaps_at_least_dd_give_two_over_dd_cubed],
+        )
+
+
+_scalar_given = [
+    _tdd > 0,
+    _ta >= _tdd,
+    _tb >= _tdd,
+    _tx >= 0,
+    _tc >= 0,
+    _tx * _ta**4 * _tb**4 == _lemma_t_left(_ta, _tb, _tc),
+    _lemma_t_left(_ta, _tb, _tc) <= _tc * (_ta + _tb) ** 2,
+]
+_scalar_example = [_tdd == 1, _ta == 1, _tb == 1, _tx == 1, _tc == 1, _tm == 1]
+
+
+@theorem
+def lemma_t_left_times_dd_to_the_sixth():
+    """L <= cc (a + b)^2 and (a + b)^2 dd^6 <= 4 a^4 b^4 give L dd^6 <= 4 cc a^4 b^4, with
+    L = a^4 + b^4 - a b (a^2 + b^2 - cc)."""
+    left = _lemma_t_left(_ta, _tb, _tc)
+    with given(_tdd > 0, _ta >= _tdd, _tb >= _tdd, _tc >= 0, left <= _tc * (_ta + _tb) ** 2):
+        square = (_ta + _tb) ** 2 * _tdd**6 - 4 * _ta**4 * _tb**4
+        return show(
+            left * _tdd**6 <= 4 * _tc * _ta**4 * _tb**4,
+            using=[
+                the_square_of_the_far_gap_bound,
+                _tc * square <= 0,
+                (_tc * (_ta + _tb) ** 2 - left) * _tdd**6 >= 0,
+            ],
+        )
+
+
+@theorem
+def the_squared_tide_bound():
+    """X a^4 b^4 = L and L dd^6 <= 4 cc a^4 b^4 with a, b >= dd > 0 give X dd^6 <= 4 cc."""
+    left = _lemma_t_left(_ta, _tb, _tc)
+    with given(
+        _tdd > 0,
+        _ta >= _tdd,
+        _tb >= _tdd,
+        _tx * _ta**4 * _tb**4 == left,
+        left * _tdd**6 <= 4 * _tc * _ta**4 * _tb**4,
+    ):
+        return show(_tx * _tdd**6 <= 4 * _tc)
+
+
+@theorem
+def the_tide_bound_from_its_square():
+    """X dd^6 <= 4 cc, dd > 0, X, cc >= 0, mm > 0 give mm sqrt(X) <= 2 mm sqrt(cc) / dd^3."""
+    with given(_tdd > 0, _tx >= 0, _tc >= 0, _tx * _tdd**6 <= 4 * _tc):
+        return show(_tm * sqrt(_tx) <= 2 * _tm * sqrt(_tc) / _tdd**3)
+
+
+@theorem
+def the_tide_bound_from_lemma_t_and_the_far_gaps():
+    """The scalar core of the tidal bound: X a^4 b^4 = L, L <= cc (a + b)^2 with
+    L = a^4 + b^4 - a b (a^2 + b^2 - cc), a, b >= dd > 0, X, cc >= 0, mm > 0 give
+    mm sqrt(X) <= 2 mm sqrt(cc) / dd^3. With X = |F(e) - F(g)|^2, a = |e|, b = |g|, dd = R - r,
+    cc = r^2 and mm = m3 this is |f| <= 2 m3 r / (R - r)^3."""
+    with given(*_scalar_given, example=_scalar_example):
+        steps = [
+            lemma_t_left_times_dd_to_the_sixth,
+            the_squared_tide_bound,
+            the_tide_bound_from_its_square,
+        ]
+        return show(_tm * sqrt(_tx) <= 2 * _tm * sqrt(_tc) / _tdd**3, using=steps)
+
+
 @theorem
 def the_tidal_bound():
     """If r < R, then |f| <= 2 m3 r / (R - r)^3 for the tide f = -m3 [F(x1 - x3) - F(x2 - x3)],
-    with r = |x1 - x2|, R = |x3 - c|, c = (m1 x1 + m2 x2) / (m1 + m2), F(z) = z / |z|^3. Not shown
-    here: the .md proves it by hand (section 2), with the mean value inequality for F on the
-    segment from x1 - x3 to x2 - x3, which stays at least R - r from 0."""
-    return sorry(
-        "tidal bound: for places x1 != x2 with r = |x1 - x2| < R = |x3 - c|, c the pair's mass"
-        " centre, the tide f = -m3 [F(x1 - x3) - F(x2 - x3)], F(z) = z / |z|^3, has"
-        " |f| <= 2 m3 r / (R - r)^3; the .md uses the vector mean value inequality on the segment"
+    with r = |x1 - x2|, R = |x3 - c|, c = (m1 x1 + m2 x2) / (m1 + m2), F(z) = z / |z|^3.
+
+    Since 2026-12-17 every piece is checked, for every pair of vectors e = x1 - x3, g = x2 - x3
+    and every m1, m2, m3 > 0, with no mean value inequality: the places enter only through e and
+    g; |e|, |g| >= R - r (the triangle inequality, as in p3-strict-limit-clearance), so r < R
+    puts the far body apart from both; A^4 B^4 |F(e) - F(g)|^2 is Lemma T's left side, and Lemma
+    T (s2-compact-spin-bootstrap) bounds it by r^2 (A + B)^2; (A + B) D^3 <= 2 A^2 B^2 for
+    A, B >= D > 0; and the scalar core then gives m3 |F(e) - F(g)| <= 2 m3 r / D^3. Joined by
+    reading (J-tide at the top of this file): the scalar core with X = |F(e) - F(g)|^2, A = |e|,
+    B = |g|, D = R - r, cc = r^2, mm = m3, whose givens are the checked claims here; and
+    |f| = m3 |F(e) - F(g)| (|k l| = k |l|, checked for every vector)."""
+    return (
+        the_places_enter_the_tide_only_through_the_two_gaps_from_the_far_body()
+        and the_first_gap_from_the_far_body_is_at_least_R_less_r()
+        and the_second_gap_from_the_far_body_is_at_least_R_less_r()
+        and the_far_body_is_apart_from_both_pair_bodies()
+        and the_pull_difference_times_the_fourth_powers()
+        and lemma_t_for_the_two_gap_lengths()
+        and a_vector_times_k_above_0_has_k_times_its_size()
+        and the_tide_bound_from_lemma_t_and_the_far_gaps()
     )
 
 
@@ -238,8 +455,8 @@ def the_energy_changes_at_the_speed_times_the_tide():
 def the_tidal_bound_and_the_spin_and_energy_rates():
     """|f| <= 2 m3 r/(R-r)^3, |L|' <= r|f|, h' <= |x'||f| for the three-body pair equation. Since
     2026-12-17 the spin rate and the energy rate are checked, for every vector f (so for the
-    tide); the tidal bound is the named sorry `the_tidal_bound`. The top of this file lists what is
-    read."""
+    tide), and so is the tidal bound, in pieces (`the_tidal_bound`). The top of this file lists
+    what is read."""
     return (
         the_tidal_bound()
         and the_spin_turns_only_by_the_tide()

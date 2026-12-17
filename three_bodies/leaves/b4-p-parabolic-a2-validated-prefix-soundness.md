@@ -19,8 +19,12 @@ fact as a `sorry`, the derivation is a hand step, and totum has no rule for a su
 
 Companion program:
 [b4-p-parabolic-a2-validated-prefix-soundness.totum.py](b4-p-parabolic-a2-validated-prefix-soundness.totum.py)
-(22 theorems; 6 rest on the one `sorry`, through the derived facts; 8 fully checked; no float
-run).
+(no float run). Since 2026-12-17 its r6 is the shared copy of the interval Newton step: it calls
+`interval_newton_isolates_the_crossing_time` of
+[p1-certified-prefix-crossing-time](p1-certified-prefix-crossing-time.totum.py), which is
+section 3 of [b4-f-foundations-validated-tracking](b4-f-foundations-validated-tracking.md) with
+that program's named textbook steps J2, J4 and J5. So r6 rests on J2, J4, J5 there, and r3 on
+(P) here. This program is not in the proof tree; J2, J4 and J5 are tree steps of F1 already.
 
 ## What this pass changes
 
@@ -177,6 +181,11 @@ an **outward** crossing. The enclosure of the crossing state is a3's.
 **What is checked and what is not.** The program checks the interval containment (T1), the
 halving (T2), the quadratic width bound (T3) and the uniqueness. It derives the mean value and
 intermediate value theorems from completeness (section 7); those derivations are hand steps.
+Since 2026-12-17, r6 calls the shared copy instead of these two derived theorems:
+validated-tracking section 3 (containment, halving, width to 0, checked), its J4 (the mean value
+theorem), J5 (the intermediate value theorem) and J2 (the enclosure `g'(X) ⊆ [lo, hi]`), and
+p1-certified-prefix's checked uniqueness, through p1-certified-prefix-crossing-time. J4 and J5
+state what 7.2 and 7.1 derive; they are named textbook `sorry`s there.
 
 ## 5. The one primitive: completeness of the real numbers
 
@@ -203,7 +212,9 @@ proved, and no totum reduction of r3 or r6 can remove it.
   and `banach_fixed_point_theorem` (from (P)).
 - **r5** `spatial_kustaanheimo_stiefel_identities`: **fully proved**, no `sorry`.
 - **r6** `interval_newton_isolates_the_crossing_time`: a theorem resting on the checked scalar
-  core and on `mean_value_theorem` and `intermediate_value_theorem` (both from (P)).
+  core and, since 2026-12-17, on the shared copy in p1-certified-prefix-crossing-time
+  (validated-tracking J2, J4, J5). Before, it rested on `mean_value_theorem` and
+  `intermediate_value_theorem` here (both from (P)); those two theorems are kept.
 
 With a3 (r4, r7), the four named `sorry`s of p1-certified-prefix are all accounted for: r5 is
 fully checked here; r3 and r6 are traced here to the single primitive (P); and r4 and r7 are
@@ -352,6 +363,11 @@ software claim.
    outward crossing with `R_k > 0`. Program-scalar; the identification is a reading join.
 7. **J-rounding.** An implementation computes with outward rounding or exact rationals; no
    program here checks that.
+8. **J-shared-newton** (2026-12-17). r6's `g`, `g'`, `lo`, `hi`, `c` and `t*` are the letters of
+   p1-certified-prefix-crossing-time's theorem, which states the same claim (a transversal
+   crossing with `g' >= lo > 0` on the step has one root, every Newton box contains it, and the
+   boxes `N(X) ∩ X` halve and shrink to it); validated-tracking's J4 and J5 are the mean value and
+   intermediate value theorems of section 4, word for word.
 
 ## 10. Sources, and whether they were read
 
@@ -393,7 +409,11 @@ uv run totum --sorries ...same file...
                         interval_newton_isolates_the_crossing_time)
 ```
 
-The named gaps fall from the earlier pass's three (Banach, MVT, IVT) to **one** (completeness).
+Since 2026-12-17 (r6 calls the shared copy), totum 0.6.0 gives `not finished (22 theorems;
+resting 6 on sorry, 10 on assumptions)`, and `--sorries` lists completeness (for r3, and the two
+derived theorems that r6 no longer calls) and validated-tracking's J2, J4 and J5 (for r6).
+
+The named gaps fell from the earlier pass's three (Banach, MVT, IVT) to **one** (completeness).
 The six on `sorry` are that one fact and the five theorems that use it (directly or through the
 derived facts); the ten on assumptions are the `with given` hypotheses of the Picard and Newton
 scalar lemmas, which is how totum reports a conditional implication. The eight fully checked

@@ -5,7 +5,13 @@ Joins by reading, not checked by this program (see p3-strict-limit-clearance.md)
   (total mass m_i + m_j), so r = a (1 - e^2) / (1 + e cos f) holds at every time with a > 0, 0 <= e < 1.
 - The hypothesis H_conv of p3-limit-binary-exists with explicit constants: |a(t) (1 - e(t)) - rho_inf| <= eps(t),
   a(t) <= a_hi, and the pair stays bound (a > 0, 0 <= e < 1), for t >= T0 >= t_c, with eps decreasing and eps(t) -> 0.
-- The hypothesis H_R: R(t) >= S0 for all t >= t_c.
+- The hypothesis H_R: R(t) >= S0 for all t >= t_c. Since 2026-12-17 it is a call to
+  `p1_zero_speed_iff_gap_zero` of p1-zero-speed-iff-gap-zero, part (a): a crossing with g = 0 at
+  a level S >= S0 gives no inward crossing of S0 (a named sorry there, a tree step of P1). Read
+  (J-HR): t_c is the outward crossing with g = 0 that P2 certifies for this departure; S0 (taken
+  >= d + 2 a_hi) is a level at which part (a) holds, as note 16's constants hold for every level
+  above its threshold (the words of that sorry); and no inward crossing of S0 after t_c, with
+  R(t_c) >= S0, is R(t) >= S0 for all t >= t_c (R is continuous).
 - The vector step |x_k - x_i| >= R - r and |x_k - x_j| >= R - r, with c the mass centre of the
   pair, R = |x_k - c| and r = |x_i - x_j|, is checked
   (`the_vector_triangle_inequality_for_the_far_gap`, for every place in space and every pair of
@@ -16,6 +22,8 @@ Sources: notes 101 and 103: read first page only. Nothing rests on them.
 """
 
 from totum import *
+
+_zero_speed = use("p1-zero-speed-iff-gap-zero")
 
 r, a, e, c, rho, rinf, d, eps, delta = [unknown(s) for s in ("r", "a", "e", "c", "rho", "rinf", "d", "eps", "delta")]
 K, t, Tt, T0, R, S0, ahi, g = [unknown(s) for s in ("K", "t", "Tt", "T0", "R", "S0", "ahi", "g")]
@@ -79,8 +87,10 @@ def the_osculating_elements_converge_with_explicit_rate():
 @theorem
 def the_far_body_stays_beyond_S0_after_the_crossing():
     """H_R: R(t) >= S0 for all t >= t_c. Radial speed is positive at the crossing but monotone growth is not
-    shown. Needs the escape side of P2."""
-    return sorry("the_far_body_stays_beyond_S0_after_the_crossing")
+    shown here. It needs the escape side of P2: since 2026-12-17 this calls part (a) of
+    p1-zero-speed-iff-gap-zero (a crossing with g = 0 at S >= S0 gives no inward crossing of S0),
+    joined by reading as J-HR at the top of this file."""
+    return _zero_speed.p1_zero_speed_iff_gap_zero()
 
 
 # --- The vector step, for every place of the three bodies in space and all masses above 0. ---
