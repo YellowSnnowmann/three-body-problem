@@ -1,19 +1,24 @@
 """Lemma m1o-equal-mass-octupole-vanishing: equal inner masses kill the R^-4 and R^-6 torque terms.
 
 Joined by reading (no program checks these; see the .md file, section 0):
+- (2026-12-17) the brackets of section 5 are the ones the averaged rates use: `kepler_bracket` is
+  the canonical bracket in q and u (u is the momentum of a unit reduced mass), written with
+  totum's `change` for each partial derivative, and the semi-axis a of the orbit through a state
+  is the one the vis-viva law m |q| = a (2 m - |q| |u|^2) gives. That the averaged rates are
+  -{s, g} and -{A, g} (Hamilton's equations for H = H_Kepler - W, and the chain rule of brackets)
+  is read; it is checked only at the exact samples;
 - the tide on the relative vector is the difference of the outer field at the two offsets from the
   inner centre of mass, and s' = q x (tide) because the pair's own force is central;
 - the expansion of 1/|R N - x| in Legendre polynomials (here only the coefficients c_l are checked);
 - the Kepler time mean is the mean over the mean anomaly, written with the eccentric anomaly
   (dM = (1 - e cos E) dE) and u dt = dq; the circle averages of cos^i sin^j are Wallis numbers
   (this file uses the closed form);
-- the Poisson brackets of s and A for the Kepler problem (Milankovitch / Laplace-Runge-Lenz);
-  checked below only at exact rational samples, not for all states;
 - Bernstein's inequality for the remainder constant (the .md, section 5), not checked here.
 
 What is shown: exact polynomial identities in e (the mean tensors up to degree 4), the closed
-contraction for the hexadecapole torque, and exact sample checks of three routes that must agree.
-Any step not shown is a named sorry at the end.
+contraction for the hexadecapole torque, exact sample checks of three routes that must agree, and
+the Poisson brackets of s and A at every Kepler state (section 5; before 2026-12-17 a join checked
+only at the samples). Any step not shown is a named sorry at the end.
 """
 
 from fractions import Fraction as Q
@@ -587,7 +592,88 @@ def the_other_sign_of_the_last_bracket_is_rejected():
     return bad
 
 
-# --- Section 5. Steps that are not shown ----------------------------------------------------
+# --- Section 5. The brackets of s and A at every Kepler state -------------------------------
+# q and u are the relative place and velocity, and u is the momentum of a unit reduced mass.
+
+KEPLER_PAIRS = [(i, j) for i in range(3) for j in range(3)]
+
+
+def _rate(f, x):
+    """df/dx: how fast f changes when x moves at the rate 1 and nothing else moves."""
+    return change(f, [(x, 1)])
+
+
+def kepler_bracket(f, g, qs, us):
+    """{f, g} = sum_i (df/dq_i dg/du_i - df/du_i dg/dq_i), the bracket of the Kepler problem."""
+    terms = [
+        _rate(f, qs[i]) * _rate(g, us[i]) - _rate(f, us[i]) * _rate(g, qs[i]) for i in range(3)
+    ]
+    return terms[0] + terms[1] + terms[2]
+
+
+def levi_civita(i, j, v):
+    """sum_k e_ijk v_k."""
+    if i == j:
+        return 0 * v[0]
+    k = 3 - i - j
+    return v[k] if (i, j, k) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)) else -v[k]
+
+
+@theorem
+def the_poisson_brackets_hold_for_every_kepler_state_not_only_at_the_samples():
+    """{s_i,s_j} = e_ijk s_k, {s_i,A_j} = e_ijk A_k, {A_i,A_j} = e_ijk s_k / (m a), A = u x s / m - q / |q|.
+
+    Shown for every state and all nine (i, j): every q != 0, every u, every m > 0, s = q x u, with
+    the bracket written out in q and u (`kepler_bracket`). At every such state
+    {A_i,A_j} = -(2 E / m^2) e_ijk s_k, E = |u|^2/2 - m/|q|. On the orbit of semi-axis a through
+    the state, which the vis-viva law m |q| = a (2 m - |q| |u|^2) fixes, that is e_ijk s_k / (m a):
+    shown for an ellipse (a > 0) and for a hyperbola (a < 0). The samples above agree with it.
+    """
+    q1, q2, q3, u1, u2, u3, m, a = (
+        unknown(n) for n in ("q1", "q2", "q3", "u1", "u2", "u3", "m", "a")
+    )
+    q, u = [q1, q2, q3], [u1, u2, u3]
+    with given(m > 0, q1**2 + q2**2 + q3**2 > 0):
+        r = sqrt(dot(q, q))
+        s = cross(q, u)
+        A = [w / m - x / r for w, x in zip(cross(u, s), q, strict=True)]
+        energy = dot(u, u) / 2 - m / r
+        spin = all(
+            show(kepler_bracket(s[i], s[j], q, u) == levi_civita(i, j, s)) for i, j in KEPLER_PAIRS
+        )
+        mixed = all(
+            show(kepler_bracket(s[i], A[j], q, u) == levi_civita(i, j, A)) for i, j in KEPLER_PAIRS
+        )
+        eccentric = all(
+            show(kepler_bracket(A[i], A[j], q, u) == -2 * energy / m**2 * levi_civita(i, j, s))
+            for i, j in KEPLER_PAIRS
+        )
+        on_orbit = True
+        # An ellipse (q = (1, 0, 0), u = (0, 1, 0), m = 1 gives a = 1) and a hyperbola
+        # (u = (0, 2, 0) gives a = -1/2) show that each case is met.
+        for sign, speed, axis in ((1, 1, 1), (-1, 2, Q(-1, 2))):
+            with given(
+                sign * a > 0,
+                m * r == a * (2 * m - r * dot(u, u)),
+                example=[
+                    q1 == 1,
+                    q2 == 0,
+                    q3 == 0,
+                    u1 == 0,
+                    u2 == speed,
+                    u3 == 0,
+                    m == 1,
+                    a == axis,
+                ],
+            ):
+                on_orbit = on_orbit and all(
+                    show(kepler_bracket(A[i], A[j], q, u) == levi_civita(i, j, s) / (m * a))
+                    for i, j in KEPLER_PAIRS
+                )
+    return spin and mixed and eccentric and on_orbit
+
+
+# --- Section 6. Steps that are not shown ----------------------------------------------------
 
 
 @theorem
@@ -613,16 +699,6 @@ def the_orbit_average_replaces_the_instantaneous_degree_four_torque_with_a_bound
     810 a^2 tau delta). Not computed here.
     """
     return sorry("norm bounds for the primitive of the oscillating degree-4 tensor of q, and the time-derivative error")
-
-
-@theorem
-def the_poisson_brackets_hold_for_every_kepler_state_not_only_at_the_samples():
-    """{s_i,s_j} = e_ijk s_k, {s_i,A_j} = e_ijk A_k, {A_i,A_j} = e_ijk s_k / (m a), A = u x s / m - q / |q|.
-
-    Checked above at exact samples through the l = 2 and l = 4 means. Textbook (Milankovitch,
-    Laplace-Runge-Lenz), recalled and not read.
-    """
-    return sorry("Poisson brackets of s and the eccentricity vector for the Kepler problem")
 
 
 @theorem

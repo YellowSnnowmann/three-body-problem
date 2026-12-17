@@ -792,9 +792,11 @@ def leaf_h5_two_sided_zero_threshold_decay():
     """H5. Zero-threshold two-sided decay and the O(p^4) shadow error.
 
     Leaf of H5. Proof:
-    [h5-two-sided-zero-threshold-decay.md](../leaves/h5-two-sided-zero-threshold-decay.md). Its
-    program lists no `sorry`; this calls `explicit_constants_give_p_to_the_four`. What it leaves
-    open is in its .md, as joins by reading or as a sibling open leaf.
+    [h5-two-sided-zero-threshold-decay.md](../leaves/h5-two-sided-zero-threshold-decay.md). This
+    calls `explicit_constants_give_p_to_the_four` of its program, which rests on no `sorry`. The
+    program's 1 named `sorry` (the glue over every index) is called by the sibling leaf
+    `leaf_h5_two_sided_zero_threshold_decay_envelope`. What it leaves open is in its .md, as joins
+    by reading or as that sibling open leaf.
 
     Joined by reading: that the called theorems state what H5 takes from this leaf.
     """
@@ -807,17 +809,18 @@ def leaf_h5_two_sided_zero_threshold_decay_envelope():
     <= C exp(-kappa min(j, n-j)), joined over every index from Parts A, B and C without assuming
     their conclusions.
 
-    Leaf of H5. Source: [ASSEMBLY-BLOCKER-TABLE.md](../leaves/ASSEMBLY-BLOCKER-TABLE.md). It
-    returns one `sorry` that names the open step in full. To close it, prove it here or in a leaf
-    program and call that instead. To split it, make this a node that calls new leaves.
+    Leaf of H5. Proof:
+    [h5-two-sided-zero-threshold-decay.md](../leaves/h5-two-sided-zero-threshold-decay.md),
+    section 8. This calls `the_pointwise_envelope_over_every_index` of its program, which rests on
+    all 1 named `sorry` that the program lists: the glue over every index (the language has no
+    family M_0..M_n, and `repeats` takes no power of an unknown), and J3's fixed-band (D1)/(G1)
+    antecedents. Shown with no `sorry` (2026-12-17): the envelope and the shadow error at each
+    node, with powers of an unknown and min(j, n-j); J4 for every power; the middle-node
+    bookkeeping.
+
+    Joined by reading: that the called theorems state what H5 takes from this leaf.
     """
-    return sorry(
-        "h5-two-sided-zero-threshold-decay: the pointwise envelope M_j <= C (1+a)^(-min(j, "
-        "n-j)) <= C exp(-kappa min(j, n-j)), joined over every index from Parts A, B and C "
-        "without assuming their conclusions; and J3's fixed-band (D1)/(G1) antecedents, which "
-        "are source joins (blocked on symbolic exponents, exp-log and finite families in "
-        "totum)"
-    )
+    return _h5_two_sided_ztd.the_pointwise_envelope_over_every_index()
 
 
 @theorem

@@ -7,7 +7,9 @@ Companion program: [h5-two-sided-zero-threshold-decay.totum.py](h5-two-sided-zer
 ## Sources and joins that no program checks
 
 The remaining read joins and the explicit fixed-band antecedents (D1)/(G1) of J3 are not proved
-here. J3 itself is a separately proved strict dependency.
+here. J3 itself is a separately proved strict dependency. Since 2026-12-17 the glue over the nodes
+(J5's which-half and J6) and J3's antecedents are the program's one named `sorry`,
+`the_glue_over_every_index_and_the_fixed_band_antecedents` (section 8).
 
 1. **J1.** The rows of note 184 s.5 give, for the weighted vector
    w_j, the unstable and stable maximum inequalities with
@@ -22,15 +24,14 @@ here. J3 itself is a separately proved strict dependency.
    cylinder, with explicit `bL = 2 C_F(2+C_sigma)p^9` and the exact smallness margin `bL < a`.
    Its fixed-band return-map and `C^5` graph bounds are explicit antecedents of that micro-lemma.
 4. **J4.** (1+a)^(-m) <= exp(-kappa m) with kappa = a/(1+a). This is
-   ln(1+x) >= x/(1+x), textbook (integrate 1/t from 1 to 1+x). The exp/log feature
-   now machine-checks the explicit one-, two- and three-step instances and the log bounds at
-   `1+a` and `1/(1+a)`. The general symbolic exponent and the reciprocal-log step stay open;
-   see section 7.
+   ln(1+x) >= x/(1+x). **Shown** for every real exponent t >= 0, so for every whole m, at
+   totum 0.6.0 (2026-12-17, section 8); no longer a join.
 5. **J5.** The index bookkeeping of section 4 (the middle node, odd
-   length). Done by hand below, not by the program.
-6. **J6.** In the chem file, "induction on the node index" with the
+   length). The inequalities at a node are **shown** for unknowns j, n (section 8). That a
+   node j >= m = floor(n/2) has 2j >= n - 1 is read, in the named sorry.
+6. **J6.** In the program, "induction on the node index" with the
    one-step facts as the step. The inductions are checked
-   as `repeats`, the glue between them is by hand.
+   as `repeats`; the glue between them and the nodes is the named sorry (section 8).
 
 Sources. Note 184 section 5 and the section-3 fixed-band return-map, smoothing and graph inputs:
 **read**. `b_polar_shadow.totum.py`: **read**, not run here; its
@@ -77,9 +78,11 @@ q = (1+bL)/(1+a) < 1 and e starts at 0, then
 (1-q) e <= b/(1+a) for every number of steps; so e <= b/g. The
 note's weaker form e' <= q e + b keeps (1-q) e <= b.
 
-Status: **proved, conditional on J1, J2, J4 to J6, and J3's explicit (D1)/(G1) antecedents.**
-Every step of A, B, C is shown below. J3 is now an independently reviewed hand proof, but its
-fixed-band return-map estimate and `C^5` invariant-graph bound remain unshown source inputs here.
+Status: **proved, conditional on J1, J2, the glue of J5 and J6, and J3's explicit (D1)/(G1)
+antecedents.** J4 and the steps at each node are shown in the program (section 8); the glue and
+J3's antecedents are its named `sorry`. Every step of A, B, C is shown below. J3 is now an
+independently reviewed hand proof, but its fixed-band return-map estimate and `C^5`
+invariant-graph bound remain unshown source inputs here.
 
 ## 2. Proof of Part A
 
@@ -201,11 +204,15 @@ it is O(p^4) as the note states. QED.
 
 ## 6. Unshown steps
 
-`uv run totum --sorries` lists none. The unshown inputs are J1, J2, J4 to J6, and J3's
-(D1)/(G1) antecedents above, which no program checks. J3 is proved by hand and independently
-reviewed in the hand-proof micro-lemma, which is not counted strict. Floats were not used.
+`uv run totum --sorries` lists one since 2026-12-17:
+`the_glue_over_every_index_and_the_fixed_band_antecedents` (the glue of J5 and J6 over the nodes,
+and J3's (D1)/(G1) antecedents). The other unshown inputs are J1 and J2, which no program
+checks. J3 is proved by hand and independently reviewed in the hand-proof micro-lemma, which is
+not counted strict. Floats were not used.
 
 ## 7. J4 retry with the exp/log feature
+
+Superseded by section 8: both blockers below are gone at totum 0.6.0.
 
 `totum` at `ba63d6b4` has `exp` and `log` of an unknown (ADR 36, `docs/specs/exp-log.md`).
 Five `@theorem`s were added to the companion program. They are checked by `totum` and by
@@ -247,3 +254,30 @@ one-sided log bounds are CANDIDATE STRICT, pending the totum follow-up that lets
 argument be rewritten and adds a log-product or log-reciprocal step. J4 itself is not closed.
 J1, J2, J3, J5, J6 and J3's (D1)/(G1) antecedents stay open as recorded above, so the child
 stays non-strict and no part of this section claims the child closed.
+
+## 8. The envelope with powers of an unknown (2026-12-17)
+
+totum 0.6.0 writes `(1+a)**(-t)` for an unknown `t` as `exp(-t log(1+a))` (ADR 61), so the
+blockers of section 7 are gone. The program now shows, with `j`, `n` unknowns and
+`0 <= j <= n`, so that every whole node is a case:
+
+| theorem | what it shows |
+| --- | --- |
+| `the_log_of_one_plus_a_is_at_least_kappa` | `log(1+a) >= a/(1+a)`, from the rate of `log(1+u) - u/(1+u)` (`increases`) |
+| `the_geometric_decay_beats_the_exponential_for_every_power` | J4 for every `t >= 0`; `kappa >= a/2` for `a <= 1` |
+| `the_closed_form_of_the_chain_meets_its_start_and_its_step` | `c0 (1+a)^(-k)` has the start and step of the chain induction |
+| `the_envelope_at_every_node_that_meets_its_chain` | Part A at a node: zero, unstable or stable gives `M_j <= C (1+a)^(-mu) <= C exp(-kappa mu)`, `mu = min(j, n-j)` (`least`), every `C >= M_0, M_n` |
+| `the_shadow_error_at_every_node_from_the_envelope` | Part B at a node: each half (`2j >= n-1` or `2j <= n`), `eps_j <= Z_j`, the step of `Z`, and `d_j <= bD C (1+a)/g` or `bD C/g` |
+| `the_pointwise_envelope_over_every_index` | all of these, the one-step facts and both inductions, and the named `sorry` |
+
+What stays open is one named `sorry`, `the_glue_over_every_index_and_the_fixed_band_antecedents`.
+The language has no family `M_0..M_n` of any length, and `repeats` takes no power of an unknown.
+So the inductions speak of states, and not of nodes. Read, not shown: that each node with
+`M_j > 0` is unstable or stable; that from an unstable node every later node is unstable and
+grows (Step 1 by induction on the index), so the chain induction reaches node `n` after `n - j`
+steps with `G = M_n (1+a)^(-(n-j))`, and the mirror; which half a node is in, and that the Part B
+and C inductions are at node `m + k` or `m - k` after `k` steps. J3's (D1)/(G1) antecedents are in
+the same `sorry`. The leaf `leaf_h5_two_sided_zero_threshold_decay_envelope` of `node_h` calls
+`the_pointwise_envelope_over_every_index`. totum 0.6.0 and main accept the program (18 theorems,
+2 resting on the `sorry`), and `--proofs` checks the 16 others again. The check takes about 16 s,
+up from 1.5 s.

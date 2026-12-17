@@ -180,7 +180,8 @@ def leaf_m1o_equal_mass_octupole_vanishing():
     [m1o-equal-mass-octupole-vanishing.md](../leaves/m1o-equal-mass-octupole-vanishing.md). This
     calls
     `the_net_change_over_one_trip_has_no_r_to_the_minus_four_term_and_is_fixed_at_r_to_the_minus_five`
-    of its program, which together rest on all 3 named `sorry`s that the program lists.
+    of its program, which together rest on all 2 named `sorry`s that the program lists (the
+    Poisson brackets of s and A are shown for every Kepler state, with no `sorry`).
 
     Joined by reading: that the called theorems state what M1 takes from this leaf.
     """
@@ -214,7 +215,8 @@ def leaf_m1o_no_summable_shortcut():
     Leaf of M1. Proof: [m1o-no-summable-shortcut.md](../leaves/m1o-no-summable-shortcut.md). This
     calls `divergence_for_every_unbounded_growth_rate_of_the_partial_sums`,
     `sign_pattern_with_unbounded_oscillation`, `a_real_orbit_realises_a_divergent_member` of its
-    program, which together rest on all 3 named `sorry`s that the program lists.
+    program, which together rest on all 2 named `sorry`s that the program lists
+    (`divergence_for_every_unbounded_growth_rate_of_the_partial_sums` is shown, with no `sorry`).
 
     Joined by reading: that the called theorems state what M1 takes from this leaf.
     """
