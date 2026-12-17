@@ -449,7 +449,8 @@ anything about the next close encounter; that the inner pair stays in `K` beyond
   `b4-m1-margin-a2-margin-iff-bounded-diameter`, by `drift_over_excursion` of
   `s1-escape-and-return-endpoint-hypotheses` and by `the_drift_input_DR` of
   `b4-s1-excursions-parent-assembly`. Each lists its match (J-DR); the three DR steps of the tree
-  now rest on the one `sorry` `calculus_segment_bounds` here.
+  now rest on the one `sorry` `calculus_segment_bounds` here; since the merge of section 12, on
+  the two sorries of `s1-tidal-force-and-potential-bounds-general`, already in the tree.
 * **What it does not do** (the remaining interface to A2 and a closed c1): the fresh launch
   margin `J >= j_*` at every launch, the uniform `a_lo, a_hi`, and a compact-phase floor.
   These are (O1) to (O4) of `r2-g1-drift-uniform-S-star` and belong to S2 and M1
@@ -481,3 +482,17 @@ speed split; the axis and spin constants; the drift orders `y^6 <= y^3`, `y^7 <=
 the `S*` budget form; and the Beta-integral split arithmetic. It does not see vectors, flows
 or integrals; those are the joins listed at the top. Only the two owned files were written;
 nothing was committed.
+
+## 12. Merge with the sibling leaf (2026-12-17)
+
+`calculus_segment_bounds` is no sorry of its own any more. It calls
+`taylor_remainder_and_segment_steps` of `s1-tidal-force-and-potential-bounds-general`, whose
+items 1 to 6 hold for every `0 < theta < 1` and all masses (the segment bound and
+`grad_q Phi = T` are checked there; (A), (B) and the integrals of items 1 to 6 are its two
+named sorries). Join **J-tide** (top of the program): the objects are the same (`T`, `Y''`,
+`Psi*`, `l1 = m2/kappa`, `l2 = m1/kappa`, `r <= theta R`), and at `theta = 1/2` its items 1,
+3, 4, 5 and 6 are (1), (3), (4), (5) and `grad_q Psi* = T` here with the same constants
+(`C3 = 3 m_tot l1 l2/s^4 <= 12 m_tot`). The sibling's claim is stronger (every theta, items 2
+and 2' too), so the merge asks for more, never less. totum 0.6.0: `not finished (29 theorems;
+resting 1 on agreement, 6 on sorry, 20 on assumptions)`, about 22 s (it loads the sibling,
+12 s); `--sorries` lists `compact_primitive_W` and the sibling's two sorries.

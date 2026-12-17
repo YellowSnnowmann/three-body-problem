@@ -13,7 +13,9 @@ polynomial inequalities first_derivative_norm, second_derivative_norm,
 third_derivative_norm, all checked) together with the fundamental theorem of calculus
 along a chord. Only that single elementary FTC join (calculus_segment_bounds) is left
 for the analysis; its two-fold form is the Taylor integral remainder, i.e. the same
-elementary-analysis step as the sibling leaf's Taylor-remainder sorry.
+elementary-analysis step as the sibling leaf's Taylor-remainder sorry. Since 2026-12-17
+the two are merged: calculus_segment_bounds calls the sibling leaf's step (J-tide below),
+so the tree lists that leaf's two sorries once and this program has no sorry on DR's path.
 
 Named joins, not seen by totum (hand in the .md):
   - J-clock (2026-12-17): leg_time_integral is now shown, without integrals, by a potential
@@ -28,7 +30,16 @@ Named joins, not seen by totum (hand in the .md):
     |Psi*| <= C4 r^2/R^3, |grad_Y Psi*| <= C5 r^2/R^4, from the exact derivative
     norms of section A. Elementary one-variable calculus. Its two-fold form is the
     integral-remainder form of Taylor's theorem along the chord, i.e. the same
-    elementary-analysis step as the sibling leaf's Taylor-remainder sorry.
+    elementary-analysis step as the sibling leaf's Taylor-remainder sorry. Since 2026-12-17
+    it is no sorry of its own: it calls the sibling's step (J-tide).
+  - J-tide (2026-12-17): s1-tidal-force-and-potential-bounds-general's items 1 to 6 (its md
+    section 1), for every 0 < theta < 1 and all masses, are stated for the same objects:
+    T = m3 [F(Y - l2 q) - F(Y + l1 q)], Y'' = -mt [l2 F(Y + l1 q) + l1 F(Y - l2 q)],
+    Psi* = int_0^1 T(tq, Y).q dt, l1 = m2/kappa, l2 = m1/kappa, r <= theta R. At theta = 1/2
+    its items 1, 3, 4, 5, 6 are (1), (3), (4), (5) and grad_q Psi* = T of
+    calculus_segment_bounds, with the same constants (its C3 = 3 mt l1 l2/s^4 <= 12 mt, as
+    l1 l2 <= 1/4). Its segment bound and grad_q Phi = T are checked there; its two named
+    sorries are (A), (B) and the integrals of items 1 to 6.
   - leg_time_integral: was the Beta integral over one monotone leg (hand, split at x = 1/2);
     shown in section G since 2026-12-17, up to J-clock.
   - compact_primitive_W: smoothness of the Kepler flow and compactness of K for H3.
@@ -41,6 +52,9 @@ Named joins, not seen by totum (hand in the .md):
 """
 
 from totum import *
+
+# The tidal force and potential bounds for every theta and all masses (J-tide).
+_tide = use("s1-tidal-force-and-potential-bounds-general")
 
 m3, mt, kappa, ah, alo, eta, hm, c3, y = [
     unknown(n, above=0) for n in ("m3", "mt", "kappa", "ah", "alo", "eta", "hm", "c3", "y")
@@ -113,7 +127,7 @@ def tidal_constants_at_half():
 
 @theorem
 def calculus_segment_bounds():
-    """FUNDAMENTAL THEOREM OF CALCULUS along the chord, hand. With r <= theta R
+    """FUNDAMENTAL THEOREM OF CALCULUS along the chord. With r <= theta R
     (theta = 1/2) and |Y + s q| >= (1 - theta) R on s in [-l2, l1]:
       F(Y + h) - F(Y) = int_0^1 DF(Y + t h) h dt, and two-fold,
       F(Y + h) - F(Y) - DF(Y) h = int_0^1 (1 - t) D^2F(Y + t h)[h,h] dt.
@@ -126,14 +140,17 @@ def calculus_segment_bounds():
     symmetric). The two-fold form, int_0^1 (1-t) D^2F(Y+th)[h,h] dt, is the
     integral-remainder form of Taylor's theorem along the chord. It is the SAME
     elementary-analysis step as the sibling leaf's Taylor-remainder sorry, applied here
-    directly to the explicit algebraic derivative norms; the read join to
-    s1-tidal-force-and-potential-bounds-general is replaced by an in-file sorry of the
-    same strength, not by a weaker tool."""
-    return sorry(
-        "elementary FTC along the chord: chord integral of DF with ||DF|| <= 2/rho^3; "
-        "two-point FTC of DF with ||D^2F|| <= 6/rho^4; int_0^1 of the T bound; "
-        "grad_q Psi* = T. Hand."
-    )
+    directly to the explicit algebraic derivative norms.
+
+    A sorry of its own until 2026-12-17. It is now merged with the sibling leaf's step: it
+    calls `taylor_remainder_and_segment_steps` of s1-tidal-force-and-potential-bounds-general,
+    whose items 1 to 6 hold for every 0 < theta < 1 and all masses, with the segment bound and
+    grad_q Phi = T checked there and (A), (B) and items 1 to 6 its two named sorries. At
+    theta = 1/2 its items 1, 3, 4, 5 and 6 are (1), (3), (4), (5) and grad_q Psi* = T here,
+    with the same constants: C1 = 2 m3/s^3 = 16 m3, C3 = 3 mt l1 l2/s^4 <= 12 mt,
+    C4 = m3/s^3 = C1/2, C5 = 3 m3/s^4 = 48 m3 (s = 1 - theta = 1/2). Joined by reading:
+    J-tide at the top of this file."""
+    return _tide.taylor_remainder_and_segment_steps()
 
 
 # =====================================================================
@@ -421,7 +438,7 @@ def averaging_remainder_H3():
 @theorem
 def tidal_bounds_from_algebra():
     """The tidal bounds (1),(3),(4),(5) follow from the EXACT algebraic derivative norms of
-    section A and the single FTC join. No read join to another leaf is used."""
+    section A and the single FTC join, since 2026-12-17 the sibling leaf's step (J-tide)."""
     return (
         first_derivative_norm()
         and second_derivative_norm()
@@ -442,7 +459,8 @@ def dr_uniform_in_B():
     outer energy, the duration or the trip index. There is no NOHIT hypothesis.
 
     From the re-derived tidal bounds, the outer integrals and the scalar algebra. It rests on
-    ONE named sorry, calculus_segment_bounds (FTC along the chord); leg_time_integral is shown
+    the FTC along the chord, calculus_segment_bounds, which since 2026-12-17 is the sibling
+    leaf's step (J-tide) and rests on its two named sorries; leg_time_integral is shown
     since 2026-12-17 (section G, J-clock), so the Beta-integral arithmetic, a numerical
     agreement, is no longer a step of DR. It does NOT rest on H3 or on compact_primitive_W."""
     return (

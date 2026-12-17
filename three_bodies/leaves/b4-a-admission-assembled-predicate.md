@@ -303,7 +303,11 @@ reduction on coverage; it is not, and cannot honestly be made, `strict_closed`.
 
 **Inherited component `sorry`s (one theorem, `the_component_stack_sorries_are_inherited_not_hidden`):**
 a1 (radical independence), a4 (the tower induction), a6 (Tarski-Seidenberg), and the `v*` call
-(a5/kepler-total-table). Each is owned by its own leaf; none is hidden.
+(a5/kepler-total-table). Each is owned by its own leaf; none is hidden. Since 2026-12-17 the
+first three are no copies: the theorem calls a1's `sqrt_independence`, a4's
+`the_decision_is_correct_for_every_tower` and a6's `tarski_seidenberg` (join J5 of the program:
+each states the step it replaces), so `--sorries` lists their sorries at their own places. The
+`v*` call is still a copy here.
 
 **Refuted raw statements, excluded as premises** (corrected forms used,
 `the_refuted_raw_statements_are_excluded`): `s1` `d <= 2a` (true: `d <= a`); the re-entry loss

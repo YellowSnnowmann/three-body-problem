@@ -43,6 +43,12 @@ JOINS MADE BY READING (no program checks them; each is a named sorry or a read):
       locus {v = v*}, the launch set {rho = 0, mu >= u}, the central-configuration
       equations, the (V)-variety of K). This is J1; it is the reading whose two
       alternatives are separated in the .md, section 6.
+  J5. (2026-12-17) The three called theorems state the three steps that were copies here:
+      a1-sqrt-independence.md section 1 is the a1 step word for word (positive rationals, no
+      ratio a rational square); a4's theorem is "for every tower and every element,
+      Tower.sign is the sign of the real value", by induction on the level; a6's is
+      Tarski-Seidenberg quantifier elimination over R with rational coefficients. Each keeps
+      its own sorry in its own leaf.
 
 F is fluorine in totum, so Fraction is imported as Q. No float is used anywhere.
 """
@@ -52,6 +58,11 @@ from itertools import product
 from math import isqrt
 
 from totum import *
+
+# The component leaves whose open steps the assembly rests on (J2, J5).
+_a1 = use("a1-sqrt-independence")
+_a4 = use("a4-sign-tower")
+_a6 = use("a6-parametric-family-qe")
 
 # ---------------------------------------------------------------------------
 # Section 2. The a1-a7 primitives: the exact engine.
@@ -648,11 +659,17 @@ def the_open_disjuncts_are_named():
 
 @theorem
 def the_component_stack_sorries_are_inherited_not_hidden():
-    """The a1-a7 steps the assembly rests on, each a sorry owned by its own leaf (J2)."""
+    """The a1-a7 steps the assembly rests on, each a sorry owned by its own leaf (J2).
+
+    Until 2026-12-17 a1, a4 and a6 were copies here, each a sorry. Now each is a call to the
+    leaf that owns it (J5): a1's `sqrt_independence` (square roots of positive rationals with
+    non-square ratios are Q-independent), a4's `the_decision_is_correct_for_every_tower` (the
+    sign tower for every nested quadratic extension, by induction on the level) and a6's
+    `tarski_seidenberg` (quantifier elimination, unread source). a5* is still a copy here."""
     return (
-        sorry("a1: square roots of positive rationals with non-square ratios are Q-independent")
-        and sorry("a4: the sign tower for every nested quadratic extension (induction)")
-        and sorry("a6: Tarski-Seidenberg quantifier elimination (unread source)")
+        _a1.sqrt_independence()
+        and _a4.the_decision_is_correct_for_every_tower()
+        and _a6.tarski_seidenberg()
         and sorry("a5*: the critical speed v* is the P2 decider call, not a table entry")
     )
 

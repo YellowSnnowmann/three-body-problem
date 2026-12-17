@@ -7,11 +7,13 @@ standard fact (section 4). The boundary case is left as a named open join.
 
 ## Joins made by reading, and sources
 
-- J1. Whole argument is a hand proof. The `.totum.py` checks only toy
-  rational tests, and holds three named sorries.
+- J1. Whole argument is a hand proof. The `.totum.py` checks toy rational
+  tests. Since 2026-12-17 it holds two named sorries of its own (the bracket of
+  section 4 and H-bd); the convergence J2 and the interval-Newton step are wired to
+  `b4-f-foundations-validated-tracking` (VT), section 9 below.
 - J2. Validated Taylor-model integration (Lohner; Makino and Berz; Tucker).
   From memory, **not read**. Used only as the statement in section 4.
-  Sorry `validated_enclosure_converges`.
+  `validated_enclosure_converges`, since 2026-12-17 the (E) half of VT (section 9).
 - J3. a6 (quantifier elimination for a given semialgebraic Omega) and a1 to
   a4 (sign of algebraic numbers) are used as stated there. Read as files,
   not re-proved.
@@ -190,3 +192,28 @@ of Phi.
 - (b) is Theorem 2, proved conditional on J2.
 - Boundary starts: integral boundaries decided exactly; others open (H-bd).
 - Equality for transcendental values is **not** decided by a1 to a4.
+
+## 9. Wiring to validated-tracking (2026-12-17)
+
+- `validated_enclosure_converges` (J2) calls VT's (E): its J1 (Picard-Lindelof), J2
+  (interval inclusion) and J3 (Taylor remainder), named sorries there and already open in
+  the tree, and its checked core (Gronwall core, closed form of the width recursion, the
+  plain factor, the guard, the guarded induction of the width bound). Join J5 of the
+  program: VT's md sections 1 and 2 state this claim, with VT's own H1 and H2.
+- `transversal_first_crossing_enclosure` is split in three. (1) The bracket of procedure P,
+  step 1: for fine enough enclosures there are rational t- < t* < t+ with g < 0 certified
+  on [0, t-], g > 0 certified at t+, and the enclosure of g-dot on [t-, t+] at least some
+  lo > 0. It needs the continuity of g-dot at t* and the convergence of the enclosures, and
+  stays a narrower named sorry, `a_certified_bracket_of_the_first_crossing_exists`.
+  (2) Interval Newton on the bracket is VT section 3: a root by VT's J5, only one by the
+  checked uniqueness of `p1-certified-prefix` (with VT's J4 and J2), in every Newton box
+  (checked containment) and halving to width 0 (checked). This is the window hypothesis
+  that VT section 3 says a bare sign change lacks: the bracket gives it. (3) The section
+  box: a coordinate with rate at most M in size moves at most M d over the Newton box
+  (checked, `lasts`), so the box has width w + 2 M d, at most eps once w <= eps/2 and
+  2 M d <= eps/2 (checked). Joins J6 and J7 of the program.
+- Together the three cover the old sorry: every transversal first crossing gets a bracket
+  (1), the root in it is t* and is isolated (2), and the section box is as narrow as asked
+  (3). `s2-validated-segment-floor` calls both theorems for its Parts D and E.
+- totum 0.6.0: `not finished (11 theorems; resting 4 on sorry, 4 on assumptions)`, about
+  5 s (it loads VT); `--sorries` lists the bracket, H-bd, and VT's J1 to J5.

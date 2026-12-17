@@ -2,10 +2,18 @@
 
 Joins made by reading (no program checks them):
   J1  Lemma a1: rationals x_i pairwise not in square ratio give sqrt(x_i) linearly
-      independent over Q. Hand join (Besicovitch 1940; not read, only named). It is the
-      `sorry` below, and only the claim "value 0 iff all merged coefficients 0" and the
-      termination rest on it. The stop test does not.
+      independent over Q. Hand join (Besicovitch 1940; not read, only named). It was the
+      `sorry` below until 2026-12-17; now it is a1's `sqrt_independence` (J3). Only the
+      claim "value 0 iff all merged coefficients 0" and the termination rest on it. The
+      stop test does not.
   J2  The Python `isqrt` returns floor(sqrt(n)) for n >= 0 (standard library, read the docs).
+  J3  (2026-12-17) a1's `sqrt_independence` stands for the statement of
+      a1-sqrt-independence.md section 1 (positive rationals, no ratio a rational square:
+      J1 here) with its reduction to squarefree integers (section 2) and its zero test, which
+      with md part 1 (the merged representatives are pairwise not in square ratio) gives
+      "V = 0 iff all merged coefficients are 0". The per-b facts of
+      `a_stop_test_that_never_fires_leaves_the_value_zero` are md part 3's bracket
+      |2^b V - S_b| <= D and the test not firing, |S_b| <= D, at each b = 16, 32, 64, ...
 
 What this file checks exactly: the integer inequality behind the stop test on a grid, the
 merge on square-class cases, and the sign on cancellation cases against hand-known signs.
@@ -22,6 +30,8 @@ from fractions import Fraction as Q  # F is fluorine in totum
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from b_radical_sign import radical_sign  # noqa: E402
+
+_a1 = use("a1-sqrt-independence")
 
 
 @theorem
@@ -98,13 +108,49 @@ def cancellation_cases_have_the_right_sign():
     return (a, b, c, d, e, f) == (1, 1, 1, -1, 1, -1)
 
 
+# The termination of md part 4: V is the true value, D the sum of |a_i| over the merged terms,
+# and at each stop test b the code's S_b and 2^b, which passes every number as b doubles.
+_value, _slack = unknown("V"), unknown("D")
+_sum_at_b, _scale = unknown("S_b"), unknown("2^b", above=0)
+
+
+@theorem
+def a_stop_test_that_never_fires_leaves_the_value_zero():
+    """Md part 4, checked: if at each b the test does not fire, |S_b| <= D, while
+    |2^b V - S_b| <= D (the bracket of md part 3), then 2^b |V| <= 2 D for each b, and as 2^b
+    passes every number, V = 0. So a nonzero V makes the loop return."""
+    stays = [_sum_at_b <= _slack, -_sum_at_b <= _slack]
+    bracket = [_scale * _value - _sum_at_b <= _slack, _sum_at_b - _scale * _value <= _slack]
+    with given(_slack >= 0):
+        if _value > 0:
+            return for_each_n(
+                _scale,
+                _value <= 0,
+                each=stays + bracket,
+                varying=[_sum_at_b],
+                large=[_value * _scale - 4 * _slack >= 0],
+            )
+        if _value < 0:
+            return for_each_n(
+                _scale,
+                _value >= 0,
+                each=stays + bracket,
+                varying=[_sum_at_b],
+                large=[-_value * _scale - 4 * _slack >= 0],
+            )
+        return show(_value == 0)
+
+
 @theorem
 def a_nonzero_sum_halts_and_zero_returns_zero():
-    """Every merged coefficient zero gives 0; the only 0 return is that case (needs a1)."""
+    """Every merged coefficient zero gives 0; the only 0 return is that case (needs a1).
+
+    A sorry until 2026-12-17, which stood for Lemma a1 and the two steps of the md that rest on
+    it. Now: Lemma a1 is a1's `sqrt_independence` (join J3: its statement for positive
+    rationals and its zero test), and the loop halts on a nonzero value by the checked theorem
+    above (md part 4)."""
     # Zero coefficients and empty lists return 0 without the loop.
     trivial = radical_sign([]) == 0 and radical_sign([(Q(0), Q(7))]) == 0
-    return trivial and sorry(
-        "Lemma a1: sqrt of rationals in pairwise distinct square classes are linearly "
-        "independent over Q, so a nonzero merged coefficient list has a nonzero value and "
-        "the loop halts; the hand proof is in a2-radical-sign-sound.md"
+    return (
+        trivial and _a1.sqrt_independence() and a_stop_test_that_never_fires_leaves_the_value_zero()
     )

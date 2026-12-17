@@ -272,6 +272,8 @@ The program checks scalar (real-arithmetic) facts only. The following are hand j
 * 2026-12-17, totum 0.6.0, with the two inputs named: `not finished (21 theorems; resting 2 on
   sorry, 20 on assumptions)`, about 17 s with c1 loaded. `--sorries` lists c1's
   `calculus_segment_bounds` (waiting for `the_drift_input_DR`) and `the_grazing_band_input`.
+  Since c1's merge (later on 2026-12-17) it lists the two sorries of
+  `s1-tidal-force-and-potential-bounds-general` in place of c1's; about 30 s.
   `admitted_launch_assembly` still rests on no `sorry`.
 * `uv run ruff check` and `ruff format --check`: clean.
 
@@ -294,7 +296,8 @@ program.
 2. **TAIL** (§5): final-leg integrability from the escape speed of P1. Open.
 3. **DR** (§4): proved in `r2-g1-drift-bootstrap-nohit`, itself conditional on the tidal
    theorem and (now discharged) the Beta integral. In the tree since 2026-12-17: c1's
-   `dr_uniform_in_B` (J-DR), open only through its `calculus_segment_bounds`.
+   `dr_uniform_in_B` (J-DR), open only through its `calculus_segment_bounds`, now the two
+   sorries of `s1-tidal-force-and-potential-bounds-general` (c1's J-tide).
 4. **P2/P3** (§7): the `J_infty = 0` equality. Open; node P.
 5. **S2's uniform `j_*` at every launch** (§8). Open; node S2/M1.
 

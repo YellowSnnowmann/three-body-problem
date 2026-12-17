@@ -97,8 +97,13 @@ This proves 4, and 2.
 
 ## What is not shown
 
-- Lemma a1 itself (J1, the `sorry`). `--sorries` lists exactly one:
-  `a_nonzero_sum_halts_and_zero_returns_zero`.
+- Lemma a1 itself (J1). Since 2026-12-17 it is no copy here:
+  `a_nonzero_sum_halts_and_zero_returns_zero` calls a1's `sqrt_independence` (the
+  statement of a1's md section 1, with its reduction to squarefree integers and its zero
+  test), and `--sorries` lists only that one, at its place in a1. The termination of
+  part 4 is checked: `a_stop_test_that_never_fires_leaves_the_value_zero` shows, with
+  `for_each_n`, that |S_b| <= D and |2^b V - S_b| <= D at each b give V = 0. A variant
+  without the bracket is refused.
 - Running time. The bound on b is log2(2D / m); m can be tiny (root separation), so the
   loop may need many doublings. Nothing claims a bound. Termination only.
 - The numbers the totum file checks are grids and named cases (see below). They are

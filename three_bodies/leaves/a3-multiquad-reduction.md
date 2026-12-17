@@ -3,7 +3,9 @@
 Node A, kind reduction. Status: **proved-conditional**. Every step is shown
 below except three named `sorry`s: a1 (hand proof in another file), the
 induction over an arbitrary polynomial, and the gcd ring law of the map
-algorithm. The statement needs one correction (Section 1).
+algorithm. Since 2026-12-17 the first is no copy: the program calls a1's own
+`sqrt_independence`, so it lists two `sorry`s of its own and a1's. The statement
+needs one correction (Section 1).
 
 Feature retry at totum main `6f04e153`: the general algebraic core is now
 stated over symbolic positives and checked by totum, not sampled. Six
@@ -18,9 +20,11 @@ missing features are in
 
 - **J1 (lemma a1).** Square roots of positive rationals with pairwise
   non-square ratios are linearly independent over Q. Proved by hand in
-  `a1-sqrt-independence.md`, which I read. No program checks it. Here it is
-  the `sorry` `sqrt_independence_needed_for_zero_test`. Used for: the zero
-  test, the uniqueness of the d-form (Section 3), and the degree of K.
+  `a1-sqrt-independence.md`, which I read. No program checks it. Here it was
+  the `sorry` `sqrt_independence_needed_for_zero_test`; since 2026-12-17 that
+  theorem calls a1's `sqrt_independence`, which states it for every finite set of
+  squarefree integers. Used for: the zero test, the uniqueness of the d-form
+  (Section 3), and the degree of K.
 - **J2 (lemma a2).** `radical_sign` is sound and halts when some merged
   coefficient is nonzero. Hand proof in `a2-radical-sign-sound.md`, which I
   read. It rests on a1. Used only for the sign step.

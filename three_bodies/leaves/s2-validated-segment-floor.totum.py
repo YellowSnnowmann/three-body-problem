@@ -14,8 +14,15 @@ Joins by reading, not checked by this program:
   `s2-jacobi-change-map.totum.py`. One component is checked (scalars). The planar vector case
   follows because each identity is bilinear in the components.
 - Complex arithmetic is written out in real components (w = w1 + i w2, and so on).
-- The convergence of the validated step (Gronwall with a mean value form) is NOT shown here.
-  It is the named sorry `validated_enclosure_width_tends_to_zero`.
+- J-a7 (2026-12-17). The two steps of Parts D and E are a7-section-propagation's general ones:
+  (1) `validated_enclosure_width_tends_to_zero` is a7's `validated_enclosure_converges` with
+  f the polynomial field of Part A (analytic), the compact tube K of Part E (all gaps above
+  d + eta/2 on it, so no collision), the start box of Part B and the horizon T0. (2)
+  `exit_time_enclosure_by_interval_newton` is a7's `transversal_first_crossing_enclosure` with
+  g = f - S^2, f the crossing function of Part D (a polynomial over Q on the active label
+  branch), t* = T*, the first crossing, f'(T*) > 0 and gaps above d on [0, T*] (HYP): its
+  bracket is Part D's choice of the last step, and its section box is Part D's exit box. a7's
+  own joins J5 to J7 are relied on.
 - No source was read. Levi-Civita, KS and Taylor models are textbook, not read here.
 """
 
@@ -23,6 +30,8 @@ from totum import *
 
 # The spatial KS identities of the pair, with any tide (Part G reuses them, J-KS).
 _p1 = use("p1-certified-prefix")
+# The general validated enclosure and transversal crossing steps (J-a7).
+_a7 = use("a7-section-propagation")
 
 m1, m2, m3 = [unknown(s) for s in ("m1", "m2", "m3")]
 x1, x2, x3 = [unknown(s) for s in ("x1", "x2", "x3")]
@@ -130,14 +139,25 @@ def the_inverse_distance_constraint_is_invariant():
 
 @theorem
 def validated_enclosure_width_tends_to_zero():
-    """Mean value form plus Gronwall: width_N <= exp(L T) (delta + C h^p T) -> 0. Hand proof in the md."""
-    return sorry("validated_enclosure_width_tends_to_zero")
+    """Mean value form plus Gronwall: width_N <= exp(L T) (delta + C h^p T) -> 0. Hand proof in the md.
+
+    A sorry until 2026-12-17. It is a7's `validated_enclosure_converges` for the field of Part A
+    on the tube K of Part E (J-a7), and that calls the (E) half of
+    b4-f-foundations-validated-tracking: the guarded mean value recursion, checked there, with
+    its J1, J2 and J3 (named sorries there)."""
+    return _a7.validated_enclosure_converges()
 
 
 @theorem
 def exit_time_enclosure_by_interval_newton():
-    """Transversal crossing f' > 0: interval Newton isolates T* and the exit box shrinks. Hand proof."""
-    return sorry("exit_time_enclosure_by_interval_newton")
+    """Transversal crossing f' > 0: interval Newton isolates T* and the exit box shrinks. Hand proof.
+
+    A sorry until 2026-12-17. It is a7's `transversal_first_crossing_enclosure` for the crossing
+    function of Part D (J-a7). That is now three steps: the bracket (the choice of the last step,
+    a7's narrower sorry); interval Newton on it, section 3 of b4-f-foundations-validated-tracking
+    (a root by its J5, only one by p1's checked uniqueness, contained in every Newton box and
+    halving, checked); and the exit box, w + 2 M d <= eps (checked)."""
+    return _a7.transversal_first_crossing_enclosure()
 
 
 # --- Part G: Kustaanheimo-Stiefel, spatial, with the third body ---------------------------------

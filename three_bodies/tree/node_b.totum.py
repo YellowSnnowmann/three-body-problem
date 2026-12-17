@@ -70,10 +70,12 @@ def leaf_a2_radical_sign_sound():
     """A2: `radical_sign` is sound.
 
     Leaf of A. Proof: [a2-radical-sign-sound.md](../leaves/a2-radical-sign-sound.md). This calls
-    `a_nonzero_sum_halts_and_zero_returns_zero` of its program, which together rest on all 1
-    named `sorry`s that the program lists.
+    `a_nonzero_sum_halts_and_zero_returns_zero` of its program, which has no named `sorry` of
+    its own since 2026-12-17: Lemma a1 is a1's `sqrt_independence` (its one sorry), and the
+    termination that rests on it is checked.
 
-    Joined by reading: that the called theorems state what A takes from this leaf.
+    Joined by reading: that the called theorems state what A takes from this leaf, and the
+    program's J3 (a1's statement and zero test are a2's Lemma a1).
     """
     return _a2_radical_sign_sound.a_nonzero_sum_halts_and_zero_returns_zero()
 
@@ -85,10 +87,12 @@ def leaf_a3_multiquad_reduction():
     Leaf of A. Proof: [a3-multiquad-reduction.md](../leaves/a3-multiquad-reduction.md). This
     calls `every_polynomial_in_inverse_distances_lies_in_the_span`,
     `the_d_form_product_is_a_ring_product_for_every_class_set`,
-    `sqrt_independence_needed_for_zero_test` of its program, which together rest on all 3 named
-    `sorry`s that the program lists.
+    `sqrt_independence_needed_for_zero_test` of its program, which together rest on the 2
+    named `sorry`s of the program and, since 2026-12-17, on a1's `sqrt_independence`: the third
+    was a copy of it.
 
-    Joined by reading: that the called theorems state what A takes from this leaf.
+    Joined by reading: that the called theorems state what A takes from this leaf, and the
+    program's J1 (a1's claim is the zero test of the d-form).
     """
     return (
         _a3_multiquad_reduction.every_polynomial_in_inverse_distances_lies_in_the_span()
@@ -142,10 +146,13 @@ def leaf_a7_section_propagation():
 
     Leaf of A. Proof: [a7-section-propagation.md](../leaves/a7-section-propagation.md). This
     calls `validated_enclosure_converges`, `transversal_first_crossing_enclosure`,
-    `boundary_equality_for_transcendental_images` of its program, which together rest on all 3
-    named `sorry`s that the program lists.
+    `boundary_equality_for_transcendental_images` of its program. Since 2026-12-17 the program
+    has 2 named `sorry`s of its own, the certified bracket of a crossing and H-bd: the
+    convergence is the (E) half of b4-f-foundations-validated-tracking, and interval Newton is
+    its section 3, so the other steps that `--sorries` lists are that program's J1 to J5.
 
-    Joined by reading: that the called theorems state what A takes from this leaf.
+    Joined by reading: that the called theorems state what A takes from this leaf, and the
+    program's J5 to J7 (validated-tracking states these steps).
     """
     return (
         _a7_section_propagation.validated_enclosure_converges()
@@ -162,9 +169,12 @@ def leaf_b4_a_admission_assembled_predicate():
     [b4-a-admission-assembled-predicate.md](../leaves/b4-a-admission-assembled-predicate.md).
     This calls `the_open_disjuncts_are_named`,
     `the_component_stack_sorries_are_inherited_not_hidden` of its program, which together rest on
-    all 9 named `sorry`s that the program lists.
+    the 6 named `sorry`s of the program and, since 2026-12-17, on the sorries of a1, a4 and a6
+    that it had copied: it now calls `sqrt_independence`, `the_decision_is_correct_for_every_tower`
+    and `tarski_seidenberg`.
 
-    Joined by reading: that the called theorems state what A takes from this leaf.
+    Joined by reading: that the called theorems state what A takes from this leaf, and the
+    program's J5 (the three called theorems state the three steps that were copies).
     """
     return (
         _b4_a_admission_ap.the_open_disjuncts_are_named()
@@ -267,9 +277,10 @@ def leaf_s1_escape_and_return_endpoint_hypotheses():
 
     Leaf of S1. Proof:
     [s1-escape-and-return-endpoint-hypotheses.md](../leaves/s1-escape-and-return-endpoint-hypotheses.md).
-    This calls `s1_hands_over_margin` of its program, which rests on the 1 named `sorry` that the
-    program lists: since 2026-12-17 its DR, `drift_over_excursion`, calls `dr_uniform_in_B` of
-    b4-m1-margin-c1-drift-uniform-in-b, and that `sorry` is c1's `calculus_segment_bounds`.
+    This calls `s1_hands_over_margin` of its program, which has no named `sorry` of its own:
+    since 2026-12-17 its DR, `drift_over_excursion`, calls `dr_uniform_in_B` of
+    b4-m1-margin-c1-drift-uniform-in-b, whose `calculus_segment_bounds` is now the step of
+    s1-tidal-force-and-potential-bounds-general, so it rests on that leaf's 2 named `sorry`s.
 
     Joined by reading: that the called theorems state what S1 takes from this leaf, and the
     program's J-DR (c1's theorem is the DR of the hand-over, gamma = 3/2).
@@ -339,8 +350,9 @@ def leaf_b4_s1_excursions_parent_assembly_assumed_inputs():
     calls `the_drift_input_DR`, `the_grazing_band_input` of its program (until 2026-12-17 it
     returned one `sorry` for both). DR is `dr_uniform_in_B` of
     b4-m1-margin-c1-drift-uniform-in-b, a hand proof at exponent 3/2 with its scalar steps and
-    its clock integral checked, which rests on 1 named `sorry` of that program,
-    `calculus_segment_bounds`. The band is the 1 named `sorry` of this leaf's program.
+    its clock integral checked; its `calculus_segment_bounds` is, since 2026-12-17, the step of
+    s1-tidal-force-and-potential-bounds-general, so DR rests on that leaf's 2 named `sorry`s
+    (c1's J-tide). The band is the 1 named `sorry` of this leaf's program.
 
     Joined by reading: that the called theorems state what S1 takes from this leaf, and the
     program's J-DR (c1's theorem is the (DR) of the assembly).
@@ -431,11 +443,14 @@ def leaf_s2_validated_segment_floor():
     Leaf of S2. Proof: [s2-validated-segment-floor.md](../leaves/s2-validated-segment-floor.md).
     This calls `validated_enclosure_width_tends_to_zero`,
     `exit_time_enclosure_by_interval_newton`, `spatial_ks_equations_with_third_body` of its
-    program, which together rest on all 2 named `sorry`s that the program lists: the third,
-    the spatial KS system with the third body, is shown since 2026-12-17.
+    program, which has no named `sorry` of its own since 2026-12-17: the third, the spatial KS
+    system with the third body, is shown, and the first two are a7-section-propagation's
+    `validated_enclosure_converges` and `transversal_first_crossing_enclosure`. They rest on
+    a7's certified bracket and on J1 to J5 of b4-f-foundations-validated-tracking.
 
     Joined by reading: that the called theorems state what S2 takes from this leaf, and the
-    program's J-KS (physical time, the constraints at the start, the Jacobi form, p1's lift).
+    program's J-KS (physical time, the constraints at the start, the Jacobi form, p1's lift)
+    and J-a7 (Parts D and E are a7's steps for this field and this crossing).
     """
     return (
         _s2_validated_segment_f.validated_enclosure_width_tends_to_zero()

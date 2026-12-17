@@ -26,6 +26,11 @@ by `s2-validated-segment-floor.totum.py`. The convergence argument is a hand pro
 - Hand join: the crossing function f (from `s2-transversal-exit-section.md`) is
   analytic near T* with f' > 0 there. That note was read. Its hypotheses H-lab and
   H-simple are inherited, not checked.
+- Hand join **J-a7** (2026-12-17): Part E is a7's `validated_enclosure_converges` for the
+  field of Part A on the compact tube K (no collision on K), the start box of Part B and the
+  horizon T0; Part D is a7's `transversal_first_crossing_enclosure` with g = f - S^2, t* = T*
+  (first and transversal by HYP): a7's bracket is the choice of the last step, and a7's
+  section box is the exit box. a7's joins J5 to J7 are relied on.
 - Hand join: the Jacobi form of the equations. The program checks one component.
 - Repo: `settled_by.totum.py` and `three_body_ellipsoid.totum.py` headers were read.
   Their step-by-step Taylor solver is the same idea as Part C. Soundness of that
@@ -245,9 +250,10 @@ multiple of the time width). The uniform steps used here do satisfy (C5) once h
 is small. The adaptive loop of (C5) is at least as fine, so it terminates with
 the same bound.
 
-This is the hand proof. The program has it as the sorry
-`validated_enclosure_width_tends_to_zero`. The Gronwall constants are not
-tabulated.
+This is the hand proof. The program had it as the sorry
+`validated_enclosure_width_tends_to_zero`; since 2026-12-17 that theorem is a7's
+`validated_enclosure_converges` (join J-a7), which calls the (E) half of
+`b4-f-foundations-validated-tracking`. The Gronwall constants are not tabulated.
 
 **Statement as proved.** Let (HYP) and the transversal exit hold. For every
 eps > 0 there is a rational h, order p, rational start box, and a finite list
@@ -403,12 +409,19 @@ Checked by the program (exact polynomial identities, planar, one component for J
 Hand proof: no fixed point, monotone time (Part F), all because
 dt/dtau = |w|^2 >= m > d.
 
-Not shown, named sorries (`--sorries`):
-- `validated_enclosure_width_tends_to_zero` (the Gronwall estimate, Part E);
-- `exit_time_enclosure_by_interval_newton` (Part D).
+Not shown here. Since 2026-12-17 the program has no sorry of its own (join J-a7):
+- `validated_enclosure_width_tends_to_zero` (the Gronwall estimate, Part E) is a7's
+  `validated_enclosure_converges`, which calls the (E) half of
+  `b4-f-foundations-validated-tracking` (its J1, J2, J3 are named sorries there);
+- `exit_time_enclosure_by_interval_newton` (Part D) is a7's
+  `transversal_first_crossing_enclosure`: the choice of the last step is a7's narrower sorry
+  `a_certified_bracket_of_the_first_crossing_exists`; interval Newton on it is section 3 of
+  validated-tracking (its J2, J4, J5 are named sorries there); the exit box width
+  w + 2 M d <= eps is checked in a7.
 - `spatial_ks_equations_with_third_body` (the Form 2 spatial system) was the third until
-  2026-12-17; it is shown in Part G, up to J-KS. totum 0.6.0: `not finished (13 theorems;
-  resting 2 on sorry, 3 on assumptions)`, about 1.5 s.
+  2026-12-17; it is shown in Part G, up to J-KS. totum 0.6.0, after the J-a7 wiring:
+  `not finished (13 theorems; resting 2 on sorry, 5 on assumptions)`, about 5 s (it now loads
+  a7 and validated-tracking); `--sorries` lists a7's bracket and validated-tracking's J1 to J5.
 
 Does not follow, and is not claimed:
 - a bound on N, or the cost, as a function of the data. The proof is existence of
