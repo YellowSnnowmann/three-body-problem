@@ -23,6 +23,18 @@ from totum import *
 #      E = 0, hits to hits. With L = mu^2 and mu an integer all data stay rational.
 #  J3. Facts (i) and the E = 0 no-bound statement are imported from fact_what_is_left by name,
 #      not re-proved here. See the .md.
+#  J5. (2026-12-18) `f3_clearance_of_parabolic_orbits` is a call now, to the same open step of
+#      b4-f-foundations-f3-clearance-of-parabolic-orbits. Its NOHIT and hit are at the hit
+#      distance d, the repository's hit convention (LEAF_B.md, F1 to F3), as its name (clearance)
+#      and the .md sections 5 to 7 ("clears", "a pair floor") use them: NOHIT(d) is CLEAR(d), all
+#      gaps above d for all time. J0's "no collision" is the weakest reading, for claims 1 and 2
+#      only: CP under it gives CP under NOHIT(d). There, `effective_clearance_on_the_residual_
+#      branch` (a named sorry) decides m(x) > d for every exact rational E = 0 start with no
+#      positive-speed escape, homothetic or not, so for every start here; and
+#      `clearance_on_the_residual_branch_is_the_gap_comparison` (resting on F-b and the named
+#      attainment sorry there) gives CLEAR(d) iff m(x) > d, and a hit at a finite time if m(x) <= d.
+#      So the decision is a NOHIT(d) or a hit verdict. Read: the instantiation, and that an exact
+#      start is an exact rational one, as everywhere in node F.
 
 _left = use("../fact_what_is_left")
 _parabolic = use("b4-f-foundations-f3-clearance-of-parabolic-orbits")
@@ -102,14 +114,21 @@ def no_bounded_orbit_at_zero_energy():
 
 @theorem
 def f3_clearance_of_parabolic_orbits():
-    """OPEN. E = 0, NOHIT unknown, no escape with speed to spare, not homothetic: decide NOHIT."""
-    return sorry(
-        "open: a finite certificate of NOHIT (or of a hit) for every exact E = 0 start with no"
-        " positive-speed escape. Not covered by what_is_left_is_open, which lists kinds for E < 0"
-        " and does not ask for clearance"
+    """OPEN. E = 0, NOHIT unknown, no escape with speed to spare, not homothetic: decide NOHIT.
+
+    A named sorry here until 2026-12-18 ("open: a finite certificate of NOHIT (or of a hit) for
+    every exact E = 0 start with no positive-speed escape. Not covered by what_is_left_is_open,
+    which lists kinds for E < 0 and does not ask for clearance"). It now calls the same open step
+    of b4-f-foundations-f3-clearance-of-parabolic-orbits, which covers homothetic starts too:
+    `effective_clearance_on_the_residual_branch` (decide m(x) > d, a named sorry there) and
+    `clearance_on_the_residual_branch_is_the_gap_comparison` (CLEAR(d) iff m(x) > d). Joined by
+    reading: J5."""
+    return (
+        _parabolic.effective_clearance_on_the_residual_branch()
+        and _parabolic.clearance_on_the_residual_branch_is_the_gap_comparison()
     )
 
 
 @main
 def show_it():
-    print("example, scaling and timeout witness checked; two joins are calls, one sorry is open")
+    print("example, scaling and timeout witness checked; the joins and the open step are calls")

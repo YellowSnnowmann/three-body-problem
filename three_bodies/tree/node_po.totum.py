@@ -289,7 +289,10 @@ def leaf_b4_o_oscillatory_a1_rational_start():
     Leaf of O1, the exact rational start. Proof:
     [b4-o-oscillatory-a1-rational-start.md](../leaves/b4-o-oscillatory-a1-rational-start.md).
     This calls `nonzero_integer_is_at_least_one`, `the_rational_start_arithmetic` of its program,
-    which together rest on all 3 named `sorry`s that the program lists.
+    which together rest on the 3 named `sorry`s that the program lists: its own Gauss descent,
+    and (since 2026-12-18, calls instead of copies) `integer_of_size_below_one_is_zero` of
+    h42-area-density-and-crossing, a step of node H, and `three_is_not_a_sum_of_two_squares` of
+    f3-no-rational-lagrange-cp, a step of node F3.
 
     Joined by reading: that the called theorems state what O1 takes from this leaf.
     """

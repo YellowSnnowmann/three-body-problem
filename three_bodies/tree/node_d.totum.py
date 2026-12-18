@@ -273,9 +273,10 @@ def leaf_f3_pair_tail_integrals():
 
     Leaf of F3. Proof: [f3-pair-tail-integrals.md](../leaves/f3-pair-tail-integrals.md). This
     calls `the_tidal_bound_and_the_spin_and_energy_rates`,
-    `the_integral_of_the_bound_bounds_the_drift` of its program, which together rest on the 1
-    named `sorry` that the program lists (since 2026-12-17 the spin and energy rates are checked,
-    and so is the tidal bound, in pieces joined by reading, J-tide of the program).
+    `the_integral_of_the_bound_bounds_the_drift` of its program, which rest on no `sorry` since
+    2026-12-18 (since 2026-12-17 the spin and energy rates are checked, and so is the tidal bound,
+    in pieces joined by reading, J-tide of the program; since 2026-12-18 the integration of the
+    rate bounds and the bootstrap are checked by `lasts`, joined by reading, J-drift).
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -291,9 +292,11 @@ def leaf_f3_verdict_semantics_cp():
 
     Leaf of F3. Proof: [f3-verdict-semantics-cp.md](../leaves/f3-verdict-semantics-cp.md). This
     calls `conditional_report_is_sound`, `no_bounded_orbit_at_zero_energy`,
-    `f3_clearance_of_parabolic_orbits` of its program, which together rest on all 1 named
+    `f3_clearance_of_parabolic_orbits` of its program, which together rest on the 2 named
     `sorry`s that the program lists (since 2026-12-17 its two read joins are calls to
-    fact_what_is_left).
+    fact_what_is_left). Both are steps of b4-f-foundations-f3-clearance-of-parabolic-orbits
+    (the attainment, and `effective_clearance_on_the_residual_branch`): since 2026-12-18 the
+    open step of this program is a call to that one, which covers homothetic starts too.
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """

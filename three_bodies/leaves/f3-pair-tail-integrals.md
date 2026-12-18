@@ -8,7 +8,8 @@ statements are in section 4.
 Checked by `f3-pair-tail-integrals.totum.py` (`uv run totum <file>`): the algebra of the
 primitives, the closed form, the strict bootstrap inequality, the envelope comparison, the
 divergence inequality, and an exact example; since 2026-12-17 also the two rates and the tidal
-bound. One named sorry stays (section 6).
+bound; since 2026-12-18 also the integration of the rate bounds and the bootstrap, by `lasts`
+(section 7). No named sorry stays (section 6).
 
 ## Joins made by reading (no program checks them)
 
@@ -24,12 +25,27 @@ bound. One named sorry stays (section 6).
    Since 2026-12-17 both are checked by program (section 2). Read: that the `f` of the checked
    theorems is the tide (they hold for every vector `f`), that `d|L|/dt` is taken where `L != 0`,
    and that through `L = 0` the integrated form uses `|L'| <= r |f|` and that the norm is
-   1-Lipschitz (join 3).
+   1-Lipschitz (join 3). Since 2026-12-18 the smoothed size `sqrt(|L|^2 + eps^2)`, which has a
+   rate where `L = 0` too, replaces that reading (section 7, join 5).
 3. Calculus steps: mean value inequality for a vector field, the fundamental theorem of calculus
    for the primitives that the program checks as identities, and the open-closed (continuity)
-   argument in section 5.
+   argument in section 5. Since 2026-12-18 these are checked by `lasts` (section 7), which is
+   that integration and that open-closed step; the mean value inequality is not used (join 1).
 4. Pair centre c is the mass centre of the pair, so each pair body is within r of c, and so is
    every point of the segment between them.
+5. **J-drift** (2026-12-18). The `lasts` theorems of section 7 speak of plain numbers. Read:
+   along the pair's motion from t0 (`t = tau`), `h` is the pair's energy and `hdot` its rate,
+   `sp = |x'|`, `fn = |f|`, `rr = r`, `gap = R - r`; `c = sqrt(|L|^2 + eps^2)` for an `eps > 0`
+   and `cdot` its rate. They move without a jump, and the rate of each along the motion is its
+   `change` along the pair equation (the chain rule), which the checked rates bound by `sp fn`
+   and by `-rr fn`. The tidal bound (checked; `r < R`, as `R - r >= D0 + d t > 0`) with H1, H2
+   gives the envelope; the definition of `h` with H3 gives `sp^2 <= 2 (h + M/rmin)`
+   (`Mr = M/rmin`). `K`, `Q` are the formulas of `the_budget_beats_the_bound`,
+   `W = sqrt(2 (a + Q))`, and that theorem gives the given `K W < Q`; the start claims (`h = h0`,
+   `tail(0) = K`, `c = c0`, `B(0) = 0`) are checked. Then `|L| >= c - eps >= c0 - B(t) - eps
+   >= |L0| - B(t) - eps` for every `eps > 0`, so `|L| >= |L0| - B(t)`. And `B(t1) <= B(T)` for
+   `0 <= t1 <= T` is the spin theorem at the still motion from `t = t1` (`c = c0 - B(t1)`,
+   `cdot = 0`, `rr = fn = 0`). Instantiation and logic only.
 
 ## Sources, and whether they were read
 
@@ -128,7 +144,8 @@ by A + u (t1 - t0) and R0 by R0 + w (t1 - t0) (so D0 grows by d (t1 - t0)).
 diverges** and gives no control of the total spin drift. This is only a fact about the bound.
 It is likely sharp in order: a pair whose size grows like t has a tidal torque of order 1/t,
 and I have not shown that the true drift is bounded, nor that it is not.
-**Corrected statement (finite horizon).** For T >= 0, with S = D0 + d T, al, be as above,
+**Corrected statement (finite horizon; checked since 2026-12-18, section 7).** For T >= 0, with
+S = D0 + d T, al, be as above,
 
     c(t) >= c0 - (2 m3/d) [ al^2 (1/(2 D0^2) - 1/(2 S^2)) + 2 al be (1/D0 - 1/S) + be^2 ln(S/D0) ]
 
@@ -158,24 +175,53 @@ If H3 is replaced by the bound r >= rmin only after a finite time, shift t0.
 
 Shown by program (exact, on unknowns): affine rewrite, both primitives' derivative identities
 (as fractions), the energy closed form, the strict bootstrap inequality, the envelope comparison,
-the harmonic lower bound, the example K = 5/16, and (since 2026-12-17) the spin and energy rates
-of section 2.
+the harmonic lower bound, the example K = 5/16, (since 2026-12-17) the spin and energy rates
+of section 2, and (since 2026-12-18) the drift of section 7.
 
-Named sorries (`--sorries`):
-1. `the_integral_of_the_bound_bounds_the_drift`: fundamental theorem of calculus, and the
-   open-closed bootstrap step.
+Named sorries (`--sorries`): none since 2026-12-18. Until then
+`the_integral_of_the_bound_bounds_the_drift` was one ("integration of differential inequalities
+and the open-closed bootstrap step"); it now calls the checked theorems of section 7.
 
 Closed on 2026-12-17: `the_tidal_bound` (section 2, "Checked tidal bound"). Before that day the
 sorry was `the_tidal_bound_and_the_spin_and_energy_rates`, for the tidal bound and both rates;
 the rates were checked first, and that theorem calls the four pieces.
 
-Not shown: the spin primitive with `ln` for u > 0 (identity not run), and any lower bound for the
-true drift. Whether a loose pair's true spin drift is bounded is not settled here.
+Not shown: any lower bound for the true drift. Whether a loose pair's true spin drift is bounded
+is not settled here. (The spin primitive with `ln` for u > 0 is checked since 2026-12-18: `lasts`
+works out its rate, section 7.)
 
 ## Verdict
 
-- Energy: proved-conditional (H1, H2, H3, and the hand joins). Explicit: `q = K sv + 2K^2`,
-  `K = m3 (A/D0^2 + u/(d D0))/d`.
-- Spin: proved-conditional for u = 0 (`c >= c0 - m3 A^2/(d D0^2)`); for u > 0 only on a finite
-  horizon with a log. "Each integral converges" is **false** for the spin when u > 0. A limit
-  for the spin of a growing pair needs a different argument (e.g. averaging of the torque).
+- Energy: checked on H1, H2, H3, with the joins J-tide (1) and J-drift (5). Explicit:
+  `q = K sv + 2K^2`, `K = m3 (A/D0^2 + u/(d D0))/d`.
+- Spin: checked on H1, H2, with the same joins: `|L| >= |L0| - B(t)` for every t and every
+  `u >= 0`; for u = 0 `c >= c0 - m3 A^2/(d D0^2)` for all time; for u > 0 the log bound on a
+  finite horizon. "Each integral converges" is **false** for the spin when u > 0. A limit for
+  the spin of a growing pair needs a different argument (e.g. averaging of the torque).
+
+## 7. The drift along the motion, checked (2026-12-18)
+
+`lasts` checks the integration of section 4 and the bootstrap of section 5: a claim whose rate is
+never below 0 never falls, and no first moment at which an `always` claim fails exists (its
+docstring). Plain numbers, G = 1, `t = tau`, `s = D0 + d t`.
+
+- **Energy** (`the_energy_stays_below_its_start_plus_q`). At every moment `h' = hdot <= sp fn`,
+  `fn s^3 <= 2 m3 (A + u t)` and `sp^2 <= 2 (h + Mr)`; and `K W < Q`, `W^2 = 2 (h0 + Mr + Q)`.
+  Then `h <= h0 + W (K - tail(t)) < h0 + Q` and `sp^2 <= 2 (a + Q)` at every later time, with
+  `tail(t) = m3 (A + u D0/d + 2 u t)/(d s^2)`, the energy tail from t on: `tail(0) = K`, and its
+  rate is `-2 m3 (A + u t)/s^3`.
+- **Spin** (`the_spin_size_drifts_by_at_most_its_budget`). For every `eps > 0`,
+  `c = sqrt(|L|^2 + eps^2)` has `c' >= -r |f|` (`the_smoothed_spin_size_falls_no_faster_than_r_times_the_tide`,
+  checked along the pair equation). With `r <= A + u t` and the envelope, `c >= c0 - B(t)`,
+  `B(t) = (2 m3/d) [al^2 (1/(2 D0^2) - 1/(2 s^2)) + 2 al be (1/D0 - 1/s) + be^2 (ln s - ln D0)]`,
+  for every `u >= 0`. As `|L| >= c - eps` and `c0 >= |L0|`, `|L| >= |L0| - B(t)`.
+- **u = 0:** `B(t) <= m3 A^2/(d D0^2)`, section 4's bound for all time. **u > 0:** B grows with
+  t, so on `[0, T]`, `|L| >= |L0| - B(T)`: section 4's finite-horizon bound. That B grows is the
+  spin theorem itself, at the still motion that starts at `t = t1` with `c = c0 - B(t1)`,
+  `cdot = 0`, `rr = fn = 0`: it gives `B(T) >= B(t1)` (join 5). (`increases` passes the prover
+  here but `--proofs` refuses it, as it finds no value of the logs at the ends; so it is not used.)
+- **Pieces:** `the_tide_envelope_at_each_moment` (tidal bound, H1, H2),
+  `the_speed_is_bounded_by_the_energy_and_the_floor` (H3), `the_budget_beats_the_bound`
+  (`K W < Q`), `the_energy_bootstrap_holds_at_the_start` (`tail(0) = K`, `Q > 0`, `a >= 0` at a
+  start with `r0 >= rmin`), `the_smoothed_size_is_within_eps_of_the_size`,
+  `a_bound_with_every_slack_holds_with_none`. The reading is join 5 (J-drift).

@@ -18,8 +18,20 @@ and is named.
   spin. F-a takes no floor (no theorem it calls is given anything about d).
 - J1. The `.totum.py` checks the numbers of one example (Section 4), and calls F-a, F-b
   and F-c for Sections 2 and 3. It does not check Sections 5 or 6. Those are hand proofs.
-  One `sorry` is left: the open `f3_clearance_of_parabolic_orbits` (until 2026-12-17,
+  One open step is left: `f3_clearance_of_parabolic_orbits` (until 2026-12-17,
   `conditional_report_is_sound` and `no_bounded_orbit_at_zero_energy` were `sorry`s too).
+  Since 2026-12-18 it is no `sorry` of its own: it calls the same open step of
+  b4-f-foundations-f3-clearance-of-parabolic-orbits (J5).
+- J5 (2026-12-18). `f3_clearance_of_parabolic_orbits` calls
+  `effective_clearance_on_the_residual_branch` (decide m(x) > d for every exact rational
+  E = 0 start with no positive-speed escape, homothetic or not; a named `sorry` there) and
+  `clearance_on_the_residual_branch_is_the_gap_comparison` (CLEAR(d) iff m(x) > d, and a hit at
+  a finite time if m(x) <= d; it rests on F-b and the named attainment `sorry` there). Read:
+  NOHIT and HIT in the open statement are at the hit distance d, the repository's hit
+  convention (LEAF_B.md, F1 to F3), as the step's name (clearance) and Sections 5 to 7 ("clears",
+  "a pair floor") use them; so NOHIT(d) is CLEAR(d). The "no collision" of J0 is the weakest
+  reading, used for Claims 1 and 2 only: CP under it gives CP under NOHIT(d). And an exact start
+  is an exact rational one, as everywhere in node F.
 - J2. That the hypotheses of the conditional report are those of
   `fact_what_is_left.what_is_left_at_zero_energy` is read, not checked.
 - J3. The homothetic ansatz and the scaling law (Section 4) are standard and
@@ -206,7 +218,9 @@ a whole-future certificate." With HYP-F3, T1 holds on E = 0. Without it, T1 is n
 claimed.
 
 The open statement is `f3_clearance_of_parabolic_orbits` in the `.totum.py`: a finite
-certificate of NOHIT or HIT for every R0 start. It is a sorry, and open.
+certificate of NOHIT or HIT for every R0 start. It is open. Since 2026-12-18 it calls the same
+step of b4-f-foundations-f3-clearance-of-parabolic-orbits, `effective_clearance_on_the_residual_branch`
+with the gap comparison (J5), instead of holding a `sorry` of its own.
 
 **What `what_is_left_is_open` does and does not cover.** Its text asks whether a method
 can tell stay, one leaves with no speed to spare, and one swings out for every start with
@@ -230,5 +244,8 @@ suggestion is to add that second named sorry there, or to keep it in this leaf a
 - Checks run: `uv run totum three_bodies/leaves/f3-verdict-semantics-cp.totum.py`
   passes. `--sorries` on that file listed the three named sorries. Since 2026-12-17
   (totum 0.6.0): `not finished (8 theorems; resting 1 on sorry, 3 on assumptions)`, one
-  `sorry` (`f3_clearance_of_parabolic_orbits`); about 11 s, most of it `fact_what_is_left`. `--sorries` on
+  `sorry` (`f3_clearance_of_parabolic_orbits`); about 11 s, most of it `fact_what_is_left`.
+  Since 2026-12-18: `not finished (8 theorems; resting 1 on sorry, 4 on assumptions)`; it lists
+  the two `sorry`s of b4-f-foundations-f3-clearance-of-parabolic-orbits that the open step now
+  calls (the attainment, and `effective_clearance_on_the_residual_branch`); about 8 s. `--sorries` on
   `general_theorem.totum.py` was not run (deferred, and I edited no totum or other file).
