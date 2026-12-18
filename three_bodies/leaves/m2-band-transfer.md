@@ -1,9 +1,9 @@
 # m2-band-transfer: carrying the margin across a change of binary
 
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: new math. Program:
-[m2-band-transfer.totum.py](m2-band-transfer.totum.py) (20 theorems, 4 named `sorry`s, 8 resting on
-`given` assumptions; `--sorries` lists the four). It uses `m2-turn-margin-formula`, so a check of it
-alone takes about 5 to 7 minutes (in a tree run that program is checked once anyway).
+[m2-band-transfer.totum.py](m2-band-transfer.totum.py) (21 theorems, 3 named `sorry`s; `--sorries`
+lists the three). It uses `m2-turn-margin-formula`, so a check of it alone takes about 5 to 7
+minutes (in a tree run that program is checked once anyway).
 
 **Status: reduced, and the statement as written is ill-posed.** Three things are shown.
 
@@ -39,9 +39,19 @@ Joins that no program checks:
   which shows the givens of `with_the_stated_hypotheses_u_is_between_two_multiples_of_the_kepler_term`.
   Read: that `u = w - motion + tide` and `motion = f h^2/(2 R^2)` are what `jacobi_split` shows at
   a turn; that the tide bound used is T1 of `tide_is_small` at `rho = R - r` (the program shows
-  this `rho` is allowed); the definitions of `f`, `B_k`, `G M` and `w`. Still open, as the named
-  `sorry` `the_turn_hypotheses_hold_at_every_turn_beyond_S1`: `R >= 8 r` and `R >= 2 h^2/(G M)` at
-  every turn beyond S1 (quoted from `fact_what_is_left`). Used only in section 4.
+  this `rho` is allowed); the definitions of `f`, `B_k`, `G M` and `w`. The turn hypotheses
+  `R >= 8 r` and `R >= 2 h^2/(G M)` at every turn beyond S1 are shown since 2026-12-18 by
+  `the_turn_hypotheses_hold_at_every_turn_beyond_S1` from `fact_what_is_left` (join J-turn). Used
+  only in section 4.
+* **J-turn.** At a turn beyond S1 the pair {i, j} is the near pair of `fact_what_is_left` section 2,
+  so `r` is the least distance; `R`, `h`, `G M` here are its `R` (the far body's distance from the
+  pair's centre of mass), `j` (the far body's spin about that centre per unit of `f`) and `K`.
+  `S1 = max(8 rho, 2 C/K)`, `C = 6 K rho + jm^2`, `rho = 2 rho0`, is the size named in the
+  docstrings of `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size` and
+  `far_body_cannot_change`; beyond S1 is `R >= S1`. Its checked theorems give `r <= rho0` at every
+  moment (`the_nearest_pair_is_at_most_this_far`, `r_is_at_most_s_over_w`) and `h^2 <= jm^2`
+  (`the_spin_of_the_far_body_is_bounded`), with the joins `fact_what_is_left` lists for them. They
+  are the givens of the checked `beyond_S1_the_size_gives_the_turn_hypotheses`: modus ponens.
 * **J-orbit.** The state of section 3 is not shown to lie on a hit-free orbit with an earlier
   turn of pair ij and margin at least e. Section 3 refutes a claim about states only.
 * **J-jacobi.** The split of the energy in the centre frame into pair energy, far motion `T`
@@ -62,6 +72,7 @@ Sources:
 | `leaves/m2-gate-exact-decision.md` | read in full |
 | `leaves/s2-switch-certificate-carry.md` | read in full (Theorem A, section 3, section 4) |
 | `leaves/m2-turn-margin-formula.md` | read, sections 1 and part of 2 |
+| `fact_what_is_left.totum.py` | read: S1, the nearest-pair bound, the far body's spin bound (called) |
 | `leaves/r2-g4-ledger-K6-...` | read (program header and checks) |
 | Hill stability (Marchal-Bozis, Szebehely) | from memory only, not read. Nothing rests on it |
 
@@ -259,9 +270,9 @@ changing from ij to ik between turn n and turn n+1.
   section 4 from `given` facts.
 * Hand: (X) in general (two lines, J-jacobi), the reading of section 4 consequences, the remarks
   of section 5 (note 107, read).
-* Named `sorry`s in the program: J-orbit (the example is on a safe orbit), the turn hypotheses
-  of J-sand (the rest of the sandwich is checked), the unbounded-return
-  question, and the B step.
+* Named `sorry`s in the program: J-orbit (the example is on a safe orbit), the unbounded-return
+  question, and the B step. The turn hypotheses of J-sand are shown from `fact_what_is_left` since
+  2026-12-18 (J-turn), so the whole sandwich is checked, up to its joins by reading.
 
 ## Verdict
 

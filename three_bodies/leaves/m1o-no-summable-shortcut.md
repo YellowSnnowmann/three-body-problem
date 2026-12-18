@@ -25,11 +25,18 @@ same divergent series.
   not of indices. That the state after j steps is (N + j, the sum of
   1/n for n = N+1..N+j), and that each block step adds such a block
   at N = 2^k, is read.
-- Hand joins: sections 3 and 4 are by hand, and section 2 but for its
+- Joined by reading (2026-12-18), for section 4: the naming of the
+  blocks, b_j, S_j and u at a block end; that each block end exists
+  because the harmonic sums pass every bound (the theorem above, at
+  the bound H_(N_(j-1)) + (2 |S_(j-1)| + C)/C, as H rises); that the
+  states of the induction of section 4 are the block sums; and that a
+  sequence bounded neither above nor below has limsup +infinity and
+  liminf -infinity. The program's join 4 says each step.
+- Hand joins: section 3 is by hand, and section 2 but for its
   universal dyadic step. The program
   `m1o-no-summable-shortcut.totum.py` checks exact finite sums, shows
   the dyadic block bound for every N and the divergence that follows,
-  and has two named sorries.
+  shows the oscillation of section 4, and has one named sorry.
 - No outside source. A float is never used.
 
 ## 1. The class
@@ -107,7 +114,7 @@ the diverging work integral, not the per-trip R^-3 bound alone.
 (I read the claim; I did not recheck it.) The relation between
 W(S) and sum R_n^-3 is not used here.
 
-## 4. Oscillating variant (hand, not checked)
+## 4. Oscillating variant (checked since 2026-12-18, with join 4)
 
 The sign of d_n is free, so the class also contains non-monotone
 members. Take x_n = n (n0 = 0) and |d_n| = C/n. Build block ends
@@ -124,8 +131,17 @@ limsup u_n = +infinity and liminf u_n = -infinity. Hence even a
 "no net drift" hypothesis is not implied by the bounds. (An earlier
 draft argued from increasing block sums alone. That does not
 suffice: b_j increasing to infinity does not make an alternating
-sum diverge. The recursion above replaces it.) Named sorry
-`sign_pattern_with_unbounded_oscillation`; hand proof as above.
+sum diverge. The recursion above replaces it.) (n = 1 comes before
+block 1, so u_(N_j) = u_0 + d_1 + S_j, with d_1 = C or -C; a fixed
+shift changes neither limit.)
+
+The program checks this (`sign_pattern_with_unbounded_oscillation`).
+An induction on pairs of blocks (`the_block_sums_alternate_and_grow`,
+`repeats`) keeps S_(2m) >= 2 m C and S_(2m-1) <= -(2m-1) C when each
+block sum is at least 2 |sum before it| + C. Two `for_each_n`
+theorems then show that no X bounds u_0 + d_1 + S_(2m) from above, and
+none bounds u_0 + d_1 + S_(2m-1) from below. That each block end
+exists is the divergence of section 2.
 
 ## 5. Consequence for M1
 
@@ -158,7 +174,8 @@ for M1 belongs there.
   growth of the peaks, R_n^3 ~ n, is allowed by the abstract class.
   Whether the dynamics forces faster growth is a separate question
   (it bears on R of LEAF_B.md).
-- Running `uv run totum --sorries` on the program lists two
-  sorries (the oscillation, the realisability). The oscillation is
-  hand-proved above. The universal dyadic bound, the third until
-  2026-12-17, is now shown for every N >= 1 (totum 0.6.0 and main).
+- Running `uv run totum --sorries` on the program lists one
+  sorry (the realisability). The oscillation, the second until
+  2026-12-18, is shown (section 4). The universal dyadic bound, the
+  third until 2026-12-17, is shown for every N >= 1 (totum 0.6.0 and
+  main).

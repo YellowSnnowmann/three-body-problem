@@ -6,6 +6,9 @@ Serves node M0 of `LEAF_B.md`. Kind: impossibility (a statement about two tools,
 
 - **Hand joins (no program checks them).**
   1. Section 2: countable sets are null; a "for almost every" theorem says nothing at one point.
+     The null-set fact is the named sorry `countable_change_keeps_null` of
+     [r7-soft-exclusion-impossible](r7-soft-exclusion-impossible.md) (Lebesgue measure class),
+     called since 2026-12-18. Read: the Liouville measure used here is in that class.
   2. Section 3: the Lagrange-Jacobi identity proof (two lines). The program checks it on 200 exact states.
   3. Section 4: the Euler start is confined for all time. The program checks the acceleration at
      t = 0. The step to all times (rotation equivariance of the force, then ODE uniqueness) is by hand.
@@ -52,9 +55,11 @@ measurable A, almost every point of A returns to A, infinitely often.
 Why it gives nothing for M0, four reasons, each enough alone.
 
 1. **Null set.** Rational starts form a countable set. A countable set has measure zero for
-   every measure without atoms. The exceptional null set of the theorem may contain all of it.
-   So "almost every" cannot be applied to a chosen exact start. This is the "every rational start
-   is a null set" point. Hand join 1, one line: a countable union of points of measure zero.
+   the Liouville measure of the theorem (Lebesgue measure in canonical coordinates, or a density
+   in the charts of a regular level). The exceptional null set of the theorem may contain all
+   of it. So "almost every" cannot be applied to a chosen exact start. This is the "every
+   rational start is a null set" point. Join 1: the null-set fact is Lemma 1 of
+   r7-soft-exclusion-impossible, its named sorry `countable_change_keeps_null`.
 2. **What it says.** Recurrence says the orbit comes back near the start. It says nothing
    about the time in between. A return to a small box round x0 is consistent with an
    excursion beyond S1 and back. M0 asks for no passage beyond S1 at **all** later times.

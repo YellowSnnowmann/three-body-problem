@@ -10,8 +10,17 @@ Joins by reading, and joins no program here checks (the md lists them with sourc
   `tide_is_small` at rho = R - r, r = |q|, which the theorem shows is allowed
   (0 < R - r <= R - alpha r, R - beta r); and the definitions f = m_k M_p / M, B_k = G m_k M_p,
   G M = G (m_i + m_j + m_k), w = B_k / R (section 1 of its md). The turn hypotheses R >= 8 r and
-  R >= 2 h^2 / (G M) at every turn beyond S1 are the named sorry
-  `the_turn_hypotheses_hold_at_every_turn_beyond_S1`.
+  R >= 2 h^2 / (G M) at every turn beyond S1 are shown since 2026-12-18 from `fact_what_is_left`
+  by `the_turn_hypotheses_hold_at_every_turn_beyond_S1` (join J-turn).
+- J-turn. At a turn beyond S1 the pair {i, j} is the near pair of `fact_what_is_left` section 2,
+  so r is the least distance, and R, h, G M here are its R (the far body's distance from the
+  pair's centre of mass), j (the far body's spin about that centre per unit of its reduced mass f)
+  and K. S1 = max(8 rho, 2 C / K), C = 6 K rho + jm^2, rho = 2 rho0 is the explicit size named in
+  the docstrings of `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size` and
+  `far_body_cannot_change`; beyond S1 is R >= S1. Then r <= rho0 at every moment
+  (`the_nearest_pair_is_at_most_this_far`, `r_is_at_most_s_over_w`) and h^2 <= jm^2
+  (`the_spin_of_the_far_body_is_bounded`), with the joins that `fact_what_is_left` lists for them,
+  are the givens of `beyond_S1_the_size_gives_the_turn_hypotheses`: modus ponens, by reading.
 - J-gate. The gate (1) of note 107 is only the arithmetic test K > max((A+B)^3, (A/2+B)^2 (4A+B)) at h = 1.
   That it forces y < t in the band, with l <= G0 and the binding bound for jk, is note 107
   sections 1 and 2, shown for every state in space by `m2-note-107-gate` (called below). Read are
@@ -35,6 +44,7 @@ from totum import *
 
 _turn = use("m2-turn-margin-formula")
 _gate = use("m2-note-107-gate")
+_left = use("../fact_what_is_left")
 _joule = "kg m^2 s^-2"
 
 
@@ -351,15 +361,54 @@ def the_turn_hypotheses_give_the_sandwich():
             return low and show(_u <= 101 * _w / 100, using=steps)
 
 
+# The explicit size S1 = max(8 rho, 2 C / K) of `fact_what_is_left` and the bounds it is made of.
+_size = unknown("S1", "m", above=0)
+_width = unknown("rho", "m", above=0)  # bounds the pair distance: rho = 2 rho0 at E < 0
+_nearest = unknown("rho0", "m", above=0)  # G (m1 m2 + m1 m3 + m2 m3) / W
+_spin_top = unknown("jm^2", "m^4 s^-2", above=0)  # bounds the far body's spin per unit f, squared
+_size_example = [
+    _R == quantity("100 m"),  # noqa: SIM300
+    *(_size == quantity("100 m"), _gm == quantity("1 m^3 s^-2"), _width == quantity("1 m")),
+    *(_nearest == quantity("0.5 m"), _gap == quantity("0.5 m"), _h == quantity("1 m^2 s^-1")),
+    _spin_top == quantity("1 m^4 s^-2"),
+]
+
+
+@theorem
+def beyond_S1_the_size_gives_the_turn_hypotheses():
+    """R >= S1, S1 >= 8 rho and S1 K >= 2 C with C = 6 K rho + jm^2 (that is
+    S1 = max(8 rho, 2 C / K)), rho = 2 rho0, r <= rho0 and h^2 <= jm^2 give R >= 8 r and
+    R K >= 2 h^2, K = G M."""
+    with given(
+        _R >= _size,  # noqa: SIM300
+        _size >= 8 * _width,
+        _size * _gm >= 2 * (6 * _gm * _width + _spin_top),
+        _width == 2 * _nearest,
+        _gap <= _nearest,
+        _h**2 <= _spin_top,
+        example=_size_example,
+    ):
+        apart = show(_R >= 8 * _gap)  # noqa: SIM300
+        slow = show(_R * _gm >= 2 * _h**2, using=[_R * _gm >= _size * _gm])
+        return apart and slow
+
+
 @theorem
 def the_turn_hypotheses_hold_at_every_turn_beyond_S1():
     """R >= 8 r and R >= 2 h^2 / (G M) at every turn beyond S1, for the far body k and its pair,
     with r = |q| the pair distance and h its spin per unit of f. Quoted in m2-turn-margin-formula
     (its join 3) from `fact_what_is_left`, through the docstrings of `at_a_turn_the_pair_keeps_back`
-    and `a_far_body_has_little_motion_at_a_turn`. Not re-proved here."""
-    return sorry(
-        "the turn hypotheses of m2-turn-margin-formula: R >= 8 r and R >= 2 h^2 / (G M) "
-        "at every turn beyond S1"
+    and `a_far_body_has_little_motion_at_a_turn`. Shown here from `fact_what_is_left` (join
+    J-turn): the nearest pair is within rho0 (`the_nearest_pair_is_at_most_this_far`,
+    `r_is_at_most_s_over_w`), h^2 <= jm^2 (`the_spin_of_the_far_body_is_bounded`), S1 as defined
+    in `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`, and the algebra
+    `beyond_S1_the_size_gives_the_turn_hypotheses`."""
+    return (
+        _left.the_nearest_pair_is_at_most_this_far()
+        and _left.r_is_at_most_s_over_w()
+        and _left.the_spin_of_the_far_body_is_bounded()
+        and _left.the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size()
+        and beyond_S1_the_size_gives_the_turn_hypotheses()
     )
 
 
@@ -369,8 +418,8 @@ def the_sandwich_holds_at_every_turn_beyond_S1():
 
     The Jacobi split and the tide bound are proved in m2-turn-margin-formula (`jacobi_split`,
     `tide_is_small`, called here), and its section 3 here (`the_turn_hypotheses_give_the_sandwich`).
-    What is left open is the turn hypotheses, the sorry of
-    `the_turn_hypotheses_hold_at_every_turn_beyond_S1`. The readings are J-sand above."""
+    The turn hypotheses are `the_turn_hypotheses_hold_at_every_turn_beyond_S1`, from
+    `fact_what_is_left`. The readings are J-sand and J-turn above."""
     return (
         _turn.jacobi_split()
         and _turn.tide_is_small()

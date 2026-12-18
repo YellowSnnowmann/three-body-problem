@@ -10,6 +10,12 @@ Joins by reading (no program checks them):
   3. Poincare recurrence, Liouville measure, and the finiteness of the measure of a level set
      are textbook and NOT read here. They appear only as named sorries.
   4. Nothing here is a float run. All numbers are Fractions.
+  5. `every_rational_start_is_in_a_null_set` calls `countable_change_keeps_null` of
+     r7-soft-exclusion-impossible (a countable set is null in the Lebesgue measure class of a
+     real manifold; a named sorry there, since 2026-12-18). Read: the measure that recurrence
+     uses here (the .md, sections 1 and 2) is Liouville's, which is Lebesgue measure in canonical
+     coordinates of phase space, or has a density in the charts of a regular level, so a
+     Lebesgue null set is null for it.
 No outside source was read.
 """
 
@@ -17,6 +23,8 @@ import random
 from fractions import Fraction as Q
 
 from totum import *
+
+_r7 = use("r7-soft-exclusion-impossible")
 
 # Planar, G = 1, three equal masses 1. Bodies are lists [x, y].
 
@@ -187,11 +195,12 @@ def recurrence_needs_a_finite_invariant_measure_that_is_not_shown():
 
 @theorem
 def every_rational_start_is_in_a_null_set():
-    """Q^12 is countable, so null for every measure with no atoms. A statement 'for almost every
-    start' therefore says nothing about any one exact rational start."""
-    return sorry(
-        "countable sets are null: one line by hand (section 2 of the .md). Not shown by program"
-    )
+    """Q^12 is countable, so it is null for the Liouville measure that recurrence uses here (join
+    5): r7-soft-exclusion-impossible's `countable_change_keeps_null`, a countable set is Lebesgue
+    null. A statement 'for almost every start' therefore says nothing about any one exact
+    rational start. (Until 2026-12-18 this said "null for every measure with no atoms"; only the
+    Liouville measure is used, in the .md, section 2.)"""
+    return _r7.countable_change_keeps_null()
 
 
 @theorem

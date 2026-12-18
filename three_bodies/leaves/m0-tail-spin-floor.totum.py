@@ -7,7 +7,10 @@ what no program here checks.
 Joins by reading (no program checks them):
   1. Liouville: the flow keeps the microcanonical measure on a regular level of the reduced
      space, and that measure is positive on open sets. Textbook, NOT read here.
-  2. For three bodies the only singularities are collisions (Painleve). Textbook, NOT read.
+  2. Painleve, as it is used here: a solution whose gaps stay >= d > 0 extends while they do
+     (energy bounds the speeds). Since 2026-12-18 this is the extension half of J3 of
+     s2-compact-spin-bootstrap (a named sorry there), which `only_collisions_stop_the_flow`
+     calls; Painleve's full statement (a solution that stops ends in a collision) is not used.
   3. The Sundman-type step (Lemma S in the .md) is a hand proof. Here only its algebra is
      checked at exact rational samples. Samples are not a proof of an identity; the .md
      proves it by hand.
@@ -21,6 +24,8 @@ from fractions import Fraction as Q
 from itertools import product
 
 from totum import *
+
+_bootstrap = use("s2-compact-spin-bootstrap")
 
 # --- 1. Algebra of Lemma S (descent step). ---
 
@@ -114,9 +119,13 @@ def liouville_measure_is_invariant():
 
 @theorem
 def only_collisions_stop_the_flow():
-    """For three bodies a solution that cannot be continued ends in a collision (Painleve).
-    Used for: J* closed, and the flow defined on J. Textbook; J2."""
-    return sorry("Painleve 1897 for n = 3: textbook, not read")
+    """What J2 is used for (J* closed, and the flow defined on J, md section 3): a solution whose
+    gaps stay >= d > 0 extends while they do, so one with gaps >= d wherever it is defined is
+    defined for all t >= 0. This is the extension half of J3 of s2-compact-spin-bootstrap
+    (`the_set_of_good_times_is_open_and_closed`: gaps >= d bound U, the energy bounds the speeds,
+    and the solution extends), called here since 2026-12-18. Until then this said Painleve's full
+    theorem (a solution that cannot be continued ends in a collision), which nothing here uses."""
+    return _bootstrap.the_set_of_good_times_is_open_and_closed()
 
 
 @theorem
@@ -134,5 +143,5 @@ def the_open_core():
     and the pair energy eps <= 0 there. No such bound is known for a start with no symmetry."""
     return sorry(
         "OPEN: lower bound, from exact data, for the spin of the close pair at every near-encounter"
-        " on [t0, infinity); it would give NOHIT on the tail"
+        " on [t0, infinity), and the pair energy eps <= 0 there; it would give NOHIT on the tail"
     )

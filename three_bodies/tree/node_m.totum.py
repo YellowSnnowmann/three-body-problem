@@ -69,14 +69,18 @@ def leaf_m0_pair_floor_from_spin_eps_sign():
     """m0-pair-floor-from-spin, open: eps <= 0 on the whole interval, which the pair floor from spin
     needs, is not derived.
 
-    Leaf of M0. Source: [m0-pair-floor-from-spin.md](../leaves/m0-pair-floor-from-spin.md). It
-    returns one `sorry` that names the open step in full. To close it, prove it here or in a leaf
-    program and call that instead. To split it, make this a node that calls new leaves.
+    Leaf of M0. Source: [m0-pair-floor-from-spin.md](../leaves/m0-pair-floor-from-spin.md). Since
+    2026-12-18 this calls `the_open_core` of m0-tail-spin-floor, whose open step states, with a
+    floor on the pair spin, eps <= 0 for the close pair at every near-encounter of the tail
+    [t0, infinity).
+
+    Joined by reading: M0 uses the pair floor only at the near-encounters of the tail
+    (m0-tail-spin-floor.md section 7, item 5), and the floor needs eps <= 0 only at the time where
+    it gives the floor (`floor_non_strict` and `spin_lower_bound_gives_distance_floor` take it at
+    one time). So the interval here is a near-encounter of the tail, where `the_open_core` states
+    eps <= 0.
     """
-    return sorry(
-        "m0-pair-floor-from-spin: eps <= 0 on the whole interval, which the pair floor from "
-        "spin needs, is not derived"
-    )
+    return _m0_tail_spin_floor.the_open_core()
 
 
 @theorem
@@ -84,8 +88,9 @@ def leaf_m0_dichotomy_last_trip():
     """Leaf m0-dichotomy-last-trip: the last trip, and M0 as an infinite compact tail.
 
     Leaf of M0. Proof: [m0-dichotomy-last-trip.md](../leaves/m0-dichotomy-last-trip.md). This
-    calls `the_last_trip_dichotomy` of its program, which together rest on all 1 named `sorry`s
-    that the program lists.
+    calls `the_last_trip_dichotomy` of its program, which rests on the 2 named `sorry`s that the
+    program lists: since 2026-12-18 they are J4 and J5 of b4-f-foundations-validated-tracking (the
+    mean value and intermediate value theorems, open under F1); the program has none of its own.
 
     Joined by reading: that the called theorems state what M0 takes from this leaf.
     """
@@ -101,7 +106,9 @@ def leaf_m0_recurrence_excludes_nothing():
     `recurrence_needs_a_finite_invariant_measure_that_is_not_shown`,
     `every_rational_start_is_in_a_null_set`,
     `a_rational_start_that_is_not_confined_exists_next_to_a_confined_one` of its program, which
-    together rest on all 3 named `sorry`s that the program lists.
+    together rest on the 3 named `sorry`s that the program lists: since 2026-12-18 one of them is
+    `countable_change_keeps_null` of r7-soft-exclusion-impossible (open under R), which
+    `every_rational_start_is_in_a_null_set` calls.
 
     Joined by reading: that the called theorems state what M0 takes from this leaf.
     """
@@ -119,7 +126,8 @@ def leaf_m0_tail_spin_floor():
     Leaf of M0. Proof: [m0-tail-spin-floor.md](../leaves/m0-tail-spin-floor.md). This calls
     `liouville_measure_is_invariant`, `only_collisions_stop_the_flow`,
     `min_gap_is_continuous_through_collision`, `the_open_core` of its program, which together
-    rest on all 4 named `sorry`s that the program lists.
+    rest on the 4 named `sorry`s that the program lists: since 2026-12-18 one of them is J3 of
+    s2-compact-spin-bootstrap (open under S2), which `only_collisions_stop_the_flow` calls.
 
     Joined by reading: that the called theorems state what M0 takes from this leaf.
     """
@@ -215,8 +223,9 @@ def leaf_m1o_no_summable_shortcut():
     Leaf of M1. Proof: [m1o-no-summable-shortcut.md](../leaves/m1o-no-summable-shortcut.md). This
     calls `divergence_for_every_unbounded_growth_rate_of_the_partial_sums`,
     `sign_pattern_with_unbounded_oscillation`, `a_real_orbit_realises_a_divergent_member` of its
-    program, which together rest on all 2 named `sorry`s that the program lists
-    (`divergence_for_every_unbounded_growth_rate_of_the_partial_sums` is shown, with no `sorry`).
+    program, which together rest on the 1 named `sorry` that the program lists
+    (`divergence_for_every_unbounded_growth_rate_of_the_partial_sums` is shown, and since
+    2026-12-18 `sign_pattern_with_unbounded_oscillation` too, with no `sorry`).
 
     Joined by reading: that the called theorems state what M1 takes from this leaf.
     """
@@ -448,8 +457,9 @@ def leaf_m2_band_transfer():
     `the_gate_forces_y_below_t_in_the_band`, `the_sandwich_holds_at_every_turn_beyond_S1`,
     `a_uniform_psi_of_e_over_all_orbits_of_one_level_excludes_unbounded_returns`,
     `the_carry_across_one_compact_stretch_for_a_given_orbit` of its program, which together rest
-    on all 4 named `sorry`s that the program lists (`the_gate_forces_y_below_t_in_the_band` is
-    shown for every state by `m2-note-107-gate`, with no `sorry`).
+    on all 3 named `sorry`s that the program lists (`the_gate_forces_y_below_t_in_the_band` is
+    shown for every state by `m2-note-107-gate`, and since 2026-12-18 the turn hypotheses of
+    `the_sandwich_holds_at_every_turn_beyond_S1` from `fact_what_is_left`, with no `sorry`).
 
     Joined by reading: that the called theorems state what M2 takes from this leaf.
     """

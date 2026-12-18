@@ -2,7 +2,9 @@
 
 **Status: proved-conditional.** The case split and the margin are shown. They rest on the
 named joins below. One part of the task text is ill-posed and is corrected in section 5.
-Program: `m0-dichotomy-last-trip.totum.py` (runs; one `sorry`, `the_trip_facts`, the hand joins J1 to J3; `the_last_trip_dichotomy` waits on it).
+Program: `m0-dichotomy-last-trip.totum.py` (runs; no `sorry` of its own since 2026-12-18:
+`the_trip_facts` rests on the named sorries J4 and J5 of b4-f-foundations-validated-tracking, the
+mean value and intermediate value theorems, and on checked steps; `--sorries` lists those two).
 
 ## Joins made by reading, and sources
 
@@ -15,10 +17,15 @@ Program: `m0-dichotomy-last-trip.totum.py` (runs; one `sorry`, `the_trip_facts`,
   `leaves/m0-confinement-bound.md` (read). No paper is used.
 - J1. Beyond S1, R is C^2 with R'' <= -K / (2 R^2) < 0. This is the proved theorem named above.
   The join: that R of the nearest pair is that function. Reading.
-- J2. R is continuous across R = S1. This holds as the nearest pair is unique for
-  R >= S1 / 2 (S1 >= 8 rho, rho the width bound of the near pair). The width bound is from
-  `fact_what_is_left`; I did not re-derive the uniqueness. Reading.
-- J3. Rolle's theorem and the mean value theorem. Textbook, hand join.
+- J2. R is continuous across R = S1. Since 2026-12-18 (join J-c of the program): at a tie of
+  the two least gaps, of size g <= rho0, the far body is within 2 g of the pair's centre, below
+  S1 / 2 (checked, with h11-diameter-from-spin's triangle, tie and pair-centre steps and
+  `fact_what_is_left`'s rho0 and S1). So near a time with R >= S1 / 2 the nearest pair has no
+  tie, and by the intermediate value theorem (J5 of b4-f-foundations-validated-tracking, a named
+  sorry) it does not change; R is then the far distance of one pair, continuous as the motion is
+  (the reading of h11's J3).
+- J3. Rolle's theorem and the falling slope: the mean value theorem (J4 there, a named sorry) at
+  g = R and at g = R', with two checked steps (joins J-a, J-b of the program).
 - J4. The turn count in the end state is the count of times with R' = 0 and R > S1. A turn is
   not defined in the file beyond that line. Reading.
 - J5. Case (iii) uses `m0-confinement-bound`: g < a for every orbit, and R <= S1 gives diameter
@@ -129,6 +136,6 @@ in `the_end_state.totum.py`, not an error of a theorem.
 1. M0-tail: for an exact start, a forward-invariant set Y inside X0 with R <= S1 on Y,
    containing the state at T0, and NOHIT on Y for all time. This is S2's compact tail and is
    open. It is not made smaller here.
-2. J2: the nearest pair is unique, and R continuous, for R >= S1 / 2. A check of the constants
-   in `fact_what_is_left`.
+2. J2: shown since 2026-12-18 from J5 and checked steps (see J2 above); what is left of it is
+   the intermediate value theorem, a named sorry of b4-f-foundations-validated-tracking.
 3. Analyticity remark of section 3 (not needed for the dichotomy).
