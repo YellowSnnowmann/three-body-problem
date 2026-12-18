@@ -218,7 +218,7 @@ right psi depends on the orbit, through its own diameter. See section 6.
 What the gate itself gives on the stretch, from note 107 (read), all conditional on J-gate:
 
 * While the state is in the band `max(r_ij, r_ik) <= p`, i.e. on the equal-distance set at
-  h = 1, `y < t` and the pair jk has `E_jk < -eta W / (1-y)`. This is an instantaneous Kepler
+  h = 1, `y < t` and the pair jk has `E_jk <= -eta W / (1-y)`. This is an instantaneous Kepler
   energy. Nothing says it stays negative after the state leaves the band (note 107 section 2, last
   sentence).
 * The gap `l <= G0 = A / (W (1 - B^2 D / K))`. On a safe prefix `G0 >= d` is needed for the band

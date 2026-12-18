@@ -222,7 +222,7 @@ bound or widens a hypothesis.
 
 - **D-MI-01. GATE (note 107 sections 1 and 2; child's J1, `sorry note_107_gate`).** That the
   inequality (1) of note 107 gives, at every time in the band, `y < t_gate` and
-  `E_jk < -eta W/(1-y) < -eta W`, with `eta = 1 - (A+B)^2 C/K > 0`. Ineligible: a cited source and
+  `E_jk <= -eta W/(1-y) < -eta W`, with `eta = 1 - (A+B)^2 C/K > 0`. Ineligible: a cited source and
   an unproved read-only join. Its two conclusions appear only as explicit antecedents of MI-28 to
   MI-36.
 - **D-MI-02. The Jacobi split of the kinetic energy (child's J3, `sorry jacobi_split`).** That in

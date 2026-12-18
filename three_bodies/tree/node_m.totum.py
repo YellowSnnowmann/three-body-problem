@@ -437,7 +437,8 @@ def leaf_m2_infinite_switches_time():
 
     Leaf of M2. Proof: [m2-infinite-switches-time.md](../leaves/m2-infinite-switches-time.md).
     This calls `jacobi_split`, `note_107_gate`, `switches_versus_turns_beyond_S1` of its program,
-    which together rest on all 2 named `sorry`s that the program lists.
+    which together rest on the 1 named `sorry` that the program lists (`note_107_gate` is shown
+    for every state by `m2-note-107-gate`, with no `sorry`).
 
     Joined by reading: that the called theorems state what M2 takes from this leaf.
     """

@@ -1,13 +1,17 @@
 # m2-infinite-switches-time: a switch of side costs time with jk bound
 
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: computation. Status: **proved-conditional**
-on the gate of note 107 (named hypothesis GATE below). The "positive upper density" ending of the
-task is not proved by this argument (it is not shown false either). A corrected ending is proved.
+on the gate of note 107 (named hypothesis GATE below: the test (1) holds on the level). What GATE
+gives in the band is shown for every state by `m2-note-107-gate` since 2026-12-18. The "positive
+upper density" ending of the task is not proved by this argument (it is not shown false either). A
+corrected ending is proved.
 
 ## Joins by reading, and sources
 
-- J1. GATE: note 107 sections 1 and 2, by hand there. Not re-derived here. It is the sorry
-  `note_107_gate` in the chem file.
+- J1. GATE: note 107 sections 1 and 2. Shown for every state in space by
+  [m2-note-107-gate](m2-note-107-gate.md), which `note_107_gate` calls (its joins J1 to J3 are
+  read: its unknowns are note 107's state, the named unknowns have one value each, and each claim
+  is modus ponens from its checked theorems). Its band has h >= 1, so it covers the h > 1 here.
 - J2. The chain rule |d r_ab/dt| <= |v_ab| almost everywhere, and the choice of disjoint
   intervals in section 3. Analysis by hand, no program checks it.
 - J3. The Jacobi split of the kinetic energy (section 1). The split, and `mu_ab |v_ab|^2 <= 2T`,
@@ -24,9 +28,10 @@ Sources:
 | [note 107](../notes/107-b-handover-gate.md) sections 1 to 3 | read in full |
 | [note 41](../notes/41-b-matched-limits.md) | read, but only for the idea of a speed bound; V below is derived in section 1 |
 | [the end state](../the_end_state.totum.py) | read in part (turns and S1) |
+| [m2-note-107-gate](m2-note-107-gate.md) | called: note 107 sections 1 and 2 for every state |
 
-What the chem file checks: the six small inequalities listed in section 6, with the prover.
-`uv run totum --sorries` lists two sorries: `note_107_gate` and
+What the program checks: the six small inequalities listed in section 6, with the prover, and the
+Jacobi split; `note_107_gate` calls m2-note-107-gate. `uv run totum --sorries` lists one sorry:
 `switches_versus_turns_beyond_S1`.
 
 ## 0. Setting
@@ -48,7 +53,7 @@ Equality D = 0 lies in the band. "Outside the band" means |D| > (h-1) p.
 t in (0,1) and h > 1 such that inequality (1) of note 107 holds at y = t and y = 1+h, and
 eta = 1 - (A+B)^2 C / K > 0. Then at every time in Band(h):
 
-    y < t,      E_jk < -eta W / (1-y) < -eta W,
+    y < t,      E_jk <= -eta W / (1-y) < -eta W,
 
 where E_jk = n|q'|^2/2 - A/l is the instantaneous two-body energy of the pair jk. The gate
 is a statement about all times in the band, on the closed band. It does not need the floor d.
