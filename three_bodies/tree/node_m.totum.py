@@ -204,8 +204,9 @@ def leaf_m1o_reentry_same_pair_gap_floor():
     [m1o-reentry-same-pair-gap-floor.md](../leaves/m1o-reentry-same-pair-gap-floor.md). This
     calls `c_k_bounds_of_the_launch_to_reentry_map`,
     `the_inbound_crossing_is_a_launch_of_the_next_trip`,
-    `per_trip_losses_combine_to_a_common_margin` of its program, which together rest on all 3
-    named `sorry`s that the program lists.
+    `per_trip_losses_combine_to_a_common_margin` of its program, which together rest on the 3
+    named `sorry`s that the program lists: since 2026-12-18 one of them is c2's
+    `the_compact_phase_pair_identity`.
 
     Joined by reading: that the called theorems state what M1 takes from this leaf.
     """

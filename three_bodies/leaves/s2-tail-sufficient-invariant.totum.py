@@ -15,10 +15,10 @@ Joins by reading, with no program checking them (listed again in the .md):
       frequency vector, non-degeneracy after Arnold's planetary change of variables, and checked
       constants. The called sorry is that program's own.
   J7. (2026-12-18) The same program's `the_prescribed_rational_point_lies_on_a_true_invariant_torus`
-      (the anchor: the given exact rational start lies on a true invariant torus, with the
-      Diophantine frequency of its KAM step) states what `a_rational_point_on_a_kam_torus` asks for
-      Q-torus (section 1 of the .md: a proved torus through one exact rational start). The anchor
-      for the given start gives the rational point by existence; its sorry is that program's own.
+      (the given exact rational start on a true torus with Diophantine frequency; its sorry is
+      that program's own) states what `a_rational_point_on_a_kam_torus` asks for Q-torus (.md
+      section 1: a proved torus through one exact rational start), and the rational point by
+      existence. The anchor is stronger: a rational point on some torus would not close this.
 Grids are exact rational arithmetic. They check an identity or an inequality at the listed points
 and are not a proof for all points unless the docstring says the identity is polynomial and cites it.
 No float is used. G = 1.

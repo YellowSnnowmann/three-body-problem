@@ -41,8 +41,9 @@ bound; since 2026-12-18 also the integration of the rate bounds and the bootstra
    and by `-rr fn`. The tidal bound (checked; `r < R`, as `R - r >= D0 + d t > 0`) with H1, H2
    gives the envelope; the definition of `h` with H3 gives `sp^2 <= 2 (h + M/rmin)`
    (`Mr = M/rmin`). `K`, `Q` are the formulas of `the_budget_beats_the_bound`,
-   `W = sqrt(2 (a + Q))`, and that theorem gives the given `K W < Q`; the start claims (`h = h0`,
-   `tail(0) = K`, `c = c0`, `B(0) = 0`) are checked. Then `|L| >= c - eps >= c0 - B(t) - eps
+   `W = sqrt(2 (a + Q))`, and that theorem gives the given `K W < Q`; `tail(0) = K` and
+   `Q > 0` are checked; `h = h0`, `c = c0` name the start; `B(0) = 0` is plain algebra. Then
+   `|L| >= c - eps >= c0 - B(t) - eps
    >= |L0| - B(t) - eps` for every `eps > 0`, so `|L| >= |L0| - B(t)`. And `B(t1) <= B(T)` for
    `0 <= t1 <= T` is the spin theorem at the still motion from `t = t1` (`c = c0 - B(t1)`,
    `cdot = 0`, `rr = fn = 0`). Instantiation and logic only.

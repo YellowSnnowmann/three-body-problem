@@ -140,7 +140,8 @@ def min_gap_is_continuous_through_collision():
 def the_open_core():
     """The weaker target, reduced: given the isolated-pair floor (Lemma S + m0-pair-floor-from-spin),
     what remains is a lower bound for the pair spin |s| of every close pair along the whole tail,
-    and the pair energy eps <= 0 there. No such bound is known for a start with no symmetry."""
+    and the pair energy eps <= 0 there. No such bound is known for a start with no symmetry.
+    b4-a-admission-assembled-predicate (its Tail disjunct) and node_m's eps leaf call it too."""
     return sorry(
         "OPEN: lower bound, from exact data, for the spin of the close pair at every near-encounter"
         " on [t0, infinity), and the pair energy eps <= 0 there; it would give NOHIT on the tail"

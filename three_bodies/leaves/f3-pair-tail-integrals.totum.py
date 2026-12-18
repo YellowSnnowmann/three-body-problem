@@ -33,9 +33,10 @@ Joins made by reading (no program here checks them), all listed in f3-pair-tail-
   (r < R, as R - r >= D0 + d t > 0) with H1, H2 gives `the_tide_envelope_at_each_moment`; the
   definition of h with H3 gives `the_speed_is_bounded_by_the_energy_and_the_floor` (Mr = M / rmin).
   K, Q are the formulas of `the_budget_beats_the_bound`, W = sqrt(2 (a + Q)), and that theorem
-  gives the given K W < Q; the start claims (h = h0, tail(0) = K, c = c0, B(0) = 0) are checked
-  (`the_energy_bootstrap_holds_at_the_start`). Then |L| >= c - eps >= c0 - B(t) - eps >=
-  |L0| - B(t) - eps for every eps > 0 (`the_smoothed_size_is_within_eps_of_the_size`), so
+  gives the given K W < Q; tail(0) = K and Q > 0 are checked
+  (`the_energy_bootstrap_holds_at_the_start`); h = h0, c = c0 name the start; B(0) = 0 is plain
+  algebra. Then |L| >= c - eps >= c0 - B(t) - eps >= |L0| - B(t) - eps for every eps > 0
+  (`the_smoothed_size_is_within_eps_of_the_size`), so
   |L| >= |L0| - B(t) (`a_bound_with_every_slack_holds_with_none`). For 0 <= t1 <= T,
   B(t1) <= B(T): `the_spin_size_drifts_by_at_most_its_budget` at the still motion that starts at
   t = t1 with c = c0 - B(t1), cdot = 0, rr = fn = 0 (it meets every claim of `throughout`) gives

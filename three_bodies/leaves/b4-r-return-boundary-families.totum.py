@@ -34,7 +34,8 @@ Joins by reading (no program checks them; the .md lists each with read / quoted 
       0 (f has the period 2 pi; a shift in time keeps a solution), so J1's uniqueness gives the
       period T; pi > 0 (totum's exact pi has no value of its own); the joined start E = 0 uses
       sin 0 = 0 and cos 0 = 1 (checked). The continuous dependence of the finite-time flow that
-      this join named before is used nowhere in this program or its .md, and is not claimed.
+      this join named before is not claimed: no theorem here and no caller uses it (the .md's
+      section 8, X is open, takes it from c1-b6's own J3).
 No outside source was read. Nothing here is a float run: all numbers are Fractions.
 """
 

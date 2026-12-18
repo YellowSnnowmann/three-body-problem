@@ -57,7 +57,8 @@ and is named.
 
 Fix an exact valid start x with total energy E = 0 (G = 1, positive masses).
 
-- HIT: some two bodies meet at a finite time. NOHIT is its negation.
+- HIT: some two bodies meet at a finite time. NOHIT is its negation. Claims 1 and 2 hold in this
+  sense, so also at d; section 7's open step is at d (J5).
 - ESC: no hit, and one body leaves with a positive limit speed ("speed to spare").
 - ALLPART: no hit, and every distance tends to infinity.
 - STAY: the motion exists for all time, and all distances stay below a fixed size.
@@ -218,7 +219,7 @@ a whole-future certificate." With HYP-F3, T1 holds on E = 0. Without it, T1 is n
 claimed.
 
 The open statement is `f3_clearance_of_parabolic_orbits` in the `.totum.py`: a finite
-certificate of NOHIT or HIT for every R0 start. It is open. Since 2026-12-18 it calls the same
+certificate of NOHIT(d) or HIT(d), at the hit distance d (J5), for every R0 start. It is open. Since 2026-12-18 it calls the same
 step of b4-f-foundations-f3-clearance-of-parabolic-orbits, `effective_clearance_on_the_residual_branch`
 with the gap comparison (J5), instead of holding a `sorry` of its own.
 

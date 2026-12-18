@@ -693,7 +693,7 @@ def an_a_posteriori_kam_theorem_for_the_flow_with_three_angles():
     """The a posteriori KAM theorem in the three-angle FLOW form, with a Diophantine (gamma, tau)
     in dimension 3, non-degeneracy after Arnold's planetary change of variables, and all
     constants checked. The repo has only the n = 1 map form (note 9) and partial readings of
-    Figueras-Haro-Luque and Fejoz."""
+    Figueras-Haro-Luque and Fejoz. s2-tail-sufficient-invariant calls it (its J6)."""
     return sorry("open: 3-dof a posteriori KAM for the flow with checked constants")
 
 
@@ -701,8 +701,8 @@ def an_a_posteriori_kam_theorem_for_the_flow_with_three_angles():
 def the_prescribed_rational_point_lies_on_a_true_invariant_torus():
     """The anchor: an exact identity placing the given rational start on a true invariant torus.
     Positive-measure KAM does not give it (a positive-measure Cantor-like set can miss every
-    rational point), and reversibility is blocked for a non-collinear start with distinct masses
-    (Theorem A of b4-s2-tail-b4-analytic-rational-anchored-tori)."""
+    rational point); reversibility is blocked for non-collinear starts with distinct masses (Theorem
+    A of b4-s2-tail-b4-analytic-rational-anchored-tori). s2-tail-sufficient-invariant calls it."""
     return sorry("open: exact anchor of a rational point on a true torus")
 
 

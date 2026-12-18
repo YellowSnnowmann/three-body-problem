@@ -52,8 +52,8 @@ Joins made by reading (no program checks them):
    longer a named `sorry` here: the program checks the ellipse by its eccentric anomaly for every
    `mu, A > 0` and `0 <= e < 1`, and calls J1 (Picard-Lindelof) and J4 (the mean value theorem) of
    `b4-f-foundations-validated-tracking` (named `sorry`s there, open under F1). Read: section 12.
-   The continuous dependence of the finite-time flow that this join named before is used nowhere
-   in this note or its program, and is not claimed.
+   The continuous dependence of the finite-time flow that this join named before is not claimed:
+   no theorem here and no caller uses it; section 8 (`X` is open) takes it from `c1-b6`'s own J3.
 5. **J-sand.** `turn_sandwich_of_c2_m1_a1`: `(275/686) B <= u R <= (345/343) B` at a far turn.
    Discharged by reference in section 6, not re-derived.
 6. **J-far.** `far_body_facts_of_g9`: `R'' <= -K/(2R^2) < 0`, `R' >= 0` eventually, the

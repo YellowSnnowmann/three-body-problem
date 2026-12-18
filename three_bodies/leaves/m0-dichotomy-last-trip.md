@@ -20,7 +20,7 @@ mean value and intermediate value theorems, and on checked steps; `--sorries` li
 - J2. R is continuous across R = S1. Since 2026-12-18 (join J-c of the program): at a tie of
   the two least gaps, of size g <= rho0, the far body is within 2 g of the pair's centre, below
   S1 / 2 (checked, with h11-diameter-from-spin's triangle, tie and pair-centre steps and
-  `fact_what_is_left`'s rho0 and S1). So near a time with R >= S1 / 2 the nearest pair has no
+  `fact_what_is_left`'s rho0 and S1). So near a time with R > S1 / 2 the nearest pair has no
   tie, and by the intermediate value theorem (J5 of b4-f-foundations-validated-tracking, a named
   sorry) it does not change; R is then the far distance of one pair, continuous as the motion is
   (the reading of h11's J3).

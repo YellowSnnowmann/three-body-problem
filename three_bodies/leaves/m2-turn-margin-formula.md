@@ -35,7 +35,9 @@ Joins that no program checks:
    sum. `-R r <= P <= R r` is checked by Lagrange's identity for two vectors read as `Y`, `q`.
 3. The hypotheses `R >= 8 r` and `R >= 2 h^2/(G M)` hold at every turn beyond S1. This is quoted from
    `fact_what_is_left` through the docstrings of `at_a_turn_the_pair_keeps_back` and
-   `a_far_body_has_little_motion_at_a_turn`. It was not re-read there.
+   `a_far_body_has_little_motion_at_a_turn`. It was not re-read there. Since 2026-12-18 it is shown
+   in `m2-band-transfer.totum.py` (`the_turn_hypotheses_hold_at_every_turn_beyond_S1`, its join
+   J-turn) from `fact_what_is_left`'s checked nearest-pair and far-spin bounds and its S1.
 4. The program takes the section 3 numbers as `given`s. It checks only the linear steps. The
    numbers themselves, from `R >= 8 r`, `R >= 2 h^2/(G M)` and T1 at `rho = R - r`, are checked in
    `m2-band-transfer.totum.py` (`the_turn_hypotheses_give_the_sandwich`).
@@ -189,7 +191,8 @@ constants are `B = min_k B_k` (diameter to margin) and `Bmax = max_k B_k` (margi
   (`D >= rho^2`, `sqrt(D) >= rho`, `(P + t r^2)^2 <= r^2 D`, and two bounds on powers of
   `1/sqrt(D)`) shown inside. What is read is join 2 above.
 - Join 3: that `R >= 8 r` and `R >= 2 h^2/(G M)` hold at each turn beyond S1. This is the content of
-  `fact_what_is_left`, not re-proved here. M2 itself (carrying `D` across changes of pair) is not
+  `fact_what_is_left`, not re-proved here; since 2026-12-18 `m2-band-transfer` shows it from there
+  (J-turn). M2 itself (carrying `D` across changes of pair) is not
   addressed: this lemma only turns margin into diameter and back.
 
 The child has no sorry left. It is not closed until an independent reader checks the joins.

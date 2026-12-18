@@ -122,11 +122,11 @@ def taylor_remainder_with_integral_form():
 
 @theorem
 def mean_value_theorem_for_a_C1_crossing():
-    """J4. For g in C^1 on an interval and points u, v in it, g(v) - g(u) =
-    g'(xi) (v - u) for some xi between u and v. Textbook; quoted, NOT read. Used
-    for the interval-Newton step of section 3 (the containment, and with J2 the
-    uniqueness), through p1-certified-prefix-crossing-time and
-    a7-section-propagation."""
+    """J4. For g in C^1 on an interval and points u, v in it, g(v) - g(u) = g'(xi) (v - u) for
+    some xi between u and v. Textbook; quoted, NOT read. Used for the interval-Newton step of
+    section 3 (the containment, and with J2 the uniqueness), through a7-section-propagation and
+    p1-certified-prefix-crossing-time; and by the Kepler step of b4-r-return-boundary-families
+    (J-kepler) and by m0-dichotomy-last-trip (Rolle and the falling slope, its J-a and J-b)."""
     return sorry(
         "J4 mean value theorem (textbook, quoted not read): g(v) - g(u) ="
         " g'(xi) (v - u) with xi between"
@@ -135,11 +135,11 @@ def mean_value_theorem_for_a_C1_crossing():
 
 @theorem
 def intermediate_value_theorem_for_a_continuous_crossing():
-    """J5. A continuous g with g(a) < 0 < g(b) has a zero in (a, b). Textbook;
-    quoted, NOT read. Used to know a crossing exists before it is isolated
-    (section 3, through p1-certified-prefix-crossing-time, and in
-    a7-section-propagation), and by leaf h11's J3 (a tie of the nearest gaps),
-    which h312 and h311 call."""
+    """J5. A continuous g with g(a) < 0 < g(b) has a zero in (a, b). Textbook; quoted, NOT read.
+    Used to know a crossing exists before it is isolated (section 3, through
+    p1-certified-prefix-crossing-time, and in a7-section-propagation), by leaf h11's J3 (a tie of
+    the nearest gaps), which h312 and h311 call, and by m0-dichotomy-last-trip's J-c (the
+    nearest pair of a trip changes only through a tie)."""
     return sorry(
         "J5 intermediate value theorem (textbook, quoted not read): a sign change"
         " of a continuous g gives a zero"

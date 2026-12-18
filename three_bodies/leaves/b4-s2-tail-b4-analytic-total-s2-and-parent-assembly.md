@@ -72,7 +72,7 @@ Joins no program checks. Each is a `sorry` in the program unless it is a named e
   `sqrt_independence`; a2's `a_nonzero_sum_halts_and_zero_returns_zero`; a3's three theorems; a4's
   `the_decision_is_correct_for_every_tower`; a5's `the_critical_speed_is_not_in_the_table`; a6's
   `tarski_seidenberg`) and t1's `sqrt_independence_for_zero_test`. a7's part, the finite engine,
-  is J-F2's. This relies on node A's own join (the components are the membership test) and on
+  is J-F2's; a7's crossing enclosure and boundary equality are not part of this step. This relies on node A's own join (the components are the membership test) and on
   the joins those leaves list. No `use` cycle: none of them loads this program.
 
 ## 1. Setting and the interface

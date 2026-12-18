@@ -131,7 +131,7 @@ def the_executed_search_is_the_checked_formula():
     that a program computes the formulas in a theorem). First-event reachability, that the
     halving walk reaches a sub-step whose end reports the first time a gap reaches d, is the hand
     proof of `b6-focus-f-f2.md` section 4 (B3); it needs a first time of a continuous gap, which
-    totum 0.6.0 cannot state.
+    totum 0.6.0 cannot state. b4-s2-tail-b4-analytic-total-s2-and-parent-assembly calls it too.
     """
     return sorry(
         "F2: certify that the executed HIT/ESC search (any_start.what_happens_to with "

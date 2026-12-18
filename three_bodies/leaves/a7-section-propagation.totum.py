@@ -99,10 +99,10 @@ def box_touching_boundary_is_undecided():
 
 @theorem
 def validated_enclosure_converges():
-    """For analytic f on a compact set avoiding collisions, validated Taylor
-    steps of order p and size h give boxes containing the true flow whose
-    width tends to 0 as the input box width, h and the rational precision
-    tend to 0, on any fixed finite horizon.
+    """For analytic f on a compact set avoiding collisions, validated Taylor steps of order p and
+    size h give boxes containing the true flow whose width tends to 0 as the input box width, h
+    and the rational precision tend to 0, on any fixed finite horizon.
+    b4-s2-tail-b4-analytic-total-s2-and-parent-assembly calls it too (its J-F2).
 
     A sorry until 2026-12-17. It calls the (E) half of
     b4-f-foundations-validated-tracking: J1, J2 and J3 there (named sorries, already

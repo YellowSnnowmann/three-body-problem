@@ -27,7 +27,7 @@ Joins made by reading (no program here checks them):
   so R_ab <= 2 g for each tied pair ab (`pair_centre_lies_inside_the_diameter`,
   `a_bounded_square_gives_a_bounded_length`, D = 2 g), and 2 R_ab < S1
   (`at_a_tie_the_far_body_is_below_half_S1`, with S1 of `fact_what_is_left`). Let ab be a nearest
-  pair at a time t with R_ab(t) >= S1 / 2. Then there is no tie at t, so ab is the only nearest
+  pair at a time t with R_ab(t) > S1 / 2. Then there is no tie at t, so ab is the only nearest
   pair, and R_ab > S1 / 2 on an open interval around t (continuity). If at a time t1 there some
   other pair were nearest, J5 for min(g_ac, g_bc) - g_ab, above 0 at t, would give a tie between
   t and t1, where 2 R_ab < S1: impossible. So R = R_ab there, and R is continuous at t. The same

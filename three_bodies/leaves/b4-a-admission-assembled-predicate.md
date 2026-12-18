@@ -364,7 +364,7 @@ Results, recorded exactly:
   `not finished (15 theorems; resting 2 on sorry)`, with
   four places of its own (GMPS, Floored, F3, K) and, at their owners, a1:95, a4:233, a5:287,
   a6:69, b4-s2-tail-b4-analytic-total-s2-and-parent-assembly (its NB floor and statement P)
-  and m0-tail-spin-floor:135.
+  and m0-tail-spin-floor's `the_open_core`.
 - `uv run ruff check` and `uv run ruff format --check`: clean.
 
 No float run is used. No file outside the two owned files was edited; the superseded r8 leaves are

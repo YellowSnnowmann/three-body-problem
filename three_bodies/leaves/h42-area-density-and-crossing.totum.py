@@ -90,7 +90,7 @@ def when_the_first_coordinates_agree_the_second_agree_too():
 
 @theorem
 def integer_of_size_below_one_is_zero():
-    """dl + dr is an integer of absolute value below one, so it is 0."""
+    """An integer k with |k| < 1 is 0 (here k = dl + dr; b4-o-oscillatory-a1-rational-start too)."""
     return sorry("an integer k with |k| < 1 is 0; totum has no integers as a type")
 
 
