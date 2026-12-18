@@ -5,6 +5,9 @@ from fractions import Fraction as Q  # F is fluorine in totum
 
 # J2-a1: the same step as `sqrt_independence` of node A's a1 (a1 uses no program).
 _a1 = use("a1-sqrt-independence")
+# J4-a5: the same status record of v* as `the_critical_speed_is_not_in_the_table` of node A's
+# a5 (a5 uses no program).
+_a5 = use("a5-kepler-state-table")
 
 # Lemma t1-sign-and-equality-verifier: exact sign of the total energy.
 #
@@ -20,7 +23,15 @@ _a1 = use("a1-sqrt-independence")
 #       squarefree integer, `split`), read. (Besicovitch 1940, Mordell 1953: named, NOT read.)
 #   J3. isqrt is floor(sqrt(n)) (Python standard library docs).
 #   J4. The claim that the critical speed of note 16 has no algebraic identity is a
-#       statement about the definition, read from note 16 sections 1 and 2.
+#       statement about the definition, read from note 16 sections 1 and 2. Since 2026-12-18
+#       `critical_speed_equality_is_not_algebraic` calls `the_critical_speed_is_not_in_the_table`
+#       of a5-kepler-state-table (node A), a named sorry there with the same record (J4-a5):
+#       v* of note 16 is defined by a limit of the motion, may be irrational, and no formula
+#       or algebraic characterisation of it is shown. Read: the two texts name the same v*
+#       (note 16's critical outward speed, the one P2 compares Rdot or u with), and "not shown
+#       to be algebraic; no formula is given" is "no closed form or algebraic
+#       characterisation is known". The rest of this sorry's text (note 16's definition, "need
+#       not be rational") describes v*; it adds no claim.
 # Everything here is exact rational and integer arithmetic. No float is used.
 
 
@@ -155,9 +166,11 @@ def sqrt_independence_for_zero_test():
 
 @theorem
 def critical_speed_equality_is_not_algebraic():
-    """P2: equality u = v* of note 16 has no algebraic identity; v* is defined by the flow."""
-    return sorry(
-        "critical_speed_equality_is_not_algebraic: no closed form or algebraic characterisation "
-        "of v* is known here; note 16 defines v* as the unique speed whose outer leg tends to "
-        "infinity with speed tending to zero, and says it need not be rational"
-    )
+    """P2: equality u = v* of note 16 has no algebraic identity; v* is defined by the flow.
+
+    This records that no closed form or algebraic characterisation of v* is known here; note
+    16 defines v* as the unique speed whose outer leg tends to infinity with speed tending to
+    zero, and says it need not be rational. Since 2026-12-18 this calls
+    `the_critical_speed_is_not_in_the_table` of a5-kepler-state-table, the same record of the
+    same v* (a named sorry there; join J4-a5)."""
+    return _a5.the_critical_speed_is_not_in_the_table()

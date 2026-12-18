@@ -15,7 +15,8 @@ and checks, in exact rational arithmetic (Fractions, no floats):
 
 Joins by reading, checked by no program here (the markdown file lists them in full):
 - The Taylor recurrence a_{k+1} = [P(a)]_k / (k+1) gives y^(k)/k!. Named sorry below.
-- Picard self-map implies existence and containment. Named sorry below.
+- Picard self-map implies existence and containment. Since 2026-12-18 a call to p1-certified-prefix's
+  validated step (J-P1, in the docstring of `picard_inclusion_gives_existence_and_containment`).
 - Interval natural extension is inclusion monotone and encloses the range. Shown below for each
   of `add`, `neg`, `scale` and `mul`, with unknown ends. That every box the verifier computes is
   a finite build of these four, so that induction on the build gives the whole claim, is read
@@ -35,6 +36,10 @@ Joins by reading, checked by no program here (the markdown file lists them in fu
 from fractions import Fraction as Rat
 
 from totum import *
+
+# J-P1: the Picard step of this verifier is p1-certified-prefix's validated step (a named sorry
+# there, open under node P1). p1 uses no program.
+_p1 = use("p1-certified-prefix")
 
 # --- exact interval arithmetic: an interval is (lo, hi) of Fractions ----------------------------
 
@@ -466,13 +471,6 @@ def taylor_recurrence_is_the_derivative_of_the_flow():
     return sorry("textbook: formal power series solution of y' = P(y) has the recurrence a_{k+1} = [P(a)]_k/(k+1)")
 
 
-@theorem
-def picard_inclusion_gives_existence_and_containment():
-    """If y0 + [0,h] P(yhat) lies in the interior of yhat, the solution exists on [0,h] and stays in yhat.
-    Hand proof by first exit time (markdown, section 2)."""
-    return sorry("Picard-Lindelof local existence plus a first exit time argument, hand proof in section 2")
-
-
 # --- the interval laws that every box of the verifier is built from ----------------------------
 
 # Two intervals [al, ah] and [bl, bh], a point of each, and a rational factor kf.
@@ -605,6 +603,24 @@ def interval_extension_encloses_the_range():
         and sums_negations_and_scalings_keep_inclusion()
         and products_keep_inclusion()
     )
+
+
+@theorem
+def picard_inclusion_gives_existence_and_containment():
+    """If y0 + [0,h] P(yhat) lies in the interior of yhat, the solution exists on [0,h] and stays in yhat.
+    Hand proof by first exit time (markdown, section 1, Theorem 1).
+
+    Since 2026-12-18 this calls `validated_step_existence_and_inclusion` of p1-certified-prefix, a
+    named sorry there (open under node P1): Picard-Lindelof on a box B with x0 + [0,h] f(B) in B
+    gives a unique solution on [0,h] that stays in B. Joined by reading (J-P1): take f = P, B =
+    yhat, x0 = y0. P is a polynomial, so it is Lipschitz on the box, and that is all that p1's
+    statement and its proof (p1 md section 4.1) use of f; p1 applies it to polynomial fields on
+    boxes too (its regularised charts, p1 md section 3, step 2). The box P(yhat) that `picard_ok`
+    computes, times the interval [0,h], holds y0 + t P(y) for every t in [0,h] and y in yhat
+    (`interval_extension_encloses_the_range`, called here, with its J-IA), and the interior of
+    yhat lies in yhat. So p1's hypothesis holds, and its conclusion is this one, with uniqueness
+    besides."""
+    return _p1.validated_step_existence_and_inclusion() and interval_extension_encloses_the_range()
 
 
 @theorem

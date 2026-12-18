@@ -311,7 +311,8 @@ No `sorry` of any program in the tree is discharged. No old leaf and no `h-*`, `
   `reduced_herman_on_M_full`, `h0_Mc`, `vx_is_computable_from_the_start`,
   `no_certificate_outside_kepler_homographic_sitnikov`, `um_universal_machine_in_flow`,
   `a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour`) and three of
-  `t2-finite-checkability-of-witnesses` (lines 466, 473, 614), open under T2 already. `@main`
+  `t2-finite-checkability-of-witnesses` (lines 466, 473, 614), open under T2 already (since
+  2026-12-18 the one at 473 is p1-certified-prefix's validated step, which t2 calls). `@main`
   prints one more line. Check time 0.3 s before, about 49 s after: it now loads t2 (about 45 s)
   and `fact_what_is_left` (about 9 s), which the tree loads anyway.
 

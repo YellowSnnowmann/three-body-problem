@@ -223,7 +223,8 @@ That gain is already counted in Section 3.
 ## 7. Remaining obligations (smaller statements)
 
 - J1: the three textbook steps of T2's validated integration that it calls
-  (Taylor recurrence, Picard inclusion, widths that tend to 0). Open under T2.
+  (Taylor recurrence, Picard inclusion, widths that tend to 0). Open under T2; since
+  2026-12-18 t2's Picard inclusion calls p1-certified-prefix's validated step (t2's J-P1).
 - J2, J3: none left as a sorry; the joins of section 9 are to be checked.
 - (Open, not part of this lemma) Whether any of B, P, O is Sigma_2-hard on
   rational starts.
@@ -239,11 +240,13 @@ that the dovetail does not output a wrong kind.
 
 ## 9. The three inputs J1, J2, J3, wired (2026-12-17)
 
-`--sorries` on the program (totum 0.6.0) lists three steps, all of
-t2-finite-checkability-of-witnesses and all open under T2:
+`--sorries` on the program (totum 0.6.0) lists three steps, all reached through
+t2-finite-checkability-of-witnesses and all open in the tree:
 `taylor_recurrence_is_the_derivative_of_the_flow`,
 `picard_inclusion_gives_existence_and_containment` and
-`validated_chains_exist_with_width_tending_to_zero`. The program has no sorry
+`validated_chains_exist_with_width_tending_to_zero`. Since 2026-12-18 the second
+calls `validated_step_existence_and_inclusion` of p1-certified-prefix (t2's
+J-P1), so that step is listed at p1's line 114. The program has no sorry
 of its own. Joins by reading:
 
 **J1-T2 (the search).** Fix x in X, a rational t >= 0 and n. List the witness

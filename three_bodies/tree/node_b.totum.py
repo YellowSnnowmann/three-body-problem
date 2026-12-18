@@ -775,12 +775,15 @@ def leaf_b4_r_return_boundary_families():
     [b4-r-return-boundary-families.md](../leaves/b4-r-return-boundary-families.md). This calls
     `the_flow_scales_with_the_start`,
     `kepler_orbits_exist_and_are_periodic_for_each_eccentricity` of its program, which together
-    rest on the 2 named `sorry`s that the program lists: its own Kepler step, and J1 of
-    b4-f-foundations-validated-tracking (Picard-Lindelof, the same step as under node F1), which
-    `the_flow_scales_with_the_start` calls for uniqueness.
+    rest on the 2 named `sorry`s that the program lists, both of
+    b4-f-foundations-validated-tracking and the same steps as under node F1: J1
+    (Picard-Lindelof), which both call, and J4 (the mean value theorem), which the Kepler step
+    calls. The program has no named `sorry` of its own since 2026-12-18: the Kepler ellipse is
+    checked for every case by its eccentric anomaly.
 
     Joined by reading: that the called theorems state what R takes from this leaf, and the
-    program's J-scale (the change of time and the sum of the pulls, its md section 2).
+    program's J-scale (the change of time and the sum of the pulls, its md section 2) and
+    J-kepler (its md section 12).
     """
     return (
         _b4_r_return_bf.the_flow_scales_with_the_start()

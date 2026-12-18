@@ -415,13 +415,15 @@ def leaf_t1_sign_and_equality_verifier():
     Leaf of T1. Proof:
     [t1-sign-and-equality-verifier.md](../leaves/t1-sign-and-equality-verifier.md). This calls
     `sqrt_independence_for_zero_test`, `critical_speed_equality_is_not_algebraic` of its program,
-    which together rest on the 2 named `sorry`s that the program lists: its own
-    `critical_speed_equality_is_not_algebraic`, and `sqrt_independence` of a1-sqrt-independence,
-    which `sqrt_independence_for_zero_test` calls (the same step as under node A, so it is listed
-    once).
+    which together rest on the 2 named `sorry`s that the program lists, both of node A and so
+    listed once: `sqrt_independence` of a1-sqrt-independence, which
+    `sqrt_independence_for_zero_test` calls, and `the_critical_speed_is_not_in_the_table` of
+    a5-kepler-state-table, which `critical_speed_equality_is_not_algebraic` calls. The program
+    has no named `sorry` of its own since 2026-12-18.
 
     Joined by reading: that the called theorems state what T1 takes from this leaf, and the
-    program's J2-a1 (a1's `sqrt_independence` states the same independence).
+    program's J2-a1 (a1's `sqrt_independence` states the same independence) and J4-a5 (a5's
+    record of v* is the same record).
     """
     return (
         _t1_sign_and_ev.sqrt_independence_for_zero_test()
@@ -531,8 +533,12 @@ def leaf_t2_finite_checkability_of_witnesses():
     `the_set_of_kind_o_has_empty_interior`,
     `an_algebraic_invariant_variety_carries_an_open_piece_of_kind_p`,
     `the_closed_graph_of_boxes_for_kind_b_and_a_rule_for_kind_o_exist_over_q` of its program,
-    which together rest on all 9 named `sorry`s that the program lists, and on its join by
-    reading J-IA (`interval_extension_encloses_the_range`: induction on the build of a box).
+    which together rest on all 9 named `sorry`s that the program lists: 8 of its own, and
+    `validated_step_existence_and_inclusion` of p1-certified-prefix, which
+    `picard_inclusion_gives_existence_and_containment` calls since 2026-12-18 (the same step as
+    under node P1, so it is listed once); and on its joins by reading J-IA
+    (`interval_extension_encloses_the_range`: induction on the build of a box) and J-P1 (p1's
+    validated step at t2's polynomial field and box).
 
     Joined by reading: that the called theorems state what T2 takes from this leaf.
     """
@@ -581,9 +587,10 @@ def leaf_b4_t_termination_coverage():
     `vx_is_computable_from_the_start`, `no_certificate_outside_kepler_homographic_sitnikov`,
     `um_universal_machine_in_flow`, `robust_scheme_incompleteness_input_N27`,
     `a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour` of its program, which
-    together rest on all 10 named `sorry`s that the program lists: 7 of its own, and 3 of
-    t2-finite-checkability-of-witnesses that `flow_computable_on_X` reaches through
-    t3-necessary-semidecidability (the same steps as under T2, so each is listed once).
+    together rest on all 10 named `sorry`s that the program lists: 7 of its own, and 3 that
+    `flow_computable_on_X` reaches through t3-necessary-semidecidability and
+    t2-finite-checkability-of-witnesses (the same steps as under T2, so each is listed once; one
+    of them is p1-certified-prefix's validated step, which t2 calls since 2026-12-18).
     `chazy_trichotomy_on_X` and `escape_two_quantifiers` rest on no `sorry`, and
     `robust_scheme_incompleteness_input_N27` calls `witness_search_is_semidecision`.
 
@@ -613,9 +620,10 @@ def leaf_t3_necessary_semidecidability():
     Leaf of T3. Proof:
     [t3-necessary-semidecidability.md](../leaves/t3-necessary-semidecidability.md). This calls
     `flow_computable_on_X`, `escape_two_quantifiers`, `chazy_trichotomy_on_X` of its program,
-    which has no `sorry` of its own: `flow_computable_on_X` rests on the 3 named `sorry`s of
-    t2-finite-checkability-of-witnesses that it calls (the same steps as under T2), and the other
-    two call checked theorems of `fact_what_is_left`.
+    which has no `sorry` of its own: `flow_computable_on_X` rests on the 3 named `sorry`s that
+    the theorems of t2-finite-checkability-of-witnesses it calls rest on (the same steps as under
+    T2; one is p1-certified-prefix's validated step, which t2 calls since 2026-12-18), and the
+    other two call checked theorems of `fact_what_is_left`.
 
     Joined by reading: that the called theorems state what T3 takes from this leaf, and the
     program's J1-T2, J2-W and J3-W (its md, section 9).

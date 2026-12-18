@@ -41,7 +41,8 @@ Hand joins (no program checks them):
   planar two-body case by program (the Darboux identity below). The three-body case is the same
   computation, by reading.
 * J2. The Taylor recurrence gives the derivatives of the flow (named sorry, proof in section 1).
-* J3. Picard-Lindelof local existence (named sorry).
+* J3. Picard-Lindelof local existence (Theorem 1's step): since 2026-12-18 the validated step of
+  p1-certified-prefix, a named sorry there (J-P1: f = P, Lipschitz on the box; P(Yhat) holds the range, J4).
 * J4. Interval arithmetic: shown per operation in the program; the build induction is read (J-IA).
 * J5. Sum-of-squares certificates over Q are checked by exact LDL^T. Standard linear algebra,
   by reading.
@@ -494,7 +495,6 @@ stated** for P if Q_P, Q_T hold and L5' fails: then no finite witness of this ki
 rational start of kind P. The corrected statement is Theorem 5 plus Theorem 6: V is total, and
 it accepts only starts in the relative interior of A_a inside an invariant variety.
 
-The program was run with `uv run totum` and `--sorries`: 28 theorems, 10 rest on sorry, 3 on
-`given` hypotheses. The sorries are J2, J3, J4, the width recursion, the Metzler positivity, Q_P,
-Q_T, H_O, L5' and L3. The full test suite, ruff and the general theorem check were not run, as
-instructed.
+`--sorries` (totum 0.6.0, 2026-12-18): 34 theorems, 9 rest on sorry (J2, J3 in p1, the width
+recursion, the Metzler positivity, Q_P, Q_T, H_O, L5', L3; J4 is shown), 11 on `given`. The full
+test suite, ruff and the general theorem check were not run, as instructed.
