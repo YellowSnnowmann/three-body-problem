@@ -17,7 +17,8 @@ Joins made by reading, checked by no program here (also listed in the .md):
       relative p^4: h22-spin's J3 (its md: the inner quadrupole mean is circular up to relative
       O(|b|^2), the octupole and the hexadecapole are relative O(p^4)); (b) the tilt: c = O(p) is
       h22-spin's J5, and with |c| <= cc p the field gains a part along m of relative size
-      |c| <= cc p and (k.N)^2 = l^2 x^2 differs by relative c^2 <= cc^2 p^2 (checked); (c) H and Q
+      |c| <= cc p, which has no torque about m (so dC/dtheta feels the tilt only through l^2),
+      and (k.N)^2 = l^2 x^2 differs by relative c^2 <= cc^2 p^2 (checked); (c) H and Q
       inside a circuit: dH/dchi = (2 a0 p^3/rho) u with u = eta^3 a^2 l^2 W x y (section 4 with
       h22-spin's spin rate (S) and h332's prefactor), |u| <= 2 for p small (|W x y| <= 1 checked;
       eta^3 a^2 <= 2 by h22-spin's checked J2, l^2 <= 1), dtheta/dchi = 1 - Omega with

@@ -304,13 +304,16 @@ sorries of h21-return-map-differentiated, which J1 calls. Read:
 * (a) the circuits of S(M) lie in such a band: note 184 section 1 has
   `-rho B/p^2` in `[d, 6d]`, and `6d/rho < K/2` as `12 d < rho K`;
 * (b) the bracket sizes of that chart (h21-return-map-differentiated
-  section 7): the outer pairs carry the factor `p/rho`, the inner pair
-  the factor 1. With `|dD| <= cD p^n`, `|dC| <= gC/p` (C is a function
-  of `H = |y x v|/p`, and `dC/dH = -(rho + C/H)` is checked),
-  `|dphi| <= gF` (`phi = arg A`, `|A| >= 1/sqrt 6`) and `|dI| = 1`, the
-  part of the rate of C, phi and I that D gives is at most `G p^n` in
-  time t (Cauchy-Schwarz over the pairs), and `dt/dtheta = R^2/H <=
-  cT/p^3`;
+  section 7): the outer pairs carry the factor `p/rho`, the inner pairs
+  the factor 1. C, phi and I have bounded derivatives in that chart
+  (its section 3: `C = |s| c + p (|s|^2 - 1)/(2 rho H~)`, `phi = arg A`
+  with `|A| >= 1/sqrt 6` by S(M)); C and phi feel the spin (through
+  `|s|` and `k`) as well as the outer pair, so both kinds of pairs
+  enter. With `|dD| <= cD p^n` (D here is the `O(p^n)` remainder, not
+  the `p^12 D` of note 183) the part of the rate of C, phi and I that
+  D gives is at most `G p^n` in time t, G a constant of the band
+  (Cauchy-Schwarz over the pairs); and
+  `dt/dtheta = R^2/(H (1 - Omega)) <= cT/p^3`;
 * (c) that part of the change over a circuit is the `q` of the `lasts`
   theorem `a_rate_of_at_most_m_moves_a_quantity_by_at_most_m_theta`,
   with theta from 0 to `2 pi`; and `n >= N + 3` with `p <= 1` gives
@@ -318,7 +321,7 @@ sorries of h21-return-map-differentiated, which J1 calls. Read:
 
 Checked: `|f| <= G p^n` and `dt/dtheta <= cT/p^3` give a rate in theta
 of at most `m = G cT p^n/p^3`, and a move over the circuit of at most
-`2 pi G cT p^N`; for C, `G = 2 gC cD/rho`
+`2 pi G cT p^N`; for C, the outer pairs give `2 gC cD/rho`
 (`the_remainder_moves_a_slow_quantity_by_p_to_the_n_over_a_circuit`).
 
 **J4.** S(M) holds on the circuit. So `b = O(p^2)` and the range of

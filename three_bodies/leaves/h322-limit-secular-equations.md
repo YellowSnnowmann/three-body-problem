@@ -10,7 +10,7 @@ Section 7 lists what changes.
 
 ## Joins made by reading, and sources
 
-No program checks J1 to J3.
+No program checks J1 and J2; J3 is leaf h311's lemma since 2026-12-18 (below).
 
 * J1. **Circuit laws with uniform constants.** Laws (a) to (e) of section 2.
   They are read from [note 95](../notes/95-b-forced-pair.md) (5) and (6),

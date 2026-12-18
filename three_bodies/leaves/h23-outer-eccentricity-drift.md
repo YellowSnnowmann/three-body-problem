@@ -144,7 +144,8 @@ This leaf does not prove that either. It is the note's J.
 bullets are h22-spin's J3 (its md: the inner quadrupole mean is circular
 up to relative O(|b|^2), the octupole and the hexadecapole are relative
 O(p^4)). (b) c = O(p) is h22-spin's J5; with |c| <= cc p the part along
-m has relative size at most cc p, and 1 - l^2 = c^2 <= cc^2 p^2
+m has relative size at most cc p and no torque about m, and
+1 - l^2 = c^2 <= cc^2 p^2
 (checked). (c) dH/dchi = (2 a0 p^3/rho) u with u = eta^3 a^2 l^2 W x y
 (section 4 with h22-spin's (S) and h332's prefactor), |u| <= 2 for p
 small (|W x y| <= 1 checked, eta^3 a^2 <= 2 by h22-spin's checked J2,
@@ -222,5 +223,6 @@ right. These are still hand joins, not program output.
 3. The note's hand join: no other p^4-order correction acts inside a
    circuit (changes of |s| due to b are O(p^7)).
 
-Algebra (sections 2, 3 and 4) is proved by the program. The
-sorries listed by `--sorries` are statements 1 and 2.
+Algebra (sections 2, 3 and 4) is proved by the program. Since
+2026-12-18 statement 1 is called (J3'); the one sorry of its own that
+`--sorries` lists is statement 2.

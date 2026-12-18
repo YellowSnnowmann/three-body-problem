@@ -536,8 +536,8 @@ def leaf_h332_section_rates():
 
     Leaf of H33. Proof: [h332-section-rates.md](../leaves/h332-section-rates.md). This calls
     `h332_section_rates` of its program, which together rest on the 2 named `sorry`s of its own
-    that the program lists (J2, J3) and, since 2026-12-18, through J1, J4 and J5, on the sorries of
-    the two H21 leaves.
+    that the program lists (J2, J3) and, since 2026-12-18, through J1, J4 and J5, on four of the
+    five sorries of the two H21 leaves (all but `the_total_spin_is_kept_exactly`).
 
     Joined by reading: that the called theorems state what H33 takes from this leaf.
     """

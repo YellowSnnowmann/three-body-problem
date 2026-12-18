@@ -383,7 +383,8 @@ def exact_return_map_has_the_row_form():
         "dynamical input of note 184 section 3 and 5: derivative bounds of the return map,"
         " persistence of z_*(t); no machine check; as h44-tube reads it (its J2): y+ = D(T) y +"
         " r(x,y) with gaps kappa p^5, r with C^1 norm O(p^12), r(x,0) = O(p^N), t increments"
-        " O(p^N_t), weights polynomial in 1/p"
+        " O(p^N_t), weights polynomial in 1/p, with |d| <= 2 on unstable rows and the fast-slow"
+        " coupling product 576 b_fs b_sf <= a^2 in the weighted basis (h44 section 5, A3 and A4)"
     )
 
 

@@ -9,11 +9,13 @@ not sorries of their own since 2026-12-18; each calls the theorems named below, 
         h21-return-map-differentiated states the normal form (1) (N1) and the C^9 bound O(p^n)
         of its remainder D in the chart zeta (N2), its two sorries, which J1 calls;
   * J1 (b) the bracket sizes in that chart (h21-return-map-differentiated section 7): the outer
-        pairs have the factor p/rho, the inner pair the factor 1, so with |dD| <= cD p^n and
-        |dC| <= gC/p (C is a function of H = |y x v|/p, dC/dH = -(rho + C/H) is checked here),
-        |dphi| <= gF (phi = arg A, |A| >= 1/sqrt 6 by S(M)) and |dI| = 1, the part of the rate
-        of C, phi and I that D gives is at most G p^n in time t, with G = 2 gC cD/rho, 2 gF cD
-        p/rho and cD (Cauchy-Schwarz over the pairs); and dt/dtheta = R^2/H <= cT/p^3;
+        pairs have the factor p/rho, the inner pairs the factor 1. C, phi and I have bounded
+        derivatives in that chart (its section 3: C = |s| c + p (|s|^2 - 1)/(2 rho H~), phi =
+        arg A with |A| >= 1/sqrt 6 by S(M)); C and phi feel the spin (through |s| and k) as well
+        as the outer pair, so both kinds of pairs enter. With |dD| <= cD p^n (D here is the
+        O(p^n) remainder, not the p^12 D of note 183) the part of the rate of C, phi and I that
+        D gives is at most G p^n in time t, G a constant of the band (Cauchy-Schwarz over the
+        pairs); and dt/dtheta = R^2/(H (1 - Omega)) <= cT/p^3;
   * J1 (c) the part of the change of C (or phi, or I) over a circuit that D gives is q of
         `a_rate_of_at_most_m_moves_a_quantity_by_at_most_m_theta`, with theta from 0 to 2 pi;
         pn and pN are p^n and p^N, and n >= N + 3 with p <= 1 gives pn <= p^3 pN;
@@ -250,8 +252,8 @@ def the_remainder_moves_a_slow_quantity_by_p_to_the_n_over_a_circuit():
     """J1, the sizes. If D gives a slow quantity (C, phi or I) the rate f with |f| <= G pn in
     time t (pn = p^n), and dt/dtheta = s with 0 < s <= cT/p^3, then its rate in theta is at most
     m = G cT pn/p^3 in size; with pn <= p^3 pN (n >= N + 3, p <= 1) the move over a circuit,
-    at most 2 pi m (above), is at most 2 pi G cT pN. For C, G = 2 gC cD/rho comes from the
-    bracket factor p/rho, |dC| <= gC/p and |dD| <= cD pn (also checked here)."""
+    at most 2 pi m (above), is at most 2 pi G cT pN. The outer pairs alone (factor p/rho, sizes
+    gC/p and cD pn) give 2 gC cD/rho (checked here)."""
     p, rho, g, cd, ct = (unknown(n) for n in ("p", "rho", "gC", "cD", "cT"))
     big, pn, pN, tp = (unknown(n) for n in ("G", "pn", "pN", "2pi"))
     f, s, fc = unknown("f"), unknown("s"), unknown("fC")
