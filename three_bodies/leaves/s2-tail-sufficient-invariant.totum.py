@@ -8,6 +8,17 @@ Joins by reading, with no program checking them (listed again in the .md):
   J4. The Hill region lift: a path of shapes inside {U_s >= c} lifts to a path in the level (hand).
   J5. U on the collinear arc of the shape sphere has a mirror symmetry, so the gradient there is
       tangent to the arc (hand).
+  J6. (2026-12-18) b4-r-return-certificate-obstructions-w-torus-wall's
+      `an_a_posteriori_kam_theorem_for_the_flow_with_three_angles` states the step that
+      `a_posteriori_kam_for_three_degrees_of_freedom` names: an a posteriori KAM theorem for the
+      Hamiltonian flow with three angles (not note 9's map), with a Diophantine condition on the
+      frequency vector, non-degeneracy after Arnold's planetary change of variables, and checked
+      constants. The called sorry is that program's own.
+  J7. (2026-12-18) The same program's `the_prescribed_rational_point_lies_on_a_true_invariant_torus`
+      (the anchor: the given exact rational start lies on a true invariant torus, with the
+      Diophantine frequency of its KAM step) states what `a_rational_point_on_a_kam_torus` asks for
+      Q-torus (section 1 of the .md: a proved torus through one exact rational start). The anchor
+      for the given start gives the rational point by existence; its sorry is that program's own.
 Grids are exact rational arithmetic. They check an identity or an inequality at the listed points
 and are not a proof for all points unless the docstring says the identity is polynomial and cites it.
 No float is used. G = 1.
@@ -16,6 +27,9 @@ No float is used. G = 1.
 from fractions import Fraction as Q
 
 from totum import *
+
+# The program that owns the three-angle a posteriori KAM step and the rational anchor (J6, J7).
+_wall = use("b4-r-return-certificate-obstructions-w-torus-wall")
 
 
 @theorem
@@ -100,15 +114,18 @@ def no_strict_barrier_certifies_any_regular_start():
 @theorem
 def a_rational_point_on_a_kam_torus():
     """Does an invariant torus with Diophantine frequency of a three-body Hamiltonian away from collision
-    contain a point with rational coordinates, for rational masses and rational G? Not known here."""
-    return sorry("open: arithmetic of rational points on KAM tori; positive measure does not decide it")
+    contain a point with rational coordinates, for rational masses and rational G? Not known here.
+    Since 2026-12-18 a call to the anchor of the torus-wall leaf, which puts the given rational start
+    on a true torus (J7)."""
+    return _wall.the_prescribed_rational_point_lies_on_a_true_invariant_torus()
 
 
 @theorem
 def a_posteriori_kam_for_three_degrees_of_freedom():
     """The Figueras-Haro-Luque style theorem for the Hamiltonian flow with three angles (not the map of
-    note 9). Needs a checked inequality with explicit constants in that setting."""
-    return sorry("open: not in the repo; note 9 has only the one-dimensional map version")
+    note 9). Needs a checked inequality with explicit constants in that setting. Since 2026-12-18
+    a call to the program that owns the same step (J6)."""
+    return _wall.an_a_posteriori_kam_theorem_for_the_flow_with_three_angles()
 
 
 @theorem

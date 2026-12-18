@@ -27,6 +27,8 @@ question, or an invariant hypersurface, which is Herman's open question.
 | J3. Components of a sublevel set of an analytic function are path connected | **textbook, not read** (Lojasiewicz). Named `sorry`. |
 | J4. Lift of a path of shapes in the Hill region to a path in the level | **hand join,** sketched in section 3, step 6. |
 | J5. Mirror symmetry of the potential on the shape sphere | **hand join,** one line. |
+| J6. The three-angle a posteriori KAM step is the one of [`b4-r-return-certificate-obstructions-w-torus-wall`](b4-r-return-certificate-obstructions-w-torus-wall.md) | **read** (2026-12-18): its `an_a_posteriori_kam_theorem_for_the_flow_with_three_angles` states the flow form with a Diophantine `(gamma, tau)` in dimension 3, non-degeneracy after Arnold's change of variables and checked constants, which is section 5's first bullet. `a_posteriori_kam_for_three_degrees_of_freedom` calls it; the sorry is that program's own. |
+| J7. The rational point that Q-torus needs is the anchor of the same torus-wall leaf | **read** (2026-12-18): its `the_prescribed_rational_point_lies_on_a_true_invariant_torus` puts the given exact rational start on a true invariant torus, which is section 1's Q-torus point for one exact rational start and, by existence, the answer `a_rational_point_on_a_kam_torus` asks for. That theorem calls it; the sorry is that program's own. |
 
 No float run is used. The program holds exact arithmetic on grids, plus polynomial
 identities that are checked at the grid points and proved by expanding.
@@ -224,13 +226,14 @@ reduced one, for the planar problem). Two things must be shown, and neither is.
   with a Diophantine condition on a vector, a non-degeneracy condition on the frequency map
   (the Hessian of the averaged Hamiltonian in the actions), and the three-body problem has
   degeneracies (Arnold's planetary problem needs a change of variables to remove them;
-  not read). The program holds this as the `sorry`
-  `a_posteriori_kam_for_three_degrees_of_freedom`.
+  not read). The program's `a_posteriori_kam_for_three_degrees_of_freedom` holds this; since
+  2026-12-18 it calls the same step in the torus-wall leaf (J6), whose `sorry` it is.
 * **A rational point on such a torus.** Even if KAM gives tori filling a set T of positive
   measure, the rational points are countable and T is a closed set that may be disjoint from all of
   them. `LEAF_B.md` makes the same remark (T3: exceptional sets of zero measure can contain every
   rational point; here it is the other direction, an invariant set of measure zero that can miss
-  every rational point). The `sorry` `a_rational_point_on_a_kam_torus`. In a symmetric family
+  every rational point). The program's `a_rational_point_on_a_kam_torus`; since 2026-12-18 it
+  calls the torus-wall leaf's anchor for the given start (J7), whose `sorry` it is. In a symmetric family
   the point is exact by construction (the mirror, the half turn) and this is why `FAMILIES`
   can close those starts. For the 195 starts with no symmetry there is no known
   construction, and no argument that one cannot exist.
@@ -264,6 +267,7 @@ So (i), as written, asks for both missing things. It is not refuted.
 5. `no_local_maximum_of_the_potential_on_the_shape_sphere` (sorry J2, J5).
 6. `the_hill_component_of_any_start_reaches_a_vanishing_gap` (sorry J3, J4).
 7. `no_strict_barrier_certifies_any_regular_start` (sorry: assembly).
-8. `a_rational_point_on_a_kam_torus` (sorry, open).
-9. `a_posteriori_kam_for_three_degrees_of_freedom` (sorry, open).
+8. `a_rational_point_on_a_kam_torus` (open; a call to the torus-wall leaf's anchor, J7).
+9. `a_posteriori_kam_for_three_degrees_of_freedom` (open; a call to the torus-wall leaf's
+   `sorry`, J6).
 10. `the_floored_set_has_empty_interior_in_every_level` (sorry, open: Herman).

@@ -49,6 +49,19 @@ JOINS MADE BY READING (no program checks them; each is a named sorry or a read):
       Tower.sign is the sign of the real value", by induction on the level; a6's is
       Tarski-Seidenberg quantifier elimination over R with rational coefficients. Each keeps
       its own sorry in its own leaf.
+  J6. (2026-12-18) Two more copies are calls. a5*: a5-kepler-state-table's
+      `the_critical_speed_is_not_in_the_table` is the a5 step (v* of note 16 is a limit of the
+      flow, not shown algebraic, so it is P2's comparison and not a table entry; J2's a5
+      correction). Tail: the tail leaf's floor (its .md section 1) is NB(d,S1) and the M0
+      pair-spin floor |s| >= sigma_0 > 0, sigma_0 an explicit rational, at every near-encounter
+      on [t0, infinity); that leaf reduces the deciding of both to statement P (its section 7),
+      and the Tail branch emits NB_floor, spin_floor_sigma0 and statement_P (.md section 5).
+      b4-s2-tail-b4-analytic-total-s2-and-parent-assembly's `NB_the_floor_on_the_compact_tail`
+      states NB(d,S1) (all gaps >= d and R <= S1 for t >= t0), m0-tail-spin-floor's
+      `the_open_core` states the spin floor (a lower bound from exact data for the close pair's
+      spin at every near-encounter on [t0, infinity), with eps <= 0 there, which is more), and
+      b4-s2's `the_pivot_P_decides_the_rational_kind_O_question` states P. So the disjunct is
+      covered whether or not "statement P" is read as part of it.
 
 F is fluorine in totum, so Fraction is imported as Q. No float is used anywhere.
 """
@@ -59,10 +72,13 @@ from math import isqrt
 
 from totum import *
 
-# The component leaves whose open steps the assembly rests on (J2, J5).
+# The component leaves whose open steps the assembly rests on (J2, J5, J6).
 _a1 = use("a1-sqrt-independence")
 _a4 = use("a4-sign-tower")
 _a6 = use("a6-parametric-family-qe")
+_a5 = use("a5-kepler-state-table")
+_tail_nb = use("b4-s2-tail-b4-analytic-total-s2-and-parent-assembly")
+_tail_spin = use("m0-tail-spin-floor")
 
 # ---------------------------------------------------------------------------
 # Section 2. The a1-a7 primitives: the exact engine.
@@ -633,7 +649,8 @@ def the_bracket_never_lies_on_the_grid():
 
 @theorem
 def the_open_disjuncts_are_named():
-    """The five open disjuncts, each with the exact missing step (J1)."""
+    """The five open disjuncts, each with the exact missing step (J1). Four are named sorries here;
+    the Tail floor calls the leaves that state NB, sigma_0 and statement P (J6)."""
     return (
         sorry(
             "GMPS effective Theta*: the first non-effective constant C(i,j) of GMPS Prop 4.2, "
@@ -651,9 +668,11 @@ def the_open_disjuncts_are_named():
             "K transcendental boundary H-bd: a rational start on a KAM torus / invariant graph / "
             "stable manifold (tight-invariant leaf, section 10)"
         )
-        and sorry(
-            "Tail spin floor: NB(d,S1) and the all-time spin floor sigma_0 (tail leaf, statement P)"
-        )
+        # Tail spin floor: NB(d,S1) and the all-time spin floor sigma_0 (tail leaf, statement
+        # P). Since 2026-12-18 calls to the leaves that own NB, sigma_0 and P (J6).
+        and _tail_nb.NB_the_floor_on_the_compact_tail()
+        and _tail_spin.the_open_core()
+        and _tail_nb.the_pivot_P_decides_the_rational_kind_O_question()
     )
 
 
@@ -665,12 +684,14 @@ def the_component_stack_sorries_are_inherited_not_hidden():
     leaf that owns it (J5): a1's `sqrt_independence` (square roots of positive rationals with
     non-square ratios are Q-independent), a4's `the_decision_is_correct_for_every_tower` (the
     sign tower for every nested quadratic extension, by induction on the level) and a6's
-    `tarski_seidenberg` (quantifier elimination, unread source). a5* is still a copy here."""
+    `tarski_seidenberg` (quantifier elimination, unread source). Since 2026-12-18 a5* is a call
+    too: a5's `the_critical_speed_is_not_in_the_table` (v* is the P2 decider call, not a table
+    entry; J6)."""
     return (
         _a1.sqrt_independence()
         and _a4.the_decision_is_correct_for_every_tower()
         and _a6.tarski_seidenberg()
-        and sorry("a5*: the critical speed v* is the P2 decider call, not a table entry")
+        and _a5.the_critical_speed_is_not_in_the_table()
     )
 
 

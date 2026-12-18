@@ -242,3 +242,22 @@ A taylor-mvt feature retry (2026-12-14, totum `6f04e153`) changed nothing. The n
 for a polynomial in one unknown; the named sorry is the vector-valued Taylor remainder, so the
 feature cannot reach it. See `s1-tidal-force-and-potential-bounds-general.feature-retry.md` for
 the exact command output and the missing pieces.
+
+**Round 4 attempt (2026-12-18, totum 0.6.0), not finished; the two sorries stay.** A route for
+every theta, with no rotation read and no Taylor read: the e-trick in the plane of `Y` and `h`,
+with `h` on the first axis, `Y = (a, w)`, `h = (b - a, 0)`, `R^2 = a^2 + w^2`, `b - a <= theta R`,
+a direction `u = (c, d)` with `c^2 + d^2 <= 1`, and `g(t) = (c t + d w)/D^(3/2)`, `D = t^2 + w^2`.
+Then (A) is `taylor_bound(g, at=a, end=b, order=1, bound=6/((1-theta)R)^4)`, (B) the same at
+order 2 with `24/((1-theta)R)^5`, and `u = E/|E|` gives `|E|`. In this frame the derivative
+bounds are small sums of squares: `g'' = N/D^(7/2)` with
+`N = c(6t^3 - 9tw^2) + d(12t^2 w - 3w^3)` and `N^2 <= 36 (c^2+d^2) D^3`; `g''' = 3 N3/D^(9/2)`
+with the vector `(-8t^4 + 24t^2 w^2 - 3w^4, (-20t^3 + 15t w^2) w)` and `N3^2 <= 64 (c^2+d^2) D^4`.
+Shown as plain claims at a runner `x` in `[a, b]`: `R + a >= 0`, `D(x) >= ((1-theta)R)^2`,
+`N^2 <= 36 D^3` (unit `u`), `6 D sqrt(D) - N >= 0`, and the rate claim
+`6/((1-theta)R)^4 - g''(x) >= 0` from the last two (about 90 s). What blocks: an interval takes
+only claims in `using`, never a theorem, so each step must be found by the search at the runner;
+a whole `taylor_bound` with these helpers did not end in 500 s; and the link from the space
+remainder to the plane one (`|E|^2 = X^2 + W^2`, `a = Y.h/|h|`) and (B) are not written. The same
+sum of squares in `(Y, h)` coordinates (degree 18) fails in 26 s even with the exact hints: the
+search fills its 600 columns with squares of the goal's own monomials first. The scratch files
+are not kept.

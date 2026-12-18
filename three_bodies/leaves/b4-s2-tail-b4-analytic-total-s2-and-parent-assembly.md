@@ -57,6 +57,23 @@ Joins no program checks. Each is a `sorry` in the program unless it is a named e
 * **J-trichotomy.** `fact_what_is_left.what_goes_on_for_ever_is_one_of_three_kinds` (no `sorry`).
 * **J-finite.** The finite engine: a1-a7 (membership), t1 (sign verifier), a7 (validated enclosure
   convergence). Textbook steps held as named sorries there.
+* **J-F2.** (2026-12-18) The step `the_hit_or_positive_speed_escape_is_found` is node F2's claim
+  (under a hit, or a positive-speed escape, the search ends with that answer) plus a7's
+  convergence, which its text names. It calls what states them: node F2's two leaves, as
+  `node_f2` of `tree/node_d.totum.py` joins them (`the_motion_goes_on_for_ever_under_a_positive_floor`
+  of `b4-f-foundations-three-kinds-and-search-joins`; `the_floor_arithmetic_of_the_restart_model`
+  and `the_executed_search_is_the_checked_formula` of `f2-model-to-code`, whose one sorry is the
+  model-to-code reading and first-event reachability), and `validated_enclosure_converges` of
+  `a7-section-propagation` (VT's J1-J3). This relies on node F2's own join (its leaves are the
+  tests that `any_start` runs). No `use` cycle: none of these programs loads this one.
+* **J-A.** (2026-12-18) The step `the_field_sign_and_membership_are_decidable` (a1-a7, t1: the field
+  sign of E, the exact roots and rational/radical membership are decidable in finitely many exact
+  operations) calls what states it: node A's components as node_b's A leaves call them (a1's
+  `sqrt_independence`; a2's `a_nonzero_sum_halts_and_zero_returns_zero`; a3's three theorems; a4's
+  `the_decision_is_correct_for_every_tower`; a5's `the_critical_speed_is_not_in_the_table`; a6's
+  `tarski_seidenberg`) and t1's `sqrt_independence_for_zero_test`. a7's part, the finite engine,
+  is J-F2's. This relies on node A's own join (the components are the membership test) and on
+  the joins those leaves list. No `use` cycle: none of them loads this program.
 
 ## 1. Setting and the interface
 
@@ -258,7 +275,7 @@ uv run totum three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-asse
 uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.totum.py
 ```
 
-Results. The first: "not finished (22 assertions, 15 theorems; resting 10 on sorry, 6 on
+Results (before 2026-12-18). The first: "not finished (22 assertions, 15 theorems; resting 10 on sorry, 6 on
 assumptions)". The second lists the ten named `sorry`s: `a1_radical_sign_independence_and_t1_sign_verifier`,
 `F2_and_a7_finite_engine_convergence`, `f3_clearance_of_parabolic_orbits`,
 `B3_theorem_F_launch_admission`, `NB(d,S1)_the_floor_on_the_compact_tail`,
@@ -270,3 +287,9 @@ flip, and the Case II datum of A2. No float enters any check; no float run is us
 
 Not run (as instructed): full tests, ruff, and `--sorries` on `general_theorem.totum.py`. Nothing was
 committed; no other file was edited.
+
+Since 2026-12-18 (J-F2, J-A) `F2_and_a7_finite_engine_convergence` and
+`a1_radical_sign_independence_and_t1_sign_verifier` are no sorries of their own: `--sorries` lists
+f2-model-to-code's sorry, a7's convergence steps (VT's J1-J3) and the sorries of a1, a3, a4, a5
+and a6 at their owners instead, all already open in the tree. Loading node F2's leaf makes the check slow (about 155 s on totum
+0.6.0, against 0.3 s): `fact_the_motion_goes_on`, which a tree run loads once anyway.

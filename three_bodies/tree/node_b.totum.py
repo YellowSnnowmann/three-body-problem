@@ -169,12 +169,15 @@ def leaf_b4_a_admission_assembled_predicate():
     [b4-a-admission-assembled-predicate.md](../leaves/b4-a-admission-assembled-predicate.md).
     This calls `the_open_disjuncts_are_named`,
     `the_component_stack_sorries_are_inherited_not_hidden` of its program, which together rest on
-    the 6 named `sorry`s of the program and, since 2026-12-17, on the sorries of a1, a4 and a6
+    the 4 named `sorry`s of the program and, since 2026-12-17, on the sorries of a1, a4 and a6
     that it had copied: it now calls `sqrt_independence`, `the_decision_is_correct_for_every_tower`
-    and `tarski_seidenberg`.
+    and `tarski_seidenberg`. Since 2026-12-18 it also calls a5's
+    `the_critical_speed_is_not_in_the_table` (a5*) and, for the Tail disjunct, the NB floor and
+    statement P of b4-s2-tail-b4-analytic-total-s2-and-parent-assembly and the open core of
+    m0-tail-spin-floor.
 
     Joined by reading: that the called theorems state what A takes from this leaf, and the
-    program's J5 (the three called theorems state the three steps that were copies).
+    program's J5 and J6 (the called theorems state the steps that were copies).
     """
     return (
         _b4_a_admission_ap.the_open_disjuncts_are_named()
@@ -546,9 +549,12 @@ def leaf_s2_tail_sufficient_invariant():
     `no_strict_barrier_certifies_any_regular_start`, `a_rational_point_on_a_kam_torus`,
     `a_posteriori_kam_for_three_degrees_of_freedom`,
     `the_floored_set_has_empty_interior_in_every_level` of its program, which together rest on
-    all 7 named `sorry`s that the program lists.
+    the 5 named `sorry`s of the program and, since 2026-12-18, on two of
+    b4-r-return-certificate-obstructions-w-torus-wall (its three-angle a posteriori KAM step and
+    its rational anchor), which the KAM and rational-point theorems now call.
 
-    Joined by reading: that the called theorems state what S2 takes from this leaf.
+    Joined by reading: that the called theorems state what S2 takes from this leaf, and the
+    program's J6 and J7 (the torus-wall theorems state those two steps).
     """
     return (
         _s2_tail_sufficient_i.a_set_that_is_closed_forward_invariant_and_has_a_strict_barrier_is_invariant_both_ways()
@@ -568,9 +574,13 @@ def leaf_b4_s2_tail_b4_analytic_total_s2_and_parent_assembly():
     Leaf of S2, the S2 decision and its assembly. Proof:
     [b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md](../leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md).
     This calls `the_parent_implication_over_the_stated_premises` of its program, which together
-    rest on all 9 named `sorry`s that the program lists.
+    rest on the 7 named `sorry`s of the program and, since 2026-12-18, on what two of its steps
+    call: the hit-or-escape step calls node F2's two leaves (f2-model-to-code's sorry) and a7's
+    `validated_enclosure_converges`; the field-sign step calls node A's components a1 to a6 and
+    t1's zero test.
 
-    Joined by reading: that the called theorems state what S2 takes from this leaf.
+    Joined by reading: that the called theorems state what S2 takes from this leaf, and the
+    program's J-F2 and J-A (those calls state the two steps).
     """
     return _b4_s2_tail_batsapa.the_parent_implication_over_the_stated_premises()
 

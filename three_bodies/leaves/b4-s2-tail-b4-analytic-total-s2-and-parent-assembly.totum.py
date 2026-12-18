@@ -17,6 +17,14 @@ decisions (a1-a7, t1), the launch-admission reduction (B3 Theorem F, joins J1-J9
 convergence (a7), the NB certificate (open), the pair identity ID (open), the kind-O classification
 Q_II (open), C3*, and the pivot P. Joins made by reading are listed at the top of the .md file.
 
+Since 2026-12-18 the hit-or-escape step calls the theorems that own it (join J-F2 of the .md):
+node F2's two leaves, b4-f-foundations-three-kinds-and-search-joins (the motion goes on under a
+floor) and f2-model-to-code (its restart arithmetic and its one sorry, that the executed HIT/ESC
+search is the checked formula), and a7-section-propagation's `validated_enclosure_converges`.
+The field-sign and membership step calls node A's components a1 to a6 (the theorems node_b's A
+leaves call) and t1's zero test (join J-A of the .md); a7, which the docstring also names, is the
+finite engine of the hit-or-escape step.
+
 Run:
     uv run totum three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.totum.py
     uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.totum.py
@@ -25,6 +33,20 @@ Run:
 from fractions import Fraction as Q  # F is fluorine in totum
 
 from totum import *
+
+# The owners of the hit-or-escape step (J-F2 of the .md): node F2's two leaves and a7.
+_f2_kinds = use("b4-f-foundations-three-kinds-and-search-joins")
+_f2_code = use("f2-model-to-code")
+_a7 = use("a7-section-propagation")
+# The owners of the field-sign and membership step (J-A of the .md): node A's components a1 to
+# a6, as node_b's A leaves call them, and t1's zero test.
+_a1 = use("a1-sqrt-independence")
+_a2 = use("a2-radical-sign-sound")
+_a3 = use("a3-multiquad-reduction")
+_a4 = use("a4-sign-tower")
+_a5 = use("a5-kepler-state-table")
+_a6 = use("a6-parametric-family-qe")
+_t1 = use("t1-sign-and-equality-verifier")
 
 
 def euler_quintic(x, m1, m2, m3):
@@ -161,16 +183,39 @@ def the_kind_O_pinch_constants_hold_without_a_gate():
 def the_field_sign_and_membership_are_decidable():
     """a1-a7, t1: the field sign of E, the exact roots, and rational/radical membership are decidable
     in finitely many exact operations. Textbook (Tarski-Seidenberg, a6) and a5 (Kepler table) are
-    named sorries there. Not re-proved here."""
-    return sorry("a1_radical_sign_independence_and_t1_sign_verifier: decidable exact membership")
+    named sorries there. Not re-proved here.
+
+    Until 2026-12-18 the sorry "a1_radical_sign_independence_and_t1_sign_verifier: decidable exact
+    membership". Now the calls that state it (J-A of the .md): a1 to a6 as node A's leaves call
+    them, and t1's zero test. a7's part is the finite engine of
+    `the_hit_or_positive_speed_escape_is_found`."""
+    return (
+        _a1.sqrt_independence()
+        and _a2.a_nonzero_sum_halts_and_zero_returns_zero()
+        and _a3.every_polynomial_in_inverse_distances_lies_in_the_span()
+        and _a3.the_d_form_product_is_a_ring_product_for_every_class_set()
+        and _a3.sqrt_independence_needed_for_zero_test()
+        and _a4.the_decision_is_correct_for_every_tower()
+        and _a5.the_critical_speed_is_not_in_the_table()
+        and _a6.tarski_seidenberg()
+        and _t1.sqrt_independence_for_zero_test()
+    )
 
 
 @theorem
 def the_hit_or_positive_speed_escape_is_found():
     """F2, and the finite engine convergence: a gap < d is found in finite time once the step is below
-    its margin; a positive-speed escape is found by F2. Rests on a7 (validated enclosure convergence),
-    a named sorry."""
-    return sorry("F2_and_a7_finite_engine_convergence: a hit or a positive-speed escape is found")
+    its margin; a positive-speed escape is found by F2. Rests on a7 (validated enclosure convergence).
+
+    Until 2026-12-18 the sorry "F2_and_a7_finite_engine_convergence: a hit or a positive-speed
+    escape is found". Now the calls that state it (J-F2 of the .md): node F2's claim is what its
+    two leaves give (node_d's `node_f2`), and a7's convergence is the finite engine's."""
+    return (
+        _f2_kinds.the_motion_goes_on_for_ever_under_a_positive_floor()
+        and _f2_code.the_floor_arithmetic_of_the_restart_model()
+        and _f2_code.the_executed_search_is_the_checked_formula()
+        and _a7.validated_enclosure_converges()
+    )
 
 
 @theorem
