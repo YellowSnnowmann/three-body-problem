@@ -6,16 +6,23 @@ hypotheses. One part of the task statement is corrected (Section 5).
 
 ## Joins made by reading, and sources
 
-- J1. Hand join. The size of the orbit at a rational time is a computable real,
+- J1. The size of the orbit at a rational time is a computable real,
   uniformly in the start, for starts in X. Standard for an analytic field on
-  its interval of existence; X promises that interval is all of t >= 0. Not
-  proved here. In the `.totum.py` it is the sorry `flow_computable_on_X`.
-- J2. Hand join. Note 5, section 4, claim in the proof of Theorem 6: for E < 0,
-  one body escapes iff there are a pair and a T with r <= a and R >= b for all
-  t >= T. Used only for "P is Sigma_2". Sorry `escape_two_quantifiers`. I read
-  the argument. I did not re-derive its constants.
-- J3. Hypothesis. The Chazy trichotomy: X is the disjoint union of B, P, O.
-  Sorry `chazy_trichotomy_on_X`. Taken from the task. Not proved here.
+  its interval of existence; X promises that interval is all of t >= 0. In the
+  `.totum.py` it is `flow_computable_on_X`. Since 2026-12-17 it calls T2's
+  validated Taylor integration (Theorems 1 and 2 of
+  t2-finite-checkability-of-witnesses) and rests on their three named sorries,
+  open under T2. The search on top of them is the join J1-T2 (section 9).
+- J2. Note 5, section 4, claim in the proof of Theorem 6: for a start in X
+  (E < 0, no hit; note 5's form for every motion is not claimed), one body
+  escapes iff there are a pair and a T with r <= a and R >= b for all t >= T.
+  Used only for "P is Sigma_2". `escape_two_quantifiers`. Since 2026-12-17 it
+  is re-derived, with constants, from the checked far-body theorems of
+  `fact_what_is_left`; the case argument is the join J2-W (section 9).
+- J3. The Chazy trichotomy: X is the disjoint union of B, P, O.
+  `chazy_trichotomy_on_X`. Since 2026-12-17 it calls the classification of
+  `fact_what_is_left` (no sorry) and an order check of disjointness; the match
+  of the kinds is the join J3-W (section 9).
 - J4. That the prefix strings in the `.totum.py` match the definitions in
   Section 3 is read, not machine-checked.
 - Sources. notes/5-is-there-a-method-for-every-start.md: section 4 read (table
@@ -215,9 +222,10 @@ That gain is already counted in Section 3.
 
 ## 7. Remaining obligations (smaller statements)
 
-- J1: uniform computability of size(x,t) on X, from validated integration.
-- J2: re-derive the two-quantifier escape test of note 5, with constants.
-- J3: Chazy trichotomy for E < 0 and no positive-speed escape.
+- J1: the three textbook steps of T2's validated integration that it calls
+  (Taylor recurrence, Picard inclusion, widths that tend to 0). Open under T2; since
+  2026-12-18 t2's Picard inclusion calls p1-certified-prefix's validated step (t2's J-P1).
+- J2, J3: none left as a sorry; the joins of section 9 are to be checked.
 - (Open, not part of this lemma) Whether any of B, P, O is Sigma_2-hard on
   rational starts.
 
@@ -229,3 +237,65 @@ not a partial result toward T3: it is a result about a different problem
 (semi-decision of a dense subset). A certificate scheme that is complete on
 B but sound only on part of X is not enough either: soundness is needed so
 that the dovetail does not output a wrong kind.
+
+## 9. The three inputs J1, J2, J3, wired (2026-12-17)
+
+`--sorries` on the program (totum 0.6.0) lists three steps, all reached through
+t2-finite-checkability-of-witnesses and all open in the tree:
+`taylor_recurrence_is_the_derivative_of_the_flow`,
+`picard_inclusion_gives_existence_and_containment` and
+`validated_chains_exist_with_width_tending_to_zero`. Since 2026-12-18 the second
+calls `validated_step_existence_and_inclusion` of p1-certified-prefix (t2's
+J-P1), so that step is listed at p1's line 114. The program has no sorry
+of its own. Joins by reading:
+
+**J1-T2 (the search).** Fix x in X, a rational t >= 0 and n. List the witness
+chains of t2 section 1 (rational boxes, steps, orders) in a fixed order, and run
+t2's verifier on each: it is a finite sequence of rational operations, so it
+halts. Stop at the first accepted chain from a start box that contains the
+lifted start (t2 section 2, "the start box": an exact test for s_ij) with steps
+that add up to t, whose last box gives the size within 2^-n (the size is the
+largest of the gaps |q_ij|, a polynomial bound on a box, so a narrow box gives a
+narrow size). It halts: X gives the motion on [0, t] with every gap at least the
+hit distance d > 0, which is the hypothesis of t2's Theorem 2, so accepted
+chains of every width exist. Its answer is right: an accepted chain holds the
+true motion (t2's Theorem 1). The procedure is the same for every start, so the
+size is a computable real uniformly in x.
+
+**J2-W (the escape test, with constants).** The start is in X, as everywhere in
+this lemma (section 3 uses J2 only for "P is Sigma_2 rel X"): E < 0 and no hit,
+so every gap stays at least the hit distance d > 0, which the spin bound below
+uses. Note 5 states the test for every global motion; that wider form is not
+used here and is not claimed. Let rho0 = G (m1 m2 + m1 m3 + m2 m3)
+/ |E|, rho = 2 rho0, K = G M, jm^2 the largest over the three pairs of the
+far-body spin bound (2 L^2 + 4 mu_ij rho^2 T bar) / mu_k^2, C = 6 K rho + jm^2,
+S1 = max(8 rho, 2 C / K), a = 2 rho0 and b = max(S1, 20 rho0) + 2 rho0. All are
+numbers of the start (rational for a rational start), and a is note 5's a with
+e = |E| / 2. Escape means the size tends to infinity (note 5).
+- Only if. The size passes b + rho for good at some T. From then on the near
+  pair is one pair, within 2 rho0 = a (`far_body_cannot_change`), and the far
+  body's R is within rho of the size (`with_a_great_size_the_other_two_are_far`),
+  so R >= b for all t >= T.
+- If. Let r_ij <= a and R_k >= b for all t >= T. Then the size is at least
+  b - rho >= 20 rho0, so k is the far body. R_k > S1, so R'' < 0 there
+  (`the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`, with the
+  spin and pull bounds). If R' < 0 at some t1 >= T, R comes down to S1 or below
+  (`a_far_body_that_has_turned_back_comes_below_S1`), against R >= b > S1. So
+  R' >= 0 for all t >= T, and R passes every bound B, or R' < 0 would come
+  (`a_far_body_in_a_bounded_stretch_turns_back`). So R and the size tend to
+  infinity.
+
+**J3-W (the kinds).** `fact_what_is_left` works in X's setting: E < 0, no two
+bodies within the hit distance d > 0, nobody leaves with speed to spare. Its
+`the_three_kinds_below_zero` puts every such start in kind 1 (within some size
+for ever: B), kind 2 (one body leaves, its speed tends to 0, the same body from
+some time on, the other two within 2 rho0; its R only rises and passes every
+bound, so the size tends to infinity: P) or kind 3 (out beyond every size and
+back below one, again and again: O). Disjointness is the order check
+`the_three_kinds_by_size_are_disjoint_and_cover` (liminf <= limsup). So X is
+the disjoint union of B, P and O, with P in the dynamic sense of the Remark of
+section 1.
+
+Sources read for this section: `fact_what_is_left.totum.py` (the docstrings and
+bodies of the theorems called), t2-finite-checkability-of-witnesses.md
+sections 1 and 2.

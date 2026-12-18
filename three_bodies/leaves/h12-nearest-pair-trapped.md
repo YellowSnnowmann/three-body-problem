@@ -3,8 +3,11 @@
 Status: **proved, except one named step** (the lower bound for the inner
 energy, part (b) of the statement). Everything else is shown below, up to the
 joins listed next. Scalar steps are in
-[the program](h12-nearest-pair-trapped.totum.py). It runs, and
-`--sorries` lists exactly one gap, `inner_energy_floor_from_the_safe_prefix`.
+[the program](h12-nearest-pair-trapped.totum.py). Since 2026-12-17 part (b)
+rests on note 89 (3) as read in leaves h14 and h311 (h311's named sorry J1,
+called through h14's `j1_note_89_3_is_read`) and on four checked scalar
+steps; see "Part (b)" below. So `--sorries` lists that one shared gap and
+none of this program.
 
 ## Joins by reading, and sources
 
@@ -27,6 +30,9 @@ Joins that nothing here checks:
   [note 184](../notes/184-b-polar-band.md), not proved here.
 * **J4. Part (b) only.** Note 89 (3), in the form quoted by note 95 section 2:
   a(1−|b|) ≥ 1 − O(R⁻³) while the floor holds over a full inner revolution.
+  Since 2026-12-17 this is h311's J1, also h14's (note 89 (3) read in full
+  there), in the form a(1−e) ≥ 1 − 2512γa⁴/R³ on a window of 7 axis units,
+  given hypothesis (1) of note 89 at D = R/(2a).
 
 Sources. I read the notes 95, 101, 183 and 184 (the sections that state
 H = √K/p + O(1), I = 1 + O(p²) and "pair 12 remains closest"). **Note 89 was
@@ -42,7 +48,7 @@ the proposed bound in note 184, nothing else:
 * at t = 0: pair 12 closest, all gaps ≥ 1, 0 < p < p₀,
   |E + 1/2| ≤ η p², −ρB ≥ b₀ p²;
 * a safe prefix [0,T] in the sense of J3, with T ≥ τ₁ for a constant τ₁
-  (say τ₁ = 20, a few inner periods). A shorter prefix is trivial for H, since
+  (τ₁ = 40 since 2026-12-17, see Part (b)). A shorter prefix is trivial for H, since
   speeds are bounded and the start has R ≤ ρK/(b₀p²).
 
 Only E ≤ −1/4 (and, for (b), |E + 1/2| ≤ ηp²) is used from the energy
@@ -180,8 +186,20 @@ So the exact statement to be shown is:
 > **(b′)** In the setting above, for every t in [0,T] with T ≥ τ₁:
 > ε(t) ≥ −1/2 − C p².
 
-It is carried in the program by the sorry
-`inner_energy_floor_from_the_safe_prefix`. It is smaller than the original
+It was carried in the program by the sorry
+`inner_energy_floor_from_the_safe_prefix`. Since 2026-12-17 that theorem
+calls h311's J1 through h14 (note 89 (3), read in full in h14 and h311) and
+checks the rest. At each time t of a prefix of length T >= tau1 = 40: the window of 7
+axis units is at most 7·2^(3/2) < 20 physical units (a ≤ 2 by (ii)), so it
+fits on one side of t (h14's `the_window_of_seven_axis_units_fits_on_one_side`).
+Hypothesis (1) of note 89 holds at D = R'/2 with R' = R/a ≥ c₁/(4p), c ≤ 1
+and |w'| ≤ √2 |V| ≤ 2√2 V₀ (step 1) once p is small (`note_89_condition_1_holds_far_out` gives
+the three explicit inequalities). So a(1−e) ≥ 1 − θ with θ = 2512γa⁴/R³,
+and θ c₁³ ≤ 321536 γ p³ (`the_tidal_term_is_order_p_cubed`). Then
+ε = −1/(2a) ≥ −1/2 − θ (`the_periapsis_floor_gives_the_energy_floor`), so
+C = 321536γ/c₁³ for p ≤ 1. R ≥ c₁/p is enough for note 89 (3): its
+hypothesis (1) asks only that R/a be large, not R ≥ c/p². The names and
+this instantiation are read (program docstring, items 5 to 7). It is smaller than the original
 claim. It gives I = 1 + O(p²) as in note 183 (which uses I = 1 + O(p²) in
 section 1, with no proof either). It is where
 a new proof of the type of note 89 is needed, now with R ≥ c₁/p only (the lemma
@@ -209,13 +227,13 @@ used for parts (i) and (ii). Only (b) needs the floor over a revolution.
 ## What is open or hand
 
 * J1 to J4 above (read, not checked).
-* (b′), the sorry.
+* (b′): since 2026-12-17 reduced to J4, that is h311's J1 (see "Part (b)").
 * The existence of long safe prefixes: NOHIT.
 * The lemma does not give a bound on R from above. That is H5, not this leaf.
 
 ## Checks run
 
 `uv run totum three_bodies/leaves/h12-nearest-pair-trapped.totum.py` reports
-"not finished (9 theorems; resting 2 on sorry, 8 on assumptions)". The
-assumptions are the `with given` blocks. `--sorries` lists one gap. The full
-suite and ruff were not run, by instruction.
+"not finished (12 theorems; resting 2 on sorry, 12 on assumptions)" (totum
+0.6.0, 2026-12-17). The assumptions are the `with given` blocks. `--sorries`
+lists one gap, h311's J1. The full suite was not run, by instruction.

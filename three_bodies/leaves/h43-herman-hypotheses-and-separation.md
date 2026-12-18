@@ -40,7 +40,28 @@ shown, by hand or by the totum file. The joins are listed next.
   J3: the re-rotation angle has no winding on a longitude loop).
 - **T.** Textbook topology: smooth approximation of a Jordan curve;
   the annulus between two disjoint essential curves; Stokes; the
-  contraction mapping for the cylinder map.
+  contraction mapping for the cylinder map. Since 2026-12-17 the first
+  three are the named sorries of leaf
+  [h42-area-density-and-crossing](h42-area-density-and-crossing.md),
+  which the program calls (W1, W2).
+- **W1.** h42's smoothing (its section 6) is stated for a Jordan curve in
+  T x [-1, 1] of nonzero class and each eta-neighbourhood, 0 < eta < 1/4.
+  Our C lies in |r| <= 1, and a curve within eta <= e of C is within e. A
+  loop of the cylinder is essential exactly when its class in H_1 = Z is
+  not 0 (pi_1 = Z is abelian). A curve elsewhere is carried into
+  T x [-1, 1] by (lambda, r) -> (lambda, r/R), R >= max |r| on C, which
+  keeps smoothness, simplicity, the class and open neighbourhoods.
+- **W2.** The cylinder T x R is an open annulus. h42's annulus has the
+  boundary chain +-(g - d) for two curves of one nonzero class (its
+  section 5, step 2): here C' and F(C'), both oriented by growing theta.
+  h42's Stokes step holds on any compact annulus of the graph M for the
+  smooth one-form theta = alpha restricted to M, which is our alpha. Only
+  that identity is taken from it; the zero and the sign are steps 4 to 6
+  of section 3 (e), on E and A.
+- **B1.** A map of R^2 that is one to one with a Lipschitz inverse, onto,
+  continuous, and commutes with x -> x + e1 gives a homeomorphism of the
+  cylinder T x R = R^2 / (x ~ x + e1). Used to put together the split of
+  the contraction step (section 5, proof of (i)).
 
 ## 1. The theorem, stated exactly
 
@@ -249,7 +270,11 @@ and let f = f_h be the extended base map. The statement is this.
 bounded function b, periodic in lambda, with derivative of norm less than
 one (the Lipschitz constant k < 1). Then for a given y the map x -> y - b(x)
 is a contraction of R^2, so id + b is a bijection with Lipschitz inverse
-(Banach; textbook, the sorry `a_contraction_displacement_gives_an_invertible_map`).
+(Banach; textbook, `a_contraction_displacement_gives_an_invertible_map`. Since
+2026-12-17 the program shows that id + b is one to one with inverse Lipschitz
+constant 1/(1 - k) and commutes with lambda -> lambda + 1; that each point has a
+preimage is the narrower sorry `each_point_has_a_preimage_by_the_banach_fixed_point`;
+join B1 of the program puts them together).
 It commutes with lambda -> lambda + 1, so descends to a homeomorphism
 of Z. Moreover |b| <= B in the T component, for some B. Then T > c implies
 T o f > c - B, and T < c implies T o f < c + B (program:
@@ -334,13 +359,20 @@ Run:
     uv run totum --sorries three_bodies/leaves/h43-herman-hypotheses-and-separation.totum.py
 
 The first reports no false claim (it ends "not finished", because of the
-sorries). The second lists four sorries (the summary line says "5 on sorry": those four
-plus the aggregate theorem that depends on them):
+sorries). The second lists five sorries (the summary line says "6 on sorry": the
+theorems of this program that rest on them):
 
-1. the contraction mapping step (textbook);
-2. smooth approximation of an essential Jordan curve (textbook);
-3. the annulus between two disjoint essential curves, and Stokes (textbook);
+1. the fixed point of a contraction of R^2 (Banach, textbook): the onto half of
+   the contraction mapping step, split on 2026-12-17 (one to one, the Lipschitz
+   inverse and the turn are shown);
+2. smooth approximation of an essential Jordan curve (textbook): since
+   2026-12-17 this is h42-area-density-and-crossing's sorry at its line 114 (W1);
+3. the annulus between two disjoint essential curves, and Stokes (textbook):
+   h42's sorries at its lines 100 and 106 (W2);
 4. **Herman's theorem itself** (S), proof not read.
+
+Items 2 and 3 were sorries of this program until 2026-12-17. They were
+the same textbook steps as h42's, so the program now calls h42's.
 
 Joins that are not sorries in the file but are in the list at the top:
 N1 to N4, A and E (the dynamical parts), each read in note 184 or h42, none

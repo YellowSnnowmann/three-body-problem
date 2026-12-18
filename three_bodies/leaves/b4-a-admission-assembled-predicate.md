@@ -300,10 +300,25 @@ reduction on coverage; it is not, and cannot honestly be made, `strict_closed`.
 - **K transcendental boundary H-bd.** A rational start on a KAM torus / invariant graph / stable
   manifold (tight-invariant leaf, section 10).
 - **Tail spin floor.** `NB(d, S1)` and the all-time spin floor `sigma_0` (tail leaf, statement P).
+  Since 2026-12-18 this is no copy: it calls the leaves that own it (join J6 of the program),
+  `NB_the_floor_on_the_compact_tail` of
+  [`b4-s2-tail-b4-analytic-total-s2-and-parent-assembly`](b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md)
+  (all gaps `>= d` and `R <= S1` for `t >= t0`), `the_open_core` of
+  [`m0-tail-spin-floor`](m0-tail-spin-floor.md) (a floor from exact data for the close pair's
+  spin at every near-encounter on `[t0, infinity)`), and statement P of the same b4-s2 leaf
+  (`the_pivot_P_decides_the_rational_kind_O_question`). The tail leaf's section 1 defines
+  `sigma_0` as that M0 floor and its section 7 reduces the deciding to statement P; the Tail
+  branch emits all three (Section 5), so the call covers the disjunct on either reading.
 
 **Inherited component `sorry`s (one theorem, `the_component_stack_sorries_are_inherited_not_hidden`):**
 a1 (radical independence), a4 (the tower induction), a6 (Tarski-Seidenberg), and the `v*` call
-(a5/kepler-total-table). Each is owned by its own leaf; none is hidden.
+(a5/kepler-total-table). Each is owned by its own leaf; none is hidden. Since 2026-12-17 the
+first three are no copies: the theorem calls a1's `sqrt_independence`, a4's
+`the_decision_is_correct_for_every_tower` and a6's `tarski_seidenberg` (join J5 of the program:
+each states the step it replaces), so `--sorries` lists their sorries at their own places. Since
+2026-12-18 the `v*` call is a call too: a5's `the_critical_speed_is_not_in_the_table` (join J6:
+`v*` is a limit of the flow, so it is P2's comparison and not a table entry, which is J2's a5
+correction).
 
 **Refuted raw statements, excluded as premises** (corrected forms used,
 `the_refuted_raw_statements_are_excluded`): `s1` `d <= 2a` (true: `d <= a`); the re-entry loss
@@ -325,7 +340,7 @@ downstream row; definedness coverage (6a) and the refutation of acceptance cover
 `Pi-1`), so the "assemble all seven as terms" reading of r8 is only met for the four effective
 families; the lemma's literal coverage conjunct of `D` by the seven admission families (Section 6,
 "Remaining gap": false under acceptance, vacuous under definedness); the five open disjuncts and the
-four inherited component `sorry`s; the identity theorem and the union-of-interiors facts of Section 6
+four inherited component `sorry`s (since 2026-12-18 the Tail disjunct and a5* call their owners); the identity theorem and the union-of-interiors facts of Section 6
 are hand joins (J-an), not machine-checked; every component lemma of the seven leaves that is itself
 conditional or open; a6's family-form hypothesis (whether a proposed certificate *has* the form
 "exists c. phi(x, c)" is a6's own gap). The term check is over `BRANCH_BATTERY`, which reaches every
@@ -345,6 +360,11 @@ Results, recorded exactly:
   `GENERIC: {... all reject/open ...} in D: True route None`;
   `coverage: definedness holds True | acceptance fails True`.
 - `--sorries` → the five open disjuncts of Section 7 plus the four inherited component `sorry`s.
+  Since 2026-12-18 (totum 0.6.0, 167 s, most of it loading node F2's leaf through b4-s2):
+  `not finished (15 theorems; resting 2 on sorry)`, with
+  four places of its own (GMPS, Floored, F3, K) and, at their owners, a1:95, a4:233, a5:287,
+  a6:69, b4-s2-tail-b4-analytic-total-s2-and-parent-assembly (its NB floor and statement P)
+  and m0-tail-spin-floor's `the_open_core`.
 - `uv run ruff check` and `uv run ruff format --check`: clean.
 
 No float run is used. No file outside the two owned files was edited; the superseded r8 leaves are

@@ -12,11 +12,18 @@ section 6), not here.
 
 Checked: the scalar steps, and the duration of a traverse from a bound on the
 rate (by `lasts`, which takes the rate bound as `throughout`). The selection of
-the first and last endpoint times is a `sorry`; it is proved by hand in
-section 3 of the markdown.
+the first and last endpoint times is proved by hand in section 3 of the
+markdown. Since 2026-12-17 it is not a sorry of its own: it calls Claim T of
+h5-graph-crossing-contradiction (`a_traverse_with_t_between_2d_and_5d_exists_if_t_turns_below_2d`),
+a named sorry there. Claim T is the same lemma for any continuous function on an interval
+(its proof uses only continuity), with t(s0) >= 5d in place of g(0) > u, so it asks less.
+Read: apply it to t = g - c with d = (u - l)/3 > 0 and c = l - 2d, so that t >= 5d is g >= u,
+t <= 2d is g <= l, and 2d < t < 5d is l < g < u; s0 = 0 and s1 = S.
 """
 
 from totum import *
+
+_h5_graph = use("h5-graph-crossing-contradiction")
 
 rho, K = unknown("rho"), unknown("K")
 d, b0 = unknown("d"), unknown("b0")
@@ -209,9 +216,7 @@ def traverse_exists_from_intermediate_values():
     g(t1) = u, g(t2) = l and l < g < u on (t1, t2).
 
     t2 = least element of {g <= l}, t1 = greatest element of {g >= u} in [0,t2].
+    Leaf h313 calls this for its `intermediate_value_selection_of_endpoints`, the same lemma.
+    It is Claim T of leaf h5-graph-crossing-contradiction, shifted (top of the program).
     """
-    return sorry(
-        "least and greatest elements of closed bounded sets of reals (completeness), "
-        "for the first time g <= l and the last earlier time g >= u; proved by hand "
-        "in h15 section 3"
-    )
+    return _h5_graph.a_traverse_with_t_between_2d_and_5d_exists_if_t_turns_below_2d()

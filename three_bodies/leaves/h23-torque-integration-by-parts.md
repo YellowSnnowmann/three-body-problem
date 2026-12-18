@@ -21,9 +21,11 @@ are closed here, given the inputs of leaves H21 and H22:
   bookkeeping by hand, in full.
 
 What is left is the list R1, R2 below. These are inputs from H21 and
-H22, not steps of H23. In the program they are one named `sorry`. The
-bookkeeping of section 3 is a second `sorry`, because no program
-checks it. It is written out in full below.
+H22, not steps of H23. In the program they were one named `sorry`; since
+2026-12-18 the program calls the theorems that state them and checks
+the rest (R1', R2' below), except |s| along a circuit, a narrower
+sorry. The bookkeeping of section 3 is a `sorry`,
+because no program checks it. It is written out in full below.
 
 ## Joins made by reading (no program checks these)
 
@@ -36,6 +38,28 @@ checks it. It is written out in full below.
   c = sigma p + O(p^2). The noncircular, octupole and hexadecapole
   parts of the force are of relative order p^4 or less. They are the
   H24 terms, not part of (3). The force along m moves m by O(p^5).
+- **R1', R2' (2026-12-18, read).** (a) The normal form is h22-spin's J1
+  (H21): I is a first integral of the truncated form and moves by at
+  most C p^N per circuit ([h332](h332-section-rates.md)'s J1 at I), |L|
+  is kept by every generator, L = s + rho h is note 95's definition.
+  (b) |s|^2 = I^2 (1 - |b|^2) at both ends of a circuit, |b| <= M p^2 on
+  the band, b moves by at most v = 2 pi a0 B p^5 per circuit (rows (2) of
+  [h22-inner-averaged-rates](h22-inner-averaged-rates.md), conditional
+  on its remainders: |D0 u| <= B on the band), I by w = C p^N; then
+  |S1 - S0| <= 3 w + (9/2) M p^2 v = O(p^7) (checked in three steps);
+  that is between sections, and |s| along a circuit is the narrower
+  sorry.
+  (c) a^2, (pH/sqrt K)^4, 1/(p^2 Q): h22-spin's checked J2; q^2 = p^2 Q,
+  |s|, l^2 and C/(rho H) = O(p^2): checked here, in h332 and in h23-drift.
+  (d) c = sigma p + O(p^2) is h22-spin's J5. (e) The noncircular,
+  octupole and hexadecapole parts are relative p^4 (h22-spin's J3) and
+  are the three terms of [h24-slow](h24-slow-row-correction-terms.md)
+  (its Phi_2, Phi_3, Phi_4), with its completeness sorry; the
+  out-of-plane part (the force along m, relative size |c|: h23-drift's
+  tilt step) has no torque about m, so it enters (3) only through l^2,
+  which (3) keeps, and it turns m at O(c p^4) = O(p^5) (h22-spin
+  section 4: L fixed and the checked components of k x N), as section
+  3, step 5 uses. All the called sorries are listed by the tree already.
 - **R3. Calculus rules used to set up the identities.** The product
   and chain rules. d/dr_i (r.r)^(-1/2) = -r_i (r.r)^(-3/2). The time
   change d/dtheta = (R^2/H) d/dt / (1 - Omega), with dchi/dt = H/R^2.
@@ -257,7 +281,10 @@ arithmetic only. The H24 terms themselves are not checked here.
 ## 5. What is left
 
 `uv run totum` reports: not finished, 22 theorems, 1 resting on
-sorry. `--sorries` lists two gaps, both in `h23_torque_value`:
+sorry. `--sorries` lists two gaps, both in `h23_torque_value` (since
+2026-12-18: 28 theorems; R1, R2 are called, see R1', R2', so its gaps
+of their own are R4 and R1 narrowed to |s| along a circuit, and the
+list adds the sorries the calls rest on):
 
 1. **R1, R2.** These are the inputs from the normal form and the band
    (leaves H21 and H22). The H22 leaf is itself proved-conditional on

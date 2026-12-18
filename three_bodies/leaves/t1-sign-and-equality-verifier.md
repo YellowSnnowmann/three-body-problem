@@ -8,12 +8,26 @@ Program: `t1-sign-and-equality-verifier.totum.py`.
 Joins made by reading (no program checks them):
 
 * J1. The Python in the chem file is the algorithm of section 4. Read, not checked.
-* J2. The independence theorem (section 3) is a hand proof here. Its
-  chem form is the sorry `sqrt_independence_for_zero_test`.
+* J2. The independence theorem (section 3) is a hand proof here. In the
+  program, `sqrt_independence_for_zero_test` calls `sqrt_independence` of
+  a1-sqrt-independence (node A) since 2026-12-17: the same claim (the square
+  roots of distinct squarefree integers are independent over Q, for every
+  finite set), a named sorry there, so the step is listed once (J2-a1). That a
+  nonzero merged sum is then nonzero is the merge of section 4: each square
+  class is one squarefree integer (`split`). Read.
 * J3. `isqrt(n)` is the floor of the square root (Python docs).
 * J4. About P2: that the critical speed of note 16 has no algebraic
   characterisation is read from the definition in note 16, sections 1
-  and 2. I read only those sections, not the whole note.
+  and 2. I read only those sections, not the whole note. Since 2026-12-18
+  the program's `critical_speed_equality_is_not_algebraic` calls
+  `the_critical_speed_is_not_in_the_table` of a5-kepler-state-table (node
+  A), a named sorry there that records the same thing about the same v*:
+  it is defined by a limit of the motion, may be irrational, and no
+  formula or algebraic characterisation of it is shown. So the record is
+  listed once (J4-a5). Read: "not shown to be algebraic; no formula is
+  given" is "no closed form or algebraic characterisation is known"; the
+  rest of the old text (note 16's definition, "need not be rational")
+  describes v* and adds no claim.
 * J5. Section 6 uses that real algebraic numbers have decidable
   arithmetic and sign (root isolation). Textbook, named, not read.
 
@@ -183,8 +197,9 @@ What is true, with the data of note 16:
   v_lo < u < v_hi is compatible with u = v* and with u ≠ v*. Only a
   proof (not a bracket) shows equality. This is the sentence in
   `LEAF_B.md` P2, "Narrow brackets do not prove equality", and it is
-  correct. The sorry `critical_speed_equality_is_not_algebraic` in the
-  chem file names exactly this: no characterisation is shown.
+  correct. The theorem `critical_speed_equality_is_not_algebraic` of the
+  program names exactly this: no characterisation is shown. It calls a5's
+  record of the same fact (J4-a5).
 * **B3 (decidable form).** If the claim is replaced by "u = g(state)"
   with g an explicit algebraic function of the algebraic state (for example
   a conservation-law value), equality is decided by section 6.
@@ -234,9 +249,12 @@ a join by reading, J5.)
 
 Remaining unshown, named:
 
-* `sqrt_independence_for_zero_test` (chem sorry): shown by hand in section 3,
-  not machine-checked.
-* `critical_speed_equality_is_not_algebraic` (chem sorry): a statement of
-  absence of a characterisation, not a theorem. It marks what P2 lacks.
+* `sqrt_independence_for_zero_test`: shown by hand in section 3, not
+  machine-checked. Since 2026-12-17 it is a call to a1's `sqrt_independence`
+  (the same step, open under node A; J2-a1).
+* `critical_speed_equality_is_not_algebraic`: a statement of absence of
+  a characterisation, not a theorem. It marks what P2 lacks. Since
+  2026-12-18 it is a call to a5's `the_critical_speed_is_not_in_the_table`
+  (the same record, open under node A; J4-a5).
 * J5 (decidability of real algebraic numbers): textbook, only for the
   general Theorem 3; Theorem 2 does not use it.

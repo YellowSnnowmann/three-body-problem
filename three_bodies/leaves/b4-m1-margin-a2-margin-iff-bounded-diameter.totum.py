@@ -22,11 +22,20 @@ attempt bundled:
     The countermodel of c1-c4 is checked in its arithmetic form, and MOD's conditional extraction
     is the sibling leaf b4-m1-margin-positive-09.
 
-Named `sorry` (2), both analytic inputs of the launch margin, cited from the leaves that prove
-them: `DR_uniform_in_B` (the one-excursion drift, exponent 3/2, b4-m1-margin-local-05) and
-`one_period_osculating_proximity` (the single one-period input of J-peri, below).
+The two analytic inputs of the launch margin: `DR_uniform_in_B` (the one-excursion drift,
+exponent 3/2), which since 2026-12-17 calls `dr_uniform_in_B` of b4-m1-margin-c1-drift-uniform-in-b
+and rests on its one named sorry on that path (J-DR below), and `one_period_osculating_proximity`
+(the single one-period input of J-peri, below), a named `sorry` here.
 
-Joins by reading, no program checks them: J-def, J-pair (K3 F2 to F5), J-osc, J-sandwich
+Joins by reading, no program checks them: J-DR (2026-12-17: c1's `dr_uniform_in_B` states the DR
+used here. Its launch hypotheses follow from a launch of this lemma: e(t0) <= 1 - eta with
+eta = 1 - sqrt(1 - d/a_hi), from J >= j_* > 0 and d <= a <= a_hi, as 1 - e^2 >= d/a;
+|h(t0)| <= h_max from the conserved angular momentum, at every launch (c1, section 3); the
+shrunk interval for a(t0) and S >= S* go into the S_0 assembly. Its conclusion is this DR:
+|Delta |s|| <= C_s S^-3/2, |Delta I| <= C_e S^-3 with I = eps the pair energy, constants free of
+B, of the launch speed and of the duration, so of the number of inner revolutions, and fixed by
+|L| through h_max, not by the outer |h| at a launch. It needs no NOHIT. c1's own joins are
+relied on.) J-def, J-pair (K3 F2 to F5), J-osc, J-sandwich
 (c2-m1-a1), J-split (K3 F1), J-turn, the S_0 assembly, and the instantiation of the generic
 totum theorems at the named quantities (totum does not link unknowns across theorems). The
 elementary Kepler-periodicity step that makes the passage follow from the proximity is a hand join
@@ -34,6 +43,9 @@ elementary Kepler-periodicity step that makes the passage follow from the proxim
 """
 
 from totum import *
+
+# The one-excursion drift DR (J-DR).
+_c1 = use("b4-m1-margin-c1-drift-uniform-in-b")
 
 # ================================================================================================
 # K0. The turn sandwich constants (c2-m1-a1): (275/686) B <= u R <= (345/343) B.
@@ -285,8 +297,12 @@ def the_floor_becomes_a_fresh_launch_margin():
 def DR_uniform_in_B():
     """One-excursion drift: |Delta s| <= C_s S^-3/2 and |Delta I| <= C_I S^-3, uniform in the turn
     radius B, the outer binding |h| and the number of inner revolutions. r2-g1-drift-uniform-S-star;
-    assembled with one S* in b4-m1-margin-local-05. Cited, not re-derived."""
-    return sorry("DR: one-excursion drift with exponent 3/2, uniform in B")
+    assembled with one S* in b4-m1-margin-local-05. A cited sorry until 2026-12-17; now it is
+    `dr_uniform_in_B` of b4-m1-margin-c1-drift-uniform-in-b, which proves it by hand with its
+    scalar steps checked, and rests on the two named sorries of
+    s1-tidal-force-and-potential-bounds-general (lines 193, 205), which that program's
+    `calculus_segment_bounds` calls (J-DR)."""
+    return _c1.dr_uniform_in_B()
 
 
 @theorem

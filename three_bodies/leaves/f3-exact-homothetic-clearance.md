@@ -5,19 +5,28 @@ Serves node F3 of `LEAF_B.md`. Companion program:
 
 ## Status
 
-**Proved, with one named hypothesis and two small corrections to the statement.**
+**Proved, with two small corrections to the statement, and no `sorry` (since 2026-12-17).**
 The hypothesis is that `a` is a central configuration. It is part of the lemma, so it is
-not a gap in the proof. It is a `sorry` in the program only because the program shows it for
-the equilateral family and not for the collinear one.
+not a gap in the proof. It was a `sorry` in the program only because the program showed it for
+the equilateral family and not for the collinear one. Now the program shows which
+configurations are central, for all masses: the equilateral ones and Euler's collinear ones,
+and no others (section "Which configurations are central").
 
 ## Read first: joins and sources
 
 **Sources, not read.** Wintner, *Analytical Foundations of Celestial Mechanics*, on
 homographic solutions. Moeckel, lecture notes on central configurations. Both are named in the
-task text. Neither was read. Nothing here rests on either. Every step below is shown here.
+task text. Euler (1767) and Lagrange (1772) found the two kinds of central configuration of three
+bodies. None was read. Nothing here rests on them. Every step below is shown here.
 
 **Joins made by reading (no program checks them):**
 
+0. For the classification (2026-12-17): the `r_ij` of the equations are the distances
+   `|a_i - a_j|` (the theorem holds for any positive numbers, so this only names them);
+   `|(a_2 - a_1) x (a_3 - a_1)|^2 = 0` means that the three places are on one line; and on a
+   line, the readings of the Euler leaf and the exact-equation leaf (the vector equation is the
+   axis equation times the unit vector of the line, the signs read from the order, the six
+   namings of the bodies, the scale, and the `happens` reading of the root).
 1. The three axes add up. The program checks one axis; the pull is a vector.
 2. The scaling step: `x_i = s a_i` solves Newton's equations when `s'' = -kappa / s^2`.
 3. The true motion is that one, by uniqueness of solutions.
@@ -25,7 +34,9 @@ task text. Neither was read. Nothing here rests on either. Every step below is s
 5. The closed form `s^(3/2) = 1 + (3/2) l t` satisfies the radial equation.
 6. The unknowns of one theorem in the program stand for the same quantity in the next.
 7. The meaning of "all three part" and "all speeds tend to 0" used here (see the end).
-8. `a` is a central configuration. This is the hypothesis. The program shows it by `sorry`.
+8. `a` is a central configuration. This is the hypothesis. The program shows which
+   configurations meet it (no `sorry`); that the start of the lemma is one of them is the
+   hypothesis itself.
 
 **What a float run did.** Nothing. No float is used.
 
@@ -165,10 +176,34 @@ Program: `equal_sides_make_the_pull_proportional_to_the_place`. As a check of St
 `U / I = M / L^3` (`kappa_is_the_pull_over_the_inertia_for_equal_sides`), using the identity
 `M I = sum m_i m_j r_ij^2` (`the_lagrange_identity_on_one_axis`).
 
-Not shown by program: the three collinear (Euler) configurations, one for each choice of
-middle body. They are the root of a quintic in the ratio of the gaps, and have no closed form
-in the masses. The lemma needs them as a hypothesis, which is fine: it is stated for any
-central configuration. The `sorry` `a_is_a_central_configuration` says so.
+## Which configurations are central (checked, 2026-12-17)
+
+`a_is_a_central_configuration` used to be a `sorry` because the collinear (Euler) case was not
+shown. It is shown now, and so is that there is no third kind:
+
+1. **Off a line, all sides are equal.** Let `n_i > 0`, any `k`, any `r_ij > 0`, and places with
+   `n_1 a_1 + n_2 a_2 + n_3 a_3 = 0` that meet `sum_j n_j (a_j - a_i) / r_ij^3 = -k a_i` for
+   bodies 1 and 2. Put `u = a_2 - a_1`, `v = a_3 - a_1`, `N = n_1 + n_2 + n_3`. Since
+   `N a_1 = -(n_2 u + n_3 v)`, the equation of body 1 reads
+   `n_2 (1/r_12^3 - k/N) u + n_3 (1/r_13^3 - k/N) v = 0`
+   (`the_equation_of_body_1_with_the_centre_is_a_combination_of_its_two_sides`, an identity).
+   If `u x v != 0`, both numbers are 0
+   (`two_vectors_off_one_line_have_no_combination_0_but_the_trivial_one`), so
+   `1/r_12^3 = k/N = 1/r_13^3` and `r_12 = r_13`. Body 2 gives `r_12 = r_23` the same way.
+   Program: `a_central_configuration_off_a_line_has_equal_sides`, in space, for every case.
+2. **Every equilateral one is central**, with `kappa = M / L^3` (the section above).
+3. **On a line**, the Euler leaf
+   ([b4-f-foundations-euler-cc-and-homothetic-clearance](b4-f-foundations-euler-cc-and-homothetic-clearance.md),
+   with the exact-equation leaf it uses) shows for all masses that the equations hold exactly
+   when the gap ratio `rho` is a root of the Moulton quintic, with `kappa = U1 / I > 0`, and
+   that this root exists and is the only positive one. There is one such configuration for each
+   choice of the middle body. They have no closed form in the masses.
+
+So `a_is_a_central_configuration` calls items 1 to 3, and no `sorry` is left. The readings it
+needs are join 0 above. The Euler leaf used this program before; now this program uses it, and
+the splice of the Euler case with the radial law
+(`exact_homothetic_clearance_for_the_euler_collinear_case`) moved here, as two programs cannot
+use each other.
 
 Also not shown: that a central configuration with `r_ij > d` exists for a given `d`. It does
 (scale any one), but the lemma does not need it.
@@ -176,7 +211,7 @@ Also not shown: that a central configuration with `r_ij > d` exists for a given 
 ## What this does for the tree
 
 - It is **exact**: no float, no limit of floats. It rests only on the hypothesis `a` is a
-  central configuration, for which an exact check exists for the equilateral family.
+  central configuration, and the program shows exactly which configurations those are.
 - It is a **thin family**: zero angular momentum, one-parameter (up to scale and rotation) for each
   mass triple. It is a base case, and not a cover of the F3 branch. Any orbit that is not exactly
   homothetic needs another argument (the zero-energy theorem of `fact_what_is_left.totum.py`
@@ -194,14 +229,18 @@ cross-checked word by word.
 
 ## Checks run
 
-- `uv run totum three_bodies/leaves/f3-exact-homothetic-clearance.totum.py`: all 11 theorems
-  pass. It reports "not finished", resting on 1 `sorry` and on 4 assumptions. Confirmed with
-  `--evidence`: the 4 are the four theorems that rest on assumptions, not on their own numbers.
-  They are `the_radial_motion_at_zero_energy_never_turns_and_never_falls_in` (start values of
-  `lasts`: `w > 0`, `s >= s0`, energy 0), `s_cubed_goes_up_at_a_fixed_rate_from_s_at_least_1_m`,
-  `so_the_speed_tends_to_0` (their `given` lines), and `so_s_passes_every_length_in_time` (its
-  `given` lines and the `throughout` facts). Each is the hypothesis of the step, met by the earlier
-  theorems on reading (join 6). The other six theorems (the two identities, the two equilateral checks, the two radial
-  rates) rest on nothing but their own numbers.
-- `uv run totum --sorries` on the same file lists one `sorry`, `a_is_a_central_configuration`.
+- 2026-12-17, totum 0.6.0: `ok (20 theorems; resting 12 on assumptions)`, and `--sorries` lists
+  nothing. `--proofs` checks the 17 proofs about every case again. The check now takes about
+  30 s, most of it the Euler leaf that it uses.
+- Before 2026-12-17: `uv run totum three_bodies/leaves/f3-exact-homothetic-clearance.totum.py`:
+  all 11 theorems pass. It reports "not finished", resting on 1 `sorry` and on 4 assumptions.
+  Confirmed with `--evidence`: the 4 are the four theorems that rest on assumptions, not on their
+  own numbers. They are `the_radial_motion_at_zero_energy_never_turns_and_never_falls_in` (start
+  values of `lasts`: `w > 0`, `s >= s0`, energy 0),
+  `s_cubed_goes_up_at_a_fixed_rate_from_s_at_least_1_m`, `so_the_speed_tends_to_0` (their `given`
+  lines), and `so_s_passes_every_length_in_time` (its `given` lines and the `throughout` facts).
+  Each is the hypothesis of the step, met by the earlier theorems on reading (join 6). The other
+  six theorems (the two identities, the two equilateral checks, the two radial rates) rest on
+  nothing but their own numbers.
+- `uv run totum --sorries` on the same file listed one `sorry`, `a_is_a_central_configuration`.
 - The full test suite and ruff were not run (deferred, as asked).

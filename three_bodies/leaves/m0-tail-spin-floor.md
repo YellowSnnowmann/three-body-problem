@@ -18,8 +18,11 @@ Hand joins (no program checks them):
   and reduces), and mu is positive on nonempty open sets. Used in Theorems B, C. The level
   has no critical point of H except at relative equilibria. The set J is taken away from them.
   Named `sorry` `liouville_measure_is_invariant`.
-- **J2.** A solution of the three-body problem that cannot be continued ends in a collision
-  (Painleve). Used so that "the flow is defined on J" means "no hit". Named `sorry`.
+- **J2.** A solution of the three-body problem whose gaps stay >= d > 0 extends while they do
+  (what Painleve is used for here). Used so that "the flow is defined on J" means "no hit", and
+  in Theorem A (iv). Since 2026-12-18 `only_collisions_stop_the_flow` calls the extension half
+  of J3 of [s2-compact-spin-bootstrap](s2-compact-spin-bootstrap.md) (a named `sorry` there).
+  Painleve's full statement (a solution that stops ends in a collision) is not used.
 - **J3.** For fixed T the smallest gap along [0,T] is continuous in the start, also through
   states that hit (value 0). Regularisation. Used only in Theorem E. Named `sorry`.
 - **J4.** Lemma S is a hand proof. The program checks its algebra at exact samples only.
@@ -90,8 +93,8 @@ Proof. (i) If x is in J* then Phi_s x is, by the definition shifted by s. (ii) A
 has Phi_t x in J for every t >= 0, so gap >= d along its orbit. (iii) is the definition.
 (iv) Let x_n in J*, x_n -> x. For a t at which Phi_t x is defined, continuity gives
 gap(Phi_t x) = lim gap(Phi_t x_n) >= d. If the orbit of x ended in a collision at T < infinity,
-gap(Phi_t x) -> 0 as t -> T, which contradicts gap >= d for t < T. By J2 the orbit is then
-defined for all t. So x is in J*. QED
+gap(Phi_t x) -> 0 as t -> T, which contradicts gap >= d for t < T. By J2 (a solution with gaps
+>= d extends) the orbit is then defined for all t. So x is in J*. QED
 
 **Consequence.** The M0 statement "find J" is a statement about *how J is given*. It is
 not about existence. A Pi-1 property (a "for all t" statement) has a certificate exactly
@@ -285,9 +288,12 @@ shown (the descent algebra at exact samples, the closing inequality at exact sam
 of Theorem B). Four are named `sorry`s, none hidden:
 
 - `liouville_measure_is_invariant` (J1),
-- `only_collisions_stop_the_flow` (J2),
+- `only_collisions_stop_the_flow` (J2; since 2026-12-18 it calls the extension half of J3 of
+  `s2-compact-spin-bootstrap`, open there),
 - `min_gap_is_continuous_through_collision` (J3),
-- `the_open_core` (item 5 above): the pair spin floor on the tail.
+- `the_open_core` (item 5 above): the pair spin floor on the tail, and eps <= 0 there (its
+  sorry text says both since 2026-12-18, as its docstring did). node_m's leaf for the eps
+  sign that `m0-pair-floor-from-spin` needs calls it too.
 
 The algebra checks are samples, not proofs of the identities. The identities are proved
 by hand in section 5. Theorems A, B, B', E have no program check beyond the toys.

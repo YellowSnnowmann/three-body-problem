@@ -19,6 +19,7 @@ _node_b = use("node_b")
 _node_po = use("node_po")
 _b4_f_foundations_vt = use("../leaves/b4-f-foundations-validated-tracking")
 _b4_f_foundations_tkasj = use("../leaves/b4-f-foundations-three-kinds-and-search-joins")
+_f2_model_to_code = use("../leaves/f2-model-to-code")
 _b4_f_foundations_fcopo = use("../leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits")
 _f3_lagrange_test_gap = use("../leaves/f3-lagrange-test-gap")
 _f3_allpart_fails_aacc = use("../leaves/f3-allpart-fails-at-any-central-config")
@@ -105,15 +106,19 @@ def leaf_f2_model_to_code():
     """F2, open: certify that the executed HIT/ESC search is the checked formula and returns the
     checked witness.
 
-    Leaf of F2. Source: [ASSEMBLY-BLOCKER-TABLE.md](../leaves/ASSEMBLY-BLOCKER-TABLE.md). It
-    returns one `sorry` that names the open step in full. To close it, prove it here or in a leaf
-    program and call that instead. To split it, make this a node that calls new leaves.
+    Leaf of F2. Source: [ASSEMBLY-BLOCKER-TABLE.md](../leaves/ASSEMBLY-BLOCKER-TABLE.md); proof:
+    [f2-model-to-code.md](../leaves/f2-model-to-code.md). This calls
+    `the_floor_arithmetic_of_the_restart_model`, `the_executed_search_is_the_checked_formula` of
+    its program, which together rest on the 1 named `sorry` that the program lists. Since
+    2026-12-17 the integer and floor arithmetic of the restart model is checked there, for every
+    bit count and every number of restarts, and the `sorry` keeps the model-to-code reading and
+    first-event reachability.
+
+    Joined by reading: that the called theorems state what F2 takes from this leaf.
     """
-    return sorry(
-        "F2: certify that the executed HIT/ESC search is the checked formula and returns the "
-        "checked witness; prove first-event reachability and the general integer and floor "
-        "arithmetic of the restart model (blocked on the totum features program-formula, "
-        "events-happen and integers)"
+    return (
+        _f2_model_to_code.the_floor_arithmetic_of_the_restart_model()
+        and _f2_model_to_code.the_executed_search_is_the_checked_formula()
     )
 
 
@@ -142,8 +147,9 @@ def leaf_b4_f_foundations_f3_clearance_of_parabolic_orbits():
     [b4-f-foundations-f3-clearance-of-parabolic-orbits.md](../leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.md).
     This calls `the_parabolic_minimum_gap_is_attained`, `conditional_report_is_sound`,
     `no_bounded_orbit_at_zero_energy`, `clearance_on_the_residual_branch_is_the_gap_comparison`,
-    `effective_clearance_on_the_residual_branch` of its program, which together rest on all 5
-    named `sorry`s that the program lists.
+    `effective_clearance_on_the_residual_branch` of its program, which together rest on all 2
+    named `sorry`s that the program lists (since 2026-12-17 its three read joins are calls to
+    fact_what_is_left).
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -189,9 +195,11 @@ def leaf_f3_exact_homothetic_clearance():
     """F3 leaf: exact clearance on a homothetic parabolic orbit.
 
     Leaf of F3. Proof:
-    [f3-exact-homothetic-clearance.md](../leaves/f3-exact-homothetic-clearance.md). This calls
-    `a_is_a_central_configuration` of its program, which together rest on all 1 named `sorry`s
-    that the program lists.
+    [f3-exact-homothetic-clearance.md](../leaves/f3-exact-homothetic-clearance.md). Its program
+    lists no `sorry` (since 2026-12-17); this calls `a_is_a_central_configuration`, which shows
+    which configurations are central: the equilateral ones, Euler's collinear ones (from
+    b4-f-foundations-euler-cc-and-homothetic-clearance, which the program uses), and no others.
+    What it leaves open is in its .md, as joins by reading.
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -205,7 +213,8 @@ def leaf_f3_no_rational_lagrange_cp():
     Leaf of F3. Proof: [f3-no-rational-lagrange-cp.md](../leaves/f3-no-rational-lagrange-cp.md).
     This calls `energy_zero_needs_every_distance_rational_on_examples`,
     `lagrange_start_with_rational_data_never_has_energy_zero` of its program, which together rest
-    on all 2 named `sorry`s that the program lists.
+    on the 2 named `sorry`s that the program lists: its descent, and (since 2026-12-17, a call
+    instead of a copy) `sqrt_independence` of a1-sqrt-independence, a step of node A.
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -264,8 +273,10 @@ def leaf_f3_pair_tail_integrals():
 
     Leaf of F3. Proof: [f3-pair-tail-integrals.md](../leaves/f3-pair-tail-integrals.md). This
     calls `the_tidal_bound_and_the_spin_and_energy_rates`,
-    `the_integral_of_the_bound_bounds_the_drift` of its program, which together rest on all 2
-    named `sorry`s that the program lists.
+    `the_integral_of_the_bound_bounds_the_drift` of its program, which rest on no `sorry` since
+    2026-12-18 (since 2026-12-17 the spin and energy rates are checked, and so is the tidal bound,
+    in pieces joined by reading, J-tide of the program; since 2026-12-18 the integration of the
+    rate bounds and the bootstrap are checked by `lasts`, joined by reading, J-drift).
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -281,8 +292,11 @@ def leaf_f3_verdict_semantics_cp():
 
     Leaf of F3. Proof: [f3-verdict-semantics-cp.md](../leaves/f3-verdict-semantics-cp.md). This
     calls `conditional_report_is_sound`, `no_bounded_orbit_at_zero_energy`,
-    `f3_clearance_of_parabolic_orbits` of its program, which together rest on all 3 named
-    `sorry`s that the program lists.
+    `f3_clearance_of_parabolic_orbits` of its program, which together rest on the 2 named
+    `sorry`s that the program lists (since 2026-12-17 its two read joins are calls to
+    fact_what_is_left). Both are steps of b4-f-foundations-f3-clearance-of-parabolic-orbits
+    (the attainment, and `effective_clearance_on_the_residual_branch`): since 2026-12-18 the
+    open step of this program is a call to that one, which covers homothetic starts too.
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -301,7 +315,9 @@ def leaf_f3_no_open_clearance_near_euler_cp():
     [f3-no-open-clearance-near-euler-cp.md](../leaves/f3-no-open-clearance-near-euler-cp.md).
     This calls `euler_equilibrium_is_hyperbolic_in_the_shape_direction`,
     `unstable_branch_leaves_a_bound_pair_with_small_spin`, `no_open_clearance_near_euler_cp` of
-    its program, which together rest on all 3 named `sorry`s that the program lists.
+    its program, which together rest on all 3 named `sorry`s that the program lists (since
+    2026-12-17 the third is `the_pair_returns_to_its_pericentre_after_the_departure`, and the
+    reduction is a join that calls it).
 
     Joined by reading: that the called theorems state what F3 takes from this leaf.
     """
@@ -402,9 +418,15 @@ def leaf_t1_sign_and_equality_verifier():
     Leaf of T1. Proof:
     [t1-sign-and-equality-verifier.md](../leaves/t1-sign-and-equality-verifier.md). This calls
     `sqrt_independence_for_zero_test`, `critical_speed_equality_is_not_algebraic` of its program,
-    which together rest on all 2 named `sorry`s that the program lists.
+    which together rest on the 2 named `sorry`s that the program lists, both of node A and so
+    listed once: `sqrt_independence` of a1-sqrt-independence, which
+    `sqrt_independence_for_zero_test` calls, and `the_critical_speed_is_not_in_the_table` of
+    a5-kepler-state-table, which `critical_speed_equality_is_not_algebraic` calls. The program
+    has no named `sorry` of its own since 2026-12-18.
 
-    Joined by reading: that the called theorems state what T1 takes from this leaf.
+    Joined by reading: that the called theorems state what T1 takes from this leaf, and the
+    program's J2-a1 (a1's `sqrt_independence` states the same independence) and J4-a5 (a5's
+    record of v* is the same record).
     """
     return (
         _t1_sign_and_ev.sqrt_independence_for_zero_test()
@@ -474,10 +496,12 @@ def leaf_b4_t_termination_finite_validation_dovetail():
 
     Leaf of T2, the dovetailed semidecision. Proof:
     [b4-t-termination-finite-validation-dovetail.md](../leaves/b4-t-termination-finite-validation-dovetail.md).
-    This calls `soundness_of_a_verifier_is_the_t1_obligation` of its program, which together rest
-    on all 1 named `sorry`s that the program lists.
+    This calls `soundness_of_a_verifier_is_the_t1_obligation` of its program (H_S), which has no
+    `sorry` of its own: H_S is T1's claim, so it calls the theorems of T1's four leaves and rests
+    on their 6 named `sorry`s, the same steps as under node T1.
 
-    Joined by reading: that the called theorems state what T2 takes from this leaf.
+    Joined by reading: that the called theorems state what T2 takes from this leaf, and the
+    program's J-T1 (H_S is T1's claim for the verifiers of its list).
     """
     return _b4_t_termination_fvd.soundness_of_a_verifier_is_the_t1_obligation()
 
@@ -487,9 +511,9 @@ def leaf_t2_dovetail_semidecision():
     """T2: the dovetailed search is a semi-decision.
 
     Leaf of T2. Proof: [t2-dovetail-semidecision.md](../leaves/t2-dovetail-semidecision.md). This
-    calls `soundness_of_a_verifier_and_exclusivity_of_the_answers` of its program, which rests on
-    one named `sorry`, H_S of b4-t-termination-finite-validation-dovetail (the same step as in
-    that leaf), and takes H_X from that program's theorem
+    calls `soundness_of_a_verifier_and_exclusivity_of_the_answers` of its program, which takes
+    H_S from b4-t-termination-finite-validation-dovetail (the same step as in that leaf, which
+    rests on the 6 named `sorry`s of T1's leaves) and H_X from that program's theorem
     `the_three_kinds_are_pairwise_disjoint_and_cover`.
 
     Joined by reading: that the called theorems state what T2 takes from this leaf.
@@ -512,8 +536,12 @@ def leaf_t2_finite_checkability_of_witnesses():
     `the_set_of_kind_o_has_empty_interior`,
     `an_algebraic_invariant_variety_carries_an_open_piece_of_kind_p`,
     `the_closed_graph_of_boxes_for_kind_b_and_a_rule_for_kind_o_exist_over_q` of its program,
-    which together rest on all 9 named `sorry`s that the program lists, and on its join by
-    reading J-IA (`interval_extension_encloses_the_range`: induction on the build of a box).
+    which together rest on all 9 named `sorry`s that the program lists: 8 of its own, and
+    `validated_step_existence_and_inclusion` of p1-certified-prefix, which
+    `picard_inclusion_gives_existence_and_containment` calls since 2026-12-18 (the same step as
+    under node P1, so it is listed once); and on its joins by reading J-IA
+    (`interval_extension_encloses_the_range`: induction on the build of a box) and J-P1 (p1's
+    validated step at t2's polynomial field and box).
 
     Joined by reading: that the called theorems state what T2 takes from this leaf.
     """
@@ -562,9 +590,16 @@ def leaf_b4_t_termination_coverage():
     `vx_is_computable_from_the_start`, `no_certificate_outside_kepler_homographic_sitnikov`,
     `um_universal_machine_in_flow`, `robust_scheme_incompleteness_input_N27`,
     `a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour` of its program, which
-    together rest on all 11 named `sorry`s that the program lists.
+    together rest on all 10 named `sorry`s that the program lists: 7 of its own, and 3 that
+    `flow_computable_on_X` reaches through t3-necessary-semidecidability and
+    t2-finite-checkability-of-witnesses (the same steps as under T2, so each is listed once; one
+    of them is p1-certified-prefix's validated step, which t2 calls since 2026-12-18).
+    `chazy_trichotomy_on_X` and `escape_two_quantifiers` rest on no `sorry`, and
+    `robust_scheme_incompleteness_input_N27` calls `witness_search_is_semidecision`.
 
-    Joined by reading: that the called theorems state what T3 takes from this leaf.
+    Joined by reading: that the called theorems state what T3 takes from this leaf, the
+    program's J-dup (the three steps taken from t3-necessary-semidecidability state the same) and
+    J-E (Theorem E of r2-g9-t3-hardness-or-collapse, read and checked in its md, section 9).
     """
     return (
         _b4_t_termination_c.chazy_trichotomy_on_X()
@@ -588,9 +623,13 @@ def leaf_t3_necessary_semidecidability():
     Leaf of T3. Proof:
     [t3-necessary-semidecidability.md](../leaves/t3-necessary-semidecidability.md). This calls
     `flow_computable_on_X`, `escape_two_quantifiers`, `chazy_trichotomy_on_X` of its program,
-    which together rest on all 3 named `sorry`s that the program lists.
+    which has no `sorry` of its own: `flow_computable_on_X` rests on the 3 named `sorry`s that
+    the theorems of t2-finite-checkability-of-witnesses it calls rest on (the same steps as under
+    T2; one is p1-certified-prefix's validated step, which t2 calls since 2026-12-18), and the
+    other two call checked theorems of `fact_what_is_left`.
 
-    Joined by reading: that the called theorems state what T3 takes from this leaf.
+    Joined by reading: that the called theorems state what T3 takes from this leaf, and the
+    program's J1-T2, J2-W and J3-W (its md, section 9).
     """
     return (
         _t3_necessary_semidecidability_.flow_computable_on_X()

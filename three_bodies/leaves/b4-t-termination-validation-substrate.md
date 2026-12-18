@@ -18,8 +18,10 @@ It supplies once, for the leaves below, the three things they each leave open:
 
 **proved-conditional. `strict_closed = false`.** Every step that is exact rational arithmetic, a
 polynomial identity, a Lipschitz bookkeeping, or a `repeats` / `for_each_n` induction is
-machine-checked (30 theorems; 7 rest on `sorry`, 20 on `given`-assumptions; `--sorries` lists
-exactly the 7 named textbook steps below). This leaf closes no node, decides no rational start, and
+machine-checked (30 theorems; 7 rest on `sorry`, 21 on `given`-assumptions; `--sorries` lists
+9 steps: the 6 named textbook steps below, and J2, J4 and J5 of `b4-f-foundations-validated-tracking`,
+on which the interval-Newton step rests since 2026-12-17, J-IN). This leaf closes no node, decides
+no rational start, and
 does not move `T3`. The remaining steps are textbook analysis, each named as a `sorry` with its hand
 proof or textbook name here and in the program.
 
@@ -100,7 +102,14 @@ No float run is used; no value here is a float guess. Nothing rests on a source 
   `1`-Lipschitz in the state; where `D` is smooth, `|grad D| <= 1`. (The max-in-gaps Lipschitz is
   checked in a9; the gap-in-state step is elementary.)
 * **J6.** Picard-Lindelof box existence, interval-extension soundness, the corrected guarded width
-  recursion, interval-Newton isolation, and KS regularisation: textbook, named `sorry`s below.
+  recursion, and KS regularisation: textbook, named `sorry`s below.
+* **J-IN (2026-12-17).** `interval_newton_isolates_the_crossing_time` calls the theorem of the same
+  name and claim in `p1-certified-prefix-crossing-time`, which calls section 3 of
+  `b4-f-foundations-validated-tracking` (checked) and its J2, J4, J5 (named `sorry`s there). Read:
+  the crossing function is `g = rho - S0^2` with `rho = R^2`, so `g' = rho'` (one function, two
+  names in the docstring); the certified positive sign of `g'` is the bound `lo > 0` of its
+  enclosure on the step; the crossing step is the one where the enclosure of `g` changes sign (B,
+  "exact propagation, assembled").
 
 ## A. The uniform transversality bound on the exit of a family
 
@@ -187,7 +196,7 @@ given by integrals), which remains open there.
 
 **Exact propagation, assembled.** For a rational start compute `R_k(0)^2 - S0^2` in exact rationals.
 If negative, the start is inside the section; the validated chain of C advances the enclosure with
-the floor B4, the crossing is isolated by interval-Newton (named `sorry`), and B7 handles the case
+the floor B4, the crossing is isolated by interval-Newton (J-IN), and B7 handles the case
 `R_k(0)^2 = S0^2` exactly. So the finite prefix from the rational start to the section is total **for
 the covered kind** and checked in finitely many operations; whether the first crossing exists at all
 for a given start remains `P` / `S2`, not claimed here.
@@ -229,12 +238,13 @@ equality at the critical speed (node P2), and it says nothing about `t > T`. Bot
 
 ## Named `sorry`s and hand joins
 
-Named `sorry`s (all textbook; unshown here; `--sorries` lists exactly these 7):
+Named `sorry`s (all textbook; unshown here; `--sorries` lists these 6, and J2, J4, J5 of
+validated-tracking through J-IN):
 `validated_step_existence_and_inclusion` (Picard-Lindelof on a box);
 `the_interval_extension_encloses_the_range` (interval analysis);
 `the_validated_step_width_has_the_guarded_order` (the corrected guarded Gronwall / Taylor-model
 form of C4, **not** the refuted literal `exp(L T)` form);
-`interval_newton_isolates_the_crossing_time`; `the_flow_is_lipschitz_on_a_compact_collision_free_tube`;
+`the_flow_is_lipschitz_on_a_compact_collision_free_tube`;
 `the_analytic_implicit_function_theorem_gives_the_exit_map`;
 `spatial_kustaanheimo_stiefel_regularisation` (KS, spatial; the planar Levi-Civita algebra is checked
 in `s2-validated-segment-floor`). None is a research problem; each is a fact of analysis.
@@ -242,12 +252,12 @@ in `s2-validated-segment-floor`). None is a research problem; each is a fact of 
 Hand joins (no program checks them): J1 (label-free `D` for the section; Jacobi radius `Phi_k` for
 the derivative), J2 (analytic IFT and the exit-map derivative), J3 (flow Lipschitz and speed bound),
 J4 (EVT and openness of transversality), J5 (`D` is `1`-Lipschitz), J6 (the textbook facts held as
-`sorry`s).
+`sorry`s), J-IN (the interval-Newton step is the claim of `p1-certified-prefix-crossing-time`).
 
 ## What this closes, and the parent interfaces
 
 * **r57 (P1 certified prefix).** C1 to C5 give the floor, the exact count, the finite certificate,
-  and the corrected completeness route; the seven textbook steps are named. Completeness of the
+  and the corrected completeness route; the six textbook steps and J-IN are named. Completeness of the
   `HIT` search is **not** claimed (as in `p1`).
 * **r62 (T2 / S2 validated step).** B1 to B4 and C1 to C5 give the validated-step arithmetic and the
   finitely checkable certificate; the family part is **reduced to a coverage question** (§3), not
@@ -269,17 +279,16 @@ J4 (EVT and openness of transversality), J5 (`D` is `1`-Lipschitz), J6 (the text
 ```
 uv run totum <program>
   -> b4-t-termination-validation-substrate: mechanical substrate checked
-     not finished (30 theorems; resting 7 on sorry, 20 on assumptions)   [exit 0]
-uv run totum --sorries <program>
-  -> lists exactly the 7 named steps: validated_step_existence_and_inclusion (Picard-Lindelof),
+     not finished (30 theorems; resting 7 on sorry, 21 on assumptions)   [exit 0]
+uv run totum --sorries <program>     (totum 0.6.0, 2026-12-17)
+  -> lists 9 steps: J2, J4, J5 of b4-f-foundations-validated-tracking (waiting for
+     interval_newton_isolates_the_crossing_time, J-IN), and
+     validated_step_existence_and_inclusion (Picard-Lindelof),
      the_interval_extension_encloses_the_range,
      the_validated_step_width_has_the_guarded_order (guarded Gronwall form),
-     interval_newton_isolates_the_crossing_time,
      the_flow_is_lipschitz_on_a_compact_collision_free_tube,
      the_analytic_implicit_function_theorem_gives_the_exit_map,
      spatial_kustaanheimo_stiefel_regularisation   [exit 0]
-uv run totum --no-sorry <program>
-  -> flags those same 7 as unfinished (confirms no hidden sorry)
 uv run ruff check <program>          -> All checks passed!
 uv run ruff format --check <program> -> 1 file already formatted
 ```

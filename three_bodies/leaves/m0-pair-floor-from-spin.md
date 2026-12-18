@@ -71,6 +71,8 @@ in rationals. Example in the file: d = 1/10, kappa = 1, sigma = 1/5 gives floor 
 - That eps <= 0 holds. This is a hypothesis (the pair's two-body energy), not derived.
   In the three-body orbit eps drifts. Note 41 gives |e'| <= H/R^2 for the third-body
   energy only. A bound on eps' for the pair is not in this leaf. If the caller needs eps <= 0
-  over time, that is a separate statement.
+  over time, that is a separate statement. Since 2026-12-18 node_m's leaf for it
+  (`leaf_m0_pair_floor_from_spin_eps_sign`) calls `the_open_core` of m0-tail-spin-floor, whose
+  open step states eps <= 0 at every near-encounter of the tail, where M0 uses the floor.
 - No `sorry` in the totum file. `--sorries` lists none.
 - J1 to J3 are hand joins.

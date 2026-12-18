@@ -15,7 +15,15 @@ that are not shown here (the `sorry`s of that file).
    is the centre of mass of the pair. The vector step itself,
    `|x_k - x_i| >= R - r` and `|x_k - x_j| >= R - r`, is checked
    (`the_vector_triangle_inequality_for_the_far_gap`).
-3. The three hypotheses H_conv, H_R, H_prefix of section 2.
+3. The three hypotheses H_conv, H_R, H_prefix of section 2. Since 2026-12-17 H_R is a call to
+   part (a) of [p1-zero-speed-iff-gap-zero](p1-zero-speed-iff-gap-zero.md) (a crossing with
+   `g = 0` at a level `S >= S0` gives no inward crossing of `S0`; a named sorry there, a tree
+   step of P1). Read (J-HR): `t_c` is the outward crossing with `g = 0` that P2 certifies for
+   this departure, taken at a level `R(t_c) >= S0` with `S0 >= d + 2 a_hi` (P1 md section 5: any
+   level of the final ascent will do); part (a) is used only through items 1 and 2 of P1 md
+   section 3 at this crossing (`R` strictly increases after it), which need `v*` and its
+   uniqueness at `t_c`'s data (note 16 sections 1 to 4) and not NOHIT, which enters only through
+   note 16 section 6; so `R(t) >= R(t_c) >= S0` for all `t >= t_c`.
 4. The input data are rational enclosures. That a program computes them
    with outward rounding is not checked.
 
@@ -121,7 +129,8 @@ Note the tail time `T_tail >= t_c` since `T0 >= t_c`. QED.
    `O(1/t)` for `rho(t)`. That is a plausible hand route. It is not
    shown here. It needs a lower bound on `R(t)` growth first, which is
    H_R. The two hypotheses depend on each other.
-2. `the_far_body_stays_beyond_S0_after_the_crossing` (H_R).
+2. `the_far_body_stays_beyond_S0_after_the_crossing` (H_R). Since 2026-12-17 a call to part (a)
+   of p1-zero-speed-iff-gap-zero; `--sorries` lists that program's step (line 59) here.
 3. `the_finite_interval_from_the_crossing_to_the_tail_time`. Is
    `p1-certified-prefix`.
 

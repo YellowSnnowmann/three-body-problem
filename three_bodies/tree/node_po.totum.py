@@ -18,6 +18,7 @@ from totum import *
 _b4_p_parabolic_asaacs = use("../leaves/b4-p-parabolic-a5-section-admissibility-and-critical-shot")
 _p1_zero_speed_igz = use("../leaves/p1-zero-speed-iff-gap-zero")
 _p1_certified_prefix = use("../leaves/p1-certified-prefix")
+_p1_certified_prefix_ct = use("../leaves/p1-certified-prefix-crossing-time")
 _b4_p_parabolic_bcse = use("../leaves/b4-p-parabolic-b2-computable-separation-equivalence")
 _p2_equality_is_sm = use("../leaves/p2-equality-is-stable-manifold")
 _b4_p_parabolic_albecr = use("../leaves/b4-p-parabolic-a7-limit-binary-exists-corrected-rate")
@@ -83,9 +84,12 @@ def leaf_p1_certified_prefix():
 
     Leaf of P1. Proof: [p1-certified-prefix.md](../leaves/p1-certified-prefix.md). This calls
     `validated_step_existence_and_inclusion`, `enclosure_width_tends_to_zero_as_precision_grows`,
-    `spatial_kustaanheimo_stiefel_identities`, `interval_newton_isolates_the_crossing_time` of
-    its program, which together rest on the 3 named `sorry`s that the program lists (the KS
-    identities are now shown).
+    `spatial_kustaanheimo_stiefel_identities` of its program, which together rest on the 2 named
+    `sorry`s that the program lists (the KS identities are now shown), and
+    `interval_newton_isolates_the_crossing_time` of p1-certified-prefix-crossing-time. Since
+    2026-12-17 that step is no longer a `sorry`: it calls section 3 of
+    b4-f-foundations-validated-tracking, so it rests on J2, J4 and J5 there, which F1 already
+    lists. It sits in its own program because validated-tracking uses p1-certified-prefix.
 
     Joined by reading: that the called theorems state what P1 takes from this leaf.
     """
@@ -93,7 +97,7 @@ def leaf_p1_certified_prefix():
         _p1_certified_prefix.validated_step_existence_and_inclusion()
         and _p1_certified_prefix.enclosure_width_tends_to_zero_as_precision_grows()
         and _p1_certified_prefix.spatial_kustaanheimo_stiefel_identities()
-        and _p1_certified_prefix.interval_newton_isolates_the_crossing_time()
+        and _p1_certified_prefix_ct.interval_newton_isolates_the_crossing_time()
     )
 
 
@@ -224,7 +228,9 @@ def leaf_p3_strict_limit_clearance():
     `the_far_body_stays_beyond_S0_after_the_crossing`,
     `the_vector_triangle_inequality_for_the_far_gap`,
     `the_finite_interval_from_the_crossing_to_the_tail_time` of its program, which together rest
-    on the 3 named `sorry`s that the program lists (the triangle inequality is now shown).
+    on the 3 named `sorry`s that the program lists (the triangle inequality is now shown; since
+    2026-12-17 the far-body step is a call to part (a) of p1-zero-speed-iff-gap-zero, so one of the
+    three is that program's, a step of P1).
 
     Joined by reading: that the called theorems state what P3 takes from this leaf.
     """
@@ -283,7 +289,10 @@ def leaf_b4_o_oscillatory_a1_rational_start():
     Leaf of O1, the exact rational start. Proof:
     [b4-o-oscillatory-a1-rational-start.md](../leaves/b4-o-oscillatory-a1-rational-start.md).
     This calls `nonzero_integer_is_at_least_one`, `the_rational_start_arithmetic` of its program,
-    which together rest on all 3 named `sorry`s that the program lists.
+    which together rest on the 3 named `sorry`s that the program lists: its own Gauss descent,
+    and (since 2026-12-18, calls instead of copies) `integer_of_size_below_one_is_zero` of
+    h42-area-density-and-crossing, a step of node H, and `three_is_not_a_sum_of_two_squares` of
+    f3-no-rational-lagrange-cp, a step of node F3.
 
     Joined by reading: that the called theorems state what O1 takes from this leaf.
     """
@@ -372,7 +381,7 @@ def leaf_o6_peaks_diverge_along_cycle():
 
     Leaf of O2. Proof:
     [o6-peaks-diverge-along-cycle.md](../leaves/o6-peaks-diverge-along-cycle.md). This calls
-    `binding_at_the_peak`, `visit_hypotheses` of its program, which together rest on all 2 named
+    `binding_at_the_peak`, `visit_hypotheses` of its program, which together rest on all 1 named
     `sorry`s that the program lists.
 
     Joined by reading: that the called theorems state what O2 takes from this leaf.

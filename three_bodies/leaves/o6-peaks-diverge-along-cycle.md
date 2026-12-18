@@ -1,8 +1,9 @@
 # O6 leaf: the peak of a trip is fixed by its binding
 
-Serves node O2 of LEAF_B.md. Status: **proved-conditional**, on two named joins
-(J1, J2 below). One totum file checks the algebra:
-`o6-peaks-diverge-along-cycle.totum.py` (two sorries, exactly J1 and J2).
+Serves node O2 of LEAF_B.md. Status: **proved-conditional**, on the named join
+J2 below and the reading in J1. One totum file checks the algebra:
+`o6-peaks-diverge-along-cycle.totum.py` (one sorry, exactly J2; J1 is checked
+for every state, up to its reading).
 
 ## Sources and joins
 
@@ -29,7 +30,15 @@ Joins made by reading, checked by no program:
   `beta = 1/M - h^2/(2 M^2)`, where `M` is the peak radius and `h = |Y x V|`
   at the peak. This is the outer Kepler energy at the turn with its sign
   flipped, since `R' = 0` there and `|V| = |h|/M`. In note 38/39 units
-  (scaled by `S`) the binding is `S` times this one. That scaling is a hand join.
+  (scaled by `S`) the binding is `S` times this one. Both are checked by
+  `binding_at_the_peak`, for every place `Y` (not 0) and velocity `V` in space:
+  `Y.V = 0` gives `2 b M^2 = 2M - |Y x V|^2` with `M = |Y|`,
+  `b = 1/|Y| - |V|^2/2`, and `Y = S xi`, `V = zeta/sqrt(S)` give
+  `1/|xi| - |zeta|^2/2 = S b`. What is read: that `Y`, `V` are the far body's
+  place from the pair centre and its velocity (note 41's units, outer Kepler
+  energy `|V|^2/2 - 1/|Y|`), that a peak is a turn (`R' = Y.V/R = 0`), that
+  note 38's `beta = -F` at the maximum is `1/|xi| - |zeta|^2/2`, and that the
+  `b`, `M`, `j` of the other theorems are these.
 - **J2 (visit bounds).** On every visit `M >= S`, `h^2 <= H^2`, and
   `S > 2 H^2` (note 41 section 1: `H^2/S < 1/2`).
 
@@ -136,11 +145,11 @@ rests on note 143 and note 142.
 
 ## 5. What remains
 
-- J1: the definition of the binding in the unscaled units, and the scaling to the
-  coordinate of note 39. Small, a hand algebra step. The sorry names it.
+- J1: checked by `binding_at_the_peak` (the binding at a turn and its scaling by
+  `S`). Only the reading of J1 above is left.
 - J2: the output of note 41 section 1. Not rechecked here.
 - J3: gaps >= d, from notes 142 and 143.
 - The claim of note 143 that a **single** orbit exists with these bindings
   (fixed point in sections 4 and 7) is not part of this leaf.
 
-Status: **proved-conditional** (J1, J2, and J3 for item 4 only).
+Status: **proved-conditional** (the reading in J1, J2, and J3 for item 4 only).

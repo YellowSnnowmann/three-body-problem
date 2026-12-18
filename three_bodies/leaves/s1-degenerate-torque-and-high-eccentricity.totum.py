@@ -10,8 +10,9 @@ Joined by reading (no program checks these; see the .md file, section 0):
   remainders of note 87 (not redone).
 
 What is shown: exact polynomial integrals that fix the powers of S of three contributions, the
-parity of the offset weights under a swap of the two inner masses, and an exact polar example.
-Everything else is a named sorry at the end.
+parity of the offset weights under a swap of the two inner masses, an exact polar example, and
+(2026-12-17) that J0 falls strictly in d on [0, a], from J0(0) = |s0|^2 > 0 through J0(p) = 0 to
+J0(a) = -kappa a e0^2. Everything else is a named sorry at the end.
 """
 
 from fractions import Fraction as Q
@@ -130,6 +131,29 @@ def a_polar_equal_mass_launch_has_zero_first_order_quadrupole_terms_and_a_nonzer
     return j == [0, 1, 0] and d == [1, -1, 0] and f == 0 and f1 == 0 and dot(d, i) * dot(d, j) == -1 and dot(h0, n0) == 0
 
 
+_kap, _p, _a = unknown("kappa", above=0), unknown("p", above=0), unknown("a", above=0)
+_d1, _d2 = unknown("d1"), unknown("d2")
+
+
+def _launch_margin(d):
+    """J0 at the floor d: kappa (p - d)(2 - (p + d)/a) = |s0|^2 - kappa d (2 - d/a)."""
+    return _kap * (_p - d) * (2 - (_p + d) / _a)
+
+
+@theorem
+def J0_falls_strictly_as_the_floor_rises():
+    """For 0 <= d1 < d2 <= a: J0(d1) - J0(d2) = kappa (d2 - d1)(2 - (d1 + d2)/a) > 0. So J0 falls
+    strictly in d on [0, a]. Its values: J0(0) = kappa p (2 - p/a) = |s0|^2 > 0 for p < 2a,
+    J0(p) = 0, and J0(a) = -kappa (a - p)^2/a = -kappa a e0^2 <= 0, with p = a (1 - e0)."""
+    with given(_d1 >= 0, _d1 < _d2, _d2 <= _a):
+        gap = _launch_margin(_d1) - _launch_margin(_d2)
+        falls = show(gap == _kap * (_d2 - _d1) * (2 - (_d1 + _d2) / _a)) and show(gap > 0)
+    ends = show(_launch_margin(_p) == 0) and show(_launch_margin(_a) == -_kap * (_a - _p) ** 2 / _a)
+    with given(_p < 2 * _a):
+        start = show(_launch_margin(0) == _kap * _p * (2 - _p / _a)) and show(_launch_margin(0) > 0)
+    return falls and ends and start
+
+
 @theorem
 def the_band_cannot_be_closed_by_any_finite_order_of_the_same_expansion():
     """If B_k is an order-k polynomial with remainder C_k S^(-(k+1)/2) uniformly, the test
@@ -139,6 +163,15 @@ def the_band_cannot_be_closed_by_any_finite_order_of_the_same_expansion():
 
     The arithmetic shown: J = kappa (p - d)(2 - (p + d)/a) has dJ/dd = -2 kappa (1 - d/a) < 0
     for d < a (checked as an exact identity at samples), so J0 crosses zero once in d.
+
+    Since 2026-12-17 the strict fall of J0 in d is shown for all data
+    (J0_falls_strictly_as_the_floor_rises), from |s0|^2 > 0 at d = 0 to -kappa a e0^2 at d = a.
+    Open: the continuity of min B_k in d, and a step that the argument above also needs and did
+    not name: min B_k has to change sign on the admitted range of d before the intermediate value
+    step gives a zero. With min B_k = J0 + c_k, c_k free of d, that holds when
+    -|s0|^2 < c_k < kappa a e0^2 (the values above), so for S large if c_k = O(S^(-3/2)) and e0
+    is bounded below; it can fail as e0 -> 0, where J0 >= 0 on [0, a]. (c_k is free of d only
+    below order S^-3: the term kappa d^2 (1/a - 1/a0) of J depends on d.)
     """
     def j(kap, p, a, d):
         return kap * (p - d) * (2 - (p + d) / a)
@@ -152,8 +185,14 @@ def the_band_cannot_be_closed_by_any_finite_order_of_the_same_expansion():
             h = Q(1, 10**9)
             # j is quadratic in d, so the central difference is exact
             ok = ok and (j(kap, p, a, d + h) - j(kap, p, a, d - h)) / (2 * h) == dj(kap, p, a, d)
-    return ok and sorry(
-        "continuity of min B_k in d and the strict monotonicity of J0 in d: here only the formula for dJ0/dd is read"
+    return (
+        ok
+        and J0_falls_strictly_as_the_floor_rises()
+        and sorry(
+            "continuity of min B_k in d, and that min B_k changes sign on the admitted range of d,"
+            " as the intermediate value step needs (min B_k = J0 + c_k, c_k free of d below order"
+            " S^-3); the strict fall of J0 in d is shown"
+        )
     )
 
 

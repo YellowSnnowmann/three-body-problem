@@ -32,8 +32,11 @@ No outside paper is used.
 
 Joins that no program checks:
 
-1. Note 107 sections 1, 2, 4: the gate freezes the order, r_ij <= b, and 2Wd > m_i m_j gives a
-   diameter bound. Sorry `note_107_gate_and_concavity`.
+1. Note 107 section 4: the gate freezes the order, r_ij <= b, and 2Wd > m_i m_j gives a
+   diameter bound. The narrower sorry of `note_107_gate_and_concavity`. Its sections 1 and 2 (the
+   gate, l <= G0, the binding bound) are shown since 2026-12-17 by
+   [m2-note-107-gate](m2-note-107-gate.totum.py) for every state; read are its joins J1, J2 and
+   J3.
 2. The Jacobi equations, the tide bound, the rates of the pair energy and angular momentum, ODE
    continuation, and the continuity argument of section 5. Written out below, by hand. Sorry
    `the_bootstrap_for_the_escaping_start`. Every number it needs is checked exactly.
@@ -226,7 +229,8 @@ need data that tell apart escape and return, such as the outer energy at a turn.
 
 | Item | Status |
 | --- | --- |
-| Gate, width b, Case I bound | note 107, read, sorry `note_107_gate_and_concavity` |
+| Gate (note 107 sections 1, 2) | totum, `m2-note-107-gate`, every state |
+| Width b, frozen order, Case I bound (section 4) | note 107, read, sorry `note_107_gate_and_concavity` |
 | F2, nearest pair beyond 2b | totum plus triangle inequality |
 | L1, m_i > 2 m_k in Case II | totum |
 | M2 vacuous at section max(S1, 3b) | hand, by reading `the_end_state` |

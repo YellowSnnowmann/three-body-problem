@@ -11,9 +11,12 @@ one-excursion drift DR (a theorem in the repo, conditional on the tidal theorem 
 Beta integral), every admitted launch keeps every gap above `d`, the pair stays nearest,
 and the excursion ends at re-entry with a fresh margin or continues as a genuine final leg
 with positive clearance. The residual nondeterminacy is the **grazing band** (an open named
-`sorry` in the leaves) and the **P2/P3 equality case** (owned by node P). The program
-`b4-s1-excursions-parent-assembly.totum.py` has **no `sorry`**; its unproved inputs enter
-only as theorem hypotheses.
+`sorry` in the leaves) and the **P2/P3 equality case** (owned by node P). In the program
+`b4-s1-excursions-parent-assembly.totum.py` the assembly `admitted_launch_assembly` rests on
+**no `sorry`**; its unproved inputs enter only as theorem hypotheses. Since 2026-12-17 the two
+inputs are also named there, for the tree: `the_drift_input_DR` calls `dr_uniform_in_B` of
+[b4-m1-margin-c1-drift-uniform-in-b](b4-m1-margin-c1-drift-uniform-in-b.md) (join J-DR, §10),
+and `the_grazing_band_input` is the one named `sorry` of the program.
 
 ## What is shown, in one paragraph
 
@@ -241,6 +244,12 @@ read or enters as the hypothesis DR/TAIL.
 
 The program checks scalar (real-arithmetic) facts only. The following are hand joins:
 
+0. **J-DR (2026-12-17).** c1's `dr_uniform_in_B` is the (DR) of §2: the same admitted launch
+   (A0), (A1) and `S >= S*` of (A3); it gives `da = C_a S^-3 <= C_L S^-3/2` and
+   `ds = C_s S^-3/2`, free of the turn radius `B`, the launch speed and the trip index. Its
+   constants depend on the three masses, not on `kappa` alone; the masses are data of the orbit.
+   It needs no NOHIT. Its own joins (vector and Kepler facts, the first-failure argument, and
+   J-clock for the time integral of `R^-3`) are relied on. TAIL (§5) is not part of this input.
 1. **J-set.** Newton in Jacobi variables and the Jacobi gap formulae `x3 - x1 = Y + l1 q`,
    `x3 - x2 = Y - l2 q` (`s1-tidal-force-and-potential-bounds-general` §1).
 2. **J-kepler.** `r` lies on its osculating ellipse: `r >= p`, `r <= Q`, `|s|^2 = kappa a(1-e^2)`.
@@ -260,6 +269,12 @@ The program checks scalar (real-arithmetic) facts only. The following are hand j
 * `uv run totum ...`: **`ok (19 theorems; resting 19 on assumptions)`**.
 * `uv run totum --sorries ...`: **`ok (19 theorems; resting 19 on assumptions)`** — **no
   `sorry`**.
+* 2026-12-17, totum 0.6.0, with the two inputs named: `not finished (21 theorems; resting 2 on
+  sorry, 20 on assumptions)`, about 17 s with c1 loaded. `--sorries` lists c1's
+  `calculus_segment_bounds` (waiting for `the_drift_input_DR`) and `the_grazing_band_input`.
+  Since c1's merge (later on 2026-12-17) it lists the two sorries of
+  `s1-tidal-force-and-potential-bounds-general` in place of c1's; about 30 s.
+  `admitted_launch_assembly` still rests on no `sorry`.
 * `uv run ruff check` and `ruff format --check`: clean.
 
 The 19 theorems are the scalar content: the `J` factorisation, the `d <= a` pericentre floor
@@ -280,7 +295,9 @@ program.
 1. **Grazing band** (§6): `grazing_launch_band_outside_the_spin_margin`. Open; handed to M.
 2. **TAIL** (§5): final-leg integrability from the escape speed of P1. Open.
 3. **DR** (§4): proved in `r2-g1-drift-bootstrap-nohit`, itself conditional on the tidal
-   theorem and (now discharged) the Beta integral.
+   theorem and (now discharged) the Beta integral. In the tree since 2026-12-17: c1's
+   `dr_uniform_in_B` (J-DR), open only through its `calculus_segment_bounds`, now the two
+   sorries of `s1-tidal-force-and-potential-bounds-general` (c1's J-tide).
 4. **P2/P3** (§7): the `J_infty = 0` equality. Open; node P.
 5. **S2's uniform `j_*` at every launch** (§8). Open; node S2/M1.
 

@@ -4,14 +4,34 @@ Setting: m is a maximum weighted component, a = kappa p^5 is the diagonal gap, t
 step is at most a/4 times the maximum at the SOURCE node plus a constant delta <= a/4 p^M.
 
 Joins by reading, not checked here (named sorries at the end):
-  J1  H3 (H31 to H33) puts every node of the safe prefix in the weighted neighbourhood.
+  J1  H3 (H31 to H33) puts every node of the safe prefix in the weighted neighbourhood. Since
+      2026-12-17 this is `traverse_stays_in_the_neighbourhood` of leaf h5 (its J2, a sorry
+      there), which `joins_of_the_tube_entry_lemma` calls. Joined by reading (J1'): it is the same
+      output of H3, for the same nodes (h5's traverse is the long safe crossing, our safe
+      prefix) and the same weighted max norm of the normal displacement from z_*(t_j) (note 184
+      sec 3), with h5's r0 our rho; this lemma takes rho <= 1, and p^M < rho holds for p small.
+      Section 5 of the markdown asks the weight w = 24 b_sf / a; H3 must give the neighbourhood
+      in that norm, for both leaves.
   J2  Note 184 section 3 gives the form y+ = D y + r(x,y), the gaps, the weights and the sizes of r.
-  J3  ln(1+x) >= x/2 on (0,1], and the standard fact that a C^1 bound on a convex ball
-      bounds the increment (mean value inequality).
+      Since 2026-12-18 this is `exact_return_map_has_the_row_form` of leaf h5 (its J1, a sorry
+      there), which `joins_of_the_tube_entry_lemma` calls. Joined by reading (J2'): h5's J1 is
+      the same reading of note 184 section 3, the exact return map in the weighted eigenbasis
+      near z_*(t) (its section 3 is the dictionary from that form to its row form (F)), and the
+      merged sorry text names this form: y+ = D(T) y + r(x,y) with gaps kappa p^5, r with C^1
+      norm O(p^12), r(x,0) = O(p^N), t increments O(p^N_t), weights polynomial in 1/p.
+  J3  is shown now, in two halves. ln(1+x) >= x/2 on (0,1] is `ln_one_plus_x_at_least_half_x`
+      of leaf h5 (same hypotheses and claim). The mean value inequality on the convex ball is
+      `a_component_with_a_bounded_rate_moves_at_most_the_bound` (`lasts`), joined by reading:
+      for v, v' in the ball |v| <= rho the segment v' + t (v - v'), 0 <= t <= 1, lies in the
+      ball (it is convex); along it each component of r(x, .) has the rate of that component of
+      D_v r (v - v') (the chain rule), at most M = L |v - v'| in size when the C^1 norm of r on
+      the ball is at most L (weighted max norm); so at t = 1, |r(x,v) - r(x,v')| <= L |v - v'|.
 This file checks only the inequalities that join those facts. No float is used.
 """
 
 from totum import *
+
+_h5 = use("h5-hyperbolic-max-step")
 
 
 @theorem
@@ -82,13 +102,46 @@ def the_elementary_step_behind_the_exit_count():
         return show(x - x * x / 2 >= x / 2)
 
 
+_t = unknown("t")  # how far along the segment from v' to v, from 0 to 1
+_z = unknown("z")  # one component of r(x, .) along the segment
+_g = unknown("g")  # its rate: any number at each t, at most M in size
+_z0 = unknown("z0")  # its value at t = 0, at v'
+_m = unknown("M")  # L |v - v'|: the bound on the rate
+
+
+@theorem
+def a_component_with_a_bounded_rate_moves_at_most_the_bound():
+    """The mean value inequality along a segment (J3): if z' = g and |g| <= M at every t, then
+    z0 - M t <= z <= z0 + M t at every later t of a path that starts at t = 0 with z = z0.
+
+    Shown by `lasts`: both claims hold at the start, and their rates g + M and M - g are not below
+    zero. g has no rate of its own, so it may be another number at each t; M and z0 are fixed.
+    That a component of r(x, .) along the segment is such a z is joined by reading (J3).
+    """
+    return lasts(
+        [(_t, 1), (_z, _g)],
+        always=[],
+        never_falls=[_z - _z0 + _m * _t >= 0, _z0 + _m * _t - _z >= 0],
+        throughout=[_g <= _m, _g >= -_m],
+    )
+
+
 @theorem
 def joins_of_the_tube_entry_lemma():
-    """Steps that rest on reading, named so --sorries lists them."""
+    """Steps that rest on reading, named so --sorries lists them, and J3, shown in two halves.
+
+    The log half of J3, ln(1+x) >= x/2 on (0,1], is `ln_one_plus_x_at_least_half_x` of leaf h5,
+    shown there from the rate (`increases`) with the same hypotheses, 0 < x <= 1, and the same
+    claim. The mean value half is `a_component_with_a_bounded_rate_moves_at_most_the_bound`, with
+    the reading of the module docstring. J1 is h5's `traverse_stays_in_the_neighbourhood` (its J2,
+    a sorry there), read as J1' of the module docstring (since 2026-12-17). J2 is h5's
+    `exact_return_map_has_the_row_form` (its J1, a sorry there), read as J2' (since 2026-12-18).
+    """
     return (
-        sorry("J1: H3 (H31 to H33) puts every node of the safe prefix in the weighted neighbourhood |v| <= rho")
-        and sorry("J2: note 184 section 3: y+ = D(T) y + r(x,y) with gaps kappa p^5, r with C^1 norm O(p^12), r(x,0) = O(p^N), t increments O(p^N_t), weights polynomial in 1/p")
-        and sorry("J3: ln(1+x) >= x/2 on (0,1] and the mean value inequality on the convex ball |v| <= rho")
+        _h5.traverse_stays_in_the_neighbourhood()
+        and _h5.exact_return_map_has_the_row_form()
+        and _h5.ln_one_plus_x_at_least_half_x()
+        and a_component_with_a_bounded_rate_moves_at_most_the_bound()
     )
 
 

@@ -20,7 +20,8 @@ Residuals covered: `t-termination-r10` (dovetail), `r11` (finite checking), `r22
 Program: [b4-t-termination-finite-validation-dovetail.totum.py](b4-t-termination-finite-validation-dovetail.totum.py).
 It checks the dovetail schedule exhaustively on all `4^9` tables of a `3 x 3` shape, checks
 the order-theoretic discharge of `H_X` on the `10` admissible `(liminf, limsup)` pairs,
-and holds `H_S` alone as one `sorry`.
+and takes `H_S` from node T1: since 2026-12-17 it calls the theorems of T1's four leaves
+(join `J-T1`, §10), so `H_S` rests on T1's named `sorry`s and the program has none of its own.
 
 ## 0. What changed from the first pass
 
@@ -187,7 +188,9 @@ the three-body lift), `L7` (the repo's integrator is an instance of the §1 sche
 `P` branch also `Q_P`, `Q_T` and the corrected `L5'`/`Q1`; for `O` also `H_O` or `H_MOS`/
 `H_LAM`. None is shown here (`t2-finite-checkability-of-witnesses.md` §§1, 8, read;
 `b4-x-integration-effective-t2-t3.md` §§3, 8, read). So `Vc` is a conditional, and it is
-the entire content of the program's `sorry`.
+the entire content of the program's open step. In the program it is node T1's claim, "every
+accepted certificate implies its stated answer", for the verifiers of this list, and it calls
+T1's leaves (`J-T1`, §10).
 
 **Correction of the first pass.** The first pass wrote "Theorem V ... rests on L1, L2, L7".
 `Va` rests only on a1; `Vb` on the a4 separation bound; `L1, L2, L7` are `Vc`. Totality does
@@ -382,7 +385,12 @@ coverage that would make `D` a decision remain open.
 
 ## 10. Joins and sorries collected
 
-Hand joins (no program checks them): `J1` (step-bounded simulation is a computable total
+Hand joins (no program checks them): `J-T1` (2026-12-17: `H_S` is the claim of node T1 of
+`LEAF_B.md` for the verifiers of this list, so `soundness_of_a_verifier_is_the_t1_obligation`
+calls the theorems that T1's four leaves call in the tree, and rests on their named `sorry`s;
+that the four leaves together give T1 is the join of `node_t1` in `tree/node_d.totum.py`;
+note that `b4-t-termination-soundness-ledger` reads the classes of `t1-hypothesis-ledger` as
+completeness, so `H_S` may rest on more than it needs, never on less); `J1` (step-bounded simulation is a computable total
 predicate — an elementary fuel-counter loop, not a citation); `J2` (witness lists of code
 length at most `s` are finite, computable from `s`, growing with `s`); `J3` (the general
 dovetail proof; the program checks only the small-shape schedule); `J-kind` (the prose kinds
@@ -394,8 +402,10 @@ IVT, width recursion, Weil); P1's Picard/Gronwall/interval-Newton and its missin
 completeness and modulus; S2's (H-jump), (H-lab), (H-simple) and the missing uniform
 transversality bound; a7's validated-enclosure `sorry` and `H-bd`.
 
-Sorries of the program (one, by `--sorries`): `soundness_of_a_verifier_is_the_t1_obligation`
-= `H_S` alone. `H_X` is no longer a `sorry`; it is proved as P1
+Sorries of the program: none of its own since 2026-12-17. `--sorries` lists the six of T1's
+leaves, on which `soundness_of_a_verifier_is_the_t1_obligation` (`H_S`) rests (`J-T1`): one in
+the soundness ledger, two in the sign and equality verifier, two in the hypothesis ledger, one
+in the induction over trips. Before, it listed `H_S` alone as one `sorry`. `H_X` is no longer a `sorry`; it is proved as P1
 (`the_three_kinds_are_pairwise_disjoint_and_cover`).
 
 **Sources, and whether I read them.** Read in this session: `CONTINUE.md`; `LEAF_B.md`
@@ -433,3 +443,7 @@ uv run ruff format --check three_bodies/leaves/b4-t-termination-finite-validatio
 The full test suite, `pytest` and `--sorries` on `general_theorem.totum.py` were not run
 here; they belong to the final judge, and no file outside this leaf changed. No float run is
 used for any claim.
+
+2026-12-17 (`J-T1`), totum 0.6.0: `--sorries` gives `not finished (12 theorems; resting 1 on
+sorry, 1 on assumptions)` and lists the six `sorry`s of T1's leaves, each waiting for
+`soundness_of_a_verifier_is_the_t1_obligation`. The program now loads T1's four programs.

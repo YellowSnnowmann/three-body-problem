@@ -5,7 +5,9 @@ the last display of [note 184](../notes/184-b-polar-band.md), section 1.
 
 **Verdict: proved-conditional (after review fixes).** Every step after the black boxes is shown.
 The black boxes are the error estimates of H21 (note 183, section 1), which
-the repo marks as hand. Nothing here checks them. One wording in note 184
+the repo marks as hand. Nothing here checks them. Since 2026-12-17 the program
+does not name them as a sorry of its own: it calls the theorems of the two
+H21 leaves, which state them and rest on their own named sorries. One wording in note 184
 needs a correction (section 5). The statement is otherwise true.
 
 ## Joins made by reading (no program checks these)
@@ -21,6 +23,14 @@ needs a correction (section 5). The statement is otherwise true.
   Here I, B, Psi are the transformed variables. The remainder R_n is
   O(p^n) together with its first derivative. D and <Psi> do not depend on the
   inner mean longitude lambda. This is note 183 (1) as written, not rechecked.
+  Since 2026-12-17 the program takes it from the H21 leaves
+  ([h21-equivariant-normal-form](h21-equivariant-normal-form.md) and
+  [h21-return-map-differentiated](h21-return-map-differentiated.md)), which
+  state (1) on any compact band 0 < b0 <= -B/p^2 <= b1 < K/2 of note 183,
+  with constants that depend on the band. Read: [d/4, 24d] is such a band,
+  b0 = d/(4 rho), b1 = 24d/rho < K/2 for 48d < rho K (checked:
+  `the_wider_band_is_a_band_of_note_183`), so the constants depend on d,
+  as the O_d of (A) allows. This answers the "Unknown" of section 5, item 2.
 - **J2 (tide).** Psi = O(p^6) on the band. Note 184 section 1 says so. It is
   the quadrupole size q^2/R^3 with R of order p^-2. Not rechecked.
 - **J3 (Hamilton equations).** I is conjugate to lambda, up to a fixed
@@ -182,7 +192,7 @@ Two remarks.
    quote the result on [d/2,12d]. This is a hand join (J1). If H21 only
    gives (1) on a band of fixed size independent of d, nothing changes since
    d is small, but the band should then contain [d/2,12d] for each d in the
-   diagonal sequence. Unknown.
+   diagonal sequence. Answered since 2026-12-17: H21 holds on any compact band (J1).
 3. **"O_d(p^6)".** The O(p^6) move is of the inner variables, and the
    effect on B_phys is O(p^9). The note's text is true but not sharp.
 4. **Smallness of d.** Note 183 needs -B/p^2 <= b1 < K/2, and f = -rho B/p^2,
@@ -210,4 +220,6 @@ Two remarks.
 The first reports 13 theorems, 12 resting on assumptions and one on a
 `sorry`. The `sorry` is `estimates_of_one_h21_remainder`. It stands for all of
 J1: the estimate (1) with derivatives and the size of the canonical change
-on the wider band. It is not a few cases of it.
+on the wider band. It is not a few cases of it. Since 2026-12-17 that theorem
+calls the four theorems of the H21 leaves instead, so `--sorries` lists
+their five named sorries (totum 0.6.0: 14 theorems, resting 1 on sorry).

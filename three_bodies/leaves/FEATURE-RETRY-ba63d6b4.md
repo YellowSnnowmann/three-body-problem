@@ -19,7 +19,7 @@ require fresh checks at the repaired totum revision `50ac9f02`; the separate
 | `m2-turn-margin-formula` | Candidate vector energy and norm identities; `tide_is_small` remains a sorry. |
 | `h312-closest-pair-trap` | Ten vector theorems accepted as a partial candidate; two sorries and the physical joins remain. |
 | `h44-tube-entry-growth` | Candidate J3 logarithm/count algebra only; J1/J2 and the child remain open. |
-| `h5-two-sided-zero-threshold-decay` | Five explicit J4 obligations accepted as partial candidates; general J4 remains open. |
+| `h5-two-sided-zero-threshold-decay` | Five explicit J4 obligations accepted as partial candidates; general J4 is shown since 2026-12-17 (`the_geometric_decay_beats_the_exponential_for_every_power`). |
 | `h773-fifth-pole-determinant-independence` | Blocked: general pole orders, dimension/Taylor extraction and prime reduction are not supplied. |
 | `s2-validated-segment-floor` | Blocked: the three original sorries and validated-numerics obligations remain. |
 | `s2-compact-spin-bootstrap` | Blocked: both original sorries remain; no partial promotion. |

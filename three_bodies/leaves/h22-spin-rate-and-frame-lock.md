@@ -7,7 +7,8 @@ Program: [h22-spin-rate-and-frame-lock.totum.py](h22-spin-rate-and-frame-lock.to
 shown, and the polynomial identities are checked by totum. The size
 estimates (which terms are relatively O(p^2) or smaller) are hand
 arguments, listed as J1 to J6 below. Two corrections to the text of
-note 183 come out of the proof (section 8).
+note 183 come out of the proof (section 8). Since 2026-12-17 J2 is
+checked by program, with explicit constants (section 9).
 
 ## Joins by reading and sources
 
@@ -17,10 +18,24 @@ Nothing below is checked by a program except what section 9 names.
   which the inner mean longitude is gone, `I` is fixed, `L = s + rho h`
   is exactly conserved, and the outer force is the gradient of the
   inner mean of Psi divided by rho, up to a term of relative size p^6.
-  Taken as given from note 183. Read, not rederived.
+  Taken as given from note 183. Read, not rederived. Since 2026-12-18
+  it is not a sorry of its own: `j1_the_normal_form_of_note_183_is_h21`
+  calls the four theorems of the two H21 leaves, which state it (the
+  order counts, the kept spin, N1 and N2) and rest on their named
+  sorries. Read: below weight 12 the truncated form is
+  `-1/(2 I^2) + rho B - <Psi>`; it has no lambda, so `I` is its first
+  integral; and the outer equations of `eps + rho B - Psi` (note 95)
+  for the pair `(Y, rho V)` give the force `grad <Psi>/rho`.
 * J2. The relative O(p^2) scale errors: `a^2 = I^4 = 1 + O(p^2)`,
   `p H / sqrt(K) = 1 + O(p^2)` and `p^2 Q = 1 + O(p^2)`. The middle one
-  uses `c = O(p)` (section 5).
+  uses `c = O(p)` (section 5). Checked since 2026-12-17: with
+  `|I - 1| <= ci p^2`, `|c| <= cc p` and `|s| <= I <= 3/2 = m`, the
+  identity of section 5 gives `|pH/sqrt K - 1| <= eta` with
+  `eta = (2 cc m/(rho sqrt K) + m^2/(rho^2 K)) p^2`, and then
+  `|a^2 - 1| <= 9 ci p^2`, `|(pH/sqrt K)^4 - 1| <= 9 eta`,
+  `|1/(p^2 Q) - 1| <= 10 eta`, for p with `ci p^2 <= 1/2`, `eta <= 1/2`.
+  Read: the names, the band's `I = 1 + O(p^2)` (note 183; shown in
+  leaves h12 and h16), and `c = O(p)`, which is J5.
 * J3. The inner mean of the quadrupole is the circular value up to
   relative O(|b|^2) = O(p^4). The octupole mean vanishes on a circle and
   is O(|b| p^2) = O(p^4) relative otherwise. The hexadecapole is O(p^4)
@@ -286,9 +301,16 @@ Note 100 itself needs only `|A| = 1` and its own error.
 * `mean(W x^2) = 1/2`; `mean(F_I) = 3Y1/8`, `mean(G_I) = -3X/8`;
   `mean(F_I + O0 Y1) = mean(G_I - O0 X) = 0`, for unknown `X, Y1`;
 * `2 a0 sigma = 3 nu/4`; `3 gamma/(2 sqrt K) = 2 a0`;
-* `k.N`, and the three components of `k x N`, in the frame.
+* `k.N`, and the three components of `k x N`, in the frame;
+* since 2026-12-17, J2: `j2_the_scale_errors_are_relative_order_p_squared`
+  (the spin identity in `ratio = pH/sqrt K`, `|ratio - 1| <= 2|e1| + e2`,
+  the sizes of `e1`, `e2`, and the powers of a number near one).
 
-`--sorries` lists five named sorries J1 to J5 above and no others.
+`--sorries` lists three named sorries of this program, J3 to J5 above
+(J3 and J5 are theorems of their own since 2026-12-18, with the same
+texts), and the five sorries of the two H21 leaves that J1 calls (five
+before 2026-12-17, when J2 was one; four before 2026-12-18, when J1 was
+one).
 These stand for the dynamical size estimates and the band hypothesis.
 They are hand joins (J6 is a uniformity note and has no sorry). A float run
 is not used. The program uses exact rationals (`Fraction`) for the circle

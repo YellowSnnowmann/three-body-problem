@@ -3,8 +3,12 @@
 Joins made by reading, which no program checks:
 
 - J1. The gate itself (note 107 sections 1 and 2): under (1) with eta > 0, at every time with
-  max(r_ij, r_ik) <= h min(r_ij, r_ik), y = r_jk/p < t and E_jk < -eta W/(1-y). Hand proof in
-  note 107, not re-derived here. It is the sorry `note_107_gate`.
+  max(r_ij, r_ik) <= h min(r_ij, r_ik), y = r_jk/p < t and E_jk <= -eta W/(1-y) < -eta W, in
+  note 107's own form (before 2026-12-18 this text had E_jk < -eta W/(1-y)). Shown for every
+  state in space by `m2-note-107-gate`, which `note_107_gate` calls; its band has h >= 1, which
+  holds for the h > 1 here. Read are its joins J1 (its unknowns are note 107's state, in Jacobi
+  arrows of the centre frame), J2 (p, z and the other named unknowns are fixed by their
+  equations) and J3 (modus ponens from its checked theorems).
 - J2. The chain rule |d r_ab/dt| <= |v_ab| a.e., and the continuity argument that picks the
   disjoint band intervals (markdown sections 2 and 3). Analysis, by hand.
 - J3. That the T of `jacobi_split` is the kinetic energy in the centre frame, and v_ab, w the
@@ -14,10 +18,13 @@ Joins made by reading, which no program checks:
 - J4. That the markdown's counting statement matches the arithmetic below (hand).
 
 Sources: note 107 section 3 last paragraph (read), note 41 (read, only for the speed bound idea;
-the V used here is derived in the markdown). No outside paper is used.
+the V used here is derived in the markdown), `m2-note-107-gate.totum.py` (called). No outside
+paper is used.
 """
 
 from totum import *
+
+_gate = use("m2-note-107-gate")
 
 
 @theorem
@@ -114,8 +121,14 @@ def jacobi_split():
 @theorem
 def note_107_gate():
     """Note 107 sections 1, 2: under (1) and eta > 0, every time in the band has y < t and
-    E_jk < -eta W/(1-y). Hand proof there, not re-derived."""
-    return sorry("note 107 sections 1 and 2: the gate (1) and the binding bound for jk")
+    E_jk <= -eta W/(1-y) < -eta W. Shown for every state in space by `m2-note-107-gate` (join J1):
+    y < t (`the_gate_excludes_the_band`), (1 - y) E_jk <= -eta W (`the_gate_binds_the_third_pair`)
+    and, with eta > 0, E_jk < -eta W (`with_eta_above_zero_the_third_pair_is_bound`)."""
+    return (
+        _gate.the_gate_excludes_the_band()
+        and _gate.the_gate_binds_the_third_pair()
+        and _gate.with_eta_above_zero_the_third_pair_is_bound()
+    )
 
 
 @theorem

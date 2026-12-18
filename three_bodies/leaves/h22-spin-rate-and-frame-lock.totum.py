@@ -7,11 +7,36 @@ error O(c^2); dc/dtheta = O(p^3). This file checks only the algebra of
 h22-spin-rate-and-frame-lock.md sections 2, 4 and 5, with the outer frame
 m = e3, f = e1, g = e2, N = (x, y, 0), A = (X, Y, 0), K = H = nu = a = 1.
 It proves no dynamics.
+
+J1, the normal form (1) of note 183 (H21), is not a sorry of its own since 2026-12-18:
+`j1_the_normal_form_of_note_183_is_h21` calls the four theorems of the two H21 leaves, which
+state it and rest on their named sorries (as leaf h16 calls them). Joined by reading: what J1
+takes (md J1: the inner mean longitude is gone, I is fixed, L = s + rho h is kept exactly, and
+the outer force is the gradient of the inner mean of Psi over rho up to relative p^6) is what
+they state: below weight 12 the truncated normal form is -1/(2 I^2) + rho B - <Psi>, <Psi>
+the inner mean of Psi (the order counts), it has no lambda, so I is its first integral (N1),
+every generator keeps L (`the_total_spin_is_kept_exactly`), the remainder is O(p^n) with
+derivatives (N2), and the outer equations of eps + rho B - Psi (note 95) for the pair
+(Y, rho V) give the force grad <Psi>/rho up to weight 12. J3 and J5 are now theorems of their
+own (`j3_...`, `j5_...`) with the same sorry texts, so that other leaves can call them.
+
+J2, the O(p^2) relative scale bounds, is checked since 2026-12-17 for plain numbers
+(`j2_the_scale_errors_are_relative_order_p_squared`), with explicit constants:
+|a^2 - 1| <= 9 ci p^2, and |(pH/sqrt K)^4 - 1| <= 9 eta, |1/(p^2 Q) - 1| <= 10 eta with
+eta = (2 cc m/(rho k) + m^2/(rho^2 k^2)) p^2, for p so small that ci p^2 <= 1/2 and eta <= 1/2.
+Joined by reading: a = I^2 (I = sqrt a, note 183); k = sqrt K, ratio = p H/k and Q = H^2/K, so
+p^2 Q = ratio^2; |L| = rho k/p (the definition of p) and |L|^2 = |s|^2 + 2 rho H c |s| + rho^2 H^2
+from L = s + rho h with c = k.m (section 5); |c| <= cc p is J5 (c = O(p), a named sorry below);
+|I - 1| <= ci p^2 is the band's I = 1 + O(p^2) (note 183 section 1, as in section 5; shown in
+leaves h12 and h16); and |s| <= I <= 3/2 = m from |s|^2 = I^2 (1 - |b|^2).
 """
 
 from fractions import Fraction
 
 from totum import *
+
+_h21_normal_form = use("h21-equivariant-normal-form")
+_h21_return_map = use("h21-return-map-differentiated")
 
 x, y, X, Y = (unknown(n) for n in ("x", "y", "X", "Y"))
 W = 1 + X * x + Y * y
@@ -199,6 +224,113 @@ def the_frame_components_of_k_cross_N():
 
 
 @theorem
+def the_outer_spin_ratio_is_one_up_to_order_p_squared():
+    """ratio^2 + 2 e1 ratio + e2 = 1 with ratio > 0, e2 >= 0 and |e1| <= ae1 give
+    |ratio - 1| <= 2 ae1 + e2, since (ratio - 1)(ratio + 1) = -2 e1 ratio - e2."""
+    ratio, e1, e2, ae1 = unknown("ratio"), unknown("e1"), unknown("e2"), unknown("ae1")
+    with given(
+        ratio > 0,
+        e2 >= 0,
+        ae1 >= 0,
+        e1 <= ae1,
+        -e1 <= ae1,
+        ratio**2 + 2 * e1 * ratio + e2 == 1,
+        example=[ratio == 1, e1 == 0, e2 == 0, ae1 == 0],
+    ):
+        product = (ratio - 1) * (ratio + 1) == -2 * e1 * ratio - e2
+        up = show(ratio - 1 <= 2 * ae1 + e2, using=[product])
+        down = show(1 - ratio <= 2 * ae1 + e2, using=[product])
+        return up and down
+
+
+@theorem
+def the_spin_identity_in_the_scaled_ratio():
+    """rho^2 H^2 + 2 rho H c S + S^2 = rho^2 k^2/p^2 (|L|^2, with |L| = rho k/p) is
+    ratio^2 + 2 e1 ratio + e2 = 1 for ratio = p H/k, e1 = p c S/(rho k) and
+    e2 = p^2 S^2/(rho^2 k^2)."""
+    rho, k, p, h, c, s = (unknown(n) for n in ("rho", "k", "p", "H", "c", "S"))
+    with given(rho > 0, k > 0, p > 0):
+        spin = rho**2 * h**2 + 2 * rho * h * c * s + s**2 == rho**2 * k**2 / p**2
+        with given(spin, example=[rho == 1, k == 1, p == 1, h == 1, c == 0, s == 0]):
+            ratio = p * h / k
+            e1 = p * c * s / (rho * k)
+            e2 = p**2 * s**2 / (rho**2 * k**2)
+            return show(ratio**2 + 2 * e1 * ratio + e2 == 1)
+
+
+@theorem
+def the_small_terms_are_order_p_squared():
+    """|c| <= cc p and 0 <= S <= m give |e1| <= cc m p^2/(rho k) and e2 <= m^2 p^2/(rho^2 k^2)."""
+    rho, k, p, c, s, cc, m = (unknown(n) for n in ("rho", "k", "p", "c", "S", "cc", "m"))
+    with given(rho > 0, k > 0, p > 0, cc >= 0, c <= cc * p, -c <= cc * p, s >= 0, s <= m):
+        e1 = p * c * s / (rho * k)
+        e2 = p**2 * s**2 / (rho**2 * k**2)
+        top = cc * m * p**2 / (rho * k)
+        return (
+            show(e1 <= top, using=[c * s <= cc * p * m])
+            and show(-e1 <= top, using=[-c * s <= cc * p * m])
+            and show(e2 <= m**2 * p**2 / (rho**2 * k**2), using=[s**2 <= m**2])
+        )
+
+
+@theorem
+def a_number_near_one_has_its_powers_near_one():
+    """|z - 1| <= eta <= 1/2 gives |z^4 - 1| <= 9 eta and |1/z^2 - 1| <= 10 eta (z = I or ratio)."""
+    z, eta = unknown("z"), unknown("eta")
+    with given(z > 0, eta >= 0, eta <= exact("1/2"), z - 1 <= eta, 1 - z <= eta):
+        four = z**4 - 1
+        inv = 1 / z**2 - 1
+        return (
+            show(four <= 9 * eta)
+            and show(-four <= 9 * eta)
+            and show(inv <= 10 * eta)
+            and show(-inv <= 10 * eta)
+        )
+
+
+@theorem
+def j2_the_scale_errors_are_relative_order_p_squared():
+    """J2: a^2 = I^4, (pH/sqrt K)^4 and 1/(p^2 Q) are 1 + O(p^2), using c = O(p).
+
+    The four theorems above, at z = I with eta = ci p^2 and at z = ratio = p H/sqrt K with
+    eta = (2 cc m/(rho k) + m^2/(rho^2 k^2)) p^2. The instantiation is read (top of the program)."""
+    return (
+        the_spin_identity_in_the_scaled_ratio()
+        and the_outer_spin_ratio_is_one_up_to_order_p_squared()
+        and the_small_terms_are_order_p_squared()
+        and a_number_near_one_has_its_powers_near_one()
+    )
+
+
+@theorem
+def j1_the_normal_form_of_note_183_is_h21():
+    """J1: the normal form (1) of note 183 section 1 (H21). The four theorems of the two H21
+    leaves, which rest on their named sorries; the reading is at the top of the program."""
+    return (
+        _h21_normal_form.h21_order_counts()
+        and _h21_normal_form.the_total_spin_is_kept_exactly()
+        and _h21_return_map.truncated_hamiltonian_is_polynomial_in_p_with_smooth_coefficients()
+        and _h21_return_map.remainder_has_c9_bounds_in_unscaled_inner_and_scaled_outer_variables()
+    )
+
+
+@theorem
+def j3_the_inner_mean_and_the_relative_p4_terms():
+    """J3, a named sorry (a theorem of its own since 2026-12-18, same text)."""
+    return sorry(
+        "J3: quadrupole mean over the inner orbit; octupole and eccentricity b cost relative p^4"
+    )
+
+
+@theorem
+def j5_c_is_sigma_p_up_to_order_p_squared():
+    """J5, a named sorry (a theorem of its own since 2026-12-18, same text)."""
+    return sorry(
+        "J5: v bounded, that is c = sigma p + O(p^2), is a hypothesis of the band, not shown here"
+    )
+
+
+@theorem
 def the_lock_lemma_given_its_order_estimates():
     """D0 phi = p^2 v + O(p^3): the algebra above plus the order estimates by hand."""
     return (
@@ -206,9 +338,11 @@ def the_lock_lemma_given_its_order_estimates():
         and the_apsidal_rate_is_linear_in_l_squared_and_stays_in_plane()
         and the_frozen_apsidal_rate_in_the_locked_frame_has_zero_mean()
         and the_constants_of_the_rotation_agree()
-        and sorry("J1: the normal form (1) of note 183 section 1 (H21), taken as given")
-        and sorry("J2: relative O(p^2) scale errors: a^2, (pH/sqrt K)^4, 1/(p^2 Q), using c = O(p)")
-        and sorry("J3: quadrupole mean over the inner orbit; octupole and eccentricity b cost relative p^4")
-        and sorry("J4: freezing X, Y, c, Q over one circuit costs O(p^6) in the circuit increment of phi")
-        and sorry("J5: v bounded, that is c = sigma p + O(p^2), is a hypothesis of the band, not shown here")
+        and j1_the_normal_form_of_note_183_is_h21()
+        and j2_the_scale_errors_are_relative_order_p_squared()
+        and j3_the_inner_mean_and_the_relative_p4_terms()
+        and sorry(
+            "J4: freezing X, Y, c, Q over one circuit costs O(p^6) in the circuit increment of phi"
+        )
+        and j5_c_is_sigma_p_up_to_order_p_squared()
     )

@@ -28,8 +28,8 @@ naming/scale and abstract-step readings of join 8, and the `happens` readings of
 standard analysis, calculus, bookkeeping, or the readings the checker itself makes. Every one is
 listed in section 4, and none is open.
 
-`uv run totum` on the program: `ok (18 theorems; resting 8 on assumptions)`. `--sorries`
-prints nothing. `--evidence` puts the four concrete instances and the 3-D axis check on "nothing
+`uv run totum` on the program: `ok (16 theorems; resting 6 on assumptions)` (totum 0.6.0,
+2026-12-17; it was 18 and 8 before the splice moved, see below). `--sorries` prints nothing. `--evidence` puts the four concrete instances and the 3-D axis check on "nothing
 but their own numbers".
 
 ## 1. The statement
@@ -66,6 +66,13 @@ clearance leaf: root existence (this leaf's `happens` crossing) + "the Euler dat
 central configuration with `kappa = U1 / I > 0`" + the clearance radial law. No
 central-configuration hypothesis is left, and no `sorry` is left.
 
+**Since 2026-12-17 the splice is in the clearance leaf.** The clearance leaf now uses this program
+for the Euler case of its hypothesis (with the equilateral case and a check that there is no
+third kind), and its `sorry` is gone. Two programs cannot use each other, so this program no
+longer uses the clearance leaf, and the two theorems that called its radial law
+(`the_clearance_radial_law` and `exact_homothetic_clearance_for_the_euler_collinear_case`) moved
+there unchanged.
+
 Two readings are fixed (as in the source leaves). The frame is the centre frame
 (`sum m_i a_i = 0`); the energy `E = 0` is the energy there. The orbit is the **radial** homothetic
 one (`v_i = lambda a_i`, zero angular momentum); a homographic parabolic orbit that also turns is
@@ -75,7 +82,7 @@ one (`v_i = lambda a_i`, zero angular momentum); a homographic parabolic orbit t
 
 | Source | Status |
 | --- | --- |
-| [f3-exact-homothetic-clearance.md](f3-exact-homothetic-clearance.md) and its program | **Read in full** (markdown and program). Supplies the clearance radial law; its `sorry a_is_a_central_configuration` is not called. |
+| [f3-exact-homothetic-clearance.md](f3-exact-homothetic-clearance.md) and its program | **Read in full** (markdown and program). Supplies the clearance radial law. Since 2026-12-17 it uses this program, and the splice is there. |
 | [r2-g7-f3-euler-cc-equation-exact.md](r2-g7-f3-euler-cc-equation-exact.md) and its program | **Read in full** (markdown and program). Supplies the exact CC equation and `kappa = U1/I > 0`. |
 | [r2-g7-f3-euler-cc-existence.md](r2-g7-f3-euler-cc-existence.md) and its program | **Read in full** (markdown and program). Its algebra and monotonicity were checked; its `sorry` (the IVT) is **not used**: this leaf proves the crossing with `happens`. |
 | [r2-g7-f3-rational-euler-homothetic-starts.totum.py](r2-g7-f3-rational-euler-homothetic-starts.totum.py) | **One theorem read** (`the_radial_identity_on_the_closed_form`), as a cross-reference for join 5. Not called by this leaf; nothing rests on it (the same algebra is hand here). |
@@ -218,9 +225,9 @@ Two more readings close the algebra: dividing by `rho^2 (1+rho)^2 > 0` turns `F 
 By 3.2 and 3.3, on a root `rho` the Euler data is a central configuration with `kappa > 0`. By 3.4
 a root exists, with no `sorry`. By 3.5, a central configuration with `kappa > 0` and an `E = 0`
 radial start has clearance. Therefore the Euler collinear homothetic start has exact clearance.
-This is the content of `exact_homothetic_clearance_for_the_euler_collinear_case`, which calls the
-`happens` root, the exact-equation leaf's CC theorem, the checked scaling identity, and the
-clearance leaf's radial law. It does **not** call `clearance_leaf.a_is_a_central_configuration`
+This is the content of `exact_homothetic_clearance_for_the_euler_collinear_case` (in the clearance
+leaf since 2026-12-17), which calls the `happens` root, the exact-equation leaf's CC theorem, the
+checked scaling identity, and the clearance leaf's radial law. It does **not** call `clearance_leaf.a_is_a_central_configuration`
 (the old `sorry`), and no `sorry` at all remains in the chain (r22 and r30 spliced, r29 proved).
 
 The concrete exact instance (program, item V): masses `1, 1, 1`, shape `a = (-1, 0, 1)`,
@@ -267,7 +274,8 @@ needed direction and join 1's instance are now checked.
    remaining reading is the naming of bodies and the scale (3.6), plus the exact-equation leaf's
    own read that instantiates its abstract steps (`a_multiple_of_zero_is_zero`,
    `a_positive_product_has_a_positive_factor`) with `F = 0`, `z = F`, `ka = kappa` (3.6).
-   **No longer a hypothesis.**
+   **No longer a hypothesis.** Since 2026-12-17 the clearance leaf calls this, with the
+   equilateral case and a check that a central configuration off a line is equilateral.
 9. **The `happens` crossing is a zero of `h`.** The rule is stated of the auxiliary unknowns `rho`
    (with `rho' = 1`) and `hh` (with `hh' = h'(rho)`). Three things are read, not checked: `hh` is
    the value of `h` along the motion, `hh(t) = h(rho(t))`, so a crossing of `0` is a zero of `h`;
@@ -335,24 +343,28 @@ reduction and no `sorry`, so the leaf is proved-conditional and not strictly clo
 ## 8. Program results (exact)
 
     $ uv run totum three_bodies/leaves/b4-f-foundations-euler-cc-and-homothetic-clearance.totum.py
-    Euler CC splice: clearance leaf + exact-equation leaf + `happens` root (no sorry).
+    Euler CC: exact-equation leaf + `happens` root (no sorry); spliced in f3-exact.
     equal-mass Euler shape (-1, 0, 1): kappa = 5/4, U1 = 5/2, I = 2, lambda^2 = 5/2.
     gap 1 clears d = 1/2 and not d = 3/2; the positive root is a `happens` crossing.
-    ...: ok (18 theorems; resting 8 on assumptions)
+    ...: ok (16 theorems; resting 6 on assumptions)
 
     $ uv run totum --sorries three_bodies/leaves/b4-f-foundations-euler-cc-and-homothetic-clearance.totum.py
-    ...: ok (18 theorems; resting 8 on assumptions)        # no `sorry` line: none remains
+    ...: ok (16 theorems; resting 6 on assumptions)        # no `sorry` line: none remains
 
-The 8 "resting on assumptions" are the `given`-conditional implications and the one `throughout`
-of the `happens` crossing (the quartets of the CC identities with `given(Q = 0)`, the abstract
-positivity steps, the radial law with `given` start data, the clearance criterion with
-`given(g0 > d)`, and `rho > 0` along the root motion). They are met by the actual Euler data, and
+(totum 0.6.0, 2026-12-17, after the splice moved to the clearance leaf. Before, the first line read
+"Euler CC splice: ..." and the counts were 18 and 8. The radial law and the splice are now checked
+in the clearance leaf.)
+
+The 6 "resting on assumptions" (8 before the radial law moved out) are the `given`-conditional
+implications and the one `throughout` of the `happens` crossing (the quartets of the CC identities
+with `given(Q = 0)`, the abstract positivity steps, the clearance criterion with `given(g0 > d)`,
+and `rho > 0` along the root motion). They are met by the actual Euler data, and
 none is a `sorry` or an open reduction. `--evidence` puts `the_quintic_has_a_positive_root` on the
 `happens` throughout `rho > 0`, and the four concrete instances plus the 3-D axis check on "nothing
 but their own numbers". The source leaves: the exact-equation leaf is `ok (15 theorems; resting 5
-on assumptions)` with `--sorries` empty; the clearance leaf is `not finished (11 theorems; resting
-1 on sorry, 4 on assumptions)`, where the 1 `sorry` is `a_is_a_central_configuration`, which this
-leaf does **not** call; the existence leaf is `not finished (12 theorems; resting 3 on sorry)`,
+on assumptions)` with `--sorries` empty; the clearance leaf was `not finished (11 theorems; resting
+1 on sorry, 4 on assumptions)`, where the 1 `sorry` was `a_is_a_central_configuration` (since
+2026-12-17 it is `ok`, with no `sorry`, and it uses this leaf); the existence leaf is `not finished (12 theorems; resting 3 on sorry)`,
 whose `sorry` this leaf no longer uses.
 
 No float is used; every printed number is exact.

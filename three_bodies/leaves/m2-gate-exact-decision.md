@@ -4,18 +4,21 @@ Node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: computation. Program:
 [m2-gate-exact-decision.totum.py](m2-gate-exact-decision.totum.py).
 
 **Status: proved-conditional (adversarially re-checked: sound, table digits corrected).** The decision is exact arithmetic and the
-algebra is checked for all values. It rests on one named `sorry`, the
-mechanics of note 107 (sections 1 and 2), which I did not re-derive.
+algebra is checked for all values. The mechanics of note 107 (sections 1 and 2) are shown
+since 2026-12-17 for every state in space by
+[m2-note-107-gate](m2-note-107-gate.totum.py), which `note_107_mechanics` calls.
 
 ## Joins by reading, and sources
 
 Joins no program checks:
 
-1. **The mechanics (a `sorry`).** That (1) of note 107 excludes the
-   band `y in [t, 1+h]`, and that (2) `l <= G0` holds in the band. These
-   come from `L^2 <= 2TI`, `K <= M I U^2` and the Cauchy step. I read them
-   and did not redo them. The program names this as
-   `note_107_mechanics`.
+1. **The mechanics (shown).** That (1) of note 107 excludes the
+   band `y in [t, 1+h]`, and that (2) `l <= G0` holds in the band, are
+   `the_gate_excludes_the_band` and `the_gap_is_at_most_G0` of
+   `m2-note-107-gate`, for every state in space. Read are only its joins
+   J1 (its unknowns are note 107's state, in Jacobi arrows of the centre
+   frame), J2 (p = min(r_ij, r_ik) and the other named unknowns) and J3
+   (modus ponens from its checked theorems).
 2. **Frozen order from d > G0.** A change of order of `r_ij`, `r_ik`
    passes through `r_ij = r_ik`. That is the band at h = 1. There
    `l <= G0 < d`, against a gap of at least d on a safe prefix. This is
@@ -242,9 +245,8 @@ are proved by the program.
 
 ## 6. Remaining smaller statements
 
-1. **`note_107_mechanics`** (a `sorry` in the program): re-derive
-   (1) and (2) of note 107 from the integrals of motion. Elementary but
-   long. Proof by hand is in note 107 sections 1 and 2.
+1. **`note_107_mechanics`**: done 2026-12-17, by `m2-note-107-gate`
+   (note 107 sections 1 and 2 for every state in space).
 2. **`m2-band-transfer`** (named in the program as the other `sorry`,
    `what_is_left_after_the_gate_is_not_shown_here`): carry the margin
    across a change of pair through a jk-bound interval, for the 12

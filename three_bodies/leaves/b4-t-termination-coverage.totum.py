@@ -35,6 +35,13 @@ from totum import *
 #       blocked. The specific claims of notes 5/27 (unread) are untouched.
 #
 # JOINS BY READING (no program checks them):
+#   J-dup (2026-12-17). J3, J1 and J2 below are the same three steps as the
+#         theorems chazy_trichotomy_on_X, flow_computable_on_X and
+#         escape_two_quantifiers of t3-necessary-semidecidability: the same promise
+#         set X (E < 0, no hit at any t >= 0, no escape with positive limit speed),
+#         the same kinds B, P, O, the same hypotheses and conclusions (both .md
+#         files, section 1 and the joins). This program calls those theorems, so
+#         each step is listed once.
 #   J3. Chazy trichotomy X = B u P u O (hypothesis; r2-g9-t3-chazy-partition).
 #   J5. "exists w V(x,w), V decidable" = "a program halts on x" (textbook).
 #   J1. flow computability on X (t3-necessary-semidecidability section 3).
@@ -47,6 +54,18 @@ from totum import *
 #         intrinsic Q-Zariski closure of the orbit, an exact finite object.
 #   J-N27. r2-g9-t3-hardness-or-collapse (read): the shift embeddings of notes 5
 #         and 27 give program-input hardness only.
+#   J-E (2026-12-17). robust_scheme_incompleteness_input_N27 is a conditional:
+#         under N27, no robust scheme covers the points y_n. It is Theorem E of
+#         r2-g9-t3-hardness-or-collapse (md section 3), read and checked here
+#         (md section 9): the points y_n in the union G of the balls form an r.e.
+#         set W (a Sigma_1 search, J5); by soundness S cap W and W minus S are
+#         r.e.; if W were cofinite, S would be decidable, and N27 makes S
+#         Sigma_2-complete. So the theorem calls J5 and nothing else; N27 itself
+#         is the hypothesis of the claim, not a step of it.
+#   J1, J2, J3 (2026-12-17): no longer sorries in t3-necessary-semidecidability.
+#         J1 calls T2's validated Taylor integration (three named sorries of
+#         t2-finite-checkability-of-witnesses, open under T2); J2 and J3 call
+#         checked theorems of fact_what_is_left (t3 md section 9).
 # Sources READ: LEAF_B.md, CONTINUE.md, leaves/README.md, ROUND2.md (g9-t3),
 # CORE-c4-t3.md, b4-t-termination-coverage.*, r2-g9-t3-coverage-reduction,
 # t3-necessary-semidecidability, r2-g9-t3-hardness-or-collapse,
@@ -56,6 +75,9 @@ from totum import *
 # c4-t3-s1-l3, totum docs/specs/language.md. QUOTED, not read: Herman (ICM
 # 1998), Julliard-Tosel, Bruns, Pila-Wilkie, Chazy, Moore, Smith, GMPS. Nothing
 # rests on an unread source; every dynamic or arithmetic input is a named sorry.
+
+# J1, J2 and J3 are taken from this leaf's sibling (J-dup above).
+_t3 = use("t3-necessary-semidecidability")
 
 KINDS = ("B", "P", "O")
 
@@ -160,16 +182,19 @@ def input_size_does_not_determine_a_fixed_rule_s_behaviour():
 
 # ---------------------------------------------------------------------------
 # Named gaps. Each is a dynamic, arithmetic or textbook input. None is a finite
-# combinatorial fact, so no finite model carries it.
+# combinatorial fact, so no finite model carries it. The first, third and fourth
+# are taken from t3-necessary-semidecidability (J-dup), where they are no longer
+# sorries; robust_scheme_incompleteness_input_N27 is Theorem E (J-E); the other 7
+# are named sorries here.
 # ---------------------------------------------------------------------------
 
 
 @theorem
 def chazy_trichotomy_on_X():
-    """X = B u P u O, disjoint (hypothesis J3)."""
-    return sorry(
-        "chazy_trichotomy_on_X: Chazy classification for E < 0, no hit, no positive-speed escape"
-    )
+    """X = B u P u O, disjoint (hypothesis J3): the Chazy classification for E < 0, no hit, no
+    positive-speed escape. The same step as `chazy_trichotomy_on_X` of
+    t3-necessary-semidecidability (J-dup), so it is taken from there and listed once."""
+    return _t3.chazy_trichotomy_on_X()
 
 
 @theorem
@@ -180,16 +205,16 @@ def witness_search_is_semidecision():
 
 @theorem
 def flow_computable_on_X():
-    """The orbit size at a rational time is a computable real, uniformly in the start (J1)."""
-    return sorry(
-        "flow_computable_on_X: validated integration on X; open (t3-necessary-semidecidability)"
-    )
+    """The orbit size at a rational time is a computable real, uniformly in the start (J1). The
+    same step as `flow_computable_on_X` of t3-necessary-semidecidability (J-dup)."""
+    return _t3.flow_computable_on_X()
 
 
 @theorem
 def escape_two_quantifiers():
-    """For E<0, one body escapes iff a pair and a T have r<=a, R>=b for all t>=T (J2)."""
-    return sorry("escape_two_quantifiers: note 5 section 4, constants not re-derived")
+    """For E<0, one body escapes iff a pair and a T have r<=a, R>=b for all t>=T (J2). The same
+    step as `escape_two_quantifiers` of t3-necessary-semidecidability (J-dup)."""
+    return _t3.escape_two_quantifiers()
 
 
 @theorem
@@ -230,10 +255,14 @@ def um_universal_machine_in_flow():
 @theorem
 def robust_scheme_incompleteness_input_N27():
     """Under the program-input shift reduction N27, no robust scheme covers the
-    computable starts y_n. Conditional; does not refute T3."""
-    return sorry(
-        "robust_scheme_incompleteness_input_N27: Theorem E of r2-g9-t3-hardness; N27 unread"
-    )
+    computable starts y_n. Conditional; does not refute T3.
+
+    Since 2026-12-17: this is Theorem E of r2-g9-t3-hardness-or-collapse, whose
+    proof is read and checked (join J-E, md section 9). Its one textbook step is
+    J5, that a Sigma_1 search is a semi-decision, so it calls
+    `witness_search_is_semidecision` and rests on it. N27 is the hypothesis of
+    the claim, so nothing here rests on note 27."""
+    return witness_search_is_semidecision()
 
 
 @theorem
@@ -249,6 +278,8 @@ def a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour():
 #         finite_bit_strings_inject_into_dyadic_rationals
 #         input_size_does_not_determine_a_fixed_rule_s_behaviour
 #     11 named gaps stand for the dynamic, arithmetic and textbook inputs.
+#     3 of them are those of t3-necessary-semidecidability, called here.
+#     4 of the 11 are no longer sorries (2026-12-17): J1, J2, J3 and Theorem E.
 @main
 def report():
     proved = [
@@ -260,3 +291,5 @@ def report():
     for name in proved:
         print(f"    {name}")
     print("11 named gaps stand for the dynamic, arithmetic and textbook inputs.")
+    print("3 of them are those of t3-necessary-semidecidability, called here.")
+    print("4 of the 11 are no longer sorries (2026-12-17): J1, J2, J3 and Theorem E.")

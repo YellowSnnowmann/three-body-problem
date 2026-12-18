@@ -17,14 +17,21 @@ This program checks, by exhaustion on a small shape:
 
 Joins by reading, not checked here (they are in the markdown):
 
+- J-T1 (2026-12-17). H_S, acceptance of a witness by a format verifier implies the true
+  kind, is the claim of node T1 of LEAF_B.md ("every accepted certificate implies its
+  stated answer") for the verifiers of this list. So
+  `soundness_of_a_verifier_is_the_t1_obligation` calls the theorems that the four leaves of
+  T1 call in the tree (the soundness ledger, the sign and equality verifier, the hypothesis
+  ledger, the induction over trips) and rests on their named sorries, not on one of its own.
+  That those four together give T1 is the join of `node_t1` in tree/node_d.totum.py.
 - A verifier V_j is modelled by its acceptance-time table acc[(j, w)] = t: V_j(x, w)
   accepts after exactly t steps. A missing key means V_j(x, w) does not accept (it
   rejects, or, for a non-total verifier, it loops).
 - The step-bounded test "V_j(x, w) accepts within s steps" is a decidable, total
   predicate and is taken as given (a universal machine with a fuel counter). Hand join J1.
-- H_S (acceptance implies the true kind, the t1 obligation) is the one sorry.
-  H_X is NOT a hypothesis here: item 3 proves the disjointness from the definitions of
-  the kinds, so this program's single sorry is H_S alone. This corrects the first pass,
+- H_S (acceptance implies the true kind, the t1 obligation) is not shown here; it is T1
+  (J-T1). H_X is NOT a hypothesis here: item 3 proves the disjointness from the definitions
+  of the kinds, so H_S is the only open step, and it is T1's. This corrects the first pass,
   which held H_X as a hypothesis too. The discharge is the one of
   b4-x-integration-effective-t2-t3.md section 5 (its Theorem J), restated here.
 - The order theory of item 3 is stated over a four-value model of (liminf, limsup), not
@@ -38,6 +45,12 @@ No source was used in this program; Rogers and Sipser were not read.
 from itertools import product
 
 from totum import *
+
+# H_S is node T1 (J-T1): the programs of T1's four leaves.
+_t1_ledger = use("b4-t-termination-soundness-ledger")
+_t1_sign = use("t1-sign-and-equality-verifier")
+_t1_rows = use("t1-hypothesis-ledger")
+_t1_trips = use("t1-invariant-set-induction")
 
 NVER = 3
 WITS = ["", "0", "1"]  # in shortlex order; length is the code length
@@ -240,8 +253,20 @@ def two_accepting_verifiers_of_different_kinds_break_soundness():
 def soundness_of_a_verifier_is_the_t1_obligation():
     """H_S: acceptance of (x, w) by V_j implies a_j is the true kind of x. This is the t1
     obligation (soundness of each format verifier); it depends on the substrate of section 5
-    (L1) and the formats of t2. Not shown here. H_X is no longer in this sorry."""
-    return sorry("H_S from t1: acceptance of a witness by a format verifier implies the true kind")
+    (L1) and the formats of t2. Not shown here. H_X is no longer in this step.
+
+    H_S is the claim of node T1, every accepted certificate implies its stated answer, for the
+    verifiers of this list (J-T1). So this calls the same theorems as T1's four leaves in the
+    tree, and rests on their named sorries: it is not a second open step."""
+    return (
+        _t1_ledger.the_residual_of_soundness_is_the_witness_format_not_the_seven_true_orbit_classes()
+        and _t1_sign.sqrt_independence_for_zero_test()
+        and _t1_sign.critical_speed_equality_is_not_algebraic()
+        and _t1_rows.under_the_promise_the_ledger_has_no_row_that_is_only_assumed()
+        and _t1_rows.under_the_total_reading_the_ledger_has_no_row_that_is_only_assumed()
+        and _t1_trips.the_induction_over_real_states()
+        and _t1_trips.the_unseen_inputs_are_the_leaves()
+    )
 
 
 # Prints:

@@ -6,8 +6,10 @@ section 1. It is the sibling of [h15](h15-traverse-selection.md) and
 adds the exact link between the outer binding and the inner action.
 
 **Verdict: proved-conditional.** Every step is shown, by hand or by
-totum, except the intermediate value theorem, which totum marks
-`sorry` and which is proved in words in section 4. The statement
+totum, except the intermediate value lemma, which is proved in words
+in section 4. Since 2026-12-17 the program calls leaf h15's
+`traverse_exists_from_intermediate_values`, the same lemma, which in turn
+calls Claim T of the h5 graph-crossing leaf, a named `sorry` there. The statement
 is conditional on the joins J1 to J6 below, which no program checks.
 They are facts about the three-body flow quoted from notes 95, 183
 and 184. Nothing else is assumed. No step needed a correction of the
@@ -148,8 +150,12 @@ and g > l by minimality of t2. QED.
 
 Here t2 is "the first lower endpoint" and t1 is "the last upper
 endpoint before it". This proves item 3 for n >= N1(d). The lemma is
-the one `sorry` in the totum file
-(`intermediate_value_selection_of_endpoints`).
+the one open step of the totum file
+(`intermediate_value_selection_of_endpoints`). Since 2026-12-17 it
+calls h15's `traverse_exists_from_intermediate_values`: the same
+lemma with the same objects (g continuous on [0, S],
+g(0) > u > l >= g(S), t2 the least time with g <= l, t1 the greatest
+earlier time with g >= u). Read: g = f_n, S = s_n, u = 6d, l = d.
 
 ## 5. The segment [t1, t2] stays in a compact band
 
@@ -257,7 +263,8 @@ Checked by totum: the scalar steps cited by name. The run is
 
 The first reports 11 theorems, 10 resting on assumptions and one on
 `sorry`. The second lists that one sorry: the intermediate value
-theorem (section 4), which is proved in words above.
+lemma (section 4), which is proved in words above. Since 2026-12-17
+it is listed at Claim T of the h5 graph-crossing leaf, through h15.
 
 Not shown: J1 to J6 as statements about the flow. In particular the
 bounds r <= r_max, |s| <= S_max of J3 are quoted, and the

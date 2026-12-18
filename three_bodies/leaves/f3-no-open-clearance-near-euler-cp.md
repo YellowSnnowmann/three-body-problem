@@ -7,6 +7,9 @@ is ill-posed in three places (Section 1). The Kepler step is proved and checked
 
 ## Joins made by reading, and sources
 
+- J0 (2026-12-17). The reduction is now a join of named steps in the program (section 4):
+  that the steps chain (U1, then U2, then the return of the pair, then Claim K, with the
+  letters of one step those of the next), and Claim C, are read.
 - J1. The pericentre equation 2 hn q^2 - 2 mu q + c^2 = 0 and "q is the smaller
   root" (Section 2). Standard Kepler. Read, not checked.
 - J2. McGehee blow-up at infinity, the Euler equilibrium on it, its stable and
@@ -87,7 +90,7 @@ Both halves are theorems in the program (`pericentre_lower_bound_c2_over_two_mu`
 rational example (`mu = 1`, `c = d = 1/10`) is there.
 
 So: **if a bound pair has spin c with c^2 < mu d, its Kepler orbit comes within
-d at every pericentre.** This is the one-sided clearance floor of the
+d at every pericentre** (checked as `a_small_spin_puts_the_pericentre_within_d`). This is the one-sided clearance floor of the
 repository turned around: `never_this_near` says a floor exists when spin is
 large. Claim K says no floor exists when spin is small. The two meet at
 c^2 ~ mu d.
@@ -160,12 +163,21 @@ pair returning to pericentre afterwards.
 - If the orbit instead hits earlier, the lemma holds already for that y.
 
 **Theorem (conditional).** U1 and U2 imply the lemma, with NEAR(d) in place of
-HIT: apply Claim K to the pair at the moment given by U2.
+HIT: apply Claim K to the pair at the moment given by U2, once the real pair has
+come back to its pericentre.
 
-The program has this as the sorry `no_open_clearance_near_euler_cp`. The
-two statements are the sorries
+The two statements are the sorries
 `euler_equilibrium_is_hyperbolic_in_the_shape_direction` and
-`unstable_branch_leaves_a_bound_pair_with_small_spin`.
+`unstable_branch_leaves_a_bound_pair_with_small_spin`. Until 2026-12-17 the
+reduction itself was the sorry `no_open_clearance_near_euler_cp`. Now that
+theorem calls U1, U2, the two pericentre bounds and the checked step
+`a_small_spin_puts_the_pericentre_within_d` (`c^2 < mu d` gives `q < d`), and one
+narrower named sorry, `the_pair_returns_to_its_pericentre_after_the_departure`:
+from the moment of U2, the real pair comes to its pericentre at a finite later
+time (its Kepler orbit returns within one period, and the tide of the leaving
+body changes `c^2` and `hn` over that time by less than the margin
+`mu d - c^2`). The program's U2 does not state this return, so it is kept
+apart. It is item 3 of section 6. The count of `sorry`s stays 3.
 
 ## 5. The Lagrange case
 
@@ -181,7 +193,8 @@ irrational Lagrange CP states.
 1. U1, the eigenvalues at the Euler equilibrium (computable, not done).
 2. U2, the departure of nearby orbits with small spin (hard, analysis).
 3. The tidal change of c over a pair period, to move from the Kepler pair to the
-   real pair (estimates exist in the repository, not joined here).
+   real pair (estimates exist in the repository, not joined here). This is the
+   named sorry `the_pair_returns_to_its_pericentre_after_the_departure`.
 4. L > 0 small: existence of CP states with L != 0 and Euler limit shape.
 5. A float run is not used anywhere. No number here is a float.
 

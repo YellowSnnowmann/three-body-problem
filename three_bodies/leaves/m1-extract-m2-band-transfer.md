@@ -168,7 +168,7 @@ M2BT-15 to M2BT-19 take the sandwich as an antecedent and conclude a radius boun
   decrease.** The wanted object is node B itself. `m1o-no-summable-shortcut` and the first-five-
   turn oscillation of `r2-g4-ledger-K6` are quoted, not derived. Ineligible: open external
   analysis.
-- **D-11. Section 5 note-107 band facts:** the instantaneous bound `E_jk < -eta W/(1-y)`, the
+- **D-11. Section 5 note-107 band facts:** the instantaneous bound `E_jk <= -eta W/(1-y)`, the
   gap `l <= G0`, the passage time `>= (h-1)d/(2V)`, and "nothing bounds the energy of the pair
   that leaves the band". Cited note, read through leaves. Ineligible: cited source and external
   analysis. M2BT-21/M2BT-22 are the arithmetic of `G0` only.

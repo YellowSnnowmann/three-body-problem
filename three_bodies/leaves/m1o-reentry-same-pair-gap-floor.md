@@ -32,7 +32,14 @@ replaced by a sharp corrected statement**.
 - HAND JOIN 3: the averaging lemma AV and the passage lemma PC (sections 5, 6).
   The constants of AV exist by compactness and are not computed.
 - HAND JOIN 4: the C^1 estimate of section 7 (Gronwall, implicit functions).
-- The chem file checks the algebra only: 8 theorems pass, 3 named sorries.
+- JOIN 5 (2026-12-18): sublemma 2 of section 9 is the named sorry
+  `the_compact_phase_pair_identity` of
+  [b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes](b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.md),
+  which `the_inbound_crossing_is_a_launch_of_the_next_trip` calls. Read: c2 takes its data B,
+  conditions (a) to (d), S_0(B) and Theorem A from this leaf, so its inward re-entry box is the box
+  of section 3, and it claims the next outward crossing has the same pair nearest, with a margin.
+- The program checks the algebra only: 8 theorems pass; 3 named sorries are listed, one of
+  them c2's (join 5).
 - **Float run (evidence, not proof).** A DOP853 run with rtol 1e-12, for the
   family of Theorem B with equal masses 1, 1, 1, a0 = 1 and e0 = 1/2, at
   S = 25, 50, 100, 200. Script:
@@ -340,7 +347,8 @@ warns.
    place of exp(Lam t*).
 2. `the_inbound_crossing_is_a_launch_of_the_next_trip`: S2, the compact phase
    from the inbound crossing to the next outward crossing, same pair nearest,
-   with a margin.
+   with a margin. Since 2026-12-18 it calls c2's `the_compact_phase_pair_identity`,
+   which states this for the same box (join 5).
 3. `per_trip_losses_combine_to_a_common_margin`: cancellation of the per-trip
    spin drifts of exact order S^-3/2 (see `m1o-no-summable-shortcut`).
 4. Explicit values of the constant C_Z of Lemma AV. They are needed only to

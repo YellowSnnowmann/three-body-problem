@@ -14,8 +14,9 @@ sketch is false and is corrected in section 4.
 - J4. sqrt(q) is rational only if q is a square of a rational.
 - J5. Section 6 (E = 0 forces every distance rational) rests on the
   independence of square roots, [a1](a1-sqrt-independence.md). In the
-  program it is the sorry `sqrt_independence_from_a1`. The main lemma
-  (section 1 to 3) does not use it.
+  program it is `sqrt_independence_from_a1`, which since 2026-12-17 calls
+  a1's `sqrt_independence` (the same claim; a named sorry there, and a
+  tree step of node A). The main lemma (section 1 to 3) does not use it.
 - J6. The Hasse-Minkowski step in section 4 is read. It is not needed
   for the main lemma. An exhaustive search checks its outcome (below).
 - J7. The Euler family in section 7 is a central configuration by a
@@ -218,5 +219,6 @@ reduction is instead:
 - `uv run totum three_bodies/leaves/f3-no-rational-lagrange-cp.totum.py`
   passes. 20 theorems.
 - `--sorries` lists two: `three_is_not_a_sum_of_two_squares` (the descent)
-  and `sqrt_independence_from_a1` (A1, used only in Corollary B).
+  and, since 2026-12-17, a1-sqrt-independence's `sqrt_independence` (A1,
+  used only in Corollary B; before, the copy `sqrt_independence_from_a1`).
 - The full test suite and ruff were not run (deferred by the task).

@@ -1,9 +1,10 @@
 """Leaf b4-m1-margin-c1-drift-uniform-in-b: DR uniform in the launch radius B.
 
-Only SCALAR algebra is checked here. Everything the program rests on is either a
-one-variable polynomial inequality (checked), a scalar arithmetic identity (checked),
-or one of the named elementary-analysis joins listed below (not checked; hand proofs
-in the .md).
+Only SCALAR algebra is checked here, and (2026-12-17) one motion: the clock integral of
+section G, with `lasts`. Everything the program rests on is either a one-variable
+polynomial inequality (checked), a scalar arithmetic identity (checked), that motion
+(checked), or one of the named elementary-analysis joins listed below (not checked; hand
+proofs in the .md).
 
 NEW in this version: the tidal force and potential bounds of leaf
 s1-tidal-force-and-potential-bounds-general are NOT taken as a read join. They are
@@ -12,16 +13,35 @@ polynomial inequalities first_derivative_norm, second_derivative_norm,
 third_derivative_norm, all checked) together with the fundamental theorem of calculus
 along a chord. Only that single elementary FTC join (calculus_segment_bounds) is left
 for the analysis; its two-fold form is the Taylor integral remainder, i.e. the same
-elementary-analysis step as the sibling leaf's Taylor-remainder sorry.
+elementary-analysis step as the sibling leaf's Taylor-remainder sorry. Since 2026-12-17
+the two are merged: calculus_segment_bounds calls the sibling leaf's step (J-tide below),
+so the tree lists that leaf's two sorries once and this program has no sorry on DR's path.
 
 Named joins, not seen by totum (hand in the .md):
+  - J-clock (2026-12-17): leg_time_integral is now shown, without integrals, by a potential
+    that falls at least as fast as the clock integral grows (section G). Read: I is the
+    running time integral of R^-3 (it grows at R^-3 from 0 at the launch); R, R' and R'' of
+    the true outer motion on [t0, tau] are a motion of `lasts`, with R'' = A meeting
+    A R^2 <= -mt/2 (radial_acceleration_sign) and R >= S there; the generic unknowns of the
+    four theorems of section G are those quantities (totum does not link unknowns across
+    theorems).
   - calculus_segment_bounds: the fundamental theorem of calculus along the chord
     Y + s q, giving |T| <= C1 r/R^3, |Y'' + mt N/R^2| <= C3 r^2/R^4,
     |Psi*| <= C4 r^2/R^3, |grad_Y Psi*| <= C5 r^2/R^4, from the exact derivative
     norms of section A. Elementary one-variable calculus. Its two-fold form is the
     integral-remainder form of Taylor's theorem along the chord, i.e. the same
-    elementary-analysis step as the sibling leaf's Taylor-remainder sorry.
-  - leg_time_integral: the Beta integral over one monotone leg (hand, split at x = 1/2).
+    elementary-analysis step as the sibling leaf's Taylor-remainder sorry. Since 2026-12-17
+    it is no sorry of its own: it calls the sibling's step (J-tide).
+  - J-tide (2026-12-17): s1-tidal-force-and-potential-bounds-general's items 1 to 6 (its md
+    section 1), for every 0 < theta < 1 and all masses, are stated for the same objects:
+    T = m3 [F(Y - l2 q) - F(Y + l1 q)], Y'' = -mt [l2 F(Y + l1 q) + l1 F(Y - l2 q)],
+    Psi* = int_0^1 T(tq, Y).q dt, l1 = m2/kappa, l2 = m1/kappa, r <= theta R. At theta = 1/2
+    its items 1, 3, 4, 5, 6 are (1), (3), (4), (5) and grad_q Psi* = T of
+    calculus_segment_bounds, with the same constants (its C3 = 3 mt l1 l2/s^4 <= 12 mt, as
+    l1 l2 <= 1/4). Its segment bound and grad_q Phi = T are checked there; its two named
+    sorries are (A), (B) and the integrals of items 1 to 6.
+  - leg_time_integral: was the Beta integral over one monotone leg (hand, split at x = 1/2);
+    shown in section G since 2026-12-17, up to J-clock.
   - compact_primitive_W: smoothness of the Kepler flow and compactness of K for H3.
   - note87_force_bounds_H1: the octupole constant |T1| <= 300/R^4 that the quoted H3
     also uses (read from note 87 through r2-g1-drift-averaging-remainder-h3). Not
@@ -32,6 +52,9 @@ Named joins, not seen by totum (hand in the .md):
 """
 
 from totum import *
+
+# The tidal force and potential bounds for every theta and all masses (J-tide).
+_tide = use("s1-tidal-force-and-potential-bounds-general")
 
 m3, mt, kappa, ah, alo, eta, hm, c3, y = [
     unknown(n, above=0) for n in ("m3", "mt", "kappa", "ah", "alo", "eta", "hm", "c3", "y")
@@ -104,7 +127,7 @@ def tidal_constants_at_half():
 
 @theorem
 def calculus_segment_bounds():
-    """FUNDAMENTAL THEOREM OF CALCULUS along the chord, hand. With r <= theta R
+    """FUNDAMENTAL THEOREM OF CALCULUS along the chord. With r <= theta R
     (theta = 1/2) and |Y + s q| >= (1 - theta) R on s in [-l2, l1]:
       F(Y + h) - F(Y) = int_0^1 DF(Y + t h) h dt, and two-fold,
       F(Y + h) - F(Y) - DF(Y) h = int_0^1 (1 - t) D^2F(Y + t h)[h,h] dt.
@@ -117,14 +140,17 @@ def calculus_segment_bounds():
     symmetric). The two-fold form, int_0^1 (1-t) D^2F(Y+th)[h,h] dt, is the
     integral-remainder form of Taylor's theorem along the chord. It is the SAME
     elementary-analysis step as the sibling leaf's Taylor-remainder sorry, applied here
-    directly to the explicit algebraic derivative norms; the read join to
-    s1-tidal-force-and-potential-bounds-general is replaced by an in-file sorry of the
-    same strength, not by a weaker tool."""
-    return sorry(
-        "elementary FTC along the chord: chord integral of DF with ||DF|| <= 2/rho^3; "
-        "two-point FTC of DF with ||D^2F|| <= 6/rho^4; int_0^1 of the T bound; "
-        "grad_q Psi* = T. Hand."
-    )
+    directly to the explicit algebraic derivative norms.
+
+    A sorry of its own until 2026-12-17. It is now merged with the sibling leaf's step: it
+    calls `taylor_remainder_and_segment_steps` of s1-tidal-force-and-potential-bounds-general,
+    whose items 1 to 6 hold for every 0 < theta < 1 and all masses, with the segment bound and
+    grad_q Phi = T checked there and (A), (B) and items 1 to 6 its two named sorries. At
+    theta = 1/2 its items 1, 3, 4, 5 and 6 are (1), (3), (4), (5) and grad_q Psi* = T here,
+    with the same constants: C1 = 2 m3/s^3 = 16 m3, C3 = 3 mt l1 l2/s^4 <= 12 mt,
+    C4 = m3/s^3 = C1/2, C5 = 3 m3/s^4 = 48 m3 (s = 1 - theta = 1/2). Joined by reading:
+    J-tide at the top of this file."""
+    return _tide.taylor_remainder_and_segment_steps()
 
 
 # =====================================================================
@@ -272,8 +298,76 @@ def S_star_budgets_can_be_met():
 
 
 # =====================================================================
-# G. The Beta integral over one monotone leg.
+# G. The time integral of R^-3 over the excursion.
 # =====================================================================
+
+# The outer radius R, its rate v = R', its acceleration A = R'' (any number at each moment that
+# keeps A R^2 <= -mt/2, the bound of radial_acceleration_sign), and I, which grows at R^-3, so
+# that I(tau) - I(t0) is the time integral of R^-3 over [t0, tau] (J-clock).
+_R, _v, _A, _I = unknown("R"), unknown("v"), unknown("A"), unknown("I")
+_S = unknown("S", above=0)
+
+
+def _clock_potential(radius, speed):
+    """P = 2 v / (sqrt(mt) R sqrt(mt + v^2 R)). Written where mt + v^2 R > 0 and R > 0."""
+    return 2 * speed / (sqrt(mt) * radius * sqrt(mt + speed**2 * radius))
+
+
+def _clock_top(radius):
+    """2 / (sqrt(mt) R^(3/2)), the most that |P| can be at R."""
+    return 2 / (sqrt(mt) * radius * sqrt(radius))
+
+
+@theorem
+def the_clock_integral_and_its_potential_never_rise():
+    """Along R' = v, v' = A with A R^2 <= -mt/2 and R >= S > 0, and I' = R^-3: I + P never
+    rises, so I + P <= 2/(sqrt(mt) S^(3/2)) holds for ever once it holds at the start.
+
+    By hand: with u = v sqrt(R/mt), P = 2 u/(sqrt(mt) R^(3/2) sqrt(1 + u^2)) has
+    P' = R^-3 [(2/(1 + u^2)^(3/2)) (A R^2/mt + u^2/2) - 3 u^2/sqrt(1 + u^2)]
+       <= -R^-3 (1 + 2 u^2 + 3 u^4)/(1 + u^2)^(3/2) <= -R^-3,
+    as (1 + 2 u^2 + 3 u^4)^2 >= (1 + u^2)^3. One formula for the outward leg, the inward leg
+    and a final leg: no Beta integral, no change of variable, no end at the turn."""
+    with given(_R >= _S, mt + _v**2 * _R > 0):
+        potential = _clock_potential(_R, _v)
+        rate = 1 / _R**3
+        lift = sqrt(mt + _v**2 * _R)
+    return lasts(
+        [(_R, _v), (_v, _A), (_I, rate)],
+        always=[],
+        never_falls=[_clock_top(_S) - _I - potential >= 0],
+        throughout=[_A * _R**2 + mt / 2 <= 0, _R >= _S],
+        using=[(sqrt(mt) - lift) ** 2 >= 0],
+    )
+
+
+@theorem
+def a_launch_starts_below_the_top():
+    """At a launch, R = S and I = 0, and P <= 2/(sqrt(mt) S^(3/2)) for every launch speed v."""
+    with given(mt + _v**2 * _S > 0):
+        potential = _clock_potential(_S, _v)
+        lift = sqrt(mt + _v**2 * _S)
+    return show(_clock_top(_S) - potential >= 0, using=[(lift - _v * sqrt(_S)) ** 2 >= 0])
+
+
+@theorem
+def the_clock_potential_stays_above_minus_the_top():
+    """For R >= S > 0 and every v: P >= -2/(sqrt(mt) R^(3/2)) >= -2/(sqrt(mt) S^(3/2))."""
+    with given(_R >= _S, mt + _v**2 * _R > 0):
+        potential = _clock_potential(_R, _v)
+        lift = sqrt(mt + _v**2 * _R)
+        near = show(potential + _clock_top(_R) >= 0, using=[(lift + _v * sqrt(_R)) ** 2 >= 0])
+        return near and show(_clock_top(_S) - _clock_top(_R) >= 0)
+
+
+@theorem
+def the_clock_integral_is_at_most_c3_S_to_the_minus_three_halves():
+    """From the three theorems above, at any tau of the excursion: I(tau) <= top - P(tau) and
+    P(tau) >= -top give I(tau) <= 2 top = 4 S^(-3/2)/sqrt(mt) <= c3 S^(-3/2), c3 = 18/sqrt(mt)."""
+    reached, potential = unknown("I at tau"), unknown("P at tau")
+    top = _clock_top(_S)
+    with given(reached <= top - potential, potential >= -top):
+        return show(reached <= 2 * top) and show(2 * top <= (18 / sqrt(mt)) / (_S * sqrt(_S)))
 
 
 @theorem
@@ -286,18 +380,27 @@ def beta_integral_split_arithmetic():
     factor m_tot^(-1/2) B^(-3/2) and x0 = S/B, B^(-3/2) x0^(-3/2) = S^(-3/2), so the leg
     is <= m_tot^(-1/2)[(2 sqrt 2/3) S^(-3/2) + 8 B^(-3/2)] <= (2 sqrt 2/3 + 8) S^(-3/2)
     <= 9 S^(-3/2) since B >= S. The scalar facts checked here are
-    2^(5/2) * 2 sqrt(1/2) = 8 and 2 sqrt 2 / 3 + 8 <= 9."""
+    2^(5/2) * 2 sqrt(1/2) = 8 and 2 sqrt 2 / 3 + 8 <= 9. Since 2026-12-17 this hand route
+    is not on the path of DR: leg_time_integral is shown by the clock potential above."""
     return agrees(4 * sqrt(2) * 2 * sqrt(1 / 2), 8) and (2 * sqrt(2) / 3 + 8 <= 9)
 
 
 @theorem
 def leg_time_integral():
-    """Hand (split at x = 1/2, arithmetic in beta_integral_split_arithmetic):
-    int_{x0}^1 x^(-5/2)(1-x)^(-1/2) dx <= 9 x0^(-3/2), 0 < x0 <= 1. Hence on one monotone
-    leg int R^-3 dt <= 9 S^(-3/2)/sqrt(mt), and two legs give c3 = 18/sqrt(mt). A sorry
-    only because totum has no integrals."""
-    return sorry(
-        "Beta-type integral bound; hand, split at x = 1/2; a sorry only for lack of integrals"
+    """On an excursion from a launch at R = S, int_{t0}^{tau} R^-3 dt <= 4 S^(-3/2)/sqrt(mt)
+    <= c3 S^(-3/2), c3 = 18/sqrt(mt), for every tau up to which R >= S and
+    R'' <= -mt/(2 R^2) (radial_acceleration_sign; on a good interval of section 5 of the .md).
+    This is what DR takes from the leg integral: the hand proof got it from the Beta-type
+    bound int_{x0}^1 x^(-5/2)(1-x)^(-1/2) dx <= 9 x0^(-3/2), 9 S^(-3/2)/sqrt(mt) on each of two
+    monotone legs. It is shown here without integrals, for both legs and a final leg at once,
+    with 4 in place of 18: the clock potential P falls at least as fast as I grows. A sorry
+    until 2026-12-17, as totum has no integral that ends at the turn, where (1-x)^(-1/2) has no
+    value. Joined by reading: J-clock (top of this file)."""
+    return (
+        the_clock_integral_and_its_potential_never_rise()
+        and a_launch_starts_below_the_top()
+        and the_clock_potential_stays_above_minus_the_top()
+        and the_clock_integral_is_at_most_c3_S_to_the_minus_three_halves()
     )
 
 
@@ -335,7 +438,7 @@ def averaging_remainder_H3():
 @theorem
 def tidal_bounds_from_algebra():
     """The tidal bounds (1),(3),(4),(5) follow from the EXACT algebraic derivative norms of
-    section A and the single FTC join. No read join to another leaf is used."""
+    section A and the single FTC join, since 2026-12-17 the sibling leaf's step (J-tide)."""
     return (
         first_derivative_norm()
         and second_derivative_norm()
@@ -347,12 +450,19 @@ def tidal_bounds_from_algebra():
 
 @theorem
 def dr_uniform_in_B():
-    """DR uniform in B, from the re-derived tidal bounds, the outer integrals and the scalar
-    algebra: |a - a0| <= C_a S^-3, | |s| - |s0| | <= C_s S^(-3/2), |eps - eps0| <= C_e S^-3,
-    |h| <= 2 hm. Constants free of B, the launch speed, the outer energy, the duration and
-    the trip index. This is the core DR conclusion; it rests on TWO named elementary-analysis
-    joins only: calculus_segment_bounds (FTC) and leg_time_integral (Beta integral). It does
-    NOT rest on H3 or on compact_primitive_W."""
+    """DR uniform in B, the theorem of section 0 of the .md. Let S >= S*, and t0 a launch:
+    R = S, R' >= 0, the pair (1,2) nearest, a(t0) in [alo + da, ah - da], e(t0) <= 1 - eta,
+    |h(t0)| <= hm. On the excursion [t0, t1] (t1 the first return to R = S, or infinity):
+    R >= S and the pair stays nearest, |a - a0| <= C_a S^-3 <= C_L S^(-3/2),
+    | |s| - |s0| | <= C_s S^(-3/2), |eps - eps0| <= C_e S^-3, |h| <= 2 hm. S*, C_a, C_s, C_e,
+    C_L depend on the masses, alo, ah, da, eta and hm only: not on B, the launch speed, the
+    outer energy, the duration or the trip index. There is no NOHIT hypothesis.
+
+    From the re-derived tidal bounds, the outer integrals and the scalar algebra. It rests on
+    the FTC along the chord, calculus_segment_bounds, which since 2026-12-17 is the sibling
+    leaf's step (J-tide) and rests on its two named sorries; leg_time_integral is shown
+    since 2026-12-17 (section G, J-clock), so the Beta-integral arithmetic, a numerical
+    agreement, is no longer a step of DR. It does NOT rest on H3 or on compact_primitive_W."""
     return (
         tidal_bounds_from_algebra()
         and energy_drift_constant()
@@ -368,7 +478,6 @@ def dr_uniform_in_B():
         and radial_acceleration_sign()
         and no_bounded_nonreturn_leg()
         and S_star_budgets_can_be_met()
-        and beta_integral_split_arithmetic()
         and leg_time_integral()
     )
 

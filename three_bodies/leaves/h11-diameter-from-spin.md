@@ -2,11 +2,13 @@
 
 Leaf of H1 in [LEAF_B.md](../../LEAF_B.md). It is the first half of the first
 paragraph of [note 184](../notes/184-b-polar-band.md), section 1.
-Status: **proved**, with the source join J1 and the analytic join J3 below.
-The scalar steps, the vector norm bounds J2, and the gap triangle inequality
-are in [the totum file](h11-diameter-from-spin.totum.py). The remaining
-joins J1 and J3 are named sorries there (`uv run totum --sorries` lists
-exactly those two).
+Status: **proved**, with the joins J1 and J3 below. The scalar steps, the
+vector norm bounds J2, the gap triangle inequality and, since 2026-12-17, the
+Jacobi forms of J1 are in [the totum file](h11-diameter-from-spin.totum.py).
+J3 now calls the intermediate value theorem, J5 of
+[b4-f-foundations-validated-tracking](b4-f-foundations-validated-tracking.totum.py),
+a named textbook sorry already in the tree. So `uv run totum --sorries` lists
+that one step and nothing of this program.
 
 ## Read, quoted, joined by reading
 
@@ -14,20 +16,23 @@ exactly those two).
   weak floor) and 52 (variables q,u,Y,V,s,h). Note 101 was not used.
   Note 89 was not used.
 * No paper is used. It is an elementary hand estimate.
-* J1 (by reading and hand algebra, section 1 here): E and L of note 95 are
+* J1 (checked since 2026-12-17, section 1 here): E and L of note 95 are
   the total energy and spin divided by the reduced mass mu12, with weights
-  1, m3/m2, m3/m1.
+  1, m3/m2, m3/m1. Read: the units of note 95, the centre-of-mass frame, and
+  that the plain names are the sizes (program docstring, J1).
 * J2 (checked with vectors: `inner_spin_is_bounded_by_the_norms`,
   `outer_spin_is_bounded_by_the_norms`, `pair_centre_lies_inside_the_diameter`,
   `a_bounded_square_gives_a_bounded_length`): |s| <= r|u|, |h| <= R|V|, and
   r, R <= D.
 * J3 (triangle inequality checked with vectors,
-  `gaps_obey_the_triangle_inequality`; continuity and the interval-crossing
-  still a named sorry): the three gaps are continuous and obey the triangle
-  inequality.
+  `gaps_obey_the_triangle_inequality`; the interval-crossing is the
+  intermediate value theorem, a named textbook sorry): the three gaps are
+  continuous and obey the triangle inequality. Read: the gaps are continuous
+  in time, so D = min(g13, g23) - g12 is continuous, and a zero of D is a tie
+  of the two nearest gaps (section 5).
 * The totum file checks the scalar chain, the cross-product norm bounds, the
-  pair-centre convexity, and the gap triangle inequality after J1. J1 and the
-  continuity/interval-crossing half of J3 are named sorries.
+  pair-centre convexity, the gap triangle inequality and the J1 algebra. The
+  interval-crossing half of J3 rests on the intermediate value theorem.
   A float run is not used anywhere.
 
 ## Statement
@@ -75,6 +80,15 @@ and lambda alpha = m3/m2, lambda beta = m3/m1 (use lambda = m3(m1+m2)/(m1 m2)).
 Weights w12 = 1, w13 = lambda alpha, w23 = lambda beta have sum W.
 This is a conserved quantity; L is conserved too. (Both are read in note 95;
 the algebra above checks they agree with the physical ones.)
+
+Checked since 2026-12-17, for every masses and every positions and velocities
+(no case of the masses is needed): `the_jacobi_vectors_give_the_other_two_gaps`
+(Y + beta q = x3 - x1, Y - alpha q = x3 - x2, Y = alpha (x3 - x1) + beta (x3 - x2)),
+`the_kinetic_energy_and_the_spin_over_mu12_are_the_jacobi_forms` (the two splits,
+with the centre-of-mass terms written out, so they hold in any frame) and
+`the_energy_over_mu12_is_the_note_95_form` (E/mu12 = T - U = eps + rho B - Psi, and
+the weights). Read: the units (G(m1+m2) = d = 1, energy and spin unit mu12), the
+centre-of-mass frame (x_c = v_c = 0) and the names of the sizes.
 
 ## 2. Speeds (item 1)
 
@@ -136,11 +150,14 @@ stays the unique nearest pair, r12 = m <= 3W, and |s| <= r|u| <= 3W C1.
 (The task says "pair 12 closest" at the start; at the start this is also
 unique by the same tie argument.)
 
-The continuity and the open-set partition are the remaining part of J3 and
-are a named sorry in the totum file. `hits` shows a first zero of a level
-that rises at a fixed positive rate, which is the opposite direction, so it
-does not discharge this step: no totum rule says that a continuous gap
-difference which is nonzero at one time stays nonzero on the connected prefix.
+The continuity and the open-set partition are the remaining part of J3. In
+the program it is the intermediate value theorem (J5 of the validated-tracking
+leaf, a named textbook sorry): D = min(g13, g23) - g12 is continuous, positive
+at t = 0, and negative at any time t1 where another pair is the unique nearest.
+So D has a zero s in (0, t1), and at s two gaps tie for least. `hits` shows a
+first zero of a level that rises at a fixed positive rate, which is the
+opposite direction: no totum rule says that a continuous gap difference which
+is nonzero at one time stays nonzero on the connected prefix.
 
 With p0 as stated, c/(2C) = c/(6W) gives the condition used in this section.
 
@@ -149,11 +166,11 @@ With p0 as stated, c/(2C) = c/(6W) gives the condition used in this section.
 * Shown by hand and by totum scalar and vector steps: items 1 to 4,
   including the cross-product norm bounds and the pair-centre convexity (J2)
   and the gap triangle inequality (J3).
-* Remaining named sorries in the totum file: J1 (the energy and spin algebra
-  of section 1; the mass ratios alpha, beta are positive proper fractions, which
-  a whole-number `given` case cannot witness, and the velocity and spin
-  transformation is a source join), and the continuity and interval-crossing
-  part of J3.
+* Remaining named sorry: none in the totum file. The interval-crossing part
+  of J3 rests on the intermediate value theorem (J5 of the validated-tracking
+  leaf). J1 is checked; its units, frame and names are read. Item 4 is also
+  `the_pair_size_and_its_spin_are_bounded`: r <= 3W and |s|^2 <= 18 W^3, so
+  r, |s| <= C0 = 3W sqrt(2W). Leaf h311 uses this as its J4.
 * Not claimed: that pair 12 is the closest *after* the prefix leaves the
   floor, that R p^2 is large, or any dynamics. Those belong to later
   leaves of H1 and H3. The constants are effective in the masses.

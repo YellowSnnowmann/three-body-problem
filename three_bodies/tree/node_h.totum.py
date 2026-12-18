@@ -62,8 +62,9 @@ def leaf_h11_diameter_from_spin():
     """h11-diameter-from-spin. Bounded speeds, bounded nearest gap, diameter at least c/p.
 
     Leaf of H1. Proof: [h11-diameter-from-spin.md](../leaves/h11-diameter-from-spin.md). This
-    calls `h11_chain` of its program, which together rest on all 3 named `sorry`s that the
-    program lists.
+    calls `h11_chain` of its program. The program has no named `sorry` of its own (J1 is
+    checked since 2026-12-17); its J3 rests on the intermediate value theorem, the named
+    textbook sorry J5 of b4-f-foundations-validated-tracking, which `--sorries` lists.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -75,8 +76,9 @@ def leaf_h312_closest_pair_trap():
     """h312. The closest-pair trap, with constants.
 
     Leaf of H1. Proof: [h312-closest-pair-trap.md](../leaves/h312-closest-pair-trap.md). This
-    calls `the_closest_pair_is_the_same_at_every_time_of_the_prefix` of its program, which
-    together rest on all 3 named `sorry`s that the program lists.
+    calls `the_closest_pair_is_the_same_at_every_time_of_the_prefix` of its program, which has
+    no named `sorry` of its own: its J1a and J3 call h11's J1 (checked) and J3, which rests on
+    the intermediate value theorem of b4-f-foundations-validated-tracking.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -88,8 +90,9 @@ def leaf_h12_nearest_pair_trapped():
     """h12. The nearest pair is trapped (serves H1).
 
     Leaf of H1. Proof: [h12-nearest-pair-trapped.md](../leaves/h12-nearest-pair-trapped.md). This
-    calls `the_nearest_pair_is_trapped` of its program, which together rest on all 1 named
-    `sorry`s that the program lists.
+    calls `the_nearest_pair_is_trapped` of its program, which has no named `sorry` of its own
+    since 2026-12-17: its part (b) calls h311's J1 (note 89 (3), read) through h14 and checks
+    the rest.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -115,8 +118,9 @@ def leaf_h14_inner_eccentricity_band():
 
     Leaf of H1. Proof:
     [h14-inner-eccentricity-band.md](../leaves/h14-inner-eccentricity-band.md). This calls
-    `band_dynamics_joins_are_open` of its program, which together rest on all 3 named `sorry`s
-    that the program lists.
+    `band_dynamics_joins_are_open` of its program, which has no named `sorry` of its own since
+    2026-12-17: J2 and J4 are checked (with h11's J1, h311's tide gradient and h15's rate steps),
+    and J1 calls h311's J1 (note 89 (3), read), the one step `--sorries` lists.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -131,7 +135,10 @@ def leaf_h311_floor_small_eccentricity():
     [h311-floor-small-eccentricity.md](../leaves/h311-floor-small-eccentricity.md). This calls
     `j1_periapsis_against_actual_distance`, `j2_tide_is_order_p6_and_binding_changes_slowly`,
     `j3_traverse_has_a_seven_unit_window`, `j4_a_priori_bounds_on_pair_size_and_spin` of its
-    program, which together rest on all 4 named `sorry`s that the program lists.
+    program, which together rest on 1 named `sorry` that the program lists (J1, note 89 (3),
+    also called by h14's J1 and h12's part (b)) and, through J4 (h11's lemma since 2026-12-17),
+    on the intermediate value theorem. J2 and J3 are shown, with the joins by reading at the top
+    of the program.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -148,8 +155,9 @@ def leaf_h15_traverse_selection():
     """h15-traverse-selection: pick the traverse of the band.
 
     Leaf of H1. Proof: [h15-traverse-selection.md](../leaves/h15-traverse-selection.md). This
-    calls `traverse_exists_from_intermediate_values` of its program, which together rest on all 1
-    named `sorry`s that the program lists.
+    calls `traverse_exists_from_intermediate_values` of its program, which has no named `sorry` of
+    its own since 2026-12-17: it calls Claim T of h5-graph-crossing-contradiction, the same lemma
+    (shifted), a named sorry there.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -161,8 +169,9 @@ def leaf_h313_traverse_extraction():
     """h313-traverse-extraction: from unbounded diameter to a long traverse.
 
     Leaf of H1. Proof: [h313-traverse-extraction.md](../leaves/h313-traverse-extraction.md). This
-    calls `intermediate_value_selection_of_endpoints` of its program, which together rest on all
-    1 named `sorry`s that the program lists.
+    calls `intermediate_value_selection_of_endpoints` of its program, which has no named `sorry`
+    of its own since 2026-12-17: it calls h15's `traverse_exists_from_intermediate_values`, the
+    same lemma, which calls Claim T of h5-graph-crossing-contradiction, a named sorry there.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -175,8 +184,8 @@ def leaf_h16_action_coordinate_identity():
 
     Leaf of H1. Proof:
     [h16-action-coordinate-identity.md](../leaves/h16-action-coordinate-identity.md). This calls
-    `estimates_of_one_h21_remainder` of its program, which together rest on all 1 named `sorry`s
-    that the program lists.
+    `estimates_of_one_h21_remainder` of its program, which has no named `sorry` of its own since
+    2026-12-17: it calls the theorems of the two H21 leaves, which rest on their named sorries.
 
     Joined by reading: that the called theorems state what H1 takes from this leaf.
     """
@@ -280,8 +289,10 @@ def leaf_h22_spin_rate_and_frame_lock():
 
     Leaf of H22. Proof:
     [h22-spin-rate-and-frame-lock.md](../leaves/h22-spin-rate-and-frame-lock.md). This calls
-    `the_lock_lemma_given_its_order_estimates` of its program, which together rest on all 5 named
-    `sorry`s that the program lists.
+    `the_lock_lemma_given_its_order_estimates` of its program, which together rest on the 3 named
+    `sorry`s of its own that the program lists (J3, J4, J5; J2 is checked since 2026-12-17) and,
+    since 2026-12-18, through J1, on the five sorries of the two H21 leaves (H21's normal form,
+    which J1 calls).
 
     Joined by reading: that the called theorems state what H22 takes from this leaf.
     """
@@ -310,7 +321,8 @@ def leaf_h23_outer_eccentricity_drift():
     [h23-outer-eccentricity-drift.md](../leaves/h23-outer-eccentricity-drift.md). This calls
     `the_remainders_and_the_exhaustion_of_p4_terms`,
     `the_p2_relative_corrections_to_dC_are_frozen_constants_up_to_p4_variation` of its program,
-    which together rest on all 2 named `sorry`s that the program lists.
+    which together rest on the 1 named `sorry` of its own that the program lists (J5) and, since
+    2026-12-18, through its J3, on leaf h22-spin's J1 (H21), J3 and J5.
 
     Joined by reading: that the called theorems state what H23 takes from this leaf.
     """
@@ -326,8 +338,10 @@ def leaf_h23_torque_integration_by_parts():
 
     Leaf of H23. Proof:
     [h23-torque-integration-by-parts.md](../leaves/h23-torque-integration-by-parts.md). This
-    calls `h23_torque_value` of its program, which together rest on all 2 named `sorry`s that the
-    program lists.
+    calls `h23_torque_value` of its program, which together rest on the 2 named `sorry`s of its
+    own that the program lists (R4, and R1 narrowed to |s| along a circuit) and, since 2026-12-18,
+    through R1 and R2, on H21 (by leaf h22-spin's J1), h22-spin's J3 and J5,
+    h22-inner-averaged-rates' remainders and h24-slow's completeness.
 
     Joined by reading: that the called theorems state what H23 takes from this leaf.
     """
@@ -369,8 +383,10 @@ def leaf_h24_lambda_assembly_and_saddle():
 
     Leaf of H24. Proof:
     [h24-lambda-assembly-and-saddle.md](../leaves/h24-lambda-assembly-and-saddle.md). This calls
-    `saddle_algebra` of its program, which together rest on all 3 named `sorry`s that the program
-    lists.
+    `saddle_algebra` of its program, which together rest on the 1 named `sorry` of its own that
+    the program lists (J2) and, since 2026-12-18, through J1, on h24-slow's completeness and on
+    leaf h23's (4) (its R4, and through R1, R2 the sorries that h23 lists), and through J4 on
+    H21's N1 and N2.
 
     Joined by reading: that the called theorems state what H24 takes from this leaf.
     """
@@ -411,8 +427,10 @@ def leaf_h314_slow_drift_per_revolution():
 
     Leaf of H31. Proof:
     [h314-slow-drift-per-revolution.md](../leaves/h314-slow-drift-per-revolution.md). This calls
-    `h314_slow_drift_per_revolution` of its program, which together rest on all 7 named `sorry`s
-    that the program lists.
+    `h314_slow_drift_per_revolution` of its program, which together rest on all 5 named `sorry`s
+    that the program lists: 4 of its own (J2, J3, J4, J9), and its J5's rotation half, which is
+    leaf h21's `the_total_spin_is_kept_exactly` (2026-12-17). Its J6 is shown in leaf h311, and
+    its J7 from its J2 to J4 (2026-12-17).
 
     Joined by reading: that the called theorems state what H31 takes from this leaf.
     """
@@ -455,8 +473,9 @@ def leaf_h322_limit_secular_equations():
 
     Leaf of H32. Proof:
     [h322-limit-secular-equations.md](../leaves/h322-limit-secular-equations.md). This calls
-    `h322_limit_secular_equations` of its program, which together rest on all 6 named `sorry`s
-    that the program lists.
+    `h322_limit_secular_equations` of its program, which together rest on the 4 named `sorry`s of
+    its own that the program lists (J1, J2, H1, H3; its H2 is shown since 2026-12-17) and, since
+    2026-12-18, through J3, on leaf h311's J1 and the intermediate value theorem under h11.
 
     Joined by reading: that the called theorems state what H32 takes from this leaf.
     """
@@ -469,7 +488,8 @@ def leaf_h323_diagonal_neighborhood():
 
     Leaf of H32. Proof: [h323-diagonal-neighborhood.md](../leaves/h323-diagonal-neighborhood.md).
     This calls `the_sine_inequality_is_by_hand` of its program, which together rest on all 1
-    named `sorry`s that the program lists.
+    named `sorry`s that the program lists: the bound 3 < pi < 16/5 on the exact pi (the sine
+    inequality itself is shown from it).
 
     Joined by reading: that the called theorems state what H32 takes from this leaf.
     """
@@ -515,8 +535,9 @@ def leaf_h332_section_rates():
     """H332. The two section rates, with sources for each error.
 
     Leaf of H33. Proof: [h332-section-rates.md](../leaves/h332-section-rates.md). This calls
-    `h332_section_rates` of its program, which together rest on all 5 named `sorry`s that the
-    program lists.
+    `h332_section_rates` of its program, which together rest on the 2 named `sorry`s of its own
+    that the program lists (J2, J3) and, since 2026-12-18, through J1, J4 and J5, on four of the
+    five sorries of the two H21 leaves (all but `the_total_spin_is_kept_exactly`).
 
     Joined by reading: that the called theorems state what H33 takes from this leaf.
     """
@@ -589,7 +610,8 @@ def leaf_h41_graph_transform_gap():
 
     Leaf of H41. Proof: [h41-graph-transform-gap.md](../leaves/h41-graph-transform-gap.md). This
     calls `open_joins` of its program, which together rest on all 6 named `sorry`s that the
-    program lists (its J7 is shown, with no `sorry`).
+    program lists: its J1 to J4 and J6, and the Banach fixed point step of leaf
+    h43-herman-hypotheses-and-separation, which its J5 calls (J5 and J7 are shown).
 
     Joined by reading: that the called theorems state what H41 takes from this leaf.
     """
@@ -619,8 +641,9 @@ def leaf_h42_exact_reduced_return():
     """h42-exact-reduced-return: the reduced return map is exact.
 
     Leaf of H42. Proof: [h42-exact-reduced-return.md](../leaves/h42-exact-reduced-return.md).
-    This calls `averaged_primitive_gives_the_same_periods` of its program, which together rest on
-    all 3 named `sorry`s that the program lists.
+    Its program lists no `sorry` (since 2026-12-17 its three textbook facts are checked in the
+    cases used); this calls `averaged_primitive_gives_the_same_periods`. What it leaves open is in
+    its .md, as joins by reading.
 
     Joined by reading: that the called theorems state what H42 takes from this leaf.
     """
@@ -683,7 +706,8 @@ def leaf_h43_herman_hypotheses_and_separation():
     Leaf of H43. Proof:
     [h43-herman-hypotheses-and-separation.md](../leaves/h43-herman-hypotheses-and-separation.md).
     This calls `the_lemma_h43_herman_hypotheses_and_separation` of its program, which together
-    rest on all 4 named `sorry`s that the program lists.
+    rest on all 5 named `sorry`s that the program lists: 2 of its own and 3 of leaf
+    h42-area-density-and-crossing, the same textbook steps, which it calls since 2026-12-17.
 
     Joined by reading: that the called theorems state what H43 takes from this leaf.
     """
@@ -710,8 +734,10 @@ def leaf_h44_tube_entry_growth():
     """h44. A long safe crossing enters the p^M tube.
 
     Leaf of H44. Proof: [h44-tube-entry-growth.md](../leaves/h44-tube-entry-growth.md). This
-    calls `joins_of_the_tube_entry_lemma` of its program, which together rest on all 3 named
-    `sorry`s that the program lists.
+    calls `joins_of_the_tube_entry_lemma` of its program, which together rest on all 2 named
+    `sorry`s that the program lists, both of leaf h5: `traverse_stays_in_the_neighbourhood`, which
+    is its J1 (since 2026-12-17), and `exact_return_map_has_the_row_form`, which is its J2 (since
+    2026-12-18, one text names both forms). Its J3 is shown, half in leaf h5.
 
     Joined by reading: that the called theorems state what H44 takes from this leaf.
     """
@@ -725,8 +751,10 @@ def leaf_h44_shadow_and_crossing():
     Leaf of H44. Proof: [h44-shadow-and-crossing.md](../leaves/h44-shadow-and-crossing.md). This
     calls `mean_value_form_of_the_w_map`, `the_graph_orbit_and_the_cylinder_lift`,
     `an_invariant_essential_circle_in_the_strip_separates_the_ends`,
-    `the_interface_hypotheses_S_and_C` of its program, which together rest on all 4 named
-    `sorry`s that the program lists.
+    `the_interface_hypotheses_S_and_C` of its program, which together rest on all 3 named
+    `sorry`s that the program lists: 2 of its own and the separation step of leaf
+    h5-graph-crossing-contradiction, which it calls. Its mean value form of the w map is shown,
+    with the mean value inequality of leaf h44-tube-entry-growth (both since 2026-12-17).
 
     Joined by reading: that the called theorems state what H44 takes from this leaf.
     """
@@ -774,8 +802,10 @@ def leaf_h5_hyperbolic_max_step():
     Leaf of H5. Proof: [h5-hyperbolic-max-step.md](../leaves/h5-hyperbolic-max-step.md). This
     calls `induction_closed_forward_for_unstable_type`, `ln_one_plus_x_at_least_half_x`,
     `exact_return_map_has_the_row_form`, `traverse_stays_in_the_neighbourhood` of its program,
-    which together rest on all 3 named `sorry`s that the program lists
-    (`ln_one_plus_x_at_least_half_x` is shown, with no `sorry`).
+    which together rest on all 2 named `sorry`s that the program lists
+    (`ln_one_plus_x_at_least_half_x` is shown, with no `sorry`, and so is the chain induction
+    `induction_closed_forward_for_unstable_type` since 2026-12-17). Both are also leaf h44-tube's
+    J1 and J2 (since 2026-12-17 and 2026-12-18).
 
     Joined by reading: that the called theorems state what H5 takes from this leaf.
     """
@@ -792,9 +822,11 @@ def leaf_h5_two_sided_zero_threshold_decay():
     """H5. Zero-threshold two-sided decay and the O(p^4) shadow error.
 
     Leaf of H5. Proof:
-    [h5-two-sided-zero-threshold-decay.md](../leaves/h5-two-sided-zero-threshold-decay.md). Its
-    program lists no `sorry`; this calls `explicit_constants_give_p_to_the_four`. What it leaves
-    open is in its .md, as joins by reading or as a sibling open leaf.
+    [h5-two-sided-zero-threshold-decay.md](../leaves/h5-two-sided-zero-threshold-decay.md). This
+    calls `explicit_constants_give_p_to_the_four` of its program, which rests on no `sorry`. The
+    program's 1 named `sorry` (the glue over every index) is called by the sibling leaf
+    `leaf_h5_two_sided_zero_threshold_decay_envelope`. What it leaves open is in its .md, as joins
+    by reading or as that sibling open leaf.
 
     Joined by reading: that the called theorems state what H5 takes from this leaf.
     """
@@ -807,17 +839,18 @@ def leaf_h5_two_sided_zero_threshold_decay_envelope():
     <= C exp(-kappa min(j, n-j)), joined over every index from Parts A, B and C without assuming
     their conclusions.
 
-    Leaf of H5. Source: [ASSEMBLY-BLOCKER-TABLE.md](../leaves/ASSEMBLY-BLOCKER-TABLE.md). It
-    returns one `sorry` that names the open step in full. To close it, prove it here or in a leaf
-    program and call that instead. To split it, make this a node that calls new leaves.
+    Leaf of H5. Proof:
+    [h5-two-sided-zero-threshold-decay.md](../leaves/h5-two-sided-zero-threshold-decay.md),
+    section 8. This calls `the_pointwise_envelope_over_every_index` of its program, which rests on
+    all 1 named `sorry` that the program lists: the glue over every index (the language has no
+    family M_0..M_n, and `repeats` takes no power of an unknown), and J3's fixed-band (D1)/(G1)
+    antecedents. Shown with no `sorry` (2026-12-17): the envelope and the shadow error at each
+    node, with powers of an unknown and min(j, n-j); J4 for every power; the middle-node
+    bookkeeping.
+
+    Joined by reading: that the called theorems state what H5 takes from this leaf.
     """
-    return sorry(
-        "h5-two-sided-zero-threshold-decay: the pointwise envelope M_j <= C (1+a)^(-min(j, "
-        "n-j)) <= C exp(-kappa min(j, n-j)), joined over every index from Parts A, B and C "
-        "without assuming their conclusions; and J3's fixed-band (D1)/(G1) antecedents, which "
-        "are source joins (blocked on symbolic exponents, exp-log and finite families in "
-        "totum)"
-    )
+    return _h5_two_sided_ztd.the_pointwise_envelope_over_every_index()
 
 
 @theorem

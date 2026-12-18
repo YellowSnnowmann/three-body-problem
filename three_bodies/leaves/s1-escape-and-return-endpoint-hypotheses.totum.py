@@ -1,17 +1,29 @@
 """Leaf S1: what S1 hands to S2 (endpoint hypotheses and a margin that degrades additively).
 
 Hand joins (no program checks them):
+- J-DR (2026-12-17). DR, `drift_over_excursion`, calls `dr_uniform_in_B` of
+  b4-m1-margin-c1-drift-uniform-in-b, which states it with gamma = 3/2: for S >= S*, from a launch
+  (R = S, R' >= 0, the pair nearest) to the first return, |a(t) - a(t0)| <= C_a S^-3 and
+  | |s|(t) - |s|(t0) | <= C_s S^-3/2, constants not depending on the turn radius B. Its launch
+  hypotheses follow from an admitted launch of section 3 of the md: a(t0) in [a_lo+da, a_hi-da];
+  e(t0) <= 1 - eta with eta = 1 - sqrt(1 - d/a_hi), from J >= 0 and d <= a <= a_hi (as
+  `eccentricity_cap_from_J` gives 1 - e^2 >= d/a); |h(t0)| <= h_max from the conserved angular
+  momentum (c1, section 3); and S >= S*, the section radius chosen once for all trips (md,
+  section 6, item 4). It needs no NOHIT. c1's own joins are relied on.
 - r(t) >= a(1-e) at every time, for the osculating ellipse of the pair at that time
   (the position lies on its own osculating ellipse). Textbook Kepler.
 - |s|^2 = kappa a (1-e^2) for that ellipse. Textbook.
 - The drift hypotheses DR (|a(t)-a_launch| <= da, |s(t)-s_launch| <= ds) are not shown here.
-  They are the named sorry `drift_over_excursion`.
+  They were the named sorry `drift_over_excursion`; it now calls c1 (J-DR).
 - s1_hands_over_margin joins its parts with `and`; the instantiation of the generic theorems at
   |s|(t0), |s|(t), a(t0), a(t), J(t) is by reading. DR is read under NOHIT on the excursion.
 Scalar steps only. The step from vectors to magnitudes is read.
 """
 
 from totum import *
+
+# DR, the one-excursion drift (J-DR).
+_c1 = use("b4-m1-margin-c1-drift-uniform-in-b")
 
 
 @theorem
@@ -134,10 +146,14 @@ def no_hit_without_NOHIT_on_inner_gap():
 def drift_over_excursion():
     """DR. Over one excursion from launch (R = S, outward) to re-entry (R = S, inward) the pair elements
     stay within da and ds of their launch values at every time, with da, ds <= C S^-gamma.
+
+    Pointwise drift of the pair semimajor axis and spin over an excursion, uniform in the turn
+    radius, under NOHIT on the excursion. A sorry until 2026-12-17; now `dr_uniform_in_B` of
+    b4-m1-margin-c1-drift-uniform-in-b, with gamma = 3/2 (J-DR). It rests on the two named sorries
+    of s1-tidal-force-and-potential-bounds-general (lines 193, 205), which that program's
+    `calculus_segment_bounds` calls.
     """
-    return sorry(
-        "pointwise drift of the pair semimajor axis and spin over an excursion, uniform in the turn radius, under NOHIT on the excursion"
-    )
+    return _c1.dr_uniform_in_B()
 
 
 @theorem

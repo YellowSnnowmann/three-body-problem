@@ -88,7 +88,7 @@ This is the whole proof. No Bernstein inequality and no bound `|P_l| <= 1` is ne
 
 ## 4. What this replaces
 
-At `m1o-equal-mass-octupole-vanishing.totum.py` line 602 the sorry reads "Bernstein:
+At `m1o-equal-mass-octupole-vanishing.totum.py` line 687 (line 602 before 2026-12-17) the sorry reads "Bernstein:
 |d/dg P_l(cos g)| <= l, so |q x grad(|q|^l P_l)| <= l |q|^l; term-by-term gradient of the
 Legendre series". This note settles the first half (sections 1 and 3). The second half,
 "term-by-term gradient of the Legendre series", is **not** shown here. It is a separate

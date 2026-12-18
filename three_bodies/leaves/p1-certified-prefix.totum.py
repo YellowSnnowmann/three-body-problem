@@ -15,6 +15,12 @@ Joins by reading, not checked by this program (see also p1-certified-prefix.md):
   never differentiated by a `change` here, so the identities hold at each moment for whatever
   value P has then; a quantity whose rate is 0 at every moment keeps its start value; and x,
   kappa = G (m_i + m_j), P and h are the pair vector, its mass, its tide and its Kepler energy.
+- Interval Newton (step 3 of the .md): since 2026-12-17 the theorem
+  `interval_newton_isolates_the_crossing_time` is in `p1-certified-prefix-crossing-time.totum.py`.
+  It calls section 3 of `b4-f-foundations-validated-tracking`, which uses this program, so it
+  cannot be here. It rests on J2, J4 and J5 of that program and on
+  `transversal_crossing_is_unique_when_the_derivative_is_positive` here. Its top lists what it
+  reads.
 Sources: Picard-Lindelof and Gronwall, Moore interval analysis, Lohner AWA: textbook, NOT read.
 """
 
@@ -252,9 +258,3 @@ def spatial_kustaanheimo_stiefel_identities():
         and every_pair_vector_off_0_has_a_ks_point()
         and every_velocity_has_a_ks_rate_with_ell_0()
     )
-
-
-@theorem
-def interval_newton_isolates_the_crossing_time():
-    """Transversal crossing, f' enclosure positive: interval Newton gives one root in a shrinking box."""
-    return sorry("interval_newton_isolates_the_crossing_time")

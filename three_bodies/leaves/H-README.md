@@ -116,15 +116,15 @@ or a hand join are not counted. See `STRICT-COUNT-AUDIT.md`.
 
 | Leaf | Status | What is left |
 |---|---|---|
-| [h11 diameter from spin](h11-diameter-from-spin.md) ([prog](h11-diameter-from-spin.totum.py)) | proved | Hand joins J1 to J3 (Jacobi form, centre bound, tie argument). |
-| [h312 closest-pair trap](h312-closest-pair-trap.md) ([prog](h312-closest-pair-trap.totum.py)) | proved | Hand joins J1 to J3, proved in prose, three `sorry` in the program. |
-| [h12 nearest pair trapped](h12-nearest-pair-trapped.md) ([prog](h12-nearest-pair-trapped.totum.py)) | proved-conditional | One `sorry`: inner energy lower bound `eps >= -1/2 - C p^2`. Needs note 89 (3), only quoted. |
+| [h11 diameter from spin](h11-diameter-from-spin.md) ([prog](h11-diameter-from-spin.totum.py)) | proved | J1 (Jacobi form) is checked since 2026-12-17; J3 (tie argument) rests on validated-tracking's J5 (intermediate value); J2 (centre bound) is a hand join. |
+| [h312 closest-pair trap](h312-closest-pair-trap.md) ([prog](h312-closest-pair-trap.totum.py)) | proved | No `sorry` of its own since 2026-12-17: J1a is h11's checked J1, and J3 rests on validated-tracking's J5 (intermediate value). |
+| [h12 nearest pair trapped](h12-nearest-pair-trapped.md) ([prog](h12-nearest-pair-trapped.totum.py)) | proved-conditional | No `sorry` of its own since 2026-12-17: the inner energy lower bound is h311's J1 (note 89 (3), only quoted), and part (b) is checked. |
 | [h13 slow binding rate](h13-slow-binding-rate.md) ([prog](h13-slow-binding-rate.totum.py)) | proved-conditional | Joins J1 to J5. Rate is for the osculating binding, not the averaged one. |
-| [h14 inner eccentricity band](h14-inner-eccentricity-band.md) ([prog](h14-inner-eccentricity-band.totum.py)) | proved-conditional | Joins J1, J2, J4. Note 89 (3) not re-derived. |
-| [h311 floor and small eccentricity](h311-floor-small-eccentricity.md) ([prog](h311-floor-small-eccentricity.totum.py)) | proved-conditional | Joins J1 to J4. Note 89 (3) quoted. |
-| [h15 traverse selection](h15-traverse-selection.md) ([prog](h15-traverse-selection.totum.py)) | proved-conditional | Joins J1 to J6. One `sorry` (intermediate value, proved in words). |
-| [h313 traverse extraction](h313-traverse-extraction.md) ([prog](h313-traverse-extraction.totum.py)) | proved-conditional | Same intermediate value `sorry`. Joins on persistence of the floor. |
-| [h16 action coordinate identity](h16-action-coordinate-identity.md) ([prog](h16-action-coordinate-identity.totum.py)) | proved-conditional | Joins J1 to J6. Drift bound is per revolution only. |
+| [h14 inner eccentricity band](h14-inner-eccentricity-band.md) ([prog](h14-inner-eccentricity-band.totum.py)) | proved-conditional | J2 and J4 are checked since 2026-12-17; J1 is h311's J1 (note 89 (3), not re-derived). |
+| [h311 floor and small eccentricity](h311-floor-small-eccentricity.md) ([prog](h311-floor-small-eccentricity.totum.py)) | proved-conditional | J2, J3 (T > 40) and J4 are checked since 2026-12-17; J1 (note 89 (3), quoted) is the one `sorry`, shared with h14; J3 rests on validated-tracking's J5. |
+| [h15 traverse selection](h15-traverse-selection.md) ([prog](h15-traverse-selection.totum.py)) | proved-conditional | Joins J1 to J6. Its intermediate value step is h5-graph's Claim T since 2026-12-17. |
+| [h313 traverse extraction](h313-traverse-extraction.md) ([prog](h313-traverse-extraction.totum.py)) | proved-conditional | Its intermediate value step is h5-graph's Claim T since 2026-12-17. Joins on persistence of the floor. |
+| [h16 action coordinate identity](h16-action-coordinate-identity.md) ([prog](h16-action-coordinate-identity.totum.py)) | proved-conditional | Joins J1 to J6; rests on the theorems of the two H21 leaves since 2026-12-17. Drift bound is per revolution only. |
 
 Corrections found: the diameter lemma needs a tie argument for the
 nearest pair. The band for h16 is `[d/4, 24d]` with `d < rho K/48`.
@@ -137,11 +137,11 @@ The note 184 rate `O(p^7)` is for the scaled binding, not for `B`.
 | [h21 equivariant normal form](h21-equivariant-normal-form.md) ([prog](h21-equivariant-normal-form.totum.py)) | proved-conditional | Cauchy estimates (J4), analyticity in `p` (J6), shape of the real system (J2, J3). Three `sorry`. |
 | [h21 return map differentiated](h21-return-map-differentiated.md) ([prog](h21-return-map-differentiated.totum.py)) | proved-conditional | Two `sorry`: N1 (smooth in `p` through 0) and N2 (C^9 remainder). |
 | [h22 inner averaged rates](h22-inner-averaged-rates.md) ([prog](h22-inner-averaged-rates.totum.py)) | proved-conditional | One `sorry`: the `O(p)` remainders R1 to R5. |
-| [h22 spin rate and frame lock](h22-spin-rate-and-frame-lock.md) ([prog](h22-spin-rate-and-frame-lock.totum.py)) | proved-conditional | Five `sorry` J1 to J5, plus J6 (uniform near `|A| = 1`). |
-| [h23 outer eccentricity drift](h23-outer-eccentricity-drift.md) ([prog](h23-outer-eccentricity-drift.totum.py)) | proved-conditional | Two `sorry`: J3 (neglected terms), J5 (scale factors frozen to relative `p^4`). |
-| [h23 torque integration by parts](h23-torque-integration-by-parts.md) ([prog](h23-torque-integration-by-parts.totum.py)) | proved-conditional | One `sorry` covering R1/R2 and the hand order count R4. |
+| [h22 spin rate and frame lock](h22-spin-rate-and-frame-lock.md) ([prog](h22-spin-rate-and-frame-lock.totum.py)) | proved-conditional | Three `sorry` J3, J4, J5 (J2 checked since 2026-12-17; J1 calls the H21 leaves since 2026-12-18), plus J6 (uniform near `|A| = 1`). |
+| [h23 outer eccentricity drift](h23-outer-eccentricity-drift.md) ([prog](h23-outer-eccentricity-drift.totum.py)) | proved-conditional | One `sorry`: J5 (scale factors frozen to relative `p^4`); J3 calls h22-spin's J1, J3, J5 and is checked otherwise (2026-12-18). |
+| [h23 torque integration by parts](h23-torque-integration-by-parts.md) ([prog](h23-torque-integration-by-parts.totum.py)) | proved-conditional | Two `sorry`: R4 (hand order count) and R1 narrowed to `|s|` along a circuit; the rest of R1, R2 is called or checked (2026-12-18). |
 | [h24 slow-row correction terms](h24-slow-row-correction-terms.md) ([prog](h24-slow-row-correction-terms.totum.py)) | proved-conditional | One `sorry`: no other relative `p^4` term enters. Sign of `w` is a read join. |
-| [h24 lambda assembly and saddle](h24-lambda-assembly-and-saddle.md) ([prog](h24-lambda-assembly-and-saddle.totum.py)) | proved-conditional | Three `sorry` J1, J2, J4, plus the Lipschitz join J6. |
+| [h24 lambda assembly and saddle](h24-lambda-assembly-and-saddle.md) ([prog](h24-lambda-assembly-and-saddle.totum.py)) | proved-conditional | One `sorry` J2, plus the Lipschitz join J6; J1 calls h24-slow and h23's (4), J4 calls H21's N1, N2 and checked steps (2026-12-18). |
 
 Corrections found: the bare `O(p^5)` remainder in `dC/dtheta` is too
 weak; the circuit-frozen scale factors (J5 of h23) are needed. The
@@ -155,10 +155,10 @@ order of the torque itself. Note 183 section 3 has `O(p^5)` where
 |---|---|---|
 | [h314 slow drift per revolution](h314-slow-drift-per-revolution.md) ([prog](h314-slow-drift-per-revolution.totum.py)) | proved-conditional | Seven named gaps (J2 to J9). Needs note 52 one-step estimate. |
 | [h321 secular alignment algebra](h321-secular-alignment-algebra.md) ([prog](h321-secular-alignment-algebra.totum.py)) | proved | Frozen-model join to the real orbit is unwritten. Needs `A` orthogonal to `m`, `A` nonzero. |
-| [h322 limit secular equations](h322-limit-secular-equations.md) ([prog](h322-limit-secular-equations.totum.py)) | proved-conditional | Joins J1 to J3, plus hand steps H1 to H3. Needs `delta != 0`. |
+| [h322 limit secular equations](h322-limit-secular-equations.md) ([prog](h322-limit-secular-equations.totum.py)) | proved-conditional | Joins J1, J2, plus hand steps H1 and H3 (H2 checked since 2026-12-17; J3 is leaf h311's lemma since 2026-12-18). Needs `delta != 0`. |
 | [h323 diagonal neighborhood](h323-diagonal-neighborhood.md) ([prog](h323-diagonal-neighborhood.totum.py)) | proved-conditional | Nine hand joins J1 to J9. One `sorry` (sine chord, proved by hand). |
 | [h331 spin mismatch vanishes](h331-spin-mismatch-vanishes.md) ([prog](h331-spin-mismatch-vanishes.totum.py)) | proved-conditional | Joins J1 to J3. Window must have length one in `p^2 tau`. |
-| [h332 section rates](h332-section-rates.md) ([prog](h332-section-rates.totum.py)) | proved-conditional | Five `sorry` J1 to J5. Constants depend on `eps(d)`, not uniform in `d`. |
+| [h332 section rates](h332-section-rates.md) ([prog](h332-section-rates.totum.py)) | proved-conditional | Two `sorry` J2, J3; J1, J4, J5 rest on four H21 sorries, J3 and checked steps (2026-12-18). Constants depend on `eps(d)`, not uniform in `d`. |
 
 ## H4. Invariant surface and comparison
 
@@ -166,19 +166,19 @@ order of the torque itself. Note 183 section 3 has `O(p^5)` where
 |---|---|---|
 | [h41 section chart uniform](h41-section-chart-uniform.md) ([prog](h41-section-chart-uniform.totum.py)) | **reduced** | Statement was false as posed (not uniform in `d`). Open: S4a (normal form on the whole arc), S6c. |
 | [h41 averaged closeness C^8](h41-averaged-closeness-c8.md) ([prog](h41-averaged-closeness-c8.totum.py)) | proved-conditional | Premises R1 to R5 from H21, three `sorry`. |
-| [h41 graph transform gap](h41-graph-transform-gap.md) ([prog](h41-graph-transform-gap.totum.py)) | proved-conditional | One `sorry` plus hand joins on the chart. Needs `N >= max(M+7, J+65)`. |
-| [h42 exact reduced return](h42-exact-reduced-return.md) ([prog](h42-exact-reduced-return.totum.py)) | proved-conditional | Three textbook `sorry` (Cartan, path lifting, period invariance). Joins J2, J5, J6, J7. |
+| [h41 graph transform gap](h41-graph-transform-gap.md) ([prog](h41-graph-transform-gap.totum.py)) | proved-conditional | Five `sorry` (J1-J4, J6) and h43's Banach step; J5 checked since 2026-12-17. Hand joins on the chart. Needs `N >= max(M+7, J+65)`. |
+| [h42 exact reduced return](h42-exact-reduced-return.md) ([prog](h42-exact-reduced-return.totum.py)) | proved-conditional | No `sorry` since 2026-12-17: Cartan, path lifting and period invariance are checked in the cases used (K1, K2, L1-L4, H1-H5). Joins J2, J5, J6, J7. |
 | [h42 area density and crossing](h42-area-density-and-crossing.md) ([prog](h42-area-density-and-crossing.totum.py)) | proved-conditional | Four `sorry`. Joins J1 to J8. The constraint list in J4 is short by two. |
 | [h43 Herman normal form](h43-herman-normal-form.md) ([prog](h43-herman-normal-form.totum.py)) | proved-conditional | Three `sorry`. Herman's theorem not read. |
-| [h43 Herman hypotheses and separation](h43-herman-hypotheses-and-separation.md) ([prog](h43-herman-hypotheses-and-separation.totum.py)) | proved-conditional | Herman's theorem as a `sorry` (statement read from arXiv:1507.02050 sec 3.6, proof not read). Joins N1 to N4, A, E, T. |
-| [h44 tube entry growth](h44-tube-entry-growth.md) ([prog](h44-tube-entry-growth.totum.py)) | proved-conditional | Joins J1 to J3. Fast/slow coupling product condition not shown. |
-| [h44 shadow and crossing](h44-shadow-and-crossing.md) ([prog](h44-shadow-and-crossing.totum.py)) | proved-conditional | Hypotheses S1 to S5, R, C1, C2. Four `sorry`. |
+| [h43 Herman hypotheses and separation](h43-herman-hypotheses-and-separation.md) ([prog](h43-herman-hypotheses-and-separation.totum.py)) | proved-conditional | Herman's theorem as a `sorry` (statement read from arXiv:1507.02050 sec 3.6, proof not read). Smoothing, annulus and Stokes are h42's sorries (W1, W2); the contraction step is split, and its onto half (Banach) is a `sorry`. Joins N1 to N4, A, E, T. |
+| [h44 tube entry growth](h44-tube-entry-growth.md) ([prog](h44-tube-entry-growth.totum.py)) | proved-conditional | No `sorry` of its own: J1 and J2 are h5's (2026-12-17, 2026-12-18); J3 checked. Fast/slow coupling product condition not shown. |
+| [h44 shadow and crossing](h44-shadow-and-crossing.md) ([prog](h44-shadow-and-crossing.totum.py)) | proved-conditional | Hypotheses S1 to S5, R, C1, C2. Two `sorry`, and h5-graph's separation step (V5). |
 
 ## H5. Exclude a crossing, convert to a radius bound
 
 | Leaf | Status | What is left |
 |---|---|---|
-| [h5 hyperbolic max step](h5-hyperbolic-max-step.md) ([prog](h5-hyperbolic-max-step.totum.py)) | proved-conditional | Four `sorry` (two are textbook, J1 and J2 are joins). Verdict "sound". |
+| [h5 hyperbolic max step](h5-hyperbolic-max-step.md) ([prog](h5-hyperbolic-max-step.totum.py)) | proved-conditional | Two `sorry`, J1 and J2 (joins; also h44-tube's J2, J1); J3 and the Step 4 induction checked. Verdict "sound". |
 | [h5 two-sided zero-threshold decay](h5-two-sided-zero-threshold-decay.md) ([prog](h5-two-sided-zero-threshold-decay.totum.py)) | proved-conditional | Joins J1 to J6. Lipschitz bound holds only in slow base coordinates. |
 | [h5 graph crossing contradiction](h5-graph-crossing-contradiction.md) ([prog](h5-graph-crossing-contradiction.totum.py)) | proved-conditional | Two `sorry`, joins Z1 to Z6, P1 to P5. Weakest: Z4 (extension to a whole-cylinder homeomorphism). |
 

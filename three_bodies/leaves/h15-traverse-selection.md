@@ -8,6 +8,8 @@ Checks: [h15-traverse-selection.totum.py](h15-traverse-selection.totum.py).
 totum, given the joins J1 to J6 below, which no program checks. The
 one `sorry` in the totum file is the selection of the first and last
 endpoint times (completeness of the reals). Section 3 proves it by hand.
+Since 2026-12-17 the program calls Claim T of the h5 graph-crossing leaf,
+the same lemma, which is named there.
 
 This version corrects and sharpens the previous attempt in four ways:
 
@@ -128,7 +130,12 @@ So t2 is the first time g reaches l, and t1 the last earlier time g is
 at u. Every sub-interval of [t1, t2] of positive length has interior
 points, and at each of them l < g < u strictly. The totum file marks
 this lemma `sorry` (`traverse_exists_from_intermediate_values`), as
-totum has no sets of reals.
+totum has no sets of reals. Leaf h313 uses the same lemma (section 4
+there) and, since 2026-12-17, calls this one. Also since 2026-12-17 this
+one calls Claim T of [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md)
+(section 2 there), a named sorry: the same lemma for any continuous
+function, with t(s0) >= 5d in place of g(0) > u. Read: t = g - c with
+d = (u - l)/3 and c = l - 2d turns its levels 5d, 2d into u, l.
 
 ### 3a. Why the `hits` rule does not close it
 
@@ -322,4 +329,5 @@ h12; (ii) 12d < rho K is implied by 6d < b0 along the sequence;
     uv run totum --sorries three_bodies/leaves/h15-traverse-selection.totum.py
 
 The first reports 16 theorems, 15 resting on assumptions and one on
-`sorry`. The second lists that one: the selection lemma of section 3.
+`sorry`. The second lists that one: the selection lemma of section 3
+(since 2026-12-17, at Claim T of the h5 graph-crossing leaf).

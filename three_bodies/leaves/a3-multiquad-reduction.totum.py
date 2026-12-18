@@ -2,8 +2,11 @@
 
 Joins made by reading (no program checks them):
   J1  Lemma a1 (sqrt of pairwise non-square-ratio positive rationals are Q-independent).
-      Hand proof in a1-sqrt-independence.md. Here it is the `sorry` below. The zero test
-      and the claim "the d-form is a basis expansion" rest on it. The sign step does not.
+      Hand proof in a1-sqrt-independence.md. It was the `sorry` below until 2026-12-17; now
+      `sqrt_independence_needed_for_zero_test` calls a1's `sqrt_independence`, which states
+      it for every finite set of squarefree integers (the d occurring in K) and with it the
+      zero test of a1's md (the Corollary of section 1). The zero test and the claim "the
+      d-form is a basis expansion" rest on it. The sign step does not.
   J2  Lemma a2 (radical_sign is sound). Hand proof in a2-radical-sign-sound.md; it rests on a1.
   J3  That `mul`, `inv_dist`, `poly` below implement the maths of a3-multiquad-reduction.md
       for all inputs is read from the md. The map key is de/gcd(d,e)^2 with coefficient
@@ -166,6 +169,7 @@ def energy(masses, pos, vel, G=Q(1)):
 # The proofs live in the standalone scalar package; these wrappers keep a3's public API.
 
 _scalar = use("a3-multiquad-scalar-package")
+_a1 = use("a1-sqrt-independence")
 
 
 @theorem
@@ -471,8 +475,8 @@ def the_d_form_product_is_a_ring_product_for_every_class_set():
 
 @theorem
 def sqrt_independence_needed_for_zero_test():
-    """Zero test 'all d-form coefficients vanish' is exact: rests on lemma a1."""
-    return sorry(
-        "a1 sqrt_independence: hand proof in a1-sqrt-independence.md, for every finite set of "
-        "squarefree integers (the d occurring in K)"
-    )
+    """Zero test 'all d-form coefficients vanish' is exact: rests on lemma a1.
+
+    A sorry until 2026-12-17 whose text was a1's claim for every finite set of squarefree
+    integers (the d occurring in K). It is now a1's `sqrt_independence` itself (J1)."""
+    return _a1.sqrt_independence()

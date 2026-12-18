@@ -11,13 +11,21 @@ r5 is fully machine-checked: the KS identities are polynomial and every one is r
 reduce, over a checked scalar core, to standard real analysis.
 
 This pass names the one non-algebraic input they share. It is the completeness of the real
-numbers (the least-upper-bound property). That single fact is the only named sorry here, and the
-companion .md derives from it, in full, Banach's fixed point theorem (r3) and the mean value and
-intermediate value theorems (r6). The derivation is a hand step: totum has no rule for a
-supremum, and none for a limit of paths. So the program that follows lists exactly ONE gap,
-completeness_of_the_real_numbers. The earlier pass named three gaps (Banach, MVT, IVT); its
-written-out proofs of all three already used the supremum, so this pass changes the labels, not
-the strength, and makes the single assumed fact visible.
+numbers (the least-upper-bound property). That single fact is this program's own named sorry, and
+the companion .md derives from it, in full, Banach's fixed point theorem (r3) and the mean value
+and intermediate value theorems. The derivation is a hand step: totum has no rule for a
+supremum, and none for a limit of paths. The earlier pass named three gaps (Banach, MVT, IVT);
+its written-out proofs of all three already used the supremum, so that pass changed the labels,
+not the strength, and made the single assumed fact visible.
+
+Since 2026-12-17, r6 is the shared copy of the interval Newton step: it calls
+`interval_newton_isolates_the_crossing_time` of p1-certified-prefix-crossing-time, which is
+section 3 of b4-f-foundations-validated-tracking (containment, halving, width to 0) with that
+program's named textbook steps J2 (interval inclusion), J4 (mean value theorem) and J5
+(intermediate value theorem), and p1-certified-prefix's checked uniqueness. So `--sorries` lists
+completeness (for r3) and J2, J4, J5 of validated-tracking (for r6). This program is not in the
+proof tree; J2, J4, J5 are tree steps of node F1 already. The scalar Newton steps below are the
+same algebra as validated-tracking's, and r6 still calls them.
 
 Why the three cannot be proved in totum (the precise obstruction; .md section 8). A @theorem's
 claim is a quantifier-free comparison of polynomial/rational terms in named unknowns, shown by a
@@ -36,7 +44,12 @@ Joins by reading, not checked by this program (see the .md, section 9):
 - The vector Picard map on C([0,h],B), the completeness of that space, and Banach's fixed point
   theorem. Only the scalar contraction arithmetic is checked here.
 - The mean value theorem and the intermediate value theorem. Only the scalar interval
-  containment arithmetic is checked here.
+  containment arithmetic is checked here. For r6 they are validated-tracking's J4 and J5 (the
+  same statements: g(v) - g(u) = g'(xi) (v - u) with xi between; a sign change of a continuous g
+  gives a zero), and the enclosure g'(X) in [lo, hi] is its J2.
+- That r6's g, g', lo, hi, c and t* are the letters of p1-certified-prefix-crossing-time's
+  theorem (the same claim: a transversal crossing with g' >= lo > 0 on the step has one root,
+  every Newton box contains it, and the boxes N(X) cap X halve and shrink to it).
 - L(u) is the standard Stiefel-Scheifele KS matrix; that this is the transformation the
   regularised chart of p1-certified-prefix uses is a reading join. Its algebra is checked.
 Sources: Picard-Lindelof, Banach, Gronwall, Moore interval analysis, Lohner AWA, Neumaier, the
@@ -45,6 +58,8 @@ regularisation: all textbook, NOT read. Nothing here rests on a paper. No float 
 """
 
 from totum import *
+
+_crossing = use("p1-certified-prefix-crossing-time")
 
 # --- r5. The spatial Kustaanheimo-Stiefel identities -------------------------------------------
 u1, u2, u3, u4 = [unknown(s) for s in ("u1", "u2", "u3", "u4")]
@@ -271,13 +286,14 @@ def interval_newton_isolates_the_crossing_time():
     """r6. Transversal crossing with g' >= m > 0: t* lies in N(X) = m(X) - g(m(X))/G'(X); if
     N(X) is inside int X the crossing is unique and interior; N(X) cap X halves each step.
     Reduces to the scalar containment arithmetic, the mean value theorem and the intermediate
-    value theorem."""
+    value theorem. Since 2026-12-17 the reduction is the shared one: the same-named theorem of
+    p1-certified-prefix-crossing-time (validated-tracking section 3 with its J2, J4, J5, and
+    p1-certified-prefix's checked uniqueness); the scalar steps of this program are kept."""
     return (
         newton_contains_the_root_right()
         and newton_contains_the_root_left()
         and newton_intersection_halves()
         and newton_width_contraction()
         and a_strictly_increasing_function_has_at_most_one_root()
-        and mean_value_theorem()
-        and intermediate_value_theorem()
+        and _crossing.interval_newton_isolates_the_crossing_time()
     )

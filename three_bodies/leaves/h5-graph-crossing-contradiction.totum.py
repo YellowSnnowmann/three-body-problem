@@ -168,5 +168,7 @@ def the_circle_separates_the_two_ends_of_the_extended_cylinder():
 
 @theorem
 def a_traverse_with_t_between_2d_and_5d_exists_if_t_turns_below_2d():
-    """t continuous, t(turn) >= 5d, t(s) <= 2d: last 5d before first 2d gives t in [2d, 5d] between."""
+    """t continuous, t(turn) >= 5d, t(s) <= 2d: last 5d before first 2d gives t in [2d, 5d] between.
+
+    Claim T, for any continuous t on an interval; leaves h15 and h313 call it, shifted."""
     return sorry("intermediate value theorem on a continuous curve; proved in words in the .md, section 2")

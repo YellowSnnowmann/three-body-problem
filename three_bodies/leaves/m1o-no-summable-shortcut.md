@@ -20,9 +20,23 @@ same divergent series.
 - The "margin" u_n is taken abstract: a real number per trip with
   trip-wise change controlled by those energy bounds. How u_n is
   defined from the orbit is not used. This is the main join.
-- Hand joins: the whole of sections 2 to 4 is by hand. The program
-  `m1o-no-summable-shortcut.totum.py` checks only exact finite sums
-  and has three named sorries.
+- Joined by reading (2026-12-17): the program's two inductions in
+  `divergence_for_every_unbounded_growth_rate...` speak of states,
+  not of indices. That the state after j steps is (N + j, the sum of
+  1/n for n = N+1..N+j), and that each block step adds such a block
+  at N = 2^k, is read.
+- Joined by reading (2026-12-18), for section 4: the naming of the
+  blocks, b_j, S_j and u at a block end; that each block end exists
+  because the harmonic sums pass every bound (the theorem above, at
+  the bound H_(N_(j-1)) + (2 |S_(j-1)| + C)/C, as H rises); that the
+  states of the induction of section 4 are the block sums; and that a
+  sequence bounded neither above nor below has limsup +infinity and
+  liminf -infinity. The program's join 4 says each step.
+- Hand joins: section 3 is by hand, and section 2 but for its
+  universal dyadic step. The program
+  `m1o-no-summable-shortcut.totum.py` checks exact finite sums, shows
+  the dyadic block bound for every N and the divergence that follows,
+  shows the oscillation of section 4, and has one named sorry.
 - No outside source. A float is never used.
 
 ## 1. The class
@@ -62,10 +76,13 @@ dyadic block gives sum_{n=N+1}^{2N} 1/n >= N * 1/(2N) = 1/2,
 since each of the N terms is >= 1/(2N). Hence the partial sums
 exceed k/2 after 2^k terms. For n0 >= 1, 1/(n+n0) >= 1/((1+n0) n),
 so the same holds up to the factor 1/(1+n0). (3) follows from
-u_n = u_0 - C * partial sum. (4) is (3). The universal-N step is the
-named sorry `divergence_for_every_unbounded_growth_rate...`. Its proof
-is the one line above. The exact finite part (N < 300) and
-crossings from u_0 = 1, 2, 3 are checked in the program. []
+u_n = u_0 - C * partial sum. (4) is (3). The universal-N step is
+shown in the program (`divergence_for_every_unbounded_growth_rate...`,
+totum 0.6.0) by induction on the terms: every state keeps
+n S >= n - N, so the block sum at n = 2N is at least 1/2. A second
+induction adds the blocks: H_(2^k) >= 1 + k/2, so H > B once k >= 2B.
+The exact finite part (N < 300) and crossings from u_0 = 1, 2, 3 are
+checked in the program too. []
 
 So the hypotheses of notes 105 to 109 do not imply that the
 margin stays positive, or even stays bounded below.
@@ -97,7 +114,7 @@ the diverging work integral, not the per-trip R^-3 bound alone.
 (I read the claim; I did not recheck it.) The relation between
 W(S) and sum R_n^-3 is not used here.
 
-## 4. Oscillating variant (hand, not checked)
+## 4. Oscillating variant (checked since 2026-12-18, with join 4)
 
 The sign of d_n is free, so the class also contains non-monotone
 members. Take x_n = n (n0 = 0) and |d_n| = C/n. Build block ends
@@ -114,8 +131,17 @@ limsup u_n = +infinity and liminf u_n = -infinity. Hence even a
 "no net drift" hypothesis is not implied by the bounds. (An earlier
 draft argued from increasing block sums alone. That does not
 suffice: b_j increasing to infinity does not make an alternating
-sum diverge. The recursion above replaces it.) Named sorry
-`sign_pattern_with_unbounded_oscillation`; hand proof as above.
+sum diverge. The recursion above replaces it.) (n = 1 comes before
+block 1, so u_(N_j) = u_0 + d_1 + S_j, with d_1 = C or -C; a fixed
+shift changes neither limit.)
+
+The program checks this (`sign_pattern_with_unbounded_oscillation`).
+An induction on pairs of blocks (`the_block_sums_alternate_and_grow`,
+`repeats`) keeps S_(2m) >= 2 m C and S_(2m-1) <= -(2m-1) C when each
+block sum is at least 2 |sum before it| + C. Two `for_each_n`
+theorems then show that no X bounds u_0 + d_1 + S_(2m) from above, and
+none bounds u_0 + d_1 + S_(2m-1) from below. That each block end
+exists is the divergence of section 2.
 
 ## 5. Consequence for M1
 
@@ -148,6 +174,8 @@ for M1 belongs there.
   growth of the peaks, R_n^3 ~ n, is allowed by the abstract class.
   Whether the dynamics forces faster growth is a separate question
   (it bears on R of LEAF_B.md).
-- Running `uv run totum --sorries` on the program lists three
-  sorries (the universal dyadic bound, the oscillation, the
-  realisability). Only the first two are hand-proved above.
+- Running `uv run totum --sorries` on the program lists one
+  sorry (the realisability). The oscillation, the second until
+  2026-12-18, is shown (section 4). The universal dyadic bound, the
+  third until 2026-12-17, is shown for every N >= 1 (totum 0.6.0 and
+  main).

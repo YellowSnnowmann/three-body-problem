@@ -1,12 +1,18 @@
 """Scalar checks for H323: the traverse stays in a fixed neighborhood (leaf h323).
 
-Joins by reading (no program checks them): every item J1 to J9 at the top of
-h323-diagonal-neighborhood.md. In particular the uniform conclusions of H321, H322
-and H331, the drift of t per section, the bound |b| <= 50 d p^2 of leaf h311, the
-frame definitions of note 183 sec 2, and the rate law for phi.
-This file checks only the real-number steps of sections 3 to 6 of the markdown file:
-the buffer count, the angle comparison, the gap between the two neighborhoods, the
-size of u, and the quantifier order U, then d, then p. It proves no dynamics.
+Joins by reading (no program checks them):
+- J10, the sine step (`the_sine_inequality_is_by_hand`): every phi is k pi + e or k pi - e, with
+  e = dist(phi, pi Z) in [0, pi/2] and k pi the nearest multiple of pi; k is 2 j or 2 j + 1
+  for a whole j. So the four forms of `the_size_of_the_sine_near_a_multiple_of_pi` are every
+  phi. The bound 3 < pi < 16/5 that the sine theorems are given is the one named sorry
+  (`the_exact_pi_is_between_3_and_16_5`).
+- Every item J1 to J9 at the top of h323-diagonal-neighborhood.md. In particular the uniform
+  conclusions of H321, H322 and H331, the drift of t per section, the bound |b| <= 50 d p^2 of
+  leaf h311, the frame definitions of note 183 sec 2, and the rate law for phi.
+This file checks the real-number steps of sections 3 to 6 of the markdown file: the buffer
+count, the angle comparison, the gap between the two neighborhoods, the size of u, the
+quantifier order U, then d, then p, and the sine inequality sin(e) >= 2 e / pi on [0, pi/2]
+with its form |sin phi| >= (2/pi) dist(phi, pi Z). It proves no dynamics.
 """
 
 from totum import *
@@ -118,10 +124,97 @@ def sine_to_angle():
         return show(a < r)
 
 
+# -------------------------------------------------------------------------------------------------
+# The sine inequality of section 6, with the exact pi and exact waves (ADR 34, 50, 57).
+# -------------------------------------------------------------------------------------------------
+_u = unknown("u")  # the runner of the intervals below
+_w = unknown("w")  # the runner of the bound on the cosine
+_e = unknown("e")  # the distance of phi from the nearest multiple of pi
+_j = integer("j")  # the whole turns in that multiple: k pi is 2 pi j or pi + 2 pi j
+
+
+@theorem
+def the_exact_pi_is_between_3_and_16_5():
+    """3 < pi < 16/5, for the exact pi of the waves (pi = 3.14159...).
+
+    totum's exact pi has the values of its waves at whole and half multiples of pi, and no value
+    of its own. Those values are the same for pi + 4 pi n, for every whole n, and with 5 pi in
+    place of pi the sine inequality is false at e = pi. So the inequality needs a bound on pi,
+    and no program here shows one (totum's own test of the sine chord is given the same bound).
+    """
+    return sorry(
+        "3 < pi < 16/5 for the exact pi of the waves (pi = 3.14159...): totum's exact pi has "
+        "the values of its waves and no value of its own"
+    )
+
+
+@theorem
+def the_sine_lies_above_its_chord():
+    """Given 3 < pi < 16/5: pi sin(e) >= 2 e, that is sin(e) >= 2 e / pi, for every e in [0, pi/2].
+
+    Up to e = 7/5 the Taylor bound of the sine at 0 gives sin(e) >= e - e^3/6 >= 2 e/3 >= 2 e/pi.
+    Above 7/5, the chord less the sine, 2 u/pi - sin(u), does not fall from e to pi/2, where it
+    is 0, as its rate 2/pi - cos(u) is not below zero there: the Taylor bound of the cosine at 0
+    gives cos(u) <= 1 - u^2/2 + u^3/6 <= 3/5 <= 2/pi for u in [7/5, pi/2] (`increases`).
+    """
+    pi = pi_angle
+    with given(pi > 3, pi < exact("16/5"), _e >= 0, 2 * _e <= pi):
+        chord = pi * sin(_e) >= 2 * _e
+        if _e <= exact("7/5"):
+            low = taylor_bound(sin(_u), by=_u, at=0, end=_e, order=2, bound=1)
+            cubic = _e - _e**3 / 6 >= 2 * _e / 3
+            return show(chord, using=[*low, cubic])
+        cosine = taylor_bound(cos(_w), by=_w, at=0, end=_u, order=2, bound=1)
+        top = 1 - _u**2 / 2 + _u**3 / 6 <= exact("3/5")
+        rate = [*cosine, top]
+        grows = increases(2 * _u / pi - sin(_u), by=_u, start=_e, end=pi / 2, using=rate)
+        return show(chord, using=[grows])
+
+
+@theorem
+def the_size_of_the_sine_is_above_its_chord():
+    """Given 3 < pi < 16/5: pi |sin(e)| >= 2 |e| for every e in [0, pi/2], from the chord."""
+    pi = pi_angle
+    with given(pi > 3, pi < exact("16/5"), _e >= 0, 2 * _e <= pi):
+        sizes = [abs(_e) == _e, abs(sin(_e)) >= sin(_e)]
+        chord = the_sine_lies_above_its_chord
+        return show(pi * abs(sin(_e)) >= 2 * abs(_e), using=[chord, *sizes])
+
+
+@theorem
+def the_size_of_the_sine_near_a_multiple_of_pi():
+    """Given 3 < pi < 16/5: pi |sin(phi)| >= 2 |phi - k pi| for phi = k pi + e and k pi - e.
+
+    For every e in [0, pi/2], every whole j, and k pi = 2 pi j (k = 2 j) or pi + 2 pi j
+    (k = 2 j + 1). Here |phi - k pi| = e is dist(phi, pi Z), so this is
+    |sin phi| >= (2/pi) dist(phi, pi Z). The waves of phi are those of e by the laws of a sum
+    and of the opposite angle, so each claim is the one above.
+    """
+    pi = pi_angle
+    turn = whole_turn(_j)
+    with given(pi > 3, pi < exact("16/5"), _e >= 0, 2 * _e <= pi):
+        size = the_size_of_the_sine_is_above_its_chord
+        claims = [
+            show(pi * abs(sin(phi)) >= 2 * abs(phi - near), using=[size])
+            for near in (turn, pi + turn)
+            for phi in (near + _e, near - _e)
+        ]
+        return all(claims)
+
+
 @theorem
 def the_sine_inequality_is_by_hand():
-    """sin(x) >= 2 x / pi on [0, pi/2] (concavity), so |sin phi| >= (2/pi) dist(phi, pi Z)."""
-    return sorry("sin concave on [0, pi/2] with equal values at 0 and pi/2 chord: elementary, not run here")
+    """sin(x) >= 2 x / pi on [0, pi/2] (concavity), so |sin phi| >= (2/pi) dist(phi, pi Z).
+
+    Both are shown above for every case, given 3 < pi < 16/5. That bound on the exact pi is the
+    one step left open, as `the_exact_pi_is_between_3_and_16_5`. That the four forms of phi are
+    every phi is joined by reading (the module docstring).
+    """
+    return (
+        the_exact_pi_is_between_3_and_16_5()
+        and the_sine_lies_above_its_chord()
+        and the_size_of_the_sine_near_a_multiple_of_pi()
+    )
 
 
 @theorem

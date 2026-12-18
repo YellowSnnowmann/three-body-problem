@@ -1,7 +1,8 @@
 # S2: carrying a certificate across a change of binary
 
 Serves node S2 (and M2) of `LEAF_B.md`. Program: `s2-switch-certificate-carry.totum.py`
-(6 theorems, 2 named sorries, 4 resting on assumptions; `--sorries` lists the two).
+(6 theorems, 1 named sorry; `--sorries` lists the one). The gate H1 is shown since 2026-12-17
+by [m2-note-107-gate](m2-note-107-gate.totum.py).
 
 **Status: the statement as given is ill-posed in three places and is not proved.** A corrected
 and stronger statement is **proved-conditional** (on note 107 as read): on a level where the gate
@@ -12,7 +13,7 @@ gate the carry is open, and the additive-loss form is shown to be unusable.
 
 | Source | Status |
 | --- | --- |
-| `notes/107-b-handover-gate.md` sections 1 to 3 | read in full. The gate (y < t in the band) is used as stated. Its derivation is a hand join (H1, named sorry `the_gate_itself_is_note_107`). |
+| `notes/107-b-handover-gate.md` sections 1 to 3 | read in full. The gate (y < t in the band) is used as stated. H1: `the_gate_itself_is_note_107` calls `the_gate_excludes_the_band` of `m2-note-107-gate`, shown for every state; read are its joins J1, J2 and J3. |
 | `leaves/s2-hysteresis-dwell-time.md` | read in full. The rule (switch when g_P = h gmin, to a pair with g_Q = gmin) is taken from it. |
 | `leaves/s2-switch-gate-all-levels.md` | read in full. The table of gated levels is quoted, not recomputed (H2). |
 | `leaves/s2-exit-margin-lipschitz.md`, `s2-compact-spin-bootstrap.md`, `m2-infinite-switches-time.md`, `m2-turn-margin-formula.md` | read in part (headers and set-up). Used only for the remarks in section 4. |
@@ -20,7 +21,7 @@ gate the carry is open, and the additive-loss form is shown to be unusable.
 | `notes/93-b-state-errors.md` | read, section 1 start. `notes/108-b-tail-work.md` | read, section 1 only. Neither is used beyond a remark. |
 | Any outside paper | none used. |
 
-Hand joins: H1 the gate (note 107 as read); H2 the gate table of the sibling leaf; H3 the
+Hand joins: H1 the gate (shown in `m2-note-107-gate`, up to its joins J1, J2, J3); H2 the gate table of the sibling leaf; H3 the
 reading of the rule in section 1 (hysteresis over all three gaps, not over two). No float run.
 
 ## 1. Setting and the rule

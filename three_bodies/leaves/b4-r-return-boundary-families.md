@@ -13,7 +13,7 @@ and a cross-family exclusion against any floored family, in particular the isosc
 (Lemma 3). For `T_d ∩ M1`, and for both properties asked of `U` (interior and rational
 membership), the honest status is **reduced**: the questions are cut to precise open statements
 and **not decided**. `strict_closed` is **false**: no second agent has run the soundness check,
-and the two `sorry`s below are not machine-checked.
+and the `sorry`s below are not machine-checked.
 
 ## Joins made by reading, and sources
 
@@ -36,14 +36,24 @@ Joins made by reading (no program checks them):
    gap `g`, M1, `S1`, a launch and a turn (`c1-a3` section 1, `c1-a4` section 0). They are
    taken as the repo reads them; the "hit" convention is `g < d` (`c1-a4` J4).
 2. **J-scale.** The flow scaling law `Phi_t(s_lam x) = s_lam Phi_(lam^(-3/2) t)(x)` and the
-   corollary `mu(s_lam x) = lam mu(x)`. Hand, section 2. Named `sorry`. The program checks its
-   algebraic core only (the force is homogeneous of degree -2; the least gap scales).
+   corollary `mu(s_lam x) = lam mu(x)`. Hand, section 2. Since 2026-12-17 no longer a named
+   `sorry`: the program checks, for every place, mass, `G` and `lam = mu^2 > 0`, that each pull
+   term scales by `lam^(-2)` and that the scaled motion has Newton's rates, and it calls J1 of
+   `b4-f-foundations-validated-tracking` (Picard-Lindelof, a named `sorry` there) for
+   uniqueness. Read: the motion read at `t / mu^3` changes at `1 / mu^3` times its rates (the
+   chain rule for a change of time by a constant factor); Newton's pull on a body is the sum of
+   the pull terms of the other two; the field is locally Lipschitz off collisions, so J1
+   applies; and the maximal intervals match (scale back by `1 / lam`).
 3. **J-iso.** The isosceles Routh reduction to `(rho, zeta)` with integrals `E, L`, the pair
    threshold `E* = -G^2 m^5/(4 L^2)`, and the all-time floor `rho >= A/B` (`c1-b6` sections 1, 3).
    Hand there; the algebra is re-checked here. The continuous-time floor uses `c1-b6`'s J2
    (global existence) and J1 (invariance), which are **not** re-proved here.
-4. **J-kepler.** Kepler orbits exist, are periodic, and pass every phase; the finite-time flow
-   depends continuously on the start. Textbook, named `sorry`.
+4. **J-kepler.** Kepler orbits exist, are periodic, and pass every phase. Since 2026-12-18 no
+   longer a named `sorry` here: the program checks the ellipse by its eccentric anomaly for every
+   `mu, A > 0` and `0 <= e < 1`, and calls J1 (Picard-Lindelof) and J4 (the mean value theorem) of
+   `b4-f-foundations-validated-tracking` (named `sorry`s there, open under F1). Read: section 12.
+   The continuous dependence of the finite-time flow that this join named before is not claimed:
+   no theorem here and no caller uses it; section 8 (`X` is open) takes it from `c1-b6`'s own J3.
 5. **J-sand.** `turn_sandwich_of_c2_m1_a1`: `(275/686) B <= u R <= (345/343) B` at a far turn.
    Discharged by reference in section 6, not re-derived.
 6. **J-far.** `far_body_facts_of_g9`: `R'' <= -K/(2R^2) < 0`, `R' >= 0` eventually, the
@@ -97,8 +107,11 @@ is. (iv) `T_d` meets the ray `{s_lam x : lam > 0}` in at most the point `lam = 1
 *Proof.* (i) is the chain rule on `y(t) = lam q(lam^(-3/2) t)`: `y'(t) = lam^(-1/2) q'(tau)` and
 `y''(t) = lam^(-2) q''(tau)` with `tau = lam^(-3/2) t`, and the Newton force is homogeneous of
 degree -2 in the positions, so `y` solves the equations from the start `s_lam(q, v)`; uniqueness
-(J-kepler) identifies it with `Phi_t(s_lam x)`. The scalar core, `a(lam q) = lam^(-2) a(q)`, is
-checked (`the_force_is_homogeneous_of_degree_minus_two`). (ii) Gaps scale by `lam` at matched
+(J1 of validated-tracking, Picard-Lindelof) identifies it with `Phi_t(s_lam x)`. Checked for
+every case since 2026-12-17: `the_scaled_gap_is_lambda_times_the_gap`,
+`each_pull_scales_by_lambda_to_the_minus_two` and `the_scaled_motion_has_the_rates_of_the_flow`
+(`lam = mu^2`, in space, every mass and `G`); the older
+`the_force_is_homogeneous_of_degree_minus_two` checks sample rational data only. (ii) Gaps scale by `lam` at matched
 times, and `t = lam^(3/2) tau` runs over all `t >= 0` as `tau` does, so the set of gap values is
 scaled by `lam`; the infimum scales (`the_least_gap_scales_...`). (iii) is immediate from (i),
 (ii) and positions scaling by `lam`. (iv) `mu(s_lam x) = lam d` equals `d` only at `lam = 1`,
@@ -336,23 +349,34 @@ For node R and M0:
 
 `uv run totum three_bodies/leaves/b4-r-return-boundary-families.totum.py` prints
 
-    the boundary family algebra checks ok (two named sorries: flow scaling, Kepler orbits)
-    ... : not finished (12 theorems; resting 2 on sorry)
+    the boundary family algebra checks ok (no named sorry here; Kepler rests on J1 and J4)
+    ... : not finished (28 theorems; resting 13 on the trig circle, 2 on sorry, 15 on assumptions)
 
-`uv run totum --sorries ...` lists exactly two:
+`uv run totum --sorries ...` (totum 0.6.0, 2026-12-18) lists exactly two, both of
+`b4-f-foundations-validated-tracking` and open under F1:
 
-1. `the_flow_scales_with_the_start` — the flow scaling law (J-scale, hand, proved in section 2
-   modulo uniqueness).
-2. `kepler_orbits_exist_and_are_periodic_for_each_eccentricity` — J-kepler, textbook.
+1. `picard_lindelof_local_existence_and_uniqueness` (J1 there), which
+   `the_flow_scales_with_the_start` calls for uniqueness (J-scale), and
+   `kepler_orbits_exist_and_are_periodic_for_each_eccentricity` for the motion of the anomaly
+   (J-kepler).
+2. `mean_value_theorem_for_a_C1_crossing` (J4 there), which the Kepler step calls to make the
+   rate of the anomaly Lipschitz (J-kepler).
+
+The program has no named `sorry` of its own. Check time 4.9 s before 2026-12-18, about 25 s
+after (the Kepler section: the slope bound takes about 14 s).
 
 The program checks, on exact fractions: the force homogeneity of degree -2; the least-gap scaling
 and its strict monotonicity along a ray; `lam = mu^2` rationality; the isosceles reduction
 constants; the pair threshold `E*` as a perfect-square minimum; the floor closed form
 `A/B = L^2/(G m^2(2m+8M))`; the `T_d`-versus-floor implication (Lemma 3); the escape-energy sign
-identity; a rational point of the unit circle; and the Lagrange triangle force identity.
+identity; a rational point of the unit circle; and the Lagrange triangle force identity. With
+unknowns and totum's exact waves at a symbolic angle (the trig circle), for every case: the
+scaling law's pulls and rates (J-scale), and the Kepler ellipse of section 12.
 
-**Strict closure.** `strict_closed` is **false**. Two hand joins (J-scale, J-kepler) are named
-`sorry`s; J-iso, J-sand, J-far and J-mo are joins made by reading; Lemma 2 is conditional on the
+**Strict closure.** `strict_closed` is **false**. J-kepler rests on J1 and J4 of
+validated-tracking (named `sorry`s there) and its reading (section 12); J-scale rests on
+J1 of validated-tracking (a named `sorry` there) and its reading; J-iso, J-sand, J-far and J-mo
+are joins made by reading; Lemma 2 is conditional on the
 existence of a rational `T_d` start; and `T_d ∩ M1`, `int U`, and rational membership of `U` are
 open reductions, not closures. No node is closed.
 
@@ -363,3 +387,57 @@ along every rational scaling ray, and empty inside the isosceles family for ever
 `d < L^2/(G m^2(2m+8M))`; UM and UM' differ exactly on `T_d`. The isosceles `U` is a closed set,
 non-empty, with `int U != ∅` **iff** the escape-and-circle union is not dense — both properties
 reduced, not decided; the same for `T_d ∩ M1` and for rational membership in either family.
+
+## 12. J-kepler: the Kepler ellipse by its eccentric anomaly (2026-12-18)
+
+**Claim** (`kepler_orbits_exist_and_are_periodic_for_each_eccentricity`). For `mu > 0`, `A > 0`
+and `0 <= e < 1` the planar Kepler problem `q'' = -mu q / |q|^3` has a motion, for all `t >= 0`,
+that runs on the ellipse with half long axis `A` and eccentricity `e` about the centre, has a
+period `T = 2 pi / n` with `n = sqrt(mu / A^3)`, has pericentre `A (1 - e)` and apocentre
+`A (1 + e)`, and passes every phase.
+
+**Checked, for every case** (unknowns, and totum's exact waves at a symbolic angle `E`). Put
+`b = sqrt(1 - e^2)`, `f(E) = n / (1 - e cos E)`, `q(E) = (A (cos E - e), A b sin E)` and
+`v(E) = (-A n sin E, A b n cos E) / (1 - e cos E)`.
+
+1. `each_pull_and_half_axis_give_a_mean_motion`: `n > 0` and `n^2 A^3 = mu`.
+2. `the_ellipse_point_moves_by_newtons_pull`: along `E' = f(E)`, `q` changes at `v` and `v` at
+   `-mu q / r^3`, `r = A (1 - e cos E)`.
+3. `the_ellipse_point_is_at_the_distance_r`: `r^2 = |q|^2`, `A (1 - e) <= r <= A (1 + e)`,
+   `A (1 - e) > 0`, `b > 0`, and `q` is on the ellipse `((x + A e)/A)^2 + (y/(A b))^2 = 1`.
+4. `the_anomaly_rate_lies_between_two_rates`: `n / (1 + e) <= f <= n / (1 - e)`.
+5. `the_anomaly_rate_has_a_bounded_slope` (with the two sine bounds): `f' = -n e sin E /
+   (1 - e cos E)^2` and `|f'| <= n e / (1 - e)^2`.
+6. `keplers_equation_is_kept` (`lasts`): from `E = t = 0`, `E - e sin E = n t` at every later
+   time, so `|E - n t| <= 1`.
+7. `each_phase_is_reached` (`hits`) and `each_phase_is_passed_at_its_kepler_time` (`joined`, from
+   `E = t = 0` with `sin E = 0`, `cos E = 1`): for every `phi > 0` there is a moment with `E = phi`
+   and `n t = phi - e sin phi`.
+8. `the_waves_at_zero_a_half_turn_and_a_turn`, `the_ellipse_point_is_back_after_a_whole_turn`,
+   `the_ends_of_the_long_axis`: `sin 0 = 0`, `cos 0 = 1`, `sin pi = 0`, `cos pi = -1`,
+   `sin 2 pi = 0`; `f`, `q`, `v` are the same at `E + 2 pi`, and `E - e sin E` is `2 pi` more;
+   `r = A (1 - e)` at `E = 0`, `r = A (1 + e)` at `E = pi`.
+
+**Read (the join; nothing else is used).**
+
+* *The anomaly moves for ever.* `f` is C^1 (its slope in 5 is a quotient of waves whose bottom
+  is above 0). By 5 and J4 (the mean value theorem, a named `sorry` of validated-tracking),
+  `|f(a) - f(c)| <= (n e / (1 - e)^2) |a - c|`: `f` is Lipschitz on the line. By J1 (Picard-Lindelof, a named `sorry` there) `E' = f(E)` has one maximal motion from
+  `E = 0`. By 6 it stays in `[-1, n T' + 1]` up to any time `T'`, a compact set, so by J1's
+  second clause it lasts past every `T'`.
+* *It is a Kepler motion.* What `change` gives along `E' = f` is the time derivative along that
+  motion (the chain rule). So by 2 and 3, `q(E(t))` has the velocity `v(E(t))` and the pull
+  `-mu q / |q|^3`, with `|q| = r >= A (1 - e) > 0`: no collision, and it runs on the ellipse.
+* *Every phase.* By 7 (whose start `sin E = 0`, `cos E = 1` at `E = 0` is 8) the motion is at the
+  phase `phi` at `t = (phi - e sin phi) / n`, for every `phi > 0`, and at `0` at `t = 0`: each
+  phase of a turn is passed.
+* *The period.* At `phi = 2 pi` (`pi > 0`: totum's exact `pi` has no value of its own, so this is
+  read), 7 and 8 give `E(T) = 2 pi` at `T = 2 pi / n`. `E(t + T) - 2 pi` solves `E' = f(E)` (a
+  shift in time keeps a solution of a field that has no time in it, and `f` has the period
+  `2 pi` by 8), and it is `0` at `t = 0`. By J1's uniqueness `E(t + T) = E(t) + 2 pi` for every
+  `t >= 0`, so by 8 `q` and `v` are back after each `T`.
+* *Pericentre and apocentre.* By 3, `r` lies in `[A (1 - e), A (1 + e)]`; by 8 it is `A (1 - e)`
+  at `t = 0` and `A (1 + e)` at the phase `pi`, passed at `t = pi / n` (7 and 8).
+
+The motion is the one of the repo's uses (forward in time: `T_d` and the Lagrange family of
+`c1-a4`). Nothing here is a float run.

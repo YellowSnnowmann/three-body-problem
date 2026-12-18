@@ -7,12 +7,20 @@ Joins by reading (no program checks them; the hand proofs are in m1o-reentry-sam
   2. The claim that the even trigonometric quadrature on 4 points is exact for trigonometric
      polynomials of degree at most 3 is a one-line hand proof (md section 5).
   3. Notes 51, 49, 92, 125, 105, 108 were not opened. Nothing here rests on them.
+  4. `the_inbound_crossing_is_a_launch_of_the_next_trip` calls `the_compact_phase_pair_identity`
+     of b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes (since 2026-12-18; open there).
+     Read: c2 takes the data B, the conditions (a) to (d) on S, S_0(B) and the bootstrap of
+     Theorem A from this leaf, so its "inward re-entry box" is the box of md section 3, and its
+     claim (from that box, the next outward crossing R = S has the same pair nearest, with a
+     common margin) is the corrected statement of md sections 8 and 9 (item 2).
 No float is used. The float run of the md is evidence only and is not checked here.
 """
 
 from fractions import Fraction
 
 from totum import *
+
+_c2 = use("b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes")
 
 # ---------------------------------------------------------------- vector helpers (exact)
 
@@ -172,9 +180,13 @@ def c_k_bounds_of_the_launch_to_reentry_map():
 
 @theorem
 def the_inbound_crossing_is_a_launch_of_the_next_trip():
-    """Ill-posed as stated, so not proved. An inbound crossing has R' < 0; the next launch is an outward
-    crossing after the compact phase, which is node S2 (md section 8)."""
-    return sorry("S2: compact phase from the inbound crossing to the next outward crossing, same pair nearest")
+    """Ill-posed as stated, so not proved. An inbound crossing has R' < 0; the next launch is an
+    outward crossing after the compact phase, which is node S2 (md section 8). What is open in its
+    place: S2, the compact phase from the inbound crossing (the re-entry box of md section 3) to
+    the next outward crossing, with the same pair nearest and a margin. That is
+    `the_compact_phase_pair_identity` of b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes,
+    open there (join 4)."""
+    return _c2.the_compact_phase_pair_identity()
 
 
 @theorem

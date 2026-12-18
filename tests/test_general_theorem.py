@@ -10,6 +10,14 @@ FOLDER = Path(__file__).resolve().parent.parent / "three_bodies"
 TREE = FOLDER / "tree"
 
 
+def _resting(stdout: str) -> dict[str, int]:
+    """What the general theorem rests on, by kind, from its line of `totum --sorries`."""
+    line = re.search(r"^general_theorem\.totum\.py: .*?; resting (.*)\)$", stdout, re.MULTILINE)
+    assert line, stdout
+    parts = (part.split(" on ", 1) for part in line.group(1).split(", "))
+    return {kind: int(count) for count, kind in parts}
+
+
 def test_the_general_theorem_rests_only_on_the_open_step():
     run = subprocess.run(
         [str(Path(sys.executable).parent / "totum"), "--sorries", "general_theorem.totum.py"],
@@ -19,7 +27,11 @@ def test_the_general_theorem_rests_only_on_the_open_step():
         check=False,
     )
     out = run.stdout + run.stderr
-    assert "resting 1 on sorry" in run.stdout, out
+    resting = _resting(run.stdout)
+    assert resting.get("sorry") == 1, out
+    # Besides the open step, only exact waves at a symbolic angle (totum's ADR 34) and proofs for
+    # every case may carry it; never a measured or inexact number.
+    assert set(resting) <= {"the trig circle", "sorry", "assumptions"}, out
     places = re.findall(r"^  (\S+):\d+: theorem '(\w+)'$", run.stdout, flags=re.MULTILINE)
     waiting = re.findall(r"^    waiting for it: (.*)$", run.stdout, flags=re.MULTILINE)
     assert places, out

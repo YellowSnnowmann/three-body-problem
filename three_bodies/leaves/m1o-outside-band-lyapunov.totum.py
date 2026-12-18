@@ -1,6 +1,8 @@
 """Exact finite checks for the lemma m1o-outside-band-lyapunov (node M1 of LEAF_B.md).
 
 Joins by reading (no program checks them; they are in m1o-outside-band-lyapunov.md):
+  0. That a nonempty set of whole numbers has a least member (used after Archimedes in
+     `budget_is_exhausted_for_every_budget`, where some N = 2^n is shown to pass the budget).
   1. The reading of "eta_n" as an absolute per-trip remainder bound that depends on the trip
      only through R_max,n <= B (the task text). The class is abstract; no orbit is used.
   2. The dimension count of the trip map of the planar problem (8 - 2 - 1 - 1 = 4): read, not derived here.
@@ -39,10 +41,26 @@ def bounded_trips_exhaust_any_eta_budget():
     return True
 
 
+_cost, _top, _floor = unknown("C", above=0), unknown("B"), unknown("e")
+_budget, _count = unknown("m", above=0), unknown("2^n", above=0)
+
+
 @theorem
 def budget_is_exhausted_for_every_budget():
-    """For all C > 0, B >= 1, m > 0 the least N exists (Archimedes). Checked above on a grid only."""
-    return sorry("universal C, B, m: Archimedean property; md section 2, one line")
+    """For all C > 0, B >= 1, m > 0 the least N exists (Archimedes). With e = C / B^3 > 0, the
+    least per-trip cost: if 2^n e <= m / 2 held for each n, then e <= 0 (`for_each_n`, as 2^n
+    passes every number), which is false. So some N = 2^n trips pass the budget m / 2, and the
+    set of whole N with N e > m / 2 has a least member (the whole numbers are well ordered: a
+    join by reading)."""
+    with given(_top >= 1, _floor * _top**3 == _cost, example=[_top == 1, _cost == 1, _floor == 1]):
+        above = show(_floor > 0)  # so the block below leaves out no case of this one
+        with given(_floor > 0, example=[_top == 1, _cost == 1, _floor == 1]):
+            return above and for_each_n(
+                _count,
+                _floor <= 0,
+                each=[_floor * _count <= _budget / 2],
+                large=[_floor * _count - _budget >= 0],
+            )
 
 
 @theorem

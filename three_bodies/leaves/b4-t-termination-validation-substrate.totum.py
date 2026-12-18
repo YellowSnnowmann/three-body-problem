@@ -73,16 +73,23 @@ Named `sorry`s (all textbook; hand proof or textbook name in the markdown):
   `the_interval_extension_encloses_the_range` (interval analysis),
   `the_validated_step_width_has_the_guarded_order` (the corrected Gronwall / Taylor model form,
   *not* the refuted literal `exp(L T)` form),
-  `interval_newton_isolates_the_crossing_time`,
   `the_flow_is_lipschitz_on_a_compact_collision_free_tube`,
   `the_analytic_implicit_function_theorem_gives_the_exit_map`,
   `spatial_kustaanheimo_stiefel_regularisation`.
+Since 2026-12-17 `interval_newton_isolates_the_crossing_time` is no longer a sorry here: it calls
+the theorem of the same name and claim in `p1-certified-prefix-crossing-time`, which calls
+section 3 of `b4-f-foundations-validated-tracking` (checked) and that program's J2, J4 and J5
+(named sorries there). So `--sorries` lists 9: the 6 above and those 3.
 
 Joins made by reading (no program checks them; the markdown lists all of them): the label-free
 section `D = max(r_12, r_13, r_23)` of `b4-m2-transfers-a9-exit-section` is continuous, so the
 hysteresis jump intervals are empty (the label-free choice); the exit lies in a strict-far label
 chamber where the fixed-binary Jacobi radius `Phi_k` is analytic and `D = Phi_k` up to the inner
-gap `r_ij`; the transverse exit derivative `dtau.v = -(grad D . DPhi . v)/D'`.
+gap `r_ij`; the transverse exit derivative `dtau.v = -(grad D . DPhi . v)/D'`; J-IN (2026-12-17):
+the interval-Newton step here is the claim of `p1-certified-prefix-crossing-time`, with
+g = rho - S0^2, rho = R^2, so g' = rho' (one function, two names), the certified positive sign of
+g' is its enclosure bound lo > 0 on the step, and the crossing step is the one where the
+enclosure of g changes sign (markdown section B).
 
 Sources, read status: `LEAF_B.md`, `CONTINUE.md`, `CORE-c4-t3.md`, `three_bodies/leaves/README.md`,
 `three_bodies/leaves/ROUND2.md`, `t2-dovetail-semidecision`, `t2-finite-checkability-of-witnesses`,
@@ -95,6 +102,10 @@ used; no value here is a float guess.
 """
 
 from totum import *
+
+# The interval-Newton step (J-IN): the same claim as in this P1 program, which calls section 3 of
+# b4-f-foundations-validated-tracking. Nothing uses this program, so this makes no `use` circle.
+_crossing = use("p1-certified-prefix-crossing-time")
 
 # ==================================================================================================
 # A. The uniform transversality bound on the exit of a family of launches
@@ -569,8 +580,13 @@ def the_validated_step_width_has_the_guarded_order():
 @theorem
 def interval_newton_isolates_the_crossing_time():
     """On a step with a certified positive sign of rho' (resp. g'), interval Newton gives one root
-    in a shrinking box; the width halves each step.  Textbook.  Markdown section B/C."""
-    return sorry("interval_newton_isolates_the_crossing_time (interval Newton)")
+    in a shrinking box; the width halves each step.  Markdown section B/C.
+
+    Since 2026-12-17 this is the theorem of the same name and claim in
+    `p1-certified-prefix-crossing-time` (join J-IN): the root exists (J5), it is the only one, every
+    Newton box contains it and the boxes halve (section 3 of validated-tracking, checked, with J2
+    and J4).  It rests on that program's J2, J4 and J5 only."""
+    return _crossing.interval_newton_isolates_the_crossing_time()
 
 
 @theorem
@@ -596,7 +612,7 @@ def spatial_kustaanheimo_stiefel_regularisation():
 
 
 # ==================================================================================================
-# Assembly: `use` pulls in nothing external; the theorems above are the whole substrate.  `@main`
+# Assembly: `use` pulls in one program (the interval-Newton step, J-IN); the rest is here.  `@main`
 # prints the count of checked theorems and the names of the open steps.
 # ==================================================================================================
 

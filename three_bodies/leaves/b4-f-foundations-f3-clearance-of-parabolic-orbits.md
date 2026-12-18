@@ -22,18 +22,19 @@ This leaf separates them:
 
 ## Status
 
-**proved-conditional** on the two read joins below, **plus the refutation of two readings** and
+**proved-conditional** on the read joins below, **plus the refutation of two readings** and
 **one open residual, precisely characterised**. `strict_closed = false`. `status = proved` is not
-claimed: the one new step (Theorem P's attainment) is real analysis the prover cannot check, and the
-residual equivalence reads `F-b`. The program has five named `sorry`s:
+claimed: the one new step (Theorem P's attainment) is real analysis the prover cannot check. The
+program had five named `sorry`s. Since 2026-12-17 the three read joins are calls to the
+zero-energy theorems of `fact_what_is_left` (no `sorry` there), so two are left:
 
-| sorry | kind | what it stands for |
+| step | kind | what it stands for |
 | --- | --- | --- |
-| `the_parabolic_minimum_gap_is_attained` | hand analysis | Theorem P's attainment; fully shown in section 3, not machine-checked |
-| `conditional_report_is_sound` | read join | F-b and F-c; repo theorems with no sorry, only the hypothesis match is read |
-| `no_bounded_orbit_at_zero_energy` | read join | F-a and the `HIT(0)`/`noCOLL` case split |
-| `clearance_on_the_residual_branch_is_the_gap_comparison` | read join | F-b: `noCOLL` and not `ESC` give `ALLPART` |
-| `effective_clearance_on_the_residual_branch` | **open** | decide `m(x) > d` for every rational residual start; r38/O1 plus r37 |
+| `the_parabolic_minimum_gap_is_attained` | `sorry`, hand analysis | Theorem P's attainment; fully shown in section 3, not machine-checked |
+| `conditional_report_is_sound` | call | F-b and F-c, with a spin bound that needs no floor (section 9) |
+| `no_bounded_orbit_at_zero_energy` | call | F-a, and the `HIT(0)`/`noCOLL` case split |
+| `clearance_on_the_residual_branch_is_the_gap_comparison` | call | F-b on a `CLEAR(d)` start, the attainment, section 8's comparison |
+| `effective_clearance_on_the_residual_branch` | `sorry`, **open** | decide `m(x) > d` for every rational residual start; r38/O1 plus r37 |
 
 ## 1. The lemma, and its two readings
 
@@ -118,14 +119,13 @@ including its Euler collinear member with the exact central-configuration consta
 **Theorem R.** Let `x` be an exact `E = 0` start with not `ESC`. Then `x` is CLEAR(`d`) if and only
 if `m(x) > d`.
 
-*Proof.* Two cases, which cover every start.
-
-- **`noCOLL`.** By `F-b` (`fact_what_is_left.what_is_left_at_zero_energy`: `E = 0`, no collision and
-  not `ESC` give `ALLPART`), `x` is CP. Theorem P then gives CLEAR(`d`) iff `m(x) > d`.
-- **collision.** Some gap reaches `0`, so `m(x) = 0 <= d`, and the collision is a HIT(`d`); CLEAR
-  fails and `m(x) > d` fails.
-
-The two cases agree. QED (read join to `F-b`; the case split is `noCOLL` or not).
+*Proof.* If `m(x) > d`, every gap is at least `m(x) > d` at every time, so CLEAR(`d`). If CLEAR(`d`),
+every gap stays above `d`: that is the floor that `F-b` (`fact_what_is_left.what_is_left_at_zero_energy`)
+takes, so `F-b` gives `ALLPART`, `x` is CP, and Theorem P gives a gap equal to `m(x)` at a finite
+time; it is above `d`, so `m(x) > d`. QED. Since 2026-12-17 this is a call
+(`clearance_on_the_residual_branch_is_the_gap_comparison` calls `F-b`, the attainment, and the two
+comparison theorems). (The earlier text split on `noCOLL`; with the floor of `CLEAR(d)` it needs no
+split.)
 
 So on the residual branch the clearance question is *exactly* "is the minimum gap `m(x)` above `d`".
 There is no second fate to inspect and no escape test to run: by `F-b` a non-colliding residual start
@@ -170,7 +170,9 @@ certificates are whole-future ones, and Theorem R says the whole-future object i
 `noCOLL`, `F-a`
 (`fact_what_is_left.at_zero_energy_the_size_grows_for_ever`) makes the largest gap pass every bound,
 so the motion is not bounded, so not `STAY`. `HIT(0)`-or-`noCOLL` covers every start (not `noCOLL`
-means some gap reaches `0`). QED (read join).
+means some gap reaches `0`). QED. Since 2026-12-17 a call to `F-a`. `F-a` takes no floor on the
+gaps (no theorem it calls is given anything about `d`, as `--evidence` shows); it needs `E = 0` and a
+motion that goes on for all time, which `STAY` gives.
 This is clause (ii)'s positive half and the earlier pass's Claim 2; kept here for completeness.
 
 ## 8. The residual reduction and the precise obstruction
@@ -237,7 +239,17 @@ collision.)
 
 *Proof.* `F-b` gives `ALLPART` from the hypotheses; `F-c`
 (`at_zero_energy_all_speeds_shrink_with_the_distances`) adds that the speeds tend to `0`. No fact
-about `x` beyond `E = 0` is used. QED (read join). A report printing `CP(x)` is sound whatever the
+about `x` beyond `E = 0` is used. QED. Since 2026-12-17 a call to `F-b` and `F-c`.
+
+**A floor (found 2026-12-17).** `F-b` is stated for motions whose gaps stay at least some `d > 0`
+(the setting of `fact_what_is_left`: no two bodies are ever within `d`). `noCOLL` gives no such
+floor: the gaps could come near 0 without a collision. The docstring of `F-b` says that the floor is
+used only for the spin of the far body in its second case (`P` passes every bound), through
+`T <= G (m1 m2 + m1 m3 + m2 m3) / d`. There the pair is bound (`fact_zero_one_leaves`, item 7), so
+`mu12 v^2 <= 2 G m1 m2 / r`, and then `Lp^2 <= mu12^2 r^2 v^2 <= 2 mu12 G m1 m2 rho` with no floor.
+This is checked here (`a_bound_pair_bounds_the_spin_of_the_far_body_with_no_floor`), and the
+far-body theorems that come after it take any bound on that spin. So `F-b` holds with `noCOLL`
+in place of the floor. That this swap is all that changes is read (section 10, J2). A report printing `CP(x)` is sound whatever the
 program did: a timeout or a found hit cannot falsify it (if `x` hits, the hypothesis fails and the
 implication is empty), and `CP(x)` is not a claim of `noCOLL`. Careful on the hypothesis match:
 `F-c`'s theorem gives only the speeds; the combined
@@ -255,7 +267,10 @@ No program checks the following. Each is named where used.
   carriers. All three are `.totum.py` theorems with no `sorry`. I did not re-run their proofs. Used in
   sections 5, 7, 9.
 - **J2 (hypothesis matching).** That the report's hypotheses and Theorem R's hypotheses are those of
-  `F-b`/`F-c` is read, not checked.
+  `F-b`/`F-c` is read, not checked. Since 2026-12-17 the steps are calls, and three readings are
+  added: `F-b` uses its floor `d` only for the far body's spin, which the checked no-floor bound
+  replaces where the pair is bound (section 9), so `noCOLL` (read as a motion for all `t >= 0` with no
+  gap at 0) is enough; `F-a` takes no floor; and `CLEAR(d)` is the floor `F-b` takes.
 - **J3 (the homothetic ansatz).** That `x_i = s(t) a_i` solves Newton for a central configuration
   `a`, and the scaling law `x -> mu^2 x`, `v -> v/mu`, `t -> mu^3 t`, are read from
   [f3-exact-homothetic-clearance](f3-exact-homothetic-clearance.md) and its Euler splice
@@ -299,9 +314,13 @@ uv run ruff check         three_bodies/leaves/b4-f-foundations-f3-clearance-of-p
 
 Recorded exactly:
 
-- `totum`: passes, `not finished (13 theorems; resting 5 on sorry, 3 on assumptions)`. Prints
+- 2026-12-17, totum 0.6.0: `not finished (14 theorems; resting 3 on sorry, 7 on assumptions)`.
+  Prints `parabolic clearance: verdict is the gap comparison; 2 named sorries`. `--sorries` lists
+  the attainment and `effective_clearance_on_the_residual_branch`; the gap comparison rests on the
+  attainment. The check takes about 11 s, most of it `fact_what_is_left`, which it now uses.
+- Before: `totum`: passes, `not finished (13 theorems; resting 5 on sorry, 3 on assumptions)`. Prints
   `parabolic clearance: verdict is the gap comparison; 5 named sorries`. No false claim.
-- `--sorries` lists exactly the five steps in section "Status", at lines 166, 177, 190, 203, 216.
+- `--sorries` listed exactly the five steps in section "Status", at lines 166, 177, 190, 203, 216.
 - `--evidence`: the five exact theorems rest on nothing but their own numbers
   (`the_small_homothetic_parabolic_orbit_hits_distance_ten`,
   `the_clearing_homothetic_start_has_minimum_gap_ten`, `both_homothetic_directions_have_energy_zero`,
@@ -321,7 +340,8 @@ any `h-*`, `r3-*`, `h4-*`, `CORE-H-*` file. The full check belongs to the final 
 2. **r38/O1.** A rational completely parabolic `E = 0` start (`m(x) > 0`), or a proof none exists.
 3. **r37.** The boundary tie `m(x) = d` for a rational start (`m(x) > 0`), equivalently the rational
    limit-binary periapse equality (`rho_inf = d`) at `E < 0`.
-4. **Read joins J1 to J6.** None is machine-checked.
+4. **Read joins J1 to J6.** None is machine-checked (since 2026-12-17 the joins to `F-a`, `F-b`
+   and `F-c` are calls; what they read is J2).
 
 Theorem P and its consequences are *proved* (up to the named attainment step and the read joins); the
 *decidable* verdict is open and reduced to r38/O1 and r37. `status = proved-conditional`, one open

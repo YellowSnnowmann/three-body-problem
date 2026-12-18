@@ -30,8 +30,9 @@ and velocities (rational Cartesian data in Q^3).
 - J3. The descent that kills y^2 + z^2 = 3 over Q. It is the sorry `three_is_not_a_sum_of_two_squares`.
 - J4. sqrt(q) is rational only if q is a square of a rational (unique factorisation).
 - J5. The reduction of E = 0 to "every distance is rational" uses the independence of the square
-  roots of distinct squarefree integers. It is the sorry `sqrt_independence_from_a1`,
-  which stands for the hand proof in `a1-sqrt-independence.md`.
+  roots of distinct squarefree integers. It is `sqrt_independence_from_a1`, which since
+  2026-12-17 calls `sqrt_independence` of a1-sqrt-independence (the same claim, for every n and
+  every finite set of distinct squarefree integers, a named sorry there, a tree step of node A).
 - J6. The Hasse-Minkowski step that turns the local criterion into "there is an embedding":
   it is read, and used only for the statement in the .md that the exhaustive search then checks.
   The main lemma does not use it.
@@ -46,6 +47,8 @@ rests on them.
 """
 
 from totum import *
+
+_a1 = use("a1-sqrt-independence")
 
 # --- 1. Identities behind the proof that q is not a square. ---
 
@@ -288,8 +291,10 @@ def a_rational_kinetic_energy_next_to_the_potential_is_decided_exactly():
 
 @theorem
 def sqrt_independence_from_a1():
-    """Square roots of distinct squarefree integers are Q-independent: a1-sqrt-independence.md."""
-    return sorry("sqrt_independence_from_a1: hand proof in a1-sqrt-independence.md, every n")
+    """Square roots of distinct squarefree integers are Q-independent: a1-sqrt-independence.md.
+    Since 2026-12-17 this calls a1's `sqrt_independence`, which states the same, for every n and
+    every finite set of distinct squarefree integers (its hand proof N(n) is in its .md)."""
+    return _a1.sqrt_independence()
 
 
 def potential_classes(dist_sq, masses):

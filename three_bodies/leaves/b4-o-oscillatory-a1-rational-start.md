@@ -7,10 +7,13 @@ level), **r21** (note-182 approximations) and **r44** (a rational `x0` in `Omega
 [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md) section 9.
 
 Program: [`b4-o-oscillatory-a1-rational-start.totum.py`](b4-o-oscillatory-a1-rational-start.totum.py).
-`uv run totum` prints `not finished (12 theorems; resting 5 on sorry, 9 on assumptions)`;
-`--sorries` lists three named hand steps: `nonzero_integer_is_at_least_one`,
-`no_integers_solve_P2_plus_R2_eq_3W2`, `the_gauss_map_lowers_the_denominator`. The program
-proves no dynamics.
+`uv run totum` prints `not finished (14 theorems; resting 5 on sorry, 13 on assumptions)`;
+`--sorries` lists three named hand steps: its own `the_gauss_map_lowers_the_denominator`, and
+(since 2026-12-18, calls instead of copies) `integer_of_size_below_one_is_zero` of
+h42-area-density-and-crossing and `three_is_not_a_sum_of_two_squares` of
+f3-no-rational-lagrange-cp, which `nonzero_integer_is_at_least_one` and
+`no_integers_solve_P2_plus_R2_eq_3W2` now call (joins J-int and J-three). The program proves
+no dynamics.
 
 **Status: reduced, with two new no-go propositions.** The lemma is **not proved and not
 refuted**. This leaf does not repeat the prior reduction; it attacks the lemma through the one
@@ -56,6 +59,17 @@ Joins made by reading, checked by no program:
 * **J-143.** Note 143 places no rational point on the infinite orbit.
 * **J-force.** The note-41 visit estimate `-2/R^2 <= R'' <= -1/(2R^2)`, read through the cycle
   calculus. The positive assembly uses it; the no-gos do not.
+* **J-int** (2026-12-18). `nonzero_integer_is_at_least_one` calls h42's
+  `integer_of_size_below_one_is_zero` (an integer `k` with `|k| < 1` is 0). Its `k` is
+  `D = a q - b p` here: were `D != 0` and `D^2 < 1`, the checked
+  `a_square_below_one_has_its_root_between_minus_one_and_one` gives `|D| < 1`, so `D = 0`,
+  which is not so. Hence `D^2 >= 1`. Logic only.
+* **J-three** (2026-12-18). `no_integers_solve_P2_plus_R2_eq_3W2` calls f3-no-rational's
+  `three_is_not_a_sum_of_two_squares` (for every rational `y, z`, `y^2 + z^2 != 3`), which is
+  this step's old text ("3 is not a sum of two rational squares"). Whole `P, R, W` with
+  `W != 0` and `P^2 + R^2 = 3 W^2` would give the rational point `(P/W, R/W)`, by the checked
+  identity `an_integer_solution_gives_a_rational_point_of_the_circle`. `W = 0` would force
+  `P^2 + R^2 = 0`, so `P = R = 0`: "nonzero" read as "not all zero" also gives `W != 0`.
 
 A float run is used nowhere. All constants are rational.
 
@@ -143,8 +157,10 @@ of dimension 1, and `C cap Q^2 = empty`.
 (q s)^2`) to integers `P = p s, R = r q, W = q s` with `P^2 + R^2 = 3 W^2`. There are no nonzero
 integers `P, R, W` with that: modulo 4 a square is `0` or `1`, so `P^2 + R^2` is `0, 1` or `2`,
 while `3 W^2` is `0` (`W` even) or `3` (`W` odd); the two agree mod 4 only when both are `0`,
-forcing `P, R, W` all even, and the descent by a factor 2 repeats without end. (Named hand step
-`no_integers_solve_P2_plus_R2_eq_3W2`; equivalently Fermat, since `3` is a prime `3 mod 4`.)
+forcing `P, R, W` all even, and the descent by a factor 2 repeats without end. (Hand step
+`no_integers_solve_P2_plus_R2_eq_3W2`; equivalently Fermat, since `3` is a prime `3 mod 4`.
+Since 2026-12-18 it calls `three_is_not_a_sum_of_two_squares` of f3-no-rational-lagrange-cp,
+the same claim, whose descent mod 3 is a named sorry there: join J-three.)
 QED
 
 **Consequence for (S).** Neither (i) `N` being defined by rational polynomial inequalities,
@@ -279,7 +295,8 @@ use H at all. Nothing in this leaf proves or assumes H.
   is not assembled: it would also need the initial segment `[0, t*]` safe.
 * **Proposition 3.1** (new): a `Q`-defined semialgebraic set with real points need not contain a
   rational point (`x^2 + y^2 = 3`); so the algebraic shape of `N` forces no rational point.
-  Program: the clearing identity, and the named hand step `no_integers_solve_P2_plus_R2_eq_3W2`.
+  Program: the clearing identity, and `no_integers_solve_P2_plus_R2_eq_3W2`, which calls f3's
+  descent (a named hand step there).
 * **Propositions 4.1 and 4.2** (new): the linear / continued-fraction model *does* place no
   rational point on an infinite itinerary (rigorous), and the exact reason (bounded / periodic
   denominators under an affine or continuant coding) has no analogue for the three-body return
@@ -297,9 +314,10 @@ use H at all. Nothing in this leaf proves or assumes H.
 * The horseshoe hypotheses J-loop, J-N, J-dur, J-cov, J-hyp (real-shift); the checker `CS` (a2, a6,
   a7); the visit estimate as a proof (J-force).
 
-The program's `--sorries` lists `nonzero_integer_is_at_least_one`,
-`no_integers_solve_P2_plus_R2_eq_3W2`, `the_gauss_map_lowers_the_denominator`; these propagate
-to 5 theorems. The program proves no orbit fact.
+The program's `--sorries` lists `the_gauss_map_lowers_the_denominator` (its own), and h42's
+`integer_of_size_below_one_is_zero` and f3-no-rational's `three_is_not_a_sum_of_two_squares`,
+which `nonzero_integer_is_at_least_one` and `no_integers_solve_P2_plus_R2_eq_3W2` call; these
+propagate to 5 theorems. The program proves no orbit fact.
 
 ## 9. Status, and the honest verdict
 
@@ -328,8 +346,9 @@ uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-a1-rational-star
 Exact results:
 
 * `uv run totum`: prints the four `# Prints:` lines, then
-  `not finished (12 theorems; resting 5 on sorry, 9 on assumptions)`. No false claim.
-* `--sorries`: lists the three named steps above; no other step rests on one. No float run.
+  `not finished (14 theorems; resting 5 on sorry, 13 on assumptions)`. No false claim.
+* `--sorries`: lists the three named steps above (one its own, two of the programs it uses);
+  no other step rests on one. No float run.
 * `ruff check`: `All checks passed!`. `ruff format --check`: `1 file already formatted`.
 
 The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no file

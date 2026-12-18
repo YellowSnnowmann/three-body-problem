@@ -10,6 +10,32 @@ Joins made by reading (no program checks these):
       d/dr_i (r.r)^(-1/2) = -r_i (r.r)^(-3/2), and d/dtheta = (R^2 / H) d/dt up to the
       factor 1/(1 - Omega).
   R4. The order bookkeeping of section 3 of the note (Taylor in H, sizes of remainders).
+Since 2026-12-18 R1 and R2 are narrowed to one sorry: `r1_r2_the_normal_form_and_the_band_sizes`
+calls the theorems that state them, and checks the rest. Read (R1', R2'):
+  (a) the normal form is h22-spin's J1 (H21): I is a first integral of the truncated form (no
+      lambda) and moves by the remainder by at most C p^N per circuit (h332's J1 at I); |L| is kept
+      by every generator (`the_total_spin_is_kept_exactly`); L = s + rho h is note 95's
+      definition; the force is grad <Psi>/rho up to relative p^6, as h22-spin's J1 reads;
+  (b) |s|: |s|^2 = I^2 (1 - |b|^2) (Kepler; h311 section 1 (a)) at both ends of a circuit;
+      |b| <= u = M p^2 on the band of note 183 (on the traverse, leaf h311); over a circuit b
+      changes by 2 pi a0 p^3 times p^2 D0 u, and |D0 u| <= B on the band by the rows (2) of leaf
+      h22-inner-averaged-rates (conditional on its remainders), so ||b1| - |b0|| <= |b1 - b0|
+      <= v = 2 pi a0 B p^5; |I1 - I0| <= w = C p^N; then (checked) |I1^2 - I0^2| <= 3 w,
+      ||b1|^2 - |b0|^2| <= 2 u v, |S1^2 - S0^2| <= 3 w + (9/4) 2 u v, and with S0 + S1 >= 1
+      (|s| = 1 + O(p^2)) |S1 - S0| <= 3 w + (9/2) u v = O(p^7) for N >= 7; that is between
+      sections, and |s| along a circuit is the narrower sorry;
+  (c) a^2 = I^4, (pH/sqrt K)^4 and 1/(p^2 Q) are h22-spin's checked J2; q^2 = p^2 Q is checked
+      from |q - 1| <= eta; |s| is h332's checked |s - 1| <= 4 M p^2; l^2 is h23-drift's checked
+      tilt step; C/(rho H) = O(p^2) is checked from h332's identity C = c S + (S^2 - 1)/(2 rho H),
+      with |c| <= cc p (J5), 0 <= S <= 3/2 and 2 p H >= sqrt K (h22-spin's J2);
+  (d) c = sigma p + O(p^2) is h22-spin's J5 (a named sorry);
+  (e) the noncircular (inner b), octupole and hexadecapole parts of the force are of relative
+      order p^4 (h22-spin's J3, a named sorry) and are the three H24 terms of leaf
+      h24-slow-row-correction-terms (its section 1: Phi_2, Phi_3, Phi_4), with its completeness
+      sorry; the out-of-plane part (the force along m, relative size |c| <= cc p: h23-drift's
+      checked tilt step) has no torque about m, so it enters (3) only through l^2, which (3)
+      keeps, and it turns m at O(c p^4) = O(p^5) (h22-spin section 4: L fixed and the checked
+      components of k x N), as section 3, step 5 uses.
 Sources: notes 95 (section 1, read), 183 (read), leaf h22-spin-rate-and-frame-lock (read).
 
 Everything else is exact arithmetic on Laurent polynomials with rational coefficients.
@@ -19,6 +45,12 @@ from fractions import Fraction as Rat
 from math import comb
 
 from totum import *
+
+_h22_avg = use("h22-inner-averaged-rates")
+_h22_spin = use("h22-spin-rate-and-frame-lock")
+_h23_drift = use("h23-outer-eccentricity-drift")
+_h24_slow = use("h24-slow-row-correction-terms")
+_h332 = use("h332-section-rates")
 
 
 # ---------------------------------------------------------------- Laurent polynomials
@@ -581,13 +613,168 @@ def h24_sum_matches_lambda():
 
 
 @theorem
+def two_numbers_near_each_other_have_squares_near_each_other():
+    """R1' (b): |a1 - a0| <= h and 0 <= a0, a1 <= top give |a1^2 - a0^2| <= 2 top h."""
+    a0, a1, h, top = unknown("a0"), unknown("a1"), unknown("h"), unknown("top")
+    with given(
+        a0 >= 0,
+        a1 >= 0,
+        a0 <= top,
+        a1 <= top,
+        h >= 0,
+        a1 - a0 <= h,
+        a0 - a1 <= h,
+        example=[a0 == 1, a1 == 1, h == 0, top == 1],
+    ):
+        return show(
+            a1**2 - a0**2 <= 2 * top * h, using=[(a1 - a0) * (a1 + a0) <= h * (a1 + a0)]
+        ) and show(a0**2 - a1**2 <= 2 * top * h, using=[(a0 - a1) * (a1 + a0) <= h * (a1 + a0)])
+
+
+@theorem
+def the_change_of_s_squared_splits_into_i_and_e():
+    """R1' (b): S^2 = I^2 (1 - e^2) at both ends gives S1^2 - S0^2 = (I1^2 - I0^2)(1 - e1^2)
+    - I0^2 (e1^2 - e0^2); with |I1^2 - I0^2| <= ai, |e1^2 - e0^2| <= ae, 0 <= 1 - e1^2 <= 1 and
+    I0^2 <= 9/4 it is at most ai + (9/4) ae in size."""
+    names = ("S0", "S1", "I0", "I1", "e0", "e1", "ai", "ae")
+    s0, s1, i0, i1, e0, e1, ai, ae = (unknown(n) for n in names)
+    one = [s0 == 1, s1 == 1, i0 == 1, i1 == 1, e0 == 0, e1 == 0, ai == 0, ae == 0]
+    with given(s0**2 == i0**2 * (1 - e0**2), s1**2 == i1**2 * (1 - e1**2), example=one):
+        split = show(s1**2 - s0**2 == (i1**2 - i0**2) * (1 - e1**2) - i0**2 * (e1**2 - e0**2))
+    da, de, f, g, dd = unknown("dA"), unknown("dE"), unknown("f"), unknown("g"), unknown("dS2")
+    zero = [da == 0, de == 0, ai == 0, ae == 0, f == 1, g == 1, dd == 0]
+    with given(
+        da <= ai,
+        -da <= ai,
+        de <= ae,
+        -de <= ae,
+        f >= 0,
+        f <= 1,
+        g >= 0,
+        g <= exact("9/4"),
+        dd == da * f - g * de,
+        example=zero,
+    ):
+        bound = ai + exact("9/4") * ae
+        up = show(dd <= bound, using=[da * f <= ai, -g * de <= exact("9/4") * ae])
+        down = show(-dd <= bound, using=[-da * f <= ai, g * de <= exact("9/4") * ae])
+    return split and up and down
+
+
+@theorem
+def a_root_moves_less_than_its_square_when_the_sum_is_at_least_one():
+    """R1' (b): S0, S1 >= 0, S0 + S1 >= 1 and |S1^2 - S0^2| <= b give |S1 - S0| <= b."""
+    s0, s1, b = unknown("S0"), unknown("S1"), unknown("b")
+    with given(
+        s0 >= 0,
+        s1 >= 0,
+        s0 + s1 >= 1,
+        s1**2 - s0**2 <= b,
+        s0**2 - s1**2 <= b,
+        example=[s0 == 1, s1 == 1, b == 0],
+    ):
+        return show(s1 - s0 <= b, using=[(s1 - s0) * (s1 + s0) <= b]) and show(
+            s0 - s1 <= b, using=[(s0 - s1) * (s1 + s0) <= b]
+        )
+
+
+@theorem
+def c_over_rho_h_is_order_p_squared():
+    """R2' (c): C = c S + (S^2 - 1)/(2 rho H) with |c| <= cc p, 0 <= S <= 3/2, |S^2 - 1| <= s2
+    and 2 p H >= k > 0 (k = sqrt K) give |C/(rho H)| <= (3 cc/(rho k) + 2 s2/(rho^2 k^2)) p^2."""
+    names = ("C", "c", "S", "rho", "H", "p", "k", "cc", "s2")
+    cbig, c, s, rho, h, p, k, cc, s2 = (unknown(n) for n in names)
+    one = [cbig == 0, c == 0, s == 1, rho == 1, h == 1, p == 1, k == 1, cc == 0, s2 == 0]
+    with given(rho > 0, h > 0, p > 0, k > 0, cc >= 0, s2 >= 0, example=one):
+        a = 3 * cc * p**2 / (rho * k)
+        b = 2 * s2 * p**2 / (rho**2 * k**2)
+        hinv = [1 / h <= 2 * p / k]
+        hinv2 = [1 / h**2 <= 4 * p**2 / k**2]
+        with given(
+            c <= cc * p,
+            -c <= cc * p,
+            s >= 0,
+            s <= exact("3/2"),
+            s**2 - 1 <= s2,
+            1 - s**2 <= s2,
+            2 * p * h >= k,
+            cbig == c * s + (s**2 - 1) / (2 * rho * h),
+            example=one,
+        ):
+            inv = show(1 / h <= 2 * p / k)
+            first = show(c * s / (rho * h) <= a, using=[c * s <= 3 * cc * p / 2, *hinv]) and show(
+                -c * s / (rho * h) <= a, using=[-c * s <= 3 * cc * p / 2, *hinv]
+            )
+            second = show((s**2 - 1) / (2 * rho**2 * h**2) <= b, using=hinv2) and show(
+                (1 - s**2) / (2 * rho**2 * h**2) <= b, using=hinv2
+            )
+            split = cbig / (rho * h) == c * s / (rho * h) + (s**2 - 1) / (2 * rho**2 * h**2)
+            whole = (
+                show(split)
+                and show(
+                    cbig / (rho * h) <= a + b,
+                    using=[split, c * s / (rho * h) <= a, (s**2 - 1) / (2 * rho**2 * h**2) <= b],
+                )
+                and show(
+                    -cbig / (rho * h) <= a + b,
+                    using=[split, -c * s / (rho * h) <= a, (1 - s**2) / (2 * rho**2 * h**2) <= b],
+                )
+            )
+            return inv and first and second and whole
+
+
+@theorem
+def a_number_near_one_has_its_square_near_one():
+    """R2' (c): |q - 1| <= eta <= 1 gives |q^2 - 1| <= 3 eta (q = p H/sqrt K, q^2 = p^2 Q)."""
+    q, eta = unknown("q"), unknown("eta")
+    with given(eta >= 0, eta <= 1, q - 1 <= eta, 1 - q <= eta, example=[q == 1, eta == 0]):
+        return show(q**2 - 1 <= 3 * eta, using=[(q - 1) * (q + 1) <= eta * (q + 1)]) and show(
+            1 - q**2 <= 3 * eta, using=[(1 - q) * (q + 1) <= eta * (q + 1)]
+        )
+
+
+@theorem
+def r1_r2_the_normal_form_and_the_band_sizes():
+    """R1, R2 (leaves H21, H22), narrowed since 2026-12-18 to |s| along a circuit: the normal
+    form with I, |L| fixed and the force grad <Psi>/rho to relative p^6 (h22-spin's J1, H21), |s|
+    moving O(p^7) per circuit, the band sizes 1 + O(p^2), c = sigma p + O(p^2) (h22-spin's J5),
+    and the parts at relative p^4 that belong to H24 (h22-spin's J3, h24-slow's completeness).
+    The calls rest on named sorries the tree lists already; the readings are R1', R2' (a) to (e)
+    of the module docstring."""
+    return (
+        _h22_spin.j1_the_normal_form_of_note_183_is_h21()
+        and _h332.j1_the_remainder_moves_c_phi_and_i_by_p_to_the_n_per_circuit()
+        and _h22_avg.the_lemma_h22_rows_one_and_two()
+        and two_numbers_near_each_other_have_squares_near_each_other()
+        and the_change_of_s_squared_splits_into_i_and_e()
+        and a_root_moves_less_than_its_square_when_the_sum_is_at_least_one()
+        and _h22_spin.j2_the_scale_errors_are_relative_order_p_squared()
+        and a_number_near_one_has_its_square_near_one()
+        and _h332.the_inner_spin_is_one_up_to_order_p_squared()
+        and _h332.C_equals_c_times_s_plus_a_small_term()
+        and c_over_rho_h_is_order_p_squared()
+        and _h23_drift.the_tilt_costs_relative_c_and_c_squared()
+        and _h22_spin.j5_c_is_sigma_p_up_to_order_p_squared()
+        and _h22_spin.j3_the_inner_mean_and_the_relative_p4_terms()
+        and _h24_slow.the_three_means_are_zero_and_the_two_stated_multiples()
+        and _h24_slow.no_other_secular_term_of_relative_order_p4_enters()
+        and sorry(
+            "R1 (|s| along a circuit): |s| = I sqrt(1 - |b|^2) moves by O(p^7) between any two"
+            " points of one circuit, as section 3, step 1 uses (note 183 section 3, read); between"
+            " consecutive sections it is checked (R1' (b))"
+        )
+    )
+
+
+@theorem
 def h23_torque_value():
     """The circle mean of (3) is nu p^4 5 X Y / 16 + O(p^5).
 
     Shown: (3) and its rates follow from the Hamiltonian of note 95 (sections 1-3 above), the
     scale factors drop out by the running-integral identity, and the circle mean is 5/16.
-    Not shown here: the inputs R1, R2 from the normal form and the band (leaves H21, H22), and
-    the order bookkeeping R4, which is a hand proof in the note.
+    Not shown here: the order bookkeeping R4, which is a hand proof in the note. The inputs R1,
+    R2 from the normal form and the band (leaves H21, H22) are called since 2026-12-18, all but
+    |s| along a circuit, a narrower sorry in `r1_r2_the_normal_form_and_the_band_sizes`.
     """
     return (
         the_quadrupole_of_psi_has_coefficient_gamma()
@@ -608,12 +795,7 @@ def h23_torque_value():
         and equation_four_by_parts()
         and equation_four_without_parts()
         and a_function_times_its_running_integral_has_mean_half_its_mean_squared()
-        and sorry(
-            "R1, R2 (leaves H21, H22): normal form with I, |L| fixed, L = s + rho h, force grad<Psi>/rho "
-            "to relative p^6, |s| moving O(p^7) per circuit; a^2, |s|, p^2 Q, l^2, 1 + C/(rho H) all "
-            "1 + O(p^2); c = sigma p + O(p^2); noncircular, octupole, out-of-plane parts at relative p^4 "
-            "belong to H24"
-        )
+        and r1_r2_the_normal_form_and_the_band_sizes()
         and sorry(
             "R4: the order bookkeeping of the note, section 3 (Taylor in H to second order, remainders "
             "O(p^5) in the mean) - a hand proof, not checked by a program"

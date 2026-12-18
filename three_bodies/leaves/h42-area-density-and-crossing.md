@@ -368,4 +368,8 @@ The first reports no false claim. The second lists four gaps: an integer of
 size below one is zero, the annulus between two disjoint essential curves,
 Stokes with exactness, and the polygon reduction. All four are shown by hand
 above; they are `sorry` because totum has no integers as a type, no curves
-and no differential forms.
+and no differential forms. Since 2026-12-17 the leaf
+[h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md)
+calls the last three for the same textbook steps of its own (its joins W1
+and W2), so each of them stands for both leaves. Of the theorem at line 106,
+h43 takes only the Stokes identity.

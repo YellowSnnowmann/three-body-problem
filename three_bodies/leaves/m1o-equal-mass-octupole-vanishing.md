@@ -1,8 +1,9 @@
 # Leaf m1o-equal-mass-octupole-vanishing: equal masses and the trip torque
 
 **Status: proved-conditional, and the statement as given is corrected.** Program:
-`m1o-equal-mass-octupole-vanishing.totum.py` (13 theorems pass; `--sorries` lists 4, named in
-section 8). Float runs: none. Every number below is exact.
+`m1o-equal-mass-octupole-vanishing.totum.py` (17 theorems; 14 pass with no `sorry`; `--sorries`
+lists 2 named sorries, and the last theorem rests on them; section 8). Float runs: none. Every
+number below is exact.
 
 ## 0. Joins by reading, and sources
 
@@ -24,8 +25,13 @@ section 8). Float runs: none. Every number below is exact.
   5. Covariance: the planar tensor identity of section 3 is a tensor identity, so it holds in
      every frame. The program also checks it on three rational frames.
   6. Bernstein's inequality (section 5). Recalled, not read.
-  7. Milankovitch / Laplace-Runge-Lenz brackets (section 6). Recalled, not read. Checked at
-     samples only.
+  7. The brackets of `s` and `A` (section 6) are shown for every Kepler state since
+     2026-12-17, so they are no longer a join. What stays read: that the program's
+     `kepler_bracket` (the canonical bracket in `q` and `u`, with totum's `change` for each
+     partial derivative) is the bracket that the averaged rates use, that `a` is the semi-axis
+     the vis-viva law gives, and that the rates are `-{s, g}` and `-{A, g}` (Hamilton's
+     equations and the chain rule of brackets; checked at samples only). The textbook form
+     (Milankovitch, Laplace-Runge-Lenz) was recalled, not read; nothing rests on it now.
   8. Scaling in `a`: the program works at `a = m = 1`. The general case follows by dimensions.
 - No outside paper is used for any number.
 
@@ -174,6 +180,14 @@ program found an error in my own trace term `trtr M4` this way. It is fixed.
 At `l = 2` this reproduces note 105's `M2 N x N` torque (the `A` part gives
 `15 c a^2 (A.N) A x N/(2R^3)`).
 
+The three brackets hold at every state, not only at the samples
+(`the_poisson_brackets_hold_for_every_kepler_state_not_only_at_the_samples`, 2026-12-17). With
+unknowns `q != 0`, `u`, `m > 0`, `s = q x u`, `A = u x s/m - q/|q|` and the bracket written out in
+`q` and `u`, the program shows all nine `(i, j)` of `{s_i,s_j}` and `{s_i,A_j}`, and
+`{A_i,A_j} = -(2E/m^2) e_ijk s_k` with `E = |u|^2/2 - m/|q|`, for every state. On the orbit of
+semi-axis `a` through the state (vis-viva: `m |q| = a (2m - |q| |u|^2)`) that is
+`e_ijk s_k/(m a)`, shown for `a > 0` and for `a < 0`. totum 0.6.0 and main accept it.
+
 ## 7. Per-trip net change (conditional)
 
 Let `Delta` mean final minus initial over one trip, `kappa_3 = 0`. Conditional on section 8:
@@ -209,8 +223,20 @@ Named sorries (`--sorries`), all in the program:
 1. `the_tail_after_the_hexadecapole_...`: Bernstein and term-by-term gradient.
 2. `the_orbit_average_replaces_the_instantaneous_degree_four_torque_...`: the primitive of the
    oscillating degree-4 tensor of `q`, its norm bounds, and the derivative error.
-3. `the_poisson_brackets_hold_for_every_kepler_state_...`: textbook; only sampled here.
-4. The final theorem `the_net_change_over_one_trip_...` rests on 1 to 3.
+3. The final theorem `the_net_change_over_one_trip_...` rests on 1 and 2. It also calls
+   `the_poisson_brackets_hold_for_every_kepler_state_...`, which was the third sorry and is shown
+   since 2026-12-17 (section 6).
 
 Not tried: bounds on `E_s`, `E_A`; the outer-path correction; the case `lambda != 0`; the
 dependence of the `c/R^(l+1)` weights on `d`.
+
+Tried on 2026-12-17 (totum 0.6.0), and still open: sorry 2. Its degree-2 and degree-3 models,
+the bounds 6.3, 13, 810 and 2300 of note 49 and the sum of note 105 section 2, are by hand; no
+program has them. In the eccentric anomaly `w`, `N4 = tau <(s - pi) q^4>` is a wave integral
+that totum can take, once the kernel's `pi` is kept out of the antiderivative (with it, totum
+says "a wave integral antiderivative has to be a polynomial in unknowns and sin(t), cos(t) of
+its parameter t"). The norm bound then needs pointwise bounds in `w`, and the prover does not
+find even the first, `(x0 cos w + z0 sin w - b)^2 <= 4` from `x0^2 + z0^2 <= 1`, `b^2 <= 1`
+("cannot show ... for every case"). The time-derivative error needs the element rates of note 49
+section 4, and the boundary terms need the kernel along the actual trip. The degree-4 constants
+of note 49's method would be `(pi/2) 2^4 < 25.2` and about 3920 (not checked).

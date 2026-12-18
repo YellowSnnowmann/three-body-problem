@@ -34,15 +34,26 @@ unconditional obstruction for a named verifier class is obtained. `strict_closed
 A **join by reading** is a step no program checks. A source is **read** only if I opened it this
 session; otherwise it is **quoted**, and nothing rests on its wording.
 
-* **J3.** Chazy trichotomy `X = B ⊔ P ⊔ O`. **Hypothesis** (`r2-g9-t3-chazy-partition`, read:
-  status and its two textbook `sorry`s). Program `sorry` `chazy_trichotomy_on_X`.
+* **J-dup** (2026-12-17). J3, J1 and J2 are the same three steps as `chazy_trichotomy_on_X`,
+  `flow_computable_on_X` and `escape_two_quantifiers` of `t3-necessary-semidecidability`. Both
+  leaves take the same promise set `X` (`E < 0`, no hit at any `t >= 0`, no escape with positive
+  limit speed; section 1 here and there), the same kinds `B, P, O`, and state the same hypotheses
+  and conclusions. So the program calls those three theorems instead of holding its own `sorry`s,
+  and each step is listed once in the tree.
+* **J3.** Chazy trichotomy `X = B ⊔ P ⊔ O`. Was a **hypothesis** (`r2-g9-t3-chazy-partition`, read:
+  status and its two textbook `sorry`s). Since 2026-12-17 `chazy_trichotomy_on_X` of
+  `t3-necessary-semidecidability` (J-dup) calls the classification of `fact_what_is_left` (no
+  `sorry`) and an order check; its join J3-W is in that leaf's md, section 9.
 * **J5.** "`∃ w, V(x,w)`, `V` decidable" = "a program halts on `x`" (run `w = 0, 1, 2, ...`).
   **Textbook.** `sorry` `witness_search_is_semidecision`.
 * **J1.** The orbit size at a rational time is a computable real, uniformly in the start. Read from
-  `t3-necessary-semidecidability` section 3. `sorry` `flow_computable_on_X`.
-* **J2.** For `E < 0`, one body escapes iff a pair and a `T` have `r <= a`, `R >= b` for all
-  `t >= T`. Read from `t3-necessary-semidecidability` section 3, from note 5 section 4. `sorry`
-  `escape_two_quantifiers`.
+  `t3-necessary-semidecidability` section 3. `flow_computable_on_X` there (J-dup): since
+  2026-12-17 it calls T2's validated Taylor integration and rests on three named `sorry`s of
+  `t2-finite-checkability-of-witnesses`, open under T2 (join J1-T2 there).
+* **J2.** For a start in `X` (`E < 0`, no hit), one body escapes iff a pair and a `T` have
+  `r <= a`, `R >= b` for all `t >= T`. Read from `t3-necessary-semidecidability` section 3, from note 5 section 4.
+  `escape_two_quantifiers` there (J-dup): since 2026-12-17 re-derived with constants from the
+  checked far-body theorems of `fact_what_is_left` (join J2-W there).
 * **J-S3.** `c4-t3-s3-l1-collapse-off-strata` Theorem 5. **Quoted**, from `CORE-c4-t3` section 2 and
   the citing leaves; I did **not** open `c4-t3-s3-l1` directly. For a Q-irreducible invariant stratum
   `W` with `Her(W)`: `T3-BV(W) <=> H0(W) <=> ` the hit-or-escape dovetail is total on `D(W)`. This is
@@ -56,7 +67,12 @@ session; otherwise it is **quoted**, and nothing rests on its wording.
   the parent leaf: `V_x` is the intrinsic Q-Zariski closure of the orbit, exact and finite. This is
   the input of P2; named `sorry` `vx_is_computable_from_the_start`.
 * **J-N27.** `r2-g9-t3-hardness-or-collapse` (read): the shift embeddings of notes 5 and 27 give
-  **program-input** hardness only. `sorry` `robust_scheme_incompleteness_input_N27`.
+  **program-input** hardness only.
+* **J-E** (2026-12-17). `robust_scheme_incompleteness_input_N27` is the conditional "under N27, no
+  robust scheme covers the points `y_n`", which is Theorem E of `r2-g9-t3-hardness-or-collapse`
+  (section 3 there, read in full). Its proof is read and checked here (section 9). It uses J5 and
+  finite bookkeeping, so the theorem calls `witness_search_is_semidecision`. N27 is the hypothesis
+  of the claim; nothing rests on note 27.
 * **J-P1.** Definitional unpacking (P1). No program checks it; it is a comparison of the exact
   statements of `CORE-c4-t3` section 6 and the parent leaf. The program checks the resulting identity
   on every truth assignment.
@@ -281,7 +297,42 @@ No `sorry` of any program in the tree is discharged. No old leaf and no `h-*`, `
   `um_universal_machine_in_flow`, `robust_scheme_incompleteness_input_N27`,
   `a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour`. None is replaced by cases.
   The first pass's separate `zariski_dense_rational_start_exists` is dropped: it is `¬h0_Mc` (P1).
+* 2026-12-17 (J-dup): the program now calls the three steps J3, J1, J2 of
+  `t3-necessary-semidecidability`. totum 0.6.0 `--sorries` still lists eleven gaps: the other
+  eight at their lines here, and these three at lines 108, 117 and 126 of that program. `@main`
+  prints one more line, `3 of them are those of t3-necessary-semidecidability, called here.`
 * `uv run ruff check` and `uv run ruff format --check` on the program: both pass.
 * Not run here (deferred to the final judge): `ruff`/`pytest` over the tree and `--sorries` on
   `general_theorem.totum.py`. This leaf edits no other program, so the general theorem's `sorry` list
   is unchanged.
+* 2026-12-17 (round 3): `robust_scheme_incompleteness_input_N27` calls J5 (join J-E), and the
+  three steps of `t3-necessary-semidecidability` are no longer `sorry`s there. totum 0.6.0
+  `--sorries` lists ten: the seven named gaps here (`witness_search_is_semidecision`,
+  `reduced_herman_on_M_full`, `h0_Mc`, `vx_is_computable_from_the_start`,
+  `no_certificate_outside_kepler_homographic_sitnikov`, `um_universal_machine_in_flow`,
+  `a_fixed_finite_machine_can_have_undecidable_finite_input_behaviour`) and three of
+  `t2-finite-checkability-of-witnesses` (lines 466, 473, 614 then), open under T2 already (since
+  2026-12-18: t2:471, t2:630 and p1-certified-prefix:114, the validated step that t2 calls). `@main`
+  prints one more line. Check time 0.3 s before, about 49 s after: it now loads t2 (about 45 s)
+  and `fact_what_is_left` (about 9 s), which the tree loads anyway.
+
+## 9. Theorem E, read and checked (join J-E, 2026-12-17)
+
+The claim of `robust_scheme_incompleteness_input_N27`: assume N27, that is, a computable map from n
+to a program that approximates a real start `y_n` in `X`, with `y_n` in `B` iff `n` is in `S`, and
+`S` not decidable (N27 makes it `Sigma_2`-complete). A robust scheme is an r.e. family of balls
+`(x, e, k)`, each sound: every real start of `X` within `e` of `x` has kind `k`. Let `G` be the
+union of the balls. Then infinitely many `y_n` lie outside `G`.
+
+Proof (from `r2-g9-t3-hardness-or-collapse` section 3, checked line by line). "`y_n` is in the open
+ball `(x, e)`" is a `Sigma_1` condition on the approximations of `y_n`. So `W = {n : y_n in G}` is
+r.e.: search the pairs (ball, approximation) in one list (J5). When the search halts with kind `B`,
+soundness and `y_n` in `X` give `y_n` in `B`, so `n` is in `S`; with kind `P` or `O`, `n` is not in
+`S`. So `S cap W` and `W minus S` are r.e., and `S` is decidable on `W`. If `W` were cofinite, `S`
+would be decidable: decide `n` in `W` by the search, and the finitely many `n` outside `W` by a
+table. That is against N27. So `W` is not cofinite. ∎
+
+What it uses: J5 (a `Sigma_1` search is a semi-decision, the named `sorry`
+`witness_search_is_semidecision`), the soundness of the balls (a hypothesis of the claim), and that
+a set which a decidable rule gets right off a finite set is decidable (finite bookkeeping). The
+statement is about program inputs, not rational starts: it neither proves nor refutes T3.

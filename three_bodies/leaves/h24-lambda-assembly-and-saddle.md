@@ -26,7 +26,10 @@ What is new against the first attempt:
   Jacobian has a factor sin(phi), which is zero at both alignments
   (section 6). What is left of J4 is only a join by reading to that chart.
 
-`--sorries` lists exactly three sorries: J1, J2, J4.
+`--sorries` lists exactly three sorries: J1, J2, J4. Since 2026-12-18 J1
+and J4 are not sorries of their own (below), and the list is J2 and the
+sorries that J1 and J4 rest on: h23's R4 and what its R1, R2 call (through
+(4)), h24-slow's completeness, and H21's N1 and N2.
 
 ## Joins made by reading (no program checks them)
 
@@ -34,7 +37,14 @@ What is new against the first attempt:
   T = Lambda X Y1. That is (4) plus the three terms of the sibling leaf
   [h24-slow-row-correction-terms](h24-slow-row-correction-terms.md),
   taken as that leaf states them. That leaf is itself conditional (its
-  completeness sorry).
+  completeness sorry). Since 2026-12-18 the program calls, for J1, the
+  sibling's checked three means on the graph `u1 = 0`, `z = -w Y1/8` and
+  its checked coefficient `(15 - 35 nu + w^2)/32`, its completeness
+  sorry, and (4) as [h23](h23-torque-integration-by-parts.md) states it
+  (`h23_torque_value`, conditional on its R1, R2 and R4). **J1' (read):**
+  T on the fast graph is (4) plus the three terms (J1's own words, and
+  the sibling's section 1 with its joins 1, 3 and 4); the means are
+  polynomials in X and Y1, so they hold for every `|A| < 1` and phi.
 * **J2.** The rows (2) of note 183 hold on a fixed neighbourhood U of the
   points (1), with remainders that are C^1. Value and first derivatives
   are O(p) in rows u1, u2, O(p^3) in row phi, and p^4 O(p) in row C.
@@ -43,7 +53,18 @@ What is new against the first attempt:
 * **J4.** Note 184 section 3: with the remainder dropped the section map
   in (lambda, t, z) is (lambda + omega(t,z), t, Z(t,z)). |A| is recovered
   from energy as a C^1 function of (t, z), with bounded derivatives, and
-  |A| is near e(t), close to 1, on the band (so |A| >= 1/2, say).
+  |A| is near e(t), close to 1, on the band (so |A| >= 1/2, say). Since
+  2026-12-18 the program calls, for J4, H21's N1 and N2 (the sorries of
+  [h21-return-map-differentiated](h21-return-map-differentiated.md)),
+  that leaf's checked outer Kepler identities and band step, and
+  [h15](h15-traverse-selection.md)'s checked `|A|^2 >= 1/4`. **J4'
+  (read):** with the remainder dropped the system is the truncated
+  normal form, which has no lambda: t is its first integral and its flow
+  commutes with shifts of lambda, so its return map is
+  (lambda + omega(t,z), t, Z(t,z)), smooth (that leaf's (A)); |A|^2 =
+  1 - 2 beta eta^2/K with beta, eta smooth in (t, z) (its sections 2, 3
+  and 7a) and |A| bounded below, so |A| is C^1 with bounded derivatives;
+  on the band h15 gives |A| >= 1/2.
 * **J6.** Smoothness of T and |A| (first derivatives Lipschitz near (1)),
   needed only for the O(eta) rate on the eta-ball, not at eta = 0. Note 183
   section 4 says T is smooth; not checked further.
@@ -265,13 +286,18 @@ The eigenvalue +-p^2 sqrt(Lambda) |A| uses |A| at the point. As p goes to
 
 ## 8. What is not shown here
 
-* J1 (sibling leaf, conditional on its completeness sorry).
+* J1 (sibling leaf, conditional on its completeness sorry; and h23's
+  (4), conditional on R1, R2, R4). Called since 2026-12-18.
 * J2 (differentiated remainder estimates of note 183 section 1).
-* J4 (the chart and map form of note 184 section 3).
+* J4 (the chart and map form of note 184 section 3). Called since
+  2026-12-18 (H21's N1, N2 and checked steps of h21-return-map and h15).
 * J5 is out of scope.
 
 No float run was made. Every number above is exact. The constants K, K',
 K'' are not computed: they come from J2, which gives only orders in p.
 
 `uv run totum` on the program: 16 theorems pass, `saddle_algebra`
-rests on sorry. `--sorries` lists exactly three: J1, J2, J4.
+rests on sorry. `--sorries` lists exactly three: J1, J2, J4. Since
+2026-12-18: 18 theorems; its one sorry of its own is J2; J1 brings h23's
+and h24-slow's sorries, and J4 the two H21 sorries of
+h21-return-map-differentiated, which the tree lists already.

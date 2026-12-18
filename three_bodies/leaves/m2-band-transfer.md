@@ -1,8 +1,9 @@
 # m2-band-transfer: carrying the margin across a change of binary
 
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: new math. Program:
-[m2-band-transfer.totum.py](m2-band-transfer.totum.py) (16 theorems, 5 named `sorry`s, 3 resting on
-`given` assumptions; `--sorries` lists the five).
+[m2-band-transfer.totum.py](m2-band-transfer.totum.py) (21 theorems, 3 named `sorry`s; `--sorries`
+lists the three). It uses `m2-turn-margin-formula`, so a check of it alone takes about 5 to 7
+minutes (in a tree run that program is checked once anyway).
 
 **Status: reduced, and the statement as written is ill-posed.** Three things are shown.
 
@@ -24,12 +25,33 @@ an orbit (join J-orbit below).
 Joins that no program checks:
 
 * **J-gate.** That the test (1) excludes the band y in [t, 1+h] is note 107 sections 1 and 2
-  (`L^2 <= 2 T I`, `K <= M I U^2`, the Cauchy step). Read, not re-derived. The program uses only
+  (`L^2 <= 2 T I`, `K <= M I U^2`, the Cauchy step). Shown since 2026-12-17 for every state in
+  space by [m2-note-107-gate](m2-note-107-gate.totum.py), with l <= G0 and the binding bound;
+  read are its joins J1 (its unknowns are the state in Jacobi arrows), J2 (the named unknowns
+  p, z, X) and J3 (modus ponens from its checked theorems). The program uses only
   the arithmetic test `K > max((A+B)^3, (A/2+B)^2 (4A+B))`, which
   [m2-gate-exact-decision](m2-gate-exact-decision.md) proves equivalent to (1) at some t.
 * **J-sand.** The sandwich `0.74 w <= u <= 1.01 w`, `w = B_k / R`, at every turn beyond S1
-  comes from [m2-turn-margin-formula](m2-turn-margin-formula.md). It rests there on two named
-  `sorry`s and on quoted hypotheses `R >= 8 r`, `R >= 2 h^2/(G M)`. Used only in section 4.
+  comes from [m2-turn-margin-formula](m2-turn-margin-formula.md). Its Jacobi split and tide bound
+  are proved there (`jacobi_split`, `tide_is_small`, called here). The numbers of its section 3
+  are checked here: `beyond_S1_the_far_body_has_little_motion_at_a_turn`,
+  `beyond_S1_the_tide_is_at_most_a_hundredth_of_w` and `the_turn_hypotheses_give_the_sandwich`,
+  which shows the givens of `with_the_stated_hypotheses_u_is_between_two_multiples_of_the_kepler_term`.
+  Read: that `u = w - motion + tide` and `motion = f h^2/(2 R^2)` are what `jacobi_split` shows at
+  a turn; that the tide bound used is T1 of `tide_is_small` at `rho = R - r` (the program shows
+  this `rho` is allowed); the definitions of `f`, `B_k`, `G M` and `w`. The turn hypotheses
+  `R >= 8 r` and `R >= 2 h^2/(G M)` at every turn beyond S1 are shown since 2026-12-18 by
+  `the_turn_hypotheses_hold_at_every_turn_beyond_S1` from `fact_what_is_left` (join J-turn). Used
+  only in section 4.
+* **J-turn.** At a turn beyond S1 the pair {i, j} is the near pair of `fact_what_is_left` section 2,
+  so `r` is the least distance; `R`, `h`, `G M` here are its `R` (the far body's distance from the
+  pair's centre of mass), `j` (the far body's spin about that centre per unit of `f`) and `K`.
+  `S1 = max(8 rho, 2 C/K)`, `C = 6 K rho + jm^2`, `rho = 2 rho0`, is the size named in the
+  docstrings of `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size` and
+  `far_body_cannot_change`; beyond S1 is `R >= S1`. Its checked theorems give `r <= rho0` at every
+  moment (`the_nearest_pair_is_at_most_this_far`, `r_is_at_most_s_over_w`) and `h^2 <= jm^2`
+  (`the_spin_of_the_far_body_is_bounded`), with the joins `fact_what_is_left` lists for them. They
+  are the givens of the checked `beyond_S1_the_size_gives_the_turn_hypotheses`: modus ponens.
 * **J-orbit.** The state of section 3 is not shown to lie on a hit-free orbit with an earlier
   turn of pair ij and margin at least e. Section 3 refutes a claim about states only.
 * **J-jacobi.** The split of the energy in the centre frame into pair energy, far motion `T`
@@ -50,6 +72,7 @@ Sources:
 | `leaves/m2-gate-exact-decision.md` | read in full |
 | `leaves/s2-switch-certificate-carry.md` | read in full (Theorem A, section 3, section 4) |
 | `leaves/m2-turn-margin-formula.md` | read, sections 1 and part of 2 |
+| `fact_what_is_left.totum.py` | read: S1, the nearest-pair bound, the far body's spin bound (called) |
 | `leaves/r2-g4-ledger-K6-...` | read (program header and checks) |
 | Hill stability (Marchal-Bozis, Szebehely) | from memory only, not read. Nothing rests on it |
 
@@ -195,7 +218,7 @@ right psi depends on the orbit, through its own diameter. See section 6.
 What the gate itself gives on the stretch, from note 107 (read), all conditional on J-gate:
 
 * While the state is in the band `max(r_ij, r_ik) <= p`, i.e. on the equal-distance set at
-  h = 1, `y < t` and the pair jk has `E_jk < -eta W / (1-y)`. This is an instantaneous Kepler
+  h = 1, `y < t` and the pair jk has `E_jk <= -eta W / (1-y)`. This is an instantaneous Kepler
   energy. Nothing says it stays negative after the state leaves the band (note 107 section 2, last
   sentence).
 * The gap `l <= G0 = A / (W (1 - B^2 D / K))`. On a safe prefix `G0 >= d` is needed for the band
@@ -247,8 +270,9 @@ changing from ij to ik between turn n and turn n+1.
   section 4 from `given` facts.
 * Hand: (X) in general (two lines, J-jacobi), the reading of section 4 consequences, the remarks
   of section 5 (note 107, read).
-* Named `sorry`s in the program: J-orbit (the example is on a safe orbit), J-gate (the mechanics),
-  J-sand (the sandwich), the unbounded-return question, and the B step.
+* Named `sorry`s in the program: J-orbit (the example is on a safe orbit), the unbounded-return
+  question, and the B step. The turn hypotheses of J-sand are shown from `fact_what_is_left` since
+  2026-12-18 (J-turn), so the whole sandwich is checked, up to its joins by reading.
 
 ## Verdict
 

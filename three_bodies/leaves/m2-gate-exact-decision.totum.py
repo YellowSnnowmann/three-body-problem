@@ -2,9 +2,12 @@
 
 Joins made by reading, which no program here checks:
 
-- The mechanics of note 107, sections 1 and 2: that (1) excludes y in [t, 1+h] for a start with
-  energy -W and angular momentum L, and that (2) l <= G0 holds in the band. They are the one
-  `sorry` below (`note_107_mechanics`). Everything after it is exact arithmetic on them.
+- The mechanics of note 107, sections 1 and 2, are shown since 2026-12-17 for every state in
+  space by `m2-note-107-gate` (`the_gate_excludes_the_band`, `the_gap_is_at_most_G0`), which
+  `note_107_mechanics` calls. Read: its joins J1 (its unknowns are note 107's state, in Jacobi
+  arrows of the centre frame), J2 (p = min(r_ij, r_ik) and the other named unknowns are fixed by
+  their equations) and J3 (modus ponens from its checked theorems). Everything after it is exact
+  arithmetic on them.
 - `any_start_map.draw` is copied below (same random calls) so that this file stands alone. That the
   copy gives the same rows as the original is by reading, and the four starts of note 107 section 3
   are re-found below as a check.
@@ -13,7 +16,8 @@ Joins made by reading, which no program here checks:
   107 section 4, by reading: a change passes a point with r_ij = r_ik, which is in the band, where
   l <= G0 < d, against a gap of at least d.
 
-Sources: note 107 (read in full); `b_handover_gate.py` (read in full, not run); note 13 (not read,
+Sources: note 107 (read in full); `m2-note-107-gate.totum.py` (called);
+`b_handover_gate.py` (read in full, not run); note 13 (not read,
 nothing rests on it). No outside paper. Every number from a table below is exact rational arithmetic
 on outward rounded bounds of W, so it is a proof of the decision and not a float run.
 """
@@ -27,6 +31,7 @@ from pathlib import Path
 
 from totum import *
 
+_gate = use("m2-note-107-gate")
 _HERE = Path(__file__).resolve().parent
 FLOOR = Q(1, 1000)
 PAIRS = ((0, 1), (0, 2), (1, 2))
@@ -103,10 +108,10 @@ def note_107_mechanics():
     """Sections 1 and 2 of note 107: from L^2 <= 2 T I, W = U - T, K <= M I U^2, M I <= p^2 (A y^2+B h^2),
     U <= (A/y+B)/p, y <= 1+h, derive that (1) at t and at 1+h excludes the band y in [t, 1+h]; and,
     from the Cauchy bound and the kinetic bound with I <= D p^2/M, derive
-    W l^2 - A l - B l y + M L^2 y^2/(2D) <= 0 in the band. Hand proofs in note 107, not re-derived."""
-    return sorry(
-        "the mechanics of note 107 sections 1 and 2: (1) excludes y in [t,1+h], and (2) l <= G0 in the band"
-    )
+    W l^2 - A l - B l y + M L^2 y^2/(2D) <= 0 in the band, so l <= G0. Shown for every state in
+    space by `m2-note-107-gate`: y < t (`the_gate_excludes_the_band`), and K > B^2 D with
+    l W (K - B^2 D) <= A K (`the_gap_is_at_most_G0`), which is l <= G0 = A / (W (1 - B^2 D/K))."""
+    return _gate.the_gate_excludes_the_band() and _gate.the_gap_is_at_most_G0()
 
 
 # --- 2. The decision, as exact arithmetic -------------------------------------------------------

@@ -32,7 +32,16 @@ Joins that no program checks:
   They include the extension to the whole cylinder (A1).
 * **J3.** A C^6-bounded sequence that converges in C^0 has a C^5 limit
   with the same bounds (Arzela-Ascoli), and a graph that solves the
-  fixed point equations is invariant. Both are standard. Not run.
+  fixed point equations is invariant. Both are standard. Not run. Since
+  2026-12-17 the second half (J5 of the totum file) is checked:
+  `the_graph_equations_say_the_graph_is_invariant` does the algebra of
+  each entry, read with G1 to G3 of the program docstring: the
+  definition of n, the definition of invariance, and that f_h = id + G_h
+  is a bijection of the cylinder, which is the contraction step
+  `a_contraction_displacement_gives_an_invertible_map` of
+  [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md)
+  (its onto half, the Banach fixed point, is a sorry there), with
+  Lip(G_h) <= 2 C p^9 < 1 from A2 and |Dh| <= 1.
 * **J4.** The change from the weighted eigenbasis to original
   coordinates costs bounded factors, uniformly in d (the matrix P in
   section 6 and its t derivatives). Taken from note 184.
@@ -379,8 +388,11 @@ of d_y r, which is what is used. Order 7 of F is not used.
     uv run totum three_bodies/leaves/h41-graph-transform-gap.totum.py
     uv run totum --sorries three_bodies/leaves/h41-graph-transform-gap.totum.py
 
-The first reports one theorem resting on sorries (the open joins)
+The first reports two theorems resting on sorries (the open joins, and J5's theorem
+through h43's Banach step)
 and the others resting on their stated assumptions. The second
-lists six joins J1 to J6 in the totum file. They are the same
+listed six joins J1 to J6 in the totum file. Since 2026-12-17 it
+lists five (J1 to J4 and J6) and the Banach fixed point step of h43,
+which J5 now calls. They are the same
 as the joins above, split more finely. The seventh, J7 (p^N <= p^M p^6
 for 0 < p < 1 and integers N >= M+6), is shown there since 2026-12-16.
