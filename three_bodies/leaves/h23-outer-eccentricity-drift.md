@@ -21,7 +21,12 @@ No claim is weakened.
 * J2. The power bookkeeping R = Q/W, Q = H^2/K, H = sqrt(K)/p, so
   that the common factor is 1/Q^2 = p^4 (1 + O(p^2)).
 * J3. Every neglected term is O(p^5) in d(X,Y1)/dtheta and in
-  dC/dtheta (section 5).
+  dC/dtheta (section 5). Since 2026-12-18 not a sorry of its own: the
+  program calls [h22-spin](h22-spin-rate-and-frame-lock.md)'s J1 (the
+  normal form, H21), J3 (inner mean, octupole, b and hexadecapole at
+  relative p^4) and J5 (c = O(p)), named sorries there, and checks the
+  tilt sizes, |W x y| <= 1, the rate of H in theta and the move of H and
+  Q over a circuit (section 5, "J3 since 2026-12-18").
 * J4. That circle algebra reduced by x^2 + y^2 = 1 is the rate along
   the true flow at c = 0, with c = O(p) giving relative O(p) errors.
 * J5. The usage condition in section 5.
@@ -134,6 +139,24 @@ but I have not bounded them with constants:
 
 The note's hand join says that changes in |s| due to b are O(p^7).
 This leaf does not prove that either. It is the note's J.
+
+**J3 since 2026-12-18 (read, J3').** (a) The first, third and fourth
+bullets are h22-spin's J3 (its md: the inner quadrupole mean is circular
+up to relative O(|b|^2), the octupole and the hexadecapole are relative
+O(p^4)). (b) c = O(p) is h22-spin's J5; with |c| <= cc p the part along
+m has relative size at most cc p, and 1 - l^2 = c^2 <= cc^2 p^2
+(checked). (c) dH/dchi = (2 a0 p^3/rho) u with u = eta^3 a^2 l^2 W x y
+(section 4 with h22-spin's (S) and h332's prefactor), |u| <= 2 for p
+small (|W x y| <= 1 checked, eta^3 a^2 <= 2 by h22-spin's checked J2,
+l^2 <= 1), and dtheta/dchi = 1 - Omega with |Omega| <= 1/2, so
+|dH/dtheta| <= 8 a0 p^3/rho (checked). h332's mean value step (`lasts`)
+over theta in [0, 2 pi] gives |H1 - H0| <= 2 pi 8 a0 p^3/rho; with
+H0 >= sqrt K/(2 p) that is relative 32 pi a0 p^4/(rho sqrt K), and Q
+moves by at most three times that (checked). (d) No other term of order
+p^4 acts: after the normal form (h22-spin's J1) the interaction is <Psi>
+up to relative p^6, and <Psi> is the multipole series of (a). (e) A
+relative O(p) on the p^4 terms of d(X,Y1)/dtheta and a relative O(p^2)
+on the p^3 term of dC/dtheta are O(p^5).
 
 **J5 (a condition on how the lemma is used).** The note uses
 dC/dtheta inside D0 C = p^4 [T + O(p)], where D0 C divides a circuit

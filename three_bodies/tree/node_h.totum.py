@@ -289,8 +289,10 @@ def leaf_h22_spin_rate_and_frame_lock():
 
     Leaf of H22. Proof:
     [h22-spin-rate-and-frame-lock.md](../leaves/h22-spin-rate-and-frame-lock.md). This calls
-    `the_lock_lemma_given_its_order_estimates` of its program, which together rest on all 4 named
-    `sorry`s that the program lists (J2 is checked since 2026-12-17).
+    `the_lock_lemma_given_its_order_estimates` of its program, which together rest on the 3 named
+    `sorry`s of its own that the program lists (J3, J4, J5; J2 is checked since 2026-12-17) and,
+    since 2026-12-18, through J1, on the five sorries of the two H21 leaves (H21's normal form,
+    which J1 calls).
 
     Joined by reading: that the called theorems state what H22 takes from this leaf.
     """
@@ -319,7 +321,8 @@ def leaf_h23_outer_eccentricity_drift():
     [h23-outer-eccentricity-drift.md](../leaves/h23-outer-eccentricity-drift.md). This calls
     `the_remainders_and_the_exhaustion_of_p4_terms`,
     `the_p2_relative_corrections_to_dC_are_frozen_constants_up_to_p4_variation` of its program,
-    which together rest on all 2 named `sorry`s that the program lists.
+    which together rest on the 1 named `sorry` of its own that the program lists (J5) and, since
+    2026-12-18, through its J3, on leaf h22-spin's J1 (H21), J3 and J5.
 
     Joined by reading: that the called theorems state what H23 takes from this leaf.
     """
@@ -335,8 +338,10 @@ def leaf_h23_torque_integration_by_parts():
 
     Leaf of H23. Proof:
     [h23-torque-integration-by-parts.md](../leaves/h23-torque-integration-by-parts.md). This
-    calls `h23_torque_value` of its program, which together rest on all 2 named `sorry`s that the
-    program lists.
+    calls `h23_torque_value` of its program, which together rest on the 2 named `sorry`s of its
+    own that the program lists (R4, and R1 narrowed to |s| along a circuit) and, since 2026-12-18,
+    through R1 and R2, on H21 (by leaf h22-spin's J1), h22-spin's J3 and J5,
+    h22-inner-averaged-rates' remainders and h24-slow's completeness.
 
     Joined by reading: that the called theorems state what H23 takes from this leaf.
     """
@@ -378,8 +383,10 @@ def leaf_h24_lambda_assembly_and_saddle():
 
     Leaf of H24. Proof:
     [h24-lambda-assembly-and-saddle.md](../leaves/h24-lambda-assembly-and-saddle.md). This calls
-    `saddle_algebra` of its program, which together rest on all 3 named `sorry`s that the program
-    lists.
+    `saddle_algebra` of its program, which together rest on the 1 named `sorry` of its own that
+    the program lists (J2) and, since 2026-12-18, through J1, on h24-slow's completeness and on
+    leaf h23's (4) (its R4, and through R1, R2 the sorries that h23 lists), and through J4 on
+    H21's N1 and N2.
 
     Joined by reading: that the called theorems state what H24 takes from this leaf.
     """
@@ -466,8 +473,9 @@ def leaf_h322_limit_secular_equations():
 
     Leaf of H32. Proof:
     [h322-limit-secular-equations.md](../leaves/h322-limit-secular-equations.md). This calls
-    `h322_limit_secular_equations` of its program, which together rest on all 5 named `sorry`s
-    that the program lists (its H2 is shown since 2026-12-17).
+    `h322_limit_secular_equations` of its program, which together rest on the 4 named `sorry`s of
+    its own that the program lists (J1, J2, H1, H3; its H2 is shown since 2026-12-17) and, since
+    2026-12-18, through J3, on leaf h311's J1 and the intermediate value theorem under h11.
 
     Joined by reading: that the called theorems state what H32 takes from this leaf.
     """
@@ -527,8 +535,9 @@ def leaf_h332_section_rates():
     """H332. The two section rates, with sources for each error.
 
     Leaf of H33. Proof: [h332-section-rates.md](../leaves/h332-section-rates.md). This calls
-    `h332_section_rates` of its program, which together rest on all 5 named `sorry`s that the
-    program lists.
+    `h332_section_rates` of its program, which together rest on the 2 named `sorry`s of its own
+    that the program lists (J2, J3) and, since 2026-12-18, through J1, J4 and J5, on the sorries of
+    the two H21 leaves.
 
     Joined by reading: that the called theorems state what H33 takes from this leaf.
     """
@@ -726,8 +735,9 @@ def leaf_h44_tube_entry_growth():
 
     Leaf of H44. Proof: [h44-tube-entry-growth.md](../leaves/h44-tube-entry-growth.md). This
     calls `joins_of_the_tube_entry_lemma` of its program, which together rest on all 2 named
-    `sorry`s that the program lists: its J2, and leaf h5's `traverse_stays_in_the_neighbourhood`,
-    which is its J1 (since 2026-12-17). Its J3 is shown, half in leaf h5.
+    `sorry`s that the program lists, both of leaf h5: `traverse_stays_in_the_neighbourhood`, which
+    is its J1 (since 2026-12-17), and `exact_return_map_has_the_row_form`, which is its J2 (since
+    2026-12-18, one text names both forms). Its J3 is shown, half in leaf h5.
 
     Joined by reading: that the called theorems state what H44 takes from this leaf.
     """
@@ -794,7 +804,8 @@ def leaf_h5_hyperbolic_max_step():
     `exact_return_map_has_the_row_form`, `traverse_stays_in_the_neighbourhood` of its program,
     which together rest on all 2 named `sorry`s that the program lists
     (`ln_one_plus_x_at_least_half_x` is shown, with no `sorry`, and so is the chain induction
-    `induction_closed_forward_for_unstable_type` since 2026-12-17).
+    `induction_closed_forward_for_unstable_type` since 2026-12-17). Both are also leaf h44-tube's
+    J1 and J2 (since 2026-12-17 and 2026-12-18).
 
     Joined by reading: that the called theorems state what H5 takes from this leaf.
     """

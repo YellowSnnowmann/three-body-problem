@@ -13,6 +13,12 @@ Joins by reading, not checked here (named sorries at the end):
       Section 5 of the markdown asks the weight w = 24 b_sf / a; H3 must give the neighbourhood
       in that norm, for both leaves.
   J2  Note 184 section 3 gives the form y+ = D y + r(x,y), the gaps, the weights and the sizes of r.
+      Since 2026-12-18 this is `exact_return_map_has_the_row_form` of leaf h5 (its J1, a sorry
+      there), which `joins_of_the_tube_entry_lemma` calls. Joined by reading (J2'): h5's J1 is
+      the same reading of note 184 section 3, the exact return map in the weighted eigenbasis
+      near z_*(t) (its section 3 is the dictionary from that form to its row form (F)), and the
+      merged sorry text names this form: y+ = D(T) y + r(x,y) with gaps kappa p^5, r with C^1
+      norm O(p^12), r(x,0) = O(p^N), t increments O(p^N_t), weights polynomial in 1/p.
   J3  is shown now, in two halves. ln(1+x) >= x/2 on (0,1] is `ln_one_plus_x_at_least_half_x`
       of leaf h5 (same hypotheses and claim). The mean value inequality on the convex ball is
       `a_component_with_a_bounded_rate_moves_at_most_the_bound` (`lasts`), joined by reading:
@@ -128,11 +134,12 @@ def joins_of_the_tube_entry_lemma():
     shown there from the rate (`increases`) with the same hypotheses, 0 < x <= 1, and the same
     claim. The mean value half is `a_component_with_a_bounded_rate_moves_at_most_the_bound`, with
     the reading of the module docstring. J1 is h5's `traverse_stays_in_the_neighbourhood` (its J2,
-    a sorry there), read as J1' of the module docstring (since 2026-12-17).
+    a sorry there), read as J1' of the module docstring (since 2026-12-17). J2 is h5's
+    `exact_return_map_has_the_row_form` (its J1, a sorry there), read as J2' (since 2026-12-18).
     """
     return (
         _h5.traverse_stays_in_the_neighbourhood()
-        and sorry("J2: note 184 section 3: y+ = D(T) y + r(x,y) with gaps kappa p^5, r with C^1 norm O(p^12), r(x,0) = O(p^N), t increments O(p^N_t), weights polynomial in 1/p")
+        and _h5.exact_return_map_has_the_row_form()
         and _h5.ln_one_plus_x_at_least_half_x()
         and a_component_with_a_bounded_rate_moves_at_most_the_bound()
     )

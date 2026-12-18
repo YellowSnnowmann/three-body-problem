@@ -13,14 +13,36 @@ Checked here, in exact algebra (no floats):
     exactly one simple real eigenvalue near each of -sqrt6, -p^2 r, p^2 r, sqrt6.
 
 Joins made by reading, checked by no program here (the markdown lists them as J1, J2, J4):
-  * J1: T on the fast graph is Lambda X Y1 (sibling leaf h24-slow-row-correction-terms, itself conditional);
+  * J1: T on the fast graph is Lambda X Y1 (sibling leaf h24-slow-row-correction-terms, itself conditional).
+    Since 2026-12-18 not a sorry of its own: `j1_t_on_the_fast_graph_is_lambda_x_y1` calls the
+    sibling's checked three means on the graph u1 = 0, z = -w Y1/8 and its checked coefficient
+    (15 - 35 nu + w^2)/32, its completeness sorry, and (4) of note 183 as leaf h23 states it
+    (`h23_torque_value`, which rests on its R1, R2 and R4 sorries). Read (J1'): T on the fast graph
+    is (4) plus the three terms, which is J1's own wording and the sibling's section 1 with its
+    joins 1 (torque rule), 3 (sign of w) and 4 (frozen entries); the means are polynomials in
+    X, Y1, so they hold for all |A| < 1 and every phi;
   * J2: the rows (2) of note 183 hold with remainders that are C^1 with the stated O(p) sizes;
   * J4: note 184 section 3: the section map in (lambda, t, z) has the triangular form, and |A| is a
-    C^1 function of (t, z) with bounded derivatives and |A| >= 1/2 on the band.
+    C^1 function of (t, z) with bounded derivatives and |A| >= 1/2 on the band. Since 2026-12-18
+    not a sorry of its own: `j4_the_section_map_and_the_outer_eccentricity` calls H21's N1 and N2
+    (the sorries of leaf h21-return-map-differentiated), that leaf's checked outer Kepler
+    identities and band step, and leaf h15's checked |A|^2 >= 1/4. Read (J4'): with the
+    remainder dropped the system is the truncated normal form (N1), which has no lambda, so
+    t = (I - 1)/p^2 is its first integral and its flow commutes with shifts of lambda: its return
+    map to theta = 0 is (lambda + omega(t, z), t, Z(t, z)), smooth (h21-return-map's (A), t a
+    parameter); |A|^2 = 1 - 2 beta eta^2/K (checked there) with beta and eta smooth functions of
+    (t, z) on the chart (that leaf's sections 2, 3 and 7a), and |A| >= a0 > 0 there, so |A| is
+    C^1 with bounded derivatives; on the band |A|^2 >= 1/4 is h15's step (f <= 6 d,
+    p^2 |h|^2/K <= (1 + x)^2 with x <= 1/10, 12 d <= b0 <= rho K/2).
 The old join "implicit function step" is gone: it is replaced by the sign tests below.
 """
 
 from totum import *
+
+_h15 = use("h15-traverse-selection")
+_h21_return_map = use("h21-return-map-differentiated")
+_h23_torque = use("h23-torque-integration-by-parts")
+_h24_slow = use("h24-slow-row-correction-terms")
 
 
 def det3(m):
@@ -238,8 +260,39 @@ def map_multipliers():
 
 
 @theorem
+def j1_t_on_the_fast_graph_is_lambda_x_y1():
+    """J1: on the fast graph T = Lambda X Y1 for all |A|, phi near the alignments: (4) plus the
+    three terms of h24-slow-row-correction-terms. The called theorems are (4) (leaf h23) and the
+    sibling's means, coefficient and completeness sorry; the reading is J1' of the module
+    docstring."""
+    return (
+        _h23_torque.h23_torque_value()
+        and _h24_slow.the_three_means_are_zero_and_the_two_stated_multiples()
+        and _h24_slow.the_slow_rate_coefficient_is_lambda()
+        and _h24_slow.no_other_secular_term_of_relative_order_p4_enters()
+    )
+
+
+@theorem
+def j4_the_section_map_and_the_outer_eccentricity():
+    """J4: note 184 section 3: the section map in (lambda, t, z) is (lambda + omega, t, Z) with the
+    remainder dropped, and |A| is a C^1 function of (t, z) with bounded derivatives, |A| >= 1/2
+    on the band. The called theorems are H21's N1, N2 and the checked steps of leaves
+    h21-return-map-differentiated and h15; the reading is J4' of the module docstring."""
+    return (
+        _h21_return_map.truncated_hamiltonian_is_polynomial_in_p_with_smooth_coefficients()
+        and _h21_return_map.remainder_has_c9_bounds_in_unscaled_inner_and_scaled_outer_variables()
+        and _h21_return_map.eccentricity_from_energy()
+        and _h21_return_map.eccentricity_in_band_variables()
+        and _h21_return_map.band_gives_eccentricity_strictly_inside_zero_one()
+        and _h15.outer_eccentricity_stays_away_from_zero()
+    )
+
+
+@theorem
 def saddle_algebra():
-    """All the checked algebra, plus the three joins that no program here checks."""
+    """All the checked algebra, plus the joins that no program here checks (J1 since 2026-12-18
+    calls the theorems that state it)."""
     return (
         lambda_assembly()
         and lambda_positive()
@@ -256,16 +309,10 @@ def saddle_algebra():
         and fast_sign_tests()
         and slow_roots()
         and map_multipliers()
-        and sorry(
-            "J1: on the fast graph T = Lambda X Y1 for all |A|, phi near the alignments, i.e. (4) plus the three"
-            " terms of h24-slow-row-correction-terms (that leaf is itself conditional on its completeness sorry)"
-        )
+        and j1_t_on_the_fast_graph_is_lambda_x_y1()
         and sorry(
             "J2: rows (2) of note 183 hold with C^1 remainders on a fixed neighbourhood of (1): value and first"
             " derivatives O(p) in rows u1,u2, O(p^3) in row phi, p^4 O(p) in row C (note 183 section 1, by reading)"
         )
-        and sorry(
-            "J4: note 184 section 3: the section map in (lambda, t, z) is (lambda + omega, t, Z) with the remainder"
-            " dropped, and |A| is a C^1 function of (t, z) with bounded derivatives, |A| >= 1/2 on the band"
-        )
+        and j4_the_section_map_and_the_outer_eccentricity()
     )

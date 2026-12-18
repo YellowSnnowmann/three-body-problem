@@ -36,7 +36,10 @@ Joins that no program checks:
   has the row form (F) of section 1 with constants (gamma, Gamma, theta,
   eps) as in section 3. This is the derivative bounds of the return map,
   the diagonalisation and weights of note 184 section 3, and the change of
-  basis from t to t+. No machine check.
+  basis from t to t+. No machine check. Since 2026-12-18 it is also the
+  J2 of [h44-tube-entry-growth](h44-tube-entry-growth.md), the same
+  reading of note 184 section 3 in the form y+ = D(T) y + r(x,y), which
+  calls this sorry; its text names both forms.
 * **J2.** Every node of the traverse lies in the tube M <= r0 (H3, note 184
   section 2). The lemma is false without it, since growth is only
   controlled while the form (F) holds.

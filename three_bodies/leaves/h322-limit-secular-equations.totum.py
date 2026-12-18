@@ -6,7 +6,19 @@ Joins by reading, checked by no program here (all listed in the markdown file):
         only on the masses and the compact band;
   * J2  every node of the central portion has a forward window of secular length
         T + 1/(M p) inside the wide band (note 184 sec 1, note 183 (1));
-  * J3  |b| <= C d p^2 on the wide band (note 184 sec 1, note 89 (3)), so z = b/p^2 is O(d);
+  * J3  |b| <= C d p^2 on the wide band (note 184 sec 1, note 89 (3)), so z = b/p^2 is O(d).
+        Since 2026-12-18 not a sorry of its own: `j3_b_is_order_d_p_squared_on_the_wide_band`
+        calls leaf h311, which proves exactly this lemma of note 184 sec 1 from note 89 (3) (its
+        J1, a named sorry, also h14's and h12's) and h11 (its J4). Read as J3': a node of the
+        wide band (d <= t <= 6 d, t = (I - 1)/p^2) has x = -rho B/p^2 = t - off with
+        |off| <= d/2 for p small (note 184 sec 1: off = (E + 1/2)/p^2 + O_d(p^2), E + 1/2 =
+        o(p^2), as in leaf h16), so x is in [d', 6 d'] for d' = d/2 or d' = 13 d/12 (checked
+        here); it lies in the safe prefix with a forward window of 7 inner units inside it (J2's
+        window of secular length T + 1/(M p)), and |E + 1/2| <= d' p^2, p^4 <= d'/C for p small;
+        so h311's lemma at d' gives |b| <= 60 d' p^2 <= 65 d p^2 (h311's checked
+        `eccentricity_is_order_d_p_squared`), and sup |z| <= 65 d. Read without the window, J3
+        would be false (leaf r3-k7-clock-apoapsis-counterexample: e = 1/2 at a point of a short
+        safe prefix); every node that h322 uses has J2's window;
   * H2 (a) the limit of H1 on its window [0, T], T > 0, written in the frame m = e3 of Step 3
         (k = (x, y, c), A = (a1, a2, 0), c, m and A fixed), is a motion with the rates `_turn`:
         t the time, t0 = 0 its start, s the angle turned since then (s = 0 at t0, rate c);
@@ -23,6 +35,8 @@ Gronwall's lemma, or any float run.
 """
 
 from totum import *
+
+_h311 = use("h311-floor-small-eccentricity")
 
 BETA = 5 / 2
 
@@ -327,8 +341,44 @@ def h2_the_pair_turns_so_both_products_cannot_vanish_on_a_window():
 
 
 @theorem
+def a_node_of_the_wide_band_lies_in_a_band_of_h311():
+    """J3': t in [d, 6 d] and x = t - off with |off| <= d/2 put x in [d', 6 d'] with d' = d/2 when
+    x <= 3 d and d' = 13 d/12 when x > 3 d; in both cases 60 d' P <= 65 d P (P = p^2)."""
+    d, t, off, pp = unknown("d"), unknown("t"), unknown("off"), unknown("P")
+    with given(d > 0, t >= d, t <= 6 * d, off >= -d / 2, off <= d / 2, pp > 0):
+        x = t - off
+        if x <= 3 * d:
+            low = d / 2
+            return show(x >= low) and show(x <= 6 * low) and show(60 * low * pp <= 65 * d * pp)
+        high = 13 * d / 12
+        return show(x >= high) and show(x <= 6 * high) and show(60 * high * pp <= 65 * d * pp)
+
+
+@theorem
+def j3_b_is_order_d_p_squared_on_the_wide_band():
+    """J3: |b| <= C d p^2 on the wide band, so sup |z| <= C d (C = 65), at the nodes that h322 uses
+    (each has J2's forward window). It is leaf h311's lemma (note 184 sec 1 from note 89 (3)):
+    its J1 (a named sorry), J2, J3 and J4 (h11's lemma), and the scalar steps of its sections 2 to
+    4, with the band of the node checked above. The readings are J3' of the module docstring."""
+    return (
+        _h311.j1_periapsis_against_actual_distance()
+        and _h311.j2_tide_is_order_p6_and_binding_changes_slowly()
+        and _h311.j3_traverse_has_a_seven_unit_window()
+        and _h311.j4_a_priori_bounds_on_pair_size_and_spin()
+        and _h311.outer_distance_from_spin_and_nonpositive_binding()
+        and _h311.inner_axis_is_one_plus_order_x()
+        and _h311.note_89_condition_1_holds_for_large_R()
+        and _h311.the_note_89_constants_fit()
+        and _h311.periapsis_inequality_bounds_a_times_e()
+        and _h311.eccentricity_is_order_d_p_squared()
+        and a_node_of_the_wide_band_lies_in_a_band_of_h311()
+    )
+
+
+@theorem
 def h322_limit_secular_equations():
-    """Conditional statement. All but the five named sorries is checked above (H2 since 12-17)."""
+    """Conditional statement. All but the four named sorries is checked above (H2 since 12-17;
+    J3 since 12-18 is leaf h311's lemma, which rests on h311's J1 and on h11)."""
     return (
         residual_in_the_frame_of_m()
         and the_two_multipliers_never_vanish_together()
@@ -344,7 +394,7 @@ def h322_limit_secular_equations():
         and c_is_order_p_but_not_smaller()
         and sorry("J1: circuit laws (a)-(e) of the markdown hold with constants uniform over the wide band (notes 95 (6), 100 (3),(5), 183 sec 2 read, not rederived)")
         and sorry("J2: each node of the central portion has a forward window of secular length T + 1/(M p) inside the wide band (note 184 sec 1 and the t-drift O_d(p^N) of note 183 (1), read)")
-        and sorry("J3: |b| <= C d p^2 on the wide band, so sup|z| <= C d (note 184 sec 1 with note 89 (3), read)")
+        and j3_b_is_order_d_p_squared_on_the_wide_band()
         and sorry("H1: Arzela-Ascoli and the Riemann-sum limit k' = c k x m on a fixed window (hand, markdown sec 4)")
         and h2_the_pair_turns_so_both_products_cannot_vanish_on_a_window()
         and sorry("H3: Gronwall comparison of k_j with the rotation about m_0 on a window of length 1/|c_0| (hand, markdown sec 5)")

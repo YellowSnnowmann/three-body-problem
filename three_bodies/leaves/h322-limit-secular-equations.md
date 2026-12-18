@@ -2,7 +2,9 @@
 
 Status: **proved conditional on three joins made by reading** (J1 to J3).
 Given those, every step is shown, by hand or by the program next to this
-file. The statement in note 184 sec 2 is right, but it is not note 100 as
+file. Since 2026-12-18 J3 is not a sorry of its own: it is leaf
+[h311](h311-floor-small-eccentricity.md)'s lemma, which rests on note 89
+(3) (h311's J1, a named sorry) and on leaf h11. The statement in note 184 sec 2 is right, but it is not note 100 as
 written, and it needs one extra hypothesis (unequal inner masses, `delta != 0`).
 Section 7 lists what changes.
 
@@ -24,7 +26,20 @@ No program checks J1 to J3.
   184 sec 1 (the traverse, the buffer) and note 183 (1) (the action `t`
   changes by `O_d(p^N)` per revolution). Read, not rechecked.
 * J3. `|b| <= C d p^2` on the wide band: note 184 sec 1 with note 89 (3).
-  Read, not rechecked.
+  Read, not rechecked. Since 2026-12-18 the program calls leaf h311 for
+  it, which proves exactly this lemma of note 184 sec 1 from note 89 (3)
+  (h311's J1, a named sorry shared with h14 and h12) and h11. **J3'
+  (read):** a node of the wide band (`d <= t <= 6d`, `t = (I-1)/p^2`) has
+  `x = -rho B/p^2 = t - off` with `|off| <= d/2` for p small (note 184
+  sec 1: `off = (E+1/2)/p^2 + O_d(p^2)`, `E + 1/2 = o(p^2)`, as in leaf
+  h16), so `x` lies in `[d', 6d']` for `d' = d/2` or `d' = 13d/12`
+  (checked); it lies in the safe prefix with a forward window of 7 inner
+  units inside it (J2's window); `|E+1/2| <= d' p^2` and `p^4 <= d'/C` for
+  p small. So h311's lemma at `d'` gives `|b| <= 60 d' p^2 <= 65 d p^2`.
+  **Read without the window J3 is false**
+  ([r3-k7-clock-apoapsis-counterexample](r3-k7-clock-apoapsis-counterexample.md):
+  `e = 1/2` at a point of a short safe prefix). Every node used here has
+  J2's window.
 * H2 (a) to (d), the reading around Step H2, which the program checks since
   2026-12-17 (section 4). (a) The limit of H1 on `[0, T]`, in the frame
   `m = e_3` of Step 3, is a motion of `k' = c k x m` with `c`, `m`, `A` fixed.
@@ -37,8 +52,10 @@ Sources, all read in this repository: notes 89 (statement used through note
 184), 95, 100, 183 secs 1 and 2, 184 secs 1 and 2. No outside paper is used.
 Nothing here rests on a quoted source. No float run was made. The program
 `h322-limit-secular-equations.totum.py` checks the real algebra and the budgets
-of the hand proof, and Step H2 (19 theorems). Its `--sorries` lists exactly
-J1 to J3 and the two hand steps H1 and H3 of sections 4 and 5.
+of the hand proof, Step H2, and since 2026-12-18 the band step of J3 (21
+theorems). Its `--sorries` lists J1, J2 and the two hand steps H1 and H3 of
+sections 4 and 5, and the two sorries that J3 rests on through h311 (note
+89 (3), and the intermediate value theorem under h11).
 
 ## 1. What is claimed
 
@@ -322,7 +339,8 @@ other file; this is a list for the author.
   it from note 183 (1) (the normal form), since the normal-form error terms
   there are already uniform on the band. This is the weakest join.
 * J2 and J3: they are the output of H1 and H21. When those are closed they
-  are consequences, not assumptions.
+  are consequences, not assumptions. J3 is leaf h311's lemma since
+  2026-12-18.
 * The hand steps H1 and H3 are routine. H1 needs compactness, which totum
   does not have. totum has `gronwall` for one motion, but H3 compares a
   node sequence with a rotation; it is a `sorry` with the argument in this

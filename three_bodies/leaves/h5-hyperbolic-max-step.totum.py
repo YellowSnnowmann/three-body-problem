@@ -6,6 +6,9 @@ perturbation d of row i obeys |d| <= theta a M_source + eps.
 
 Joins by reading, not checked here (named sorries at the end):
   J1  the exact return map has this row form with these constants (notes 183, 184 section 3);
+      since 2026-12-18 also h44-tube's J2, the same reading of note 184 section 3 (the return
+      map in the weighted eigenbasis: diagonal gaps, coupling and remainder sizes), which calls
+      it; the sorry text names both forms;
   J2  every node of the traverse lies in the neighbourhood M <= r0 (H3);
   J3  ln(1+x) >= x/2 on (0,1]: shown below from the rate.
   Step 4, the induction that turns the one-step claims into the structure of {j : M_j > mu}, is
@@ -374,8 +377,14 @@ def ln_one_plus_x_at_least_half_x():
 
 @theorem
 def exact_return_map_has_the_row_form():
-    """J1: the exact return map in the weighted tube coordinates has the row form with small theta."""
-    return sorry("dynamical input of note 184 section 3 and 5: derivative bounds of the return map, persistence of z_*(t); no machine check")
+    """J1: the exact return map in the weighted tube coordinates has the row form with small theta.
+    Also h44-tube's J2 (the same reading of note 184 section 3), which calls it since 2026-12-18."""
+    return sorry(
+        "dynamical input of note 184 section 3 and 5: derivative bounds of the return map,"
+        " persistence of z_*(t); no machine check; as h44-tube reads it (its J2): y+ = D(T) y +"
+        " r(x,y) with gaps kappa p^5, r with C^1 norm O(p^12), r(x,0) = O(p^N), t increments"
+        " O(p^N_t), weights polynomial in 1/p"
+    )
 
 
 @theorem

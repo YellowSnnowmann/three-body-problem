@@ -10,13 +10,33 @@ Joins made by reading, checked by no program here (also listed in the .md):
   J1  the formulas for the ring potential, for the eccentricity-vector rate
       de/dt = (a x h + v x (r x a))/K, and for the torque -k x dU/dk;
   J2  the bookkeeping of powers of R = Q/W and H = sqrt(K)/p (see comments);
-  J3  that every neglected term is O(p^5) in d(X,Y1)/dtheta and in dC/dtheta;
+  J3  that every neglected term is O(p^5) in d(X,Y1)/dtheta and in dC/dtheta. Since
+      2026-12-18 not a sorry of its own: `the_remainders_and_the_exhaustion_of_p4_terms` calls
+      h22-spin's J1 (the normal form, H21), J3 and J5 (named sorries there) and checks the rest.
+      Read (J3'): (a) the inner b in the quadrupole, the octupole and the hexadecapole cost
+      relative p^4: h22-spin's J3 (its md: the inner quadrupole mean is circular up to relative
+      O(|b|^2), the octupole and the hexadecapole are relative O(p^4)); (b) the tilt: c = O(p) is
+      h22-spin's J5, and with |c| <= cc p the field gains a part along m of relative size
+      |c| <= cc p and (k.N)^2 = l^2 x^2 differs by relative c^2 <= cc^2 p^2 (checked); (c) H and Q
+      inside a circuit: dH/dchi = (2 a0 p^3/rho) u with u = eta^3 a^2 l^2 W x y (section 4 with
+      h22-spin's spin rate (S) and h332's prefactor), |u| <= 2 for p small (|W x y| <= 1 checked;
+      eta^3 a^2 <= 2 by h22-spin's checked J2, l^2 <= 1), dtheta/dchi = 1 - Omega with
+      |Omega| <= 1/2, so |dH/dtheta| <= 8 a0 p^3/rho (checked); the mean value step of h332
+      (`lasts`) with q = H over theta in [0, 2 pi] gives |H1 - H0| <= 2 pi 8 a0 p^3/rho, and
+      with H0 >= sqrt K/(2 p) (h22-spin's J2) that is relative 32 pi a0 p^4/(rho sqrt K), and Q =
+      H^2/K moves by at most 3 times that relative to Q0 (checked); (d) no other term of order
+      p^4 acts: after the normal form (h22-spin's J1) the interaction is <Psi> up to relative p^6,
+      and <Psi> is the multipole series of (a); (e) relative O(p) on the p^4 terms of
+      d(X,Y1)/dtheta and relative O(p^2) on the p^3 term of dC/dtheta are O(p^5);
   J4  that the circle algebra below, reduced by x^2 + y^2 = 1, is the rate
       in the true flow.
 No outside source is used. Run --sorries to see the unshown steps.
 """
 
 from totum import *
+
+_h22_spin = use("h22-spin-rate-and-frame-lock")
+_h332 = use("h332-section-rates")
 
 # A polynomial is a dict {(eX, eY, ex, ey, eO): coefficient}. X,Y stand for X,Y1,
 # (x, y) = (cos theta, sin theta), O stands for O0.
@@ -204,12 +224,100 @@ def the_ring_moment_of_two_masses_is_nu_a_squared():
 
 
 @theorem
+def the_tilt_costs_relative_c_and_c_squared():
+    """J3 (b): l^2 = 1 - c^2 and |c| <= cc p give 0 <= 1 - l^2 <= cc^2 p^2."""
+    c, cc, p, l2 = unknown("c"), unknown("cc"), unknown("p"), unknown("l2")
+    with given(
+        p > 0,
+        cc >= 0,
+        c <= cc * p,
+        -c <= cc * p,
+        l2 == 1 - c**2,
+        example=[p == 1, cc == 0, c == 0, l2 == 1],
+    ):
+        return show(1 - l2 >= 0) and show(
+            1 - l2 <= cc**2 * p**2, using=[(cc * p - c) * (cc * p + c) >= 0]
+        )
+
+
+@theorem
+def w_x_y_is_at_most_one_in_size():
+    """J3 (c): 0 <= W <= 2 and x^2 + y^2 = 1 give |W x y| <= 1, as |x y| <= 1/2."""
+    w, x, y = unknown("W"), unknown("x"), unknown("y")
+    with given(w >= 0, w <= 2, x**2 + y**2 == 1, example=[w == 1, x == 1, y == 0]):
+        below = [(x - y) ** 2 >= 0, w * (1 - 2 * x * y) >= 0, (2 - w) * (1 - 2 * x * y) >= 0]
+        above = [(x + y) ** 2 >= 0, w * (1 + 2 * x * y) >= 0, (2 - w) * (1 + 2 * x * y) >= 0]
+        return show(w * x * y <= 1, using=below) and show(-w * x * y <= 1, using=above)
+
+
+@theorem
+def a_rate_divided_by_one_minus_omega_at_most_doubles():
+    """J3 (c): r q = k u with k > 0, |u| <= f and q = 1 - Omega >= 1/2 give |r| <= 2 k f."""
+    r, q, k, u, f = unknown("r"), unknown("q"), unknown("k"), unknown("u"), unknown("f")
+    with given(
+        k > 0,
+        f >= 0,
+        u <= f,
+        -u <= f,
+        q >= exact("1/2"),
+        r * q == k * u,
+        example=[k == 1, f == 0, u == 0, q == 1, r == 0],
+    ):
+        if r > 0:
+            return show(r <= 2 * k * f, using=[r * q >= r / 2, k * u <= k * f]) and show(
+                -r <= 2 * k * f
+            )
+        return show(-r <= 2 * k * f, using=[-r * q >= -r / 2, -k * u <= k * f]) and show(
+            r <= 2 * k * f
+        )
+
+
+@theorem
+def h_and_q_move_by_relative_p_to_the_fourth_over_a_circuit():
+    """J3 (c): |H1 - H0| <= 2 pi m with m = 8 a0 p^3/rho and 2 p H0 >= k (k = sqrt K) give
+    |H1 - H0| <= (32 pi a0 p^4/(rho k)) H0; and 0 <= H1 <= 2 H0 gives
+    |H1^2 - H0^2| <= 3 H0 |H1 - H0|, so Q = H^2/K moves by at most 3 |H1 - H0|/H0 relative."""
+    a0, p, rho, k, tp, h0, h1 = (unknown(n) for n in ("a0", "p", "rho", "k", "2pi", "H0", "H1"))
+    one = [a0 == 1, p == 1, rho == 1, k == 1, tp == 6, h0 == 1, h1 == 1]
+    with given(a0 > 0, p > 0, rho > 0, k > 0, tp > 0, h0 > 0, example=one):
+        m = 8 * a0 * p**3 / rho
+        rel = 2 * tp * 8 * a0 * p**4 / (rho * k)
+        hint = [tp * m * (2 * p * h0) >= tp * m * k]
+        with given(2 * p * h0 >= k, h1 - h0 <= tp * m, h0 - h1 <= tp * m, example=one):
+            up = show(h1 - h0 <= rel * h0, using=hint)
+            down = show(h0 - h1 <= rel * h0, using=hint)
+        with given(h1 >= 0, h1 <= 2 * h0, example=one):
+            if h1 > h0:
+                square = show(
+                    h1**2 - h0**2 <= 3 * h0 * (h1 - h0), using=[(h1 - h0) * (2 * h0 - h1) >= 0]
+                )
+            else:
+                square = show(
+                    h0**2 - h1**2 <= 3 * h0 * (h0 - h1), using=[(h0 - h1) * (2 * h0 + h1) >= 0]
+                )
+        return up and down and square
+
+
+@theorem
 def the_remainders_and_the_exhaustion_of_p4_terms():
-    """Every neglected term is O(p^5) in the rates, and no other p^4 term acts in a circuit."""
-    return sorry(
-        "bounds: K nu relative corrections from inner |b| = O(p^2), c = O(p), octupole "
-        "(relative p^4), and the dependence on Q, H inside a circuit; hand join J3"
-    ) or True
+    """Every neglected term is O(p^5) in the rates, and no other p^4 term acts in a circuit.
+
+    Since 2026-12-18 not a sorry of its own (it was "bounds: K nu relative corrections from inner
+    |b| = O(p^2), c = O(p), octupole (relative p^4), and the dependence on Q, H inside a circuit;
+    hand join J3"): h22-spin's J1, J3 and J5 (named sorries there) and the checked steps above,
+    with the readings J3' (a) to (e) of the module docstring.
+    """
+    return (
+        _h22_spin.j1_the_normal_form_of_note_183_is_h21()
+        and _h22_spin.j3_the_inner_mean_and_the_relative_p4_terms()
+        and _h22_spin.j5_c_is_sigma_p_up_to_order_p_squared()
+        and _h22_spin.j2_the_scale_errors_are_relative_order_p_squared()
+        and the_tilt_costs_relative_c_and_c_squared()
+        and w_x_y_is_at_most_one_in_size()
+        and a_rate_divided_by_one_minus_omega_at_most_doubles()
+        and _h332.a_rate_of_at_most_m_moves_a_quantity_by_at_most_m_theta()
+        and h_and_q_move_by_relative_p_to_the_fourth_over_a_circuit()
+    )
 
 
 @theorem

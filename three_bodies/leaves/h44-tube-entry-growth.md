@@ -34,7 +34,13 @@ Joins that no program checks:
   w = 24 b_sf / a, so H3 must give the neighbourhood in that norm, for both leaves.
 * **J2.** The form and sizes of A2 to A5 follow from note 184 section 3 (read, not rederived).
   The ones that need a check by their authors are the **cross coupling product** between fast and
-  slow blocks in A4, and the bound |d| <= 2 on unstable rows in A3.
+  slow blocks in A4, and the bound |d| <= 2 on unstable rows in A3. Since 2026-12-18 the program
+  calls, for it, `exact_return_map_has_the_row_form` of [leaf h5](h5-hyperbolic-max-step.md) (its
+  J1, a sorry there). **J2' (read):** h5's J1 is the same reading of note 184 section 3, the
+  exact return map in the weighted eigenbasis near z_*(t) (h5's section 3 is the dictionary from
+  that form to its row form (F)); the merged sorry text names our form, y+ = D(T) y + r(x,y) with
+  gaps kappa p^5, r with C^1 norm O(p^12), r(x,0) = O(p^N), t increments O(p^N_t), weights
+  polynomial in 1/p.
 * **J3.** Two elementary facts: ln(1+x) >= x/2 on (0,1], and the mean value inequality on a
   convex ball. Both are checked now (section 8). What is read: for v, v' in the ball |v| <= rho
   the segment v' + t (v - v'), 0 <= t <= 1, lies in the ball (it is convex); along it each
@@ -229,7 +235,9 @@ with the budget a/24 shrinking to a/(12 D_max) per term.
 * **No claim about the size of kappa, M, N.** They are those of note 184 section 3.
 
 `--sorries` lists two named joins (J1, J2) and nothing else (J3 is checked, section 8). Since
-2026-12-17 the place listed for J1 is leaf h5's step `traverse_stays_in_the_neighbourhood` (J1').
+2026-12-17 the place listed for J1 is leaf h5's step `traverse_stays_in_the_neighbourhood` (J1'),
+and since 2026-12-18 the place listed for J2 is leaf h5's step `exact_return_map_has_the_row_form`
+(J2').
 
 ## 7. What the exp/log and taylor-mvt features check at ba63d6b4
 
@@ -298,4 +306,5 @@ is changed.
 
 So the program's sorries are J1 and J2. Sections 6 and 7 are kept as they were written. Since
 2026-12-17 J1 is leaf h5's sorry `traverse_stays_in_the_neighbourhood`, which the program calls
-(J1' in the list of joins), and J2 is the program's one sorry of its own.
+(J1' in the list of joins). Since 2026-12-18 J2 is leaf h5's sorry
+`exact_return_map_has_the_row_form` (J2'), and the program has no sorry of its own.
